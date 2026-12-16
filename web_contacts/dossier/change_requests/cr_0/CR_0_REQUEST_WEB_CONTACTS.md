@@ -657,6 +657,7 @@ WF-6:
     returns: whether a registered contact has this current email, and nothing else
     visible: []
     at_most: 1
+    answers: registered
     authorization:
       actors: [member domain]
       when: "actor.name == 'member domain'"
@@ -801,12 +802,13 @@ RC-1:
     subdomain: contacts
     identity: an identifier the service assigns at registration; it never changes
     key: registration email
+    reserves: [current email, registration email]
     fields:
       first name: {type: text, role: attribute, required: true}
       middle name: {type: text, role: attribute, required: false}
       last name: {type: text, role: attribute, required: false}
-      current email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered.}
-      registration email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered.}
+      current email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered., normalize: lower case trimmed}
+      registration email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered., normalize: lower case trimmed}
       web wallet: {type: yes_no, role: attribute, required: true}
       KYC grounds: {type: text, role: attribute, required: false}
       wallet address: {type: text, role: attribute, required: false}

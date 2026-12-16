@@ -29,6 +29,8 @@ declaration:
       record_type: web_contacts::DPOT_CONTACT
       visible: [first_name, middle_name, last_name, current_email, registration_email, web_wallet, stage]
       at_most: 100
+      states: [registered]
+      when_none: lists_every_record
   announces: [web_contacts::DBEV_CONTACTS_LISTED]
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS

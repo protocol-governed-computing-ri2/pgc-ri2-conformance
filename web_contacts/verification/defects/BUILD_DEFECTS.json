@@ -79,5 +79,41 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S1: a step names both a capability contract and a state workflow",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs, \"contract\": plain(\"platform::PBCC_KEYED_HASH\"),\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S7: a state step gives an input that is no field of its record type",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs + [{\"input\": plain(\"nickname\"), \"from\": \"request\", \"field\": plain(\"first_name\")}] if inputs else inputs,\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S10: a create is guarded with a record test",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard or ([{\"in_state\": [plain(\"registered\")]}] if call == \"CREATE_RECORD\" else None), \"erases\": erases or None, \"inputs\": inputs,\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
  }
 ]

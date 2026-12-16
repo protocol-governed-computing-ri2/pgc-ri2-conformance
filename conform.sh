@@ -93,6 +93,10 @@ for r in pgc-ri2-snapshot pgc-ri2-construction pgc-ri2-execution; do
   check "$r builds, and its tests pass" "test result: ok" bash -c "cd $W/$r && cargo build --release -q && cargo test --release -q"
 done
 
+section "the two readers"
+check "the checker reads the shared YAML fixtures as construction does" "fixtures read alike, 0 failed" python3 -I "$T/tests/yaml_cases.py"
+check "the checker evaluates the shared condition cases as construction does" "conditions evaluated alike, 0 failed" python3 -I "$T/tests/cel_cases.py" "$W/pgc-ri2-construction/tests/cel_cases.txt"
+
 section "the platforms"
 check "local_unsigned's genesis seals" "^genesis [0-9a-f]{64}" python3 -I "$T/build.py" platform "$PL" --workspace "$W" --into "$INTO"
 check "signed_federated's genesis seals" "^genesis [0-9a-f]{64}" python3 -I "$T/build.py" platform "$W/pgc-ri2-platforms/platforms/signed_federated" --workspace "$W" --into "$TMP/signed"
@@ -109,6 +113,8 @@ check "the domain builds: its run cases pass, and its derivation matches" "web_c
   python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases"
 check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $D $PL $W $D/verification/defects/BUILD_DEFECTS.json"
+check "the build refuses a ledger the signed CR no longer projects" "differs from what change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md projects" \
+  bash -c "mkdir -p $TMP/stale && cp -R $D $TMP/stale/ && sed -i.bak 's/Please check your current email\\./Changed message./g' $TMP/stale/web_contacts/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md && python3 -I $T/build.py domain $TMP/stale/web_contacts --platform $PL --workspace $W --into $TMP/stale/into; true"
 SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
 check "the state cases pass (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
@@ -140,8 +146,12 @@ check "every contact holds the new phone field, and the type is at revision 2" "
   python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); r=d["records"]["contact"]; n=sum(1 for v in r.values() if v.get("phone")==""); print("migrated %d of %d, type revision %d" % (n, len(r), d["types"]["contact"]["revision"]))' "$RT/data/web_contacts/records.json"
 check "release 1 serves the migrated store" "person_verified" "$X/run" "$R1S" "${VERIFY[@]}"
 check "release 0 refuses the migrated store" "runs UPDATE_RECORD_TYPE first" "$X/run" "$RS/0/behavior" "${VERIFY[@]}"
+check "readiness refuses to migrate the store back to release 0" "does not succeed the release that established it" bash -c "$X/ready $RS/0/behavior --data $RT/data 2>&1; true"
 
 section "what people write"
+# the sealed identities join the committed files, so a second clean run must seal the same ones
+python3 -I -c 'import json,sys; print("\n".join(f"{n["name"]} {n["identity"]}" for n in sorted(json.load(open(sys.argv[1])), key=lambda n: n["name"])))' \
+  "$INTO/snapshots/names.json" > "$D/verification/IDENTITIES.txt"
 check "every regenerated file equals its committed bytes" "^unchanged$" bash -c \
   "s=\$(git -C $C status --porcelain; git -C $W/pgc-ri2-platforms status --porcelain); if [ -z \"\$s\" ]; then echo unchanged; else echo \"\$s\"; exit 1; fi"
 

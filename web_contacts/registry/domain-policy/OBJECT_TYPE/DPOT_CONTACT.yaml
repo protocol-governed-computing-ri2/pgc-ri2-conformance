@@ -12,6 +12,7 @@ declaration:
   subdomain: web_contacts::DPSD_CONTACTS
   identified_by: assigned
   key: registration_email
+  reserves: [current_email, registration_email]
   fields:
     - {name: first_name, type: text, role: attribute, required: true}
     - {name: middle_name, type: text, role: attribute, required: false, erased_by: forget_contact}
@@ -23,6 +24,7 @@ declaration:
       unique_within: service
       refuses_with: This email address is already registered.
       erased_by: forget_contact
+      normalize: lower_case_trimmed
     - name: registration_email
       type: text
       role: attribute
@@ -30,6 +32,7 @@ declaration:
       unique_within: service
       refuses_with: This email address is already registered.
       erased_by: forget_contact
+      normalize: lower_case_trimmed
     - {name: web_wallet, type: yes_no, role: attribute, required: true}
     - {name: kyc_grounds, type: text, role: attribute, required: false, erased_by: forget_contact}
     - {name: wallet_address, type: text, role: attribute, required: false, erased_by: forget_contact}
@@ -45,5 +48,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: 24d78f598b30f106dee3ae82630efe4d01d1ceff675065d9da71af068425c4d2}
+      - {question: C-1, digest: 3e81db618c72f4153d21859bd7f891e14f4edbba77fb1fd9c5d4c15d39d275f9}
       - {question: O-1, digest: ee2b7836252b72f9cbad308f0ca782873e0d32d18d57b947cc5147a5ec5d4aa5}

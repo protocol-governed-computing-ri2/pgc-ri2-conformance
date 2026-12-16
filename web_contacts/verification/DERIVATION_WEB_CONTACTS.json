@@ -10,7 +10,7 @@
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_CONTACTS.md",
-  "sha256": "585d01d3518e0d264247a8d264b70dd59b95178219bc825d16a974aa5a55869f"
+  "sha256": "6f806d99553c503caa31049acf5d961ab0ef9a8b5f06691bb14380b788d6b797"
  },
  "domain": "web_contacts",
  "elements": [
@@ -278,7 +278,7 @@
      "question": "B-6"
     },
     {
-     "digest": "5f1fea1185bdd289c76ef14b0caa03a674a1eccf4e62dbff280384c5c32b6a41",
+     "digest": "ec048fe8f90296900aa482f08b529a904cf41929b8c793c2bacb0e0c2c6d107b",
      "question": "O-1"
     }
    ],
@@ -288,7 +288,7 @@
    ],
    "identity": "web_contacts::DBTE_VERIFY_PERSON",
    "kind": "transport_egress",
-   "sha256": "ed0224b55a193c5bbc8d9f21b5a09d1e40f5b8a9107a4342a5490c7c2638c422"
+   "sha256": "97120f92b04af19fd954ff92345389dd6ebc50eae4816c52613ca8165a6747d2"
   },
   {
    "answers": [
@@ -412,7 +412,7 @@
      "question": "B-6"
     },
     {
-     "digest": "5f1fea1185bdd289c76ef14b0caa03a674a1eccf4e62dbff280384c5c32b6a41",
+     "digest": "ec048fe8f90296900aa482f08b529a904cf41929b8c793c2bacb0e0c2c6d107b",
      "question": "O-1"
     }
    ],
@@ -422,7 +422,7 @@
    ],
    "identity": "web_contacts::DBTI_VERIFY_PERSON",
    "kind": "transport_ingress",
-   "sha256": "a44086f694211d12dbd775dd1869345ef622b908c22bdb456e45a7b55f46b841"
+   "sha256": "64b92eaa84b6253305118363440e602e2d8b3f4bea16efad47012d4b72bacf5a"
   },
   {
    "answers": [
@@ -502,7 +502,7 @@
    ],
    "identity": "web_contacts::DBWF_LIST_CONTACTS",
    "kind": "workflow",
-   "sha256": "dd17bb8c3c2e20bdd297fa360a7b1872c08dcf28b76a5c5501e176c8e2c1377b"
+   "sha256": "b91bbdaec916dc1b02774873f20895a1f5c4b8b962c98b2a1438937ff17b0646"
   },
   {
    "answers": [
@@ -526,7 +526,7 @@
   {
    "answers": [
     {
-     "digest": "5f1fea1185bdd289c76ef14b0caa03a674a1eccf4e62dbff280384c5c32b6a41",
+     "digest": "ec048fe8f90296900aa482f08b529a904cf41929b8c793c2bacb0e0c2c6d107b",
      "question": "O-1"
     },
     {
@@ -540,7 +540,7 @@
    ],
    "identity": "web_contacts::DBWF_VERIFY_PERSON",
    "kind": "workflow",
-   "sha256": "17d0041d7cbc8966544dc77373d6281f6b226c805a81edff5a2649c275cce73e"
+   "sha256": "6352e7322928d5b8cbe80287c3648a9b9007d59697dfa9db9759d833d5b86814"
   },
   {
    "answers": [
@@ -630,7 +630,7 @@
   {
    "answers": [
     {
-     "digest": "24d78f598b30f106dee3ae82630efe4d01d1ceff675065d9da71af068425c4d2",
+     "digest": "3e81db618c72f4153d21859bd7f891e14f4edbba77fb1fd9c5d4c15d39d275f9",
      "question": "C-1"
     },
     {
@@ -644,7 +644,7 @@
    ],
    "identity": "web_contacts::DPOT_CONTACT",
    "kind": "object_type",
-   "sha256": "08ff2c7e3a9349fd934e0232f3f325c5aac8c9497ded5e9f1eba42b05526a6c3"
+   "sha256": "cc7a5d6560488a31ff67a6e51a8c0d353bdc75d28dd8ff2efb67f837079bd08c"
   },
   {
    "answers": [
@@ -664,7 +664,7 @@
  ],
  "generators": [
   {
-   "sha256": "3e66409507800746b78a06990fb9814749b3a6a3ae5d2fb92fd0ee5ddbfd4c53",
+   "sha256": "6b9a3d280c60a4d8808c13d3a8e59e694c6c6982bc039de7ae55d0aba671dd99",
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
@@ -672,11 +672,11 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "d4c9d95efd905b9c64af0f76eea43e4af2d5c1f2217ec8db9647dc934b97a823",
+   "sha256": "50b54cf3d206448c0489d2370416f078e9d0b1be124b03fdbd9e6e658affd5c2",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
-   "sha256": "91cc5ad4a19d072875753225b723b7554fb6d3148017327dedf776689a393702",
+   "sha256": "01a734131196f59306da6ef2ed4ae75fbe5c135f84ac25db08a3910757c58700",
    "tool": "tools/lanes/ledger_to_run_cases.py"
   }
  ],
@@ -703,14 +703,14 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "4a226b50dffa7922c0f65d4e28e007f6141737c2d78f954b643ab4c0b6917edc",
+   "answer_sha256": "3b74efa44188f1699fa080122d090e2d89768b990168660b6bc4d6cd54464709",
    "inputs": {
     "identity": "platform::PPKC_OBJECT_TYPE"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "1a2236cef748d4bfb7a4cc0c07f55841412fbe00e57c695f6ba3a3e455a0778d",
+   "answer_sha256": "957870ea34447309c3e8ed50d48d2c61545870f3cf967d7372d9ff01fb5d1741",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -764,7 +764,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "881a34b84483afaad25816d2edd850c400a7a8e423c228873a187ee3d0524555",
+   "answer_sha256": "cbc9a54b08d73401f46ad137d34d5541c857916329933373f8c010415d123f9e",
    "inputs": {
     "identity": "platform::PPKC_WORKFLOW"
    },
@@ -788,7 +788,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "1475080cae70ae59f5282a63a2e27e3ffb821d315fd1d0a0e9f01b6e0ef434f2"
+  "sha256": "7563b0b5e6ec067dcb104d83a6a60e10db48c0c12044ff94b0865cbd78fa8583"
  },
  "measures": {
   "declaration": {
@@ -819,13 +819,13 @@
   {
    "cases_held": 26,
    "counts": true,
-   "record": "9059832f9aad38cf040fcce90d798799065e04db3e6446168b8c3469be86e969",
-   "snapshot": "dc81108139af082b8b4e284fcf428c39b796b2c60be85696947a328ea0256ced",
+   "record": "da248f6176524c99821b657bcc4e0271d6d359105d27f0ab14e6f72e9c66b046",
+   "snapshot": "c726d6974e6a01294c6f5ba651610aaa21e4ac0444f0fa405fc21eae532c953d",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "be51cd8c843483874643ee975546a3c1ffc8625e21b508f873fd16d123a8c918"
+  "sha256": "3bffb3173b7a4938a07121b44aed15a90d2d6d7f0e36df01001761f872022864"
  }
 }
