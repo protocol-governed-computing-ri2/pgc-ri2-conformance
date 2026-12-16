@@ -1,9 +1,8 @@
 [
  {
-  "name": "the clean copy seals its policy and behavior, and stops where the runtime does not yet run state steps",
+  "name": "the clean copy builds: its run cases pass through the state workflows",
   "steps": [],
-  "expect": "refused at stage 7, the run cases: the cause is construction or a check",
-  "names": "refused: the execution plan does not hold: workflow 140 step 30 has a handler that is neither a check nor a component"
+  "expect": null
  },
  {
   "name": "S3: a state step changes a record type its intent does not affect",
@@ -56,5 +55,29 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.steps: S5: a guard of web_contacts::DBWF_VIEW_CONTACT tests something other than the caller, a field of web_contacts::DPOT_CONTACT against the caller, or its state"
+ },
+ {
+  "name": "S2: a workflow step calls a record type state workflow",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "step = {\"state\": plain(f\"platform::PBSW_{call}\"),",
+    "new": "step = {\"state\": plain(f\"platform::PBSW_{call}_TYPE\" if call == \"CREATE_RECORD\" else f\"platform::PBSW_{call}\"),"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S9: a read names no visible fields",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        step[\"visible\"] = [plain(word(f)) for f in op[\"visible\"]]\n",
+    "new": ""
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
  }
 ]

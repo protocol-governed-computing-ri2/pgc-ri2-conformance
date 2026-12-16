@@ -27,9 +27,11 @@ declaration:
         - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPOT_CONTACT
+      visible: []
+      at_most: 1
   announces: [web_contacts::DBEV_PERSON_VERIFIED]
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: ac5fdbb591e46100a729b6e13af7a545d2edd4f73a4a70337e146d6e03dbbc8a}
+      - {question: O-1, digest: 5f1fea1185bdd289c76ef14b0caa03a674a1eccf4e62dbff280384c5c32b6a41}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

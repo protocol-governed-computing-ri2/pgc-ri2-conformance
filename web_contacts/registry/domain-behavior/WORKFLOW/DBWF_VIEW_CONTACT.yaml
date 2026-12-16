@@ -29,9 +29,10 @@ declaration:
       guard:
         - {caller_is: contacts administrator}
         - {field: current_email, equals: caller}
+      visible: [first_name, middle_name, last_name, current_email, registration_email, web_wallet, stage]
   announces: [web_contacts::DBEV_CONTACT_VIEWED]
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 7d4d5328cfca5bf925cb4cf431878ba5e9ba8540bb1c6a8bdee657de18d234a6}
+      - {question: O-1, digest: 9739f53d7626b988a6ff21415cc03f35b81dd1eff1f5140991cb0c185f2d6708}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

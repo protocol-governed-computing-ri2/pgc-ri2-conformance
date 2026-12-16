@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "aec2fa3a9861283260761e2704e43c568d8511b22389de7b01e2b4501ae4ded9",
+  "requests": "7e1096028e9c52a61c30b0d967069daec6e31aaa61af41511237242cb24a8ccd",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -251,7 +251,7 @@
     "current_email": "fakepeachy@gmail.com",
     "first_name": "Bachi",
     "last_name": "Peachy",
-    "web_wallet": "True"
+    "web_wallet": true
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -331,7 +331,7 @@
    "request": {
     "current_email": "centristuprising@gmail.com",
     "first_name": "Bachi",
-    "web_wallet": "True"
+    "web_wallet": true
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -365,7 +365,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -502,7 +502,7 @@
     "current_email": "liam.adams@omnibachi.org",
     "first_name": "Liam",
     "last_name": "Adams",
-    "web_wallet": "False"
+    "web_wallet": false
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -567,7 +567,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -607,7 +607,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     },
     {
@@ -659,7 +659,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -699,7 +699,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     },
     {
@@ -747,7 +747,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -773,8 +773,7 @@
      {
       "change": "updated",
       "record": {
-       "current_email": "fakepeachy+new@gmail.com",
-       "stage": "registered"
+       "current_email": "fakepeachy+new@gmail.com"
       },
       "type": "contact"
      }
@@ -795,7 +794,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -837,7 +836,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     },
     {
@@ -889,7 +888,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -931,7 +930,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -973,7 +972,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     },
     {
@@ -1010,10 +1009,7 @@
     ],
     "changes": [
      {
-      "change": "updated",
-      "record": {
-       "stage": "deleted"
-      },
+      "change": "removed",
       "type": "contact"
      }
     ],
@@ -1035,7 +1031,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -1076,7 +1072,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -1127,7 +1123,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     },
     {
@@ -1144,7 +1140,7 @@
     "current_email": "fakepeachy@gmail.com",
     "first_name": "Bachi",
     "last_name": "Peachy",
-    "web_wallet": "True"
+    "web_wallet": true
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1164,10 +1160,7 @@
     ],
     "changes": [
      {
-      "change": "updated",
-      "record": {
-       "stage": "deleted"
-      },
+      "change": "removed",
       "type": "contact"
      }
     ],
@@ -1228,7 +1221,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],
@@ -1296,7 +1289,7 @@
       "current_email": "fakepeachy@gmail.com",
       "first_name": "Bachi",
       "last_name": "Peachy",
-      "web_wallet": "True"
+      "web_wallet": true
      }
     }
    ],

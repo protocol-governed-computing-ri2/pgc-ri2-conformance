@@ -11,6 +11,7 @@ declaration:
   object: contact
   subdomain: web_contacts::DPSD_CONTACTS
   identified_by: assigned
+  key: registration_email
   fields:
     - {name: first_name, type: text, role: attribute, required: true}
     - {name: middle_name, type: text, role: attribute, required: false, erased_by: forget_contact}
@@ -44,5 +45,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: d25dec33d173195f6d6d3def7c7d7e9d6d18b9bf132a7f94f6885187637c958e}
+      - {question: C-1, digest: 24d78f598b30f106dee3ae82630efe4d01d1ceff675065d9da71af068425c4d2}
       - {question: O-1, digest: ee2b7836252b72f9cbad308f0ca782873e0d32d18d57b947cc5147a5ec5d4aa5}

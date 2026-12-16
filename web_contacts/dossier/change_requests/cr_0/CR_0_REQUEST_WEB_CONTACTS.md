@@ -269,8 +269,8 @@ AC-3:
 
    | Operation | Who | What happens | Refused when, and what the caller is told |
    | --- | --- | --- | --- |
-   | `Q4.19` View | A person, for their own contact; the administrator, for any | The service shows the contact's fields and stage, and announces `DBEV_CONTACT_VIEWED` | See Q4.24 |
-   | `Q4.20` List | The administrator | The service shows every contact at the stage the administrator gives, or every contact when they give none, and announces `DBEV_CONTACTS_LISTED` | See Q4.24 |
+   | `Q4.19` View | A person, for their own contact; the administrator, for any | The service shows the contact's names, email addresses, web wallet choice and stage. It never shows the KYC grounds or the wallet address. It announces `DBEV_CONTACT_VIEWED` | See Q4.24 |
+   | `Q4.20` List | The administrator | The service shows the contacts at the stage the administrator gives, or every contact when they give none: at most 100, in the order they registered, each with the fields a view shows. It announces `DBEV_CONTACTS_LISTED` | See Q4.24 |
    | `Q4.21` Change email | A person, for their own contact | The service replaces the current email with the new one, and keeps the registration email and the stage. It announces `DBEV_CONTACT_EMAIL_CHANGED`. The person is then known by the new address | The new address is not valid: "Please check your current email." It is already registered (Q5.1): "This email address is already registered." |
    | `Q4.22` Forget | A person, for their own contact; the administrator, for any | The service deletes the contact, so its registration email is free again. It announces `DBEV_CONTACT_FORGOTTEN` | See Q4.24 |
    | `Q4.23` Verify | Another member domain | The service answers whether a contact with this current email is registered, and nothing else. It announces `DBEV_PERSON_VERIFIED` | See Q4.24 |
@@ -429,6 +429,7 @@ WF-2:
     outcomes: [contact viewed, refused]
     finds:
       contact: {missing: refused}
+    visible: [first name, middle name, last name, current email, registration email, web wallet, stage]
     authorization:
       actors: [person, contacts administrator]
       when: "actor.name != ''"
@@ -478,6 +479,8 @@ WF-3:
       same_when: exactly
       states: [registered]
       when_none_given: lists every record
+    visible: [first name, middle name, last name, current email, registration email, web wallet, stage]
+    at_most: 100
     authorization:
       actors: [contacts administrator]
       when: "actor.name == 'contacts administrator'"
@@ -652,6 +655,8 @@ WF-6:
       states: [registered]
       when_none_given: lists nothing
     returns: whether a registered contact has this current email, and nothing else
+    visible: []
+    at_most: 1
     authorization:
       actors: [member domain]
       when: "actor.name == 'member domain'"
