@@ -93,15 +93,15 @@ DN-2:
     statement: >-
       Following is summary level requirements. As a first time (new) user registration, the
       following information is provided by the user: first_name, mandatory text string,
-      alpha-numeric OK; middle_name, optional text string, default ""; last_name, optional text
-      string, default ""; current_email, mandatory, the email from which the user is making the
+      alpha-numeric OK; middle_name, optional text string, default “”; last_name, optional text
+      string, default “”; current_email, mandatory, the email from which the user is making the
       request; web_wallet, optional, Yes/No, default No. The system adds one additional field:
       registration_email, the same as the current email, and then it becomes immutable. The system
       takes the following actions. There are three scenarios. Check if the current user is already
       in the contact database. If the contact exists, then reject the duplicate registration and
       send a link to log in as a registered user. If the user is new and did not want a web_wallet,
       then there is no need to verify the user (i.e. the KYC process). Simply save their data and
-      send a web_mail notification "thank you for registering". If the user requested a web_wallet,
+      send a web_mail notification “thank you for registering”. If the user requested a web_wallet,
       then the user needs to be KYC accepted to create a web_wallet. The contacts are saved as a
       database of all contacts for people to inspect, with the registration email as its unique and
       immutable key. Unless a person is in the contacts database, no other web_* domain serves them.
@@ -240,7 +240,7 @@ AC-3:
    | `Q4.4` Middle name | No | The service keeps "" | As for the first name |
    | `Q4.5` Last name | No | The service keeps "" | As for the first name |
    | `Q4.6` Current email | Yes | Refused, with status S1 | It has one `@` with text before it, and after it a domain that holds a dot with text on both sides. It has no space inside it |
-   | `Q4.7` Web wallet | No | The service keeps No | Yes or No |
+   | `Q4.7` Web wallet | No | The service keeps No | Always: the page offers only Yes and No |
 
 3. `Q4.8` The service keeps each name as typed, and writes each email address in lower case. It
    ignores the spaces at either end, and letter case, when it compares entries. An entry of spaces
@@ -258,7 +258,7 @@ AC-3:
    | --- | --- | --- |
    | `Q4.12` S0 | The service cannot tell who is asking | "Registration is not available." |
    | `Q4.13` S1 | The first name or the current email is missing | "Please enter your first name and current email." |
-   | `Q4.14` S2 | A field is not valid | "Please check your name.", "Please check your current email." or "Please check your web wallet choice." |
+   | `Q4.14` S2 | A field is not valid | "Please check your name." or "Please check your current email." |
    | `Q4.15` S3 | The email address is already registered | "This email address is already registered. Please log in." |
    | `Q4.16` S4 | Registration succeeds, and the person wants no wallet | "Thank you for registering." |
    | `Q4.28` S5 | Registration succeeds, and the person wants a wallet | "Thank you for registering. We will send another email after a wallet is set up." |
@@ -321,10 +321,10 @@ WF-1:
         required: true
         means: the email address the person registers from
       web wallet:
-        type: text
+        type: yes_no
         required: false
-        when_empty: "No"
-        means: Yes when the person wants a wallet
+        when_empty: false
+        means: true when the person wants a wallet
     outcomes: [contact registered, "refused, email already registered", refused]
     refuses:
       refused, email already registered: current email
@@ -348,7 +348,7 @@ WF-1:
         refused, email already registered: This email address is already registered. Please log in.
       adds:
         contact registered:
-          when: "web_wallet == 'Yes'"
+          when: "web_wallet == true"
           words: We will send another email after a wallet is set up.
     interface:
       through: a web page
@@ -362,7 +362,7 @@ WF-1:
     statuses:
       S0: the authorization
       S1: RU-1
-      S2: [RU-2, RU-3, RU-4]
+      S2: [RU-2, RU-3]
       S3: refused, email already registered
       S4: contact registered
       S5: contact registered, with web wallet Yes
@@ -408,18 +408,6 @@ RU-3:
     refuses_with: Please check your current email.
     reason: one @, some text before it, and a domain with a dot after it (status S2)
 
-RU-4:
-  kind: rule
-  title: "The web wallet choice is Yes or No"
-  from: [Q4.7, Q4.14]
-  feeds: [O-2]
-  label: decision
-  since: CR_0
-  value:
-    applies_to: register contact
-    holds: "web_wallet == 'Yes' || web_wallet == 'No'"
-    refuses_with: Please check your web wallet choice.
-    reason: the choice is Yes or No (status S2)
 
 WF-2:
   kind: workflow
@@ -814,7 +802,7 @@ RC-1:
       last name: {type: text, role: attribute, required: false}
       current email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered.}
       registration email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered.}
-      web wallet: {type: text, role: attribute, required: true}
+      web wallet: {type: yes_no, role: attribute, required: true}
       KYC grounds: {type: text, role: attribute, required: false}
       wallet address: {type: text, role: attribute, required: false}
       stage: {type: text, role: lifecycle, required: true}
@@ -981,7 +969,7 @@ TM-7:
   feeds: [T-1]
   label: decision
   since: CR_0
-  value: {term: web wallet, means: "Yes when the person wants a wallet, otherwise No"}
+  value: {term: web wallet, means: "Yes when the person wants a wallet, otherwise No. The service keeps it as a yes or no value"}
 
 TM-8:
   kind: term
@@ -1219,7 +1207,7 @@ person.
 | `Q10.7` No contacts | Isha registers: a first name of spaces only, `isha.adams@omnibachi.org` | Refused; S1 | This change |
 | `Q10.8` No contacts | Isha registers: Isha, Adams, `isha.adams@omnibachi` | Refused; S2, "Please check your current email." | This change |
 | `Q10.9` No contacts | Liam registers: `L<iam>`, Adams, `liam.adams@omnibachi.org` | Refused; S2, "Please check your name." | This change |
-| `Q10.10` No contacts | Liam registers: Liam, Adams, `liam.adams@omnibachi.org`, web wallet Maybe | Refused; S2, "Please check your web wallet choice." | This change |
+| `Q10.10` No contacts | Liam registers: Liam, Adams, `liam.adams@omnibachi.org`, web wallet No | Saved at registered; S4 | This change |
 | `Q10.11` No contacts | A caller the platform cannot name registers Liam | Refused; S0 | This change |
 | `Q10.12` Bachi Peachy registered | Bachi Peachy views her contact | Shown | This change |
 | `Q10.13` Bachi Peachy and Gomer registered | Bachi Peachy views Gomer's contact | Refused: "Not authorized." | This change |
@@ -1251,7 +1239,7 @@ RN-1:
     when: register contact
     caller: person
     given: no contacts
-    request: {first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: "Yes"}
+    request: {first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: true}
     then: contact registered
     shows: {message: Thank you for registering. We will send another email after a wallet is set up.}
     keeps: a contact at registered, with web wallet Yes and registration email fakepeachy@gmail.com, and a trail entry
@@ -1285,7 +1273,7 @@ RN-3:
     when: register contact
     caller: person
     given: no contacts
-    request: {first name: Bachi, current email: centristuprising@gmail.com, web wallet: "Yes"}
+    request: {first name: Bachi, current email: centristuprising@gmail.com, web wallet: true}
     then: contact registered
     shows: {message: Thank you for registering. We will send another email after a wallet is set up.}
     keeps: a contact at registered, with no middle or last name, and a trail entry
@@ -1362,20 +1350,20 @@ RN-7:
 
 RN-8:
   kind: case
-  title: "The web wallet choice is Yes or No"
+  title: "A person who wants no wallet registers"
   from: [Q10.10]
   feeds: [O-5]
   label: decision
   since: CR_0
   value:
     when: register contact
-    caller: liam.adams@omnibachi.org
+    caller: person
     given: no contacts
-    request: {first name: Liam, last name: Adams, current email: liam.adams@omnibachi.org, web wallet: Maybe}
-    then: refused
-    shows: {message: Please check your web wallet choice.}
-    keeps: only a trail entry
-    because: Maybe is neither Yes nor No
+    request: {first name: Liam, last name: Adams, current email: liam.adams@omnibachi.org, web wallet: false}
+    then: contact registered
+    shows: {message: Thank you for registering.}
+    keeps: a contact at registered, with web wallet No, and a trail entry
+    because: a person who chooses No gets one sentence
 
 RN-9:
   kind: case
@@ -1619,7 +1607,7 @@ RN-22:
     caller: person
     after: [RN-1, RN-20]
     given: the contact of RN-1, forgotten as in RN-20
-    request: {first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: "Yes"}
+    request: {first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: true}
     then: contact registered
     shows: {message: Thank you for registering. We will send another email after a wallet is set up.}
     keeps: a new contact at registered, with a new contact id

@@ -18,7 +18,7 @@ name: web_contacts
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: Following is summary level requirements. As a first time (new) user registration, the following information is provided by the user: first_name, mandatory text string, alpha-numeric OK; middle_name, optional text string, default ""; last_name, optional text string, default ""; current_email, mandatory, the email from which the user is making the request; web_wallet, optional, Yes/No, default No. The system adds one additional field: registration_email, the same as the current email, and then it becomes immutable. The system takes the following actions. There are three scenarios. Check if the current user is already in the contact database. If the contact exists, then reject the duplicate registration and send a link to log in as a registered user. If the user is new and did not want a web_wallet, then there is no need to verify the user (i.e. the KYC process). Simply save their data and send a web_mail notification "thank you for registering". If the user requested a web_wallet, then the user needs to be KYC accepted to create a web_wallet. The contacts are saved as a database of all contacts for people to inspect, with the registration email as its unique and immutable key. Unless a person is in the contacts database, no other web_* domain serves them.
+statement: Following is summary level requirements. As a first time (new) user registration, the following information is provided by the user: first_name, mandatory text string, alpha-numeric OK; middle_name, optional text string, default “”; last_name, optional text string, default “”; current_email, mandatory, the email from which the user is making the request; web_wallet, optional, Yes/No, default No. The system adds one additional field: registration_email, the same as the current email, and then it becomes immutable. The system takes the following actions. There are three scenarios. Check if the current user is already in the contact database. If the contact exists, then reject the duplicate registration and send a link to log in as a registered user. If the user is new and did not want a web_wallet, then there is no need to verify the user (i.e. the KYC process). Simply save their data and send a web_mail notification “thank you for registering”. If the user requested a web_wallet, then the user needs to be KYC accepted to create a web_wallet. The contacts are saved as a database of all contacts for people to inspect, with the registration email as its unique and immutable key. Unless a person is in the contacts database, no other web_* domain serves them.
 leaves_out:
   - Sending the thank-you, which slice 2's web_mail does.
   - KYC review, which slice 2 adds.
@@ -134,7 +134,6 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
     - Please enter your first name and current email.
     - Please check your name.
     - Please check your current email.
-    - Please check your web wallet choice.
     - Registration is not available.
     - Thank you for registering.
     - This email address is already registered. Please log in.
@@ -313,7 +312,7 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     refused, email already registered: This email address is already registered. Please log in.
   adds:
     contact registered:
-      when: web_wallet == 'Yes'
+      when: web_wallet == true
       words: We will send another email after a wallet is set up.
 - operation: view contact
   public_name: contacts.view
@@ -393,10 +392,10 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       required: true
       means: the email address the person registers from
     web wallet:
-      type: text
+      type: yes_no
       required: false
-      when_empty: No
-      means: Yes when the person wants a wallet
+      when_empty: false
+      means: true when the person wants a wallet
   outcomes:
     - contact registered
     - refused, email already registered
@@ -541,10 +540,6 @@ fields: `applies_to`, `holds` in CEL, `refuses_with`, `reason`
   holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
   refuses_with: Please check your current email.
   reason: one @, some text before it, and a domain with a dot after it (status S2)
-- applies_to: register contact
-  holds: web_wallet == 'Yes' || web_wallet == 'No'
-  refuses_with: Please check your web wallet choice.
-  reason: the choice is Yes or No (status S2)
 - applies_to: change contact email
   holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
   refuses_with: Please check your current email.
@@ -599,7 +594,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     first name: Bachi
     last name: Peachy
     current email: fakepeachy@gmail.com
-    web wallet: Yes
+    web wallet: true
   then: contact registered
   shows:
     message: Thank you for registering. We will send another email after a wallet is set up.
@@ -623,7 +618,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   request:
     first name: Bachi
     current email: centristuprising@gmail.com
-    web wallet: Yes
+    web wallet: true
   then: contact registered
   shows:
     message: Thank you for registering. We will send another email after a wallet is set up.
@@ -676,18 +671,18 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   keeps: only a trail entry
   because: the first name holds < and >
 - when: register contact
-  caller: liam.adams@omnibachi.org
+  caller: person
   given: no contacts
   request:
     first name: Liam
     last name: Adams
     current email: liam.adams@omnibachi.org
-    web wallet: Maybe
-  then: refused
+    web wallet: false
+  then: contact registered
   shows:
-    message: Please check your web wallet choice.
-  keeps: only a trail entry
-  because: Maybe is neither Yes nor No
+    message: Thank you for registering.
+  keeps: a contact at registered, with web wallet No, and a trail entry
+  because: a person who chooses No gets one sentence
 - when: register contact
   caller: ""
   given: no contacts
@@ -825,7 +820,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     first name: Bachi
     last name: Peachy
     current email: fakepeachy@gmail.com
-    web wallet: Yes
+    web wallet: true
   then: contact registered
   shows:
     message: Thank you for registering. We will send another email after a wallet is set up.
@@ -935,7 +930,7 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       unique_within: the service
       refuses_with: This email address is already registered.
     web wallet:
-      type: text
+      type: yes_no
       role: attribute
       required: true
     KYC grounds:
@@ -1031,7 +1026,7 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
 - term: registration email
   means: The email address the person registered with, in lower case: the contact's key. It never changes
 - term: web wallet
-  means: Yes when the person wants a wallet, otherwise No
+  means: Yes when the person wants a wallet, otherwise No. The service keeps it as a yes or no value
 - term: stage
   means: Where a contact stands: registered or deleted
 - term: forget

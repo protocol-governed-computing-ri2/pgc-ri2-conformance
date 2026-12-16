@@ -1,0 +1,60 @@
+[
+ {
+  "name": "the clean copy seals its policy and behavior, and stops where the runtime does not yet run state steps",
+  "steps": [],
+  "expect": "refused at stage 7, the run cases: the cause is construction or a check",
+  "names": "refused: the execution plan does not hold: workflow 140 step 30 has a handler that is neither a check nor a component"
+ },
+ {
+  "name": "S3: a state step changes a record type its intent does not affect",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        intent[\"affects\"] = affects\n",
+    "new": "        intent[\"affects\"] = [x for x in affects if op[\"does\"] != \"create\"]\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S3: web_contacts::DBWF_REGISTER_CONTACT calls platform::PBSW_CREATE_RECORD on web_contacts::DPOT_CONTACT, which its intent does not affect"
+ },
+ {
+  "name": "S8: a state step's verb does not take the transition its intent declares",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"change\": \"UPDATE_RECORD\"}",
+    "new": "\"change\": \"CREATE_RECORD\"}"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S8: web_contacts::DBWF_CHANGE_CONTACT_EMAIL calls platform::PBSW_CREATE_RECORD, whose verb does not take the transition its intent declares on web_contacts::DPOT_CONTACT"
+ },
+ {
+  "name": "S4: a state step erases a field its intent does not erase",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "for f in affect.get(\"erases\") or []] if call == \"UPDATE_RECORD\" else []",
+    "new": "for f in affect.get(\"erases\") or [\"first name\"]] if call == \"UPDATE_RECORD\" else []"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S4: web_contacts::DBWF_CHANGE_CONTACT_EMAIL erases a field of web_contacts::DPOT_CONTACT that its intent does not erase"
+ },
+ {
+  "name": "S5: a guard names a field and compares it with nothing",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "alternatives.append({\"field\": plain(m.group(1)), \"equals\": \"caller\"})",
+    "new": "alternatives.append({\"field\": plain(m.group(1))})"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S5: a guard of web_contacts::DBWF_VIEW_CONTACT tests something other than the caller, a field of web_contacts::DPOT_CONTACT against the caller, or its state"
+ }
+]
