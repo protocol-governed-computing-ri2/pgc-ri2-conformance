@@ -484,6 +484,16 @@
           "contact": 1
         }
       }
+    },
+    {
+      "case": "SW-12",
+      "about": "TEST_CR_1's release migrates every existing contact, and a record type the snapshot no longer seals retires",
+      "proved_by": "conform.sh's release test: release 1 refuses the filled store, readiness calls UPDATE_RECORD_TYPE, every contact gains the phone field, release 1 serves the store and release 0 refuses it. Retirement: pgc-ri2-execution runtime test a_release_creates_updates_and_retires_record_types"
+    },
+    {
+      "case": "SW-13",
+      "about": "Construction refuses each planted defect of sweep 1's checks",
+      "proved_by": "BUILD_DEFECTS.json: S2, S3, S4, S5, S8 and S9, each refused at the behavior seal"
     }
   ]
 }

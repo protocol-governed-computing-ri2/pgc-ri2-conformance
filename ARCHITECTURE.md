@@ -23,5 +23,13 @@ on running domains and their data.
   `contacts.verify`, whether a caller is registered, and serves only a registered person.
 - **Records change only through the eight state workflows** (design 3b, D104). A member domain
   holds no storage code.
-- **The suite is the regression.** It builds every member from a clean slate, runs every case, and
-  reports each count.
+- **The suite is the regression.** `conform.sh` builds every member from what people write, runs
+  every case, and reports each count and the four measures: law coverage, defect detection,
+  mutation detection and unplanned escapes.
+- **A test change request stays out of the domain's history.** The release test copies the domain
+  into a scratch folder, adds the test change request from `verification/release_tests/`, and builds
+  it as the next release. It then fills the store on the release before, runs readiness, and checks
+  that every record migrated.
+- **Each guarantee of a state workflow has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
+  SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the
+  named test or planted defect instead.

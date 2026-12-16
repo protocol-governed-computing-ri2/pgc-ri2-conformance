@@ -1,0 +1,162 @@
+#!/usr/bin/env bash
+# Build RI-2 from what people write, and run every conformance case.
+#
+#   bash pgc-ri2-conformance/conform.sh           build into a scratch folder; the workspace stays as it is
+#   bash pgc-ri2-conformance/conform.sh --clean   move the workspace's snapshots/, evidence/ and data/ aside,
+#                                                 then build them fresh in the workspace
+#
+# The script builds and tests the three machine workspaces, seals both platforms' genesis, and builds
+# web_contacts with one command (pgc-ri2-transformation/tools/build.py). The build regenerates every
+# generated file in place, seals each proposal, and runs the run cases. The script then runs the
+# checks the build leaves out: the change request checks, the planted build defects, the state cases
+# (SW), the scenario, and the release test. The release test builds a copy of web_contacts, applies
+# the suite's test change request `TEST_CR_1` as release 1, and migrates a filled store to it.
+#
+# - The default mode writes snapshots, records and data to a scratch folder.
+# - --clean moves the workspace's snapshots/, evidence/ and data/ into the scratch folder, and builds
+#   them fresh in the workspace. The scenario's records stay in data/web_contacts/ for people to
+#   read, with contacts.json, the contacts view.
+#
+# In both modes every regenerated file must equal its committed bytes. After a change to a ledger or
+# a tool, the first run reports the files that differ. Commit them, and the next run passes.
+#
+# The script reports the four measures: law coverage, defect detection, mutation detection and
+# unplanned escapes. A check passes when its command exits 0 and prints the line the check expects. A
+# failed check prints its command, what it wanted and its output. The scratch folder keeps
+# checks.log, one line per check, and out/, each check's output. The script exits 1 when any check fails.
+set -u
+
+usage() { echo "usage: conform.sh [--clean]"; exit 2; }
+MODE=scratch
+case "${1:-}" in
+  "") ;;
+  --clean) MODE=clean ;;
+  *) usage ;;
+esac
+[ $# -le 1 ] || usage
+
+W=$(cd "$(dirname "$0")/.." && pwd)
+C=$W/pgc-ri2-conformance
+T=$W/pgc-ri2-transformation/tools
+X=$W/pgc-ri2-execution/target/release
+PL=$W/pgc-ri2-platforms/platforms/local_unsigned
+D=$C/web_contacts
+FUEL=1000000
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/conform.XXXXXX")
+mkdir -p "$TMP/out"
+LOG=$TMP/checks.log
+PASS=0
+FAIL=0
+FAILED=()
+START=$SECONDS
+LAST=$SECONDS
+. "$HOME/.cargo/env"
+
+check() {
+  local name=$1 want=$2
+  shift 2
+  local out code n
+  out=$("$@" 2>&1)
+  code=$?
+  n=$((PASS + FAIL + 1))
+  printf '%s\n' "$out" > "$TMP/out/$n.txt"
+  if [ $code -eq 0 ] && printf '%s\n' "$out" | grep -Eq -- "$want"; then
+    PASS=$((PASS + 1))
+    printf 'ok    %4ds  %s\n' $((SECONDS - LAST)) "$name" | tee -a "$LOG"
+  else
+    FAIL=$((FAIL + 1))
+    FAILED+=("$name")
+    {
+      printf 'FAIL  %4ds  %s\n' $((SECONDS - LAST)) "$name"
+      printf '      exit %s, and wanted a line matching: %s\n' "$code" "$want"
+      printf '      command: %s\n' "$(printf '%s ' "$@" | cut -c1-600)"
+      printf '%s\n' "$out" | tail -40 | sed 's/^/      | /'
+    } | tee -a "$LOG"
+  fi
+  LAST=$SECONDS
+}
+
+section() { printf '\n== %s\n' "$1"; }
+
+if [ $MODE = clean ]; then
+  mkdir -p "$TMP/retired"
+  for d in snapshots evidence data; do
+    if [ -e "$W/$d" ]; then mv "$W/$d" "$TMP/retired/"; fi
+  done
+  INTO=$W
+else
+  INTO=$TMP/into
+fi
+
+section "the machines"
+for r in pgc-ri2-snapshot pgc-ri2-construction pgc-ri2-execution; do
+  check "$r builds, and its tests pass" "test result: ok" bash -c "cd $W/$r && cargo build --release -q && cargo test --release -q"
+done
+
+section "the platforms"
+check "local_unsigned's genesis seals" "^genesis [0-9a-f]{64}" python3 -I "$T/build.py" platform "$PL" --workspace "$W" --into "$INTO"
+check "signed_federated's genesis seals" "^genesis [0-9a-f]{64}" python3 -I "$T/build.py" platform "$W/pgc-ri2-platforms/platforms/signed_federated" --workspace "$W" --into "$TMP/signed"
+for p in local_unsigned signed_federated; do
+  P=$(printf '%s' $p | tr a-z A-Z)
+  check "$p's genesis proposal checks clean" " 0 refused" bash -c "cd $W/pgc-ri2-platforms/platforms/$p && python3 -I $T/lanes/check_lanes.py construction_proposals/GENESIS_$P.yaml"
+done
+
+section "web_contacts"
+CR=$D/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md
+check "CR_0's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR" --check
+check "CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR" "$W" "$TMP/carry"
+check "the domain builds: its run cases pass, and its derivation matches" "web_contacts is complete" \
+  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases"
+check "construction refuses each planted build defect" "cases, 0 failed" \
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $D $PL $W $D/verification/defects/BUILD_DEFECTS.json"
+SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
+check "the state cases pass (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
+check "the scenario runs every operation" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
+
+section "the release test: TEST_CR_1 on a copy of web_contacts"
+RT=$TMP/release_test
+mkdir -p "$RT"
+cp -R "$D" "$RT/"
+rm -rf "$RT/web_contacts/verification/release_tests"
+mkdir -p "$RT/web_contacts/dossier/change_requests/cr_1"
+cp "$D/verification/release_tests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md" "$RT/web_contacts/dossier/change_requests/cr_1/"
+check "release 0 of the copy packages" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$RT/web_contacts" --platform "$PL" --workspace "$W" --into "$RT/into" --package "$RT/releases"
+R0=$RT/releases/$(ls "$RT/releases" | head -1)
+HEAD=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$R0/release.json" 2>/dev/null)
+check "TEST_CR_1 projects onto release 0, and changes C-1" "changes C-1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$RT/web_contacts/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md" "$W/pgc-ri2-transformation" --baseline "$HEAD"
+check "TEST_CR_1 builds release 1 on release 0, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$RT/web_contacts" --platform "$PL" --workspace "$W" --into "$RT/into" --package "$RT/releases" \
+  --change "$RT/web_contacts/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$R0"
+RS=$RT/into/snapshots/local_unsigned.0/web_contacts/releases
+R1S=""
+for l in binding behavior policy; do if [ -d "$RS/1/$l" ]; then R1S=$RS/1/$l; break; fi; done
+VERIFY=(contacts.verify --caller "member domain" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL current_email=liam@omnibachi.org)
+check "the scenario fills release 0's store" "every operation exercised" "$X/run-scenario" "$RS/0/behavior" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL
+check "release 1 refuses the store until readiness migrates it" "runs UPDATE_RECORD_TYPE first" "$X/run" "$R1S" "${VERIFY[@]}"
+check "readiness at release 1 calls UPDATE_RECORD_TYPE on the contact (SW-12)" "PBSW_UPDATE_RECORD_TYPE web_contacts contact: updated" "$X/ready" "$R1S" --data "$RT/data"
+check "every contact holds the new phone field, and the type is at revision 2" "^migrated 5 of 5, type revision 2$" \
+  python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); r=d["records"]["contact"]; n=sum(1 for v in r.values() if v.get("phone")==""); print("migrated %d of %d, type revision %d" % (n, len(r), d["types"]["contact"]["revision"]))' "$RT/data/web_contacts/records.json"
+check "release 1 serves the migrated store" "person_verified" "$X/run" "$R1S" "${VERIFY[@]}"
+check "release 0 refuses the migrated store" "runs UPDATE_RECORD_TYPE first" "$X/run" "$RS/0/behavior" "${VERIFY[@]}"
+
+section "what people write"
+check "every regenerated file equals its committed bytes" "^unchanged$" bash -c \
+  "s=\$(git -C $C status --porcelain; git -C $W/pgc-ri2-platforms status --porcelain); if [ -z \"\$s\" ]; then echo unchanged; else echo \"\$s\"; exit 1; fi"
+
+section "the measures"
+check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
+  python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
+  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" --defects "$D/verification/defects/BUILD_DEFECTS.json"
+sed 's/^/      /' "$TMP/out/$((PASS + FAIL)).txt"
+
+printf '\n%s checks: %s passed, %s failed, in %ss. Scratch folder: %s\n' $((PASS + FAIL)) $PASS $FAIL $((SECONDS - START)) "$TMP"
+if [ $MODE = clean ]; then
+  printf 'The earlier snapshots/, evidence/ and data/ are in %s/retired. The scenario'"'"'s records are in %s/data/web_contacts.\n' "$TMP" "$W"
+fi
+if [ $FAIL -gt 0 ]; then
+  printf 'failed:\n'
+  printf '  %s\n' "${FAILED[@]}"
+  exit 1
+fi

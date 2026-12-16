@@ -8,6 +8,7 @@ planted defect must be refused.
 
 | Folder | Holds | Who writes it |
 |---|---|---|
+| `conform.sh` | The regression: builds RI-2 from what people write, and runs every case | People |
 | `cast/` | `CAST.json`: the six people that every case and scenario draws on | People |
 | `web_contacts/` | The contacts domain: the single source of people for every other member | Its owner, through a worker |
 
@@ -19,7 +20,20 @@ Each domain folder has the five folders that every RI-2 domain has:
 | `registry/` | The lane artifacts | The lane generators |
 | `implementation/` | Component source, when the domain needs a component | Developers |
 | `construction_proposals/` | What construction admits and seals | `tools/proposal/registry_to_proposal.py` |
-| `verification/` | The case requests, the run cases and the planted defects | The generators, and people for the defects |
+| `verification/` | The case requests and run cases; the scenario; the state cases (SW); the planted defects; and `release_tests/`, the test change requests the release test applies | The generators, and people for the rest |
+
+## Run the suite
+
+From the workspace root:
+
+```sh
+bash pgc-ri2-conformance/conform.sh           # build into a scratch folder; the workspace stays as it is
+bash pgc-ri2-conformance/conform.sh --clean   # build snapshots/, evidence/ and data/ fresh in the workspace
+```
+
+The script prints one line per check, the four measures, and a summary. It exits 1 when any check
+fails. Every regenerated file must equal its committed bytes, so after a change to a ledger or a
+tool the first run names the files that differ. Commit them, and the next run passes.
 
 ## Check a change request
 
