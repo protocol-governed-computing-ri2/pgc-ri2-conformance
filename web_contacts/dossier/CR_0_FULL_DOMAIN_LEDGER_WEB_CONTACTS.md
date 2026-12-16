@@ -1,0 +1,1019 @@
+# CR_0_FULL_DOMAIN_LEDGER_WEB_CONTACTS
+
+identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 0
+
+## P. Problem
+
+### Front office: the end user's view
+
+### P-1 · domain · Is this a new domain or a change to an existing one, and what is it called?
+`value` · seeds the domain profile · traces `6c` §10, DP-6
+fields: `change`, either `new` or `existing`; `name`, suggested for a new domain
+```yaml
+change: new
+name: web_contacts
+```
+
+### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
+`value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
+fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
+```yaml
+statement: Following is summary level requirements. As a first time (new) user registration, the following information is provided by the user: first_name, mandatory text string, alpha-numeric OK; middle_name, optional text string, default ""; last_name, optional text string, default ""; current_email, mandatory, the email from which the user is making the request; web_wallet, optional, Yes/No, default No. The system adds one additional field: registration_email, the same as the current email, and then it becomes immutable. The system takes the following actions. There are three scenarios. Check if the current user is already in the contact database. If the contact exists, then reject the duplicate registration and send a link to log in as a registered user. If the user is new and did not want a web_wallet, then there is no need to verify the user (i.e. the KYC process). Simply save their data and send a web_mail notification "thank you for registering". If the user requested a web_wallet, then the user needs to be KYC accepted to create a web_wallet.
+leaves_out:
+  - Sending the thank-you, which slice 2's web_mail does.
+  - KYC review, which slice 2 adds.
+  - Login and its link, which slice 2 adds.
+  - Opening a wallet, which slice 2's web_wallet does.
+  - Real sign-in security.
+clarified:
+  - asked: May the worker add a one-paragraph summary of the requirements?
+    answered_in:
+      - Q2.16
+  - asked: Who does the domain serve, and why does it matter?
+    answered_in:
+      - Q2.17
+  - asked: What may a person do, and never do? Does anyone else take part?
+    answered_in:
+      - Q3.1
+      - Q3.2
+  - asked: How does the service know who asks?
+    answered_in:
+      - Q3.3
+  - asked: Do web_mail or the KYC reviewer call web_contacts?
+    answered_in:
+      - Q3.4
+  - asked: Which fields does registration take, and when is each valid? What does alpha-numeric OK allow?
+    answered_in:
+      - Q4.2
+      - Q4.3
+      - Q4.4
+      - Q4.5
+      - Q4.6
+      - Q4.7
+      - Q4.8
+  - asked: Which statuses can registration end in, and which comes first?
+    answered_in:
+      - Q4.11
+      - Q4.12
+      - Q4.13
+      - Q4.14
+      - Q4.15
+      - Q4.16
+  - asked: A refusal announces no event. How does a duplicate get its login link?
+    answered_in:
+      - Q4.17
+  - asked: Which upkeep operations exist, and may any other field change?
+    answered_in:
+      - Q4.18
+      - Q4.19
+      - Q4.20
+      - Q4.21
+      - Q4.22
+      - Q4.23
+      - Q4.24
+      - Q4.25
+  - asked: When are two registrations the same person, and what of the same request twice?
+    answered_in:
+      - Q5.1
+      - Q5.2
+      - Q5.3
+      - Q5.4
+  - asked: Which fields does the contact hold, now and for every later slice?
+    answered_in:
+      - Q6.1
+      - Q6.2
+      - Q6.3
+      - Q6.4
+      - Q6.5
+      - Q6.6
+      - Q6.7
+      - Q6.8
+      - Q6.9
+      - Q6.10
+  - asked: How does web_wallet know a person without knowing who they are?
+    answered_in:
+      - Q6.11
+  - asked: What stays private, and what does the activity trail hold?
+    answered_in:
+      - Q6.12
+      - Q6.13
+      - Q6.14
+      - Q6.15
+  - asked: Which events does the domain announce, and who picks them up?
+    answered_in:
+      - Q7.1
+      - Q7.2
+      - Q7.3
+      - Q7.4
+      - Q7.5
+      - Q7.6
+```
+
+### P-3 · interface · How does the end user interact with the domain?
+`many` · seeds `DBTI`, `DBTE` · traces `6c` §5 (its boundary exposure), `5a`
+fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
+```yaml
+- through: a web page
+  enters:
+    contact: a first name, a middle name, a last name, a current email, and the web wallet choice
+  sees: one status
+  updates: registers a contact
+  messages:
+    - Please enter your first name and current email.
+    - Please check your name.
+    - Please check your current email.
+    - Please check your web wallet choice.
+    - Registration is not available.
+    - Thank you for registering.
+    - This email address is already registered. Please log in.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: the contact's names, email addresses, web wallet choice and stage
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    stage: a stage, or nothing for every contact
+  sees: the contacts, each with its id, names, email addresses, web wallet choice and stage
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    current email: the new current email address
+  sees: one status
+  updates: the current email
+  messages:
+    - Please check your current email.
+    - Not authorized.
+    - This email address is already registered.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: one status
+  updates: erases the person's details
+  messages:
+    - Not authorized.
+    - Your details are erased.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: one status
+  updates: removes the contact
+  messages:
+    - Not authorized.
+    - Forget the contact before removing it.
+```
+
+### Back office: the support staff's view
+
+### P-4 · platform_support · What do support staff need from the platform to run the domain?
+`many` · seeds requests to the platform lanes · traces `3e`, `industry`
+fields: `need`, such as a console log for troubleshooting; `for`; `kept`
+```yaml
+- need: the platform's debug log: a line with a timestamp when each run starts, naming the public operation, and one when it ends, with its outcome and result class. The log holds no inputs, results or personal details, and web_contacts writes nothing of its own to it
+  for: troubleshooting
+  kept: as long as the platform's debug log keeps it
+```
+
+### P-5 · application_support · What does the domain keep or do for support staff that the end user never sees?
+`many` · seeds `DBCS` · traces `6c` §5 (its stores), §6
+fields: `need`, `keeps`, `reviewed_by`, `removed_by`
+```yaml
+- need: the activity trail
+  keeps: every request, answered or refused, with no personal details
+  reviewed_by: the contacts administrator
+  removed_by: nobody; the trail keeps every entry
+```
+
+## B. Boundary
+
+### B-1 · owner · Who decides this ledger?
+`value` · seeds the domain profile · traces `6c` §3
+fields: `owner`
+```yaml
+owner: the web_contacts domain owner
+```
+
+### B-2 · authority_claim · Is the domain an authority, or a concern of one?
+`one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
+answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
+```yaml
+concern:
+  of: platform::PPAU_DOMAINS
+```
+
+### B-3 · depends_on · Which other domains does it read, through what they declare?
+`many` · seeds the domain profile · traces `6c` §7, DP-8
+fields: `domain`, `surface`
+```yaml
+[]
+```
+
+### B-4 · actor · Who may call the domain, and how does the platform identify them?
+`many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
+fields: `actor`, `identified_by`
+```yaml
+- actor: person
+  identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
+- actor: contacts administrator
+  identified_by: the name contacts administrator, which the service takes on trust. The service reads that authorization and never grants it.
+```
+
+### B-5 · authorization · Which actors may call each operation, and when?
+`many` · seeds `DBAC`, `DBTI` · traces `2e`, `6c` §5
+fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+```yaml
+- operation: register contact
+  actors:
+    - person
+  when: actor.name != ''
+  refuses_with: Registration is not available.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: anyone may register. The platform names every caller, so the condition refuses only a request that comes with no name (status S0)
+- operation: view contact
+  actors:
+    - person
+    - contacts administrator
+  when: actor.name != ''
+  guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads the contact
+  reason: a person sees only their own contact; the administrator sees any
+- operation: list contacts
+  actors:
+    - contacts administrator
+  when: actor.name == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads any contact
+  reason: only the administrator sees every contact
+- operation: change contact email
+  actors:
+    - person
+  when: actor.name != ''
+  guard: contact.current_email == actor.name
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the person changes their own current email
+- operation: forget contact
+  actors:
+    - person
+  when: actor.name != ''
+  guard: contact.current_email == actor.name
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the person asks to be forgotten
+- operation: remove contact
+  actors:
+    - contacts administrator
+  when: actor.name == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the administrator removes a contact, and only once the person is forgotten
+```
+
+### B-6 · public_operation · Which operations are offered from outside?
+`many` · seeds `DBTI`, `DBTE` · traces `6c` §5 (its boundary exposure), `5a`
+fields: `operation`, `public_name`, `result_classes`, each outcome with its result class; `says`, for an outcome a rule or the authorization does not refuse, the sentence a person sees (P-3)
+```yaml
+- operation: register contact
+  public_name: contacts.register
+  result_classes:
+    contact registered: accepted
+    refused, email already registered: refused
+    refused: refused
+  says:
+    contact registered: Thank you for registering.
+    refused, email already registered: This email address is already registered. Please log in.
+- operation: view contact
+  public_name: contacts.view
+  result_classes:
+    contact viewed: accepted
+    refused: refused
+- operation: list contacts
+  public_name: contacts.list
+  result_classes:
+    contacts listed: accepted
+    refused: refused
+- operation: change contact email
+  public_name: contacts.change_email
+  result_classes:
+    contact email changed: accepted
+    refused, email already registered: refused
+    refused: refused
+  says:
+    refused, email already registered: This email address is already registered.
+- operation: forget contact
+  public_name: contacts.forget
+  result_classes:
+    contact forgotten: accepted
+    refused: refused
+  says:
+    contact forgotten: Your details are erased.
+- operation: remove contact
+  public_name: contacts.remove
+  result_classes:
+    contact removed: accepted
+    refused, contact not forgotten: refused
+    refused: refused
+  says:
+    refused, contact not forgotten: Forget the contact before removing it.
+```
+
+### B-7 · subdomain · Which parts of the domain own their own records?
+`many` · seeds `DPSD` · traces `3a` §6.2, `industry` (bounded contexts)
+fields: `subdomain`; `purpose`, one sentence: the part of the business it covers. When the answer names subdomains, each C-1 state, C-4 link and O-1 operation names its one subdomain. An empty answer means the domain is one subdomain, named after the domain
+```yaml
+- subdomain: contacts
+  purpose: who the registered people are, and how to reach them
+```
+
+### B-8 · federations · Which federations may compose the domain?
+`many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
+fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
+```yaml
+[]
+```
+
+## O. Operations
+
+### O-1 · operation · What does the domain do when asked?
+`many` · seeds `DBWF`, `DBCC` · traces `6c` §5 (its workflows), `3a`
+fields: `operation`, `does`, one of create, change, read, query or compute; `thing` it acts on, which in a domain that remembers state is one C-1 state, one C-4 link or the C-5 record; `subdomain`, the B-7 subdomain it belongs to; `creates`; `may_change`; `keeps`; `inputs` as name and type, and for an optional input `when_empty`, the value it takes when left empty; `outcomes`; `refuses`, each outcome that reports a value already used, and what it names: a C-1 field of `thing`; a C-1 state the operation affects, whose identity the value already holds; or a one to one C-4 link the operation adds, which the found record already has; `finds`, each input that names a record by its identifier, with `missing`, the outcome when no record has it, and `out_of_state`, the outcome when the record is not in the `from` state of `affects`, or, for a record the operation does not change, in none of the states `in` lists; `works_out`, the C-2 computation the operation runs before it changes anything; `filters`, for a query: `match`, each input and the field it matches; `same_when`; `states`, the lifecycle states it lists; and `when_none_given`, either lists nothing or lists every record; `shows`, for a read, each C-4 link whose records it shows beside the record; `ends`, each capability outcome and the operation outcome it ends with, or `goes on` for an outcome of `works_out` after which the operation continues; `routes`, each with `when` in CEL and `to`; `affects`, each state or link the operation changes, with its `change`, and for a state the `from` and `to` lifecycle states, `sets`, the fixed values a created record takes, `copies`, each field a created record takes from one of the operation's inputs, and `erases`, the fields of the changed record it erases, each an optional attribute that no O-4 event carries; and for a link `link`: adds or ends. The whole set commits as one atomic change
+```yaml
+- operation: register contact
+  subdomain: contacts
+  does: create
+  thing: contact
+  creates: a contact at registered, with the contact id the platform assigns
+  inputs:
+    first name:
+      type: text
+      required: true
+      means: the person's first name
+    middle name:
+      type: text
+      required: false
+      when_empty: ""
+      means: the person's middle name
+    last name:
+      type: text
+      required: false
+      when_empty: ""
+      means: the person's last name
+    current email:
+      type: text
+      required: true
+      means: the email address the person registers from
+    web wallet:
+      type: text
+      required: false
+      when_empty: No
+      means: Yes when the person wants a wallet
+  outcomes:
+    - contact registered
+    - refused, email already registered
+    - refused
+  refuses:
+    refused, email already registered: current email
+  affects:
+    contact:
+      change: created
+      to: registered
+      copies:
+        registration email: current email
+- operation: view contact
+  subdomain: contacts
+  does: read
+  thing: contact
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - contact viewed
+    - refused
+  finds:
+    contact:
+      missing: refused
+- operation: list contacts
+  subdomain: contacts
+  does: query
+  thing: contact
+  inputs:
+    stage:
+      type: text
+      required: false
+      when_empty: ""
+      means: the stage to list, or nothing for every contact
+  outcomes:
+    - contacts listed
+    - refused
+  filters:
+    match:
+      stage: stage
+    same_when: exactly
+    states:
+      - registered
+      - forgotten
+    when_none_given: lists every record
+- operation: change contact email
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the current email
+  keeps: the contact id, the names, the registration email, the web wallet choice and the stage
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+    current email:
+      type: text
+      required: true
+      means: the new current email address
+  outcomes:
+    - contact email changed
+    - refused, email already registered
+    - refused
+  refuses:
+    refused, email already registered: current email
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: current email
+      from: registered
+      to: registered
+- operation: forget contact
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage, and it erases the names and both email addresses
+  keeps: the contact id, the web wallet choice, the KYC grounds and the wallet address
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - contact forgotten
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: forgotten
+      from: registered
+      to: forgotten
+      erases:
+        - first name
+        - middle name
+        - last name
+        - current email
+        - registration email
+- operation: remove contact
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: nothing; the contact goes for good
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - contact removed
+    - refused, contact not forgotten
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused, contact not forgotten
+  affects:
+    contact:
+      change: removed
+      from: forgotten
+      to: removed
+```
+
+### O-2 · rule · What must an operation meet?
+`many` · seeds `DPCN` · traces `6c` §5 (its governance), DP-2
+fields: `applies_to`, `holds` in CEL, `refuses_with`, `reason`
+```yaml
+- applies_to: register contact
+  holds: first_name.matches('[^ ]') && current_email.matches('[^ ]')
+  refuses_with: Please enter your first name and current email.
+  reason: a contact needs a name and an address that reaches the person (status S1)
+- applies_to: register contact
+  holds: size(first_name) <= 100 && size(middle_name) <= 100 && size(last_name) <= 100 && !first_name.matches('[<>@]') && !middle_name.matches('[<>@]') && !last_name.matches('[<>@]')
+  refuses_with: Please check your name.
+  reason: a name has at most 100 characters, and holds no <, > or @ (status S2, VL-1)
+- applies_to: register contact
+  holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
+  refuses_with: Please check your current email.
+  reason: one @, some text before it, and a domain with a dot after it (status S2)
+- applies_to: register contact
+  holds: web_wallet == 'Yes' || web_wallet == 'No'
+  refuses_with: Please check your web wallet choice.
+  reason: the choice is Yes or No (status S2)
+- applies_to: change contact email
+  holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
+  refuses_with: Please check your current email.
+  reason: one @, some text before it, and a domain with a dot after it
+```
+
+### O-3 · table · Which named tables do the rules look up?
+`many` · seeds `DPCN` · traces `6c` §5 (its governance)
+fields: `table`, `columns`, `rows`
+```yaml
+[]
+```
+
+### O-4 · announces · Which events does each operation announce?
+`many` · seeds `DBEV` · traces `3a` §8
+fields: `operation`; `event`, named once in the domain; `carries`, the C-1 states the operation affects whose identifiers the event carries; `meaning`, one sentence for the fact the event reports; `subject`, the carried state the fact is about, when the event carries more than one; `fields`, for each carried state, the fields the event carries with it; `published`, `yes` when other members of a federation may subscribe to the event
+```yaml
+- operation: register contact
+  event: contact registered
+  carries:
+    - contact
+  fields:
+    contact:
+      - web wallet
+- operation: view contact
+  event: contact viewed
+  carries: []
+- operation: list contacts
+  event: contacts listed
+  carries: []
+- operation: change contact email
+  event: contact email changed
+  carries:
+    - contact
+- operation: forget contact
+  event: contact forgotten
+  carries:
+    - contact
+- operation: remove contact
+  event: contact removed
+  carries:
+    - contact
+```
+
+### O-5 · case · Given a state, which outcome does a request give, and why?
+`many` · seeds the run cases and planted defects · traces `industry`
+fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
+```yaml
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Ada
+    current email: ada@example.com
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a contact at registered, with web wallet No and registration email ada@example.com, and a trail entry
+  because: no contact uses the current email
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Bo
+    last name: Li
+    current email: bo@example.com
+    web wallet: Yes
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a contact at registered, with web wallet Yes, and a trail entry
+  because: the event carries web wallet Yes, which slice 2's KYC review hears
+- when: register contact
+  caller: person
+  given: the contact of RN-1
+  request:
+    first name: Ada
+    current email: " ADA@Example.com "
+  then: refused, email already registered
+  shows:
+    message: This email address is already registered. Please log in.
+  keeps: only a trail entry
+  because: the current email matches Ada's, ignoring case and spaces
+- when: register contact
+  caller: cy@example.com
+  given: no contacts
+  request:
+    first name: "   "
+    current email: cy@example.com
+  then: refused
+  shows:
+    message: Please enter your first name and current email.
+  keeps: only a trail entry
+  because: spaces only count as left out
+- when: register contact
+  caller: cy@example.com
+  given: no contacts
+  request:
+    first name: Cy
+    current email: cy@example
+  then: refused
+  shows:
+    message: Please check your current email.
+  keeps: only a trail entry
+  because: the domain holds no dot
+- when: register contact
+  caller: cy@example.com
+  given: no contacts
+  request:
+    first name: C<y>
+    current email: cy@example.com
+  then: refused
+  shows:
+    message: Please check your name.
+  keeps: only a trail entry
+  because: the first name holds < and >
+- when: register contact
+  caller: cy@example.com
+  given: no contacts
+  request:
+    first name: Cy
+    current email: cy@example.com
+    web wallet: Maybe
+  then: refused
+  shows:
+    message: Please check your web wallet choice.
+  keeps: only a trail entry
+  because: Maybe is neither Yes nor No
+- when: register contact
+  caller: ""
+  given: no contacts
+  request:
+    first name: Cy
+    current email: cy@example.com
+  then: refused
+  shows:
+    message: Registration is not available.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name (S0)
+- when: view contact
+  caller: person
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+  then: contact viewed
+  keeps: a trail entry
+  because: the contact's current email is the caller's
+- when: view contact
+  caller: ada@example.com
+  given: the contacts of RN-1 and RN-2
+  request:
+    contact: @RN-2
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the guard refuses a contact whose current email is not the caller's
+- when: view contact
+  caller: ""
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name
+- when: list contacts
+  caller: contacts administrator
+  given: the contacts of RN-1 and RN-2
+  request: {}
+  then: contacts listed
+  keeps: a trail entry
+  because: with no stage given, the list holds every contact
+- when: list contacts
+  caller: ada@example.com
+  given: the contact of RN-1
+  request: {}
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator lists contacts
+- when: change contact email
+  caller: person
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+    current email: ada@new.example
+  then: contact email changed
+  keeps: the contact with current email ada@new.example and registration email ada@example.com, and a trail entry
+  because: no contact uses the new address
+- when: change contact email
+  caller: person
+  given: the contacts of RN-1 and RN-2
+  request:
+    contact: @RN-1
+    current email: bo@example.com
+  then: refused, email already registered
+  shows:
+    message: This email address is already registered.
+  keeps: only a trail entry
+  because: Bo's contact uses the address
+- when: change contact email
+  caller: ada@example.com
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+    current email: ada@new
+  then: refused
+  shows:
+    message: Please check your current email.
+  keeps: only a trail entry
+  because: the domain holds no dot
+- when: change contact email
+  caller: ""
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+    current email: ada@new.example
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name
+- when: forget contact
+  caller: person
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+  then: contact forgotten
+  shows:
+    message: Your details are erased.
+  keeps: the contact at forgotten, with no names and no email addresses, and a trail entry
+  because: a person may ask to be forgotten
+- when: forget contact
+  caller: ""
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name
+- when: register contact
+  caller: person
+  given: the contact of RN-1, forgotten as in RN-18
+  request:
+    first name: Ada
+    current email: ada@example.com
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a second contact at registered, with a new contact id
+  because: a forgotten contact holds no email address
+- when: remove contact
+  caller: contacts administrator
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+  then: refused, contact not forgotten
+  shows:
+    message: Forget the contact before removing it.
+  keeps: only a trail entry
+  because: the contact stands at registered
+- when: remove contact
+  caller: contacts administrator
+  given: the contact of RN-1, forgotten as in RN-18
+  request:
+    contact: @RN-1
+  then: contact removed
+  keeps: the contact at removed, and a trail entry
+  because: the contact stands at forgotten
+- when: remove contact
+  caller: ada@example.com
+  given: the contact of RN-1, forgotten as in RN-18
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator removes a contact
+```
+
+### O-6 · listens · Which operation does an event start?
+`many` · seeds `DPCN`, `DBTI` · traces `3a` §8
+fields: `operation`, the O-1 operation the event starts; `event`, an O-4 event another operation announces, or with `from` an event another member of a federation publishes; `from`, that member's domain; `inputs`, one for each input of the operation the event fills, each with `input`, `carried`, one of the C-1 states the event carries, and `field`, one of the fields O-4 says the event carries with that state, or none for the state's identifier, or `value`, a fixed text in place of `carried`; `when`, for a join, the `carried` state and the lifecycle states it must stand `in` for the event to start the operation; `holds` in CEL over `event`, the values the event carries, when the domain acts only on some of them; `refuses_with`, with `holds`; `reason`, why the domain lets the event start the operation. The event grants no authority: the answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
+```yaml
+[]
+```
+
+### O-7 · waits · Which operation does time start?
+`many` · seeds `DPCN`, `DBTI` · traces `3a` §8
+fields: `operation`, the O-1 operation time starts, which changes an existing record of the C-1 state `record`; `record`; `state`, a lifecycle state of the record that is not final; `after`, a whole number of seconds the record may stand in the state; `reason`, why the domain lets time start the operation. The run takes only the record that waited. The answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
+```yaml
+[]
+```
+
+## C. Capabilities
+
+### C-1 · state · What does the domain remember?
+`many` · seeds `DPOT`, `DBCS` · traces `6c` §5 (its stores), DP-7, `3a` §6.2
+fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `refuses_with` and `numbered_within`, the other fields within whose values the store numbers it; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
+```yaml
+- state: contact
+  lifecycle:
+    states:
+      - registered
+      - forgotten
+      - removed
+    initial:
+      - registered
+    final:
+      - removed
+    transitions:
+      - to: registered
+        by: register contact
+      - from: registered
+        to: registered
+        by: change contact email
+      - from: registered
+        to: forgotten
+        by: forget contact
+      - from: forgotten
+        to: removed
+        by: remove contact
+  subdomain: contacts
+  identity: an identifier the service assigns at registration; it never changes
+  fields:
+    first name:
+      type: text
+      role: attribute
+      required: false
+    middle name:
+      type: text
+      role: attribute
+      required: false
+    last name:
+      type: text
+      role: attribute
+      required: false
+    current email:
+      type: text
+      role: attribute
+      required: false
+      unique_within: the service
+      refuses_with: This email address is already registered.
+    registration email:
+      type: text
+      role: attribute
+      required: false
+    web wallet:
+      type: text
+      role: attribute
+      required: true
+    KYC grounds:
+      type: text
+      role: attribute
+      required: false
+    wallet address:
+      type: text
+      role: attribute
+      required: false
+    stage:
+      type: text
+      role: lifecycle
+      required: true
+  written_by:
+    - register contact
+    - change contact email
+    - forget contact
+    - remove contact
+```
+
+### C-2 · computation · Which values does the domain work out?
+`many` · seeds `DBCT` · traces `6c` §5 (its capabilities), `3d`
+fields: `value`, `types`, each value's type; `by`, `from`, `reads_only`, `budget`, `outcomes`
+```yaml
+[]
+```
+
+### C-3 · effect · What does the domain write out that it never reads back?
+`many` · seeds `DBCS` · traces `6c` §6 (its effects are enumerable), CP-8
+fields: `effect`, `by`, `after`, `writes`, each field with its `type` and what it `means`; `reads`, `mode`, `removed_by`, `when_it_fails`
+```yaml
+[]
+```
+
+### C-4 · link · How does one thing the domain remembers link to another?
+`many` · seeds `DPLT` · traces `6c` §5 (its stores), `3a` §6.2
+fields: `link`; `from` and `to`, each a state C-1 declares; `cardinality`, one of one to one, one to many or many to many; `when_from_goes` and `when_to_goes`, each one of ends the link, removes the other or refuses; `subdomain`, the B-7 subdomain that owns it
+```yaml
+[]
+```
+
+### C-5 · request_record · What does the domain record about every request, answered or refused?
+`many` · seeds `DBCS`, and requests to the platform lanes · traces `3e`, `6c` §5 (its stores), SM-7a
+fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_with`, the operations whose entry commits with their change; `platform_records`, the requests the platform refuses before the domain runs
+```yaml
+- record: the activity trail
+  holds: every request, admitted or refused. Each entry holds who asked, the operation, its position and time, the request identity, the contact id when there is one, and the outcome.
+  leaves_out: every personal detail of DN-8. A person appears only by their contact id.
+  reviewed_by: the contacts administrator
+  removed_by: nobody; the trail keeps every entry
+  atomic_with:
+    - register contact
+    - view contact
+    - list contacts
+    - change contact email
+    - forget contact
+    - remove contact
+  platform_records: the requests that the platform refuses before web_contacts runs. The platform keeps them under its own evidence rules.
+```
+
+### C-6 · outside · Which outside system does an operation reach, and what does it ask there?
+`many` · seeds `DBCS`, `DBCC` · traces `6c` §6 (its effects are enumerable), CP-8
+fields: `operation`; `reaches`, an outside system the platform offers, such as a mail server; `asks`, what the operation asks of it, one of list, open, mark or send; `answers`, each answer the system gives and the operation outcome it ends with; `gives`, each output of the answer, with its `type` and what it `means`
+```yaml
+[]
+```
+
+## M. Asked by the machine
+
+### M-1 · binding · Where does a capability run, or keep its state?
+`many` · seeds `DERB` · traces `3d`
+fields: `capability`, `place`. Answer only when the machine asks. `[]` means it has not asked.
+```yaml
+[]
+```
+
+## T. Terms
+
+### T-1 · terms · What does each term the domain uses mean?
+`many` · seeds the names in every kind · traces `industry`
+fields: `term`, `means`. The worker adds a term when the designer first uses it, and the designer confirms its meaning.
+```yaml
+- term: contact
+  means: The record of one registered person. As an input, its contact id
+- term: first name
+  means: The person's first name, as typed
+- term: middle name
+  means: The person's middle name, as typed, or nothing
+- term: last name
+  means: The person's last name, as typed, or nothing
+- term: current email
+  means: Where the service writes to the person. It may change
+- term: registration email
+  means: The email address the person registered with. It never changes
+- term: web wallet
+  means: Yes when the person wants a wallet, otherwise No
+- term: stage
+  means: Where a contact stands: registered, forgotten or removed
+- term: forget
+  means: Erase a person's details and keep the contact. Not to be confused with remove
+- term: remove
+  means: End a forgotten contact for good. Not to be confused with forget
+- term: KYC
+  means: The check of a person's identity before a wallet opens
+- term: wallet address
+  means: The pseudonymous account web_wallet knows a person by. Not the contact id
+```
+
+## X. Open and parked
+
+### X-1 · open · Which questions wait on someone?
+`many` · seeds nothing, and refuses what it blocks · traces `industry`
+fields: `asks`, `waits_on`, `blocks`, `undecided`. `undecided` lists the options still undecided when a `many` answer chooses only some of them
+```yaml
+[]
+```
+
+### X-2 · parked · What did the designer say that belongs to a later question?
+`many` · seeds nothing · traces `industry`
+fields: `said`, the designer's own words; `for`, the question it waits for. The worker tells the designer when it parks an item, and brings it back when that question comes up.
+```yaml
+[]
+```
+
+### X-3 · unplaced · What did the designer say that no question can hold?
+`many` · seeds nothing, and keeps the ledger incomplete · traces `industry`
+fields: `said`, the designer's own words; `nearest`, the closest question; `why`, why it fits none. The template steward resolves each item: it moves to an existing question, the template changes to ask it, or the designer closes it with a reason.
+```yaml
+[]
+```
