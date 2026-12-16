@@ -58,6 +58,7 @@ clarified:
       - Q4.14
       - Q4.15
       - Q4.16
+      - Q4.28
   - asked: A refusal announces no event. How does a duplicate get its login link?
     answered_in:
       - Q4.17
@@ -299,7 +300,7 @@ fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name 
 
 ### B-6 · public_operation · Which operations are offered from outside?
 `many` · seeds `DBTI`, `DBTE` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `operation`, `public_name`, `result_classes`, each outcome with its result class; `says`, for an outcome a rule or the authorization does not refuse, the sentence a person sees (P-3)
+fields: `operation`, `public_name`, `result_classes`, each outcome with its result class; `says`, for an outcome a rule or the authorization does not refuse, the sentence a person sees (P-3); `adds`, for such an outcome, the words its sentence gains when a condition in CEL over the inputs holds, each with `when` and `words`
 ```yaml
 - operation: register contact
   public_name: contacts.register
@@ -310,6 +311,10 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
   says:
     contact registered: Thank you for registering.
     refused, email already registered: This email address is already registered. Please log in.
+  adds:
+    contact registered:
+      when: web_wallet == 'Yes'
+      words: We will send another email after a wallet is set up.
 - operation: view contact
   public_name: contacts.view
   result_classes:
@@ -493,7 +498,6 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       from: registered
       to: deleted
       erases:
-        - first name
         - middle name
         - last name
         - current email
@@ -598,7 +602,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     web wallet: Yes
   then: contact registered
   shows:
-    message: Thank you for registering.
+    message: Thank you for registering. We will send another email after a wallet is set up.
   keeps: a contact at registered, with web wallet Yes and registration email fakepeachy@gmail.com, and a trail entry
   because: no contact uses the address; the event carries web wallet Yes, which slice 2's KYC review hears
 - when: register contact
@@ -622,7 +626,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     web wallet: Yes
   then: contact registered
   shows:
-    message: Thank you for registering.
+    message: Thank you for registering. We will send another email after a wallet is set up.
   keeps: a contact at registered, with no middle or last name, and a trail entry
   because: only the first name is required
 - when: register contact
@@ -824,7 +828,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     web wallet: Yes
   then: contact registered
   shows:
-    message: Thank you for registering.
+    message: Thank you for registering. We will send another email after a wallet is set up.
   keeps: a new contact at registered, with a new contact id
   because: forgetting deleted the old contact, so its addresses are free
 - when: forget contact
@@ -909,7 +913,7 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
     first name:
       type: text
       role: attribute
-      required: false
+      required: true
     middle name:
       type: text
       role: attribute

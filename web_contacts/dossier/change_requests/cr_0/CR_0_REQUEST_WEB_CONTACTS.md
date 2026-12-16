@@ -118,7 +118,7 @@ DN-2:
       - {asked: "How does the service know who asks?", answered_in: [Q3.4]}
       - {asked: "Do web_mail or the KYC reviewer call web_contacts?", answered_in: [Q3.5]}
       - {asked: "Which fields does registration take, and when is each valid? What does alpha-numeric OK allow?", answered_in: [Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.7, Q4.8]}
-      - {asked: "Which statuses can registration end in, and which comes first?", answered_in: [Q4.11, Q4.12, Q4.13, Q4.14, Q4.15, Q4.16]}
+      - {asked: "Which statuses can registration end in, and which comes first?", answered_in: [Q4.11, Q4.12, Q4.13, Q4.14, Q4.15, Q4.16, Q4.28]}
       - {asked: "A refusal announces no event. How does a duplicate get its login link?", answered_in: [Q4.17]}
       - {asked: "Which upkeep operations exist, and may any other field change?", answered_in: [Q4.18, Q4.19, Q4.20, Q4.21, Q4.22, Q4.24, Q4.25]}
       - {asked: "How does another member check that a caller is registered?", answered_in: [Q4.23]}
@@ -252,7 +252,7 @@ AC-3:
    which carries the web wallet choice, so that slice 2's KYC review starts for a person who wants a
    wallet.
 6. `Q4.11` The service shows one status. When more than one applies, it shows the first in the order
-   S0 to S4.
+   S0 to S5.
 
    | Status | When | The sender is told |
    | --- | --- | --- |
@@ -260,7 +260,8 @@ AC-3:
    | `Q4.13` S1 | The first name or the current email is missing | "Please enter your first name and current email." |
    | `Q4.14` S2 | A field is not valid | "Please check your name.", "Please check your current email." or "Please check your web wallet choice." |
    | `Q4.15` S3 | The email address is already registered | "This email address is already registered. Please log in." |
-   | `Q4.16` S4 | Registration succeeds | "Thank you for registering." |
+   | `Q4.16` S4 | Registration succeeds, and the person wants no wallet | "Thank you for registering." |
+   | `Q4.28` S5 | Registration succeeds, and the person wants a wallet | "Thank you for registering. We will send another email after a wallet is set up." |
 
 7. `Q4.17` The refusal S3 sends nothing. The person then starts login, which slice 2 adds, and login
    sends the link that Q2.10 asks for.
@@ -290,7 +291,7 @@ AC-3:
 WF-1:
   kind: workflow
   title: "Register a contact"
-  from: [Q4.1, Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.7, Q4.8, Q4.9, Q4.10, Q4.11, Q4.12, Q4.15, Q4.16, Q8.1, Q8.7, Q8.16]
+  from: [Q4.1, Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.7, Q4.8, Q4.9, Q4.10, Q4.11, Q4.12, Q4.15, Q4.16, Q4.28, Q8.1, Q8.7, Q8.16]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_0
@@ -345,6 +346,10 @@ WF-1:
       says:
         contact registered: Thank you for registering.
         refused, email already registered: This email address is already registered. Please log in.
+      adds:
+        contact registered:
+          when: "web_wallet == 'Yes'"
+          words: We will send another email after a wallet is set up.
     interface:
       through: a web page
       enters:
@@ -360,6 +365,7 @@ WF-1:
       S2: [RU-2, RU-3, RU-4]
       S3: refused, email already registered
       S4: contact registered
+      S5: contact registered, with web wallet Yes
     saved_together: [contact, the activity trail entry]
     sisters: []
 
@@ -606,7 +612,7 @@ WF-5:
         change: deleted
         from: registered
         to: deleted
-        erases: [first name, middle name, last name, current email, registration email, KYC grounds, wallet address]
+        erases: [middle name, last name, current email, registration email, KYC grounds, wallet address]
     authorization:
       actors: [person, contacts administrator]
       when: "actor.name != ''"
@@ -696,7 +702,7 @@ VL-1:
 | Clarify | Question | Answered in |
 | --- | --- | --- |
 | C4.1 | Which fields does registration take, and when is each valid? What does alpha-numeric OK allow? | Q4.2 to Q4.8 |
-| C4.2 | Which statuses can registration end in, and which comes first? | Q4.11 to Q4.16 |
+| C4.2 | Which statuses can registration end in, and which comes first? | Q4.11 to Q4.16, Q4.28 |
 | C4.3 | A refusal announces no event. How does a duplicate get its login link? | Q4.17 |
 | C4.4 | Which upkeep operations exist, and may any other field change? | Q4.18 to Q4.22, Q4.24, Q4.25 |
 | C4.5 | How does another member check that a caller is registered? | Q4.23 |
@@ -749,7 +755,7 @@ RU-6:
 | Item | Changes? |
 | --- | --- |
 | `Q6.2` Contact id. The platform assigns it at registration. It holds no personal detail, and events and the activity trail use it in place of an email address | Never. Nobody reuses it |
-| `Q6.3` First name | Forget deletes it |
+| `Q6.3` First name. Every contact has one | Forget deletes it, with the contact |
 | `Q6.4` Middle name | Forget deletes it |
 | `Q6.5` Last name | Forget deletes it |
 | `Q6.6` Current email, in lower case. No two contacts share one (Q5.1) | Change email replaces it. Forget deletes it |
@@ -803,7 +809,7 @@ RC-1:
     identity: an identifier the service assigns at registration; it never changes
     key: registration email
     fields:
-      first name: {type: text, role: attribute, required: false}
+      first name: {type: text, role: attribute, required: true}
       middle name: {type: text, role: attribute, required: false}
       last name: {type: text, role: attribute, required: false}
       current email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered.}
@@ -1043,7 +1049,7 @@ TM-12:
 | `Q7.3` Slice 2 | web_mail hears `DBEV_CONTACT_REGISTERED` | Sends "thank you for registering" (Q2.11) |
 | `Q7.4` Slice 2 | The KYC reviewer hears `DBEV_CONTACT_REGISTERED` when the web wallet choice is Yes | Accepts or rejects. web_contacts hears the decision, moves the stage, and sets the KYC grounds and, on acceptance, the wallet address (Q2.12) |
 | `Q7.5` Slice 2 | Login | Sends the login link (Q2.10) |
-| `Q7.6` Slice 2 | web_wallet hears the wallet address of an accepted person, and nothing else | Opens the wallet |
+| `Q7.6` Slice 2 | web_wallet hears the wallet address of an accepted person, and nothing else | Opens the wallet. web_mail then sends the person the second email that S5 promises |
 | `Q7.7` Slice 2 | Every other member calls `contacts.verify` before it serves a caller | Refuses a caller who is not registered (Q2.17) |
 
 ```yaml
@@ -1206,9 +1212,9 @@ person.
 
 | Given | Request, with values | What happens | Runs in |
 | --- | --- | --- | --- |
-| `Q10.3` No contacts | Bachi Peachy registers: Bachi, Peachy, `fakepeachy@gmail.com`, web wallet Yes | Saved at registered; S4. The event carries web wallet Yes | This change |
+| `Q10.3` No contacts | Bachi Peachy registers: Bachi, Peachy, `fakepeachy@gmail.com`, web wallet Yes | Saved at registered; S5. The event carries web wallet Yes | This change |
 | `Q10.4` No contacts | Gomer registers: Gomer, Adams, `gomer.adams@omnibachi.org` | Saved at registered, with web wallet No; S4 | This change |
-| `Q10.5` No contacts | Bachi registers with one name: Bachi, `centristuprising@gmail.com`, web wallet Yes | Saved at registered; S4 | This change |
+| `Q10.5` No contacts | Bachi registers with one name: Bachi, `centristuprising@gmail.com`, web wallet Yes | Saved at registered; S5 | This change |
 | `Q10.6` Bachi Peachy registered | Bachi Peachy registers again: Bachi, ` FakePeachy@Gmail.com ` | Refused; S3 | This change |
 | `Q10.7` No contacts | Isha registers: a first name of spaces only, `isha.adams@omnibachi.org` | Refused; S1 | This change |
 | `Q10.8` No contacts | Isha registers: Isha, Adams, `isha.adams@omnibachi` | Refused; S2, "Please check your current email." | This change |
@@ -1227,7 +1233,7 @@ person.
 | `Q10.21` Bachi Peachy registered, then changed her email to `fakepeachy+new@gmail.com` | Isha registers with Bachi Peachy's registration email by mistake: Isha, Adams, `fakepeachy@gmail.com` | Refused; S3. The registration email stays taken | This change |
 | `Q10.22` Bachi Peachy registered | Bachi Peachy asks to be forgotten | Deleted | This change |
 | `Q10.23` Bachi Peachy registered | A caller the platform cannot name asks to forget Bachi Peachy | Refused: "Not authorized." | This change |
-| `Q10.24` Bachi Peachy forgotten | Bachi Peachy registers again as `fakepeachy@gmail.com` | Registered, with a new contact id; S4 | This change |
+| `Q10.24` Bachi Peachy forgotten | Bachi Peachy registers again as `fakepeachy@gmail.com`, web wallet Yes | Registered, with a new contact id; S5 | This change |
 | `Q10.25` Gomer registered | Bhash, as the administrator, forgets Gomer's contact | Deleted | This change |
 | `Q10.26` Bachi Peachy registered | web_fun verifies `fakepeachy@gmail.com` | Registered | This change |
 | `Q10.27` No contacts | web_fun verifies `liam.adams@omnibachi.org` | Not registered | This change |
@@ -1247,7 +1253,7 @@ RN-1:
     given: no contacts
     request: {first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: "Yes"}
     then: contact registered
-    shows: {message: Thank you for registering.}
+    shows: {message: Thank you for registering. We will send another email after a wallet is set up.}
     keeps: a contact at registered, with web wallet Yes and registration email fakepeachy@gmail.com, and a trail entry
     because: no contact uses the address; the event carries web wallet Yes, which slice 2's KYC review hears
 
@@ -1281,7 +1287,7 @@ RN-3:
     given: no contacts
     request: {first name: Bachi, current email: centristuprising@gmail.com, web wallet: "Yes"}
     then: contact registered
-    shows: {message: Thank you for registering.}
+    shows: {message: Thank you for registering. We will send another email after a wallet is set up.}
     keeps: a contact at registered, with no middle or last name, and a trail entry
     because: only the first name is required
 
@@ -1615,7 +1621,7 @@ RN-22:
     given: the contact of RN-1, forgotten as in RN-20
     request: {first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: "Yes"}
     then: contact registered
-    shows: {message: Thank you for registering.}
+    shows: {message: Thank you for registering. We will send another email after a wallet is set up.}
     keeps: a new contact at registered, with a new contact id
     because: forgetting deleted the old contact, so its addresses are free
 

@@ -5,7 +5,7 @@
 ```mermaid
 erDiagram
     CONTACT {
-        text first_name "optional"
+        text first_name "required"
         text middle_name "optional"
         text last_name "optional"
         text current_email UK "optional"
@@ -23,7 +23,7 @@ Blocks: LC-1, RC-1. Identity: an identifier the service assigns at registration;
 
 | Field | Type | Role | Required | Unique | Changes | Erased when |
 | --- | --- | --- | --- | --- | --- | --- |
-| first name | text | attribute | no | — | — | — |
+| first name | text | attribute | yes | — | — | — |
 | middle name | text | attribute | no | — | — | — |
 | last name | text | attribute | no | — | — | — |
 | current email | text | attribute | no | the service | — | — |

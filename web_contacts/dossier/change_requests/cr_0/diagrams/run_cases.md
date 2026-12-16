@@ -4,9 +4,9 @@
 
 | Case | Given | Request | Then | Shows | Runs |
 | --- | --- | --- | --- | --- | --- |
-| RN-1, A person who wants a wallet registers | no contacts | first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: Yes | contact registered | Thank you for registering. | in RI-2 |
+| RN-1, A person who wants a wallet registers | no contacts | first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: Yes | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
 | RN-2, A person registers, with web wallet left out | no contacts | first name: Gomer, last name: Adams, current email: gomer.adams@omnibachi.org | contact registered | Thank you for registering. | in RI-2 |
-| RN-3, A person with one name registers | no contacts | first name: Bachi, current email: centristuprising@gmail.com, web wallet: Yes | contact registered | Thank you for registering. | in RI-2 |
+| RN-3, A person with one name registers | no contacts | first name: Bachi, current email: centristuprising@gmail.com, web wallet: Yes | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
 | RN-4, An address is registered once, ignoring case and spaces | the contact of RN-1 | first name: Bachi, current email:  FakePeachy@Gmail.com  | refused, email already registered | This email address is already registered. Please log in. | in RI-2 |
 | RN-5, The first name is required | no contacts | first name:    , current email: isha.adams@omnibachi.org | refused | Please enter your first name and current email. | in RI-2 |
 | RN-6, The current email must be valid | no contacts | first name: Isha, last name: Adams, current email: isha.adams@omnibachi | refused | Please check your current email. | in RI-2 |
@@ -25,7 +25,7 @@
 | RN-19, A registration email stays taken after the current email changes | the contact of RN-1, whose current email changed as in RN-15 | first name: Isha, last name: Adams, current email: fakepeachy@gmail.com | refused, email already registered | This email address is already registered. Please log in. | in RI-2 |
 | RN-20, A person asks to be forgotten | the contact of RN-1 | contact: @RN-1 | contact forgotten | The contact is deleted. | in RI-2 |
 | RN-21, A caller the platform cannot name may not forget a contact | the contact of RN-1 | contact: @RN-1 | refused | Not authorized. | in RI-2 |
-| RN-22, A forgotten person's address is free again | the contact of RN-1, forgotten as in RN-20 | first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: Yes | contact registered | Thank you for registering. | in RI-2 |
+| RN-22, A forgotten person's address is free again | the contact of RN-1, forgotten as in RN-20 | first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: Yes | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
 | RN-23, The administrator forgets a contact | the contact of RN-2 | contact: @RN-2 | contact forgotten | The contact is deleted. | in RI-2 |
 | RN-24, A member verifies a registered person | the contact of RN-1 | current email: fakepeachy@gmail.com | person verified | — | in RI-2 |
 | RN-25, A member verifies a person who is not registered | no contacts | current email: liam.adams@omnibachi.org | person verified | — | in RI-2 |
