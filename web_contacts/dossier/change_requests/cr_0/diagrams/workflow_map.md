@@ -25,11 +25,12 @@ flowchart LR
     ev_4 -.-> ev_4_none["no listener yet"]
     wf_5["forget contact"]
     ac_1(["person"]) -->|"forget contact"| wf_5
+    ac_2(["contacts administrator"]) -->|"forget contact"| wf_5
     wf_5 --> ev_5>"contact forgotten"]
     ev_5 -.-> ev_5_none["no listener yet"]
-    wf_6["remove contact"]
-    ac_2(["contacts administrator"]) -->|"remove contact"| wf_6
-    wf_6 --> ev_6>"contact removed"]
+    wf_6["verify person"]
+    ac_3(["member domain"]) -->|"verify person"| wf_6
+    wf_6 --> ev_6>"person verified"]
     ev_6 -.-> ev_6_none["no listener yet"]
 ```
 
@@ -40,4 +41,4 @@ flowchart LR
 | list contacts (WF-3) | intent: list contacts | contacts listed (EV-3) | nobody yet |
 | change contact email (WF-4) | intent: change contact email | contact email changed (EV-4) | nobody yet |
 | forget contact (WF-5) | intent: forget contact | contact forgotten (EV-5) | nobody yet |
-| remove contact (WF-6) | intent: remove contact | contact removed (EV-6) | nobody yet |
+| verify person (WF-6) | intent: verify person | person verified (EV-6) | nobody yet |

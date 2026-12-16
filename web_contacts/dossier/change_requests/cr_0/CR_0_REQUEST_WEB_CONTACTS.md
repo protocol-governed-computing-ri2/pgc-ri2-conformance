@@ -6,7 +6,7 @@
 
 | Domain | Change | Workflow | Answered by | Confirmed by |
 | --- | --- | --- | --- | --- |
-| `web_contacts` | `CR_0`: the domain, its contact record, registration and the contact's upkeep | `DBWF_REGISTER_CONTACT`, `DBWF_VIEW_CONTACT`, `DBWF_LIST_CONTACTS`, `DBWF_CHANGE_CONTACT_EMAIL`, `DBWF_FORGET_CONTACT`, `DBWF_REMOVE_CONTACT` | The worker, as the owner's proxy | Owner |
+| `web_contacts` | `CR_0`: the domain, its contact record, registration, the contact's upkeep, and the check every other member makes | `DBWF_REGISTER_CONTACT`, `DBWF_VIEW_CONTACT`, `DBWF_LIST_CONTACTS`, `DBWF_CHANGE_CONTACT_EMAIL`, `DBWF_FORGET_CONTACT`, `DBWF_VERIFY_PERSON` | The worker, as the owner's proxy | Owner |
 
 ---
 
@@ -61,18 +61,23 @@ DN-3:
 5. `Q2.14` CR_0 holds registration and the upkeep of a contact, so its workflows use every record
    state workflow.
 6. `Q2.15` The owner defines every field the domain needs up front, to keep later CRs small.
+7. `Q2.16` The contacts are saved as a database of all contacts for people to inspect. The
+   registration email is its key: unique and immutable. The email system prevents duplicate
+   addresses by design, and the service relies on that behavior.
+8. `Q2.17` Unless a person is in the contacts database, no other web_* domain serves them. The
+   contacts database is the single source of people, managed as its own domain, and the portal for
+   every interaction. For example, a person plays no web_fun game unless they are a registered
+   contact.
+9. `Q2.18` The conformance suite draws its people from one reusable cast: Bachi Peachy, Bhash Ganti,
+   Bachi, Gomer Adams, Isha Adams and Liam Adams.
 
-`Q2.16` **In short.** web_contacts keeps one contact for each person who registers. A person
+`Q2.19` **In short.** web_contacts keeps one contact for each person who registers. A person
 registers with their names, their current email address and whether they want a wallet. The
 service refuses a person already registered. It saves a new contact, and announces the registration
 so that web_mail can thank the person, and so that KYC review can start for a person who wants a
-wallet.
+wallet. Every other member asks web_contacts whether a caller is registered before it serves them.
 
-`Q2.17` **Why it matters.** Every other member of the conformance federation knows a person through
-their web_contacts contact. web_mail writes to their email address. web_wallet knows them only by
-their wallet address, and never sees who they are (Q6.11).
-
-`Q2.18` web_contacts claims no authority of its own in CR_0: the platform's domain authority governs
+`Q2.20` web_contacts claims no authority of its own in CR_0: the platform's domain authority governs
 it. It reads no other domain, and no federation composes it yet. Slice 2 brings the conformance
 federation.
 
@@ -80,7 +85,7 @@ federation.
 DN-2:
   kind: problem
   title: "What does the domain do, and what does it leave out?"
-  from: [Q2.1, Q2.2, Q2.3, Q2.4, Q2.5, Q2.6, Q2.7, Q2.8, Q2.9, Q2.10, Q2.11, Q2.12, Q2.13, Q2.14, Q2.15, Q2.16, Q2.17, Q9.1, Q11.1]
+  from: [Q2.1, Q2.2, Q2.3, Q2.4, Q2.5, Q2.6, Q2.7, Q2.8, Q2.9, Q2.10, Q2.11, Q2.12, Q2.13, Q2.14, Q2.15, Q2.16, Q2.17, Q2.18, Q2.19, Q9.1, Q11.1]
   feeds: [P-2]
   label: decision
   since: CR_0
@@ -97,33 +102,38 @@ DN-2:
       send a link to log in as a registered user. If the user is new and did not want a web_wallet,
       then there is no need to verify the user (i.e. the KYC process). Simply save their data and
       send a web_mail notification "thank you for registering". If the user requested a web_wallet,
-      then the user needs to be KYC accepted to create a web_wallet.
+      then the user needs to be KYC accepted to create a web_wallet. The contacts are saved as a
+      database of all contacts for people to inspect, with the registration email as its unique and
+      immutable key. Unless a person is in the contacts database, no other web_* domain serves them.
     leaves_out:
       - Sending the thank-you, which slice 2's web_mail does.
       - KYC review, which slice 2 adds.
       - Login and its link, which slice 2 adds.
       - Opening a wallet, which slice 2's web_wallet does.
+      - The other members' check of each caller, which slice 2 adds to each member.
       - Real sign-in security.
     clarified:
-      - {asked: "May the worker add a one-paragraph summary of the requirements?", answered_in: [Q2.16]}
-      - {asked: "Who does the domain serve, and why does it matter?", answered_in: [Q2.17]}
-      - {asked: "What may a person do, and never do? Does anyone else take part?", answered_in: [Q3.1, Q3.2]}
-      - {asked: "How does the service know who asks?", answered_in: [Q3.3]}
-      - {asked: "Do web_mail or the KYC reviewer call web_contacts?", answered_in: [Q3.4]}
+      - {asked: "May the worker add a one-paragraph summary of the requirements?", answered_in: [Q2.19]}
+      - {asked: "What may a person do, and never do? Who else takes part?", answered_in: [Q3.1, Q3.2, Q3.3]}
+      - {asked: "How does the service know who asks?", answered_in: [Q3.4]}
+      - {asked: "Do web_mail or the KYC reviewer call web_contacts?", answered_in: [Q3.5]}
       - {asked: "Which fields does registration take, and when is each valid? What does alpha-numeric OK allow?", answered_in: [Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.7, Q4.8]}
       - {asked: "Which statuses can registration end in, and which comes first?", answered_in: [Q4.11, Q4.12, Q4.13, Q4.14, Q4.15, Q4.16]}
       - {asked: "A refusal announces no event. How does a duplicate get its login link?", answered_in: [Q4.17]}
-      - {asked: "Which upkeep operations exist, and may any other field change?", answered_in: [Q4.18, Q4.19, Q4.20, Q4.21, Q4.22, Q4.23, Q4.24, Q4.25]}
-      - {asked: "When are two registrations the same person, and what of the same request twice?", answered_in: [Q5.1, Q5.2, Q5.3, Q5.4]}
-      - {asked: "Which fields does the contact hold, now and for every later slice?", answered_in: [Q6.1, Q6.2, Q6.3, Q6.4, Q6.5, Q6.6, Q6.7, Q6.8, Q6.9, Q6.10]}
-      - {asked: "How does web_wallet know a person without knowing who they are?", answered_in: [Q6.11]}
-      - {asked: "What stays private, and what does the activity trail hold?", answered_in: [Q6.12, Q6.13, Q6.14, Q6.15]}
-      - {asked: "Which events does the domain announce, and who picks them up?", answered_in: [Q7.1, Q7.2, Q7.3, Q7.4, Q7.5, Q7.6]}
+      - {asked: "Which upkeep operations exist, and may any other field change?", answered_in: [Q4.18, Q4.19, Q4.20, Q4.21, Q4.22, Q4.24, Q4.25]}
+      - {asked: "How does another member check that a caller is registered?", answered_in: [Q4.23]}
+      - {asked: "When are two registrations the same person, and what of the same request twice?", answered_in: [Q5.1, Q5.2, Q5.3, Q5.4, Q5.5]}
+      - {asked: "Which fields does the contact hold, now and for every later slice?", answered_in: [Q6.1, Q6.2, Q6.3, Q6.4, Q6.5, Q6.6, Q6.7, Q6.8, Q6.9, Q6.10, Q6.11]}
+      - {asked: "Where do people inspect the contacts database, and is it the store?", answered_in: [Q6.12]}
+      - {asked: "How does web_wallet know a person without knowing who they are?", answered_in: [Q6.11, Q6.14]}
+      - {asked: "What stays private, and what does the activity trail hold?", answered_in: [Q6.14, Q6.15, Q6.16]}
+      - {asked: "Which events does the domain announce, and who picks them up?", answered_in: [Q7.1, Q7.2, Q7.3, Q7.4, Q7.5, Q7.6, Q7.7]}
+      - {asked: "Which cast do the examples use, and how does an example show a mistake?", answered_in: [Q10.1, Q10.2]}
 
 DN-4:
   kind: authority_claim
   title: "Is the domain an authority, or a concern of one?"
-  from: [Q2.18]
+  from: [Q2.20]
   feeds: [B-2]
   label: decision
   since: CR_0
@@ -134,7 +144,7 @@ DN-4:
 DN-5:
   kind: depends_on
   title: "Which other domains does it read?"
-  from: [Q2.18]
+  from: [Q2.20]
   feeds: [B-3]
   label: decision
   since: CR_0
@@ -143,7 +153,7 @@ DN-5:
 DN-6:
   kind: federations
   title: "Which federations may compose the domain?"
-  from: [Q2.18]
+  from: [Q2.20]
   feeds: [B-8]
   label: decision
   since: CR_0
@@ -152,34 +162,34 @@ DN-6:
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C2.1 | May the worker add a one-paragraph summary of the requirements? | Q2.16 |
-| C2.2 | Who does the domain serve, and why does it matter? | Q2.17 |
+| C2.1 | May the worker add a one-paragraph summary of the requirements? | Q2.19 |
 
 ## Q3 · Who takes part?
 
 | Who | What they do | What they must never be able to do |
 | --- | --- | --- |
 | `Q3.1` A person | Registers; views their own contact; changes their current email; asks to be forgotten | See another person's contact; change their registration email |
-| `Q3.2` The contacts administrator, one of the support staff | Lists contacts; views any contact; removes a forgotten contact | Register a person; change a person's names or email addresses |
+| `Q3.2` The contacts administrator, one of the support staff. In the cast, Bhash Ganti | Lists contacts; views any contact; forgets any contact | Register a person; change a person's names or email addresses |
+| `Q3.3` Another member domain, such as web_fun | Asks whether a caller is registered, before it serves them | See a contact's names or email addresses |
 
-`Q3.3` The person types their current email at registration, and the service takes it on trust in
+`Q3.4` The person types their current email at registration, and the service takes it on trust in
 slice 1. Slice 2's login proves that the person owns it. After registration the service knows a
 person by their identity, which names their current email. In slice 1 a test identity names it.
 
-`Q3.4` web_mail and the KYC reviewer join in slice 2, and hear web_contacts' events. Neither calls
-web_contacts in CR_0.
+`Q3.5` web_mail and the KYC reviewer join in slice 2, and hear web_contacts' events. Each member,
+web_mail included, asks web_contacts whether a caller is registered (Q4.23).
 
 ```yaml
 AC-1:
   kind: actor
   title: "A person"
-  from: [Q3.1, Q3.3, Q8.13]
+  from: [Q3.1, Q3.4, Q8.13]
   feeds: [B-4]
   label: decision
   since: CR_0
   value:
     actor: person
-    sample_name: ada@example.com
+    sample_name: fakepeachy@gmail.com
     identified_by: >-
       the name the platform gives the caller, which names their current email address. In slice 1
       a test identity names it, and the service takes it on trust.
@@ -197,13 +207,27 @@ AC-2:
     identified_by: >-
       the name contacts administrator, which the service takes on trust. The service reads that
       authorization and never grants it.
+
+AC-3:
+  kind: actor
+  title: "Another member domain"
+  from: [Q3.3, Q8.15]
+  feeds: [B-4]
+  label: decision
+  since: CR_0
+  value:
+    actor: member domain
+    sample_name: member domain
+    identified_by: >-
+      the name member domain, which the platform gives a call from another member of the
+      federation, such as web_fun. Slice 2's federation names its members.
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C3.1 | What may a person do, and never do? Does anyone else take part? | Q3.1, Q3.2 |
-| C3.2 | How does the service know who asks? | Q3.3 |
-| C3.3 | Do web_mail or the KYC reviewer call web_contacts? | Q3.4 |
+| C3.1 | What may a person do, and never do? Who else takes part? | Q3.1, Q3.2, Q3.3 |
+| C3.2 | How does the service know who asks? | Q3.4 |
+| C3.3 | Do web_mail or the KYC reviewer call web_contacts? | Q3.5 |
 
 ## Q4 · How does the interaction start and end?
 
@@ -218,13 +242,15 @@ AC-2:
    | `Q4.6` Current email | Yes | Refused, with status S1 | It has one `@` with text before it, and after it a domain that holds a dot with text on both sides. It has no space inside it |
    | `Q4.7` Web wallet | No | The service keeps No | Yes or No |
 
-3. `Q4.8` The service keeps each entry as typed. It ignores the spaces at either end, and letter
-   case, only when it compares entries. An entry of spaces only counts as left out.
-4. `Q4.9` The service checks whether the current email is already registered (Q5.1). If it is, the
+3. `Q4.8` The service keeps each name as typed, and writes each email address in lower case. It
+   ignores the spaces at either end, and letter case, when it compares entries. An entry of spaces
+   only counts as left out.
+4. `Q4.9` The service checks whether the email address is already registered (Q5.1). If it is, the
    service refuses with status S3.
 5. `Q4.10` Otherwise the service saves the contact at the stage registered. It copies the current
-   email into the registration email. It announces `DBEV_CONTACT_REGISTERED`, which carries the web
-   wallet choice, so that slice 2's KYC review starts for a person who wants a wallet.
+   email into the registration email, the contact's key. It announces `DBEV_CONTACT_REGISTERED`,
+   which carries the web wallet choice, so that slice 2's KYC review starts for a person who wants a
+   wallet.
 6. `Q4.11` The service shows one status. When more than one applies, it shows the first in the order
    S0 to S4.
 
@@ -233,7 +259,7 @@ AC-2:
    | `Q4.12` S0 | The service cannot tell who is asking | "Registration is not available." |
    | `Q4.13` S1 | The first name or the current email is missing | "Please enter your first name and current email." |
    | `Q4.14` S2 | A field is not valid | "Please check your name.", "Please check your current email." or "Please check your web wallet choice." |
-   | `Q4.15` S3 | The current email is already registered | "This email address is already registered. Please log in." |
+   | `Q4.15` S3 | The email address is already registered | "This email address is already registered. Please log in." |
    | `Q4.16` S4 | Registration succeeds | "Thank you for registering." |
 
 7. `Q4.17` The refusal S3 sends nothing. The person then starts login, which slice 2 adds, and login
@@ -245,8 +271,8 @@ AC-2:
    | `Q4.19` View | A person, for their own contact; the administrator, for any | The service shows the contact's fields and stage, and announces `DBEV_CONTACT_VIEWED` | See Q4.24 |
    | `Q4.20` List | The administrator | The service shows every contact at the stage the administrator gives, or every contact when they give none, and announces `DBEV_CONTACTS_LISTED` | See Q4.24 |
    | `Q4.21` Change email | A person, for their own contact | The service replaces the current email with the new one, and keeps the registration email and the stage. It announces `DBEV_CONTACT_EMAIL_CHANGED`. The person is then known by the new address | The new address is not valid: "Please check your current email." It is already registered (Q5.1): "This email address is already registered." |
-   | `Q4.22` Forget | A person, for their own contact | The service erases the names and both email addresses, and sets the stage to forgotten. It keeps the contact id, the web wallet choice, the KYC grounds and the wallet address. It announces `DBEV_CONTACT_FORGOTTEN` | See Q4.24 |
-   | `Q4.23` Remove | The administrator | The service removes the contact for good, and announces `DBEV_CONTACT_REMOVED` | The contact is not forgotten: "Forget the contact before removing it." |
+   | `Q4.22` Forget | A person, for their own contact; the administrator, for any | The service deletes the contact, so its registration email is free again. It announces `DBEV_CONTACT_FORGOTTEN` | See Q4.24 |
+   | `Q4.23` Verify | Another member domain | The service answers whether a contact with this current email is registered, and nothing else. It announces `DBEV_PERSON_VERIFIED` | See Q4.24 |
 
 9. `Q4.24` The service refuses an upkeep caller who may not perform the operation, or who names a
    contact that does not exist or is not theirs, with "Not authorized." The caller cannot tell these
@@ -264,7 +290,7 @@ AC-2:
 WF-1:
   kind: workflow
   title: "Register a contact"
-  from: [Q4.1, Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.7, Q4.9, Q4.10, Q4.11, Q4.12, Q4.15, Q4.16, Q8.1, Q8.7, Q8.15]
+  from: [Q4.1, Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.7, Q4.8, Q4.9, Q4.10, Q4.11, Q4.12, Q4.15, Q4.16, Q8.1, Q8.7, Q8.16]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_0
@@ -392,7 +418,7 @@ RU-4:
 WF-2:
   kind: workflow
   title: "View a contact"
-  from: [Q4.18, Q4.19, Q4.24, Q8.2, Q8.8, Q8.16]
+  from: [Q4.18, Q4.19, Q4.24, Q8.2, Q8.8, Q8.17]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_0
@@ -437,7 +463,7 @@ WF-2:
 WF-3:
   kind: workflow
   title: "List the contacts"
-  from: [Q4.18, Q4.20, Q4.24, Q8.3, Q8.9, Q8.17]
+  from: [Q4.18, Q4.20, Q4.24, Q8.3, Q8.9, Q8.18]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_0
@@ -456,7 +482,7 @@ WF-3:
     filters:
       match: {stage: stage}
       same_when: exactly
-      states: [registered, forgotten]
+      states: [registered]
       when_none_given: lists every record
     authorization:
       actors: [contacts administrator]
@@ -485,7 +511,7 @@ WF-3:
 WF-4:
   kind: workflow
   title: "Change a contact's current email"
-  from: [Q4.18, Q4.21, Q4.24, Q5.1, Q8.4, Q8.10, Q8.18]
+  from: [Q4.18, Q4.21, Q4.24, Q5.1, Q8.4, Q8.10, Q8.19]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_0
@@ -556,7 +582,7 @@ RU-5:
 WF-5:
   kind: workflow
   title: "Forget a contact"
-  from: [Q4.18, Q4.22, Q4.24, Q6.13, Q8.5, Q8.11, Q8.19]
+  from: [Q4.18, Q4.22, Q4.24, Q6.16, Q8.5, Q8.11, Q8.20]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_0
@@ -565,8 +591,8 @@ WF-5:
     subdomain: contacts
     does: change
     thing: contact
-    may_change: the stage, and it erases the names and both email addresses
-    keeps: the contact id, the web wallet choice, the KYC grounds and the wallet address
+    may_change: everything; the contact is deleted
+    keeps: nothing; the contact id is never given again
     inputs:
       contact:
         type: text
@@ -577,31 +603,31 @@ WF-5:
       contact: {missing: refused, out_of_state: refused}
     affects:
       contact:
-        change: forgotten
+        change: deleted
         from: registered
-        to: forgotten
-        erases: [first name, middle name, last name, current email, registration email]
+        to: deleted
+        erases: [first name, middle name, last name, current email, registration email, KYC grounds, wallet address]
     authorization:
-      actors: [person]
+      actors: [person, contacts administrator]
       when: "actor.name != ''"
-      guard: "contact.current_email == actor.name"
+      guard: "actor.name == 'contacts administrator' || contact.current_email == actor.name"
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
-      reason: only the person asks to be forgotten
+      reason: a person asks to be forgotten; the administrator may forget any contact
     public:
       public_name: contacts.forget
       result_classes:
         contact forgotten: accepted
         refused: refused
       says:
-        contact forgotten: Your details are erased.
+        contact forgotten: The contact is deleted.
     interface:
       through: a web page
       enters:
         contact: the contact id
       sees: one status
-      updates: erases the person's details
+      updates: deletes the contact
     type: simple
     trigger: {intent: forget contact}
     announces: [EV-5]
@@ -610,53 +636,50 @@ WF-5:
 
 WF-6:
   kind: workflow
-  title: "Remove a forgotten contact"
-  from: [Q4.18, Q4.23, Q4.24, Q8.6, Q8.12, Q8.20]
+  title: "Verify a person for another member"
+  from: [Q2.17, Q3.3, Q4.23, Q4.24, Q8.6, Q8.12, Q8.21]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_0
   value:
-    operation: remove contact
+    operation: verify person
     subdomain: contacts
-    does: change
+    does: query
     thing: contact
-    may_change: the stage
-    keeps: nothing; the contact goes for good
     inputs:
-      contact:
+      current email:
         type: text
         required: true
-        means: the contact id
-    outcomes: [contact removed, "refused, contact not forgotten", refused]
-    finds:
-      contact: {missing: refused, out_of_state: "refused, contact not forgotten"}
-    affects:
-      contact: {change: removed, from: forgotten, to: removed}
+        means: the caller's email address, as the other member's platform names it
+    outcomes: [person verified, refused]
+    filters:
+      match: {current email: current email}
+      same_when: ignoring case and repeated spaces
+      states: [registered]
+      when_none_given: lists nothing
+    returns: whether a registered contact has this current email, and nothing else
     authorization:
-      actors: [contacts administrator]
-      when: "actor.name == 'contacts administrator'"
+      actors: [member domain]
+      when: "actor.name == 'member domain'"
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
-      checked: before web_contacts changes anything
-      reason: only the administrator removes a contact, and only once the person is forgotten
+      checked: before web_contacts reads any contact
+      reason: web_contacts is the single source of people. Every other member serves only a registered person
     public:
-      public_name: contacts.remove
+      public_name: contacts.verify
       result_classes:
-        contact removed: accepted
-        refused, contact not forgotten: refused
+        person verified: accepted
         refused: refused
-      says:
-        refused, contact not forgotten: Forget the contact before removing it.
     interface:
-      through: a web page
+      through: a call from another member domain
       enters:
-        contact: the contact id
-      sees: one status
-      updates: removes the contact
+        current email: the caller's email address
+      sees: registered, or not registered
+      updates: nothing
     type: simple
-    trigger: {intent: remove contact}
+    trigger: {intent: verify person}
     announces: [EV-6]
-    saved_together: [contact, the activity trail entry]
+    saved_together: [the activity trail entry]
     sisters: []
 
 VL-1:
@@ -675,43 +698,48 @@ VL-1:
 | C4.1 | Which fields does registration take, and when is each valid? What does alpha-numeric OK allow? | Q4.2 to Q4.8 |
 | C4.2 | Which statuses can registration end in, and which comes first? | Q4.11 to Q4.16 |
 | C4.3 | A refusal announces no event. How does a duplicate get its login link? | Q4.17 |
-| C4.4 | Which upkeep operations exist, and may any other field change? | Q4.18 to Q4.25 |
-| C4.5 | Which settings may the business change? | Q4.26, Q4.27 |
+| C4.4 | Which upkeep operations exist, and may any other field change? | Q4.18 to Q4.22, Q4.24, Q4.25 |
+| C4.5 | How does another member check that a caller is registered? | Q4.23 |
+| C4.6 | Which settings may the business change? | Q4.26, Q4.27 |
 
 ## Q5 · When are two the same?
 
-`Q5.1` Two registrations are the same person when their current emails match, ignoring letter case
-and the spaces at either end. No two contacts share a current email.
+`Q5.1` Two registrations are the same person when their email addresses match, ignoring letter case
+and the spaces at either end. The service refuses an address that matches any contact's
+registration email or current email.
 
-`Q5.2` A forgotten contact holds no email address, so its address is free again.
+`Q5.2` The registration email is the contact's key. It is unique, and it never changes.
 
-`Q5.3` The service compares email addresses as written. `ada+x@example.com` and `a.da@example.com`
-differ from `ada@example.com`.
+`Q5.3` Forgetting deletes a contact, so its addresses are free again.
 
-`Q5.4` When the same request arrives twice, the platform answers the repeat with its first answer
+`Q5.4` The service compares email addresses as written. `fakepeachy+new@gmail.com` and
+`fake.peachy@gmail.com` differ from `fakepeachy@gmail.com`, even where the mail provider delivers
+them to one mailbox.
+
+`Q5.5` When the same request arrives twice, the platform answers the repeat with its first answer
 and changes nothing.
 
 ```yaml
 RU-6:
   kind: rule
-  title: "No two contacts share a current email"
-  from: [Q5.1, Q5.2]
+  title: "No two contacts share an email address"
+  from: [Q5.1, Q5.2, Q5.3]
   feeds: []
   label: platform constraint
   since: CR_0
   value:
     kind: record
-    holds: a current email matches no other contact's current email, ignoring letter case and the spaces at either end
+    holds: a new email address matches no contact's registration email and no contact's current email, ignoring letter case and the spaces at either end
     at: registration, and every change of a current email
-    enforced_by: the contact's current email, unique within the service (RC-1); the record state workflows refuse a second contact with it
+    enforced_by: the contact's registration email and current email, each unique within the service (RC-1); the record state workflows refuse a second contact with either
     refuses_with: This email address is already registered.
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C5.1 | When are two registrations the same person? | Q5.1, Q5.2 |
-| C5.2 | Do plus tags and dots make a different address? | Q5.3 |
-| C5.3 | What happens when the same request arrives twice? | Q5.4 |
+| C5.1 | When are two registrations the same person? Which field is the key? | Q5.1, Q5.2, Q5.3 |
+| C5.2 | Do plus tags and dots make a different address? | Q5.4 |
+| C5.3 | What happens when the same request arrives twice? | Q5.5 |
 
 ## Q6 · What does the service keep, and what must stay private?
 
@@ -720,32 +748,35 @@ RU-6:
 
 | Item | Changes? |
 | --- | --- |
-| `Q6.2` Contact id. The platform assigns it at registration. It holds no personal detail | Never. Nobody reuses it, even after the contact is removed |
-| `Q6.3` First name | Forget erases it |
-| `Q6.4` Middle name | Forget erases it |
-| `Q6.5` Last name | Forget erases it |
-| `Q6.6` Current email. No two contacts share one (Q5.1) | Change email replaces it. Forget erases it |
-| `Q6.7` Registration email | Never. Forget erases it |
+| `Q6.2` Contact id. The platform assigns it at registration. It holds no personal detail, and events and the activity trail use it in place of an email address | Never. Nobody reuses it |
+| `Q6.3` First name | Forget deletes it |
+| `Q6.4` Middle name | Forget deletes it |
+| `Q6.5` Last name | Forget deletes it |
+| `Q6.6` Current email, in lower case. No two contacts share one (Q5.1) | Change email replaces it. Forget deletes it |
+| `Q6.7` Registration email, in lower case: the contact's key (Q5.2) | Never. Forget deletes it |
 | `Q6.8` Web wallet: Yes or No | Never in CR_0 |
-| `Q6.9` Stage: registered, forgotten or removed. Slice 2 adds the KYC stages, KYC accepted and KYC rejected, with the workflows that reach them | Forget moves registered to forgotten. Remove moves forgotten to removed |
-| `Q6.10` KYC grounds: why the reviewer accepted or rejected | Set once, by slice 2's KYC review |
-| `Q6.11` Wallet address: the person's pseudonymous account, as on Ethereum. web_wallet knows the person only by it | Set once, by slice 2, when KYC accepts the person. Never changes, and forget keeps it |
+| `Q6.9` Stage: registered or deleted. Slice 2 adds the KYC stages, KYC accepted and KYC rejected, with the workflows that reach them | Forget moves registered to deleted |
+| `Q6.10` KYC grounds: why the reviewer accepted or rejected | Set once, by slice 2's KYC review. Forget deletes it |
+| `Q6.11` Wallet address: the person's pseudonymous account, as on Ethereum. web_wallet knows the person only by it | Set once, by slice 2, when KYC accepts the person. Forget deletes it, so the wallet points to nobody |
 
-`Q6.12` The contact holds no date of its own: the platform's record envelope keeps when the contact
-was created and last changed. The contact holds no handle: the contact id identifies it. The KYC
-member keeps a person's KYC evidence, such as a date of birth or an identity document, in its own
-records.
+`Q6.12` **The contacts database for people to read.** After each commit, the platform writes
+`data/web_contacts/contacts.json`: every registered contact, keyed by registration email. People
+read it. Nobody edits it. The record store stays the truth, and the state workflows alone change it.
 
-`Q6.13` **What stays private.** Names and email addresses never appear in an identifier, an event or
-the activity trail. An event carries the contact id, and the web wallet choice when it has one.
-Slice 2's web_mail reads the email address through web_contacts' declared read. Only web_contacts
-holds the link between a contact and its wallet address. web_wallet never reads web_contacts.
+`Q6.13` The contact holds no date of its own: the platform's record envelope keeps when the contact
+was created and last changed. The contact holds no handle. The KYC member keeps a person's KYC
+evidence, such as a date of birth or an identity document, in its own records.
 
-`Q6.14` **Activity trail.** Each request, answered or refused, adds one entry: who asked, the
+`Q6.14` **What stays private.** Names and email addresses never appear in an event or the activity
+trail. An event carries the contact id, and the web wallet choice when it has one. Slice 2's
+web_mail reads the email address through web_contacts' declared read. Only web_contacts holds the
+link between a contact and its wallet address. web_wallet never reads web_contacts.
+
+`Q6.15` **Activity trail.** Each request, answered or refused, adds one entry: who asked, the
 operation, the time, the request identity, the contact id when there is one, and the outcome.
 
-`Q6.15` **How a record ends.** Forget erases a person's details and keeps the contact, so its wallet
-address stays but points to nobody. Remove ends a forgotten contact for good.
+`Q6.16` **How a record ends.** Forget deletes the contact. Its registration email and current email
+are free again, and its contact id is never given again.
 
 ```yaml
 SD-1:
@@ -762,7 +793,7 @@ SD-1:
 RC-1:
   kind: record
   title: "The contact"
-  from: [Q6.1, Q6.2, Q6.3, Q6.4, Q6.5, Q6.6, Q6.7, Q6.8, Q6.9, Q6.10, Q6.11, Q5.1]
+  from: [Q6.1, Q6.2, Q6.3, Q6.4, Q6.5, Q6.6, Q6.7, Q6.8, Q6.9, Q6.10, Q6.11, Q5.1, Q5.2]
   feeds: [C-1]
   label: decision
   since: CR_0
@@ -770,41 +801,41 @@ RC-1:
     state: contact
     subdomain: contacts
     identity: an identifier the service assigns at registration; it never changes
+    key: registration email
     fields:
       first name: {type: text, role: attribute, required: false}
       middle name: {type: text, role: attribute, required: false}
       last name: {type: text, role: attribute, required: false}
       current email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered.}
-      registration email: {type: text, role: attribute, required: false}
+      registration email: {type: text, role: attribute, required: false, unique_within: the service, refuses_with: This email address is already registered.}
       web wallet: {type: text, role: attribute, required: true}
       KYC grounds: {type: text, role: attribute, required: false}
       wallet address: {type: text, role: attribute, required: false}
       stage: {type: text, role: lifecycle, required: true}
-    written_by: [register contact, change contact email, forget contact, remove contact]
+    written_by: [register contact, change contact email, forget contact]
 
 LC-1:
   kind: lifecycle
   title: "The contact's stages"
-  from: [Q6.9, Q4.22, Q4.23]
+  from: [Q6.9, Q4.22]
   feeds: [C-1]
   label: decision
   since: CR_0
   value:
     state: contact
     lifecycle:
-      states: [registered, forgotten, removed]
+      states: [registered, deleted]
       initial: [registered]
-      final: [removed]
+      final: [deleted]
       transitions:
         - {to: registered, by: register contact}
         - {from: registered, to: registered, by: change contact email}
-        - {from: registered, to: forgotten, by: forget contact}
-        - {from: forgotten, to: removed, by: remove contact}
+        - {from: registered, to: deleted, by: forget contact}
 
 RQ-1:
   kind: request_record
   title: "The activity trail"
-  from: [Q6.14]
+  from: [Q6.15]
   feeds: [C-5]
   label: decision
   since: CR_0
@@ -816,7 +847,7 @@ RQ-1:
       leaves_out: every personal detail of DN-8. A person appears only by their contact id.
       reviewed_by: the contacts administrator
       removed_by: nobody; the trail keeps every entry
-      atomic_with: [register contact, view contact, list contacts, change contact email, forget contact, remove contact]
+      atomic_with: [register contact, view contact, list contacts, change contact email, forget contact, verify person]
       platform_records: >-
         the requests that the platform refuses before web_contacts runs. The platform keeps them
         under its own evidence rules.
@@ -824,7 +855,7 @@ RQ-1:
 DN-8:
   kind: privacy
   title: "Which details are personal, and where must they never appear?"
-  from: [Q6.11, Q6.13, Q6.15]
+  from: [Q6.11, Q6.14, Q6.16]
   feeds: []
   label: decision
   since: CR_0
@@ -832,14 +863,15 @@ DN-8:
     personal_details: [first name, middle name, last name, current email, registration email]
     never_in: [the contact id, the wallet address, an announcement, the activity trail, a log]
     other_people_see: none of them
+    other_members_see: whether a caller is registered, and nothing else
     staff_see: the contacts administrator sees every contact
     wallet_address: only web_contacts links a contact to its wallet address; web_wallet never reads web_contacts
-    forgetting_a_person: erases the names and both email addresses, and keeps the contact id, the web wallet choice, the KYC grounds and the wallet address
+    forgetting_a_person: deletes the contact; its addresses are free again, and its contact id is never given again
 
 DN-9:
   kind: platform_support
   title: "What do support staff need from the platform?"
-  from: [Q6.14]
+  from: [Q6.15]
   feeds: [P-4]
   label: accepted default
   since: CR_0
@@ -854,11 +886,17 @@ DN-9:
 DN-10:
   kind: application_support
   title: "What does the domain keep for support staff?"
-  from: [Q6.14]
+  from: [Q2.16, Q6.12, Q6.15]
   feeds: [P-5]
   label: decision
   since: CR_0
   value:
+    - need: the contacts database for people to read
+      keeps: >-
+        data/web_contacts/contacts.json, every registered contact keyed by registration email, which
+        the platform writes after each commit as a view of the record store
+      reviewed_by: the contacts administrator
+      removed_by: the platform rewrites it after each commit; forget drops the contact from it
     - need: the activity trail
       keeps: every request, answered or refused, with no personal details
       reviewed_by: the contacts administrator
@@ -867,19 +905,19 @@ DN-10:
 
 | Term | Meaning | Not to be confused with |
 | --- | --- | --- |
-| `Q6.16` Contact | The record of one registered person | A person's account in another domain |
-| `Q6.17` Current email | Where the service writes to the person. It may change | Registration email |
-| `Q6.18` Registration email | The email address the person registered with. It never changes | Current email |
-| `Q6.19` Forget | Erase a person's details and keep the contact | Remove |
-| `Q6.20` Remove | End a forgotten contact for good | Forget |
+| `Q6.17` Contact | The record of one registered person | A person's account in another domain |
+| `Q6.18` Current email | Where the service writes to the person. It may change | Registration email |
+| `Q6.19` Registration email | The email address the person registered with: the contact's key. It never changes | Current email |
+| `Q6.20` Forget | Delete a contact for good, which frees its addresses | Erase some fields |
 | `Q6.21` KYC | The check of a person's identity before a wallet opens | Registration |
 | `Q6.22` Wallet address | The pseudonymous account web_wallet knows a person by | The contact id |
+| `Q6.23` Verify | Answer another member whether a caller is registered | View |
 
 ```yaml
 TM-1:
   kind: term
   title: "Contact"
-  from: [Q6.16]
+  from: [Q6.17]
   feeds: [T-1]
   label: decision
   since: CR_0
@@ -915,20 +953,20 @@ TM-4:
 TM-5:
   kind: term
   title: "Current email"
-  from: [Q6.17]
-  feeds: [T-1]
-  label: decision
-  since: CR_0
-  value: {term: current email, means: "Where the service writes to the person. It may change"}
-
-TM-6:
-  kind: term
-  title: "Registration email"
   from: [Q6.18]
   feeds: [T-1]
   label: decision
   since: CR_0
-  value: {term: registration email, means: "The email address the person registered with. It never changes"}
+  value: {term: current email, means: "Where the service writes to the person, in lower case. It may change"}
+
+TM-6:
+  kind: term
+  title: "Registration email"
+  from: [Q6.19]
+  feeds: [T-1]
+  label: decision
+  since: CR_0
+  value: {term: registration email, means: "The email address the person registered with, in lower case: the contact's key. It never changes"}
 
 TM-7:
   kind: term
@@ -946,27 +984,18 @@ TM-8:
   feeds: [T-1]
   label: decision
   since: CR_0
-  value: {term: stage, means: "Where a contact stands: registered, forgotten or removed"}
+  value: {term: stage, means: "Where a contact stands: registered or deleted"}
 
 TM-9:
   kind: term
   title: "Forget"
-  from: [Q6.19]
-  feeds: [T-1]
-  label: decision
-  since: CR_0
-  value: {term: forget, means: "Erase a person's details and keep the contact. Not to be confused with remove"}
-
-TM-10:
-  kind: term
-  title: "Remove"
   from: [Q6.20]
   feeds: [T-1]
   label: decision
   since: CR_0
-  value: {term: remove, means: "End a forgotten contact for good. Not to be confused with forget"}
+  value: {term: forget, means: "Delete a contact for good, which frees its addresses"}
 
-TM-11:
+TM-10:
   kind: term
   title: "KYC"
   from: [Q6.21]
@@ -975,7 +1004,7 @@ TM-11:
   since: CR_0
   value: {term: KYC, means: "The check of a person's identity before a wallet opens"}
 
-TM-12:
+TM-11:
   kind: term
   title: "Wallet address"
   from: [Q6.22]
@@ -983,20 +1012,30 @@ TM-12:
   label: decision
   since: CR_0
   value: {term: wallet address, means: "The pseudonymous account web_wallet knows a person by. Not the contact id"}
+
+TM-12:
+  kind: term
+  title: "Verify"
+  from: [Q6.23]
+  feeds: [T-1]
+  label: decision
+  since: CR_0
+  value: {term: verify, means: "Answer another member whether a caller is registered. Not to be confused with view"}
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
 | C6.1 | Which fields does the contact hold, now and for every later slice? | Q6.1 to Q6.11 |
-| C6.2 | How does web_wallet know a person without knowing who they are? | Q6.11, Q6.13 |
-| C6.3 | Does the contact keep dates, a handle or KYC evidence? | Q6.12 |
-| C6.4 | What stays private, and what does the activity trail hold? | Q6.13, Q6.14 |
-| C6.5 | How does a record end? | Q6.15 |
-| C6.6 | Which words could a reader take two ways? | Q6.16 to Q6.22 |
+| C6.2 | Where do people inspect the contacts database, and is it the store? | Q6.12 |
+| C6.3 | How does web_wallet know a person without knowing who they are? | Q6.11, Q6.14 |
+| C6.4 | Does the contact keep dates, a handle or KYC evidence? | Q6.13 |
+| C6.5 | What stays private, and what does the activity trail hold? | Q6.14, Q6.15 |
+| C6.6 | How does a record end? | Q6.16 |
+| C6.7 | Which words could a reader take two ways? | Q6.17 to Q6.23 |
 
 ## Q7 · Who should hear about it, and what comes next?
 
-`Q7.1` Each successful run announces one event (Q8.7 to Q8.12). The events carry what Q6.13 allows.
+`Q7.1` Each successful run announces one event (Q8.7 to Q8.12). The events carry what Q6.14 allows.
 
 | Change | Workflow | Plan |
 | --- | --- | --- |
@@ -1005,6 +1044,7 @@ TM-12:
 | `Q7.4` Slice 2 | The KYC reviewer hears `DBEV_CONTACT_REGISTERED` when the web wallet choice is Yes | Accepts or rejects. web_contacts hears the decision, moves the stage, and sets the KYC grounds and, on acceptance, the wallet address (Q2.12) |
 | `Q7.5` Slice 2 | Login | Sends the login link (Q2.10) |
 | `Q7.6` Slice 2 | web_wallet hears the wallet address of an accepted person, and nothing else | Opens the wallet |
+| `Q7.7` Slice 2 | Every other member calls `contacts.verify` before it serves a caller | Refuses a caller who is not registered (Q2.17) |
 
 ```yaml
 EV-1:
@@ -1075,36 +1115,36 @@ EV-5:
 
 EV-6:
   kind: event
-  title: "A contact is removed"
+  title: "A person is verified"
   from: [Q7.1, Q8.12]
   feeds: [O-4]
   label: decision
   since: CR_0
   value:
-    operation: remove contact
-    event: contact removed
-    carries: [contact]
+    operation: verify person
+    event: person verified
+    carries: []
     heard_by: []
 
 DN-13:
   kind: workflows
   title: "Which workflows does the business intend?"
-  from: [Q7.2, Q7.3, Q7.4, Q7.5, Q7.6]
+  from: [Q7.2, Q7.3, Q7.4, Q7.5, Q7.6, Q7.7]
   feeds: []
   label: decision
   since: CR_0
   value:
     - change: CR_0
-      workflow: [register contact, view contact, list contacts, change contact email, forget contact, remove contact]
+      workflow: [register contact, view contact, list contacts, change contact email, forget contact, verify person]
       plan: this change
     - change: slice 2
-      workflow: [thank the person, KYC review, record the KYC decision, log in, open a wallet]
+      workflow: [thank the person, KYC review, record the KYC decision, log in, open a wallet, verify every caller]
       plan: the conformance federation
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C7.1 | Which events does the domain announce, and who picks them up? | Q7.1 to Q7.6 |
+| C7.1 | Which events does the domain announce, and who picks them up? | Q7.1 to Q7.7 |
 
 ## Q8 · What does the business call this workflow, the request, what happened, and the people?
 
@@ -1115,25 +1155,26 @@ DN-13:
 | `Q8.3` Workflow | `DBWF_LIST_CONTACTS` |
 | `Q8.4` Workflow | `DBWF_CHANGE_CONTACT_EMAIL` |
 | `Q8.5` Workflow | `DBWF_FORGET_CONTACT` |
-| `Q8.6` Workflow | `DBWF_REMOVE_CONTACT` |
+| `Q8.6` Workflow | `DBWF_VERIFY_PERSON` |
 | `Q8.7` Event | `DBEV_CONTACT_REGISTERED` |
 | `Q8.8` Event | `DBEV_CONTACT_VIEWED` |
 | `Q8.9` Event | `DBEV_CONTACTS_LISTED` |
 | `Q8.10` Event | `DBEV_CONTACT_EMAIL_CHANGED` |
 | `Q8.11` Event | `DBEV_CONTACT_FORGOTTEN` |
-| `Q8.12` Event | `DBEV_CONTACT_REMOVED` |
+| `Q8.12` Event | `DBEV_PERSON_VERIFIED` |
 | `Q8.13` Actor | `DBAC_PERSON` |
 | `Q8.14` Actor | `DBAC_CONTACTS_ADMINISTRATOR` |
-| `Q8.15` Public name | `contacts.register` |
-| `Q8.16` Public name | `contacts.view` |
-| `Q8.17` Public name | `contacts.list` |
-| `Q8.18` Public name | `contacts.change_email` |
-| `Q8.19` Public name | `contacts.forget` |
-| `Q8.20` Public name | `contacts.remove` |
+| `Q8.15` Actor | `DBAC_MEMBER_DOMAIN` |
+| `Q8.16` Public name | `contacts.register` |
+| `Q8.17` Public name | `contacts.view` |
+| `Q8.18` Public name | `contacts.list` |
+| `Q8.19` Public name | `contacts.change_email` |
+| `Q8.20` Public name | `contacts.forget` |
+| `Q8.21` Public name | `contacts.verify` |
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C8.1 | What does the business call the workflows, events, actors and public names? | Q8.1 to Q8.20 |
+| C8.1 | What does the business call the workflows, events, actors and public names? | Q8.1 to Q8.21 |
 
 ## Q9 · What is out of scope, and what is not decided yet?
 
@@ -1143,47 +1184,60 @@ DN-13:
 - `Q9.3` KYC review, its stages, and setting the KYC grounds and the wallet address: slice 2.
 - `Q9.4` Login and its link: slice 2.
 - `Q9.5` Opening a wallet: slice 2, web_wallet.
-- `Q9.6` Real sign-in security.
+- `Q9.6` Each other member's call to `contacts.verify`: slice 2.
+- `Q9.7` Real sign-in security.
 
-`Q9.7` Nothing waits on a decision.
+`Q9.8` Nothing waits on a decision.
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C9.1 | What does CR_0 leave to later slices? | Q9.1 to Q9.6 |
+| C9.1 | What does CR_0 leave to later slices? | Q9.1 to Q9.7 |
 
 ## Q10 · Can you give examples?
 
+`Q10.1` Every example draws its people from the cast in `pgc-ri2-conformance/cast/CAST.json`: Bachi
+Peachy (`fakepeachy@gmail.com`, wallet Yes), Bhash Ganti (`bachipeachy@gmail.com`, wallet Yes, the contacts administrator),
+Bachi (`centristuprising@gmail.com`, wallet Yes), Gomer Adams (`gomer.adams@omnibachi.org`, wallet
+No), Isha Adams (`isha.adams@omnibachi.org`, wallet No) and Liam Adams
+(`liam.adams@omnibachi.org`, wallet No). The scenario registers all six.
+
+`Q10.2` A mistake in an example is one a cast member makes while typing. No example makes up a
+person.
+
 | Given | Request, with values | What happens | Runs in |
 | --- | --- | --- | --- |
-| `Q10.1` No contacts | Ada registers: first name Ada, `ada@example.com` | Saved at registered, with web wallet No; S4 | This change |
-| `Q10.2` No contacts | Bo registers: Bo, Li, `bo@example.com`, web wallet Yes | Saved at registered; S4. The event carries web wallet Yes | This change |
-| `Q10.3` Ada registered | Ada registers again: Ada, ` ADA@Example.com ` | Refused; S3 | This change |
-| `Q10.4` No contacts | Cy registers: a first name of spaces only, `cy@example.com` | Refused; S1 | This change |
-| `Q10.5` No contacts | Cy registers: Cy, `cy@example` | Refused; S2, "Please check your current email." | This change |
-| `Q10.6` No contacts | Cy registers: `C<y>`, `cy@example.com` | Refused; S2, "Please check your name." | This change |
-| `Q10.7` No contacts | Cy registers: Cy, `cy@example.com`, web wallet Maybe | Refused; S2, "Please check your web wallet choice." | This change |
-| `Q10.8` No contacts | A caller the platform cannot name registers: Cy, `cy@example.com` | Refused; S0 | This change |
-| `Q10.9` Ada registered | Ada views her contact | Shown | This change |
-| `Q10.10` Ada and Bo registered | Ada views Bo's contact | Refused: "Not authorized." | This change |
-| `Q10.11` Ada registered | A caller the platform cannot name views Ada's contact | Refused: "Not authorized." | This change |
-| `Q10.12` Ada and Bo registered | The administrator lists contacts | Ada and Bo, in contact id order | This change |
-| `Q10.13` Ada registered | Ada lists contacts | Refused: "Not authorized." | This change |
-| `Q10.14` Ada registered | Ada changes her email to `ada@new.example` | Changed; the registration email stays `ada@example.com` | This change |
-| `Q10.15` Ada and Bo registered | Ada changes her email to `bo@example.com` | Refused: "This email address is already registered." | This change |
-| `Q10.16` Ada registered | Ada changes her email to `ada@new` | Refused: "Please check your current email." | This change |
-| `Q10.17` Ada registered | A caller the platform cannot name changes Ada's email | Refused: "Not authorized." | This change |
-| `Q10.18` Ada registered | Ada asks to be forgotten | Forgotten; names and email addresses erased | This change |
-| `Q10.19` Ada registered | A caller the platform cannot name asks to forget Ada | Refused: "Not authorized." | This change |
-| `Q10.20` Ada forgotten | Ada registers again as `ada@example.com` | Registered, with a new contact id; S4 | This change |
-| `Q10.21` Ada registered | The administrator removes Ada's contact | Refused: "Forget the contact before removing it." | This change |
-| `Q10.22` Ada forgotten | The administrator removes Ada's contact | Removed for good | This change |
-| `Q10.23` Ada forgotten | Ada removes her own contact | Refused: "Not authorized." | This change |
+| `Q10.3` No contacts | Bachi Peachy registers: Bachi, Peachy, `fakepeachy@gmail.com`, web wallet Yes | Saved at registered; S4. The event carries web wallet Yes | This change |
+| `Q10.4` No contacts | Gomer registers: Gomer, Adams, `gomer.adams@omnibachi.org` | Saved at registered, with web wallet No; S4 | This change |
+| `Q10.5` No contacts | Bachi registers with one name: Bachi, `centristuprising@gmail.com`, web wallet Yes | Saved at registered; S4 | This change |
+| `Q10.6` Bachi Peachy registered | Bachi Peachy registers again: Bachi, ` FakePeachy@Gmail.com ` | Refused; S3 | This change |
+| `Q10.7` No contacts | Isha registers: a first name of spaces only, `isha.adams@omnibachi.org` | Refused; S1 | This change |
+| `Q10.8` No contacts | Isha registers: Isha, Adams, `isha.adams@omnibachi` | Refused; S2, "Please check your current email." | This change |
+| `Q10.9` No contacts | Liam registers: `L<iam>`, Adams, `liam.adams@omnibachi.org` | Refused; S2, "Please check your name." | This change |
+| `Q10.10` No contacts | Liam registers: Liam, Adams, `liam.adams@omnibachi.org`, web wallet Maybe | Refused; S2, "Please check your web wallet choice." | This change |
+| `Q10.11` No contacts | A caller the platform cannot name registers Liam | Refused; S0 | This change |
+| `Q10.12` Bachi Peachy registered | Bachi Peachy views her contact | Shown | This change |
+| `Q10.13` Bachi Peachy and Gomer registered | Bachi Peachy views Gomer's contact | Refused: "Not authorized." | This change |
+| `Q10.14` Bachi Peachy registered | A caller the platform cannot name views Bachi Peachy's contact | Refused: "Not authorized." | This change |
+| `Q10.15` Bachi Peachy and Gomer registered | Bhash, as the administrator, lists contacts | Both contacts | This change |
+| `Q10.16` Bachi Peachy registered | Bachi Peachy lists contacts | Refused: "Not authorized." | This change |
+| `Q10.17` Bachi Peachy registered | Bachi Peachy changes her email to `fakepeachy+new@gmail.com` | Changed; the registration email stays `fakepeachy@gmail.com` | This change |
+| `Q10.18` Bachi Peachy and Gomer registered | Bachi Peachy changes her email to `gomer.adams@omnibachi.org` | Refused: "This email address is already registered." | This change |
+| `Q10.19` Bachi Peachy registered | Bachi Peachy changes her email to `fakepeachy@gmail` | Refused: "Please check your current email." | This change |
+| `Q10.20` Bachi Peachy registered | A caller the platform cannot name changes Bachi Peachy's email | Refused: "Not authorized." | This change |
+| `Q10.21` Bachi Peachy registered, then changed her email to `fakepeachy+new@gmail.com` | Isha registers with Bachi Peachy's registration email by mistake: Isha, Adams, `fakepeachy@gmail.com` | Refused; S3. The registration email stays taken | This change |
+| `Q10.22` Bachi Peachy registered | Bachi Peachy asks to be forgotten | Deleted | This change |
+| `Q10.23` Bachi Peachy registered | A caller the platform cannot name asks to forget Bachi Peachy | Refused: "Not authorized." | This change |
+| `Q10.24` Bachi Peachy forgotten | Bachi Peachy registers again as `fakepeachy@gmail.com` | Registered, with a new contact id; S4 | This change |
+| `Q10.25` Gomer registered | Bhash, as the administrator, forgets Gomer's contact | Deleted | This change |
+| `Q10.26` Bachi Peachy registered | web_fun verifies `fakepeachy@gmail.com` | Registered | This change |
+| `Q10.27` No contacts | web_fun verifies `liam.adams@omnibachi.org` | Not registered | This change |
+| `Q10.28` Bachi Peachy registered | Bachi Peachy verifies `fakepeachy@gmail.com` | Refused: "Not authorized." Only a member domain verifies | This change |
 
 ```yaml
 RN-1:
   kind: case
-  title: "A person registers"
-  from: [Q10.1]
+  title: "A person who wants a wallet registers"
+  from: [Q10.3]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1191,16 +1245,16 @@ RN-1:
     when: register contact
     caller: person
     given: no contacts
-    request: {first name: Ada, current email: ada@example.com}
+    request: {first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: "Yes"}
     then: contact registered
     shows: {message: Thank you for registering.}
-    keeps: a contact at registered, with web wallet No and registration email ada@example.com, and a trail entry
-    because: no contact uses the current email
+    keeps: a contact at registered, with web wallet Yes and registration email fakepeachy@gmail.com, and a trail entry
+    because: no contact uses the address; the event carries web wallet Yes, which slice 2's KYC review hears
 
 RN-2:
   kind: case
-  title: "A person who wants a wallet registers"
-  from: [Q10.2]
+  title: "A person registers, with web wallet left out"
+  from: [Q10.4]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1208,16 +1262,33 @@ RN-2:
     when: register contact
     caller: person
     given: no contacts
-    request: {first name: Bo, last name: Li, current email: bo@example.com, web wallet: "Yes"}
+    request: {first name: Gomer, last name: Adams, current email: gomer.adams@omnibachi.org}
     then: contact registered
     shows: {message: Thank you for registering.}
-    keeps: a contact at registered, with web wallet Yes, and a trail entry
-    because: the event carries web wallet Yes, which slice 2's KYC review hears
+    keeps: a contact at registered, with web wallet No, and a trail entry
+    because: web wallet left out means No
 
 RN-3:
   kind: case
-  title: "A current email is registered once, ignoring case and spaces"
-  from: [Q10.3]
+  title: "A person with one name registers"
+  from: [Q10.5]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: person
+    given: no contacts
+    request: {first name: Bachi, current email: centristuprising@gmail.com, web wallet: "Yes"}
+    then: contact registered
+    shows: {message: Thank you for registering.}
+    keeps: a contact at registered, with no middle or last name, and a trail entry
+    because: only the first name is required
+
+RN-4:
+  kind: case
+  title: "An address is registered once, ignoring case and spaces"
+  from: [Q10.6]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1226,84 +1297,84 @@ RN-3:
     caller: person
     after: [RN-1]
     given: the contact of RN-1
-    request: {first name: Ada, current email: " ADA@Example.com "}
+    request: {first name: Bachi, current email: " FakePeachy@Gmail.com "}
     then: refused, email already registered
     shows: {message: This email address is already registered. Please log in.}
     keeps: only a trail entry
-    because: the current email matches Ada's, ignoring case and spaces
-
-RN-4:
-  kind: case
-  title: "The first name is required"
-  from: [Q10.4]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: register contact
-    caller: cy@example.com
-    given: no contacts
-    request: {first name: "   ", current email: cy@example.com}
-    then: refused
-    shows: {message: Please enter your first name and current email.}
-    keeps: only a trail entry
-    because: spaces only count as left out
+    because: the address matches Bachi Peachy's, ignoring case and spaces
 
 RN-5:
   kind: case
-  title: "The current email must be valid"
-  from: [Q10.5]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: register contact
-    caller: cy@example.com
-    given: no contacts
-    request: {first name: Cy, current email: cy@example}
-    then: refused
-    shows: {message: Please check your current email.}
-    keeps: only a trail entry
-    because: the domain holds no dot
-
-RN-6:
-  kind: case
-  title: "A name holds no < > or @"
-  from: [Q10.6]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: register contact
-    caller: cy@example.com
-    given: no contacts
-    request: {first name: C<y>, current email: cy@example.com}
-    then: refused
-    shows: {message: Please check your name.}
-    keeps: only a trail entry
-    because: the first name holds < and >
-
-RN-7:
-  kind: case
-  title: "The web wallet choice is Yes or No"
+  title: "The first name is required"
   from: [Q10.7]
   feeds: [O-5]
   label: decision
   since: CR_0
   value:
     when: register contact
-    caller: cy@example.com
+    caller: isha.adams@omnibachi.org
     given: no contacts
-    request: {first name: Cy, current email: cy@example.com, web wallet: Maybe}
+    request: {first name: "   ", current email: isha.adams@omnibachi.org}
+    then: refused
+    shows: {message: Please enter your first name and current email.}
+    keeps: only a trail entry
+    because: spaces only count as left out
+
+RN-6:
+  kind: case
+  title: "The current email must be valid"
+  from: [Q10.8]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: isha.adams@omnibachi.org
+    given: no contacts
+    request: {first name: Isha, last name: Adams, current email: isha.adams@omnibachi}
+    then: refused
+    shows: {message: Please check your current email.}
+    keeps: only a trail entry
+    because: the domain holds no dot
+
+RN-7:
+  kind: case
+  title: "A name holds no < > or @"
+  from: [Q10.9]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: liam.adams@omnibachi.org
+    given: no contacts
+    request: {first name: L<iam>, last name: Adams, current email: liam.adams@omnibachi.org}
+    then: refused
+    shows: {message: Please check your name.}
+    keeps: only a trail entry
+    because: the first name holds < and >
+
+RN-8:
+  kind: case
+  title: "The web wallet choice is Yes or No"
+  from: [Q10.10]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: liam.adams@omnibachi.org
+    given: no contacts
+    request: {first name: Liam, last name: Adams, current email: liam.adams@omnibachi.org, web wallet: Maybe}
     then: refused
     shows: {message: Please check your web wallet choice.}
     keeps: only a trail entry
     because: Maybe is neither Yes nor No
 
-RN-8:
+RN-9:
   kind: case
   title: "A caller the platform cannot name may not register"
-  from: [Q10.8]
+  from: [Q10.11]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1311,16 +1382,16 @@ RN-8:
     when: register contact
     caller: ""
     given: no contacts
-    request: {first name: Cy, current email: cy@example.com}
+    request: {first name: Liam, last name: Adams, current email: liam.adams@omnibachi.org}
     then: refused
     shows: {message: Registration is not available.}
     keeps: only a trail entry
     because: the authorization refuses a request with no name (S0)
 
-RN-9:
+RN-10:
   kind: case
   title: "A person views their own contact"
-  from: [Q10.9]
+  from: [Q10.12]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1334,16 +1405,16 @@ RN-9:
     keeps: a trail entry
     because: the contact's current email is the caller's
 
-RN-10:
+RN-11:
   kind: case
   title: "A person may not view another's contact"
-  from: [Q10.10]
+  from: [Q10.13]
   feeds: [O-5]
   label: decision
   since: CR_0
   value:
     when: view contact
-    caller: ada@example.com
+    caller: fakepeachy@gmail.com
     after: [RN-1, RN-2]
     given: the contacts of RN-1 and RN-2
     request: {contact: "@RN-2"}
@@ -1352,10 +1423,10 @@ RN-10:
     keeps: only a trail entry
     because: the guard refuses a contact whose current email is not the caller's
 
-RN-11:
+RN-12:
   kind: case
   title: "A caller the platform cannot name may not view"
-  from: [Q10.11]
+  from: [Q10.14]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1370,10 +1441,10 @@ RN-11:
     keeps: only a trail entry
     because: the authorization refuses a request with no name
 
-RN-12:
+RN-13:
   kind: case
   title: "The administrator lists contacts"
-  from: [Q10.12]
+  from: [Q10.15]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1387,16 +1458,16 @@ RN-12:
     keeps: a trail entry
     because: with no stage given, the list holds every contact
 
-RN-13:
+RN-14:
   kind: case
   title: "A person may not list contacts"
-  from: [Q10.13]
+  from: [Q10.16]
   feeds: [O-5]
   label: decision
   since: CR_0
   value:
     when: list contacts
-    caller: ada@example.com
+    caller: fakepeachy@gmail.com
     after: [RN-1]
     given: the contact of RN-1
     request: {}
@@ -1405,10 +1476,10 @@ RN-13:
     keeps: only a trail entry
     because: only the administrator lists contacts
 
-RN-14:
+RN-15:
   kind: case
   title: "A person changes their current email"
-  from: [Q10.14]
+  from: [Q10.17]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1417,15 +1488,15 @@ RN-14:
     caller: person
     after: [RN-1]
     given: the contact of RN-1
-    request: {contact: "@RN-1", current email: ada@new.example}
+    request: {contact: "@RN-1", current email: fakepeachy+new@gmail.com}
     then: contact email changed
-    keeps: the contact with current email ada@new.example and registration email ada@example.com, and a trail entry
+    keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
     because: no contact uses the new address
 
-RN-15:
+RN-16:
   kind: case
   title: "A new current email must be free"
-  from: [Q10.15]
+  from: [Q10.18]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1434,34 +1505,34 @@ RN-15:
     caller: person
     after: [RN-1, RN-2]
     given: the contacts of RN-1 and RN-2
-    request: {contact: "@RN-1", current email: bo@example.com}
+    request: {contact: "@RN-1", current email: gomer.adams@omnibachi.org}
     then: refused, email already registered
     shows: {message: This email address is already registered.}
     keeps: only a trail entry
-    because: Bo's contact uses the address
+    because: Gomer's contact uses the address
 
-RN-16:
+RN-17:
   kind: case
   title: "A new current email must be valid"
-  from: [Q10.16]
+  from: [Q10.19]
   feeds: [O-5]
   label: decision
   since: CR_0
   value:
     when: change contact email
-    caller: ada@example.com
+    caller: fakepeachy@gmail.com
     after: [RN-1]
     given: the contact of RN-1
-    request: {contact: "@RN-1", current email: ada@new}
+    request: {contact: "@RN-1", current email: fakepeachy@gmail}
     then: refused
     shows: {message: Please check your current email.}
     keeps: only a trail entry
     because: the domain holds no dot
 
-RN-17:
+RN-18:
   kind: case
   title: "A caller the platform cannot name may not change an email"
-  from: [Q10.17]
+  from: [Q10.20]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1470,16 +1541,34 @@ RN-17:
     caller: ""
     after: [RN-1]
     given: the contact of RN-1
-    request: {contact: "@RN-1", current email: ada@new.example}
+    request: {contact: "@RN-1", current email: fakepeachy+new@gmail.com}
     then: refused
     shows: {message: Not authorized.}
     keeps: only a trail entry
     because: the authorization refuses a request with no name
 
-RN-18:
+RN-19:
+  kind: case
+  title: "A registration email stays taken after the current email changes"
+  from: [Q10.21]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: person
+    after: [RN-1, RN-15]
+    given: the contact of RN-1, whose current email changed as in RN-15
+    request: {first name: Isha, last name: Adams, current email: fakepeachy@gmail.com}
+    then: refused, email already registered
+    shows: {message: This email address is already registered. Please log in.}
+    keeps: only a trail entry
+    because: the address is Bachi Peachy's registration email, the contact's key
+
+RN-20:
   kind: case
   title: "A person asks to be forgotten"
-  from: [Q10.18]
+  from: [Q10.22]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1490,14 +1579,14 @@ RN-18:
     given: the contact of RN-1
     request: {contact: "@RN-1"}
     then: contact forgotten
-    shows: {message: Your details are erased.}
-    keeps: the contact at forgotten, with no names and no email addresses, and a trail entry
+    shows: {message: The contact is deleted.}
+    keeps: no contact, and a trail entry
     because: a person may ask to be forgotten
 
-RN-19:
+RN-21:
   kind: case
   title: "A caller the platform cannot name may not forget a contact"
-  from: [Q10.19]
+  from: [Q10.23]
   feeds: [O-5]
   label: decision
   since: CR_0
@@ -1512,81 +1601,98 @@ RN-19:
     keeps: only a trail entry
     because: the authorization refuses a request with no name
 
-RN-20:
+RN-22:
   kind: case
   title: "A forgotten person's address is free again"
-  from: [Q10.20]
+  from: [Q10.24]
   feeds: [O-5]
   label: decision
   since: CR_0
   value:
     when: register contact
     caller: person
-    after: [RN-1, RN-18]
-    given: the contact of RN-1, forgotten as in RN-18
-    request: {first name: Ada, current email: ada@example.com}
+    after: [RN-1, RN-20]
+    given: the contact of RN-1, forgotten as in RN-20
+    request: {first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: "Yes"}
     then: contact registered
     shows: {message: Thank you for registering.}
-    keeps: a second contact at registered, with a new contact id
-    because: a forgotten contact holds no email address
-
-RN-21:
-  kind: case
-  title: "Only a forgotten contact is removed"
-  from: [Q10.21]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: remove contact
-    caller: contacts administrator
-    after: [RN-1]
-    given: the contact of RN-1
-    request: {contact: "@RN-1"}
-    then: refused, contact not forgotten
-    shows: {message: Forget the contact before removing it.}
-    keeps: only a trail entry
-    because: the contact stands at registered
-
-RN-22:
-  kind: case
-  title: "The administrator removes a forgotten contact"
-  from: [Q10.22]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: remove contact
-    caller: contacts administrator
-    after: [RN-1, RN-18]
-    given: the contact of RN-1, forgotten as in RN-18
-    request: {contact: "@RN-1"}
-    then: contact removed
-    keeps: the contact at removed, and a trail entry
-    because: the contact stands at forgotten
+    keeps: a new contact at registered, with a new contact id
+    because: forgetting deleted the old contact, so its addresses are free
 
 RN-23:
   kind: case
-  title: "A person may not remove a contact"
-  from: [Q10.23]
+  title: "The administrator forgets a contact"
+  from: [Q10.25]
   feeds: [O-5]
   label: decision
   since: CR_0
   value:
-    when: remove contact
-    caller: ada@example.com
-    after: [RN-1, RN-18]
-    given: the contact of RN-1, forgotten as in RN-18
-    request: {contact: "@RN-1"}
+    when: forget contact
+    caller: contacts administrator
+    after: [RN-2]
+    given: the contact of RN-2
+    request: {contact: "@RN-2"}
+    then: contact forgotten
+    shows: {message: The contact is deleted.}
+    keeps: no contact, and a trail entry
+    because: the administrator may forget any contact
+
+RN-24:
+  kind: case
+  title: "A member verifies a registered person"
+  from: [Q10.26]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: verify person
+    caller: member domain
+    after: [RN-1]
+    given: the contact of RN-1
+    request: {current email: fakepeachy@gmail.com}
+    then: person verified
+    keeps: a trail entry
+    because: a registered contact has the address
+
+RN-25:
+  kind: case
+  title: "A member verifies a person who is not registered"
+  from: [Q10.27]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: verify person
+    caller: member domain
+    given: no contacts
+    request: {current email: liam.adams@omnibachi.org}
+    then: person verified
+    keeps: a trail entry
+    because: the answer is not registered, and the member refuses Liam
+
+RN-26:
+  kind: case
+  title: "Only a member domain verifies"
+  from: [Q10.28]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: verify person
+    caller: fakepeachy@gmail.com
+    after: [RN-1]
+    given: the contact of RN-1
+    request: {current email: fakepeachy@gmail.com}
     then: refused
     shows: {message: Not authorized.}
     keeps: only a trail entry
-    because: only the administrator removes a contact
+    because: only a member domain verifies a person
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C10.1 | Which successes and refusals show the rules, with real values? | Q10.1 to Q10.23 |
+| C10.1 | Which cast do the examples use, and how does an example show a mistake? | Q10.1, Q10.2 |
+| C10.2 | Which successes and refusals show the rules, with real values? | Q10.3 to Q10.28 |
 
 ## Q11 · Would you like to add any other information about this problem?
 

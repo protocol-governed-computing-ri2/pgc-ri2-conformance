@@ -18,30 +18,29 @@ name: web_contacts
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: Following is summary level requirements. As a first time (new) user registration, the following information is provided by the user: first_name, mandatory text string, alpha-numeric OK; middle_name, optional text string, default ""; last_name, optional text string, default ""; current_email, mandatory, the email from which the user is making the request; web_wallet, optional, Yes/No, default No. The system adds one additional field: registration_email, the same as the current email, and then it becomes immutable. The system takes the following actions. There are three scenarios. Check if the current user is already in the contact database. If the contact exists, then reject the duplicate registration and send a link to log in as a registered user. If the user is new and did not want a web_wallet, then there is no need to verify the user (i.e. the KYC process). Simply save their data and send a web_mail notification "thank you for registering". If the user requested a web_wallet, then the user needs to be KYC accepted to create a web_wallet.
+statement: Following is summary level requirements. As a first time (new) user registration, the following information is provided by the user: first_name, mandatory text string, alpha-numeric OK; middle_name, optional text string, default ""; last_name, optional text string, default ""; current_email, mandatory, the email from which the user is making the request; web_wallet, optional, Yes/No, default No. The system adds one additional field: registration_email, the same as the current email, and then it becomes immutable. The system takes the following actions. There are three scenarios. Check if the current user is already in the contact database. If the contact exists, then reject the duplicate registration and send a link to log in as a registered user. If the user is new and did not want a web_wallet, then there is no need to verify the user (i.e. the KYC process). Simply save their data and send a web_mail notification "thank you for registering". If the user requested a web_wallet, then the user needs to be KYC accepted to create a web_wallet. The contacts are saved as a database of all contacts for people to inspect, with the registration email as its unique and immutable key. Unless a person is in the contacts database, no other web_* domain serves them.
 leaves_out:
   - Sending the thank-you, which slice 2's web_mail does.
   - KYC review, which slice 2 adds.
   - Login and its link, which slice 2 adds.
   - Opening a wallet, which slice 2's web_wallet does.
+  - The other members' check of each caller, which slice 2 adds to each member.
   - Real sign-in security.
 clarified:
   - asked: May the worker add a one-paragraph summary of the requirements?
     answered_in:
-      - Q2.16
-  - asked: Who does the domain serve, and why does it matter?
-    answered_in:
-      - Q2.17
-  - asked: What may a person do, and never do? Does anyone else take part?
+      - Q2.19
+  - asked: What may a person do, and never do? Who else takes part?
     answered_in:
       - Q3.1
       - Q3.2
+      - Q3.3
   - asked: How does the service know who asks?
     answered_in:
-      - Q3.3
+      - Q3.4
   - asked: Do web_mail or the KYC reviewer call web_contacts?
     answered_in:
-      - Q3.4
+      - Q3.5
   - asked: Which fields does registration take, and when is each valid? What does alpha-numeric OK allow?
     answered_in:
       - Q4.2
@@ -69,15 +68,18 @@ clarified:
       - Q4.20
       - Q4.21
       - Q4.22
-      - Q4.23
       - Q4.24
       - Q4.25
+  - asked: How does another member check that a caller is registered?
+    answered_in:
+      - Q4.23
   - asked: When are two registrations the same person, and what of the same request twice?
     answered_in:
       - Q5.1
       - Q5.2
       - Q5.3
       - Q5.4
+      - Q5.5
   - asked: Which fields does the contact hold, now and for every later slice?
     answered_in:
       - Q6.1
@@ -90,15 +92,19 @@ clarified:
       - Q6.8
       - Q6.9
       - Q6.10
+      - Q6.11
+  - asked: Where do people inspect the contacts database, and is it the store?
+    answered_in:
+      - Q6.12
   - asked: How does web_wallet know a person without knowing who they are?
     answered_in:
       - Q6.11
+      - Q6.14
   - asked: What stays private, and what does the activity trail hold?
     answered_in:
-      - Q6.12
-      - Q6.13
       - Q6.14
       - Q6.15
+      - Q6.16
   - asked: Which events does the domain announce, and who picks them up?
     answered_in:
       - Q7.1
@@ -107,6 +113,11 @@ clarified:
       - Q7.4
       - Q7.5
       - Q7.6
+      - Q7.7
+  - asked: Which cast do the examples use, and how does an example show a mistake?
+    answered_in:
+      - Q10.1
+      - Q10.2
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -153,18 +164,17 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   enters:
     contact: the contact id
   sees: one status
-  updates: erases the person's details
+  updates: deletes the contact
   messages:
     - Not authorized.
-    - Your details are erased.
-- through: a web page
+    - The contact is deleted.
+- through: a call from another member domain
   enters:
-    contact: the contact id
-  sees: one status
-  updates: removes the contact
+    current email: the caller's email address
+  sees: registered, or not registered
+  updates: nothing
   messages:
     - Not authorized.
-    - Forget the contact before removing it.
 ```
 
 ### Back office: the support staff's view
@@ -182,6 +192,10 @@ fields: `need`, such as a console log for troubleshooting; `for`; `kept`
 `many` · seeds `DBCS` · traces `6c` §5 (its stores), §6
 fields: `need`, `keeps`, `reviewed_by`, `removed_by`
 ```yaml
+- need: the contacts database for people to read
+  keeps: data/web_contacts/contacts.json, every registered contact keyed by registration email, which the platform writes after each commit as a view of the record store
+  reviewed_by: the contacts administrator
+  removed_by: the platform rewrites it after each commit; forget drops the contact from it
 - need: the activity trail
   keeps: every request, answered or refused, with no personal details
   reviewed_by: the contacts administrator
@@ -220,6 +234,8 @@ fields: `actor`, `identified_by`
   identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
 - actor: contacts administrator
   identified_by: the name contacts administrator, which the service takes on trust. The service reads that authorization and never grants it.
+- actor: member domain
+  identified_by: the name member domain, which the platform gives a call from another member of the federation, such as web_fun. Slice 2's federation names its members.
 ```
 
 ### B-5 · authorization · Which actors may call each operation, and when?
@@ -264,20 +280,21 @@ fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name 
 - operation: forget contact
   actors:
     - person
-  when: actor.name != ''
-  guard: contact.current_email == actor.name
-  refuses_with: Not authorized.
-  keeps: the activity trail keeps every request, admitted or refused
-  checked: before web_contacts changes anything
-  reason: only the person asks to be forgotten
-- operation: remove contact
-  actors:
     - contacts administrator
-  when: actor.name == 'contacts administrator'
+  when: actor.name != ''
+  guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the administrator removes a contact, and only once the person is forgotten
+  reason: a person asks to be forgotten; the administrator may forget any contact
+- operation: verify person
+  actors:
+    - member domain
+  when: actor.name == 'member domain'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads any contact
+  reason: web_contacts is the single source of people. Every other member serves only a registered person
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -317,15 +334,12 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     contact forgotten: accepted
     refused: refused
   says:
-    contact forgotten: Your details are erased.
-- operation: remove contact
-  public_name: contacts.remove
+    contact forgotten: The contact is deleted.
+- operation: verify person
+  public_name: contacts.verify
   result_classes:
-    contact removed: accepted
-    refused, contact not forgotten: refused
+    person verified: accepted
     refused: refused
-  says:
-    refused, contact not forgotten: Forget the contact before removing it.
 ```
 
 ### B-7 · subdomain · Which parts of the domain own their own records?
@@ -424,7 +438,6 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     same_when: exactly
     states:
       - registered
-      - forgotten
     when_none_given: lists every record
 - operation: change contact email
   subdomain: contacts
@@ -460,8 +473,8 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   subdomain: contacts
   does: change
   thing: contact
-  may_change: the stage, and it erases the names and both email addresses
-  keeps: the contact id, the web wallet choice, the KYC grounds and the wallet address
+  may_change: everything; the contact is deleted
+  keeps: nothing; the contact id is never given again
   inputs:
     contact:
       type: text
@@ -476,39 +489,36 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       out_of_state: refused
   affects:
     contact:
-      change: forgotten
+      change: deleted
       from: registered
-      to: forgotten
+      to: deleted
       erases:
         - first name
         - middle name
         - last name
         - current email
         - registration email
-- operation: remove contact
+        - KYC grounds
+        - wallet address
+- operation: verify person
   subdomain: contacts
-  does: change
+  does: query
   thing: contact
-  may_change: the stage
-  keeps: nothing; the contact goes for good
   inputs:
-    contact:
+    current email:
       type: text
       required: true
-      means: the contact id
+      means: the caller's email address, as the other member's platform names it
   outcomes:
-    - contact removed
-    - refused, contact not forgotten
+    - person verified
     - refused
-  finds:
-    contact:
-      missing: refused
-      out_of_state: refused, contact not forgotten
-  affects:
-    contact:
-      change: removed
-      from: forgotten
-      to: removed
+  filters:
+    match:
+      current email: current email
+    same_when: ignoring case and repeated spaces
+    states:
+      - registered
+    when_none_given: lists nothing
 ```
 
 ### O-2 · rule · What must an operation meet?
@@ -569,10 +579,9 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
   event: contact forgotten
   carries:
     - contact
-- operation: remove contact
-  event: contact removed
-  carries:
-    - contact
+- operation: verify person
+  event: person verified
+  carries: []
 ```
 
 ### O-5 · case · Given a state, which outcome does a request give, and why?
@@ -583,76 +592,92 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   caller: person
   given: no contacts
   request:
-    first name: Ada
-    current email: ada@example.com
-  then: contact registered
-  shows:
-    message: Thank you for registering.
-  keeps: a contact at registered, with web wallet No and registration email ada@example.com, and a trail entry
-  because: no contact uses the current email
-- when: register contact
-  caller: person
-  given: no contacts
-  request:
-    first name: Bo
-    last name: Li
-    current email: bo@example.com
+    first name: Bachi
+    last name: Peachy
+    current email: fakepeachy@gmail.com
     web wallet: Yes
   then: contact registered
   shows:
     message: Thank you for registering.
-  keeps: a contact at registered, with web wallet Yes, and a trail entry
-  because: the event carries web wallet Yes, which slice 2's KYC review hears
+  keeps: a contact at registered, with web wallet Yes and registration email fakepeachy@gmail.com, and a trail entry
+  because: no contact uses the address; the event carries web wallet Yes, which slice 2's KYC review hears
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Gomer
+    last name: Adams
+    current email: gomer.adams@omnibachi.org
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a contact at registered, with web wallet No, and a trail entry
+  because: web wallet left out means No
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Bachi
+    current email: centristuprising@gmail.com
+    web wallet: Yes
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a contact at registered, with no middle or last name, and a trail entry
+  because: only the first name is required
 - when: register contact
   caller: person
   given: the contact of RN-1
   request:
-    first name: Ada
-    current email: " ADA@Example.com "
+    first name: Bachi
+    current email: " FakePeachy@Gmail.com "
   then: refused, email already registered
   shows:
     message: This email address is already registered. Please log in.
   keeps: only a trail entry
-  because: the current email matches Ada's, ignoring case and spaces
+  because: the address matches Bachi Peachy's, ignoring case and spaces
 - when: register contact
-  caller: cy@example.com
+  caller: isha.adams@omnibachi.org
   given: no contacts
   request:
     first name: "   "
-    current email: cy@example.com
+    current email: isha.adams@omnibachi.org
   then: refused
   shows:
     message: Please enter your first name and current email.
   keeps: only a trail entry
   because: spaces only count as left out
 - when: register contact
-  caller: cy@example.com
+  caller: isha.adams@omnibachi.org
   given: no contacts
   request:
-    first name: Cy
-    current email: cy@example
+    first name: Isha
+    last name: Adams
+    current email: isha.adams@omnibachi
   then: refused
   shows:
     message: Please check your current email.
   keeps: only a trail entry
   because: the domain holds no dot
 - when: register contact
-  caller: cy@example.com
+  caller: liam.adams@omnibachi.org
   given: no contacts
   request:
-    first name: C<y>
-    current email: cy@example.com
+    first name: L<iam>
+    last name: Adams
+    current email: liam.adams@omnibachi.org
   then: refused
   shows:
     message: Please check your name.
   keeps: only a trail entry
   because: the first name holds < and >
 - when: register contact
-  caller: cy@example.com
+  caller: liam.adams@omnibachi.org
   given: no contacts
   request:
-    first name: Cy
-    current email: cy@example.com
+    first name: Liam
+    last name: Adams
+    current email: liam.adams@omnibachi.org
     web wallet: Maybe
   then: refused
   shows:
@@ -663,8 +688,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   caller: ""
   given: no contacts
   request:
-    first name: Cy
-    current email: cy@example.com
+    first name: Liam
+    last name: Adams
+    current email: liam.adams@omnibachi.org
   then: refused
   shows:
     message: Registration is not available.
@@ -679,7 +705,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   keeps: a trail entry
   because: the contact's current email is the caller's
 - when: view contact
-  caller: ada@example.com
+  caller: fakepeachy@gmail.com
   given: the contacts of RN-1 and RN-2
   request:
     contact: @RN-2
@@ -706,7 +732,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   keeps: a trail entry
   because: with no stage given, the list holds every contact
 - when: list contacts
-  caller: ada@example.com
+  caller: fakepeachy@gmail.com
   given: the contact of RN-1
   request: {}
   then: refused
@@ -719,27 +745,27 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   given: the contact of RN-1
   request:
     contact: @RN-1
-    current email: ada@new.example
+    current email: fakepeachy+new@gmail.com
   then: contact email changed
-  keeps: the contact with current email ada@new.example and registration email ada@example.com, and a trail entry
+  keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
   because: no contact uses the new address
 - when: change contact email
   caller: person
   given: the contacts of RN-1 and RN-2
   request:
     contact: @RN-1
-    current email: bo@example.com
+    current email: gomer.adams@omnibachi.org
   then: refused, email already registered
   shows:
     message: This email address is already registered.
   keeps: only a trail entry
-  because: Bo's contact uses the address
+  because: Gomer's contact uses the address
 - when: change contact email
-  caller: ada@example.com
+  caller: fakepeachy@gmail.com
   given: the contact of RN-1
   request:
     contact: @RN-1
-    current email: ada@new
+    current email: fakepeachy@gmail
   then: refused
   shows:
     message: Please check your current email.
@@ -750,12 +776,24 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   given: the contact of RN-1
   request:
     contact: @RN-1
-    current email: ada@new.example
+    current email: fakepeachy+new@gmail.com
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
   because: the authorization refuses a request with no name
+- when: register contact
+  caller: person
+  given: the contact of RN-1, whose current email changed as in RN-15
+  request:
+    first name: Isha
+    last name: Adams
+    current email: fakepeachy@gmail.com
+  then: refused, email already registered
+  shows:
+    message: This email address is already registered. Please log in.
+  keeps: only a trail entry
+  because: the address is Bachi Peachy's registration email, the contact's key
 - when: forget contact
   caller: person
   given: the contact of RN-1
@@ -763,8 +801,8 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     contact: @RN-1
   then: contact forgotten
   shows:
-    message: Your details are erased.
-  keeps: the contact at forgotten, with no names and no email addresses, and a trail entry
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
   because: a person may ask to be forgotten
 - when: forget contact
   caller: ""
@@ -778,43 +816,53 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name
 - when: register contact
   caller: person
-  given: the contact of RN-1, forgotten as in RN-18
+  given: the contact of RN-1, forgotten as in RN-20
   request:
-    first name: Ada
-    current email: ada@example.com
+    first name: Bachi
+    last name: Peachy
+    current email: fakepeachy@gmail.com
+    web wallet: Yes
   then: contact registered
   shows:
     message: Thank you for registering.
-  keeps: a second contact at registered, with a new contact id
-  because: a forgotten contact holds no email address
-- when: remove contact
+  keeps: a new contact at registered, with a new contact id
+  because: forgetting deleted the old contact, so its addresses are free
+- when: forget contact
   caller: contacts administrator
+  given: the contact of RN-2
+  request:
+    contact: @RN-2
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: the administrator may forget any contact
+- when: verify person
+  caller: member domain
   given: the contact of RN-1
   request:
-    contact: @RN-1
-  then: refused, contact not forgotten
-  shows:
-    message: Forget the contact before removing it.
-  keeps: only a trail entry
-  because: the contact stands at registered
-- when: remove contact
-  caller: contacts administrator
-  given: the contact of RN-1, forgotten as in RN-18
+    current email: fakepeachy@gmail.com
+  then: person verified
+  keeps: a trail entry
+  because: a registered contact has the address
+- when: verify person
+  caller: member domain
+  given: no contacts
   request:
-    contact: @RN-1
-  then: contact removed
-  keeps: the contact at removed, and a trail entry
-  because: the contact stands at forgotten
-- when: remove contact
-  caller: ada@example.com
-  given: the contact of RN-1, forgotten as in RN-18
+    current email: liam.adams@omnibachi.org
+  then: person verified
+  keeps: a trail entry
+  because: the answer is not registered, and the member refuses Liam
+- when: verify person
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1
   request:
-    contact: @RN-1
+    current email: fakepeachy@gmail.com
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
-  because: only the administrator removes a contact
+  because: only a member domain verifies a person
 ```
 
 ### O-6 · listens · Which operation does an event start?
@@ -841,12 +889,11 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
   lifecycle:
     states:
       - registered
-      - forgotten
-      - removed
+      - deleted
     initial:
       - registered
     final:
-      - removed
+      - deleted
     transitions:
       - to: registered
         by: register contact
@@ -854,11 +901,8 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
         to: registered
         by: change contact email
       - from: registered
-        to: forgotten
+        to: deleted
         by: forget contact
-      - from: forgotten
-        to: removed
-        by: remove contact
   subdomain: contacts
   identity: an identifier the service assigns at registration; it never changes
   fields:
@@ -884,6 +928,8 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       type: text
       role: attribute
       required: false
+      unique_within: the service
+      refuses_with: This email address is already registered.
     web wallet:
       type: text
       role: attribute
@@ -904,7 +950,6 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
     - register contact
     - change contact email
     - forget contact
-    - remove contact
 ```
 
 ### C-2 · computation · Which values does the domain work out?
@@ -943,7 +988,7 @@ fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_wi
     - list contacts
     - change contact email
     - forget contact
-    - remove contact
+    - verify person
   platform_records: the requests that the platform refuses before web_contacts runs. The platform keeps them under its own evidence rules.
 ```
 
@@ -978,21 +1023,21 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
 - term: last name
   means: The person's last name, as typed, or nothing
 - term: current email
-  means: Where the service writes to the person. It may change
+  means: Where the service writes to the person, in lower case. It may change
 - term: registration email
-  means: The email address the person registered with. It never changes
+  means: The email address the person registered with, in lower case: the contact's key. It never changes
 - term: web wallet
   means: Yes when the person wants a wallet, otherwise No
 - term: stage
-  means: Where a contact stands: registered, forgotten or removed
+  means: Where a contact stands: registered or deleted
 - term: forget
-  means: Erase a person's details and keep the contact. Not to be confused with remove
-- term: remove
-  means: End a forgotten contact for good. Not to be confused with forget
+  means: Delete a contact for good, which frees its addresses
 - term: KYC
   means: The check of a person's identity before a wallet opens
 - term: wallet address
   means: The pseudonymous account web_wallet knows a person by. Not the contact id
+- term: verify
+  means: Answer another member whether a caller is registered. Not to be confused with view
 ```
 
 ## X. Open and parked

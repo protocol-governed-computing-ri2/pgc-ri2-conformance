@@ -9,7 +9,7 @@ erDiagram
         text middle_name "optional"
         text last_name "optional"
         text current_email UK "optional"
-        text registration_email "optional"
+        text registration_email UK "optional"
         text web_wallet "required"
         text kyc_grounds "optional"
         text wallet_address "optional"
@@ -27,7 +27,7 @@ Blocks: LC-1, RC-1. Identity: an identifier the service assigns at registration;
 | middle name | text | attribute | no | — | — | — |
 | last name | text | attribute | no | — | — | — |
 | current email | text | attribute | no | the service | — | — |
-| registration email | text | attribute | no | — | — | — |
+| registration email | text | attribute | no | the service | — | — |
 | web wallet | text | attribute | yes | — | — | — |
 | KYC grounds | text | attribute | no | — | — | — |
 | wallet address | text | attribute | no | — | — | — |

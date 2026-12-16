@@ -11,12 +11,10 @@ in a final stage: RI-2 never removes it.
 stateDiagram-v2
     direction LR
     state "registered" as registered
-    state "forgotten" as forgotten
-    state "removed" as removed
+    state "deleted" as deleted
     [*] --> registered : register contact
     registered --> registered : change contact email
-    registered --> forgotten : forget contact
-    forgotten --> removed : remove contact
+    registered --> deleted : forget contact
     classDef final font-weight:bold,stroke-width:3px
-    class removed final
+    class deleted final
 ```
