@@ -62,8 +62,8 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "step = {\"state\": plain(f\"platform::PBSW_{call}\"),",
-    "new": "step = {\"state\": plain(f\"platform::PBSW_{call}_TYPE\" if call == \"CREATE_RECORD\" else f\"platform::PBSW_{call}\"),"
+    "old": "\"state\": plain(\"platform::PBSW_CREATE_RECORD\"),",
+    "new": "\"state\": plain(\"platform::PBSW_CREATE_RECORD_TYPE\"),"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
@@ -110,10 +110,36 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
-    "new": "            \"guard\": guard or ([{\"in_state\": [plain(\"registered\")]}] if call == \"CREATE_RECORD\" else None), \"erases\": erases or None, \"inputs\": inputs,\n"
+    "old": "\"record_type\": plain(f\"{ns}::DPOT_{word(t).upper()}\"), \"guard\": guard, \"inputs\": inputs,",
+    "new": "\"record_type\": plain(f\"{ns}::DPOT_{word(t).upper()}\"), \"guard\": guard or [{\"in_state\": [plain(\"registered\")]}], \"inputs\": inputs,"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S6: two steps take one identity",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "s.setdefault(\"step\", of.get(s.get(\"contract\")))",
+    "new": "s.setdefault(\"step\", plain(\"create_contact\") if \"contract\" in s else None)"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S6: web_contacts::DBWF_REGISTER_CONTACT gives two steps one identity, or names a step request"
+ },
+ {
+  "name": "S6: a route names no step of its workflow",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "after = {\"next\": named[n + 1]} if n + 1 < len(order) else end(ok)",
+    "new": "after = {\"next\": plain(\"notify_member\")}"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S6: web_contacts::DBWF_REGISTER_CONTACT routes created to notify_member, which is none of its steps"
  }
 ]

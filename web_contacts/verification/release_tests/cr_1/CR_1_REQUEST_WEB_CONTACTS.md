@@ -6,9 +6,14 @@
 
 | Domain | Change | Workflow | Answered by | Confirmed by |
 | --- | --- | --- | --- | --- |
-| `web_contacts` | `CR_1`: the contact gains an optional phone number, so the release migrates every contact | none | The worker, as the owner's proxy | Owner |
+| `web_contacts` | `CR_1`: the contact gains an optional phone number, so the release migrates every contact. The administrator may keep notes, a new record type | add note | The worker, as the owner's proxy | Owner |
 
 ---
+
+## Q4 · What does each operation do?
+
+`Q4.1` The contacts administrator may add a note: a line of text the service keeps. Nobody else may
+add one. A note belongs to no contact.
 
 ## Q6 · What does the service keep, and what must stay private?
 
@@ -18,6 +23,8 @@
 takes effect. Nothing else about the contact changes.
 
 `Q6.3` The phone number is a personal detail. It never appears in an event or the activity trail.
+
+`Q6.4` A note holds its text, and stays kept. The service gives each note an identifier.
 
 ```yaml
 RC-1:
@@ -60,6 +67,147 @@ DN-8:
     staff_see: the contacts administrator sees every contact
     wallet_address: only web_contacts links a contact to its wallet address; web_wallet never reads web_contacts
     forgetting_a_person: deletes the contact; its addresses are free again, and its contact id is never given again
+```
+
+```yaml
+RC-2:
+  kind: record
+  title: "A note"
+  from: [Q6.4]
+  feeds: [C-1]
+  label: decision
+  since: CR_1
+  value:
+    state: note
+    subdomain: contacts
+    identity: an identifier the service assigns when the note is added; it never changes
+    fields:
+      text: {type: text, role: attribute, required: true}
+      stage: {type: text, role: lifecycle, required: true}
+    written_by: [add note]
+
+LC-2:
+  kind: lifecycle
+  title: "A note's stages"
+  from: [Q6.4]
+  feeds: [C-1]
+  label: decision
+  since: CR_1
+  value:
+    state: note
+    lifecycle:
+      states: [kept]
+      initial: [kept]
+      final: [kept]
+      transitions:
+        - {to: kept, by: add note}
+
+TM-13:
+  kind: term
+  title: "Text"
+  from: [Q6.4]
+  feeds: [T-1]
+  label: decision
+  since: CR_1
+  value: {term: text, means: "The words a note holds"}
+
+WF-7:
+  kind: workflow
+  title: "Add a note"
+  from: [Q4.1]
+  feeds: [O-1, B-5, B-6, P-3]
+  label: decision
+  since: CR_1
+  value:
+    operation: add note
+    subdomain: contacts
+    does: create
+    thing: note
+    creates: a note at kept, with the identifier the platform assigns
+    inputs:
+      text:
+        type: text
+        required: true
+        means: the note's text
+    outcomes: [note added, refused]
+    affects:
+      note: {change: created, to: kept}
+    authorization:
+      actors: [contacts administrator]
+      when: "actor.name == 'contacts administrator'"
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the administrator keeps notes
+    public:
+      public_name: contacts.add_note
+      result_classes:
+        note added: accepted
+        refused: refused
+      says:
+        note added: The note is kept.
+    interface:
+      through: a web page
+      enters:
+        text: the note's text
+      sees: one status
+      updates: adds a note
+    type: simple
+    trigger: {intent: add note}
+    announces: [EV-7]
+    statuses:
+      S0: the authorization
+      S1: note added
+    saved_together: [note, the activity trail entry]
+    sisters: []
+
+EV-7:
+  kind: event
+  title: "A note added"
+  from: [Q4.1]
+  feeds: [O-4]
+  label: decision
+  since: CR_1
+  value:
+    operation: add note
+    event: note added
+    carries: [note]
+    fields: {note: []}
+    heard_by: []
+
+RN-28:
+  kind: case
+  title: "The administrator adds a note"
+  from: [Q4.1]
+  feeds: [O-5]
+  label: decision
+  since: CR_1
+  value:
+    when: add note
+    caller: contacts administrator
+    given: no contacts
+    request: {text: Call back on Monday.}
+    then: note added
+    shows: {message: The note is kept.}
+    keeps: a note at kept, and a trail entry
+    because: the administrator may keep notes
+
+RN-29:
+  kind: case
+  title: "A person may not add a note"
+  from: [Q4.1]
+  feeds: [O-5]
+  label: decision
+  since: CR_1
+  value:
+    when: add note
+    caller: person
+    given: no contacts
+    request: {text: Hello.}
+    then: refused
+    shows: {message: Not authorized.}
+    keeps: no note, and a trail entry
+    because: only the administrator may add a note
 ```
 
 ## Q11 · Would you like to add any other information about this problem?

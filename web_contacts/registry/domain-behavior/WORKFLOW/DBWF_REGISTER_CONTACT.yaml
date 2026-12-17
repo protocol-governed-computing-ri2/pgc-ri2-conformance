@@ -23,7 +23,8 @@ declaration:
   egress: web_contacts::DBTE_REGISTER_CONTACT
   outcomes: [contact_registered, refused_email_already_registered, refused]
   steps:
-    - contract: web_contacts::DBCC_CHECK_REGISTER_CONTACT
+    - step: check_register_contact
+      contract: web_contacts::DBCC_CHECK_REGISTER_CONTACT
       inputs:
         - {input: first_name, from: request, field: first_name}
         - {input: middle_name, from: request, field: middle_name}
@@ -31,9 +32,10 @@ declaration:
         - {input: current_email, from: request, field: current_email}
         - {input: web_wallet, from: request, field: web_wallet}
       on:
-        - {outcome: passed, next: platform::PBSW_CREATE_RECORD}
+        - {outcome: passed, next: create_contact}
         - {outcome: refused, next: {end: refused}}
-    - inputs:
+    - step: create_contact
+      inputs:
         - {input: first_name, from: request, field: first_name}
         - {input: middle_name, from: request, field: middle_name}
         - {input: last_name, from: request, field: last_name}

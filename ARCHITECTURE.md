@@ -27,9 +27,14 @@ on running domains and their data.
   every case, and reports each count and the four measures: law coverage, defect detection,
   mutation detection and unplanned escapes.
 - **A test change request stays out of the domain's history.** The release test copies the domain
-  into a scratch folder, adds the test change request from `verification/release_tests/`, and builds
-  it as the next release. It then fills the store on the release before, runs readiness, and checks
-  that every record migrated.
+  into a scratch folder, adds the test change requests from `verification/release_tests/`, and
+  builds each as the next release: `TEST_CR_1` adds a phone field and a note, and `TEST_CR_2` removes
+  the note. It fills the store on release 0, checks readiness, which changes nothing, and activates
+  each release at the revision readiness reports. It checks that every record migrated, that the
+  note's record type retires, and that a note left in a copy of the store holds the retirement back.
+- **The owner approves each change request.** The dossier's manifest records the approval: the
+  owner, and the digest of the package the request composes to. The build refuses a missing
+  approval, an approval by anyone else, and a request that changed after its approval.
 - **Each guarantee of a state workflow has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
   SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the
   named test or planted defect instead.

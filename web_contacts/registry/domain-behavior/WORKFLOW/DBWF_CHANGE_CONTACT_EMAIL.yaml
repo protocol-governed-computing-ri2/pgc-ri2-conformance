@@ -21,14 +21,16 @@ declaration:
   egress: web_contacts::DBTE_CHANGE_CONTACT_EMAIL
   outcomes: [contact_email_changed, refused_email_already_registered, refused]
   steps:
-    - contract: web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL
+    - step: check_change_contact_email
+      contract: web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL
       inputs:
         - {input: contact, from: request, field: contact}
         - {input: current_email, from: request, field: current_email}
       on:
-        - {outcome: passed, next: platform::PBSW_UPDATE_RECORD}
+        - {outcome: passed, next: update_contact}
         - {outcome: refused, next: {end: refused}}
-    - inputs:
+    - step: update_contact
+      inputs:
         - {input: current_email, from: request, field: current_email}
       on:
         - {outcome: updated, next: {end: contact_email_changed}}

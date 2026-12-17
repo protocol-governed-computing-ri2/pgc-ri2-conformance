@@ -18,7 +18,8 @@ declaration:
   egress: web_contacts::DBTE_LIST_CONTACTS
   outcomes: [contacts_listed, refused]
   steps:
-    - inputs:
+    - step: read_contact
+      inputs:
         - {input: stage, from: request, field: stage}
       on:
         - {outcome: found, next: {end: contacts_listed}}

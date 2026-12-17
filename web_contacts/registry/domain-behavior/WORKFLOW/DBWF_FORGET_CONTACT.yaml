@@ -24,7 +24,8 @@ declaration:
   egress: web_contacts::DBTE_FORGET_CONTACT
   outcomes: [contact_forgotten, refused]
   steps:
-    - inputs: []
+    - step: delete_contact
+      inputs: []
       on:
         - {outcome: deleted, next: {end: contact_forgotten}}
         - {outcome: not_found, next: {end: refused}}

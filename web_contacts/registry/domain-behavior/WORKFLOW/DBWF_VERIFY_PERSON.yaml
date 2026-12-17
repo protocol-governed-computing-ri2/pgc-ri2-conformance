@@ -18,7 +18,8 @@ declaration:
   egress: web_contacts::DBTE_VERIFY_PERSON
   outcomes: [person_verified, refused]
   steps:
-    - inputs:
+    - step: read_contact
+      inputs:
         - {input: current_email, from: request, field: current_email}
       on:
         - {outcome: found, next: {end: person_verified}}

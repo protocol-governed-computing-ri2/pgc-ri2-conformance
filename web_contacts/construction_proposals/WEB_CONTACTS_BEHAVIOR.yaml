@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BEHAVIOR
 name: web_contacts.0@local_unsigned.0
-baseline: 7e6a87fd4f7c274ec7eca1b57371be072c4e6de34d7348b873dbc5ea1be1e3d9
+baseline: 4f3b400fbefa0d3af1841fe0950aec3efae1418db631fdd25fdb53d9286658d2
 proposed_by: domain_designer
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -30,9 +30,9 @@ candidates:
   - {identity: web_contacts::DBTI_REGISTER_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_REGISTER_CONTACT.yaml, sha256: 9097b7728df6c7d5349cedd96432a87b5615a411dde9f593aaff490b8517979f}
   - {identity: web_contacts::DBTI_VERIFY_PERSON, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VERIFY_PERSON.yaml, sha256: 64b92eaa84b6253305118363440e602e2d8b3f4bea16efad47012d4b72bacf5a}
   - {identity: web_contacts::DBTI_VIEW_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VIEW_CONTACT.yaml, sha256: 18defda65ae3b5cb257432c68c1dfaef4289c046fddeae3dd7d56e39e87514ab}
-  - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: e218ad6a0901ca5129b918871ea756f96b371cdf8b6f823e6504ca17f7417c1d}
-  - {identity: web_contacts::DBWF_FORGET_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_FORGET_CONTACT.yaml, sha256: b3f40fb11771148fed1c179c9e3f23cc1c0f500b7dc321d57d4b9cd6be0c81af}
-  - {identity: web_contacts::DBWF_LIST_CONTACTS, file: ../registry/domain-behavior/WORKFLOW/DBWF_LIST_CONTACTS.yaml, sha256: b91bbdaec916dc1b02774873f20895a1f5c4b8b962c98b2a1438937ff17b0646}
-  - {identity: web_contacts::DBWF_REGISTER_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_REGISTER_CONTACT.yaml, sha256: 7a3892c72b6af0a60d7bd0420247cf37dd2f2141d7e5d466e4d91c380e2b30a5}
-  - {identity: web_contacts::DBWF_VERIFY_PERSON, file: ../registry/domain-behavior/WORKFLOW/DBWF_VERIFY_PERSON.yaml, sha256: 6352e7322928d5b8cbe80287c3648a9b9007d59697dfa9db9759d833d5b86814}
-  - {identity: web_contacts::DBWF_VIEW_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_VIEW_CONTACT.yaml, sha256: e1935b969cfa45fdee830e3b1b4a9ee41ed54be3384ecb9de3e4cb6fec19f5d0}
+  - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: 401d9514ae470004193bc1e6b81db3d1e647ec35bcb5ce606ccf2b29bb18f48f}
+  - {identity: web_contacts::DBWF_FORGET_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_FORGET_CONTACT.yaml, sha256: 8fe2c2cfe172f95355858dadfe16e6d49c77a81f26cae2a4cecd050dcba0e3f2}
+  - {identity: web_contacts::DBWF_LIST_CONTACTS, file: ../registry/domain-behavior/WORKFLOW/DBWF_LIST_CONTACTS.yaml, sha256: edf51da86d0843a4bb11c44709cea4579a4010578b3e5c3b8fc5114525736dff}
+  - {identity: web_contacts::DBWF_REGISTER_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_REGISTER_CONTACT.yaml, sha256: 0c4bce8064a114e72a92ff255d24cd1154bc0ddb25f6fab60687b07fb01391a4}
+  - {identity: web_contacts::DBWF_VERIFY_PERSON, file: ../registry/domain-behavior/WORKFLOW/DBWF_VERIFY_PERSON.yaml, sha256: b684e6556ecba200254c268aef282be68a8a20e84ea65f3d0850e51766a5295d}
+  - {identity: web_contacts::DBWF_VIEW_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_VIEW_CONTACT.yaml, sha256: 408a31b28b40c4d2f0347444046eb6085da82439d1fe6838a523b63495f6c03a}

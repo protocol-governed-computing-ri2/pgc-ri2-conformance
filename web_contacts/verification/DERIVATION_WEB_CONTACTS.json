@@ -464,7 +464,7 @@
    ],
    "identity": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL",
    "kind": "workflow",
-   "sha256": "e218ad6a0901ca5129b918871ea756f96b371cdf8b6f823e6504ca17f7417c1d"
+   "sha256": "401d9514ae470004193bc1e6b81db3d1e647ec35bcb5ce606ccf2b29bb18f48f"
   },
   {
    "answers": [
@@ -483,7 +483,7 @@
    ],
    "identity": "web_contacts::DBWF_FORGET_CONTACT",
    "kind": "workflow",
-   "sha256": "b3f40fb11771148fed1c179c9e3f23cc1c0f500b7dc321d57d4b9cd6be0c81af"
+   "sha256": "8fe2c2cfe172f95355858dadfe16e6d49c77a81f26cae2a4cecd050dcba0e3f2"
   },
   {
    "answers": [
@@ -502,7 +502,7 @@
    ],
    "identity": "web_contacts::DBWF_LIST_CONTACTS",
    "kind": "workflow",
-   "sha256": "b91bbdaec916dc1b02774873f20895a1f5c4b8b962c98b2a1438937ff17b0646"
+   "sha256": "edf51da86d0843a4bb11c44709cea4579a4010578b3e5c3b8fc5114525736dff"
   },
   {
    "answers": [
@@ -521,7 +521,7 @@
    ],
    "identity": "web_contacts::DBWF_REGISTER_CONTACT",
    "kind": "workflow",
-   "sha256": "7a3892c72b6af0a60d7bd0420247cf37dd2f2141d7e5d466e4d91c380e2b30a5"
+   "sha256": "0c4bce8064a114e72a92ff255d24cd1154bc0ddb25f6fab60687b07fb01391a4"
   },
   {
    "answers": [
@@ -540,7 +540,7 @@
    ],
    "identity": "web_contacts::DBWF_VERIFY_PERSON",
    "kind": "workflow",
-   "sha256": "6352e7322928d5b8cbe80287c3648a9b9007d59697dfa9db9759d833d5b86814"
+   "sha256": "b684e6556ecba200254c268aef282be68a8a20e84ea65f3d0850e51766a5295d"
   },
   {
    "answers": [
@@ -559,7 +559,7 @@
    ],
    "identity": "web_contacts::DBWF_VIEW_CONTACT",
    "kind": "workflow",
-   "sha256": "e1935b969cfa45fdee830e3b1b4a9ee41ed54be3384ecb9de3e4cb6fec19f5d0"
+   "sha256": "408a31b28b40c4d2f0347444046eb6085da82439d1fe6838a523b63495f6c03a"
   },
   {
    "answers": [
@@ -672,7 +672,7 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "50b54cf3d206448c0489d2370416f078e9d0b1be124b03fdbd9e6e658affd5c2",
+   "sha256": "9e4f451baefd44fb980080c5a73f788d00b256ac5a6827b2801cf56d401ea128",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -710,7 +710,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "957870ea34447309c3e8ed50d48d2c61545870f3cf967d7372d9ff01fb5d1741",
+   "answer_sha256": "f346836383336fd6b8e617c7ba976dc229f1854dd0ded4f5df1c0270e8ed4bbc",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -764,7 +764,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "cbc9a54b08d73401f46ad137d34d5541c857916329933373f8c010415d123f9e",
+   "answer_sha256": "131fa789475443cdace3f150214085ab56529f4132ba734a90d78f44efb4daaf",
    "inputs": {
     "identity": "platform::PPKC_WORKFLOW"
    },
@@ -819,8 +819,8 @@
   {
    "cases_held": 27,
    "counts": true,
-   "record": "b50c746c0af55f6416d67cf9efd137d67dca7a7ed13c35a812f156c901d6ff8d",
-   "snapshot": "1a7eb2ba5514b741ed3037c002a89507b407effb95077676cea9cd7c13d1cd19",
+   "record": "dd2c96058f73d7fa43c78adda3ad9f8cac86a43b6acbaac3529633b918122c77",
+   "snapshot": "aac1c5d2ba0734db1521f5d59c94fd9e9f614154d4fdf9e2405bf08f04fccbbb",
    "why": ""
   }
  ],

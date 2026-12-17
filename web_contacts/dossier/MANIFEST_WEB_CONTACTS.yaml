@@ -5,3 +5,6 @@ changes:
   - cr: 0
     request: change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
+    approval:
+      by: the web_contacts domain owner
+      package: 00580435b634139e016241e5be999187fe916c6555dc63c98a3dd72c72d27a8c
