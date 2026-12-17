@@ -136,11 +136,19 @@ SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
 check "the state cases pass (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
+section "web_mail_client"
+M=$W/pgc-ri2-conformance/web_mail_client
+CRM=$M/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_MAIL_CLIENT.md
+check "web_mail_client's CR_0 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CRM" --check
+check "web_mail_client's CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
+check "web_mail_client builds: its run cases pass on the stand-in mail server, and its derivation matches" "web_mail_client is complete" \
+  python3 -I "$T/build.py" domain "$M" --platform "$PL" --workspace "$W" --into "$INTO"
+
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store
 web_probe() {
   local d=$TMP/web port=7993 n=0 pid
-  local U=http://127.0.0.1:$port P="Cookie: who=isha.adams%40omnibachi.org" A="Cookie: who=contacts%20administrator"
+  local U=http://127.0.0.1:$port P="Cookie: who=centristuprising%40gmail.com" A="Cookie: who=contacts%20administrator" C="domain?ns=web_contacts"
   mkdir -p "$d"
   # the server changes no store, so it refuses one that activation has not brought in line (decision 7)
   "$X/serve" "$SNAP" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port 2>&1 | grep -q "is not ready" && n=$((n + 1)) && echo "the server refuses a store no activation readied"
@@ -148,20 +156,22 @@ web_probe() {
   "$X/serve" "$SNAP" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port > "$d/serve.log" 2>&1 &
   pid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
-  curl -s "$U/" | grep -q "Sign in" && n=$((n + 1)) && echo "a stranger is asked to sign in"
-  curl -s -H "$P" "$U/" | grep -q ">Register<" && n=$((n + 1)) && echo "a person's page offers Register"
-  curl -s -H "$P" "$U/" | grep -q ">List<" || { n=$((n + 1)); echo "a person's page offers no List"; }
+  curl -s "$U/" | grep -q 'href="/domain?ns=web_contacts">Web contacts<' && n=$((n + 1)) && echo "the splash page lists each domain the server serves"
+  curl -s "$U/$C" | grep -q "Sign in" && n=$((n + 1)) && echo "a stranger is asked to sign in"
+  curl -s -H "$P" "$U/$C" | grep -q ">Register<" && n=$((n + 1)) && echo "a person's page offers Register"
+  curl -s -H "$P" "$U/$C" | grep -q ">List<" || { n=$((n + 1)); echo "a person's page offers no List"; }
   curl -s -H "$P" "$U/op?name=contacts.register" | grep -q '<select name="in.web_wallet"><option value="false" selected>No' && n=$((n + 1)) && echo "the web wallet entry is a Yes/No choice set to No"
-  curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Isha --data-urlencode in.last_name=Adams \
-    --data-urlencode in.current_email=isha.adams@omnibachi.org --data-urlencode in.web_wallet=true \
-    | grep -q "Thank you for registering. We will send another email after a wallet is set up." && n=$((n + 1)) && echo "the form registers Isha, with the wallet message"
-  curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" | grep -q "isha.adams@omnibachi.org" && n=$((n + 1)) && echo "the administrator's view holds Isha"
-  curl -s -H "$A" "$U/" | grep -q ">Register<" || { n=$((n + 1)); echo "the administrator's page offers no Register"; }
+  # a person who wants a wallet has a Gmail mailbox, which can receive the notices (the cast's rule)
+  curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
+    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true \
+    | grep -q "Thank you for registering. We will send another email after a wallet is set up." && n=$((n + 1)) && echo "the form registers Bachi, with the wallet message"
+  curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" | grep -q "centristuprising@gmail.com" && n=$((n + 1)) && echo "the administrator's view holds Bachi"
+  curl -s -H "$A" "$U/$C" | grep -q ">Register<" || { n=$((n + 1)); echo "the administrator's page offers no Register"; }
   curl -s -H "$P" "$U/view?domain=web_contacts&file=contacts" | grep -q "may not read this view" && n=$((n + 1)) && echo "a person may not read the view"
   kill $pid
-  echo "web: $n of 9"
+  echo "web: $n of 10"
 }
-check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 9 of 9$" web_probe
+check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 10 of 10$" web_probe
 
 section "the release test: TEST_CR_1 and TEST_CR_2 on a copy of web_contacts"
 RT=$TMP/release_test

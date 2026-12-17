@@ -1,0 +1,71 @@
+{
+ "component": "web_mail_client::DBCS_SEND_MESSAGE",
+ "input_sets": [
+  {
+   "name": "a message is sent",
+   "inputs": {
+    "to": "friend@example.org",
+    "subject": "Hello",
+    "text": "See you soon."
+   },
+   "mailbox": {
+    "inbox": []
+   },
+   "expect": "message_sent",
+   "after": {
+    "inbox": [],
+    "sent": 1
+   }
+  },
+  {
+   "name": "a message to two addresses",
+   "inputs": {
+    "to": "friend@example.org, other@example.org",
+    "subject": "Hello",
+    "text": "See you soon."
+   },
+   "mailbox": {
+    "inbox": []
+   },
+   "expect": "message_sent",
+   "after": {
+    "inbox": [],
+    "sent": 1
+   }
+  },
+  {
+   "name": "the password is refused",
+   "inputs": {
+    "to": "friend@example.org",
+    "subject": "Hello",
+    "text": ""
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "rejects"
+   },
+   "expect": "not_sent",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
+  },
+  {
+   "name": "the server is closed",
+   "inputs": {
+    "to": "friend@example.org",
+    "subject": "Hello",
+    "text": ""
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "closed"
+   },
+   "expect": "not_sent",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
+  }
+ ]
+}

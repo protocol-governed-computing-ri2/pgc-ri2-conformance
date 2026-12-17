@@ -1,0 +1,98 @@
+{
+ "component": "web_mail_client::DBCS_OPEN_MESSAGE",
+ "input_sets": [
+  {
+   "name": "an unread message opens and stays unread",
+   "inputs": {
+    "message": "2"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "message_opened",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "a message the inbox lacks",
+   "inputs": {
+    "message": "7"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     }
+    ]
+   },
+   "expect": "no_such_message",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "the password is refused",
+   "inputs": {
+    "message": "1"
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "rejects"
+   },
+   "expect": "mailbox_refused_the_password"
+  },
+  {
+   "name": "the server is closed",
+   "inputs": {
+    "message": "1"
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "closed"
+   },
+   "expect": "mail_server_did_not_answer"
+  }
+ ]
+}

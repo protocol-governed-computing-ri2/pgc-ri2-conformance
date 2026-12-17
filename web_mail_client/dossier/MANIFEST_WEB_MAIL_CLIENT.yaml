@@ -1,0 +1,10 @@
+system: web_mail_client
+decisions: DOMAIN_DECISIONS_WEB_MAIL_CLIENT.md
+also: []
+changes:
+  - cr: 0
+    request: change_requests/cr_0/CR_0_REQUEST_WEB_MAIL_CLIENT.md
+    ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
+    approval:
+      by: the web_mail_client owner
+      package: 0f35608960815b190bfc4d5036b690d3cd944271076836abfe8bf6309a22c414

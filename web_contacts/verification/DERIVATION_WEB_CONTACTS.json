@@ -10,7 +10,7 @@
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_CONTACTS.md",
-  "sha256": "33aff6b93c5a91219e1a718a9445fe3bc98da5cdcd4212fce8833a010294bd52"
+  "sha256": "2761d6beaeed17e200588790c4b8a79919101d5b0985a97c93a630ca7579419d"
  },
  "domain": "web_contacts",
  "elements": [
@@ -668,11 +668,11 @@
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
-   "sha256": "d9603d15020e452180730d7e0f093e7baa128f9528a847629a8cff369bb53ed2",
+   "sha256": "80b69f0ae27f193af6fbad0a7769337d2499e1df0dad898d967a5c00f940dd08",
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "9e4f451baefd44fb980080c5a73f788d00b256ac5a6827b2801cf56d401ea128",
+   "sha256": "0ff96b4f11ecda90b1e1e64c9bb0c3da25c3a9ee10207353ffc1e48a53bfc863",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -788,13 +788,13 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "f3404cf7c0d268b176cafbb3fdb0cc32f4fbc3e5ed29f0b72591ea85156852de"
+  "sha256": "4e4efb3ec3d51ebdf7bdedd638e5ae4785eff60e156c5803e951e69da239d666"
  },
  "measures": {
   "declaration": {
-   "answered": 29,
+   "answered": 30,
    "full": true,
-   "of": 29,
+   "of": 30,
    "open": [],
    "unanswered": []
   },
@@ -826,6 +826,6 @@
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "3bffb3173b7a4938a07121b44aed15a90d2d6d7f0e36df01001761f872022864"
+  "sha256": "48676426a0b284799b265507180a04487199f9e8bbe20824dae4c45fc1b17631"
  }
 }

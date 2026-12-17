@@ -1,0 +1,13 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_MAIL_CLIENT_BINDING
+name: web_mail_client.0@local_unsigned.0
+baseline: cde594f6b08e236715fa58fe832770cb220bf211b95a8430bb9b83491c642778
+proposed_by: domain_designer
+closure:
+  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  policy:
+candidates:
+  - {identity: web_mail_client::DERB_LIST_INBOX, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_LIST_INBOX.yaml, sha256: 5319a127c3799fd6d866ba9b34aba070d311b27abd69cbcf1c6df8e19cf29ec2}
+  - {identity: web_mail_client::DERB_MARK_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_MARK_MESSAGE.yaml, sha256: 52bab8fbecda842ec12779de9e830212a0a9353f2e357f130448bba38b476c0c}
+  - {identity: web_mail_client::DERB_OPEN_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_OPEN_MESSAGE.yaml, sha256: 1e5a92f0f06a58ccf0ccb185dbcacf43e64dd47ffb06146975b7dbbf2eec87b6}
+  - {identity: web_mail_client::DERB_SEND_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_SEND_MESSAGE.yaml, sha256: a2a7f76510f90d4fefc225c056bd6932c5a96d458ffd85f67e0d0facd6bda602}

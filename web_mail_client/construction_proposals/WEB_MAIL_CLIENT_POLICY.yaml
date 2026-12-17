@@ -1,0 +1,12 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_MAIL_CLIENT_POLICY
+name: web_mail_client.0@local_unsigned.0
+baseline: 9fae5d934ca0e1f10bf2045adf0e931652fb7b5cf2d36341c5e7adc2f7e2b19b
+proposed_by: domain_designer
+closure:
+  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  policy:
+candidates:
+  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: bba9d15378bd374e417a59ad291222c25ce9c22ed4b7cbda5c267e2adbb7f517}
+  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: c23494199f0912f507312e574ebb32cf6eebd4a737bb0a1bcf295317372b0ed8}
+  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: cdd01780acdf5fc6f49b72b0d09b8affe3aff733ccb9102aa159a3ad910bed0e}

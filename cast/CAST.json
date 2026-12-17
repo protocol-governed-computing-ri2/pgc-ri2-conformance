@@ -1,5 +1,5 @@
 {
-  "because": "Every conformance case and scenario draws its people from this cast, so a reader of data/ sees names they recognize, and no step makes up a person. web_contacts registers every person here first, and every other member serves only a registered person. Mail goes to the stand-in mail server; only the manual Gmail smoke test reaches a real mailbox.",
+  "because": "Every conformance case and scenario draws its people from this cast, so a reader of data/ sees names they recognize, and no step makes up a person. web_contacts registers every person here first, and every other member serves only a registered person. Mail goes to the stand-in mail server; only the manual Gmail smoke test reaches a real mailbox. A person who wants a wallet has a real Gmail mailbox, so the notices and the wallet email reach a working client. The omnibachi.org addresses get mailboxes when web_mail_server serves them.",
   "people": [
     {
       "handle": "peachy",
