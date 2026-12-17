@@ -18,7 +18,7 @@ name: web_contacts
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: Following is summary level requirements. As a first time (new) user registration, the following information is provided by the user: first_name, mandatory text string, alpha-numeric OK; middle_name, optional text string, default “”; last_name, optional text string, default “”; current_email, mandatory, the email from which the user is making the request; web_wallet, optional, Yes/No, default No. The system adds one additional field: registration_email, the same as the current email, and then it becomes immutable. The system takes the following actions. There are three scenarios. Check if the current user is already in the contact database. If the contact exists, then reject the duplicate registration and send a link to log in as a registered user. If the user is new and did not want a web_wallet, then there is no need to verify the user (i.e. the KYC process). Simply save their data and send a web_mail notification “thank you for registering”. If the user requested a web_wallet, then the user needs to be KYC accepted to create a web_wallet. The contacts are saved as a database of all contacts for people to inspect, with the registration email as its unique and immutable key. Unless a person is in the contacts database, no other web_* domain serves them.
+statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database, and sends a link to log in. A new person who wants no wallet needs no identity check (KYC): the service saves them, and web_mail sends “Thank you for registering.” A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not in it.
 leaves_out:
   - Sending the thank-you, which slice 2's web_mail does.
   - KYC review, which slice 2 adds.
@@ -41,7 +41,7 @@ clarified:
   - asked: Do web_mail or the KYC reviewer call web_contacts?
     answered_in:
       - Q3.5
-  - asked: Which fields does registration take, and when is each valid? What does alpha-numeric OK allow?
+  - asked: Which fields does registration take, and when is each valid? What may a name hold?
     answered_in:
       - Q4.2
       - Q4.3
@@ -71,10 +71,10 @@ clarified:
       - Q4.22
       - Q4.24
       - Q4.25
-  - asked: How does another member check that a caller is registered?
+  - asked: How does another member check that a caller is registered, and what does it learn?
     answered_in:
       - Q4.23
-  - asked: When are two registrations the same person, and what of the same request twice?
+  - asked: When are two registrations the same person, and what of the same request twice or after forgetting?
     answered_in:
       - Q5.1
       - Q5.2
@@ -245,11 +245,11 @@ fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name 
 - operation: register contact
   actors:
     - person
-  when: actor.name != ''
+  when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
   refuses_with: Registration is not available.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: anyone may register. The platform names every caller, so the condition refuses only a request that comes with no name (status S0)
+  reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (Q3.2, Q3.3)
 - operation: view contact
   actors:
     - person
@@ -271,12 +271,12 @@ fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name 
 - operation: change contact email
   actors:
     - person
-  when: actor.name != ''
+  when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
   guard: contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the person changes their own current email
+  reason: only the person changes their own current email; staff and member roles never do (Q3.2, Q3.3)
 - operation: forget contact
   actors:
     - person
@@ -494,7 +494,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   subdomain: contacts
   does: change
   thing: contact
-  may_change: everything; the contact is deleted
+  may_change: everything; forget deletes the contact
   keeps: nothing; the contact id is never given again
   inputs:
     contact:
@@ -882,6 +882,14 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     message: Not authorized.
   keeps: only a trail entry
   because: only a member domain verifies a person
+- when: verify person
+  caller: member domain
+  given: the contact of RN-1
+  request:
+    current email: "   "
+  then: person verified
+  keeps: a trail entry
+  because: the answer is not registered; an empty address matches nobody
 ```
 
 ### O-6 · listens · Which operation does an event start?

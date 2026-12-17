@@ -40,5 +40,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: ee2b7836252b72f9cbad308f0ca782873e0d32d18d57b947cc5147a5ec5d4aa5}
+      - {question: O-1, digest: 3109c7d741a4d21b7550832395efda96b0e19c354ce699119a6025941e073702}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

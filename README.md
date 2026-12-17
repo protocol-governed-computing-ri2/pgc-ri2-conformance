@@ -31,6 +31,10 @@ bash pgc-ri2-conformance/conform.sh           # build into a scratch folder; the
 bash pgc-ri2-conformance/conform.sh --clean   # build snapshots/, evidence/ and data/ fresh in the workspace
 ```
 
+The suite also drives the web interface as people do: a person signs in, registers through the
+form, and only the administrator reads the contacts database. To use the system yourself, see the
+runbook, section 4.
+
 The script prints one line per check, the four measures, and a summary. It exits 1 when any check
 fails. Every regenerated file must equal its committed bytes, so after a change to a ledger or a
 tool the first run names the files that differ. Commit them, and the next run passes.

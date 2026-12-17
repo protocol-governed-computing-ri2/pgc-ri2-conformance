@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "7e1096028e9c52a61c30b0d967069daec6e31aaa61af41511237242cb24a8ccd",
+  "requests": "977980620b5b85a2f4bcf4d2caf5d6ac1b8396e2c7a8781fb7b012890cccd617",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -207,7 +207,8 @@
   {
    "holds_in": [
     24,
-    25
+    25,
+    27
    ],
    "refuses_in": [
     26
@@ -1300,6 +1301,46 @@
    "runs_against": "the component",
    "stops_at": "web_contacts::DBTI_VERIFY_PERSON#authorization",
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
+  },
+  {
+   "answer": {
+    "digest": "80559587daa5a328451860ec407e5f7a88e1d29c1c7744a74030ff0cc373e446",
+    "item": 27,
+    "question": "O-5"
+   },
+   "caller": "member domain",
+   "case": 27,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_PERSON_VERIFIED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "person_verified",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.verify",
+   "request": {
+    "current_email": "   "
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_VERIFY_PERSON"
   }
  ],
  "transition_coverage": [
@@ -1328,7 +1369,8 @@
     22,
     23,
     24,
-    26
+    26,
+    27
    ],
    "to": "registered"
   },

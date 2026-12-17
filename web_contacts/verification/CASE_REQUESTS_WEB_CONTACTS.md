@@ -173,4 +173,10 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
+- case: 27
+  caller: "member domain"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}}
+  request: {current email: "   "}
+  changes: []
 ```

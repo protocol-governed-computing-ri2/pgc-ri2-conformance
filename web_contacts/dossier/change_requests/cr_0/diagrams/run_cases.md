@@ -30,3 +30,4 @@
 | RN-24, A member verifies a registered person | the contact of RN-1 | current email: fakepeachy@gmail.com | person verified | — | in RI-2 |
 | RN-25, A member verifies a person who is not registered | no contacts | current email: liam.adams@omnibachi.org | person verified | — | in RI-2 |
 | RN-26, Only a member domain verifies | the contact of RN-1 | current email: fakepeachy@gmail.com | refused | Not authorized. | in RI-2 |
+| RN-27, A member verifies an address of spaces only | the contact of RN-1 | current email:     | person verified | — | in RI-2 |

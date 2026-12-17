@@ -119,6 +119,30 @@ SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
 check "the state cases pass (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
+section "the web interface"
+# a person and the administrator use the system as people do: through its pages, on a fresh store
+web_probe() {
+  local d=$TMP/web port=7993 n=0 pid
+  local U=http://127.0.0.1:$port P="Cookie: who=isha.adams%40omnibachi.org" A="Cookie: who=contacts%20administrator"
+  mkdir -p "$d"
+  "$X/serve" "$SNAP" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port > "$d/serve.log" 2>&1 &
+  pid=$!
+  for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
+  curl -s "$U/" | grep -q "Sign in" && n=$((n + 1)) && echo "a stranger is asked to sign in"
+  curl -s -H "$P" "$U/" | grep -q ">Register<" && n=$((n + 1)) && echo "a person's page offers Register"
+  curl -s -H "$P" "$U/" | grep -q ">List<" || { n=$((n + 1)); echo "a person's page offers no List"; }
+  curl -s -H "$P" "$U/op?name=contacts.register" | grep -q '<select name="in.web_wallet"><option value="false" selected>No' && n=$((n + 1)) && echo "the web wallet entry is a Yes/No choice set to No"
+  curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Isha --data-urlencode in.last_name=Adams \
+    --data-urlencode in.current_email=isha.adams@omnibachi.org --data-urlencode in.web_wallet=true \
+    | grep -q "Thank you for registering. We will send another email after a wallet is set up." && n=$((n + 1)) && echo "the form registers Isha, with the wallet message"
+  curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" | grep -q "isha.adams@omnibachi.org" && n=$((n + 1)) && echo "the administrator's view holds Isha"
+  curl -s -H "$A" "$U/" | grep -q ">Register<" || { n=$((n + 1)); echo "the administrator's page offers no Register"; }
+  curl -s -H "$P" "$U/view?domain=web_contacts&file=contacts" | grep -q "may not read this view" && n=$((n + 1)) && echo "a person may not read the view"
+  kill $pid
+  echo "web: $n of 8"
+}
+check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 8 of 8$" web_probe
+
 section "the release test: TEST_CR_1 on a copy of web_contacts"
 RT=$TMP/release_test
 mkdir -p "$RT"

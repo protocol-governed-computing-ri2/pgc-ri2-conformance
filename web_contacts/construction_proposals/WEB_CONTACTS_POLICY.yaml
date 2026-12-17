@@ -8,6 +8,6 @@ closure:
   policy:
 candidates:
   - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: bd24ec9daf1f9cc8fd6ab50bfa1d694cb594d5f7032567f450e527ff5d385745}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 821b344160c6afc1089ece4b3341c6139ae4697d348af36404dc3972e10f994d}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: cc7a5d6560488a31ff67a6e51a8c0d353bdc75d28dd8ff2efb67f837079bd08c}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 50527029bde4acfffced06505ed88313669777de461cf300d17bda96e8ad251a}
+  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 6e9da2d8b830ae6c41ebdfd35ced3f25d8643772db8da3cd708bcfd26fb3ebaf}
   - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: dd52edf3647aeb0c830ca01dc588b84e76f9ed8c8924da737adc08c527479bc8}

@@ -1,8 +1,7 @@
 # CR_0 Problem Statement · `web_contacts`
 
-> The forward-deployed business analyst answers these questions, in consultation with the business
-> staff as required. Each `Clarify` table records a question the worker asked about the lines above
-> it, and the lines that answer it.
+> The business analyst answers these questions with the business staff. Each `Clarify` table names
+> a question the worker asked about the lines above it, and the lines that answer it.
 
 | Domain | Change | Workflow | Answered by | Confirmed by |
 | --- | --- | --- | --- | --- |
@@ -39,47 +38,42 @@ DN-3:
 
 ## Q2 · What is the domain for?
 
-`Q2.1` Following is summary level requirements.
+`Q2.1` The requirements, in summary.
 
-1. `Q2.2` As a first time (new) user registration, the following information is provided by the user:
-   - `Q2.3` first_name: mandatory text string, alpha-numeric OK;
-   - `Q2.4` middle_name: optional text string, default "";
-   - `Q2.5` last_name: optional text string, default "";
-   - `Q2.6` current_email: mandatory, the email from which the user is making the request;
-   - `Q2.7` web_wallet: optional, Yes/No, default No.
-2. `Q2.8` The system adds one additional field: registration_email, the same as the current email,
-   and then it becomes immutable.
-3. `Q2.9` The system takes the following actions. There are three scenarios:
-   - `Q2.10` Check if the current user is already in the contact database. If the contact exists, then
-     reject the duplicate registration and send a link to log in as a registered user.
-   - `Q2.11` If the user is new and did not want a web_wallet, then there is no need to verify the
-     user (i.e. the KYC process). Simply save their data and send a web_mail notification "thank
-     you for registering".
-   - `Q2.12` If the user requested a web_wallet, then the user needs to be KYC accepted to create a
-     web_wallet.
+1. `Q2.2` A new person registers with these entries:
+   - `Q2.3` first name: required. Letters, digits and other characters are fine;
+   - `Q2.4` middle name: optional, empty when left out;
+   - `Q2.5` last name: optional, empty when left out;
+   - `Q2.6` current email: required, the address the person writes from;
+   - `Q2.7` web wallet: optional, Yes or No, No when left out.
+2. `Q2.8` The service adds the registration email: a copy of the current email that never changes.
+3. `Q2.9` Registration ends in one of three ways:
+   - `Q2.10` The person is already in the contacts database. The service refuses the registration,
+     and sends a link to log in.
+   - `Q2.11` The person is new and wants no wallet. The person needs no identity check (KYC). The
+     service saves them, and web_mail sends "Thank you for registering."
+   - `Q2.12` The person is new and wants a wallet. The person must pass KYC before the wallet opens.
 4. `Q2.13` CR_0 records each later step as an event now, and slice 2's members act on it later.
 5. `Q2.14` CR_0 holds registration and the upkeep of a contact, so its workflows use every record
    state workflow.
 6. `Q2.15` The owner defines every field the domain needs up front, to keep later CRs small.
-7. `Q2.16` The contacts are saved as a database of all contacts for people to inspect. The
-   registration email is its key: unique and immutable. The email system prevents duplicate
-   addresses by design, and the service relies on that behavior.
-8. `Q2.17` Unless a person is in the contacts database, no other web_* domain serves them. The
-   contacts database is the single source of people, managed as its own domain, and the portal for
-   every interaction. For example, a person plays no web_fun game unless they are a registered
-   contact.
+7. `Q2.16` The service keeps every contact in one database that people can read. Its key, the
+   registration email, is unique and never changes. Mail providers give each address to one
+   mailbox, and the service relies on that.
+8. `Q2.17` No other web_* domain serves a person who is not in the contacts database. web_contacts
+   is its own domain: the single source of people, and the way into every other service. For
+   example, a person plays no web_fun game until they register.
 9. `Q2.18` The conformance suite draws its people from one reusable cast: Bachi Peachy, Bhash Ganti,
    Bachi, Gomer Adams, Isha Adams and Liam Adams.
 
-`Q2.19` **In short.** web_contacts keeps one contact for each person who registers. A person
-registers with their names, their current email address and whether they want a wallet. The
-service refuses a person already registered. It saves a new contact, and announces the registration
-so that web_mail can thank the person, and so that KYC review can start for a person who wants a
-wallet. Every other member asks web_contacts whether a caller is registered before it serves them.
+`Q2.19` **In short.** web_contacts keeps one contact for each person who registers. A person gives
+their names, their current email address and whether they want a wallet. The service refuses a
+person already registered. It saves a new contact and announces it. web_mail then thanks the person,
+and KYC review starts for a person who wants a wallet. Every other member asks web_contacts whether a
+caller is registered before it serves them.
 
-`Q2.20` web_contacts claims no authority of its own in CR_0: the platform's domain authority governs
-it. It reads no other domain, and no federation composes it yet. Slice 2 brings the conformance
-federation.
+`Q2.20` In CR_0 the platform's domain authority governs web_contacts. web_contacts reads no other
+domain, and no federation includes it yet. Slice 2 brings the conformance federation.
 
 ```yaml
 DN-2:
@@ -91,20 +85,14 @@ DN-2:
   since: CR_0
   value:
     statement: >-
-      Following is summary level requirements. As a first time (new) user registration, the
-      following information is provided by the user: first_name, mandatory text string,
-      alpha-numeric OK; middle_name, optional text string, default “”; last_name, optional text
-      string, default “”; current_email, mandatory, the email from which the user is making the
-      request; web_wallet, optional, Yes/No, default No. The system adds one additional field:
-      registration_email, the same as the current email, and then it becomes immutable. The system
-      takes the following actions. There are three scenarios. Check if the current user is already
-      in the contact database. If the contact exists, then reject the duplicate registration and
-      send a link to log in as a registered user. If the user is new and did not want a web_wallet,
-      then there is no need to verify the user (i.e. the KYC process). Simply save their data and
-      send a web_mail notification “thank you for registering”. If the user requested a web_wallet,
-      then the user needs to be KYC accepted to create a web_wallet. The contacts are saved as a
-      database of all contacts for people to inspect, with the registration email as its unique and
-      immutable key. Unless a person is in the contacts database, no other web_* domain serves them.
+      A new person registers with a required first name, an optional middle and last name, a
+      required current email, and a web wallet choice: Yes or No, No when left out. The service
+      adds the registration email: a copy of the current email that never changes. The service
+      refuses a person already in the contacts database, and sends a link to log in. A new person who wants no wallet needs no identity check (KYC): the service saves
+      them, and web_mail sends “Thank you for registering.” A new person who wants a wallet must
+      pass KYC before the wallet opens. The service keeps every contact in one database that people
+      can read, keyed by the registration email. No other web_* domain serves a person who is not
+      in it.
     leaves_out:
       - Sending the thank-you, which slice 2's web_mail does.
       - KYC review, which slice 2 adds.
@@ -117,12 +105,12 @@ DN-2:
       - {asked: "What may a person do, and never do? Who else takes part?", answered_in: [Q3.1, Q3.2, Q3.3]}
       - {asked: "How does the service know who asks?", answered_in: [Q3.4]}
       - {asked: "Do web_mail or the KYC reviewer call web_contacts?", answered_in: [Q3.5]}
-      - {asked: "Which fields does registration take, and when is each valid? What does alpha-numeric OK allow?", answered_in: [Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.7, Q4.8]}
+      - {asked: "Which fields does registration take, and when is each valid? What may a name hold?", answered_in: [Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.7, Q4.8]}
       - {asked: "Which statuses can registration end in, and which comes first?", answered_in: [Q4.11, Q4.12, Q4.13, Q4.14, Q4.15, Q4.16, Q4.28]}
       - {asked: "A refusal announces no event. How does a duplicate get its login link?", answered_in: [Q4.17]}
       - {asked: "Which upkeep operations exist, and may any other field change?", answered_in: [Q4.18, Q4.19, Q4.20, Q4.21, Q4.22, Q4.24, Q4.25]}
-      - {asked: "How does another member check that a caller is registered?", answered_in: [Q4.23]}
-      - {asked: "When are two registrations the same person, and what of the same request twice?", answered_in: [Q5.1, Q5.2, Q5.3, Q5.4, Q5.5]}
+      - {asked: "How does another member check that a caller is registered, and what does it learn?", answered_in: [Q4.23]}
+      - {asked: "When are two registrations the same person, and what of the same request twice or after forgetting?", answered_in: [Q5.1, Q5.2, Q5.3, Q5.4, Q5.5]}
       - {asked: "Which fields does the contact hold, now and for every later slice?", answered_in: [Q6.1, Q6.2, Q6.3, Q6.4, Q6.5, Q6.6, Q6.7, Q6.8, Q6.9, Q6.10, Q6.11]}
       - {asked: "Where do people inspect the contacts database, and is it the store?", answered_in: [Q6.12]}
       - {asked: "How does web_wallet know a person without knowing who they are?", answered_in: [Q6.11, Q6.14]}
@@ -172,9 +160,9 @@ DN-6:
 | `Q3.2` The contacts administrator, one of the support staff. In the cast, Bhash Ganti | Lists contacts; views any contact; forgets any contact | Register a person; change a person's names or email addresses |
 | `Q3.3` Another member domain, such as web_fun | Asks whether a caller is registered, before it serves them | See a contact's names or email addresses |
 
-`Q3.4` The person types their current email at registration, and the service takes it on trust in
-slice 1. Slice 2's login proves that the person owns it. After registration the service knows a
-person by their identity, which names their current email. In slice 1 a test identity names it.
+`Q3.4` The person types their current email at registration. In slice 1 the service trusts it, and
+slice 2's login proves that the person owns it. After registration the service knows a person by the
+name the platform gives the caller: their current email.
 
 `Q3.5` web_mail and the KYC reviewer join in slice 2, and hear web_contacts' events. Each member,
 web_mail included, asks web_contacts whether a caller is registered (Q4.23).
@@ -240,7 +228,7 @@ AC-3:
    | `Q4.4` Middle name | No | The service keeps "" | As for the first name |
    | `Q4.5` Last name | No | The service keeps "" | As for the first name |
    | `Q4.6` Current email | Yes | Refused, with status S1 | It has one `@` with text before it, and after it a domain that holds a dot with text on both sides. It has no space inside it |
-   | `Q4.7` Web wallet | No | The service keeps No | Always: the page offers only Yes and No |
+   | `Q4.7` Web wallet | No | The service keeps No | It is Yes or No. The service refuses any other entry before it checks anything else |
 
 3. `Q4.8` The service keeps each name as typed, and writes each email address in lower case. It
    ignores the spaces at either end, and letter case, when it compares entries. An entry of spaces
@@ -248,15 +236,14 @@ AC-3:
 4. `Q4.9` The service checks whether the email address is already registered (Q5.1). If it is, the
    service refuses with status S3.
 5. `Q4.10` Otherwise the service saves the contact at the stage registered. It copies the current
-   email into the registration email, the contact's key. It announces `DBEV_CONTACT_REGISTERED`,
-   which carries the web wallet choice, so that slice 2's KYC review starts for a person who wants a
-   wallet.
+   email into the registration email, the contact's key. It announces `DBEV_CONTACT_REGISTERED`
+   with the web wallet choice. Slice 2's KYC review starts from it for a person who wants a wallet.
 6. `Q4.11` The service shows one status. When more than one applies, it shows the first in the order
    S0 to S5.
 
    | Status | When | The sender is told |
    | --- | --- | --- |
-   | `Q4.12` S0 | The service cannot tell who is asking | "Registration is not available." |
+   | `Q4.12` S0 | The service cannot tell who is asking, or a staff or member role asks | "Registration is not available." |
    | `Q4.13` S1 | The first name or the current email is missing | "Please enter your first name and current email." |
    | `Q4.14` S2 | A field is not valid | "Please check your name." or "Please check your current email." |
    | `Q4.15` S3 | The email address is already registered | "This email address is already registered. Please log in." |
@@ -273,7 +260,7 @@ AC-3:
    | `Q4.20` List | The administrator | The service shows the contacts at the stage the administrator gives, or every contact when they give none: at most 100, in the order they registered, each with the fields a view shows. It announces `DBEV_CONTACTS_LISTED` | See Q4.24 |
    | `Q4.21` Change email | A person, for their own contact | The service replaces the current email with the new one, and keeps the registration email and the stage. It announces `DBEV_CONTACT_EMAIL_CHANGED`. The person is then known by the new address | The new address is not valid: "Please check your current email." It is already registered (Q5.1): "This email address is already registered." |
    | `Q4.22` Forget | A person, for their own contact; the administrator, for any | The service deletes the contact, so its registration email is free again. It announces `DBEV_CONTACT_FORGOTTEN` | See Q4.24 |
-   | `Q4.23` Verify | Another member domain | The service answers whether a contact with this current email is registered, and nothing else. It announces `DBEV_PERSON_VERIFIED` | See Q4.24 |
+   | `Q4.23` Verify | Another member domain | The service answers yes or no, and nothing else: yes when a registered contact has this current email. A missing, blank or unknown address, or a forgotten contact's, answers no. It announces `DBEV_PERSON_VERIFIED` | See Q4.24 |
 
 9. `Q4.24` The service refuses an upkeep caller who may not perform the operation, or who names a
    contact that does not exist or is not theirs, with "Not authorized." The caller cannot tell these
@@ -332,11 +319,11 @@ WF-1:
       contact: {change: created, to: registered, copies: {registration email: current email}}
     authorization:
       actors: [person]
-      when: "actor.name != ''"
+      when: "actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'"
       refuses_with: Registration is not available.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
-      reason: anyone may register. The platform names every caller, so the condition refuses only a request that comes with no name (status S0)
+      reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (Q3.2, Q3.3)
     public:
       public_name: contacts.register
       result_classes:
@@ -537,12 +524,12 @@ WF-4:
       contact: {change: current email, from: registered, to: registered}
     authorization:
       actors: [person]
-      when: "actor.name != ''"
+      when: "actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'"
       guard: "contact.current_email == actor.name"
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
-      reason: only the person changes their own current email
+      reason: only the person changes their own current email; staff and member roles never do (Q3.2, Q3.3)
     public:
       public_name: contacts.change_email
       result_classes:
@@ -588,7 +575,7 @@ WF-5:
     subdomain: contacts
     does: change
     thing: contact
-    may_change: everything; the contact is deleted
+    may_change: everything; forget deletes the contact
     keeps: nothing; the contact id is never given again
     inputs:
       contact:
@@ -695,11 +682,11 @@ VL-1:
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C4.1 | Which fields does registration take, and when is each valid? What does alpha-numeric OK allow? | Q4.2 to Q4.8 |
+| C4.1 | Which fields does registration take, and when is each valid? What may a name hold? | Q4.2 to Q4.8 |
 | C4.2 | Which statuses can registration end in, and which comes first? | Q4.11 to Q4.16, Q4.28 |
 | C4.3 | A refusal announces no event. How does a duplicate get its login link? | Q4.17 |
 | C4.4 | Which upkeep operations exist, and may any other field change? | Q4.18 to Q4.22, Q4.24, Q4.25 |
-| C4.5 | How does another member check that a caller is registered? | Q4.23 |
+| C4.5 | How does another member check that a caller is registered, and what does it learn? | Q4.23 |
 | C4.6 | Which settings may the business change? | Q4.26, Q4.27 |
 
 ## Q5 · When are two the same?
@@ -716,8 +703,10 @@ registration email or current email.
 `fake.peachy@gmail.com` differ from `fakepeachy@gmail.com`, even where the mail provider delivers
 them to one mailbox.
 
-`Q5.5` When the same request arrives twice, the platform answers the repeat with its first answer
-and changes nothing.
+`Q5.5` A request may carry a request identity. When a request arrives again under the same identity,
+the platform repeats the first outcome and message, and changes nothing. The repeat gives back the
+contact id a registration gave, and never a personal field, even after the contact is forgotten.
+The platform refuses the same identity with other input.
 
 ```yaml
 RU-6:
@@ -739,7 +728,7 @@ RU-6:
 | --- | --- | --- |
 | C5.1 | When are two registrations the same person? Which field is the key? | Q5.1, Q5.2, Q5.3 |
 | C5.2 | Do plus tags and dots make a different address? | Q5.4 |
-| C5.3 | What happens when the same request arrives twice? | Q5.5 |
+| C5.3 | What happens when the same request arrives twice, or after the contact is forgotten? | Q5.5 |
 
 ## Q6 · What does the service keep, and what must stay private?
 
@@ -1041,7 +1030,7 @@ TM-12:
 | Change | Workflow | Plan |
 | --- | --- | --- |
 | `Q7.2` `CR_0` | The six workflows of Q8.1 to Q8.6 | This change |
-| `Q7.3` Slice 2 | web_mail hears `DBEV_CONTACT_REGISTERED` | Sends "thank you for registering" (Q2.11) |
+| `Q7.3` Slice 2 | web_mail hears `DBEV_CONTACT_REGISTERED` | Sends "thank you for registering" (Q2.11). The registration waits at a pending stage until the notice goes out |
 | `Q7.4` Slice 2 | The KYC reviewer hears `DBEV_CONTACT_REGISTERED` when the web wallet choice is Yes | Accepts or rejects. web_contacts hears the decision, moves the stage, and sets the KYC grounds and, on acceptance, the wallet address (Q2.12) |
 | `Q7.5` Slice 2 | Login | Sends the login link (Q2.10) |
 | `Q7.6` Slice 2 | web_wallet hears the wallet address of an accepted person, and nothing else | Opens the wallet. web_mail then sends the person the second email that S5 promises |
@@ -1233,6 +1222,7 @@ person.
 | `Q10.26` Bachi Peachy registered | web_fun verifies `fakepeachy@gmail.com` | Registered | This change |
 | `Q10.27` No contacts | web_fun verifies `liam.adams@omnibachi.org` | Not registered | This change |
 | `Q10.28` Bachi Peachy registered | Bachi Peachy verifies `fakepeachy@gmail.com` | Refused: "Not authorized." Only a member domain verifies | This change |
+| `Q10.29` Bachi Peachy registered | web_fun verifies an address of spaces only | Not registered | This change |
 
 ```yaml
 RN-1:
@@ -1688,12 +1678,29 @@ RN-26:
     shows: {message: Not authorized.}
     keeps: only a trail entry
     because: only a member domain verifies a person
+
+RN-27:
+  kind: case
+  title: "A member verifies an address of spaces only"
+  from: [Q10.29, Q4.23]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: verify person
+    caller: member domain
+    after: [RN-1]
+    given: the contact of RN-1
+    request: {current email: "   "}
+    then: person verified
+    keeps: a trail entry
+    because: the answer is not registered; an empty address matches nobody
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
 | C10.1 | Which cast do the examples use, and how does an example show a mistake? | Q10.1, Q10.2 |
-| C10.2 | Which successes and refusals show the rules, with real values? | Q10.3 to Q10.28 |
+| C10.2 | Which successes and refusals show the rules, with real values? | Q10.3 to Q10.29 |
 
 ## Q11 · Would you like to add any other information about this problem?
 

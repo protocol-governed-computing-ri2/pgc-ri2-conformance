@@ -12,7 +12,7 @@ declaration:
     - command:
         operation_identity: contacts.register
         authorization:
-          when: "actor.name != ''"
+          when: "actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'"
           refuses_with: Registration is not available.
           checked: before_the_entries
         normalization:
@@ -24,6 +24,6 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 137552fc7755293564080f42a2ad3c828b41936b6c035cd767df128976af58c8}
+      - {question: B-5, digest: 51b7ff7eed5d198d6cea8e9c60a570c8154c30d15ffe9e96815d953204873377}
       - {question: B-6, digest: 9be4b51f98ce2be33651801d9422aa6af834a1974bf1715dbad6499610fca66f}
       - {question: O-1, digest: 3202d7c7aa3bb4cbb1803e0e582dea3be621d13563a398827fb28e5260205c73}
