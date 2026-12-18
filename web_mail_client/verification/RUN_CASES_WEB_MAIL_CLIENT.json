@@ -71,6 +71,13 @@
     31
    ],
    "kind": "rule_removed"
+  },
+  {
+   "in": "web_mail_client::DBTI_SEND_NOTICE#authorization",
+   "killed_by": [
+    36
+   ],
+   "kind": "rule_removed"
   }
  ],
  "rule_coverage": [
@@ -214,6 +221,15 @@
     31
    ],
    "rule": "web_mail_client::DPCN_WEB_MAIL_CLIENT#WMC-5"
+  },
+  {
+   "holds_in": [
+    35
+   ],
+   "refuses_in": [
+    36
+   ],
+   "rule": "web_mail_client::DBTI_SEND_NOTICE#authorization"
   }
  ],
  "run_cases": [
@@ -2008,6 +2024,86 @@
    "runs_against": "the component",
    "stops_at": "web_mail_client::DBTI_SEND_MESSAGE#authorization",
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
+  },
+  {
+   "answer": {
+    "digest": "35bec112dc41ef3768bfb153bfcacc10a0e22db1e0a94ad23eebb82d8152035f",
+    "item": 35,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 35,
+   "expect": {
+    "announces": [
+     "web_mail_client::DBEV_NOTICE_SENT"
+    ],
+    "gives": null,
+    "keeps": "a trail entry, and nothing in the sent folder",
+    "outcome": "no_address",
+    "result_class": "unavailable",
+    "shows": {
+     "message": "web_contacts gave no address, so no notice went out."
+    }
+   },
+   "given": null,
+   "mailbox": {
+    "after": {
+     "inbox": [],
+     "sent": 0
+    },
+    "given": {
+     "inbox": []
+    },
+    "place": "mailbox"
+   },
+   "public_name": "web_mail_client.send_notice",
+   "request": {
+    "reference": "9e1c47b2",
+    "subject": "",
+    "text": ""
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_mail_client::DBWF_SEND_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "f976bd4397820790ce47478584b8525c59c377630f73204c58ea48833419dd9a",
+    "item": 36,
+    "question": "O-5"
+   },
+   "caller": "mailbox owner",
+   "case": 36,
+   "expect": {
+    "announces": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": null,
+   "mailbox": {
+    "after": {
+     "inbox": [],
+     "sent": 0
+    },
+    "given": {
+     "inbox": []
+    },
+    "place": "mailbox"
+   },
+   "public_name": "web_mail_client.send_notice",
+   "request": {
+    "reference": "9e1c47b2",
+    "subject": "",
+    "text": ""
+   },
+   "runs_against": "the component",
+   "stops_at": "web_mail_client::DBTI_SEND_NOTICE#authorization",
+   "workflow": "web_mail_client::DBWF_SEND_NOTICE"
   }
  ]
 }

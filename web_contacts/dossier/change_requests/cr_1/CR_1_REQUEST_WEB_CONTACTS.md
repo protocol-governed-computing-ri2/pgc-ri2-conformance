@@ -81,7 +81,7 @@ AC-4:
 WF-1:
   kind: workflow
   title: "Register a contact"
-  from: [Q4.1]
+  from: [Q4.1, Q9.7]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_0
@@ -514,7 +514,7 @@ WF-12:
 SV-1:
   kind: service
   title: "web_mail_client asks web_contacts for an address"
-  from: [Q4.2, Q4.15, Q3.2]
+  from: [Q4.2, Q4.15, Q3.2, Q9.8]
   feeds: [C-7]
   label: decision
   since: CR_1
@@ -920,21 +920,26 @@ DN-13:
 - `Q9.2` KYC, its stages and the wallet enrollment: `CR_2`.
 - `Q9.3` Login and its link: a later slice. This amends `CR_0`'s Q4.17 and Q7.5.
 - `Q9.4` The federation manifest that lets web_contacts and web_mail_client call each other: stage 4.
+- `Q9.5` Forgetting a person whose notice waits, failed or is uncertain. An operation's change
+  leaves one stage, so forget leaves only registered. The platform must let one change leave several
+  stages first, before stage 5's case SF-17.
+- `Q9.6` "My contact", a person's view of their own contact, found by their name. It comes with
+  login, and needs a query the caller's name binds.
 
-`Q9.5` **Not decided yet:**
+`Q9.7` The first response keeps `CR_0`'s words, "Thank you for registering." A later change may say
+that the registration waits for its email.
 
-| Question | Current answer, to confirm | Who decides | By when |
-| --- | --- | --- | --- |
-| `Q9.6` May a person whose notice waits, failed or is uncertain ask to be forgotten? | Not yet. An operation's change leaves one stage, so forget leaves only registered. The platform must let one change leave several stages first | The web_contacts owner, with the platform architect | Before stage 5's case SF-17 |
-| `Q9.7` How does a person see their own contact without knowing its id? | A later change adds "my contact", found by the caller's name. It needs a query the caller's name binds, which the platform does not offer yet | The web_contacts owner | With login |
-| `Q9.8` Should the first response say the registration is pending? | It keeps `CR_0`'s words. A later change may say "Thank you. We are sending you an email to confirm." | The web_contacts owner | Before release 1 seals |
-| `Q9.9` What does the address service answer? | `address given`, with the field `current email`; `refused, notice not pending`; or `refused`. web_mail_client's `CR_1` asks for it, and the two must agree | The web_contacts and web_mail_client owners | Before either release 1 seals |
+`Q9.8` The address service answers `address given`, with the field `current email`;
+`refused, notice not pending`; or `refused`. web_mail_client's `CR_1` asks for it with the same
+answers.
+
+`Q9.9` **Not decided yet:** nothing.
 
 ```yaml
 DN-2:
   kind: problem
   title: "What does the domain do, and what does it leave out?"
-  from: [Q9.1, Q9.2, Q9.3, Q9.4, Q9.5, Q11.1, Q4.1]
+  from: [Q9.1, Q9.2, Q9.3, Q9.4, Q9.5, Q9.6, Q9.9, Q11.1, Q4.1]
   feeds: [P-2]
   label: decision
   since: CR_0
@@ -955,13 +960,14 @@ DN-2:
       - Login and its link, which a later slice adds.
       - Opening a wallet, which web_wallet does after KYC.
       - The other members' check of each caller, which each member adds.
-      - Forgetting a person whose notice is not settled (Q9.6).
+      - Forgetting a person whose notice is not settled (Q9.5).
+      - A person's view of their own contact (Q9.6).
       - Real sign-in security.
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C9.1 | What does CR_1 leave out, and what waits on a decision? | Q9.1 to Q9.9 |
+| C9.1 | What does CR_1 leave out, and what did the owner decide? | Q9.1 to Q9.9 |
 
 ## Q10 · Can you give examples?
 

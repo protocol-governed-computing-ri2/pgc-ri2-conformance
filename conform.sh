@@ -6,8 +6,10 @@
 #                                                 then build them fresh in the workspace
 #
 # The script builds and tests the three machine workspaces, seals both platforms' genesis, and builds
-# web_contacts with one command (pgc-ri2-transformation/tools/build.py). The build regenerates every
-# generated file in place, seals each proposal, and runs the run cases. The script then runs the
+# web_contacts and web_mail_client (pgc-ri2-transformation/tools/build.py). Each domain builds as a
+# chain: release 0 from a copy of its dossier that holds CR_0 alone, then the dossier itself as
+# release 1 from its CR_1. The build regenerates every generated file in place, seals each proposal,
+# and runs the run cases. The script then runs the
 # checks the build leaves out: the change request checks, the planted build defects, the state cases
 # (SW), the scenario, and the release test. The release test builds a copy of web_contacts, applies
 # the suite's test change requests `TEST_CR_1` and `TEST_CR_2` as releases 1 and 2, and activates a
@@ -106,20 +108,43 @@ for p in local_unsigned signed_federated; do
   check "$p's genesis proposal checks clean" " 0 refused" bash -c "cd $W/pgc-ri2-platforms/platforms/$p && python3 -I $T/lanes/check_lanes.py construction_proposals/GENESIS_$P.yaml"
 done
 
+# a domain with a CR_1 builds as a chain: release 0 from a copy of its dossier that holds CR_0
+# alone, then the dossier itself as release 1 on it. Every check of CR_0's rules runs on the copy
+cr0_copy() {
+  local into=$1 dom=$2 up
+  up=$(printf '%s' "$2" | tr a-z A-Z)
+  mkdir -p "$into"
+  cp -R "$C/$dom" "$into/"
+  rm -rf "$into/$dom"/implementation/*/target "$into/$dom/dossier/change_requests/cr_1" "$into/$dom"/dossier/CR_1_* "$into/$dom/verification/release_tests"
+  sed -i.bak '/^  - cr: 1/,$d' "$into/$dom/dossier/MANIFEST_$up.yaml"
+  rm -f "$into/$dom/dossier/MANIFEST_$up.yaml.bak"
+}
+
 section "web_contacts"
 CR=$D/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md
+CR1=$D/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
 check "CR_0's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR" --check
 check "CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR" "$W" "$TMP/carry"
-check "the domain builds: its run cases pass, and its derivation matches" "web_contacts is complete" \
-  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases"
+check "CR_1's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1" --check
+check "CR_1 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR1" "$W" "$TMP/carry1"
+cr0_copy "$TMP/release0" web_contacts
+C0=$TMP/release0/web_contacts
+check "CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$C0/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
+check "release 0 builds from CR_0: its run cases pass, and its derivation matches" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$C0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases"
+R0C=$TMP/releases/$(ls "$TMP/releases" | head -1)
+check "release 1 builds on release 0 from CR_1: its run cases pass, and a build from scratch gives the same executable snapshot" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
+  --change "$D/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$R0C"
 check "construction refuses each planted build defect" "cases, 0 failed" \
-  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $D $PL $W $D/verification/defects/BUILD_DEFECTS.json"
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $C0 $PL $W $C0/verification/defects/BUILD_DEFECTS.json"
 check "the build refuses a ledger the signed CR no longer projects" "differs from what change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md projects" \
-  bash -c "mkdir -p $TMP/stale && cp -R $D $TMP/stale/ && sed -i.bak 's/Please check your current email\\./Changed message./g' $TMP/stale/web_contacts/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md && python3 -I $T/build.py domain $TMP/stale/web_contacts --platform $PL --workspace $W --into $TMP/stale/into; true"
+  bash -c "mkdir -p $TMP/stale && cp -R $C0 $TMP/stale/ && sed -i.bak 's/Please check your current email\\./Changed message./g' $TMP/stale/web_contacts/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md && python3 -I $T/build.py domain $TMP/stale/web_contacts --platform $PL --workspace $W --into $TMP/stale/into; true"
 # the owner's approval: a copy without it, a copy approved by someone else, and a copy whose CR
 # changed after the owner approved it, each projected again so only the approval tells them apart
 approval_copy() {
-  local c=$TMP/approval/$1; mkdir -p "$c"; cp -R "$D" "$c/"
+  local c=$TMP/approval/$1; mkdir -p "$c"; cp -R "$C0" "$c/"
   local m=$c/web_contacts/dossier/MANIFEST_WEB_CONTACTS.yaml
   case $1 in
     missing) sed -i.bak '/approval:/,/package:/d' "$m" ;;
@@ -133,76 +158,27 @@ check "the build refuses a CR the owner has not approved" "change request 0 carr
 check "the build refuses an approval by someone other than the ledger's owner" "is approved by the contacts administrator" approval_copy signer
 check "the build refuses a CR that changed after the owner approved it" "the owner approved package" approval_copy changed
 SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
-check "the state cases pass (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
-check "the scenario runs every operation" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
+check "the state cases pass on release 0 (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
+check "the scenario runs every operation of release 0" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
 section "web_mail_client"
-M=$W/pgc-ri2-conformance/web_mail_client
+M=$C/web_mail_client
 CRM=$M/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_MAIL_CLIENT.md
+CR1M=$M/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md
 check "web_mail_client's CR_0 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CRM" --check
 check "web_mail_client's CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
-check "web_mail_client builds: its run cases pass on the stand-in mail server, and its derivation matches" "web_mail_client is complete" \
-  python3 -I "$T/build.py" domain "$M" --platform "$PL" --workspace "$W" --into "$INTO"
-CR1M=$M/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md
-check "web_mail_client's draft CR_1 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1M" --check
-MR=$TMP/mail_release
-mkdir -p "$MR"
-cp -R "$M" "$MR/"
-MC=$MR/web_mail_client
-rm -rf "$MC"/implementation/*/target "$MC/dossier/change_requests/cr_1" "$MC"/dossier/CR_1_*
-if grep -q '^  - cr: 1' "$MC/dossier/MANIFEST_WEB_MAIL_CLIENT.yaml"; then
-  sed -i.bak '/^  - cr: 1/,$d' "$MC/dossier/MANIFEST_WEB_MAIL_CLIENT.yaml"
-  rm -f "$MC/dossier/MANIFEST_WEB_MAIL_CLIENT.yaml.bak"
-fi
-check "web_mail_client's CR_0 projects in a copy of the dossier" "change request 0" \
+check "web_mail_client's CR_1 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1M" --check
+check "web_mail_client's CR_1 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR1M" "$W" "$TMP/carry_mail1"
+cr0_copy "$TMP/mail_release0" web_mail_client
+MC=$TMP/mail_release0/web_mail_client
+check "web_mail_client's CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
   python3 -I "$T/change_request/package_to_ledger.py" "$MC/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_MAIL_CLIENT.md" "$W/pgc-ri2-transformation"
-check "release 0 of the web_mail_client copy packages" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$MC" --platform "$PL" --workspace "$W" --into "$MR/into" --package "$MR/releases"
-MR0=$MR/releases/$(ls "$MR/releases" | head -1)
-MHEAD=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$MR0/release.json" 2>/dev/null)
-mkdir -p "$MC/dossier/change_requests/cr_1"
-cp "$CR1M" "$MC/dossier/change_requests/cr_1/"
-cp -R "$M/dossier/change_requests/cr_1/diagrams" "$MC/dossier/change_requests/cr_1/"
-MCR1=$MC/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md
-check "web_mail_client's draft CR_1 projects onto release 0, and changes O-1" "changes .*O-1" \
-  python3 -I "$T/change_request/package_to_ledger.py" "$MCR1" "$W/pgc-ri2-transformation" --baseline "$MHEAD"
-check "web_mail_client's draft CR_1 checks clean on release 0" " 0 problems" \
-  python3 -I "$T/change_request/check_cr.py" "$MCR1" "$W" "$MR/carry"
-check "a stand-in approval of web_mail_client's draft CR_1, in the copy only" "approves change request 1" \
-  python3 -I "$T/change_request/package_to_ledger.py" "$MCR1" "$W/pgc-ri2-transformation" --approve "the web_mail_client owner"
-check "web_mail_client's draft CR_1 builds release 1 on release 0, the same as a build from scratch" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$MC" --platform "$PL" --workspace "$W" --into "$MR/into" --package "$MR/releases" \
-  --change "$MC/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
-
-section "web_contacts' draft CR_1, on a copy"
-CR1C=$D/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
-check "web_contacts' draft CR_1 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1C" --check
-CRR=$TMP/contacts_release
-mkdir -p "$CRR"
-cp -R "$D" "$CRR/"
-CC=$CRR/web_contacts
-rm -rf "$CC"/implementation/*/target "$CC/dossier/change_requests/cr_1" "$CC"/dossier/CR_1_* "$CC/verification/release_tests"
-if grep -q '^  - cr: 1' "$CC/dossier/MANIFEST_WEB_CONTACTS.yaml"; then
-  sed -i.bak '/^  - cr: 1/,$d' "$CC/dossier/MANIFEST_WEB_CONTACTS.yaml"
-  rm -f "$CC/dossier/MANIFEST_WEB_CONTACTS.yaml.bak"
-fi
-check "release 0 of the web_contacts copy packages" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$CC" --platform "$PL" --workspace "$W" --into "$CRR/into" --package "$CRR/releases"
-CR0=$CRR/releases/$(ls "$CRR/releases" | head -1)
-CHEAD=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$CR0/release.json" 2>/dev/null)
-mkdir -p "$CC/dossier/change_requests/cr_1"
-cp "$CR1C" "$CC/dossier/change_requests/cr_1/"
-cp -R "$D/dossier/change_requests/cr_1/diagrams" "$CC/dossier/change_requests/cr_1/"
-CCR1=$CC/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
-check "web_contacts' draft CR_1 projects onto release 0, and changes C-1" "changes .*C-1" \
-  python3 -I "$T/change_request/package_to_ledger.py" "$CCR1" "$W/pgc-ri2-transformation" --baseline "$CHEAD"
-check "web_contacts' draft CR_1 checks clean on release 0" " 0 problems" \
-  python3 -I "$T/change_request/check_cr.py" "$CCR1" "$W" "$CRR/carry"
-check "a stand-in approval of web_contacts' draft CR_1, in the copy only" "approves change request 1" \
-  python3 -I "$T/change_request/package_to_ledger.py" "$CCR1" "$W/pgc-ri2-transformation" --approve "the web_contacts domain owner"
-check "web_contacts' draft CR_1 builds release 1 on release 0, the same as a build from scratch" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$CC" --platform "$PL" --workspace "$W" --into "$CRR/into" --package "$CRR/releases" \
-  --change "$CC/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$CR0"
+check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$MC" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
+MR0=$TMP/mail_releases/$(ls "$TMP/mail_releases" | head -1)
+check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$M" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases" \
+  --change "$M/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
 
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store
@@ -236,8 +212,8 @@ check "a person registers through the pages, and only the administrator reads th
 section "the release test: TEST_CR_1 and TEST_CR_2 on a copy of web_contacts"
 RT=$TMP/release_test
 mkdir -p "$RT"
-cp -R "$D" "$RT/"
-rm -rf "$RT/web_contacts/verification/release_tests" "$RT/web_contacts/dossier/change_requests/cr_1"
+cp -R "$C0" "$RT/"
+rm -rf "$RT/web_contacts/dossier/change_requests/cr_1"
 mkdir -p "$RT/web_contacts/dossier/change_requests/cr_1"
 cp "$D/verification/release_tests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md" "$RT/web_contacts/dossier/change_requests/cr_1/"
 check "release 0 of the copy packages" "^release [0-9a-f]{64}" \

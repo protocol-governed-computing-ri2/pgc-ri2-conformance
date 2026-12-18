@@ -38,15 +38,20 @@ declaration:
     - {name: wallet_address, type: text, role: attribute, required: false, erased_by: forget_contact}
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
-    states: [registered, deleted]
-    initial: [registered]
+    states: [awaiting_notice, registered, notice_failed, notice_uncertain, deleted]
+    initial: [awaiting_notice]
     final: [deleted]
     transitions:
-      - {to: registered, by: register_contact}
+      - {to: awaiting_notice, by: register_contact}
+      - {from: awaiting_notice, to: registered, by: complete_registration}
+      - {from: awaiting_notice, to: notice_failed, by: fail_notice}
+      - {from: awaiting_notice, to: notice_uncertain, by: mark_notice_uncertain}
+      - {from: notice_failed, to: awaiting_notice, by: retry_notice}
+      - {from: notice_uncertain, to: notice_failed, by: confirm_non_delivery}
       - {from: registered, to: registered, by: change_contact_email}
       - {from: registered, to: deleted, by: forget_contact}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: 3e81db618c72f4153d21859bd7f891e14f4edbba77fb1fd9c5d4c15d39d275f9}
+      - {question: C-1, digest: b987a2987b2505c6f0a121667a3987c7498bb279cf3159a63cebeaba15e6010c}
       - {question: O-1, digest: 23950e6948f059529d6a29404e1f3926b622d017bd6aa7f711b4adc928a51f94}

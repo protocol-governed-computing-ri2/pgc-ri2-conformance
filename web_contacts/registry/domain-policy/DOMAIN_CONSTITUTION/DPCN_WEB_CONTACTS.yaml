@@ -33,6 +33,55 @@ declaration:
       refuses_when: change_contact_email_rule_4
       evidence: observational
       title: "change contact email, rule 4"
+    - requirement: WC-101
+      checked: execution
+      evidence: observational
+      title: "give address on web_mail_client's request for address"
+      reason: "web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds"
+      authorizes: {operation: give_address, from: web_mail_client, on_request: address}
+    - requirement: WC-102
+      checked: execution
+      evidence: observational
+      title: "complete registration on web_mail_client's reply notice sent to notice"
+      reason: a person is registered once the notice reaches them
+      authorizes: {operation: complete_registration, on_reply: web_mail_client::DBSC_NOTICE, outcome: notice_sent}
+    - requirement: WC-103
+      checked: execution
+      evidence: observational
+      title: "fail notice on web_mail_client's reply notice not sent to notice"
+      reason: "the mail server refused the notice, so the administrator may retry it"
+      authorizes: {operation: fail_notice, on_reply: web_mail_client::DBSC_NOTICE, outcome: notice_not_sent}
+    - requirement: WC-104
+      checked: execution
+      evidence: observational
+      title: "fail notice on web_mail_client's reply no address to notice"
+      reason: "web_mail_client sent nothing, so the administrator may retry it"
+      authorizes: {operation: fail_notice, on_reply: web_mail_client::DBSC_NOTICE, outcome: no_address}
+    - requirement: WC-105
+      checked: execution
+      evidence: observational
+      title: "fail notice on web_mail_client's reply refused to notice"
+      reason: "web_mail_client refused the request, so nothing was sent"
+      authorizes: {operation: fail_notice, on_reply: web_mail_client::DBSC_NOTICE, outcome: refused}
+    - requirement: WC-106
+      checked: execution
+      evidence: observational
+      title: "mark notice uncertain on web_mail_client's reply notice uncertain to notice"
+      reason: "the person may have the email, so nobody sends it again on their own"
+      authorizes: {operation: mark_notice_uncertain, on_reply: web_mail_client::DBSC_NOTICE, outcome: notice_uncertain}
+    - requirement: WC-201
+      checked: execution
+      evidence: observational
+      title: fail notice on contact awaiting notice too long
+      reason: a person should not wait without end for their registration to complete
+      authorizes:
+        operation: fail_notice
+        on_deadline: {record: contact, state: awaiting_notice}
+    - requirement: WC-301
+      checked: execution
+      evidence: observational
+      title: "address: interactive delivery"
+      reason: "web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it"
   conditions:
     - condition: register_contact_rule_1
       over: request
@@ -61,3 +110,11 @@ declaration:
       - {question: O-2, digest: fa38a84426ee3de519b8d37e27b49cb9279b3e09bc719c4501e90d8ad69e324f}
       - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}
       - {question: O-2, digest: 7be201a5d8e8ed9e31d59483dfa3f68482a3946ec972647928c1af49b4bbbfa1}
+      - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}
+      - {question: O-6, digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8}
+      - {question: O-6, digest: 6366e15c5890c7a30c418dfff64824f95e9ffc294c1680824f3f18cf4e139c95}
+      - {question: O-6, digest: 511b9e39e88c49bc3429eec8676d5cad21511599a4c0983828bc4ab1e69987f6}
+      - {question: O-6, digest: 4c7a91bed2414bb98ad023067cbbb26d1cecda4e98d9007f1cd4472ec6edc9aa}
+      - {question: O-6, digest: 5c006154d472873075f3173242eef9be61cb3ab45cdc97834567bbe256e4c7bf}
+      - {question: O-7, digest: 43c2a5ca2e03cc415d8be76c68f2f7243b8b4108d2a08679a48240ac3733325d}
+      - {question: C-7, digest: 1c287cce0f7764b023dd279e36732daa806e411a99b966c3aa8fa16afa8b8cb5}

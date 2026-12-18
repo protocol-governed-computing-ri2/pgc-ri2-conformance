@@ -1,12 +1,46 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_POLICY
-name: web_mail_client.0@local_unsigned.0
-baseline: 9d319ac13fcb04e175f27184ee3e8bdc8c34d3f5f6a3c4705326ab139c203fa1
+name: web_mail_client.1@local_unsigned.0
+baseline: cdbdd38c95f6dddf66e17951fd91f526690c2cc856a960bdd22ca464dd3c2181
 proposed_by: domain_designer
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: bba9d15378bd374e417a59ad291222c25ce9c22ed4b7cbda5c267e2adbb7f517}
-  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: c23494199f0912f507312e574ebb32cf6eebd4a737bb0a1bcf295317372b0ed8}
-  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: cdd01780acdf5fc6f49b72b0d09b8affe3aff733ccb9102aa159a3ad910bed0e}
+  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: 0575e1b1d0c4e52205bf5c457d007e319ffb4e596123bc385ebda0aa605f42d4}
+  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: ccb9b0723927832538d0be80a47e2761bf4bfecaf9cd3a4811d2def1c74c7576}
+  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 92a777e5e7df1b7b0702d0dc14ea08a339daf007204d343b754bfa1dec357add}
+removes:
+  - web_mail_client::DBAC_MAILBOX_OWNER
+  - web_mail_client::DBCC_CHECK_LIST_INBOX
+  - web_mail_client::DBCC_CHECK_MARK_MESSAGE
+  - web_mail_client::DBCC_CHECK_OPEN_MESSAGE
+  - web_mail_client::DBCC_CHECK_SEND_MESSAGE
+  - web_mail_client::DBCC_LIST_INBOX
+  - web_mail_client::DBCC_MARK_MESSAGE
+  - web_mail_client::DBCC_OPEN_MESSAGE
+  - web_mail_client::DBCC_SEND_MESSAGE
+  - web_mail_client::DBCS_LIST_INBOX
+  - web_mail_client::DBCS_MARK_MESSAGE
+  - web_mail_client::DBCS_OPEN_MESSAGE
+  - web_mail_client::DBCS_SEND_MESSAGE
+  - web_mail_client::DBEV_INBOX_LISTED
+  - web_mail_client::DBEV_MESSAGE_MARKED
+  - web_mail_client::DBEV_MESSAGE_OPENED
+  - web_mail_client::DBEV_MESSAGE_SENT
+  - web_mail_client::DBTE_LIST_INBOX
+  - web_mail_client::DBTE_MARK_MESSAGE
+  - web_mail_client::DBTE_OPEN_MESSAGE
+  - web_mail_client::DBTE_SEND_MESSAGE
+  - web_mail_client::DBTI_LIST_INBOX
+  - web_mail_client::DBTI_MARK_MESSAGE
+  - web_mail_client::DBTI_OPEN_MESSAGE
+  - web_mail_client::DBTI_SEND_MESSAGE
+  - web_mail_client::DBWF_LIST_INBOX
+  - web_mail_client::DBWF_MARK_MESSAGE
+  - web_mail_client::DBWF_OPEN_MESSAGE
+  - web_mail_client::DBWF_SEND_MESSAGE
+  - web_mail_client::DERB_LIST_INBOX
+  - web_mail_client::DERB_MARK_MESSAGE
+  - web_mail_client::DERB_OPEN_MESSAGE
+  - web_mail_client::DERB_SEND_MESSAGE

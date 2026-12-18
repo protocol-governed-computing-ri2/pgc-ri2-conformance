@@ -8,3 +8,10 @@ changes:
     approval:
       by: the web_mail_client owner
       package: 0f35608960815b190bfc4d5036b690d3cd944271076836abfe8bf6309a22c414
+  - cr: 1
+    request: change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md
+    diff: CR_1_DIFF_WEB_MAIL_CLIENT.md
+    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
+    approval:
+      by: the web_mail_client owner
+      package: ea295df820cab73707929d28e20aca2810ca00828e696d1991152a5f588a01d6

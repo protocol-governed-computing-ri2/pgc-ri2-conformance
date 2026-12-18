@@ -30,11 +30,11 @@ declaration:
       record_type: web_contacts::DPOT_CONTACT
       visible: [first_name, middle_name, last_name, current_email, registration_email, web_wallet, stage]
       at_most: 100
-      states: [registered]
+      states: [awaiting_notice, registered, notice_failed, notice_uncertain]
       when_none: lists_every_record
   announces: [web_contacts::DBEV_CONTACTS_LISTED]
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: ec833f0c9697782af4876c213f3edc01ba40b1293fe418fd216d368525220ea9}
+      - {question: O-1, digest: 90aea3de018f190ee859b0c1cf4c6f9f0dcbeeb06ffa678178cca86d5d3a5cde}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

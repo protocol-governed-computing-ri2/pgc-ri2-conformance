@@ -68,7 +68,7 @@ AC-2:
 WF-5:
   kind: workflow
   title: "Send a notice"
-  from: [Q4.1, Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.8, Q4.10, Q4.11, Q8.1, Q8.2, Q8.3]
+  from: [Q4.1, Q4.2, Q4.3, Q4.4, Q4.5, Q4.6, Q4.8, Q4.10, Q4.11, Q8.1, Q8.2, Q8.3, Q9.5]
   feeds: [O-1, B-5, B-6, P-3]
   label: decision
   since: CR_1
@@ -331,11 +331,13 @@ DN-7:
   settlement rules.
 - `Q9.4` The federation manifest that lets web_contacts and web_mail_client call each other: stage 4.
 
-`Q9.5` **Not decided yet:**
+`Q9.5` web_contacts' address service answers `address given`, with the field `current email`;
+`refused, notice not pending`; or `refused`. web_contacts' `CR_1` states the same answers.
+
+`Q9.6` **Not decided yet:**
 
 | Question | Current answer, to confirm | Who decides | By when |
 | --- | --- | --- | --- |
-| `Q9.6` What does web_contacts' address service answer? | `address given`, with the field `current email`; `refused, notice not pending`; or `refused`. web_contacts' `CR_1` states it, and the two must agree | The web_mail_client and web_contacts owners | With web_contacts' `CR_1` |
 | `Q9.7` What do the notice's subject and text say? | Q4.10 and Q4.11 | The web_mail_client owner | Before release 1 seals |
 | `Q9.8` Does the platform keep the address anywhere? | The platform's door to the mail server writes each send's request, the address included, into its intents and receipts log. The platform must keep a digest there in place of the request | The platform architect | Before the privacy cases of stage 5 |
 

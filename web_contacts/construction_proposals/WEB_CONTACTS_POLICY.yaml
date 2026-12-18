@@ -1,13 +1,42 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
-name: web_contacts.0@local_unsigned.0
-baseline: 9d319ac13fcb04e175f27184ee3e8bdc8c34d3f5f6a3c4705326ab139c203fa1
+name: web_contacts.1@local_unsigned.0
+baseline: 25ff6175d3ed196b6f0e547703496095004cdd81ee5e9da98dc006097b2db1af
 proposed_by: domain_designer
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: bd24ec9daf1f9cc8fd6ab50bfa1d694cb594d5f7032567f450e527ff5d385745}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 50527029bde4acfffced06505ed88313669777de461cf300d17bda96e8ad251a}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 54aff38253f482888a4b5c58a83900a17d15f39d45160c88aa3e34f5b36950c1}
-  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: dd52edf3647aeb0c830ca01dc588b84e76f9ed8c8924da737adc08c527479bc8}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: f81d6ebc3acbd8a1d00156e02652f78fdddf4c214ed3ce16e9239c46c8f47ed9}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: e369c4c1e1f5ee1e82e34e348d3bc161ee6c1cd71045783b26f3f971d534500e}
+  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 2cda350bf5fcb796238b9c70476c2a316251b877ea23fa62bea4d0bf9fe64d8b}
+removes:
+  - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
+  - web_contacts::DBAC_MEMBER_DOMAIN
+  - web_contacts::DBAC_PERSON
+  - web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBCC_CHECK_REGISTER_CONTACT
+  - web_contacts::DBEV_CONTACTS_LISTED
+  - web_contacts::DBEV_CONTACT_EMAIL_CHANGED
+  - web_contacts::DBEV_CONTACT_FORGOTTEN
+  - web_contacts::DBEV_CONTACT_REGISTERED
+  - web_contacts::DBEV_CONTACT_VIEWED
+  - web_contacts::DBEV_PERSON_VERIFIED
+  - web_contacts::DBTE_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBTE_FORGET_CONTACT
+  - web_contacts::DBTE_LIST_CONTACTS
+  - web_contacts::DBTE_REGISTER_CONTACT
+  - web_contacts::DBTE_VERIFY_PERSON
+  - web_contacts::DBTE_VIEW_CONTACT
+  - web_contacts::DBTI_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBTI_FORGET_CONTACT
+  - web_contacts::DBTI_LIST_CONTACTS
+  - web_contacts::DBTI_REGISTER_CONTACT
+  - web_contacts::DBTI_VERIFY_PERSON
+  - web_contacts::DBTI_VIEW_CONTACT
+  - web_contacts::DBWF_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBWF_FORGET_CONTACT
+  - web_contacts::DBWF_LIST_CONTACTS
+  - web_contacts::DBWF_REGISTER_CONTACT
+  - web_contacts::DBWF_VERIFY_PERSON
+  - web_contacts::DBWF_VIEW_CONTACT
