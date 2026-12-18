@@ -116,6 +116,8 @@ cr0_copy() {
   mkdir -p "$into"
   cp -R "$C/$dom" "$into/"
   rm -rf "$into/$dom"/implementation/*/target "$into/$dom/dossier/change_requests/cr_1" "$into/$dom"/dossier/CR_1_* "$into/$dom/verification/release_tests"
+  rm -rf "$into/$dom/registry" "$into/$dom/construction_proposals"
+  mkdir -p "$into/$dom/registry" "$into/$dom/construction_proposals"
   sed -i.bak '/^  - cr: 1/,$d' "$into/$dom/dossier/MANIFEST_$up.yaml"
   rm -f "$into/$dom/dossier/MANIFEST_$up.yaml.bak"
 }
