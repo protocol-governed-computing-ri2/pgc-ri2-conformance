@@ -174,6 +174,36 @@ check "web_mail_client's draft CR_1 builds release 1 on release 0, the same as a
   python3 -I "$T/build.py" domain "$MC" --platform "$PL" --workspace "$W" --into "$MR/into" --package "$MR/releases" \
   --change "$MC/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
 
+section "web_contacts' draft CR_1, on a copy"
+CR1C=$D/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
+check "web_contacts' draft CR_1 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1C" --check
+CRR=$TMP/contacts_release
+mkdir -p "$CRR"
+cp -R "$D" "$CRR/"
+CC=$CRR/web_contacts
+rm -rf "$CC"/implementation/*/target "$CC/dossier/change_requests/cr_1" "$CC"/dossier/CR_1_* "$CC/verification/release_tests"
+if grep -q '^  - cr: 1' "$CC/dossier/MANIFEST_WEB_CONTACTS.yaml"; then
+  sed -i.bak '/^  - cr: 1/,$d' "$CC/dossier/MANIFEST_WEB_CONTACTS.yaml"
+  rm -f "$CC/dossier/MANIFEST_WEB_CONTACTS.yaml.bak"
+fi
+check "release 0 of the web_contacts copy packages" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$CC" --platform "$PL" --workspace "$W" --into "$CRR/into" --package "$CRR/releases"
+CR0=$CRR/releases/$(ls "$CRR/releases" | head -1)
+CHEAD=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$CR0/release.json" 2>/dev/null)
+mkdir -p "$CC/dossier/change_requests/cr_1"
+cp "$CR1C" "$CC/dossier/change_requests/cr_1/"
+cp -R "$D/dossier/change_requests/cr_1/diagrams" "$CC/dossier/change_requests/cr_1/"
+CCR1=$CC/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
+check "web_contacts' draft CR_1 projects onto release 0, and changes C-1" "changes .*C-1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$CCR1" "$W/pgc-ri2-transformation" --baseline "$CHEAD"
+check "web_contacts' draft CR_1 checks clean on release 0" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CCR1" "$W" "$CRR/carry"
+check "a stand-in approval of web_contacts' draft CR_1, in the copy only" "approves change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$CCR1" "$W/pgc-ri2-transformation" --approve "the web_contacts domain owner"
+check "web_contacts' draft CR_1 builds release 1 on release 0, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$CC" --platform "$PL" --workspace "$W" --into "$CRR/into" --package "$CRR/releases" \
+  --change "$CC/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$CR0"
+
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store
 web_probe() {
@@ -207,7 +237,7 @@ section "the release test: TEST_CR_1 and TEST_CR_2 on a copy of web_contacts"
 RT=$TMP/release_test
 mkdir -p "$RT"
 cp -R "$D" "$RT/"
-rm -rf "$RT/web_contacts/verification/release_tests"
+rm -rf "$RT/web_contacts/verification/release_tests" "$RT/web_contacts/dossier/change_requests/cr_1"
 mkdir -p "$RT/web_contacts/dossier/change_requests/cr_1"
 cp "$D/verification/release_tests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md" "$RT/web_contacts/dossier/change_requests/cr_1/"
 check "release 0 of the copy packages" "^release [0-9a-f]{64}" \

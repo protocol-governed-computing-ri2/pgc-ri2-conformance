@@ -29,8 +29,8 @@
     }
    ],
    "module": "7fb40586e846a9af43b2d56b20964ba51c8914cca6cb4f37f4535fa81d7c55ec",
-   "record": "80df63896279ecd9a3ace48855942ff03d7e3d18a14d13e13bcced7a1fe08934",
-   "snapshot": "8369f3c2d56ff2862c86e769bbb68cd25a1687e1d537a2c95e3c414241f30fba",
+   "record": "13f443d5d566b8101329b30ef78f18e1877792e870a7dff2486d817c68b73204",
+   "snapshot": "8445d75f9f8caa3d9637a735b58b67165cfdb36b025571b5339c8bbddf4dd393",
    "why": ""
   },
   {
@@ -56,8 +56,8 @@
     }
    ],
    "module": "30035848f7bfbf979d5f5f0c0a8c11f6cfdd5cd71971fa3cb75aa252f07c45f5",
-   "record": "e9b7be83fc5eef07ea3b31cebdaf71711148bf8a6b05ec3c7e5e4cd471e909c2",
-   "snapshot": "8369f3c2d56ff2862c86e769bbb68cd25a1687e1d537a2c95e3c414241f30fba",
+   "record": "8e55b94f320472f69a7a98fac421508de1e5fcbae94b428e46f8d74addd6285d",
+   "snapshot": "8445d75f9f8caa3d9637a735b58b67165cfdb36b025571b5339c8bbddf4dd393",
    "why": ""
   },
   {
@@ -80,8 +80,8 @@
     }
    ],
    "module": "4b1d0ff37aa342acd3058a4ec72ec320a39e42181556dfa5716d6d6641dfe163",
-   "record": "00a6427b109c2fe7dc6682fd5270b853dc6553b9528bc9ebc2fb92c05f5d1437",
-   "snapshot": "8369f3c2d56ff2862c86e769bbb68cd25a1687e1d537a2c95e3c414241f30fba",
+   "record": "08458b6450092fbbfd8156b410950b8e19b5218f22ce359b1e81f5015b3f7ee4",
+   "snapshot": "8445d75f9f8caa3d9637a735b58b67165cfdb36b025571b5339c8bbddf4dd393",
    "why": ""
   },
   {
@@ -104,8 +104,8 @@
     }
    ],
    "module": "206ed56fd2987c7d33aac69e4207e95ffc5f12a5d514f938cc87413933d6507f",
-   "record": "cf04bf2e42d2add00a695d32552d91a85462dac6016fdd66037438e7a5ac3efb",
-   "snapshot": "8369f3c2d56ff2862c86e769bbb68cd25a1687e1d537a2c95e3c414241f30fba",
+   "record": "74e208345c75707d9acf61f4b861f8d63ee57583ffa4a4007410542d8767eb66",
+   "snapshot": "8445d75f9f8caa3d9637a735b58b67165cfdb36b025571b5339c8bbddf4dd393",
    "why": ""
   }
  ],
@@ -663,7 +663,7 @@
    ],
    "identity": "web_mail_client::DERB_LIST_INBOX",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "2093dabc9caac9240875580417359175b45861829a51c64da0ee30d4dfaae7f3"
+   "sha256": "3f60229fa2cda55811dd028f0a5f3a4f5c372abae21f7fe8aacf9ebb51b836b1"
   },
   {
    "answers": [
@@ -678,7 +678,7 @@
    ],
    "identity": "web_mail_client::DERB_MARK_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "c8e4112fee78d833e3ae9fd753d3b43f137d12139a5bcc8629526c9267525376"
+   "sha256": "2af3b42e22241c0aed4d221e9394e6ca62eed0449326f4361d962cecc344fb17"
   },
   {
    "answers": [
@@ -693,7 +693,7 @@
    ],
    "identity": "web_mail_client::DERB_OPEN_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "b1dfbe69e3419b6e8e28d5a34fff6e51cfe14c4ae851c74f691aedabada69e2e"
+   "sha256": "a2f94147a8d590e56b67a08958ef82a648434ec880a740123e405cb1df24e1d6"
   },
   {
    "answers": [
@@ -708,7 +708,7 @@
    ],
    "identity": "web_mail_client::DERB_SEND_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "e49dc5e1e9c5f7e148ce0aaa269ad82b4750bc105ebb160f1a3c220a39339ed8"
+   "sha256": "655dbd595771421ecd75f9db2a9673b90589afd73a1fc700b1152c0f1ec0309d"
   },
   {
    "answers": [
@@ -810,7 +810,7 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "0c5fd011369b9bcdee8f9e9fc1df6e84f1263074d259d4994c750e8f4121a1e3",
+   "sha256": "e40315d5e32f27a331dcad935a1a251fed634262e0d239c590460bd7baed95f2",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -841,7 +841,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "c0b51b267084d6384c7314995611a25c7a1f5d42eafdb7da6e8f49f3ea4d32c3",
+   "answer_sha256": "33999970fd08a781d618914500716c83431021b0284d56c79e1bc1fc76e79de5",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -930,7 +930,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "68cf8a9ac6d7cc076e4ad4dfb0d4cc593f10c9411de8693a427c868cca5e164c",
+   "answer_sha256": "5bdf1b958f1f4603328055abc019baf5874145ebf004de8490f89893d567fb9c",
    "inputs": {
     "identity": "platform::PPKC_WORKFLOW"
    },
@@ -992,8 +992,8 @@
   {
    "cases_held": 34,
    "counts": true,
-   "record": "5e18fd76d6f79b5bc7ecd52c07c22874767916b400dc4f0ad81a39f63fb92970",
-   "snapshot": "d430d36ea5ea61ff7fa559b1208fdddb27a71478464e96470a672ce50aa0e678",
+   "record": "87b432568947cd524b67e378cc15d236be2627cd3fe2fc39f13fe9b5094411e3",
+   "snapshot": "cdbdd38c95f6dddf66e17951fd91f526690c2cc856a960bdd22ca464dd3c2181",
    "why": ""
   }
  ],

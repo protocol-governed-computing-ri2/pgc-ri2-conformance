@@ -672,7 +672,7 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "0c5fd011369b9bcdee8f9e9fc1df6e84f1263074d259d4994c750e8f4121a1e3",
+   "sha256": "e40315d5e32f27a331dcad935a1a251fed634262e0d239c590460bd7baed95f2",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -710,7 +710,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "c0b51b267084d6384c7314995611a25c7a1f5d42eafdb7da6e8f49f3ea4d32c3",
+   "answer_sha256": "33999970fd08a781d618914500716c83431021b0284d56c79e1bc1fc76e79de5",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -764,7 +764,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "68cf8a9ac6d7cc076e4ad4dfb0d4cc593f10c9411de8693a427c868cca5e164c",
+   "answer_sha256": "5bdf1b958f1f4603328055abc019baf5874145ebf004de8490f89893d567fb9c",
    "inputs": {
     "identity": "platform::PPKC_WORKFLOW"
    },
@@ -819,8 +819,8 @@
   {
    "cases_held": 27,
    "counts": true,
-   "record": "8cf15bfa7c08351d2a3bc3afb36e07f3f771e7a3b3ba0b198bdc6a7df6115dee",
-   "snapshot": "82e9c2df2dcffab57a9b70e2a6a60246ca4e8119ab5e1f3d5f131b7916312e74",
+   "record": "ff0b604d75e8c9f44228a3ca05a90195eefba21a66cff123c33e670f8c730b0c",
+   "snapshot": "25ff6175d3ed196b6f0e547703496095004cdd81ee5e9da98dc006097b2db1af",
    "why": ""
   }
  ],

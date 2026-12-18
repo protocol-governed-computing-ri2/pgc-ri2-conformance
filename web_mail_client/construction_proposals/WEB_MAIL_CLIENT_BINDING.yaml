@@ -1,13 +1,13 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_BINDING
 name: web_mail_client.0@local_unsigned.0
-baseline: 8369f3c2d56ff2862c86e769bbb68cd25a1687e1d537a2c95e3c414241f30fba
+baseline: 8445d75f9f8caa3d9637a735b58b67165cfdb36b025571b5339c8bbddf4dd393
 proposed_by: domain_designer
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_mail_client::DERB_LIST_INBOX, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_LIST_INBOX.yaml, sha256: 2093dabc9caac9240875580417359175b45861829a51c64da0ee30d4dfaae7f3}
-  - {identity: web_mail_client::DERB_MARK_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_MARK_MESSAGE.yaml, sha256: c8e4112fee78d833e3ae9fd753d3b43f137d12139a5bcc8629526c9267525376}
-  - {identity: web_mail_client::DERB_OPEN_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_OPEN_MESSAGE.yaml, sha256: b1dfbe69e3419b6e8e28d5a34fff6e51cfe14c4ae851c74f691aedabada69e2e}
-  - {identity: web_mail_client::DERB_SEND_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_SEND_MESSAGE.yaml, sha256: e49dc5e1e9c5f7e148ce0aaa269ad82b4750bc105ebb160f1a3c220a39339ed8}
+  - {identity: web_mail_client::DERB_LIST_INBOX, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_LIST_INBOX.yaml, sha256: 3f60229fa2cda55811dd028f0a5f3a4f5c372abae21f7fe8aacf9ebb51b836b1}
+  - {identity: web_mail_client::DERB_MARK_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_MARK_MESSAGE.yaml, sha256: 2af3b42e22241c0aed4d221e9394e6ca62eed0449326f4361d962cecc344fb17}
+  - {identity: web_mail_client::DERB_OPEN_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_OPEN_MESSAGE.yaml, sha256: a2f94147a8d590e56b67a08958ef82a648434ec880a740123e405cb1df24e1d6}
+  - {identity: web_mail_client::DERB_SEND_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_SEND_MESSAGE.yaml, sha256: 655dbd595771421ecd75f9db2a9673b90589afd73a1fc700b1152c0f1ec0309d}
