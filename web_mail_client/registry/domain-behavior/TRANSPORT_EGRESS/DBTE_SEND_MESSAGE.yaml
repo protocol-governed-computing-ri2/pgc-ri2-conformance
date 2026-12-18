@@ -21,4 +21,4 @@ declaration:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
       - {question: B-6, digest: 84282cb8e54f9540ca2cea9ab726e733502ccad7af30eda5700094414f595b9c}
-      - {question: O-1, digest: 16581f19434cc50c869e8851887298ec5ee0247c06a23e861186c9753a198241}
+      - {question: O-1, digest: d98773e5cfd3ec81f3a1074066ca3bf71e73c1f34087f838473ad1dd95ede9c0}

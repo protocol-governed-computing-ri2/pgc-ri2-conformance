@@ -143,6 +143,36 @@ check "web_mail_client's CR_0 lines are numbered" "0 unnumbered, 0 other problem
 check "web_mail_client's CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
 check "web_mail_client builds: its run cases pass on the stand-in mail server, and its derivation matches" "web_mail_client is complete" \
   python3 -I "$T/build.py" domain "$M" --platform "$PL" --workspace "$W" --into "$INTO"
+CR1M=$M/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md
+check "web_mail_client's draft CR_1 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1M" --check
+MR=$TMP/mail_release
+mkdir -p "$MR"
+cp -R "$M" "$MR/"
+MC=$MR/web_mail_client
+rm -rf "$MC"/implementation/*/target "$MC/dossier/change_requests/cr_1" "$MC"/dossier/CR_1_*
+if grep -q '^  - cr: 1' "$MC/dossier/MANIFEST_WEB_MAIL_CLIENT.yaml"; then
+  sed -i.bak '/^  - cr: 1/,$d' "$MC/dossier/MANIFEST_WEB_MAIL_CLIENT.yaml"
+  rm -f "$MC/dossier/MANIFEST_WEB_MAIL_CLIENT.yaml.bak"
+fi
+check "web_mail_client's CR_0 projects in a copy of the dossier" "change request 0" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$MC/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_MAIL_CLIENT.md" "$W/pgc-ri2-transformation"
+check "release 0 of the web_mail_client copy packages" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$MC" --platform "$PL" --workspace "$W" --into "$MR/into" --package "$MR/releases"
+MR0=$MR/releases/$(ls "$MR/releases" | head -1)
+MHEAD=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$MR0/release.json" 2>/dev/null)
+mkdir -p "$MC/dossier/change_requests/cr_1"
+cp "$CR1M" "$MC/dossier/change_requests/cr_1/"
+cp -R "$M/dossier/change_requests/cr_1/diagrams" "$MC/dossier/change_requests/cr_1/"
+MCR1=$MC/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md
+check "web_mail_client's draft CR_1 projects onto release 0, and changes O-1" "changes .*O-1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$MCR1" "$W/pgc-ri2-transformation" --baseline "$MHEAD"
+check "web_mail_client's draft CR_1 checks clean on release 0" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$MCR1" "$W" "$MR/carry"
+check "a stand-in approval of web_mail_client's draft CR_1, in the copy only" "approves change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$MCR1" "$W/pgc-ri2-transformation" --approve "the web_mail_client owner"
+check "web_mail_client's draft CR_1 builds release 1 on release 0, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$MC" --platform "$PL" --workspace "$W" --into "$MR/into" --package "$MR/releases" \
+  --change "$MC/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
 
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store

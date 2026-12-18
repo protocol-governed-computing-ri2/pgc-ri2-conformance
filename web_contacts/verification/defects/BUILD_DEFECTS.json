@@ -93,6 +93,32 @@
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
  },
  {
+  "name": "S1: a step names both a state workflow and a service it asks",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs, \"ask\": plain(\"web_mail_client::DBSC_NOTICE\"), \"gives\": {\"address\": {\"holds\": \"text\"}},\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S1: a step of web_contacts::DBWF_VIEW_CONTACT names a contract, a state workflow or a service it asks, and exactly one"
+ },
+ {
+  "name": "S11: a step names reply fields without asking a service",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs, \"gives\": {\"address\": {\"holds\": \"text\"}},\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S11: a step of web_contacts::DBWF_VIEW_CONTACT asks a service without naming the fields it uses or routing no_reply, or names gives without asking"
+ },
+ {
   "name": "S7: a state step gives an input that is no field of its record type",
   "steps": [
    {

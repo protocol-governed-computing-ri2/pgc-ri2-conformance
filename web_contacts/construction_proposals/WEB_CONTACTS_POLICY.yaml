@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
 name: web_contacts.0@local_unsigned.0
-baseline: 9fae5d934ca0e1f10bf2045adf0e931652fb7b5cf2d36341c5e7adc2f7e2b19b
+baseline: 85ba70904d124b10d02f25a4b6290a646fb02655cb88551a918603d091d90592
 proposed_by: domain_designer
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -9,5 +9,5 @@ closure:
 candidates:
   - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: bd24ec9daf1f9cc8fd6ab50bfa1d694cb594d5f7032567f450e527ff5d385745}
   - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 50527029bde4acfffced06505ed88313669777de461cf300d17bda96e8ad251a}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 6e9da2d8b830ae6c41ebdfd35ced3f25d8643772db8da3cd708bcfd26fb3ebaf}
+  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 54aff38253f482888a4b5c58a83900a17d15f39d45160c88aa3e34f5b36950c1}
   - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: dd52edf3647aeb0c830ca01dc588b84e76f9ed8c8924da737adc08c527479bc8}

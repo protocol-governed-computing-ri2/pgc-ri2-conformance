@@ -144,13 +144,13 @@ login arrives.
 ```yaml
 AC-1:
   kind: actor
-  title: "The contacts service"
+  title: "web_contacts, the contacts service"
   from: [Q3.1, Q3.4, Q8.9]
   feeds: [B-4]
   label: decision
   since: CR_0
   value:
-    actor: contacts service
+    actor: web_contacts
     sample_name: web_contacts
     identified_by: >-
       the name web_contacts, which the platform gives a request it relays from that member. The
@@ -238,7 +238,7 @@ WF-1:
       enrollment: {change: created, to: enrolled}
       enrolled as: {change: adds the user to its enrollment, link: adds}
     authorization:
-      actors: [contacts service]
+      actors: [web_contacts]
       when: "actor.name == 'web_contacts'"
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
@@ -289,7 +289,7 @@ WF-2:
     affects:
       enrollment: {change: deleted, from: enrolled, to: forgotten}
     authorization:
-      actors: [contacts service]
+      actors: [web_contacts]
       when: "actor.name == 'web_contacts'"
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
@@ -965,7 +965,7 @@ DN-13:
 | `Q8.6` Event | `DBEV_USER_FORGOTTEN` |
 | `Q8.7` Event | `DBEV_WALLET_OPENED` |
 | `Q8.8` Event | `DBEV_WALLETS_LISTED` |
-| `Q8.9` Actor | `DBAC_CONTACTS_SERVICE` |
+| `Q8.9` Actor | `DBAC_WEB_CONTACTS` |
 | `Q8.10` Actor | `DBAC_WALLET_OPERATOR` |
 | `Q8.11` Public name | `wallet.enroll` |
 | `Q8.12` Public name | `wallet.forget` |
@@ -1034,7 +1034,7 @@ RN-1:
   since: CR_0
   value:
     when: enroll user
-    caller: contacts service
+    caller: web_contacts
     given: no enrollments
     request: {contact reference: a1f4e09c}
     then: user enrolled
@@ -1051,7 +1051,7 @@ RN-2:
   since: CR_0
   value:
     when: enroll user
-    caller: contacts service
+    caller: web_contacts
     after: [RN-1]
     given: the enrollment of RN-1
     request: {contact reference: a1f4e09c}
@@ -1086,7 +1086,7 @@ RN-4:
   since: CR_0
   value:
     when: forget user
-    caller: contacts service
+    caller: web_contacts
     after: [RN-1]
     given: the enrollment of RN-1
     request: {enrollment: a1f4e09c}
@@ -1103,7 +1103,7 @@ RN-5:
   since: CR_0
   value:
     when: forget user
-    caller: contacts service
+    caller: web_contacts
     given: no enrollments
     request: {enrollment: 5c7d2e81}
     then: refused, not enrolled
@@ -1173,7 +1173,7 @@ RN-9:
   since: CR_0
   value:
     when: open wallet
-    caller: contacts service
+    caller: web_contacts
     after: [RN-1]
     given: the user of RN-1
     request: {user: "@RN-1"}
@@ -1208,7 +1208,7 @@ RN-11:
   since: CR_0
   value:
     when: list wallets
-    caller: contacts service
+    caller: web_contacts
     after: [RN-1]
     given: the user of RN-1, with its first wallet
     request: {}

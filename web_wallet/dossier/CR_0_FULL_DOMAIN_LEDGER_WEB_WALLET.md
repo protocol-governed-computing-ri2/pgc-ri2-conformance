@@ -153,7 +153,7 @@ fields: `domain`, `surface`
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
 fields: `actor`, `identified_by`
 ```yaml
-- actor: contacts service
+- actor: web_contacts
   identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
 - actor: wallet operator
   identified_by: the name wallet operator, which the service takes on trust until login arrives. The service reads that authorization and never grants it.
@@ -165,7 +165,7 @@ fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name 
 ```yaml
 - operation: enroll user
   actors:
-    - contacts service
+    - web_contacts
   when: actor.name == 'web_contacts'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
@@ -173,7 +173,7 @@ fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name 
   reason: only web_contacts enrolls a person, once KYC accepts them (Q3.1)
 - operation: forget user
   actors:
-    - contacts service
+    - web_contacts
   when: actor.name == 'web_contacts'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
@@ -254,7 +254,7 @@ fields: `federation`, the federation's name; `reason`, why the domain's authorit
 
 ### O-1 · operation · What does the domain do when asked?
 `many` · seeds `DBWF`, `DBCC` · traces `6c` §5 (its workflows), `3a`
-fields: `operation`, `does`, one of create, change, read, query or compute; `thing` it acts on, which in a domain that remembers state is one C-1 state, one C-4 link or the C-5 record; `subdomain`, the B-7 subdomain it belongs to; `creates`; `may_change`; `keeps`; `inputs` as name and type, and for an optional input `when_empty`, the value it takes when left empty; `outcomes`; `refuses`, each outcome that reports a value already used, and what it names: a C-1 field of `thing`; a C-1 state the operation affects, whose identity the value already holds; or a one to one C-4 link the operation adds, which the found record already has; `finds`, each input that names a record by its identifier, with `missing`, the outcome when no record has it, and `out_of_state`, the outcome when the record is not in the `from` state of `affects`, or, for a record the operation does not change, in none of the states `in` lists; `works_out`, the C-2 computation the operation runs before it changes anything; `filters`, for a query: `match`, each input and the field it matches; `same_when`; `states`, the lifecycle states it lists; and `when_none_given`, either lists nothing or lists every record; `shows`, for a read, each C-4 link whose records it shows beside the record; `visible`, for a read or a query, the C-1 fields of `thing` it shows, and no other; `at_most`, for a query, the most records it shows, in the order they were created; `answers`, for a query, the name under which it answers only whether a record matches, and nothing else; `ends`, each capability outcome and the operation outcome it ends with, or `goes on` for an outcome of `works_out` after which the operation continues; `routes`, each with `when` in CEL and `to`; `affects`, each state or link the operation changes, with its `change`, and for a state the `from` and `to` lifecycle states, `sets`, the fixed values a created record takes, `copies`, each field a created record takes from one of the operation's inputs, and `erases`, the fields of the changed record it erases, each an optional attribute that no O-4 event carries; and for a link `link`: adds or ends. The whole set commits as one atomic change; `requests`, each service request the operation makes when it ends in `on`, one of its outcomes: `from`, the member that serves it; `service`, the C-7 service there; `about`, the C-1 state the operation affects that the request is about; and `takes`, each field the service takes and where it comes from: one of the operation's inputs, or `reference`, the member's own reference for the record. The request commits with the run
+fields: `operation`, `does`, one of create, change, read, query or compute; `thing` it acts on, which in a domain that remembers state is one C-1 state, one C-4 link or the C-5 record; `subdomain`, the B-7 subdomain it belongs to; `creates`; `may_change`; `keeps`; `inputs` as name and type, and for an optional input `when_empty`, the value it takes when left empty; `outcomes`; `refuses`, each outcome that reports a value already used, and what it names: a C-1 field of `thing`; a C-1 state the operation affects, whose identity the value already holds; or a one to one C-4 link the operation adds, which the found record already has; `finds`, each input that names a record by its identifier, with `missing`, the outcome when no record has it, and `out_of_state`, the outcome when the record is not in the `from` state of `affects`, or, for a record the operation does not change, in none of the states `in` lists; `works_out`, the C-2 computation the operation runs before it changes anything; `filters`, for a query: `match`, each input and the field it matches; `same_when`; `states`, the lifecycle states it lists; and `when_none_given`, either lists nothing or lists every record; `shows`, for a read, each C-4 link whose records it shows beside the record; `visible`, for a read or a query, the C-1 fields of `thing` it shows, and no other; `at_most`, for a query, the most records it shows, in the order they were created; `answers`, for a query, the name under which it answers only whether a record matches, and nothing else; `ends`, each capability outcome and the operation outcome it ends with, or `goes on` for an outcome of `works_out` after which the operation continues; `routes`, each with `when` in CEL and `to`; `affects`, each state or link the operation changes, with its `change`, and for a state the `from` and `to` lifecycle states, `sets`, the fixed values a created record takes, `copies`, each field a created record takes from one of the operation's inputs, and `erases`, the fields of the changed record it erases, each an optional attribute that no O-4 event carries; and for a link `link`: adds or ends, and the whole set commits as one atomic change; `requests`, each queued service request the operation makes when it ends in `on`, one of its outcomes: `from`, the member that serves it; `service`, the C-7 service there; `about`, the C-1 state the operation affects that the request is about; and `takes`, each field the service takes and where it comes from: one of the operation's inputs, or `reference`, the member's own reference for the record; `asks`, the interactive request the operation makes before it acts: `from`, the member that serves it; `service`, the C-7 service there; `takes`, each field the service takes and the operation input it comes from; `gives`, each reply field the operation uses, with its `type`, and `as`, the input of the action it fills; and `ends`, each reply outcome and `no reply`, with `goes on` or the operation outcome it ends with. A queued request commits with the run. An interactive request waits for its reply inside the run, and the run keeps none of the reply's fields
 ```yaml
 - operation: enroll user
   subdomain: identity
@@ -282,6 +282,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     enrolled as:
       change: adds the user to its enrollment
       link: adds
+  type: simple
 - operation: forget user
   subdomain: identity
   does: change
@@ -306,6 +307,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       change: deleted
       from: enrolled
       to: forgotten
+  type: simple
 - operation: open wallet
   subdomain: wallet
   does: create
@@ -330,6 +332,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     wallet:
       change: created
       to: open
+  type: simple
 - operation: list wallets
   subdomain: wallet
   does: query
@@ -354,6 +357,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     - user
     - stage
   at_most: 100
+  type: simple
 ```
 
 ### O-2 · rule · What must an operation meet?
@@ -399,7 +403,7 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
 fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
 ```yaml
 - when: enroll user
-  caller: contacts service
+  caller: web_contacts
   given: no enrollments
   request:
     contact reference: a1f4e09c
@@ -409,7 +413,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     - wallet opened
   because: no enrollment holds the reference; the event opens the first wallet
 - when: enroll user
-  caller: contacts service
+  caller: web_contacts
   given: the enrollment of RN-1
   request:
     contact reference: a1f4e09c
@@ -429,7 +433,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   keeps: only a trail entry
   because: only web_contacts enrolls a person
 - when: forget user
-  caller: contacts service
+  caller: web_contacts
   given: the enrollment of RN-1
   request:
     enrollment: a1f4e09c
@@ -437,7 +441,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   keeps: no enrollment and no link; the user and its wallet stay; and a trail entry
   because: the enrollment holds the reference and stands at enrolled
 - when: forget user
-  caller: contacts service
+  caller: web_contacts
   given: no enrollments
   request:
     enrollment: 5c7d2e81
@@ -477,7 +481,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   keeps: only a trail entry
   because: no user has the User_ID
 - when: open wallet
-  caller: contacts service
+  caller: web_contacts
   given: the user of RN-1
   request:
     user: @RN-1
@@ -494,7 +498,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   keeps: a trail entry
   because: the operator sees each wallet's address and User_ID, and never the link
 - when: list wallets
-  caller: contacts service
+  caller: web_contacts
   given: the user of RN-1, with its first wallet
   request: {}
   then: refused

@@ -24,5 +24,5 @@ declaration:
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
-      - {question: O-1, digest: 16581f19434cc50c869e8851887298ec5ee0247c06a23e861186c9753a198241}
+      - {question: O-1, digest: d98773e5cfd3ec81f3a1074066ca3bf71e73c1f34087f838473ad1dd95ede9c0}
       - {question: O-2, digest: 09e059c6f4adb13b5b757a37fc99e952fa8584b650374344f6eaa9b531a0a690}

@@ -22,4 +22,4 @@ declaration:
     answers:
       - {question: B-5, digest: 63e479d2e52eb8cabbb724ceff43f0b8e5337543a5aa157b0eb6d9a6e9e3e8a4}
       - {question: B-6, digest: f2db2110c57724e84f2090c84e184e6a39858b22eaecbee32e9348e1907a9f72}
-      - {question: O-1, digest: 2b54b864273c331f199cbb36367085903a8a289fa627fe8bb8f44441bf3a3d0f}
+      - {question: O-1, digest: 1b82dd5f0f38ab3fa98df372a113a037b12a94e55f917ab3e175c59f8247c7da}

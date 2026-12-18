@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BEHAVIOR
 name: web_contacts.0@local_unsigned.0
-baseline: 2595fd72cd015cb407e3844983b17695094e961e26a2bbbe31e7728d33a2d1e4
+baseline: 5ecf42e92445cdfaef90850d2e7ee91d573195cfaa54ffdcc289317e98c60f03
 proposed_by: domain_designer
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -10,29 +10,29 @@ candidates:
   - {identity: web_contacts::DBAC_CONTACTS_ADMINISTRATOR, file: ../registry/domain-behavior/ACTOR/DBAC_CONTACTS_ADMINISTRATOR.yaml, sha256: d1cdaa4669b3b826e1538a8fdbdf53c5da1ed903d68851c4d0673b605b1cb88e}
   - {identity: web_contacts::DBAC_MEMBER_DOMAIN, file: ../registry/domain-behavior/ACTOR/DBAC_MEMBER_DOMAIN.yaml, sha256: cf81f14660f5f01691338364d8a8e718a430e0a52817b18fe372cfe562a74771}
   - {identity: web_contacts::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 9d529497e7d3db01f5c375eb70136fa8de4f2add828cffc31fe44ee5657d5b83}
-  - {identity: web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_CHANGE_CONTACT_EMAIL.yaml, sha256: 6e9b56acb3e72bec35fd72829fd3e32c84df5d43f2ccfd9e6b457faf23b1765c}
-  - {identity: web_contacts::DBCC_CHECK_REGISTER_CONTACT, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_REGISTER_CONTACT.yaml, sha256: ecf064b877994b70a36b9003d00924f9a232de22c5d6734a6750de097448318b}
+  - {identity: web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_CHANGE_CONTACT_EMAIL.yaml, sha256: 7a7bdb5ed669cfcf7e5f3e49624bba1101fa5428be65b39eaefd97ab223845d0}
+  - {identity: web_contacts::DBCC_CHECK_REGISTER_CONTACT, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_REGISTER_CONTACT.yaml, sha256: 32e48c07894d53ce85197b8236584318458a815a2bd1fd9339233ccf152d50e2}
   - {identity: web_contacts::DBEV_CONTACTS_LISTED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_CONTACTS_LISTED.yaml, sha256: 6d010107eecbb0e507127979f13263f6844f4f970a1dd02b29010e1e14089c2f}
   - {identity: web_contacts::DBEV_CONTACT_EMAIL_CHANGED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_CONTACT_EMAIL_CHANGED.yaml, sha256: b1054f9ccc5f80b17cb65bacc0e1aced42120685249d70694699d805ff47cd4e}
   - {identity: web_contacts::DBEV_CONTACT_FORGOTTEN, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_CONTACT_FORGOTTEN.yaml, sha256: 7604d5893c549c46ec8e7397667cd087984613f0921930d998d52cad0eb32c19}
   - {identity: web_contacts::DBEV_CONTACT_REGISTERED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_CONTACT_REGISTERED.yaml, sha256: 14ece6848e7efb281eb28cbfd457a96740b359306c09b45a84d3a8421fbb4ba2}
   - {identity: web_contacts::DBEV_CONTACT_VIEWED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_CONTACT_VIEWED.yaml, sha256: 809b2945082e02f811a5e8b63ad12d207c689a9120f733b1add6d9fcae325aee}
   - {identity: web_contacts::DBEV_PERSON_VERIFIED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_PERSON_VERIFIED.yaml, sha256: d884affa1d904874ec412db1e5a7ac742f973ebeef61836c3da0a4ac076697ab}
-  - {identity: web_contacts::DBTE_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_CHANGE_CONTACT_EMAIL.yaml, sha256: a8d0bb6e2ef5b24d2d5c721c1b71e643b30cf8a38606a25abd35458ed357444b}
-  - {identity: web_contacts::DBTE_FORGET_CONTACT, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_FORGET_CONTACT.yaml, sha256: 9384b900306597ea7493f6b38fd7f96c40e3f44a8e284c566428510d892826c8}
-  - {identity: web_contacts::DBTE_LIST_CONTACTS, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_LIST_CONTACTS.yaml, sha256: 39b79eea95f9c2bccb33b8c5d5e854162b837bbae8b20fc597f9129464f8b9c0}
-  - {identity: web_contacts::DBTE_REGISTER_CONTACT, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_REGISTER_CONTACT.yaml, sha256: d0636dc83d4267bb9459ad8c8326ffa007d88ab94f212104208ba9c89d06a5a2}
-  - {identity: web_contacts::DBTE_VERIFY_PERSON, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_VERIFY_PERSON.yaml, sha256: 97120f92b04af19fd954ff92345389dd6ebc50eae4816c52613ca8165a6747d2}
-  - {identity: web_contacts::DBTE_VIEW_CONTACT, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_VIEW_CONTACT.yaml, sha256: 2c781ddc7b738a18929b2b010d822591cf69635cd7709679acb9a75a408ef96a}
-  - {identity: web_contacts::DBTI_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_CHANGE_CONTACT_EMAIL.yaml, sha256: 3ead93cf1b075439b8929c4f85c11fc9fd121b8ed3c7915b797ec985ed4ca941}
-  - {identity: web_contacts::DBTI_FORGET_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_FORGET_CONTACT.yaml, sha256: b208e832601d75f9ecefa0849ae707096705d184912224b78b70cd6888607cc7}
-  - {identity: web_contacts::DBTI_LIST_CONTACTS, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_CONTACTS.yaml, sha256: 9ddeff9835480d419cf25f13931f7351eb223ca4b164ce03c3b00166faca6204}
-  - {identity: web_contacts::DBTI_REGISTER_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_REGISTER_CONTACT.yaml, sha256: 9097b7728df6c7d5349cedd96432a87b5615a411dde9f593aaff490b8517979f}
-  - {identity: web_contacts::DBTI_VERIFY_PERSON, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VERIFY_PERSON.yaml, sha256: 64b92eaa84b6253305118363440e602e2d8b3f4bea16efad47012d4b72bacf5a}
-  - {identity: web_contacts::DBTI_VIEW_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VIEW_CONTACT.yaml, sha256: 18defda65ae3b5cb257432c68c1dfaef4289c046fddeae3dd7d56e39e87514ab}
-  - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: 401d9514ae470004193bc1e6b81db3d1e647ec35bcb5ce606ccf2b29bb18f48f}
-  - {identity: web_contacts::DBWF_FORGET_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_FORGET_CONTACT.yaml, sha256: 8fe2c2cfe172f95355858dadfe16e6d49c77a81f26cae2a4cecd050dcba0e3f2}
-  - {identity: web_contacts::DBWF_LIST_CONTACTS, file: ../registry/domain-behavior/WORKFLOW/DBWF_LIST_CONTACTS.yaml, sha256: edf51da86d0843a4bb11c44709cea4579a4010578b3e5c3b8fc5114525736dff}
-  - {identity: web_contacts::DBWF_REGISTER_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_REGISTER_CONTACT.yaml, sha256: 0c4bce8064a114e72a92ff255d24cd1154bc0ddb25f6fab60687b07fb01391a4}
-  - {identity: web_contacts::DBWF_VERIFY_PERSON, file: ../registry/domain-behavior/WORKFLOW/DBWF_VERIFY_PERSON.yaml, sha256: b684e6556ecba200254c268aef282be68a8a20e84ea65f3d0850e51766a5295d}
-  - {identity: web_contacts::DBWF_VIEW_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_VIEW_CONTACT.yaml, sha256: 408a31b28b40c4d2f0347444046eb6085da82439d1fe6838a523b63495f6c03a}
+  - {identity: web_contacts::DBTE_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_CHANGE_CONTACT_EMAIL.yaml, sha256: 028bbfb67673d81830ee1fa82e139c41920e3b4548fd120a928d5f4480af1872}
+  - {identity: web_contacts::DBTE_FORGET_CONTACT, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_FORGET_CONTACT.yaml, sha256: 1f1cbcd01bf0803160b39ed98cb457a76763bad9f56815e5d6aa992641bf5a29}
+  - {identity: web_contacts::DBTE_LIST_CONTACTS, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_LIST_CONTACTS.yaml, sha256: 061191d869a0a658f3a237bc4e008d2398c002ae6e0f8a9ac8ec926e4bac46db}
+  - {identity: web_contacts::DBTE_REGISTER_CONTACT, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_REGISTER_CONTACT.yaml, sha256: 411871517fbd2da82c8a2129d02351a4265677c5c51c30265a52168c28f3b8ce}
+  - {identity: web_contacts::DBTE_VERIFY_PERSON, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_VERIFY_PERSON.yaml, sha256: 0da28e53e01d0ae960957a4a13ba8c0b5360b31200cfe2d30ae1140293fd2277}
+  - {identity: web_contacts::DBTE_VIEW_CONTACT, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_VIEW_CONTACT.yaml, sha256: f9d221a93413dcf58e407cf0e9cd1df62db2cdb16148ddebc63c2dc691635d71}
+  - {identity: web_contacts::DBTI_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_CHANGE_CONTACT_EMAIL.yaml, sha256: 9892171de50b56b9f5af5ada3ecfef2f277cf67b9b7f72eaf352a04cba638566}
+  - {identity: web_contacts::DBTI_FORGET_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_FORGET_CONTACT.yaml, sha256: 521be4e78e26a055009ed72fffe568042800395e3be14c31655530bb41845d63}
+  - {identity: web_contacts::DBTI_LIST_CONTACTS, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_CONTACTS.yaml, sha256: de28ff4fc1f62c6b4bd1c19470c422b0bfc7b003755d679232c03ddeedb937ba}
+  - {identity: web_contacts::DBTI_REGISTER_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_REGISTER_CONTACT.yaml, sha256: ab6d5ea37fabd99fc8d979dece815f90efdf6c3113fc38bc48e24f0a85bd037f}
+  - {identity: web_contacts::DBTI_VERIFY_PERSON, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VERIFY_PERSON.yaml, sha256: 222e9a7a9096ad0b562aa82791f82f93129325e08ae8395b1efda3ec490aacdf}
+  - {identity: web_contacts::DBTI_VIEW_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VIEW_CONTACT.yaml, sha256: db5fb19cf097548cdc249a888fb3139fa87ed43530fb936acf0b85f1d2cac3b5}
+  - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: 099427737b7689928b740f45301ec09139bb87c1c9da1daa64b60c7a4cb6718f}
+  - {identity: web_contacts::DBWF_FORGET_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_FORGET_CONTACT.yaml, sha256: de40b1766638ccf10f24df53364f85dc401a693eb482b6321c47842631594e33}
+  - {identity: web_contacts::DBWF_LIST_CONTACTS, file: ../registry/domain-behavior/WORKFLOW/DBWF_LIST_CONTACTS.yaml, sha256: 2496dc76362d274d429e58bfb84027b1a4087b9e12f5b43c5227a1dc072653d9}
+  - {identity: web_contacts::DBWF_REGISTER_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_REGISTER_CONTACT.yaml, sha256: 0ff934cda632ee6500ae5839e8983e245403cdd2eee4afc23db449bddf9a361a}
+  - {identity: web_contacts::DBWF_VERIFY_PERSON, file: ../registry/domain-behavior/WORKFLOW/DBWF_VERIFY_PERSON.yaml, sha256: 360e01e7584e315a0223960628d8e28901b4b1b634074fab3f946ed9a4468f8d}
+  - {identity: web_contacts::DBWF_VIEW_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_VIEW_CONTACT.yaml, sha256: 83de3b80d87fa58401b9cd5c9f3cda4ebba7c8814703a6306c67ea35409c60b4}

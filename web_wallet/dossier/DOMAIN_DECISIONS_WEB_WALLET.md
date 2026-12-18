@@ -121,7 +121,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: c6faafecbe1149ac31281d8b8277ba31473ef23219ac39c4abb7590cff7d787c
+  answer_digest: ad1272c258e9897a94ccb8b62de668f3c50a8c48547ef403ebdba15c1159c74a
   designer_said: AC-1: confirmed in the package, from the CR Q3.1, Q3.4, Q8.9
   origin: designer_supplied
   confirmed_by: the owner
@@ -137,7 +137,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 9a5dda4c05c80ee57f27660f6f434f5892f1890163482909d40a66528a176b96
+  answer_digest: c0ace379909d63196b0735913a88f66f6025f91a72f1d89c9926db01ba8437a2
   designer_said: AC-1 (decision), AC-2 (decision): confirmed in the package, from the CR Q3.1, Q3.4, Q8.9; Q3.2, Q3.4, Q8.10
   origin: designer_supplied
   confirmed_by: the owner
@@ -145,7 +145,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 97c22116962f84ff487b3004b65ec74f745e754d1e3a5783959e751c3916e879
+  answer_digest: db207781921a83430b3d99a2d2b8ec4b1474f5e4c331434f90b0420285e9c24f
   designer_said: WF-1: confirmed in the package, from the CR Q4.1, Q4.2, Q4.3, Q4.10, Q4.11, Q5.1, Q5.2, Q8.1, Q8.5, Q8.11
   origin: designer_supplied
   confirmed_by: the owner
@@ -153,7 +153,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 22e5d9324d812d99b79e5d7603c4e394ef0d7f6340c01bde8ae0a6b37a2f24b4
+  answer_digest: d33e17e74a3b27151579e9b56dffdb5e815f560cb690c4e381172f0f39aac734
   designer_said: WF-2: confirmed in the package, from the CR Q4.5, Q4.6, Q4.10, Q6.8, Q8.2, Q8.6, Q8.12
   origin: designer_supplied
   confirmed_by: the owner
@@ -177,7 +177,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 2abd706982f84207e4ea7795e7c248008e9b22946bcef389d8fe939e2f97a089
+  answer_digest: 520eb896d9af6843449b43f6867a7d4119db8b52d62d1676dd7852ca7d88cbfc
   designer_said: WF-1 (decision), WF-2 (decision), WF-3 (decision), WF-4 (decision): confirmed in the package, from the CR Q4.1, Q4.2, Q4.3, Q4.10, Q4.11, Q5.1, Q5.2, Q8.1, Q8.5, Q8.11; Q4.4, Q4.8, Q4.10, Q6.6, Q8.3, Q8.7, Q8.13; Q4.5, Q4.6, Q4.10, Q6.8, Q8.2, Q8.6, Q8.12; Q4.9, Q4.10, Q4.13, Q8.4, Q8.8, Q8.14
   origin: designer_supplied
   confirmed_by: the owner
@@ -257,7 +257,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 5d4f9b0ff1a1a7b7e003ae0306940657263ccecdc67ee5a44f35121a14ae11ae
+  answer_digest: 7fb8293d5c98b2494c47d03d8df9b9f200ca3c28ac6cee6d83dc6e46996ec1e7
   designer_said: WF-1: confirmed in the package, from the CR Q4.1, Q4.2, Q4.3, Q4.10, Q4.11, Q5.1, Q5.2, Q8.1, Q8.5, Q8.11
   origin: designer_supplied
   confirmed_by: the owner
@@ -265,7 +265,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 53177661c35a135347f36be569a0de136b2cdb1869c3b1a4260b0d6459d58f16
+  answer_digest: 7bb79a83676972073ad2ed799d47c170193d4b6493dbb706722e46f3dbf1ff2d
   designer_said: WF-2: confirmed in the package, from the CR Q4.5, Q4.6, Q4.10, Q6.8, Q8.2, Q8.6, Q8.12
   origin: designer_supplied
   confirmed_by: the owner
@@ -273,7 +273,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: aa2f3819b2131617f33b9b2c9a96f7143fcdca1aca6f336090578fdc89d7ac3b
+  answer_digest: f45e82144a010673347e935eaa4baaabeae70b890c234cf6e03cdb74c5ebe3f3
   designer_said: WF-3: confirmed in the package, from the CR Q4.4, Q4.8, Q4.10, Q6.6, Q8.3, Q8.7, Q8.13
   origin: designer_supplied
   confirmed_by: the owner
@@ -281,7 +281,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 9ed7c8e3f5442d93ac6f20bc67cd7c142478bf44951b90457b02bcbd04b95e65
+  answer_digest: 2b42de6f23f208518c1a123eb3354ebb5a538b2a4ab6b18d6aceb2664770c7ad
   designer_said: WF-4: confirmed in the package, from the CR Q4.9, Q4.10, Q4.13, Q8.4, Q8.8, Q8.14
   origin: designer_supplied
   confirmed_by: the owner
@@ -289,7 +289,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 4459ea666684c8e9fb565d72810fb579eb85572357e86ee449bf3933622ecaf0
+  answer_digest: eb48a6354cce70a6e65eb451f00a0b416f77b4000df54751feb008df2910d2d8
   designer_said: WF-1 (decision), WF-2 (decision), WF-3 (decision), WF-4 (decision): confirmed in the package, from the CR Q4.1, Q4.2, Q4.3, Q4.10, Q4.11, Q5.1, Q5.2, Q8.1, Q8.5, Q8.11; Q4.4, Q4.8, Q4.10, Q6.6, Q8.3, Q8.7, Q8.13; Q4.5, Q4.6, Q4.10, Q6.8, Q8.2, Q8.6, Q8.12; Q4.9, Q4.10, Q4.13, Q8.4, Q8.8, Q8.14
   origin: designer_supplied
   confirmed_by: the owner
@@ -353,7 +353,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 7d6ab6cd9780a61774c3cdcd77e26409f6c3a1d9a5228974c606d57a35acdf8a
+  answer_digest: d3472aa83b404c43a0f9a1066e72a45c02dbdde0bb990f63b2271e2c0870a670
   designer_said: RN-1: confirmed in the package, from the CR Q10.2
   origin: designer_supplied
   confirmed_by: the owner
@@ -361,7 +361,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 14bb5156f4a3909a602f2dd3b10580ad13dfe619d690b20e9fa74540be6239b4
+  answer_digest: 2efcf7fb6ccd9d069d3408c4be3a9ac3da46cf056c31b8e4a90c9c8e981a6c06
   designer_said: RN-2: confirmed in the package, from the CR Q10.3
   origin: designer_supplied
   confirmed_by: the owner
@@ -377,7 +377,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 0f5c191102699a52516e3a7221105ffd75e35a48cd633a16553f31642f8140a1
+  answer_digest: dc618de3f665d9de54089860db66f52998f591651ff13c2227e3c433e4e338da
   designer_said: RN-4: confirmed in the package, from the CR Q10.5
   origin: designer_supplied
   confirmed_by: the owner
@@ -385,7 +385,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 5ffad483a92ab869f7d773973f639fe678251286fc88beaae30730117977b195
+  answer_digest: 5e32403a64fbf277b41739311b4850b350d5a10e03645fd5473888d4429316b5
   designer_said: RN-5: confirmed in the package, from the CR Q10.6
   origin: designer_supplied
   confirmed_by: the owner
@@ -417,7 +417,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: af8853fb9880713db87eaf71cc2462dd4d50d3ca1f443db0723c2130ed0414a3
+  answer_digest: 95bafff1ee1cab49b1e34d28bf67af98f5b277f633389e02500ff0226b477e93
   designer_said: RN-9: confirmed in the package, from the CR Q10.10
   origin: designer_supplied
   confirmed_by: the owner
@@ -433,7 +433,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 3a2e2ae1bbb489285d214236e920aaab81154fe9967cf4d206dbf4fb87071de1
+  answer_digest: e8661db0177df72d9ce7d86c543cd1e3b1e4d487723af527261c74330c2ff6f5
   designer_said: RN-11: confirmed in the package, from the CR Q10.12
   origin: designer_supplied
   confirmed_by: the owner
@@ -441,7 +441,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: de3a2e73a99db3059507c95f63562c246a49cad96c87b1f959acef39a56f52d1
+  answer_digest: a680138e4f8cabc5d800ebe97c1599a4891586f9d0c9f890970d6e5ec32465ae
   designer_said: RN-1 (decision), RN-2 (decision), RN-3 (decision), RN-4 (decision), RN-5 (decision), RN-6 (decision), RN-7 (decision), RN-8 (decision), RN-9 (decision), RN-10 (decision), RN-11 (decision): confirmed in the package, from the CR Q10.10; Q10.11; Q10.12; Q10.2; Q10.3; Q10.4; Q10.5; Q10.6; Q10.7; Q10.8; Q10.9
   origin: designer_supplied
   confirmed_by: the owner

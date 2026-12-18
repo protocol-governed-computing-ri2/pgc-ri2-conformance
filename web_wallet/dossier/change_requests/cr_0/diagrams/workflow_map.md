@@ -7,11 +7,11 @@ Who starts each workflow, what it announces, and who hears it.
 ```mermaid
 flowchart LR
     wf_1["enroll user"]
-    ac_1(["contacts service"]) -->|"enroll user"| wf_1
+    ac_1(["web_contacts"]) -->|"enroll user"| wf_1
     wf_1 --> ev_1>"user enrolled"]
     ev_1 -.-> wf_3["WF-3"]
     wf_2["forget user"]
-    ac_1(["contacts service"]) -->|"forget user"| wf_2
+    ac_1(["web_contacts"]) -->|"forget user"| wf_2
     wf_2 --> ev_2>"user forgotten"]
     ev_2 -.-> ev_2_none["no listener yet"]
     wf_3["open wallet"]
