@@ -1,0 +1,7 @@
+system: web_wallet
+decisions: DOMAIN_DECISIONS_WEB_WALLET.md
+also: []
+changes:
+  - cr: 0
+    request: change_requests/cr_0/CR_0_REQUEST_WEB_WALLET.md
+    ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md

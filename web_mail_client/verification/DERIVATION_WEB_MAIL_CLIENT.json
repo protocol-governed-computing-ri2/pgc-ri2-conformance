@@ -961,7 +961,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md",
   "identity": "web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT",
-  "sha256": "4d6498f065059b6400d42eae783f5a21c45c27252b0b3ac3d0fd63c5130d0808"
+  "sha256": "c4149f3fcc333f195d6de4cac801639fffbb49998f4a261602e7d48bb10469c5"
  },
  "measures": {
   "declaration": {
@@ -999,6 +999,6 @@
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "48676426a0b284799b265507180a04487199f9e8bbe20824dae4c45fc1b17631"
+  "sha256": "a624aaa088c5abaab97393fe05acd82a1a2ef4acc7e82c4830d45833aff7a61a"
  }
 }
