@@ -4,6 +4,7 @@
 #   bash pgc-ri2-conformance/conform.sh           build into a scratch folder; the workspace stays as it is
 #   bash pgc-ri2-conformance/conform.sh --clean   move the workspace's snapshots/, evidence/ and data/ aside,
 #                                                 then build them fresh in the workspace
+#   add --verbose to either                       print a line for every check, not one for each section
 #
 # The script builds and tests the three machine workspaces, seals both platforms' genesis, and builds
 # web_contacts and web_mail_client (pgc-ri2-transformation/tools/build.py). Each domain builds as a
@@ -25,18 +26,21 @@
 #
 # The script reports the four measures: law coverage, defect detection, mutation detection and
 # unplanned escapes. A check passes when its command exits 0 and prints the line the check expects. A
-# failed check prints its command, what it wanted and its output. The scratch folder keeps
+# failed check prints its command, what it wanted and its whole output, and the run goes on. By
+# default the script prints one line for each section and the final count. The scratch folder keeps
 # checks.log, one line per check, and out/, each check's output. The script exits 1 when any check fails.
 set -u
 
-usage() { echo "usage: conform.sh [--clean]"; exit 2; }
+usage() { echo "usage: conform.sh [--clean] [--verbose]"; exit 2; }
 MODE=scratch
-case "${1:-}" in
-  "") ;;
-  --clean) MODE=clean ;;
-  *) usage ;;
-esac
-[ $# -le 1 ] || usage
+VERBOSE=0
+for a in "$@"; do
+  case "$a" in
+    --clean) MODE=clean ;;
+    --verbose) VERBOSE=1 ;;
+    *) usage ;;
+  esac
+done
 
 W=$(cd "$(dirname "$0")/.." && pwd)
 C=$W/pgc-ri2-conformance
@@ -65,21 +69,40 @@ check() {
   printf '%s\n' "$out" > "$TMP/out/$n.txt"
   if [ $code -eq 0 ] && printf '%s\n' "$out" | grep -Eq -- "$want"; then
     PASS=$((PASS + 1))
-    printf 'ok    %4ds  %s\n' $((SECONDS - LAST)) "$name" | tee -a "$LOG"
+    SECT_OK=$((SECT_OK + 1))
+    printf 'ok    %4ds  %s\n' $((SECONDS - LAST)) "$name" >> "$LOG"
+    [ $VERBOSE = 1 ] && printf 'ok    %4ds  %s\n' $((SECONDS - LAST)) "$name"
   else
     FAIL=$((FAIL + 1))
+    SECT_FAIL=$((SECT_FAIL + 1))
     FAILED+=("$name")
     {
       printf 'FAIL  %4ds  %s\n' $((SECONDS - LAST)) "$name"
       printf '      exit %s, and wanted a line matching: %s\n' "$code" "$want"
       printf '      command: %s\n' "$(printf '%s ' "$@" | cut -c1-600)"
-      printf '%s\n' "$out" | tail -40 | sed 's/^/      | /'
+      printf '%s\n' "$out" | sed 's/^/      | /'
     } | tee -a "$LOG"
   fi
   LAST=$SECONDS
 }
 
-section() { printf '\n== %s\n' "$1"; }
+# each section ends in one line: how many of its checks passed, and its time
+SECT=""
+SECT_OK=0
+SECT_FAIL=0
+SECT_START=$SECONDS
+section_end() {
+  [ -n "$SECT" ] || return 0
+  local mark=ok
+  [ $SECT_FAIL -gt 0 ] && mark=FAIL
+  printf '%-4s  %4ds  %s: %s of %s checks pass\n' $mark $((SECONDS - SECT_START)) "$SECT" $SECT_OK $((SECT_OK + SECT_FAIL)) | tee -a "$LOG"
+}
+section() {
+  section_end
+  SECT=$1 SECT_OK=0 SECT_FAIL=0 SECT_START=$SECONDS
+  [ $VERBOSE = 1 ] && printf '\n== %s\n' "$1"
+  return 0
+}
 
 if [ $MODE = clean ]; then
   mkdir -p "$TMP/retired"
@@ -286,6 +309,7 @@ check "every planted defect is refused and every removed rule noticed" "^escapes
   --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" --defects "$D/verification/defects/BUILD_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$((PASS + FAIL)).txt"
 
+section_end
 printf '\n%s checks: %s passed, %s failed, in %ss. Scratch folder: %s\n' $((PASS + FAIL)) $PASS $FAIL $((SECONDS - START)) "$TMP"
 if [ $MODE = clean ]; then
   printf 'The earlier snapshots/, evidence/ and data/ are in %s/retired. The scenario'"'"'s records are in %s/data/web_contacts.\n' "$TMP" "$W"
