@@ -1271,7 +1271,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "54f306d55709421f39dbfb60e15d14aa9be877487d472fc2f1f3acf72e94c949",
+   "answer_sha256": "12fcb65efdacaf7a542e6e762917a66d6f97e92811f4320f5c3a32b77898bb2b",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1363,7 +1363,7 @@
  "ledger": {
   "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "59145874662bbf71b2adcf8e729ddeb953e40d31274ac9fffc0dcdbdc90d9249"
+  "sha256": "27f243503dd4f48016a90a943784c431200e016c2e60db3f7f9831c62486f3e1"
  },
  "measures": {
   "declaration": {
@@ -1394,8 +1394,8 @@
   {
    "cases_held": 43,
    "counts": true,
-   "record": "54480187a648467c9b41080a6c5814828b5d96bcfd34292a1c194be6aeab09ef",
-   "snapshot": "8992ec0d10cd5799c7043269c3e287fa6d43aced9a2786853d5bab8abb717e66",
+   "record": "14c061196fdb2f958bd6b45f82ef03235c24da61e4f09c580eb613a0c7bbcf9e",
+   "snapshot": "c60e2d67deec797620fc7424576e851be6f124ac924820add3b42e3c54190c3b",
    "why": ""
   }
  ],
