@@ -50,8 +50,11 @@ declaration:
       - {from: notice_uncertain, to: notice_failed, by: confirm_non_delivery}
       - {from: registered, to: registered, by: change_contact_email}
       - {from: registered, to: deleted, by: forget_contact}
+      - {from: awaiting_notice, to: deleted, by: forget_contact}
+      - {from: notice_failed, to: deleted, by: forget_contact}
+      - {from: notice_uncertain, to: deleted, by: forget_contact}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: b987a2987b2505c6f0a121667a3987c7498bb279cf3159a63cebeaba15e6010c}
-      - {question: O-1, digest: 23950e6948f059529d6a29404e1f3926b622d017bd6aa7f711b4adc928a51f94}
+      - {question: C-1, digest: 601a13b1235f8135ad0643f40321e59bcf87f31c87047d26509359f9488d07a7}
+      - {question: O-1, digest: 83285f1eea270f64cd75656fb91340cd606336324c0e5660e947d406b5f853ff}

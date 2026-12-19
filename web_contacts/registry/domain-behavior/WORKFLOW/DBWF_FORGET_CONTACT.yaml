@@ -17,7 +17,7 @@ declaration:
     affects:
       - target: web_contacts::DPOT_CONTACT
         change: deleted
-        from: registered
+        from: [registered, awaiting_notice, notice_failed, notice_uncertain]
         to: deleted
         erases: [middle_name, last_name, current_email, registration_email, kyc_grounds, wallet_address]
   ingress: web_contacts::DBTI_FORGET_CONTACT
@@ -41,5 +41,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 23950e6948f059529d6a29404e1f3926b622d017bd6aa7f711b4adc928a51f94}
+      - {question: O-1, digest: 83285f1eea270f64cd75656fb91340cd606336324c0e5660e947d406b5f853ff}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

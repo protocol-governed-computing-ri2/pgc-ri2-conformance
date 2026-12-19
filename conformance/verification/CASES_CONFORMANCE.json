@@ -69,7 +69,19 @@
    ]
   },
   {
-   "name": "SF-10: release 1 activates on release 0's store; each contact stays registered, and none waits for a notice",
+   "name": "SF-07: a person changes their email and is forgotten; a new person registers at the first address and inherits nothing",
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"run": "contacts.change_email", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "@bachi", "current_email": "fakepeachy+new@gmail.com"}, "expect": "contact_email_changed"},
+    {"run": "contacts.forget", "domain": "web_contacts", "caller": "contacts administrator", "request": {"contact": "@bachi"}, "expect": "contact_forgotten"},
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@liam", "sends": 2}}
+   ]
+  },
+  {
+   "name": "SF-10: release 2 activates on release 0's store; each contact stays registered, and none waits for a notice",
    "seeded": true,
    "steps": [
     {"activate": "web_contacts"},
@@ -116,6 +128,15 @@
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
     {"deliver": "web_contacts", "now": "+901", "expect": []},
     {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@bachi"}}
+   ]
+  },
+  {
+   "name": "SF-17: a person is forgotten while the notice waits; web_contacts gives no address, no notice goes, and the late reply changes nothing",
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
+    {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "@bachi"}, "expect": "contact_forgotten"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "no_address"}]},
+    {"check": {"sends": 0, "log_holds_no": ["fakepeachy@gmail.com", "Bachi"]}}
    ]
   },
   {

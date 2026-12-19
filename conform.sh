@@ -144,18 +144,28 @@ for p in local_unsigned signed_federated; do
   check "$p's genesis proposal checks clean" " 0 refused" bash -c "cd $W/pgc-ri2-platforms/platforms/$p && python3 -I $T/lanes/check_lanes.py construction_proposals/GENESIS_$P.yaml"
 done
 
-# a domain with a CR_1 builds as a chain: release 0 from a copy of its dossier that holds CR_0
-# alone, then the dossier itself as release 1 on it. Every check of CR_0's rules runs on the copy
-cr0_copy() {
-  local into=$1 dom=$2 up
+# a domain with later CRs builds as a chain: release 0 from a copy of its dossier that holds CR_0
+# alone, each next release from a copy that holds one CR more, and the dossier itself as its last
+# release. Every check of CR_0's rules runs on the CR_0 copy
+cr_copy() {
+  local into=$1 dom=$2 keep=$3 up k
   up=$(printf '%s' "$2" | tr a-z A-Z)
   mkdir -p "$into"
   cp -R "$C/$dom" "$into/"
-  rm -rf "$into/$dom"/implementation/*/target "$into/$dom/dossier/change_requests/cr_1" "$into/$dom"/dossier/CR_1_* "$into/$dom/verification/release_tests"
+  rm -rf "$into/$dom"/implementation/*/target "$into/$dom/verification/release_tests"
+  for k in 1 2 3 4 5 6 7 8 9; do
+    [ $k -gt $keep ] && rm -rf "$into/$dom/dossier/change_requests/cr_$k" "$into/$dom"/dossier/CR_${k}_*
+  done
   rm -rf "$into/$dom/registry" "$into/$dom/construction_proposals"
   mkdir -p "$into/$dom/registry" "$into/$dom/construction_proposals"
-  sed -i.bak '/^  - cr: 1/,$d' "$into/$dom/dossier/MANIFEST_$up.yaml"
+  sed -i.bak "/^  - cr: $((keep + 1))\$/,\$d" "$into/$dom/dossier/MANIFEST_$up.yaml"
   rm -f "$into/$dom/dossier/MANIFEST_$up.yaml.bak"
+}
+cr0_copy() { cr_copy "$1" "$2" 0; }
+# the release a build just added to a package folder: the one folder not in the list before it
+new_release() {
+  local dir=$1 before=$2 r
+  for r in $(ls "$dir"); do case " $before " in *" $r "*) ;; *) echo "$dir/$r"; return ;; esac; done
 }
 
 # the streams: after the platforms, the domains build at once, then the federation, the web interface
@@ -198,10 +208,13 @@ stream_contacts() {
 section "web_contacts"
 CR=$D/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md
 CR1=$D/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
+CR2=$D/dossier/change_requests/cr_2/CR_2_REQUEST_WEB_CONTACTS.md
 check "CR_0's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR" --check
 check "CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR" "$W" "$TMP/carry"
 check "CR_1's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1" --check
 check "CR_1 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR1" "$W" "$TMP/carry1"
+check "CR_2's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR2" --check
+check "CR_2 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR2" "$W" "$TMP/carry2"
 cr0_copy "$TMP/release0" web_contacts
 C0=$TMP/release0/web_contacts
 check "CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
@@ -209,9 +222,17 @@ check "CR_0 projects in a copy of the dossier that holds it alone" "change reque
 check "release 0 builds from CR_0: its run cases pass, and its derivation matches" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$C0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases"
 R0C=$TMP/releases/$(ls "$TMP/releases" | head -1)
+cr_copy "$TMP/release1" web_contacts 1
+C1=$TMP/release1/web_contacts
+check "CR_1 projects in a copy of the dossier that holds CR_0 and CR_1" "change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$C1/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
 check "release 1 builds on release 0 from CR_1: its run cases pass, and a build from scratch gives the same executable snapshot" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$C1" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
+  --change "$C1/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$R0C"
+R1C=$(new_release "$TMP/releases" "$(basename "$R0C")")
+check "release 2 builds on release 1 from CR_2, which forgets a person at every stage, the same as a build from scratch" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
-  --change "$D/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$R0C"
+  --change "$D/dossier/CR_2_DIFF_WEB_CONTACTS.md" --predecessor "$R1C"
 check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $C0 $PL $W $C0/verification/defects/BUILD_DEFECTS.json"
 check "the build refuses a ledger the signed CR no longer projects" "differs from what change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md projects" \
@@ -265,13 +286,13 @@ section "the conformance federation"
 # the pair composes under one manifest: release 1 of each, two authorities, and the two services
 # each may ask of the other. The manifest feeds run, deliver and serve an asker
 F=$C/conformance
-FM=$INTO/snapshots/federations/conformance/releases/0/manifest
-WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/1/behavior
+FM=$INTO/snapshots/federations/conformance/releases/1/manifest
+WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/2/behavior
 MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/1/binding
 check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
   python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
-  "$F/dossier/CR_0_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
-check "the manifest seals on release 1 of both members, under two authorities, so it is a federation (SF-14)" "under 2 authorities, so it is a federation" \
+  "$F/dossier/CR_1_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
+check "manifest version 0 seals on release 1 of both members, and version 1 on it with web_contacts' release 2, under two authorities, so it is a federation (SF-14)" "under 2 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
 check "construction refuses each planted federation defect (F1, F5 to F8)" "cases, 0 failed" \

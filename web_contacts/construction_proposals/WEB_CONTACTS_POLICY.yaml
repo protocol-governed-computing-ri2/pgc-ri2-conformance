@@ -1,44 +1,67 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
-name: web_contacts.1@local_unsigned.0
-baseline: 9cd80328c9f07a86d3f0e34389b841e5cb103ddfdd3ea4d7367751fea5f60992
+name: web_contacts.2@local_unsigned.0
+baseline: d12a3d08d9c2e2593d641a977d68790cd25183b68e3dac3bbf3aca348e442ee7
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPAU_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_CONTACTS.yaml, sha256: d11c486729234cda4980d5f65f61169ae2267ba0ca27190c128c2bb1301773df}
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 805eb33681564f64cdefe0356ba1c4084e65c016a8099581559402a7253be454}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 553403a9d20e97542ada7386e4d16ad40b6fcd0b863a636a3807e9410d3b6982}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 7dd04528ab4d1b5bb842337c385aa7dcedd597cb6b6a17042e830a21ca1624fb}
-  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: a818e3529697b654567f950d81a10001764433b29bad46b6ce9b6c661a21ac5d}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 8003a19286cab6960f59a4590bebda6dee0e5c833bb9e8857b7fbbbe6145af16}
+  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 8d1b9033d248b33b53cab3fd1789ecf2c2874c1ffba83e887bf524f8be2a1e86}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_MEMBER_DOMAIN
   - web_contacts::DBAC_PERSON
+  - web_contacts::DBAC_WEB_MAIL_CLIENT
   - web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL
   - web_contacts::DBCC_CHECK_REGISTER_CONTACT
+  - web_contacts::DBEV_ADDRESS_GIVEN
   - web_contacts::DBEV_CONTACTS_LISTED
   - web_contacts::DBEV_CONTACT_EMAIL_CHANGED
   - web_contacts::DBEV_CONTACT_FORGOTTEN
   - web_contacts::DBEV_CONTACT_REGISTERED
   - web_contacts::DBEV_CONTACT_VIEWED
+  - web_contacts::DBEV_NON_DELIVERY_CONFIRMED
+  - web_contacts::DBEV_NOTICE_FAILED
+  - web_contacts::DBEV_NOTICE_RETRIED
+  - web_contacts::DBEV_NOTICE_UNCERTAIN
   - web_contacts::DBEV_PERSON_VERIFIED
+  - web_contacts::DBEV_REGISTRATION_COMPLETED
+  - web_contacts::DBSC_ADDRESS
   - web_contacts::DBTE_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBTE_COMPLETE_REGISTRATION
+  - web_contacts::DBTE_CONFIRM_NON_DELIVERY
+  - web_contacts::DBTE_FAIL_NOTICE
   - web_contacts::DBTE_FORGET_CONTACT
+  - web_contacts::DBTE_GIVE_ADDRESS
   - web_contacts::DBTE_LIST_CONTACTS
+  - web_contacts::DBTE_MARK_NOTICE_UNCERTAIN
   - web_contacts::DBTE_REGISTER_CONTACT
+  - web_contacts::DBTE_RETRY_NOTICE
   - web_contacts::DBTE_VERIFY_PERSON
   - web_contacts::DBTE_VIEW_CONTACT
   - web_contacts::DBTI_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBTI_COMPLETE_REGISTRATION
+  - web_contacts::DBTI_CONFIRM_NON_DELIVERY
+  - web_contacts::DBTI_FAIL_NOTICE
   - web_contacts::DBTI_FORGET_CONTACT
+  - web_contacts::DBTI_GIVE_ADDRESS
   - web_contacts::DBTI_LIST_CONTACTS
+  - web_contacts::DBTI_MARK_NOTICE_UNCERTAIN
   - web_contacts::DBTI_REGISTER_CONTACT
+  - web_contacts::DBTI_RETRY_NOTICE
   - web_contacts::DBTI_VERIFY_PERSON
   - web_contacts::DBTI_VIEW_CONTACT
   - web_contacts::DBWF_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBWF_COMPLETE_REGISTRATION
+  - web_contacts::DBWF_CONFIRM_NON_DELIVERY
+  - web_contacts::DBWF_FAIL_NOTICE
   - web_contacts::DBWF_FORGET_CONTACT
+  - web_contacts::DBWF_GIVE_ADDRESS
   - web_contacts::DBWF_LIST_CONTACTS
+  - web_contacts::DBWF_MARK_NOTICE_UNCERTAIN
   - web_contacts::DBWF_REGISTER_CONTACT
+  - web_contacts::DBWF_RETRY_NOTICE
   - web_contacts::DBWF_VERIFY_PERSON
   - web_contacts::DBWF_VIEW_CONTACT

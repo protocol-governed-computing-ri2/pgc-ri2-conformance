@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "f481bbca2cbac8fa863e7dace091ff9043dd04a7474025b24fe64f7d93af12cb",
+  "requests": "66ca5141f5f3c18abffb2fc4b037a406221655ba907019a7d0e94cf85f645a48",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -134,7 +134,8 @@
     7,
     8,
     19,
-    22
+    22,
+    49
    ],
    "refuses_in": [
     9
@@ -152,7 +153,8 @@
     8,
     9,
     19,
-    22
+    22,
+    49
    ],
    "refuses_in": [
     5
@@ -170,7 +172,8 @@
     8,
     9,
     19,
-    22
+    22,
+    49
    ],
    "refuses_in": [
     7
@@ -188,7 +191,8 @@
     8,
     9,
     19,
-    22
+    22,
+    49
    ],
    "refuses_in": [
     6
@@ -239,7 +243,11 @@
   {
    "holds_in": [
     20,
-    23
+    23,
+    44,
+    45,
+    46,
+    48
    ],
    "refuses_in": [
     21
@@ -308,7 +316,8 @@
   {
    "holds_in": [
     39,
-    40
+    40,
+    47
    ],
    "refuses_in": [
     41
@@ -2248,6 +2257,355 @@
    "runs_against": "the component",
    "stops_at": "web_contacts::DBTI_MARK_NOTICE_UNCERTAIN#authorization",
    "workflow": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN"
+  },
+  {
+   "answer": {
+    "digest": "d73cc7b5f06d406fb7c2d28882e36d84ad0463b988c79293cc51cd58d467d325",
+    "item": 44,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 44,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "d5e1236c5d7c74358dc7a28dd869ad95f48463f47fee31edff8a3f0499a41281",
+    "item": 45,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 45,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "notice_failed",
+     "public_name": "contacts.fail_notice",
+     "request": {
+      "contact": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "af0ddad3cc28885fdee29d895c7064e30b8f9e8b7a402f8ecc98aa6d5bf33f33",
+    "item": 46,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 46,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "notice_uncertain",
+     "public_name": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "210173f143d2e0c954d113e34750422f83a28abe822c703653fbf51d91f1f6ed",
+    "item": 47,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 47,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_notice_not_pending",
+    "result_class": "refused",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "contacts.give_address",
+   "request": {
+    "contact": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
+  },
+  {
+   "answer": {
+    "digest": "31ddbd9569c76e1b167b25162fd8a415b4ac603149ba0abd0ab136a3fc420dde",
+    "item": 48,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 48,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@rn_1"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "@rn_1",
+      "current_email": "fakepeachy+new@gmail.com"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "54b89401742a43c7359dcc60ca4bbd9cdff83498d94dbf19e4338e872e6b10cb",
+    "item": 49,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 49,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_REGISTERED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "awaiting_notice"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com",
+    "outcome": "contact_registered",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Thank you for registering."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@rn_1"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "@rn_1",
+      "current_email": "fakepeachy+new@gmail.com"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "contacts.register",
+   "request": {
+    "current_email": "fakepeachy@gmail.com",
+    "first_name": "Liam"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   }
  ],
  "transition_coverage": [
@@ -2293,7 +2651,13 @@
     40,
     41,
     42,
-    43
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
    ],
    "to": "awaiting notice"
   },
@@ -2312,7 +2676,9 @@
     24,
     28,
     29,
-    40
+    40,
+    48,
+    49
    ],
    "to": "registered"
   },
@@ -2323,7 +2689,8 @@
    "taken_in": [
     31,
     34,
-    35
+    35,
+    45
    ],
    "to": "notice failed"
   },
@@ -2334,7 +2701,8 @@
    "taken_in": [
     33,
     37,
-    38
+    38,
+    46
    ],
    "to": "notice uncertain"
   },
@@ -2362,7 +2730,9 @@
    "object": "contact",
    "taken_in": [
     15,
-    19
+    19,
+    48,
+    49
    ],
    "to": "registered"
   },
@@ -2373,7 +2743,64 @@
    "taken_in": [
     20,
     22,
-    23
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "awaiting notice",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "notice failed",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "notice uncertain",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
    ],
    "to": "deleted"
   }

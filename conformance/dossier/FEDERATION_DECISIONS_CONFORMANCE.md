@@ -45,4 +45,20 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: the session that built stage 4
+- question: F-2
+  cr: 1
+  answer_digest: e87467c664b166010b7a8241acd980dd84ae0343b7851901221634705effd60f
+  designer_said: '"go ahead with web_contacts CR_2, complete in one sweep"; manifest version 1 pins web_contacts release 2, which forgets a person at every stage'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed the pair
+- question: F-2
+  cr: 1
+  answer_digest: e98fa3e0fb06a58639e7cbd97a3dbb6a0223730d7fde8a5aad3a9471cf66e093
+  designer_said: '"go ahead with web_contacts CR_2, complete in one sweep"; manifest version 1 pins web_contacts release 2, which forgets a person at every stage'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed the pair
 ```

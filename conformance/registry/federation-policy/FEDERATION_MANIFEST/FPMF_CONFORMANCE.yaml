@@ -11,8 +11,8 @@ declaration:
   federation: conformance::FPNP_CONFORMANCE
   members:
     - domain: web_contacts
-      release: web_contacts.1@local_unsigned.0
-      seal: d12a3d08d9c2e2593d641a977d68790cd25183b68e3dac3bbf3aca348e442ee7
+      release: web_contacts.2@local_unsigned.0
+      seal: e7fc06f030511e2095430b4994f4126e655ffd3235bb908da4678e16eae664b0
     - domain: web_mail_client
       release: web_mail_client.1@local_unsigned.0
       seal: 36fb06485bc16a757194d2e152ff03573eab63f03552f8ccbe61f6df0484c690
@@ -22,7 +22,7 @@ declaration:
   provenance:
     ledger: conformance::FEDERATION_LEDGER_CONFORMANCE
     answers:
-      - {question: F-2, digest: 63443198f849b2659b5222a96b93a7758faf4668381b0fda37b6b83cb0b80e45}
+      - {question: F-2, digest: e87467c664b166010b7a8241acd980dd84ae0343b7851901221634705effd60f}
       - {question: F-2, digest: e98fa3e0fb06a58639e7cbd97a3dbb6a0223730d7fde8a5aad3a9471cf66e093}
       - {question: F-4, digest: f8b5f539a74f745660e13821a3624a9c173c18dd566249713ee605bbc7f67c14}
       - {question: F-4, digest: fc65d760e9131d195686637d7f37096494369ac78d96d98b724846d336e62e23}

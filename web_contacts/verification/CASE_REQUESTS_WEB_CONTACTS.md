@@ -310,4 +310,59 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
   request: {contact: "@rn_1"}
   changes: []
+- case: 44
+  cr: 2
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: removed}
+- case: 45
+  cr: 2
+  caller: "contacts administrator"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: fail notice, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: removed}
+- case: 46
+  cr: 2
+  caller: "contacts administrator"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: mark notice uncertain, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: removed}
+- case: 47
+  cr: 2
+  caller: "web_mail_client"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1"}
+  changes: []
+- case: 48
+  cr: 2
+  caller: "contacts administrator"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "fakepeachy@gmail.com", operation: change contact email, inputs: {contact: "@rn_1", current email: "fakepeachy+new@gmail.com"}}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: removed}
+- case: 49
+  cr: 2
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "fakepeachy@gmail.com", operation: change contact email, inputs: {contact: "@rn_1", current email: "fakepeachy+new@gmail.com"}}
+    - {caller: "contacts administrator", operation: forget contact, inputs: {contact: "@rn_1"}}
+  request: {first name: "Liam", current email: "fakepeachy@gmail.com"}
+  changes:
+    - {type: contact, change: created, record: {stage: awaiting_notice}}
 ```
