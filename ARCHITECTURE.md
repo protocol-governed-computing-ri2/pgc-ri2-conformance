@@ -49,3 +49,7 @@ on running domains and their data.
   the registration across both members with `--federation`, and `FEDERATION_DEFECTS.json` plants
   eight defects that construction must refuse: a generated manifest it must admit, F1, F5, F6, two
   F7 and two F8.
+- **The pair has recovery and privacy cases.** `conformance/verification/CASES_CONFORMANCE.json`
+  holds 12 cases. The runner `run_federation_cases.py` gives each case a store of its own and a
+  stand-in mail server, and each case states its expected outcomes before it runs. A case that the
+  platform cannot carry yet names `open` and its reason.

@@ -243,11 +243,21 @@ federation_probe() {
   "$X/serve" "$WC1" "$MC1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
   spid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$port/" && break; sleep 0.1; done
-  grep -q "asking under the federation manifest" "$d/serve.log" && echo "serve takes both members and asks under the manifest"
+  local n=0
+  grep -q "asking under the federation manifest" "$d/serve.log" && n=$((n + 1))
+  # a person who claims a domain's name gains no member's permission (SF-11)
+  curl -s -X POST "http://127.0.0.1:$port/signin" --data-urlencode name=web_contacts | grep -q "names a domain" && n=$((n + 1))
+  curl -s -H "Cookie: who=web_mail_client" "http://127.0.0.1:$port/domain?ns=web_mail_client" | grep -q "names a domain" && n=$((n + 1))
   kill $spid
+  [ $n = 3 ] && echo "serve takes both members, asks under the manifest, and refuses a person who claims a domain's name"
 }
-check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration" \
+check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
   "^serve takes both members" federation_probe
+# the recovery and privacy cases, each on a store of its own; SF-10 starts from release 0's scenario store
+check "the pair's recovery and privacy cases hold, and each open case says why (SF-01 to SF-18)" "cases, 0 failed" \
+  python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_CONFORMANCE.json" --store "$INTO/snapshots" \
+  --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
+  --secrets "$INTO/data/platform/secrets" --seed "$INTO/data"
 
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store

@@ -12,7 +12,7 @@ planted defect must be refused.
 | `cast/` | `CAST.json`: the six people that every case and scenario draws on | People |
 | `web_contacts/` | The contacts domain: the single source of people for every other member | Its owner, through a worker |
 | `web_mail_client/` | The mail client domain: reads the inbox and sends the notice | Its owner, through a worker |
-| `conformance/` | The federation of the two domains: its dossier (manifest, ledger and decisions), the scenario `SCENARIO_CONFORMANCE.json` and the planted defects `FEDERATION_DEFECTS.json` | The federation steward, through a worker |
+| `conformance/` | The federation of the two domains: its dossier (manifest, ledger and decisions), the scenario `SCENARIO_CONFORMANCE.json`, the 12 recovery and privacy cases `CASES_CONFORMANCE.json` and the planted defects `FEDERATION_DEFECTS.json` | The federation steward, through a worker |
 
 Each domain folder has the five folders that every RI-2 domain has:
 
@@ -42,7 +42,10 @@ test and the measures. Its section "the conformance federation" then checks the 
 seals the manifest under two authorities, plants eight federation defects, checks that `run`
 refuses a release the manifest does not pin, and replays the federation scenario against a
 stand-in mail server. Bachi registers, web_mail_client sends the notice after asking web_contacts
-for the address, and the reply completes the registration.
+for the address, and the reply completes the registration. The section then runs
+`CASES_CONFORMANCE.json`: each case gets a store of its own and states what it expects, and the check
+"the pair's recovery and privacy cases hold, and each open case says why (SF-01 to SF-18)" passes
+when every case holds or names its reason for staying open.
 
 The script prints one line per check, the four measures, and a summary. It exits 1 when any check
 fails. Every regenerated file must equal its committed bytes, so after a change to a ledger or a
