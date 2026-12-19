@@ -9,7 +9,9 @@
 # The script builds and tests the three machine workspaces, seals both platforms' genesis, and builds
 # web_contacts and web_mail_client (pgc-ri2-transformation/tools/build.py). Each domain builds as a
 # chain: release 0 from a copy of its dossier that holds CR_0 alone, then the dossier itself as
-# release 1 from its CR_1. The build regenerates every generated file in place, seals each proposal,
+# release 1 from its CR_1.
+# The conformance federation then seals its manifest on release 1 of both, and one registration
+# crosses the pair: web_mail_client asks web_contacts for the address under the manifest. The build regenerates every generated file in place, seals each proposal,
 # and runs the run cases. The script then runs the
 # checks the build leaves out: the change request checks, the planted build defects, the state cases
 # (SW), the scenario, and the release test. The release test builds a copy of web_contacts, applies
@@ -204,6 +206,48 @@ MR0=$TMP/mail_releases/$(ls "$TMP/mail_releases" | head -1)
 check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a build from scratch" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$M" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases" \
   --change "$M/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
+
+section "the conformance federation"
+# the pair composes under one manifest: release 1 of each, two authorities, and the two services
+# each may ask of the other. The manifest feeds run, deliver and serve an asker
+F=$C/conformance
+FM=$INTO/snapshots/federations/conformance/releases/0/manifest
+WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/1/behavior
+MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/1/binding
+check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
+  python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
+  "$F/dossier/CR_0_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
+check "the manifest seals on release 1 of both members, under two authorities, so it is a federation (SF-14)" "under 2 authorities, so it is a federation" \
+  python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
+GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
+check "construction refuses each planted federation defect (F1, F5 to F8)" "cases, 0 failed" \
+  python3 -I "$T/tests/change_cases.py" "$W/pgc-ri2-construction/target/release/construct" "$F/registry" "$INTO/snapshots" "$GEN" "$F/verification/defects/FEDERATION_DEFECTS.json"
+check "run refuses a release the manifest does not pin" "pins no member whose seal is" \
+  bash -c "$X/run $SNAP contacts.verify --caller 'member domain' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM current_email=x 2>&1; true"
+# one registration across the pair: the request, the ask for the address, the send on the stand-in
+# mail server, and the reply that completes the registration. Then serve takes both members and the manifest
+federation_probe() {
+  local d=$TMP/federation pid spid port=7994 code
+  mkdir -p "$d/data/platform/secrets"
+  cp "$INTO"/data/platform/secrets/web_contacts.secret "$d/data/platform/secrets/"
+  [ -f "$INTO/data/platform/secrets/web_mail_client.secret" ] && cp "$INTO/data/platform/secrets/web_mail_client.secret" "$d/data/platform/secrets/"
+  printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
+  "$X/stand-in" "$d/mailbox.json" --secrets "$d/data/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
+  pid=$!
+  for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
+  python3 -I "$T/evidence/run_federation_scenario.py" "$FM" "$F/verification/SCENARIO_CONFORMANCE.json" --store "$INTO/snapshots" \
+    --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" 2>&1
+  code=$?
+  kill $pid
+  [ $code -eq 0 ] || return $code
+  "$X/serve" "$WC1" "$MC1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
+  spid=$!
+  for _ in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$port/" && break; sleep 0.1; done
+  grep -q "asking under the federation manifest" "$d/serve.log" && echo "serve takes both members and asks under the manifest"
+  kill $spid
+}
+check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration" \
+  "^serve takes both members" federation_probe
 
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store

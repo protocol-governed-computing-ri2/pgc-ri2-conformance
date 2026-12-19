@@ -1,0 +1,6 @@
+system: conformance
+decisions: FEDERATION_DECISIONS_CONFORMANCE.md
+also: []
+changes:
+  - cr: 0
+    ledger: CR_0_FULL_FEDERATION_LEDGER_CONFORMANCE.md

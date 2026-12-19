@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `05bfb63df943be8d1662c5ee0bd005324381eca61f5770b1043fe5af2c2e8a3d` · baseline `cdbdd38c95f6dddf66e17951fd91f526690c2cc856a960bdd22ca464dd3c2181`
+predecessor: `05bfb63df943be8d1662c5ee0bd005324381eca61f5770b1043fe5af2c2e8a3d` · baseline `d3e386763059b27f6530db73277712e2a41c3c57cf83fd8b1e56646bdf3346d6`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
@@ -82,6 +82,14 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
     - The notice was not sent.
     - The mail server's answer does not say whether it took the notice.
     - web_contacts gave no address, so no notice went out.
+```
+
+### B-2 · authority_claim · Is the domain an authority, or a concern of one?
+`one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
+answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
+```yaml
+authority:
+  basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
 ```
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
@@ -202,6 +210,14 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     notice not sent: The notice was not sent.
     notice uncertain: The mail server's answer does not say whether it took the notice.
     no address: web_contacts gave no address, so no notice went out.
+```
+
+### B-8 · federations · Which federations may compose the domain?
+`many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
+fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
+```yaml
+- federation: conformance
+  reason: The conformance federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ### O-1 · operation · What does the domain do when asked?

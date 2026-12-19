@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `832dd51acad23ebf6dd516a178edb93a1b3d382fb1518b29da421f842b396126` · `362e3c45f4b008d2363ca7f783cf1989b300523fdaedc3b889dc7872761a7c8f`
+merges: `832dd51acad23ebf6dd516a178edb93a1b3d382fb1518b29da421f842b396126` · `cfe81370caa2ab99844bf0443f190359f6ac34518987ad373a9ea59e75b9dbbb`
 
 ## P. Problem
 
@@ -168,8 +168,8 @@ owner: the web_contacts domain owner
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
 answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
 ```yaml
-concern:
-  of: platform::PPAU_DOMAINS
+authority:
+  basis: web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -396,7 +396,8 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-[]
+- federation: conformance
+  reason: The conformance federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ## O. Operations

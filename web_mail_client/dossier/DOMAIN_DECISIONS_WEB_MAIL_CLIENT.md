@@ -1007,6 +1007,14 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
+- question: B-2
+  cr: 1
+  answer_digest: 557be5bb27f84d03ac910faf6577730d0410cc6c920023ff0698bbc1adc0d45f
+  designer_said: DN-4: confirmed in the package, from the CR CR_1:Q2.1
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
   answer_digest: 797649cc2394c9b415dbe45a44acb968dd23ea626a76101ff631e7c217b508f9
@@ -1126,6 +1134,22 @@ CR answers they trace to.
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-8
+  cr: 1
+  answer_digest: b2222c74c3a66c00fe8331597ee8d13b6c7d4ba258cc0422555f625382ead116
+  designer_said: DN-8: confirmed in the package, from the CR CR_1:Q2.2
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-8
+  cr: 1
+  answer_digest: 5e041cbea887026045e34f9e4d92a56e2ccde5cb5c9a18d256b61891f77a8008
+  designer_said: DN-8: confirmed in the package, from the CR CR_1:Q2.2
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 1

@@ -1,0 +1,48 @@
+# FEDERATION_DECISIONS_CONFORMANCE
+
+identity: `conformance::FEDERATION_DECISIONS_CONFORMANCE` · ledger `conformance::FEDERATION_LEDGER_CONFORMANCE`
+
+Each entry records one confirmed answer, or one item of a list answer, of the federation ledger.
+
+```yaml
+- question: F-1
+  cr: 0
+  answer_digest: 3d97c8fa2f63d258dcff5a8e5c7a4dae867ba9306aefac1ab62677e822285bae
+  designer_said: '"Build stage 4 in one sweep"; the slice 2 plan names the conformance federation, and web_contacts' CR_0 Q2.20 says slice 2 brings it'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built stage 4
+- question: F-2
+  cr: 0
+  answer_digest: 63443198f849b2659b5222a96b93a7758faf4668381b0fda37b6b83cb0b80e45
+  designer_said: '"Build stage 4 in one sweep"; the slice 2 plan's manifest pins both releases of the pair'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built stage 4
+- question: F-2
+  cr: 0
+  answer_digest: e98fa3e0fb06a58639e7cbd97a3dbb6a0223730d7fde8a5aad3a9471cf66e093
+  designer_said: '"Build stage 4 in one sweep"; the slice 2 plan's manifest pins both releases of the pair'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built stage 4
+- question: F-4
+  cr: 0
+  answer_digest: f8b5f539a74f745660e13821a3624a9c173c18dd566249713ee605bbc7f67c14
+  designer_said: '"Build stage 4 in one sweep"; the slice 2 plan's manifest pins the notice and address resolution contracts, and the direction each may be called in'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built stage 4
+- question: F-4
+  cr: 0
+  answer_digest: fc65d760e9131d195686637d7f37096494369ac78d96d98b724846d336e62e23
+  designer_said: '"Build stage 4 in one sweep"; the slice 2 plan's manifest pins the notice and address resolution contracts, and the direction each may be called in'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built stage 4
+```

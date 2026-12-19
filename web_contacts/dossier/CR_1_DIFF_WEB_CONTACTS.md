@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `832dd51acad23ebf6dd516a178edb93a1b3d382fb1518b29da421f842b396126` · baseline `25ff6175d3ed196b6f0e547703496095004cdd81ee5e9da98dc006097b2db1af`
+predecessor: `832dd51acad23ebf6dd516a178edb93a1b3d382fb1518b29da421f842b396126` · baseline `ac1d06d5033c31f2a5017c7acc084e8a8b5276f09a38dafadb6a2bcf1921acf1`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
@@ -116,6 +116,14 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   updates: nothing
   messages:
     - Not authorized.
+```
+
+### B-2 · authority_claim · Is the domain an authority, or a concern of one?
+`one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
+answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
+```yaml
+authority:
+  basis: web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
 ```
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
@@ -321,6 +329,14 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     address given: accepted
     refused, notice not pending: refused
     refused: refused
+```
+
+### B-8 · federations · Which federations may compose the domain?
+`many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
+fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
+```yaml
+- federation: conformance
+  reason: The conformance federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ### O-1 · operation · What does the domain do when asked?

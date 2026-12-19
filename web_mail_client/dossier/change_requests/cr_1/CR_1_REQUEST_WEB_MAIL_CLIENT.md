@@ -6,9 +6,47 @@
 
 | Domain | Change | Workflow | Answered by | Confirmed by |
 | --- | --- | --- | --- | --- |
-| `web_mail_client` | `CR_1`: the notice web_contacts asks for. The mailbox sends it to the person's address, which web_mail_client asks web_contacts for at send time and keeps nowhere | `DBWF_SEND_NOTICE` | The worker, as the owner's proxy | Owner |
+| `web_mail_client` | `CR_1`: the notice web_contacts asks for. The mailbox sends it to the person's address, which web_mail_client asks web_contacts for at send time and keeps nowhere. web_mail_client becomes an authority, and accepts the conformance federation | `DBWF_SEND_NOTICE` | The worker, as the owner's proxy | Owner |
 
 ---
+
+## Q2 · What is the domain for?
+
+`Q2.1` This amends `CR_0`'s Q2.4: web_mail_client claims authority of its own. It sends mail from
+the owner's mailbox, so its owner, not the platform's domains authority, decides every change to its
+rules.
+
+`Q2.2` The conformance federation may compose web_mail_client. Its manifest lets web_contacts ask
+web_mail_client for each notice, and lets web_mail_client ask web_contacts for the address at send
+time. No other federation may compose web_mail_client.
+
+```yaml
+DN-4:
+  kind: authority_claim
+  title: "Is the domain an authority, or a concern of one?"
+  from: [Q2.1]
+  feeds: [B-2]
+  label: decision
+  since: CR_0
+  value:
+    authority:
+      basis: "web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules."
+
+DN-8:
+  kind: federations
+  title: "Which federations may compose the domain?"
+  from: [Q2.2]
+  feeds: [B-8]
+  label: decision
+  since: CR_1
+  value:
+    - federation: conformance
+      reason: "The conformance federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time."
+```
+
+| Clarify | Question | Answered in |
+| --- | --- | --- |
+| C2.1 | Who decides web_mail_client's rules, and which federation may compose it? | Q2.1, Q2.2 |
 
 ## Q3 · Who takes part?
 
@@ -329,7 +367,7 @@ DN-7:
 - `Q9.2` The wallet notice, which a later change adds once web_wallet opens wallets.
 - `Q9.3` Sending a notice again: web_contacts' administrator retries a failed notice under its own
   settlement rules.
-- `Q9.4` The federation manifest that lets web_contacts and web_mail_client call each other: stage 4.
+- `Q9.4` The conformance federation's manifest, which its steward writes. Q2.2 accepts the federation.
 
 `Q9.5` web_contacts' address service answers `address given`, with the field `current email`;
 `refused, notice not pending`; or `refused`. web_contacts' `CR_1` states the same answers.

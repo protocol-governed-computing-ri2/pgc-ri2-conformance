@@ -3,7 +3,7 @@ envelope:
   identity: web_mail_client::DBCC_SEND_MESSAGE
   kind: capability_contract
   governance:
-    authority: platform::PPAU_DOMAINS
+    authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: domain_designer
     accepted_by: [web_mail_client_owner]

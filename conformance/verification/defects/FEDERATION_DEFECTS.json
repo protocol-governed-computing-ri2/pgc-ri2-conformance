@@ -1,0 +1,104 @@
+{
+ "proposal": "CONFORMANCE",
+ "profile": "platform::PPNP_LOCAL_UNSIGNED",
+ "proposed_by": "federation_steward",
+ "name": "conformance.0@local_unsigned.0",
+ "lists": "federation-policy",
+ "cases": [
+  {
+   "name": "the generated manifest",
+   "steps": [],
+   "expect": null
+  },
+  {
+   "name": "F1: a member names a release the store does not hold",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
+     "old": "release: web_mail_client.1@local_unsigned.0",
+     "new": "release: web_mail_client.7@local_unsigned.0"
+    }
+   ],
+   "expect": "F1: member web_mail_client: the store holds no seal named web_mail_client.7@local_unsigned.0:binding or web_mail_client.7@local_unsigned.0:behavior"
+  },
+  {
+   "name": "F5: a later manifest version seals on the genesis, not on the version before it",
+   "release": "conformance.1@local_unsigned.0",
+   "steps": [],
+   "expect": "F5: conformance.1@local_unsigned.0 seals on version 0"
+  },
+  {
+   "name": "F6 (SF-14): the manifest composes a federation its members have not accepted",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_PROFILE/FPNP_CONFORMANCE.yaml",
+     "old": "identity: conformance::FPNP_CONFORMANCE",
+     "new": "identity: other_suite::FPNP_OTHER_SUITE"
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
+     "old": "governed_by: [conformance::FPNP_CONFORMANCE]",
+     "new": "governed_by: [other_suite::FPNP_OTHER_SUITE]"
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
+     "old": "federation: conformance::FPNP_CONFORMANCE",
+     "new": "federation: other_suite::FPNP_OTHER_SUITE"
+    }
+   ],
+   "expect": "F6: member web_contacts does not accept other_suite: its sealed profile names no such federation"
+  },
+  {
+   "name": "F7: a permit names a caller that is no member",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
+     "old": "caller: web_contacts,",
+     "new": "caller: web_shop,"
+    }
+   ],
+   "expect": "F7: the manifest lets web_shop ask web_mail_client::DBSC_NOTICE, and web_shop or web_mail_client is no member"
+  },
+  {
+   "name": "F7: a permit names a service its provider does not serve",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
+     "old": "contract: web_contacts::DBSC_ADDRESS",
+     "new": "contract: web_contacts::DBSC_PHONE"
+    }
+   ],
+   "expect": "F7: the manifest lets web_mail_client ask web_contacts::DBSC_PHONE, and the seal of web_contacts holds no such service contract"
+  },
+  {
+   "name": "F8: a member asks a service the manifest does not permit",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
+     "old": "    - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}\n",
+     "new": ""
+    }
+   ],
+   "expect": "F8: web_mail_client requests or asks web_contacts::DBSC_ADDRESS, and the manifest permits no such request"
+  },
+  {
+   "name": "F8: a member requests a service the manifest does not permit",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
+     "old": "    - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}\n",
+     "new": ""
+    }
+   ],
+   "expect": "F8: web_contacts requests or asks web_mail_client::DBSC_NOTICE, and the manifest permits no such request"
+  }
+ ]
+}

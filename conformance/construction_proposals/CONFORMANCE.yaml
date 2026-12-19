@@ -1,0 +1,11 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: CONFORMANCE
+name: conformance.0@local_unsigned.0
+baseline: fa9b0f8a647d8ff47a8148724aa04a087cbd13d4dfe64854d7081fe004a32537
+proposed_by: federation_steward
+closure:
+  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  policy:
+candidates:
+  - {identity: conformance::FPMF_CONFORMANCE, file: ../registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml, sha256: 1ebfa42c78351a3c6a92d06d5817754dceb2ddc1bfb26420a5f5821cef1b0c3e}
+  - {identity: conformance::FPNP_CONFORMANCE, file: ../registry/federation-policy/FEDERATION_PROFILE/FPNP_CONFORMANCE.yaml, sha256: 55bafec68ac9ad35977edd854c3d4fe62594537b4056f12077406c5da2c59305}

@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `05bfb63df943be8d1662c5ee0bd005324381eca61f5770b1043fe5af2c2e8a3d` · `6ccdeca05c064c87aaa75c883aa9d551a84673680f03969597bfb10f84e52859`
+merges: `05bfb63df943be8d1662c5ee0bd005324381eca61f5770b1043fe5af2c2e8a3d` · `6112dbb6cfa98fc73110e5bd00abdef2f2ccad81e9a162eb9e1323f0021ba78c`
 
 ## P. Problem
 
@@ -130,8 +130,8 @@ owner: the web_mail_client owner
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
 answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
 ```yaml
-concern:
-  of: platform::PPAU_DOMAINS
+authority:
+  basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -272,7 +272,8 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-[]
+- federation: conformance
+  reason: The conformance federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ## O. Operations

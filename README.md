@@ -11,6 +11,8 @@ planted defect must be refused.
 | `conform.sh` | The regression: builds RI-2 from what people write, and runs every case | People |
 | `cast/` | `CAST.json`: the six people that every case and scenario draws on | People |
 | `web_contacts/` | The contacts domain: the single source of people for every other member | Its owner, through a worker |
+| `web_mail_client/` | The mail client domain: reads the inbox and sends the notice | Its owner, through a worker |
+| `conformance/` | The federation of the two domains: its dossier (manifest, ledger and decisions), the scenario `SCENARIO_CONFORMANCE.json` and the planted defects `FEDERATION_DEFECTS.json` | The federation steward, through a worker |
 
 Each domain folder has the five folders that every RI-2 domain has:
 
@@ -34,6 +36,13 @@ bash pgc-ri2-conformance/conform.sh --clean   # build snapshots/, evidence/ and 
 The suite also drives the web interface as people do: a person signs in, registers through the
 form, and only the administrator reads the contacts database. To use the system yourself, see the
 runbook, section 4.
+
+The script runs the machines, the readers, the platforms, each domain, the web interface, the release
+test and the measures. Its section "the conformance federation" then checks the federation ledger,
+seals the manifest under two authorities, plants eight federation defects, checks that `run`
+refuses a release the manifest does not pin, and replays the federation scenario against a
+stand-in mail server. Bachi registers, web_mail_client sends the notice after asking web_contacts
+for the address, and the reply completes the registration.
 
 The script prints one line per check, the four measures, and a summary. It exits 1 when any check
 fails. Every regenerated file must equal its committed bytes, so after a change to a ledger or a

@@ -6,9 +6,47 @@
 
 | Domain | Change | Workflow | Answered by | Confirmed by |
 | --- | --- | --- | --- | --- |
-| `web_contacts` | `CR_1`: registration waits for its notice. web_mail_client sends it, under web_contacts' reference for the person, and asks web_contacts for the address at send time | `DBWF_COMPLETE_REGISTRATION`, `DBWF_FAIL_NOTICE`, `DBWF_MARK_NOTICE_UNCERTAIN`, `DBWF_RETRY_NOTICE`, `DBWF_CONFIRM_NON_DELIVERY`, `DBWF_GIVE_ADDRESS` | The worker, as the owner's proxy | Owner |
+| `web_contacts` | `CR_1`: registration waits for its notice. web_mail_client sends it, under web_contacts' reference for the person, and asks web_contacts for the address at send time. web_contacts becomes an authority, and accepts the conformance federation | `DBWF_COMPLETE_REGISTRATION`, `DBWF_FAIL_NOTICE`, `DBWF_MARK_NOTICE_UNCERTAIN`, `DBWF_RETRY_NOTICE`, `DBWF_CONFIRM_NON_DELIVERY`, `DBWF_GIVE_ADDRESS` | The worker, as the owner's proxy | Owner |
 
 ---
+
+## Q2 · What is the domain for?
+
+`Q2.1` This amends `CR_0`'s Q2.20: web_contacts claims authority of its own. It holds people's names
+and email addresses, so its owner, not the platform's domains authority, decides every change to its
+rules.
+
+`Q2.2` The conformance federation may compose web_contacts. Its manifest lets web_contacts ask
+web_mail_client for each notice, and lets web_mail_client ask web_contacts for the address at send
+time. No other federation may compose web_contacts.
+
+```yaml
+DN-4:
+  kind: authority_claim
+  title: "Is the domain an authority, or a concern of one?"
+  from: [Q2.1]
+  feeds: [B-2]
+  label: decision
+  since: CR_0
+  value:
+    authority:
+      basis: "web_contacts holds people's names and email addresses, so its owner decides every change to its rules."
+
+DN-6:
+  kind: federations
+  title: "Which federations may compose the domain?"
+  from: [Q2.2]
+  feeds: [B-8]
+  label: decision
+  since: CR_0
+  value:
+    - federation: conformance
+      reason: "The conformance federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time."
+```
+
+| Clarify | Question | Answered in |
+| --- | --- | --- |
+| C2.1 | Who decides web_contacts' rules, and which federation may compose it? | Q2.1, Q2.2 |
 
 ## Q3 · Who takes part?
 
@@ -919,7 +957,7 @@ DN-13:
 
 - `Q9.2` KYC, its stages and the wallet enrollment: `CR_2`.
 - `Q9.3` Login and its link: a later slice. This amends `CR_0`'s Q4.17 and Q7.5.
-- `Q9.4` The federation manifest that lets web_contacts and web_mail_client call each other: stage 4.
+- `Q9.4` The conformance federation's manifest, which its steward writes. Q2.2 accepts the federation.
 - `Q9.5` Forgetting a person whose notice waits, failed or is uncertain. An operation's change
   leaves one stage, so forget leaves only registered. The platform must let one change leave several
   stages first, before stage 5's case SF-17.

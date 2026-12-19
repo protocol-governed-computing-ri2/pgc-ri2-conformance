@@ -1,15 +1,17 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
 name: web_contacts.1@local_unsigned.0
-baseline: 25ff6175d3ed196b6f0e547703496095004cdd81ee5e9da98dc006097b2db1af
+baseline: ac1d06d5033c31f2a5017c7acc084e8a8b5276f09a38dafadb6a2bcf1921acf1
 proposed_by: domain_designer
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: f81d6ebc3acbd8a1d00156e02652f78fdddf4c214ed3ce16e9239c46c8f47ed9}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: e369c4c1e1f5ee1e82e34e348d3bc161ee6c1cd71045783b26f3f971d534500e}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 2cda350bf5fcb796238b9c70476c2a316251b877ea23fa62bea4d0bf9fe64d8b}
+  - {identity: web_contacts::DPAU_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_CONTACTS.yaml, sha256: ced4238c06e4cdea318972cd1551d468ffcff7c75d80d7cf164482095c966f34}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 82133e7bc6024df3ffe20160d27ba654709286d6b0ee634dea55bb47729311ee}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: aaa01007e9e9a7292b0c0347890bae73caaf82a6ea9887d6ae9f582ec171eac1}
+  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: d935ec65da9daa79df4dc1663c50bfe716d093f02fc8a2397f557afb91ec3a4f}
+  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: 24f202bff35db18f69b05e694a24cf3266331235276953bcbfb12328ae7e0cac}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_MEMBER_DOMAIN

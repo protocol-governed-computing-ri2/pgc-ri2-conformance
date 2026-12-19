@@ -1007,6 +1007,14 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
+- question: B-2
+  cr: 1
+  answer_digest: ffa711648b4027e3d8e68b6b2e6cdda31c225ad10184b113b9830a8da352f819
+  designer_said: DN-4: confirmed in the package, from the CR CR_1:Q2.1
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
   answer_digest: 29eef5bbc82a0f18b0ec16fe5405c8c664d68f6e20807e1cb5746bdd8d1325d6
@@ -1251,6 +1259,22 @@ CR answers they trace to.
   cr: 1
   answer_digest: 6f3e5d0b25fd73a7b39c09073c1cbf512d121a627060e44790755b2838f0219f
   designer_said: WF-1 (decision), WF-2 (decision), WF-3 (decision), WF-4 (decision), WF-5 (decision), WF-6 (decision), WF-7 (decision), WF-8 (decision), WF-9 (decision), WF-10 (decision), WF-11 (decision), WF-12 (decision): confirmed in the package, from the CR CR_1:Q4.1, CR_1:Q9.7; CR_1:Q4.10; CR_1:Q4.2, CR_1:Q4.12, CR_1:Q8.6, CR_1:Q8.12, CR_1:Q8.20; CR_1:Q4.3, CR_1:Q4.8, CR_1:Q4.12, CR_1:Q8.1, CR_1:Q8.7, CR_1:Q8.15; CR_1:Q4.4, CR_1:Q4.8, CR_1:Q4.12, CR_1:Q4.13, CR_1:Q8.2, CR_1:Q8.8, CR_1:Q8.16; CR_1:Q4.5, CR_1:Q4.8, CR_1:Q4.12, CR_1:Q8.3, CR_1:Q8.9, CR_1:Q8.17; CR_1:Q4.6, CR_1:Q4.12, CR_1:Q8.4, CR_1:Q8.10, CR_1:Q8.18; CR_1:Q4.7, CR_1:Q4.12, CR_1:Q8.5, CR_1:Q8.11, CR_1:Q8.19; Q2.17, Q3.3, Q4.23, Q4.24, Q8.6, Q8.12, Q8.21; Q4.18, Q4.19, Q4.24, Q8.2, Q8.8, Q8.17; Q4.18, Q4.21, Q4.24, Q5.1, Q8.4, Q8.10, Q8.19; Q4.18, Q4.22, Q4.24, Q6.16, Q8.5, Q8.11, Q8.20
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-8
+  cr: 1
+  answer_digest: b2222c74c3a66c00fe8331597ee8d13b6c7d4ba258cc0422555f625382ead116
+  designer_said: DN-6: confirmed in the package, from the CR CR_1:Q2.2
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-8
+  cr: 1
+  answer_digest: 5e041cbea887026045e34f9e4d92a56e2ccde5cb5c9a18d256b61891f77a8008
+  designer_said: DN-6: confirmed in the package, from the CR CR_1:Q2.2
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried

@@ -1,15 +1,16 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_POLICY
 name: web_mail_client.1@local_unsigned.0
-baseline: cdbdd38c95f6dddf66e17951fd91f526690c2cc856a960bdd22ca464dd3c2181
+baseline: d3e386763059b27f6530db73277712e2a41c3c57cf83fd8b1e56646bdf3346d6
 proposed_by: domain_designer
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: 0575e1b1d0c4e52205bf5c457d007e319ffb4e596123bc385ebda0aa605f42d4}
-  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: ccb9b0723927832538d0be80a47e2761bf4bfecaf9cd3a4811d2def1c74c7576}
-  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 92a777e5e7df1b7b0702d0dc14ea08a339daf007204d343b754bfa1dec357add}
+  - {identity: web_mail_client::DPAU_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_MAIL_CLIENT.yaml, sha256: c40817322d85b6709158b07f6712d2d21119025c848421f53b1b6789f8f3f3d6}
+  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: bebf9ce605164350c788fa65d4f9926ab7fa51ed8bdcdf25b0458a593b738291}
+  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: 721996a84b4691864a9e3fb7b90ded3e714e125b32ce2c1b526b341849e83fc3}
+  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: e14078d6b8ec1ee14f564aa309f02da197b1883c3d587dc04735bf34d8904994}
 removes:
   - web_mail_client::DBAC_MAILBOX_OWNER
   - web_mail_client::DBCC_CHECK_LIST_INBOX
