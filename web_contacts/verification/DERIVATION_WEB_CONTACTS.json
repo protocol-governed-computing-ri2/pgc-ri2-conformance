@@ -1233,7 +1233,7 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "e36c2a47dbaafe1af05f6ae295a8a673e1f34645eba9f3817c022f29de06934b",
+   "sha256": "6f0c8dc52619f342eab2d81a744e2032066cba18163a7b7e22b7c9bfab9641e8",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -1271,7 +1271,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "12fcb65efdacaf7a542e6e762917a66d6f97e92811f4320f5c3a32b77898bb2b",
+   "answer_sha256": "dab92269cae68c0ae0078671485dff25900e6c2698505f80af67a63e3fb066ee",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1332,7 +1332,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "5bdf1b958f1f4603328055abc019baf5874145ebf004de8490f89893d567fb9c",
+   "answer_sha256": "1185bc709294912fdd2f757d80f866205c87bbfd82e24dbb050a59159931251d",
    "inputs": {
     "identity": "platform::PPKC_WORKFLOW"
    },
@@ -1363,7 +1363,7 @@
  "ledger": {
   "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "27f243503dd4f48016a90a943784c431200e016c2e60db3f7f9831c62486f3e1"
+  "sha256": "dd64695bf8023de003fce04f391ae167768bf3cc76f227902c91eb26a103c732"
  },
  "measures": {
   "declaration": {
@@ -1394,13 +1394,13 @@
   {
    "cases_held": 43,
    "counts": true,
-   "record": "14c061196fdb2f958bd6b45f82ef03235c24da61e4f09c580eb613a0c7bbcf9e",
-   "snapshot": "c60e2d67deec797620fc7424576e851be6f124ac924820add3b42e3c54190c3b",
+   "record": "7851f78e4a63ae4973a024ec8c4c44bcfdb5c4cfeefe75cc9752191c309bdb50",
+   "snapshot": "d12a3d08d9c2e2593d641a977d68790cd25183b68e3dac3bbf3aca348e442ee7",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "921a4960f152a5922bf1798f0b6df7718002c6f44c46f899e1a8cf882c453e36"
+  "sha256": "740ff653330e79d51300c2ecffdb5607918ffc68ada8d1924b144abbb4ea4d11"
  }
 }

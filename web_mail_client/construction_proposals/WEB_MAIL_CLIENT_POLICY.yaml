@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_POLICY
 name: web_mail_client.1@local_unsigned.0
-baseline: b000d146819a2ba3e40713414395a39dd958c3caaa80bc74623edb8401ba83b2
+baseline: a433afb89f8d2960b32093c1be76681e7a75eadc5ead1b08125746cbd6a00994
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED

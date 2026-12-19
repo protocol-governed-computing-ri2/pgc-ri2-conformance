@@ -34,7 +34,6 @@
   },
   {
    "name": "SF-03: the receiver stops after it sends and before it replies; on restart it replays the success",
-   "open": "the platform's mail door is a component that writes its own intent and receipt, so a run that restarts after a send has no receipt to replay, and sends again",
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered"},
     {"deliver": "web_mail_client", "stop": "after_effect@web_mail_client.send_notice"},
@@ -59,6 +58,14 @@
    "steps": [
     {"run": "web_mail_client.send_notice", "domain": "web_mail_client", "caller": "web_shop", "request": {"reference": "anything"}, "expect": "refused"},
     {"check": {"sends": 0}}
+   ]
+  },
+  {
+   "name": "SF-06: the notice goes out, and the mail door's log keeps no address, name or text",
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "sends": 1, "log_holds_no": ["fakepeachy@gmail.com", "Bachi"]}}
    ]
   },
   {
@@ -118,6 +125,15 @@
     {"run": "contacts.verify", "domain": "web_contacts", "caller": "member domain", "request": {"current_email": "fakepeachy@gmail.com"}, "expect": "person_verified", "gives": {"registered": false}},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
     {"run": "contacts.verify", "domain": "web_contacts", "caller": "member domain", "request": {"current_email": "fakepeachy@gmail.com"}, "expect": "person_verified", "gives": {"registered": true}}
+   ]
+  },
+  {
+   "name": "SF-19: the sender stops after its commit; on restart the platform restores one execution record for the run, with one request and no repeated effect",
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "stop": "after_commit"},
+    {"check": {"restored": {"domain": "web_contacts", "count": 0}, "requests": {"domain": "web_contacts", "count": 1}}},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "sends": 1, "restored": {"domain": "web_contacts", "count": 1}, "requests": {"domain": "web_contacts", "count": 1}}}
    ]
   }
  ]

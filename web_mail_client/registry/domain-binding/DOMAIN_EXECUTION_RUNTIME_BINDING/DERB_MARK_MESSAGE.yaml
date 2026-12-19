@@ -12,11 +12,11 @@ declaration:
   component:
     digest: 30035848f7bfbf979d5f5f0c0a8c11f6cfdd5cd71971fa3cb75aa252f07c45f5
   check:
-    record: 9eec043df887dc7a95a74228ce0500c9e56103cf0af97c30ba3166f9bdb5f2ca
+    record: f5a450aaa0c6176000c995b4125b4d01c3a83a44c395f329389edfb3ecf2a867
   place: mailbox
-  base: 31645
+  base: 54180
   per_record: 0
-  per_byte: 46
+  per_byte: 19
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
