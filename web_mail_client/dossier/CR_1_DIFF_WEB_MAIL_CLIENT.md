@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `05bfb63df943be8d1662c5ee0bd005324381eca61f5770b1043fe5af2c2e8a3d` · baseline `d3e386763059b27f6530db73277712e2a41c3c57cf83fd8b1e56646bdf3346d6`
+predecessor: `05bfb63df943be8d1662c5ee0bd005324381eca61f5770b1043fe5af2c2e8a3d` · baseline `56b61e4d0d9862bbdc83dbccd5cfd171252129e41242fe58eb552740dc009c0b`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)

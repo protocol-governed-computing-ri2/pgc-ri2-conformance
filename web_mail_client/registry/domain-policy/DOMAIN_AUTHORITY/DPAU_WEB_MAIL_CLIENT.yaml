@@ -5,8 +5,8 @@ envelope:
   governance:
     authority: platform::PPAU_DOMAINS
     governed_by: [platform::PPNP_LOCAL_UNSIGNED]
-    proposed_by: domain_designer
-    accepted_by: [web_mail_client_owner]
+    proposed_by: forward_deployed_business_architect
+    accepted_by: [web_mail_client_domain_owner]
 declaration:
   who: web_mail_client
   constituted_by: platform::PPAU_DOMAINS

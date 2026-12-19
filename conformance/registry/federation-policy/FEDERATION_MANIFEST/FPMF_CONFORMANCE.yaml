@@ -12,10 +12,10 @@ declaration:
   members:
     - domain: web_contacts
       release: web_contacts.1@local_unsigned.0
-      seal: ea32f8e909af9236e39691738c458abe7cee69383228402034077b53d0d3f5a1
+      seal: 8992ec0d10cd5799c7043269c3e287fa6d43aced9a2786853d5bab8abb717e66
     - domain: web_mail_client
       release: web_mail_client.1@local_unsigned.0
-      seal: 90c98d4ffb0d14fa66dae3b1c27b2d810a66c58e02b3d7f47a8ccd1ff61d3296
+      seal: 281189705cdbf5386e63d3542144169e046965a07eb3c1c3dcd4e6f8e47ccb65
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}

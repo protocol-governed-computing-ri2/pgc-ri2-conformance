@@ -5,14 +5,14 @@ envelope:
   governance:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
-    proposed_by: domain_designer
-    accepted_by: [web_mail_client_owner]
+    proposed_by: forward_deployed_business_architect
+    accepted_by: [web_mail_client_domain_owner]
 declaration:
   capability: web_mail_client::DBCS_SEND_MESSAGE
   component:
     digest: 206ed56fd2987c7d33aac69e4207e95ffc5f12a5d514f938cc87413933d6507f
   check:
-    record: 4c7801186284aea3c15221d0a69b40d7c1da5d9d961e0dacc203aa2b84ae4928
+    record: 166f8eabd0be46e653738ba79adcac625c3d14a203149fd5f3b6118dae095989
   place: mailbox
   base: 33410
   per_record: 0

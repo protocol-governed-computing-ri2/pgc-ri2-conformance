@@ -1,17 +1,17 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
 name: web_contacts.1@local_unsigned.0
-baseline: ac1d06d5033c31f2a5017c7acc084e8a8b5276f09a38dafadb6a2bcf1921acf1
-proposed_by: domain_designer
+baseline: 2351d5efb9d6c7d0794b40a67044a8ad1c5636047bb40a0b442873677ca1764e
+proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPAU_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_CONTACTS.yaml, sha256: ced4238c06e4cdea318972cd1551d468ffcff7c75d80d7cf164482095c966f34}
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 82133e7bc6024df3ffe20160d27ba654709286d6b0ee634dea55bb47729311ee}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: aaa01007e9e9a7292b0c0347890bae73caaf82a6ea9887d6ae9f582ec171eac1}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: d935ec65da9daa79df4dc1663c50bfe716d093f02fc8a2397f557afb91ec3a4f}
-  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: 24f202bff35db18f69b05e694a24cf3266331235276953bcbfb12328ae7e0cac}
+  - {identity: web_contacts::DPAU_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_CONTACTS.yaml, sha256: d11c486729234cda4980d5f65f61169ae2267ba0ca27190c128c2bb1301773df}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 805eb33681564f64cdefe0356ba1c4084e65c016a8099581559402a7253be454}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 553403a9d20e97542ada7386e4d16ad40b6fcd0b863a636a3807e9410d3b6982}
+  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 7dd04528ab4d1b5bb842337c385aa7dcedd597cb6b6a17042e830a21ca1624fb}
+  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: a818e3529697b654567f950d81a10001764433b29bad46b6ce9b6c661a21ac5d}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_MEMBER_DOMAIN
