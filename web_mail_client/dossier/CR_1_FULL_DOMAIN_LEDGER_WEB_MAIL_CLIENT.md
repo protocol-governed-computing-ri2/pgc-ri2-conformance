@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `05bfb63df943be8d1662c5ee0bd005324381eca61f5770b1043fe5af2c2e8a3d` · `9ea4eb1baa5c5495609bd8aae1b4b5c1062a7e93f0e9b2a0d3d723bfcdf7b31f`
+merges: `05bfb63df943be8d1662c5ee0bd005324381eca61f5770b1043fe5af2c2e8a3d` · `08867a0129adabf8fc08d82d4f155981a9e63c3a3d06f298e67c42ffcdf001ae`
 
 ## P. Problem
 

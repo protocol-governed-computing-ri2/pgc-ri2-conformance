@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `832dd51acad23ebf6dd516a178edb93a1b3d382fb1518b29da421f842b396126` · baseline `2351d5efb9d6c7d0794b40a67044a8ad1c5636047bb40a0b442873677ca1764e`
+predecessor: `832dd51acad23ebf6dd516a178edb93a1b3d382fb1518b29da421f842b396126` · baseline `20d292bcb62fdb6901df47b130d761a763d1599c2d8ff53f78fc1ee81edc598f`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
