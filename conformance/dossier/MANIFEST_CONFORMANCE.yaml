@@ -10,3 +10,6 @@ changes:
   - cr: 2
     diff: CR_2_DIFF_CONFORMANCE.md
     ledger: CR_2_FULL_FEDERATION_LEDGER_CONFORMANCE.md
+  - cr: 3
+    diff: CR_3_DIFF_CONFORMANCE.md
+    ledger: CR_3_FULL_FEDERATION_LEDGER_CONFORMANCE.md

@@ -7,18 +7,19 @@
 #   add --verbose to either                       print a line for every check, not one for each section
 #   add --serial to either                        run the streams one after another, to read a failure in order
 #
-# After the platforms, the script runs its sections in streams. web_contacts and web_mail_client build
-# at once. Then the conformance federation, the web interface and the release test run at once. Each
+# After the platforms, the script runs its sections in streams. web_contacts, web_mail_client and
+# web_wallet build at once. Then the conformance federation, the web interface and the release test run at once. Each
 # stream keeps its own counts, log and check outputs, and the script prints each stream's lines whole,
 # in a fixed order. Seals that run at once share the store: construction binds each name under the
 # store's lock, and build.py builds the platform under its own lock.
 #
 # The script builds and tests the three machine workspaces, seals both platforms' genesis, and builds
-# web_contacts and web_mail_client (pgc-ri2-transformation/tools/build.py). Each domain builds as a
-# chain: release 0 from a copy of its dossier that holds CR_0 alone, then the dossier itself as
-# release 1 from its CR_1.
-# The conformance federation then seals its manifest on release 1 of both, and one registration
-# crosses the pair: web_mail_client asks web_contacts for the address under the manifest. The build regenerates every generated file in place, seals each proposal,
+# web_contacts, web_mail_client and web_wallet (pgc-ri2-transformation/tools/build.py). Each domain
+# builds as a chain: release 0 from a copy of its dossier that holds CR_0 alone, each next release
+# from a copy that holds one CR more, and the dossier itself as its last release.
+# The conformance federation then seals each manifest version, the last on web_contacts' release 3,
+# web_mail_client's release 2 and web_wallet's release 0, and one registration crosses the pair:
+# web_mail_client asks web_contacts for the address under the manifest. The build regenerates every generated file in place, seals each proposal,
 # and runs the run cases. The script then runs the
 # checks the build leaves out: the change request checks, the planted build defects, the state cases
 # (SW), the scenario, and the release test. The release test builds a copy of web_contacts, applies
@@ -209,12 +210,15 @@ section "web_contacts"
 CR=$D/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md
 CR1=$D/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
 CR2=$D/dossier/change_requests/cr_2/CR_2_REQUEST_WEB_CONTACTS.md
+CR3=$D/dossier/change_requests/cr_3/CR_3_REQUEST_WEB_CONTACTS.md
 check "CR_0's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR" --check
 check "CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR" "$W" "$TMP/carry"
 check "CR_1's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1" --check
 check "CR_1 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR1" "$W" "$TMP/carry1"
 check "CR_2's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR2" --check
 check "CR_2 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR2" "$W" "$TMP/carry2"
+check "CR_3's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR3" --check
+check "CR_3 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR3" "$W" "$TMP/carry3"
 cr0_copy "$TMP/release0" web_contacts
 C0=$TMP/release0/web_contacts
 check "CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
@@ -230,9 +234,17 @@ check "release 1 builds on release 0 from CR_1: its run cases pass, and a build 
   python3 -I "$T/build.py" domain "$C1" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
   --change "$C1/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$R0C"
 R1C=$(new_release "$TMP/releases" "$(basename "$R0C")")
+cr_copy "$TMP/release2" web_contacts 2
+C2=$TMP/release2/web_contacts
+check "CR_2 projects in a copy of the dossier that holds CR_0 to CR_2" "change request 2" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$C2/dossier/change_requests/cr_2/CR_2_REQUEST_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
 check "release 2 builds on release 1 from CR_2, which forgets a person at every stage, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$C2" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
+  --change "$C2/dossier/CR_2_DIFF_WEB_CONTACTS.md" --predecessor "$R1C"
+R2C=$(new_release "$TMP/releases" "$(basename "$R0C") $(basename "$R1C")")
+check "release 3 builds on release 2 from CR_3, which accepts KYC and asks web_wallet to enroll the person, the same as a build from scratch" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
-  --change "$D/dossier/CR_2_DIFF_WEB_CONTACTS.md" --predecessor "$R1C"
+  --change "$D/dossier/CR_3_DIFF_WEB_CONTACTS.md" --predecessor "$R2C"
 check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $C0 $PL $W $C0/verification/defects/BUILD_DEFECTS.json"
 check "the build refuses a ledger the signed CR no longer projects" "differs from what change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md projects" \
@@ -292,19 +304,30 @@ check "web_mail_client's release 2 builds on release 1 from CR_2, the notice's n
 
 }
 
+stream_wallet() {
+section "web_wallet"
+WW=$C/web_wallet
+CRW=$WW/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_WALLET.md
+check "web_wallet's CR_0 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CRW" --check
+check "web_wallet's CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CRW" "$W" "$TMP/carry_wallet"
+check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BTC and one USD wallet, and its run cases pass" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$WW" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
+
+}
+
 stream_federation() {
 section "the conformance federation"
 # the pair composes under one manifest: release 1 of each, two authorities, and the two services
 # each may ask of the other. The manifest feeds run, deliver and serve an asker
 F=$C/conformance
-FM=$INTO/snapshots/federations/conformance/releases/2/manifest
+FM=$INTO/snapshots/federations/conformance/releases/3/manifest
 FM1=$INTO/snapshots/federations/conformance/releases/1/manifest
-WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/2/behavior
+WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/3/behavior
 MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/2/binding
 check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
   python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
-  "$F/dossier/CR_2_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
-check "manifest version 0 seals on release 1 of both members, version 1 on it with web_contacts' release 2, and version 2 on that with web_mail_client's release 2, under two authorities, so it is a federation (SF-14)" "under 2 authorities, so it is a federation" \
+  "$F/dossier/CR_3_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
+check "manifest version 0 seals on release 1 of both members, version 1 with web_contacts' release 2, version 2 with web_mail_client's release 2, and version 3 with web_contacts' release 3 and web_wallet's release 0, under three authorities, so it is a federation (SF-14)" "under 3 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
 check "construction refuses each planted federation defect (F1, F5 to F8)" "cases, 0 failed" \
@@ -318,6 +341,7 @@ federation_probe() {
   mkdir -p "$d/data/platform/secrets"
   cp "$INTO"/data/platform/secrets/web_contacts.secret "$d/data/platform/secrets/"
   [ -f "$INTO/data/platform/secrets/web_mail_client.secret" ] && cp "$INTO/data/platform/secrets/web_mail_client.secret" "$d/data/platform/secrets/"
+  [ -f "$INTO/data/platform/secrets/web_wallet.secret" ] && cp "$INTO/data/platform/secrets/web_wallet.secret" "$d/data/platform/secrets/"
   printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
   "$X/stand-in" "$d/mailbox.json" --secrets "$d/data/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
   pid=$!
@@ -341,8 +365,9 @@ federation_probe() {
 check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
   "^serve takes both members" federation_probe
 # the recovery and privacy cases, each on a store of its own; SF-10 starts from release 0's scenario store
-# SF-08 and SF-09 start on manifest version 1 and upgrade web_mail_client to its release 2
-check "the pair's recovery and privacy cases hold, and each open case says why (SF-01 to SF-19)" "cases, 0 failed" \
+# SF-08 and SF-09 start on manifest version 1 and upgrade to the head manifest. SF-20 accepts KYC, and
+# web_wallet enrolls the person and opens their three wallets
+check "the members' recovery, privacy and enrollment cases hold, and each open case says why (SF-01 to SF-20)" "cases, 0 failed" \
   python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_CONFORMANCE.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
   --secrets "$INTO/data/platform/secrets" --seed "$INTO/data" --earlier "$FM1"
@@ -455,7 +480,8 @@ check "release 2 serves the store" "person_verified" "$X/run" "$R2S" "${VERIFY[@
 section_end
 spawn contacts stream_contacts
 spawn mail stream_mail
-join_streams contacts mail
+spawn wallet stream_wallet
+join_streams contacts mail wallet
 spawn federation stream_federation
 spawn web stream_web
 spawn release stream_release

@@ -5,7 +5,7 @@
 
 | Domain | Change | Workflow | Answered by | Confirmed by |
 | --- | --- | --- | --- | --- |
-| `web_wallet` | `CR_0`: the domain, its identity and wallet subdomains, enrollment, forget, and the wallets a user holds | `DBWF_ENROLL_USER`, `DBWF_FORGET_USER`, `DBWF_OPEN_WALLET`, `DBWF_LIST_WALLETS` | The worker, as the owner's proxy | Owner |
+| `web_wallet` | `CR_0`: the domain, its identity and wallet subdomains, enrollment, and the three wallets a user holds: ETH, BTC and USD | `DBWF_ENROLL_USER`, `DBWF_OPEN_WALLET`, `DBWF_OPEN_ETH_WALLET`, `DBWF_OPEN_BTC_WALLET`, `DBWF_OPEN_USD_WALLET`, `DBWF_LIST_WALLETS` | The worker, as the owner's proxy | Owner |
 
 ---
 
@@ -48,21 +48,26 @@ DN-3:
    email address and no KYC evidence.
 4. `Q2.5` The identity subdomain gives each wallet user one User_ID. The User_ID is opaque and
    never changes, and the service works it out from no personal detail.
-5. `Q2.6` The identity subdomain alone keeps the link between a User_ID and web_contacts' reference
-   for the person. web_contacts and the wallet subdomain never copy it.
-6. `Q2.7` One User_ID may hold several wallets, each with its own wallet address.
+5. `Q2.6` The identity subdomain alone keeps web_contacts' reference for the person, on the user.
+   The wallet subdomain never reads it, and web_contacts never learns the User_ID.
+6. `Q2.7` One User_ID holds several wallets, each with its own wallet address and kind: ETH for
+   ether, BTC for bitcoin, or USD for US dollars. Enrollment opens one of each kind.
 7. `Q2.8` An identifier grants no authority. Each call still needs its own authorization.
-8. `Q2.9` web_wallet pseudonymizes a wallet user, and the link keeps them identifiable. A User_ID is
-   therefore personal data, and forget applies to it.
+8. `Q2.9` web_wallet pseudonymizes a wallet user. web_contacts can tell which contact a reference
+   names until it forgets the contact, so a User_ID is personal data until then.
 
 `Q2.10` **In short.** When KYC accepts a person who asked for a wallet, web_contacts asks web_wallet
 to enroll them, under web_contacts' own reference for the person. The identity subdomain gives the
-person a User_ID, and the wallet subdomain opens their first wallet under it. When the person is
-forgotten, web_contacts asks web_wallet to forget them, and the identity subdomain deletes the
-link. The wallet stays, pointing to nobody.
+person a User_ID, and the wallet subdomain opens their three wallets under it. When web_contacts
+forgets the person, it deletes the contact, and nobody can work out the reference again. The user
+and its wallets stay, tied to nobody.
 
-`Q2.11` In CR_0 the platform's domain authority governs web_wallet, as it governs web_contacts.
-web_wallet reads no other domain, and no federation includes it yet.
+`Q2.11` web_wallet claims authority of its own. It keeps people's financial identities, so its
+owner, not the platform's domains authority, decides every change to its rules. web_wallet reads no
+other domain.
+
+`Q2.12` The conformance federation may compose web_wallet. Its manifest lets web_contacts ask web_wallet to
+enroll a person. No other federation may compose web_wallet.
 
 ```yaml
 DN-2:
@@ -78,22 +83,24 @@ DN-2:
       accepted. It knows each person by a User_ID, and never by who they are. When KYC accepts a
       person who asked for a wallet, web_contacts asks web_wallet to enroll them, under
       web_contacts' own reference for the person. The identity subdomain gives the person a
-      User_ID, opaque and never changing, and alone keeps the link between the User_ID and that
-      reference. The wallet subdomain opens the person's first wallet under the User_ID, and may
-      open more. When the person is forgotten, the identity subdomain deletes the link, and the
-      wallet points to nobody.
+      User_ID, opaque and never changing, and alone keeps that reference on the user. The wallet
+      subdomain opens three wallets under the User_ID, one each for ETH, BTC and USD, and the
+      wallet operator may open more. When web_contacts forgets the person, it deletes the contact,
+      and nobody can work out the reference again.
     leaves_out:
       - Personal profiles, KYC and its evidence, which web_contacts keeps.
       - A person's own view of their wallets, which waits for login.
-      - Telling web_contacts that a wallet opened, which waits on the platform (Q9.9).
+      - Telling web_contacts that the wallets opened, and the wallet notice, which a later change adds.
       - A wallet address worked out from a key, balances and transactions.
+      - Paying web_shop from a wallet.
+      - A forget inside web_wallet, which waits for a state step that finds a record by a unique field.
     clarified:
       - {asked: "May the worker add a one-paragraph summary of the requirements?", answered_in: [Q2.10]}
-      - {asked: "Who calls web_wallet, and who must never reach the link?", answered_in: [Q3.1, Q3.2, Q3.3, Q3.4]}
-      - {asked: "How does enrollment start and end, and what does web_contacts hear back?", answered_in: [Q4.1, Q4.2, Q4.3, Q4.4, Q4.5, Q4.6]}
-      - {asked: "When are two enrollments the same, and what of the same request twice?", answered_in: [Q5.1, Q5.2, Q5.3]}
+      - {asked: "Who calls web_wallet, and who must never reach a reference?", answered_in: [Q3.1, Q3.2, Q3.3, Q3.4]}
+      - {asked: "How does enrollment start, what does forget leave, and what does web_contacts hear back?", answered_in: [Q4.1, Q4.2, Q4.3, Q4.4, Q4.5, Q4.6]}
+      - {asked: "When are two users the same, and what of the same request twice?", answered_in: [Q5.1, Q5.2, Q5.3]}
       - {asked: "Which subdomain keeps which record, and what stays private?", answered_in: [Q6.1, Q6.2, Q6.3, Q6.4, Q6.5, Q6.6, Q6.7, Q6.8]}
-      - {asked: "Which choices wait on the owner or the platform?", answered_in: [Q9.8, Q9.9, Q9.10, Q9.11, Q9.12]}
+      - {asked: "Which choices did this change settle, and which wait?", answered_in: [Q9.7, Q9.8, Q9.9, Q9.10, Q9.11, Q9.12]}
 
 DN-4:
   kind: authority_claim
@@ -103,8 +110,8 @@ DN-4:
   label: decision
   since: CR_0
   value:
-    concern:
-      of: platform::PPAU_DOMAINS
+    authority:
+      basis: "web_wallet keeps people's financial identities, so its owner decides every change to its rules."
 
 DN-5:
   kind: depends_on
@@ -122,7 +129,9 @@ DN-6:
   feeds: [B-8]
   label: decision
   since: CR_0
-  value: []
+  value:
+    - federation: conformance
+      reason: "The conformance federation lets web_contacts ask web_wallet to enroll a person."
 ```
 
 | Clarify | Question | Answered in |
@@ -133,8 +142,8 @@ DN-6:
 
 | Who | What they do | What they must never be able to do |
 | --- | --- | --- |
-| `Q3.1` web_contacts, the contacts service | Asks web_wallet to enroll a person KYC accepted, and to forget a person | Learn a User_ID or a wallet address |
-| `Q3.2` The wallet operator, one of the support staff | Lists the wallets; opens another wallet for a User_ID | See the link between a User_ID and a person; enroll or forget anyone |
+| `Q3.1` web_contacts, the contacts service | Asks web_wallet to enroll a person KYC accepted | Learn a User_ID or a wallet address |
+| `Q3.2` The wallet operator, one of the support staff | Lists the wallets; opens another wallet for a User_ID | See a user's contact reference; enroll anyone |
 | `Q3.3` A person | Nothing in CR_0. A person sees their own wallets once login arrives (Q9.11) | Reach another person's wallet |
 
 `Q3.4` web_contacts reaches web_wallet through a service request, which the platform relays and
@@ -173,31 +182,32 @@ AC-2:
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C3.1 | Who calls web_wallet, and who must never reach the link? | Q3.1 to Q3.4 |
+| C3.1 | Who calls web_wallet, and who must never reach a reference? | Q3.1 to Q3.4 |
 
 ## Q4 · How does the interaction start and end?
 
 1. `Q4.1` **Enroll.** KYC accepts a person who asked for a wallet. web_contacts then asks web_wallet
    to enroll them. The request holds one field, the reference: web_contacts' own reference for the
    person, which no other member shares.
-2. `Q4.2` The identity subdomain checks that no enrollment holds the reference (Q5.1). If one
+2. `Q4.2` The identity subdomain checks that no user holds the reference (Q5.1). If one
    does, it refuses with "This person is already enrolled.", and announces nothing.
-3. `Q4.3` Otherwise it creates, in one commit, the enrollment for the reference, a user with a new
-   User_ID, and the link between them. It announces `DBEV_USER_ENROLLED` with the User_ID alone.
+3. `Q4.3` Otherwise it creates a user with a new User_ID, and the user keeps the reference. It announces `DBEV_USER_ENROLLED` with the User_ID alone.
    Its reply to web_contacts gives the outcome and nothing else.
-4. `Q4.4` **Open the first wallet.** The wallet subdomain hears `DBEV_USER_ENROLLED`, and opens a
-   wallet under the User_ID, with a new wallet address. It announces `DBEV_WALLET_OPENED`.
-5. `Q4.5` **Forget.** web_contacts forgets a person, and asks web_wallet to forget them under the
-   same reference. The identity subdomain deletes the enrollment, and its link to the user ends
-   with it. It announces `DBEV_USER_FORGOTTEN`, which carries nothing. The user and its wallets
-   stay, and nothing links them to a person any longer.
-6. `Q4.6` A forget for a reference that no enrollment holds is refused with "No wallet user has
-   this reference."
+4. `Q4.4` **Open the three wallets.** The wallet subdomain hears `DBEV_USER_ENROLLED`, and opens
+   three wallets under the User_ID, each with a new wallet address: one of kind ETH, one BTC and one
+   USD. Each opens in a run of its own, by an operation of its own: open ETH wallet, open BTC
+   wallet and open USD wallet. Each takes the kind as an optional entry that defaults to its own
+   kind. Each refuses any other kind, for instance with "This operation opens only ETH wallets."
+5. `Q4.5` **Forget.** web_contacts forgets a person by deleting the contact. Nobody can then work
+   out the reference, so nobody can tie the user to a person. web_wallet runs nothing, and the
+   user and its wallets stay.
+6. `Q4.6` A forget inside web_wallet, which would also erase the reference, waits for a later
+   change (Q9.16).
 7. `Q4.7` **Staff upkeep.**
 
    | Operation | Who | What happens | Refused when, and what the caller is told |
    | --- | --- | --- | --- |
-   | `Q4.8` Open wallet | The wallet operator, for a User_ID | The wallet subdomain opens another wallet under the User_ID, with a new wallet address. It announces `DBEV_WALLET_OPENED` | No user has the User_ID: "No user has this User_ID." See also Q4.10 |
+   | `Q4.8` Open wallet | The wallet operator, for a User_ID and a kind | The wallet subdomain opens another wallet of that kind under the User_ID, with a new wallet address. It announces `DBEV_WALLET_OPENED` | The kind is none of ETH, BTC and USD: "The kind is ETH, BTC or USD." See also Q4.10 |
    | `Q4.9` List wallets | The wallet operator | The service shows the wallets of the User_ID the operator gives, or every wallet when they give none: at most 100, in the order they opened, each with its wallet address and User_ID. It announces `DBEV_WALLETS_LISTED` | See Q4.10 |
 
 8. `Q4.10` The service refuses a caller who may not perform the operation with "Not authorized."
@@ -222,9 +232,7 @@ WF-1:
     subdomain: identity
     does: create
     thing: user
-    creates: >-
-      a user at active, with the User_ID the service assigns; the enrollment for the contact
-      reference; and the link between them
+    creates: a user at active, with the User_ID the service assigns, keeping the contact reference
     inputs:
       contact reference:
         type: text
@@ -232,11 +240,9 @@ WF-1:
         means: web_contacts' own reference for the person
     outcomes: [user enrolled, "refused, already enrolled", refused]
     refuses:
-      refused, already enrolled: enrollment
+      refused, already enrolled: contact reference
     affects:
       user: {change: created, to: active}
-      enrollment: {change: created, to: enrolled}
-      enrolled as: {change: adds the user to its enrollment, link: adds}
     authorization:
       actors: [web_contacts]
       when: "actor.name == 'web_contacts'"
@@ -261,58 +267,7 @@ WF-1:
     type: simple
     trigger: {intent: enroll user}
     announces: [EV-1]
-    saved_together: [user, enrollment, enrolled as, the activity trail entry]
-    sisters: []
-
-WF-2:
-  kind: workflow
-  title: "Forget a user"
-  from: [Q4.5, Q4.6, Q4.10, Q6.8, Q8.2, Q8.6, Q8.12]
-  feeds: [O-1, B-5, B-6, P-3]
-  label: decision
-  since: CR_0
-  value:
-    operation: forget user
-    subdomain: identity
-    does: change
-    thing: enrollment
-    may_change: everything in the enrollment; forget deletes it, and its link to the user ends with it
-    keeps: the user, its User_ID and its wallets
-    inputs:
-      enrollment:
-        type: text
-        required: true
-        means: the enrollment's contact reference, web_contacts' own reference for the person
-    outcomes: [user forgotten, "refused, not enrolled", refused]
-    finds:
-      enrollment: {missing: "refused, not enrolled", out_of_state: "refused, not enrolled"}
-    affects:
-      enrollment: {change: deleted, from: enrolled, to: forgotten}
-    authorization:
-      actors: [web_contacts]
-      when: "actor.name == 'web_contacts'"
-      refuses_with: Not authorized.
-      keeps: the activity trail keeps every request, admitted or refused
-      checked: before web_wallet changes anything
-      reason: web_contacts forgets a person, and its forget reaches every member that holds them (Q3.1)
-    public:
-      public_name: wallet.forget
-      result_classes:
-        user forgotten: accepted
-        refused, not enrolled: refused
-        refused: refused
-      says:
-        refused, not enrolled: No wallet user has this reference.
-    interface:
-      through: a request from web_contacts
-      enters:
-        enrollment: web_contacts' own reference for the person
-      sees: the outcome, and nothing else
-      updates: deletes the enrollment, which ends the link between the person and their User_ID
-    type: simple
-    trigger: {intent: forget user}
-    announces: [EV-2]
-    saved_together: [enrollment, the activity trail entry]
+    saved_together: [user, the activity trail entry]
     sisters: []
 
 WF-3:
@@ -334,11 +289,13 @@ WF-3:
         type: text
         required: true
         means: the User_ID the wallet opens under
-    outcomes: [wallet opened, "refused, no such user", refused]
-    finds:
-      user: {missing: "refused, no such user", out_of_state: "refused, no such user", in: [active]}
+      kind:
+        type: text
+        required: true
+        means: the wallet's kind, ETH, BTC or USD
+    outcomes: [wallet opened, refused]
     affects:
-      wallet: {change: created, to: open}
+      wallet: {change: created, to: open, copies: {kind: kind}}
     authorization:
       actors: [wallet operator]
       when: "actor.name == 'wallet operator'"
@@ -350,20 +307,177 @@ WF-3:
       public_name: wallet.open
       result_classes:
         wallet opened: accepted
-        refused, no such user: refused
         refused: refused
       says:
         wallet opened: The wallet is open.
-        refused, no such user: No user has this User_ID.
     interface:
       through: a web page
       enters:
-        user: the User_ID
+        user: the User_ID and the wallet's kind
       sees: one status
       updates: opens a wallet
     type: simple
     trigger: {intent: open wallet}
     announces: [EV-3]
+    saved_together: [wallet, the activity trail entry]
+    sisters: []
+
+WF-5:
+  kind: workflow
+  title: "Open the ETH wallet"
+  from: [Q4.4, Q6.5, Q8.17, Q8.23]
+  feeds: [O-1, B-5, B-6, P-3]
+  label: decision
+  since: CR_0
+  value:
+    operation: open eth wallet
+    subdomain: wallet
+    does: create
+    thing: wallet
+    creates: a wallet of kind ETH at open, with the wallet address the service assigns, under the User_ID
+    reads: [user]
+    inputs:
+      user:
+        type: text
+        required: true
+        means: the User_ID the wallet opens under
+      kind:
+        type: text
+        required: false
+        when_empty: ETH
+        means: the wallet's kind, ETH when the entry is empty
+    outcomes: [eth wallet opened, refused]
+    affects:
+      wallet: {change: created, to: open, copies: {kind: kind}}
+    authorization:
+      actors: [wallet operator]
+      when: "actor.name == 'wallet operator'"
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_wallet changes anything
+      reason: enrollment opens a user's ether wallet (Q4.4); the wallet operator may open one again
+    public:
+      public_name: wallet.open_eth
+      result_classes:
+        eth wallet opened: accepted
+        refused: refused
+      says:
+        eth wallet opened: The ETH wallet is open.
+    interface:
+      through: a web page
+      enters:
+        user: the User_ID
+      sees: one status
+      updates: opens an ETH wallet
+    type: simple
+    trigger: {intent: open eth wallet}
+    announces: [EV-5]
+    saved_together: [wallet, the activity trail entry]
+    sisters: []
+
+WF-6:
+  kind: workflow
+  title: "Open the BTC wallet"
+  from: [Q4.4, Q6.5, Q8.18, Q8.24]
+  feeds: [O-1, B-5, B-6, P-3]
+  label: decision
+  since: CR_0
+  value:
+    operation: open btc wallet
+    subdomain: wallet
+    does: create
+    thing: wallet
+    creates: a wallet of kind BTC at open, with the wallet address the service assigns, under the User_ID
+    reads: [user]
+    inputs:
+      user:
+        type: text
+        required: true
+        means: the User_ID the wallet opens under
+      kind:
+        type: text
+        required: false
+        when_empty: BTC
+        means: the wallet's kind, BTC when the entry is empty
+    outcomes: [btc wallet opened, refused]
+    affects:
+      wallet: {change: created, to: open, copies: {kind: kind}}
+    authorization:
+      actors: [wallet operator]
+      when: "actor.name == 'wallet operator'"
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_wallet changes anything
+      reason: enrollment opens a user's bitcoin wallet (Q4.4); the wallet operator may open one again
+    public:
+      public_name: wallet.open_btc
+      result_classes:
+        btc wallet opened: accepted
+        refused: refused
+      says:
+        btc wallet opened: The BTC wallet is open.
+    interface:
+      through: a web page
+      enters:
+        user: the User_ID
+      sees: one status
+      updates: opens a BTC wallet
+    type: simple
+    trigger: {intent: open btc wallet}
+    announces: [EV-6]
+    saved_together: [wallet, the activity trail entry]
+    sisters: []
+
+WF-7:
+  kind: workflow
+  title: "Open the USD wallet"
+  from: [Q4.4, Q6.5, Q8.19, Q8.25]
+  feeds: [O-1, B-5, B-6, P-3]
+  label: decision
+  since: CR_0
+  value:
+    operation: open usd wallet
+    subdomain: wallet
+    does: create
+    thing: wallet
+    creates: a wallet of kind USD at open, with the wallet address the service assigns, under the User_ID
+    reads: [user]
+    inputs:
+      user:
+        type: text
+        required: true
+        means: the User_ID the wallet opens under
+      kind:
+        type: text
+        required: false
+        when_empty: USD
+        means: the wallet's kind, USD when the entry is empty
+    outcomes: [usd wallet opened, refused]
+    affects:
+      wallet: {change: created, to: open, copies: {kind: kind}}
+    authorization:
+      actors: [wallet operator]
+      when: "actor.name == 'wallet operator'"
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_wallet changes anything
+      reason: enrollment opens a user's US dollar wallet (Q4.4); the wallet operator may open one again
+    public:
+      public_name: wallet.open_usd
+      result_classes:
+        usd wallet opened: accepted
+        refused: refused
+      says:
+        usd wallet opened: The USD wallet is open.
+    interface:
+      through: a web page
+      enters:
+        user: the User_ID
+      sees: one status
+      updates: opens a USD wallet
+    type: simple
+    trigger: {intent: open usd wallet}
+    announces: [EV-7]
     saved_together: [wallet, the activity trail entry]
     sisters: []
 
@@ -447,26 +561,6 @@ SV-1:
     rule: web_wallet acts once on each enrollment request, and its reply gives only the outcome
     reason: web_contacts runs KYC, and web_wallet enrolls only a person KYC accepted
 
-SV-2:
-  kind: service
-  title: "web_contacts asks web_wallet to forget a person"
-  from: [Q4.5, Q4.6, Q3.4]
-  feeds: [C-7]
-  label: decision
-  since: CR_0
-  value:
-    service: forget
-    takes:
-      reference: {type: text}
-    replies:
-      user forgotten: {gives: {}}
-      refused, not enrolled: {gives: {}}
-      refused: {gives: {}}
-    delivery: queued
-    reply_within: 3600
-    rule: web_wallet acts once on each forget request, and its reply gives only the outcome
-    reason: a forget at web_contacts reaches every member that holds the person
-
 LS-1:
   kind: listener
   title: "web_contacts' enrollment request enrolls the person"
@@ -482,96 +576,160 @@ LS-1:
       - {input: contact reference, field: reference}
     reason: KYC accepted the person at web_contacts, and web_wallet trusts that decision
 
-LS-2:
-  kind: listener
-  title: "web_contacts' forget request forgets the person"
-  from: [Q4.5]
-  feeds: [O-6]
-  label: decision
-  since: CR_0
-  value:
-    operation: forget user
-    request: forget
-    from: web_contacts
-    inputs:
-      - {input: enrollment, field: reference}
-    reason: a forgotten person leaves no link behind in web_wallet
-
 LS-3:
   kind: listener
-  title: "An enrolled user gets their first wallet"
+  title: "An enrolled user gets their ETH wallet"
   from: [Q4.4]
   feeds: [O-6]
   label: decision
   since: CR_0
   value:
-    operation: open wallet
+    operation: open eth wallet
     event: user enrolled
     inputs:
       - {input: user, carried: user}
-    reason: every enrolled user needs a wallet, and nobody has to ask for the first one
+    reason: every enrolled user needs a ether wallet, and nobody has to ask for it
+
+LS-4:
+  kind: listener
+  title: "An enrolled user gets their BTC wallet"
+  from: [Q4.4]
+  feeds: [O-6]
+  label: decision
+  since: CR_0
+  value:
+    operation: open btc wallet
+    event: user enrolled
+    inputs:
+      - {input: user, carried: user}
+    reason: every enrolled user needs a bitcoin wallet, and nobody has to ask for it
+
+LS-5:
+  kind: listener
+  title: "An enrolled user gets their USD wallet"
+  from: [Q4.4]
+  feeds: [O-6]
+  label: decision
+  since: CR_0
+  value:
+    operation: open usd wallet
+    event: user enrolled
+    inputs:
+      - {input: user, carried: user}
+    reason: every enrolled user needs a US dollar wallet, and nobody has to ask for it
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C4.1 | How does enrollment start and end, and what does web_contacts hear back? | Q4.1 to Q4.6 |
+| C4.1 | How does enrollment start, what does forget leave, and what does web_contacts hear back? | Q4.1 to Q4.6 |
 | C4.2 | What may the wallet operator do? | Q4.7 to Q4.10 |
 | C4.3 | Which settings may the business change? | Q4.12, Q4.13 |
 
 ## Q5 · When are two the same?
 
-`Q5.1` Two enrollments are the same person when their references match exactly. The service
-refuses a second enrollment for a reference, so each person holds one User_ID.
+`Q5.1` Two users are the same person when their contact references match exactly. The service
+refuses a second user for a reference, so each person holds one User_ID.
 
 `Q5.2` A request may carry a request identity. When a request arrives again under the same identity,
 the platform repeats the first outcome, and changes nothing. A repeated enrollment therefore keeps
 one User_ID and opens one wallet. The platform refuses the same identity with other input.
 
 `Q5.3` web_contacts never reuses a contact id, so a person who returns after forget gets a new
-reference, a new enrollment and a new User_ID.
+reference and a new User_ID.
 
 ```yaml
 RU-1:
   kind: rule
-  title: "One enrollment for each reference"
+  title: "One user for each reference"
   from: [Q5.1, Q5.2, Q5.3]
   feeds: []
   label: platform constraint
   since: CR_0
   value:
     kind: record
-    holds: a new enrollment's reference matches no enrollment's reference, exactly
-    at: enrollment
-    enforced_by: the enrollment's identity is its contact reference (RC-2); the record state workflows refuse a second enrollment with it
+    holds: a new user's contact reference matches no user's contact reference, exactly
+    at: user
+    enforced_by: the user's contact reference is unique within the service (RC-1); the create step refuses a second user with it
     refuses_with: This person is already enrolled.
+RU-2:
+  kind: rule
+  title: "A wallet's kind is ETH, BTC or USD"
+  from: [Q4.8]
+  feeds: [O-2]
+  label: decision
+  since: CR_0
+  value:
+    applies_to: open wallet
+    holds: "kind == 'ETH' || kind == 'BTC' || kind == 'USD'"
+    refuses_with: The kind is ETH, BTC or USD.
+    reason: web_wallet keeps ether, bitcoin and US dollar wallets
+
+RU-3:
+  kind: rule
+  title: "Open ETH wallet opens only ETH wallets"
+  from: [Q4.4]
+  feeds: [O-2]
+  label: decision
+  since: CR_0
+  value:
+    applies_to: open eth wallet
+    holds: "kind == 'ETH'"
+    refuses_with: This operation opens only ETH wallets.
+    reason: each open operation opens wallets of its own kind
+
+RU-4:
+  kind: rule
+  title: "Open BTC wallet opens only BTC wallets"
+  from: [Q4.4]
+  feeds: [O-2]
+  label: decision
+  since: CR_0
+  value:
+    applies_to: open btc wallet
+    holds: "kind == 'BTC'"
+    refuses_with: This operation opens only BTC wallets.
+    reason: each open operation opens wallets of its own kind
+
+RU-5:
+  kind: rule
+  title: "Open USD wallet opens only USD wallets"
+  from: [Q4.4]
+  feeds: [O-2]
+  label: decision
+  since: CR_0
+  value:
+    applies_to: open usd wallet
+    holds: "kind == 'USD'"
+    refuses_with: This operation opens only USD wallets.
+    reason: each open operation opens wallets of its own kind
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C5.1 | When are two enrollments the same, and what of the same request twice? | Q5.1 to Q5.3 |
+| C5.1 | When are two users the same, and what of the same request twice? | Q5.1 to Q5.3 |
 
 ## Q6 · What does the service keep, and what must stay private?
 
-`Q6.1` **Two subdomains.** The identity subdomain keeps who is enrolled and their User_ID. The
+`Q6.1` **Two subdomains.** The identity subdomain keeps the users: each User_ID and its contact reference. The
 wallet subdomain keeps the wallets. Each runs its own workflows, and changes only its own records.
 
 | Item | Subdomain | Changes? |
 | --- | --- | --- |
-| `Q6.2` Enrollment: web_contacts' reference for the person, and its stage, enrolled | identity | Forget deletes it |
-| `Q6.3` User: the User_ID, which the service assigns, and its stage, active | identity | Never |
-| `Q6.4` Enrolled as: the link from an enrollment to its user, one to one | identity | It ends when forget deletes the enrollment |
-| `Q6.5` Wallet: the wallet address, which the service assigns; the User_ID it opened under; and its stage, open | wallet | Never in CR_0 |
+| `Q6.2` User: the User_ID, which the service assigns, and its stage, active | identity | Never |
+| `Q6.3` The user's contact reference: web_contacts' reference for the person, unique within the service | identity | Never in CR_0 |
+| `Q6.4` No other record ties a User_ID to a person. Only web_contacts can tell which contact a reference names | identity | Never |
+| `Q6.5` Wallet: the wallet address, which the service assigns; the User_ID it opened under; its kind, ETH, BTC or USD; and its stage, open | wallet | Never in CR_0 |
 
 `Q6.6` The wallet subdomain reads a user only to check that the User_ID exists. No wallet workflow
-reads an enrollment or the enrolled-as link.
+reads a contact reference.
 
 `Q6.7` **What stays private.** web_wallet keeps no name, email address or KYC evidence. No event
 carries a reference. `DBEV_USER_ENROLLED` carries the User_ID alone, and stays inside web_wallet.
-No reply gives a User_ID or a wallet address. No workflow shows the link to anyone.
+No reply gives a User_ID or a wallet address. No workflow shows a contact reference to anyone.
 
-`Q6.8` **How a record ends.** Forget deletes the enrollment, and the link ends with it. web_wallet
-then holds no trace of the reference. The user and its wallets stay, and nothing links them to a
-person.
+`Q6.8` **How a record ends.** No record ends in CR_0. When web_contacts forgets a person, it deletes
+the contact, and nobody can work out the reference again. The user and its wallets stay, tied to
+nobody anyone can name.
 
 `Q6.9` **Activity trail.** Each request, answered or refused, adds one entry: who asked, the
 operation, the time, the request identity, the record's identity when there is one, and the outcome.
@@ -590,7 +748,7 @@ SD-1:
   since: CR_0
   value:
     subdomain: identity
-    purpose: who is enrolled, and the User_ID each enrolled person holds
+    purpose: the users, each with its User_ID and web_contacts' reference for the person
 
 SD-2:
   kind: subdomain
@@ -606,7 +764,7 @@ SD-2:
 RC-1:
   kind: record
   title: "The user"
-  from: [Q6.3, Q2.5]
+  from: [Q6.2, Q6.3, Q6.4, Q2.5, Q2.6, Q5.1]
   feeds: [C-1]
   label: decision
   since: CR_0
@@ -615,6 +773,7 @@ RC-1:
     subdomain: identity
     identity: an identifier the service assigns as a keyed address at enrollment, the User_ID; it never changes
     fields:
+      contact reference: {type: text, role: attribute, required: true, unique_within: the service, refuses_with: This person is already enrolled.}
       stage: {type: text, role: lifecycle, required: true}
     written_by: [enroll user]
 
@@ -634,56 +793,6 @@ LC-1:
       transitions:
         - {to: active, by: enroll user}
 
-RC-2:
-  kind: record
-  title: "The enrollment"
-  from: [Q6.2, Q2.6, Q5.1]
-  feeds: [C-1]
-  label: decision
-  since: CR_0
-  value:
-    state: enrollment
-    subdomain: identity
-    identity: [contact reference]
-    same_when: exactly
-    fields:
-      contact reference: {type: text, role: identity, required: true}
-      stage: {type: text, role: lifecycle, required: true}
-    written_by: [enroll user, forget user]
-
-LC-2:
-  kind: lifecycle
-  title: "The enrollment's stages"
-  from: [Q6.2, Q4.5]
-  feeds: [C-1]
-  label: decision
-  since: CR_0
-  value:
-    state: enrollment
-    lifecycle:
-      states: [enrolled, forgotten]
-      initial: [enrolled]
-      final: [forgotten]
-      transitions:
-        - {to: enrolled, by: enroll user}
-        - {from: enrolled, to: forgotten, by: forget user}
-
-LK-1:
-  kind: link
-  title: "An enrollment's user"
-  from: [Q6.4, Q2.6]
-  feeds: [C-4]
-  label: decision
-  since: CR_0
-  value:
-    link: enrolled as
-    from: enrollment
-    to: user
-    cardinality: one to one
-    when_from_goes: ends the link
-    when_to_goes: refuses
-    subdomain: identity
-
 RC-3:
   kind: record
   title: "The wallet"
@@ -697,8 +806,9 @@ RC-3:
     identity: an identifier the service assigns as a keyed address when the wallet opens, the wallet address; it never changes
     fields:
       user: {type: reference, of: user, role: attribute, required: true}
+      kind: {type: text, role: attribute, required: true}
       stage: {type: text, role: lifecycle, required: true}
-    written_by: [open wallet]
+    written_by: [open wallet, open eth wallet, open btc wallet, open usd wallet]
 
 LC-3:
   kind: lifecycle
@@ -715,6 +825,9 @@ LC-3:
       final: [open]
       transitions:
         - {to: open, by: open wallet}
+        - {to: open, by: open eth wallet}
+        - {to: open, by: open btc wallet}
+        - {to: open, by: open usd wallet}
 
 RQ-1:
   kind: request_record
@@ -731,7 +844,7 @@ RQ-1:
       leaves_out: every personal detail, which web_wallet never holds
       reviewed_by: the wallet operator
       removed_by: nobody; the trail keeps every entry
-      atomic_with: [enroll user, forget user, open wallet, list wallets]
+      atomic_with: [enroll user, open wallet, open eth wallet, open btc wallet, open usd wallet, list wallets]
       platform_records: >-
         the requests that the platform refuses before web_wallet runs. The platform keeps them
         under its own evidence rules.
@@ -748,9 +861,9 @@ DN-8:
     pseudonymous: [contact reference, User_ID, wallet address]
     never_in: [an announcement of a reference, a reply, the wallet subdomain's workflows]
     other_members_see: web_contacts sees each request's outcome, and never a User_ID or a wallet address
-    staff_see: the wallet operator sees each wallet's address and User_ID, and never the link
-    the_link: only the identity subdomain's workflows read the enrollment and the enrolled-as link
-    forgetting_a_person: deletes the enrollment, so the link ends; the user and its wallets stay, pointing to nobody
+    staff_see: the wallet operator sees each wallet's address and User_ID, and never a contact reference
+    the_link: only enroll user writes a user's contact reference, and no workflow reads it
+    forgetting_a_person: web_contacts deletes the contact, so nobody can work out the reference; the user and its wallets stay
     platform_gaps: one store for both subdomains, and plain request values in the evidence (Q9.12)
 
 DN-9:
@@ -787,10 +900,10 @@ DN-10:
 | `Q6.11` Contact reference | web_contacts' own reference for a person, which it gives web_wallet alone. Only web_contacts can tell which contact it names | The contact id |
 | `Q6.12` User | One enrolled person, as web_wallet knows them. As an input, its User_ID | A contact |
 | `Q6.13` User_ID | The opaque identifier the service assigns a user at enrollment. It never changes | The wallet address |
-| `Q6.14` Enrollment | The record that a reference is enrolled. Forget deletes it. As an input, its contact reference | The user |
+| `Q6.14` Enroll | Create a user, with a new User_ID, for web_contacts' reference | Open a wallet |
 | `Q6.15` Wallet | One account a user holds. As an input, its wallet address | The user |
 | `Q6.16` Wallet address | The identifier the service assigns a wallet when it opens | The User_ID |
-| `Q6.17` Forget | Delete a person's enrollment, which ends the link to their User_ID | Delete a wallet |
+| `Q6.17` Forget | web_contacts deletes a contact, so nobody can work out its reference again. web_wallet runs nothing in CR_0 | Delete a wallet |
 
 ```yaml
 TM-1:
@@ -822,12 +935,12 @@ TM-3:
 
 TM-4:
   kind: term
-  title: "Enrollment"
+  title: "Enroll"
   from: [Q6.14]
   feeds: [T-1]
   label: decision
   since: CR_0
-  value: {term: enrollment, means: "The record that a reference is enrolled. Forget deletes it. As an input, its contact reference"}
+  value: {term: enroll, means: "Create a user, with a new User_ID, for web_contacts' reference. Not opening a wallet"}
 
 TM-5:
   kind: term
@@ -854,7 +967,16 @@ TM-7:
   feeds: [T-1]
   label: decision
   since: CR_0
-  value: {term: forget, means: "Delete a person's enrollment, which ends the link to their User_ID. The wallets stay"}
+  value: {term: forget, means: "web_contacts deletes a contact, so nobody can work out its reference again. web_wallet runs nothing in CR_0"}
+
+TM-8:
+  kind: term
+  title: "Kind"
+  from: [Q6.5, Q2.7]
+  feeds: [T-1]
+  label: decision
+  since: CR_0
+  value: {term: kind, means: "What a wallet holds: ETH for ether, BTC for bitcoin, or USD for US dollars"}
 ```
 
 | Clarify | Question | Answered in |
@@ -864,13 +986,13 @@ TM-7:
 
 ## Q7 · Who should hear about it, and what comes next?
 
-`Q7.1` Each successful run announces one event (Q8.5 to Q8.8). Only web_wallet hears them in CR_0.
+`Q7.1` Each successful run announces one event (Q8.5, Q8.7, Q8.8 and Q8.20 to Q8.22). Only web_wallet hears them in CR_0.
 
 | Change | Workflow | Plan |
 | --- | --- | --- |
-| `Q7.2` `CR_0` | The four workflows of Q8.1 to Q8.4 | This change |
-| `Q7.3` web_contacts `CR_2` | KYC accepts a person who asked for a wallet, and web_contacts requests an enrollment | web_contacts hears the reply, and asks web_mail_client to send the wallet notice |
-| `Q7.4` web_contacts `CR_2` | web_contacts forgets a person who holds a wallet, and requests a forget | web_contacts hears the reply, and records that web_wallet forgot the person |
+| `Q7.2` `CR_0` | The six workflows of Q8.1, Q8.3, Q8.4 and Q8.17 to Q8.19 | This change |
+| `Q7.3` web_contacts `CR_3` | KYC accepts a person who asked for a wallet, and web_contacts requests an enrollment | web_contacts hears the reply, and keeps it in its trail |
+| `Q7.4` Later | web_wallet erases a user's reference when web_contacts forgets the person | Waits for a state step that finds a record by a unique field (Q9.16) |
 | `Q7.5` Later | A person signs in, and sees and opens their own wallets | Waits for login (Q9.11) |
 
 ```yaml
@@ -886,21 +1008,7 @@ EV-1:
     event: user enrolled
     meaning: "A person KYC accepted holds a new User_ID."
     carries: [user]
-    heard_by: [WF-3]
-
-EV-2:
-  kind: event
-  title: "A user is forgotten"
-  from: [Q7.1, Q4.5, Q8.6]
-  feeds: [O-4]
-  label: decision
-  since: CR_0
-  value:
-    operation: forget user
-    event: user forgotten
-    meaning: "web_wallet no longer links a person to a User_ID."
-    carries: []
-    heard_by: []
+    heard_by: [WF-5, WF-6, WF-7]
 
 EV-3:
   kind: event
@@ -939,14 +1047,56 @@ DN-13:
   since: CR_0
   value:
     - change: CR_0
-      workflow: [enroll user, forget user, open wallet, list wallets]
+      workflow: [enroll user, open wallet, list wallets, open eth wallet, open btc wallet, open usd wallet]
       plan: this change
-    - change: web_contacts CR_2
-      workflow: [request an enrollment, request a forget]
-      plan: KYC and forget at web_contacts
+    - change: web_contacts CR_3
+      workflow: [accept KYC]
+      plan: KYC at web_contacts requests an enrollment
     - change: later
-      workflow: [sign in, see my wallets, open my own wallet]
+      workflow: [sign in, see my wallets, open my own wallet, forget a user]
       plan: waits for login
+
+EV-5:
+  kind: event
+  title: "An ETH wallet opened"
+  from: [Q7.1, Q4.4, Q8.20]
+  feeds: [O-4]
+  label: decision
+  since: CR_0
+  value:
+    operation: open eth wallet
+    event: eth wallet opened
+    meaning: "A user holds an ether wallet."
+    carries: [wallet]
+    heard_by: []
+
+EV-6:
+  kind: event
+  title: "A BTC wallet opened"
+  from: [Q7.1, Q4.4, Q8.21]
+  feeds: [O-4]
+  label: decision
+  since: CR_0
+  value:
+    operation: open btc wallet
+    event: btc wallet opened
+    meaning: "A user holds a bitcoin wallet."
+    carries: [wallet]
+    heard_by: []
+
+EV-7:
+  kind: event
+  title: "A USD wallet opened"
+  from: [Q7.1, Q4.4, Q8.22]
+  feeds: [O-4]
+  label: decision
+  since: CR_0
+  value:
+    operation: open usd wallet
+    event: usd wallet opened
+    meaning: "A user holds a US dollar wallet."
+    carries: [wallet]
+    heard_by: []
 ```
 
 | Clarify | Question | Answered in |
@@ -958,51 +1108,71 @@ DN-13:
 | Kind | Name |
 | --- | --- |
 | `Q8.1` Workflow | `DBWF_ENROLL_USER` |
-| `Q8.2` Workflow | `DBWF_FORGET_USER` |
 | `Q8.3` Workflow | `DBWF_OPEN_WALLET` |
 | `Q8.4` Workflow | `DBWF_LIST_WALLETS` |
 | `Q8.5` Event | `DBEV_USER_ENROLLED` |
-| `Q8.6` Event | `DBEV_USER_FORGOTTEN` |
 | `Q8.7` Event | `DBEV_WALLET_OPENED` |
 | `Q8.8` Event | `DBEV_WALLETS_LISTED` |
 | `Q8.9` Actor | `DBAC_WEB_CONTACTS` |
 | `Q8.10` Actor | `DBAC_WALLET_OPERATOR` |
 | `Q8.11` Public name | `wallet.enroll` |
-| `Q8.12` Public name | `wallet.forget` |
 | `Q8.13` Public name | `wallet.open` |
 | `Q8.14` Public name | `wallet.list` |
 | `Q8.15` Service | `enroll` |
-| `Q8.16` Service | `forget` |
+| `Q8.17` Workflow | `DBWF_OPEN_ETH_WALLET` |
+| `Q8.18` Workflow | `DBWF_OPEN_BTC_WALLET` |
+| `Q8.19` Workflow | `DBWF_OPEN_USD_WALLET` |
+| `Q8.20` Event | `DBEV_ETH_WALLET_OPENED` |
+| `Q8.21` Event | `DBEV_BTC_WALLET_OPENED` |
+| `Q8.22` Event | `DBEV_USD_WALLET_OPENED` |
+| `Q8.23` Public name | `wallet.open_eth` |
+| `Q8.24` Public name | `wallet.open_btc` |
+| `Q8.25` Public name | `wallet.open_usd` |
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C8.1 | What does the business call the workflows, events, actors, public names and services? | Q8.1 to Q8.16 |
+| C8.1 | What does the business call the workflows, events, actors, public names and services? | Q8.1 to Q8.25 |
 
 ## Q9 · What is out of scope, and what is not decided yet?
 
 `Q9.1` **Out of scope for `CR_0`:**
 
-- `Q9.2` Personal profiles, KYC and its evidence: web_contacts keeps them, and its `CR_2` brings KYC.
+- `Q9.2` Personal profiles, KYC and its evidence: web_contacts keeps them, and its `CR_3` brings KYC.
 - `Q9.3` A person's own view of their wallets, and opening one themselves: a later change, after login.
 - `Q9.4` A wallet address worked out from a key, holding keys, balances and transactions: a later
-  change. It takes over `crypto_wallet`'s signature and release checks, so `crypto_wallet` can retire.
+  change. Until then each wallet's address is an opaque account number that the service assigns,
+  and no ether, bitcoin or dollar can reach it. A real ETH or BTC address comes from a key, and the
+  wallet keeps its kind when that change arrives.
 - `Q9.5` Closing a wallet: a later change.
 - `Q9.6` A pseudonymous identity for any domain but web_wallet. When a second domain needs one, the
   identity subdomain becomes a domain of its own, and gives each domain it serves its own User_ID.
+- `Q9.13` Paying web_shop from a wallet: a later change, once web_shop needs it.
+- `Q9.14` Telling web_contacts that the wallets opened, and the wallet notice: a later change, once a request
+  may take a field of the record it is about.
+- `Q9.16` A forget inside web_wallet, which erases a user's reference: a later change, once a state step
+  finds a record by a unique field. Until then web_contacts' forget leaves the user tied to nobody.
+- `Q9.17` A check that the User_ID the wallet operator gives belongs to a user: a later change, once a
+  create step checks the record a reference names. Until then the operator types the User_ID with
+  care, and enrollment always opens its wallets under a user that exists.
 
-`Q9.7` **Not decided yet:**
+`Q9.7` **Decided in this change:**
 
-| Question | Current answer, to confirm | Who decides | By when |
-| --- | --- | --- | --- |
-| `Q9.8` How does the service make a User_ID? | The platform offers a counter or a keyed address. CR_0 uses a keyed address: the store's counter hashed with web_wallet's secret. It is opaque, and comes from no personal detail. It is not drawn at random, so whoever holds the secret can list every User_ID in order | The web_wallet owner, with the platform architect | Before web_wallet's release 0 seals |
-| `Q9.9` How does web_contacts learn that the wallet opened? | web_contacts sends the wallet notice when it hears the enrollment reply. The wallet opens moments later inside web_wallet. A later change tells web_contacts after the opening, once a request may take a field of the record it is about | The web_wallet and web_contacts owners | With web_contacts' `CR_2` |
-| `Q9.10` Who governs web_wallet? | The platform's domain authority, as for web_contacts and web_mail_client, until the pair declares its own authorities (slice 2 decision 8). The conformance federation then names web_wallet in B-8 | The web_wallet owner | When the federation forms |
-| `Q9.11` How does a signed-in person reach their own User_ID? | web_contacts authenticates the person, and the identity subdomain resolves web_contacts' reference to the User_ID through an authorized workflow. Wallet workflows then act on the User_ID alone | The web_wallet and web_contacts owners | When login arrives |
-| `Q9.12` How does the platform keep the subdomains apart in storage, inspection and traces? | Today the two subdomains share one store, reader standing covers the whole platform, and the evidence keeps each request's plain values. The platform ledger adds a store kept apart by record type, standing per record type, and traces that keep an identifier's keyed digest | The platform architect | Before a regulator relies on the separation |
+- `Q9.8` The service makes each User_ID and each wallet address as a keyed address: the store's
+  counter hashed with web_wallet's secret. It is opaque, and comes from no personal detail. Whoever
+  holds the secret can list them in order, and the platform alone holds it.
+- `Q9.9` web_contacts hears the enrollment's reply, and nothing tells it when the wallets open.
+- `Q9.10` web_wallet claims authority of its own, and the conformance federation may compose it (Q2.11).
+- `Q9.11` A signed-in person reaches their own User_ID when login arrives: web_contacts authenticates
+  them, and an authorized identity workflow resolves web_contacts' reference to the User_ID.
+- `Q9.12` Today the two subdomains share one store, reader standing covers the whole platform, and
+  the evidence keeps each request's plain values. The platform ledger closes these three gaps for
+  every domain alike, and web_wallet proceeds meanwhile.
+
+`Q9.15` **Not decided yet:** nothing.
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C9.1 | Which choices wait on the owner or the platform? | Q9.7 to Q9.12 |
+| C9.1 | Which choices did this change settle, and which wait? | Q9.7 to Q9.12 |
 
 ## Q10 · Can you give examples?
 
@@ -1012,17 +1182,23 @@ example names a person to web_wallet.
 
 | Given | Request, with values | What happens | Runs in |
 | --- | --- | --- | --- |
-| `Q10.2` No enrollments | web_contacts enrolls `a1f4e09c` | Enrolled under a new User_ID; the first wallet opens under it | This change |
+| `Q10.2` No users | web_contacts enrolls `a1f4e09c` | Enrolled under a new User_ID; three wallets open under it, ETH, BTC and USD | This change |
 | `Q10.3` `a1f4e09c` enrolled | web_contacts enrolls `a1f4e09c` again | Refused: "This person is already enrolled." No second wallet | This change |
-| `Q10.4` No enrollments | The wallet operator enrolls `a1f4e09c` | Refused: "Not authorized." | This change |
-| `Q10.5` `a1f4e09c` enrolled | web_contacts forgets `a1f4e09c` | Forgotten; the enrollment and its link are deleted, and the wallet stays | This change |
-| `Q10.6` No enrollments | web_contacts forgets `5c7d2e81` | Refused: "No wallet user has this reference." | This change |
-| `Q10.7` `a1f4e09c` enrolled | The wallet operator forgets `a1f4e09c` | Refused: "Not authorized." | This change |
-| `Q10.8` `a1f4e09c` enrolled | The wallet operator opens another wallet for its User_ID | Opened; the User_ID holds two wallets | This change |
-| `Q10.9` No enrollments | The wallet operator opens a wallet for the User_ID `0000` | Refused: "No user has this User_ID." | This change |
+| `Q10.4` No users | The wallet operator enrolls `a1f4e09c` | Refused: "Not authorized." | This change |
+| `Q10.8` `a1f4e09c` enrolled | The wallet operator opens another ETH wallet for its User_ID | Opened; the User_ID holds four wallets | This change |
 | `Q10.10` `a1f4e09c` enrolled | web_contacts opens a wallet for its User_ID | Refused: "Not authorized." | This change |
-| `Q10.11` `a1f4e09c` enrolled | The wallet operator lists the wallets | One wallet, with its User_ID | This change |
+| `Q10.11` `a1f4e09c` enrolled | The wallet operator lists the wallets | Three wallets, each with its kind and User_ID | This change |
 | `Q10.12` `a1f4e09c` enrolled | web_contacts lists the wallets | Refused: "Not authorized." | This change |
+| `Q10.13` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind EUR for its User_ID | Refused: "The kind is ETH, BTC or USD." | This change |
+| `Q10.14` `a1f4e09c` enrolled | The wallet operator opens an ETH wallet through `wallet.open_eth` | Opened; the User_ID holds four wallets | This change |
+| `Q10.15` `a1f4e09c` enrolled | The wallet operator opens a BTC wallet through `wallet.open_btc` | Opened; the User_ID holds four wallets | This change |
+| `Q10.16` `a1f4e09c` enrolled | The wallet operator opens a USD wallet through `wallet.open_usd` | Opened; the User_ID holds four wallets | This change |
+| `Q10.17` `a1f4e09c` enrolled | web_contacts opens an ETH wallet through `wallet.open_eth` | Refused: "Not authorized." | This change |
+| `Q10.18` `a1f4e09c` enrolled | web_contacts opens a BTC wallet through `wallet.open_btc` | Refused: "Not authorized." | This change |
+| `Q10.19` `a1f4e09c` enrolled | web_contacts opens a USD wallet through `wallet.open_usd` | Refused: "Not authorized." | This change |
+| `Q10.20` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind BTC through `wallet.open_eth` | Refused: "This operation opens only ETH wallets." | This change |
+| `Q10.21` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind USD through `wallet.open_btc` | Refused: "This operation opens only BTC wallets." | This change |
+| `Q10.22` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind BTC through `wallet.open_usd` | Refused: "This operation opens only USD wallets." | This change |
 
 ```yaml
 RN-1:
@@ -1035,12 +1211,12 @@ RN-1:
   value:
     when: enroll user
     caller: web_contacts
-    given: no enrollments
+    given: no users
     request: {contact reference: a1f4e09c}
     then: user enrolled
-    keeps: an enrollment at enrolled, a user at active with a new User_ID, the link between them, and a trail entry
-    delivers: [wallet opened]
-    because: no enrollment holds the reference; the event opens the first wallet
+    keeps: a user at active with a new User_ID and the contact reference, and a trail entry
+    delivers: [btc wallet opened, eth wallet opened, usd wallet opened]
+    because: no user holds the reference; the event opens the three wallets
 
 RN-2:
   kind: case
@@ -1053,12 +1229,12 @@ RN-2:
     when: enroll user
     caller: web_contacts
     after: [RN-1]
-    given: the enrollment of RN-1
+    given: the user of RN-1
     request: {contact reference: a1f4e09c}
     then: refused, already enrolled
     shows: {message: This person is already enrolled.}
     keeps: only a trail entry
-    because: an enrollment already holds the reference, so no second User_ID and no second wallet
+    because: a user already holds the reference, so no second User_ID and no second wallet
 
 RN-3:
   kind: case
@@ -1070,64 +1246,12 @@ RN-3:
   value:
     when: enroll user
     caller: wallet operator
-    given: no enrollments
+    given: no users
     request: {contact reference: a1f4e09c}
     then: refused
     shows: {message: Not authorized.}
     keeps: only a trail entry
     because: only web_contacts enrolls a person
-
-RN-4:
-  kind: case
-  title: "web_contacts forgets a person"
-  from: [Q10.5]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: forget user
-    caller: web_contacts
-    after: [RN-1]
-    given: the enrollment of RN-1
-    request: {enrollment: a1f4e09c}
-    then: user forgotten
-    keeps: no enrollment and no link; the user and its wallet stay; and a trail entry
-    because: the enrollment holds the reference and stands at enrolled
-
-RN-5:
-  kind: case
-  title: "A forget names a reference nobody holds"
-  from: [Q10.6]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: forget user
-    caller: web_contacts
-    given: no enrollments
-    request: {enrollment: 5c7d2e81}
-    then: refused, not enrolled
-    shows: {message: No wallet user has this reference.}
-    keeps: only a trail entry
-    because: no enrollment holds the reference
-
-RN-6:
-  kind: case
-  title: "Only web_contacts forgets"
-  from: [Q10.7]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: forget user
-    caller: wallet operator
-    after: [RN-1]
-    given: the enrollment of RN-1
-    request: {enrollment: a1f4e09c}
-    then: refused
-    shows: {message: Not authorized.}
-    keeps: only a trail entry
-    because: only web_contacts forgets a person
 
 RN-7:
   kind: case
@@ -1140,29 +1264,12 @@ RN-7:
     when: open wallet
     caller: wallet operator
     after: [RN-1]
-    given: the user of RN-1, with its first wallet
-    request: {user: "@RN-1"}
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1", kind: ETH}
     then: wallet opened
     shows: {message: The wallet is open.}
-    keeps: a second wallet at open under the User_ID, and a trail entry
+    keeps: a fourth wallet, of kind ETH, at open under the User_ID, and a trail entry
     because: one User_ID may hold several wallets
-
-RN-8:
-  kind: case
-  title: "A wallet opens only under a User_ID that exists"
-  from: [Q10.9]
-  feeds: [O-5]
-  label: decision
-  since: CR_0
-  value:
-    when: open wallet
-    caller: wallet operator
-    given: no enrollments
-    request: {user: "0000"}
-    then: refused, no such user
-    shows: {message: No user has this User_ID.}
-    keeps: only a trail entry
-    because: no user has the User_ID
 
 RN-9:
   kind: case
@@ -1176,7 +1283,7 @@ RN-9:
     caller: web_contacts
     after: [RN-1]
     given: the user of RN-1
-    request: {user: "@RN-1"}
+    request: {user: "@RN-1", kind: ETH}
     then: refused
     shows: {message: Not authorized.}
     keeps: only a trail entry
@@ -1193,11 +1300,11 @@ RN-10:
     when: list wallets
     caller: wallet operator
     after: [RN-1]
-    given: the user of RN-1, with its first wallet
+    given: the user of RN-1, with its three wallets
     request: {}
     then: wallets listed
     keeps: a trail entry
-    because: the operator sees each wallet's address and User_ID, and never the link
+    because: the operator sees each wallet's address and User_ID, and never a contact reference
 
 RN-11:
   kind: case
@@ -1210,17 +1317,196 @@ RN-11:
     when: list wallets
     caller: web_contacts
     after: [RN-1]
-    given: the user of RN-1, with its first wallet
+    given: the user of RN-1, with its three wallets
     request: {}
     then: refused
     shows: {message: Not authorized.}
     keeps: only a trail entry
     because: web_contacts never sees a wallet
+RN-12:
+  kind: case
+  title: "A wallet's kind is ETH, BTC or USD"
+  from: [Q10.13]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open wallet
+    caller: wallet operator
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1", kind: EUR}
+    then: refused
+    shows: {message: "The kind is ETH, BTC or USD."}
+    keeps: only a trail entry
+    because: web_wallet keeps ether, bitcoin and US dollar wallets
+
+RN-13:
+  kind: case
+  title: "The wallet operator opens an ETH wallet"
+  from: [Q10.14]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open eth wallet
+    caller: wallet operator
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1"}
+    then: eth wallet opened
+    shows: {message: The ETH wallet is open.}
+    keeps: a fourth wallet, of kind ETH, at open under the User_ID, and a trail entry
+    because: one User_ID may hold several wallets of a kind
+
+RN-14:
+  kind: case
+  title: "The wallet operator opens a BTC wallet"
+  from: [Q10.15]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open btc wallet
+    caller: wallet operator
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1"}
+    then: btc wallet opened
+    shows: {message: The BTC wallet is open.}
+    keeps: a fourth wallet, of kind BTC, at open under the User_ID, and a trail entry
+    because: one User_ID may hold several wallets of a kind
+
+RN-15:
+  kind: case
+  title: "The wallet operator opens a USD wallet"
+  from: [Q10.16]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open usd wallet
+    caller: wallet operator
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1"}
+    then: usd wallet opened
+    shows: {message: The USD wallet is open.}
+    keeps: a fourth wallet, of kind USD, at open under the User_ID, and a trail entry
+    because: one User_ID may hold several wallets of a kind
+
+RN-16:
+  kind: case
+  title: "web_contacts may not open an ETH wallet"
+  from: [Q10.17]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open eth wallet
+    caller: web_contacts
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1"}
+    then: refused
+    shows: {message: Not authorized.}
+    keeps: only a trail entry
+    because: web_contacts only enrolls, and only the wallet operator opens wallets
+
+RN-17:
+  kind: case
+  title: "web_contacts may not open a BTC wallet"
+  from: [Q10.18]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open btc wallet
+    caller: web_contacts
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1"}
+    then: refused
+    shows: {message: Not authorized.}
+    keeps: only a trail entry
+    because: web_contacts only enrolls, and only the wallet operator opens wallets
+
+RN-18:
+  kind: case
+  title: "web_contacts may not open a USD wallet"
+  from: [Q10.19]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open usd wallet
+    caller: web_contacts
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1"}
+    then: refused
+    shows: {message: Not authorized.}
+    keeps: only a trail entry
+    because: web_contacts only enrolls, and only the wallet operator opens wallets
+
+RN-19:
+  kind: case
+  title: "Open ETH wallet opens only ETH wallets"
+  from: [Q10.20]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open eth wallet
+    caller: wallet operator
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1", kind: BTC}
+    then: refused
+    shows: {message: "This operation opens only ETH wallets."}
+    keeps: only a trail entry
+    because: each open operation opens wallets of its own kind
+
+RN-20:
+  kind: case
+  title: "Open BTC wallet opens only BTC wallets"
+  from: [Q10.21]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open btc wallet
+    caller: wallet operator
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1", kind: USD}
+    then: refused
+    shows: {message: "This operation opens only BTC wallets."}
+    keeps: only a trail entry
+    because: each open operation opens wallets of its own kind
+
+RN-21:
+  kind: case
+  title: "Open USD wallet opens only USD wallets"
+  from: [Q10.22]
+  feeds: [O-5]
+  label: decision
+  since: CR_0
+  value:
+    when: open usd wallet
+    caller: wallet operator
+    after: [RN-1]
+    given: the user of RN-1, with its three wallets
+    request: {user: "@RN-1", kind: BTC}
+    then: refused
+    shows: {message: "This operation opens only USD wallets."}
+    keeps: only a trail entry
+    because: each open operation opens wallets of its own kind
 ```
 
 | Clarify | Question | Answered in |
 | --- | --- | --- |
-| C10.1 | Which successes and refusals show the rules, with real values? | Q10.1 to Q10.12 |
+| C10.1 | Which successes and refusals show the rules, with real values? | Q10.1 to Q10.22 |
 
 ## Q11 · Would you like to add any other information about this problem?
 

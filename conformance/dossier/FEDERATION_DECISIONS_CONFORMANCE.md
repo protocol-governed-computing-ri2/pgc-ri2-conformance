@@ -69,4 +69,28 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: the session that closed the pair
+- question: F-2
+  cr: 3
+  answer_digest: eba9c5a6037bc361a9021e10612d88bda578a703b6df5d93b7920e88a5f9d4a3
+  designer_said: '"Let us recap web_wallet ... go ahead and make it happen with KISS assumptions in one sweep"; manifest version 3 pins web_contacts release 3, which accepts KYC and asks web_wallet to enroll the person, adds web_wallet release 0, and lets web_contacts ask web_wallet to enroll'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that added web_wallet
+- question: F-2
+  cr: 3
+  answer_digest: 292639dfbea03ab6af2559d51f0625554b5ee90d0d6d469de455f3c47c87fae6
+  designer_said: '"Let us recap web_wallet ... go ahead and make it happen with KISS assumptions in one sweep"; manifest version 3 pins web_contacts release 3, which accepts KYC and asks web_wallet to enroll the person, adds web_wallet release 0, and lets web_contacts ask web_wallet to enroll'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that added web_wallet
+- question: F-4
+  cr: 3
+  answer_digest: 2d978439d2a969fe926dc232909e09c50bef8492c8386c1120a1f8e375bee0ab
+  designer_said: '"Let us recap web_wallet ... go ahead and make it happen with KISS assumptions in one sweep"; manifest version 3 pins web_contacts release 3, which accepts KYC and asks web_wallet to enroll the person, adds web_wallet release 0, and lets web_contacts ask web_wallet to enroll'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that added web_wallet
 ```

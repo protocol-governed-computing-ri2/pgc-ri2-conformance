@@ -365,4 +365,40 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {first name: "Liam", current email: "fakepeachy@gmail.com"}
   changes:
     - {type: contact, change: created, record: {stage: awaiting_notice}}
+- case: 50
+  cr: 3
+  caller: "contacts administrator"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1", KYC grounds: "passport checked"}
+  changes:
+    - {type: contact, change: updated, record: {stage: kyc_accepted, kyc_grounds: "passport checked"}}
+- case: 51
+  cr: 3
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1", KYC grounds: "passport checked"}
+  changes: []
+- case: 52
+  cr: 3
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: removed}
+- case: 53
+  cr: 3
+  caller: "member domain"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+  request: {current email: "fakepeachy@gmail.com"}
+  changes: []
 ```

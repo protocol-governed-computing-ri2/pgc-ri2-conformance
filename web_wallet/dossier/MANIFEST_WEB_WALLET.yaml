@@ -5,3 +5,6 @@ changes:
   - cr: 0
     request: change_requests/cr_0/CR_0_REQUEST_WEB_WALLET.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md
+    approval:
+      by: the web_wallet domain owner
+      package: 216b2ebe9ff2626657bcc79b9375968ca3827bcd75d2e68ea451f909f6d0321f

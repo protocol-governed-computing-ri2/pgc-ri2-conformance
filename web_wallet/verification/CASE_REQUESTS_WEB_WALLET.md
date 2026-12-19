@@ -18,8 +18,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   given: []
   request: {contact reference: "a1f4e09c"}
   changes:
-    - {type: enrolled_as, change: created}
-    - {type: enrollment, change: created, record: {stage: enrolled}}
     - {type: user, change: created, record: {stage: active}}
 - case: 2
   caller: "web_contacts"
@@ -33,51 +31,91 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact reference: "a1f4e09c"}
   changes: []
 - case: 4
-  caller: "web_contacts"
+  caller: "wallet operator"
   given:
-    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
-  request: {enrollment: "a1f4e09c"}
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1", kind: "ETH"}
   changes:
-    - {type: enrollment, change: removed}
+    - {type: wallet, change: created, record: {stage: open}}
 - case: 5
   caller: "web_contacts"
-  given: []
-  request: {enrollment: "5c7d2e81"}
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1", kind: "ETH"}
   changes: []
 - case: 6
   caller: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
-  request: {enrollment: "a1f4e09c"}
+  request: {}
   changes: []
 - case: 7
+  caller: "web_contacts"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+  request: {}
+  changes: []
+- case: 8
+  caller: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1", kind: "EUR"}
+  changes: []
+- case: 9
   caller: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
   request: {user: "@rn_1"}
   changes:
     - {type: wallet, change: created, record: {stage: open}}
-- case: 8
+- case: 10
   caller: "wallet operator"
-  given: []
-  request: {user: "0000"}
-  changes: []
-- case: 9
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1"}
+  changes:
+    - {type: wallet, change: created, record: {stage: open}}
+- case: 11
+  caller: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1"}
+  changes:
+    - {type: wallet, change: created, record: {stage: open}}
+- case: 12
   caller: "web_contacts"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
   request: {user: "@rn_1"}
   changes: []
-- case: 10
-  caller: "wallet operator"
-  given:
-    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
-  request: {}
-  changes: []
-- case: 11
+- case: 13
   caller: "web_contacts"
   given:
-    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
-  request: {}
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1"}
+  changes: []
+- case: 14
+  caller: "web_contacts"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1"}
+  changes: []
+- case: 15
+  caller: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1", kind: "BTC"}
+  changes: []
+- case: 16
+  caller: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1", kind: "USD"}
+  changes: []
+- case: 17
+  caller: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
+  request: {user: "@rn_1", kind: "BTC"}
   changes: []
 ```

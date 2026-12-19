@@ -18,23 +18,25 @@ name: web_wallet
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: web_wallet opens and keeps wallets for people that web_contacts has registered and KYC has accepted. It knows each person by a User_ID, and never by who they are. When KYC accepts a person who asked for a wallet, web_contacts asks web_wallet to enroll them, under web_contacts' own reference for the person. The identity subdomain gives the person a User_ID, opaque and never changing, and alone keeps the link between the User_ID and that reference. The wallet subdomain opens the person's first wallet under the User_ID, and may open more. When the person is forgotten, the identity subdomain deletes the link, and the wallet points to nobody.
+statement: web_wallet opens and keeps wallets for people that web_contacts has registered and KYC has accepted. It knows each person by a User_ID, and never by who they are. When KYC accepts a person who asked for a wallet, web_contacts asks web_wallet to enroll them, under web_contacts' own reference for the person. The identity subdomain gives the person a User_ID, opaque and never changing, and alone keeps that reference on the user. The wallet subdomain opens three wallets under the User_ID, one each for ETH, BTC and USD, and the wallet operator may open more. When web_contacts forgets the person, it deletes the contact, and nobody can work out the reference again.
 leaves_out:
   - Personal profiles, KYC and its evidence, which web_contacts keeps.
   - A person's own view of their wallets, which waits for login.
-  - Telling web_contacts that a wallet opened, which waits on the platform (Q9.9).
+  - Telling web_contacts that the wallets opened, and the wallet notice, which a later change adds.
   - A wallet address worked out from a key, balances and transactions.
+  - Paying web_shop from a wallet.
+  - A forget inside web_wallet, which waits for a state step that finds a record by a unique field.
 clarified:
   - asked: May the worker add a one-paragraph summary of the requirements?
     answered_in:
       - Q2.10
-  - asked: Who calls web_wallet, and who must never reach the link?
+  - asked: Who calls web_wallet, and who must never reach a reference?
     answered_in:
       - Q3.1
       - Q3.2
       - Q3.3
       - Q3.4
-  - asked: How does enrollment start and end, and what does web_contacts hear back?
+  - asked: How does enrollment start, what does forget leave, and what does web_contacts hear back?
     answered_in:
       - Q4.1
       - Q4.2
@@ -42,7 +44,7 @@ clarified:
       - Q4.4
       - Q4.5
       - Q4.6
-  - asked: When are two enrollments the same, and what of the same request twice?
+  - asked: When are two users the same, and what of the same request twice?
     answered_in:
       - Q5.1
       - Q5.2
@@ -57,8 +59,9 @@ clarified:
       - Q6.6
       - Q6.7
       - Q6.8
-  - asked: Which choices wait on the owner or the platform?
+  - asked: Which choices did this change settle, and which wait?
     answered_in:
+      - Q9.7
       - Q9.8
       - Q9.9
       - Q9.10
@@ -78,23 +81,15 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   messages:
     - Not authorized.
     - This person is already enrolled.
-- through: a request from web_contacts
-  enters:
-    enrollment: web_contacts' own reference for the person
-  sees: the outcome, and nothing else
-  updates: deletes the enrollment, which ends the link between the person and their User_ID
-  messages:
-    - Not authorized.
-    - No wallet user has this reference.
 - through: a web page
   enters:
-    user: the User_ID
+    user: the User_ID and the wallet's kind
   sees: one status
   updates: opens a wallet
   messages:
+    - The kind is ETH, BTC or USD.
     - Not authorized.
     - The wallet is open.
-    - No user has this User_ID.
 - through: a web page
   enters:
     user: a User_ID, or nothing for every wallet
@@ -102,6 +97,33 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   updates: nothing
   messages:
     - Not authorized.
+- through: a web page
+  enters:
+    user: the User_ID
+  sees: one status
+  updates: opens an ETH wallet
+  messages:
+    - This operation opens only ETH wallets.
+    - Not authorized.
+    - The ETH wallet is open.
+- through: a web page
+  enters:
+    user: the User_ID
+  sees: one status
+  updates: opens a BTC wallet
+  messages:
+    - This operation opens only BTC wallets.
+    - Not authorized.
+    - The BTC wallet is open.
+- through: a web page
+  enters:
+    user: the User_ID
+  sees: one status
+  updates: opens a USD wallet
+  messages:
+    - This operation opens only USD wallets.
+    - Not authorized.
+    - The USD wallet is open.
 ```
 
 ### Back office: the support staff's view
@@ -138,8 +160,8 @@ owner: the web_wallet domain owner
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
 answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
 ```yaml
-concern:
-  of: platform::PPAU_DOMAINS
+authority:
+  basis: web_wallet keeps people's financial identities, so its owner decides every change to its rules.
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -171,14 +193,6 @@ fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name 
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
   reason: only web_contacts enrolls a person, once KYC accepts them (Q3.1)
-- operation: forget user
-  actors:
-    - web_contacts
-  when: actor.name == 'web_contacts'
-  refuses_with: Not authorized.
-  keeps: the activity trail keeps every request, admitted or refused
-  checked: before web_wallet changes anything
-  reason: web_contacts forgets a person, and its forget reaches every member that holds them (Q3.1)
 - operation: open wallet
   actors:
     - wallet operator
@@ -195,6 +209,30 @@ fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name 
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet reads any wallet
   reason: only the wallet operator sees the wallets
+- operation: open eth wallet
+  actors:
+    - wallet operator
+  when: actor.name == 'wallet operator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_wallet changes anything
+  reason: enrollment opens a user's ether wallet (Q4.4); the wallet operator may open one again
+- operation: open btc wallet
+  actors:
+    - wallet operator
+  when: actor.name == 'wallet operator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_wallet changes anything
+  reason: enrollment opens a user's bitcoin wallet (Q4.4); the wallet operator may open one again
+- operation: open usd wallet
+  actors:
+    - wallet operator
+  when: actor.name == 'wallet operator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_wallet changes anything
+  reason: enrollment opens a user's US dollar wallet (Q4.4); the wallet operator may open one again
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -209,28 +247,39 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     refused: refused
   says:
     refused, already enrolled: This person is already enrolled.
-- operation: forget user
-  public_name: wallet.forget
-  result_classes:
-    user forgotten: accepted
-    refused, not enrolled: refused
-    refused: refused
-  says:
-    refused, not enrolled: No wallet user has this reference.
 - operation: open wallet
   public_name: wallet.open
   result_classes:
     wallet opened: accepted
-    refused, no such user: refused
     refused: refused
   says:
     wallet opened: The wallet is open.
-    refused, no such user: No user has this User_ID.
 - operation: list wallets
   public_name: wallet.list
   result_classes:
     wallets listed: accepted
     refused: refused
+- operation: open eth wallet
+  public_name: wallet.open_eth
+  result_classes:
+    eth wallet opened: accepted
+    refused: refused
+  says:
+    eth wallet opened: The ETH wallet is open.
+- operation: open btc wallet
+  public_name: wallet.open_btc
+  result_classes:
+    btc wallet opened: accepted
+    refused: refused
+  says:
+    btc wallet opened: The BTC wallet is open.
+- operation: open usd wallet
+  public_name: wallet.open_usd
+  result_classes:
+    usd wallet opened: accepted
+    refused: refused
+  says:
+    usd wallet opened: The USD wallet is open.
 ```
 
 ### B-7 · subdomain · Which parts of the domain own their own records?
@@ -238,7 +287,7 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
 fields: `subdomain`; `purpose`, one sentence: the part of the business it covers. When the answer names subdomains, each C-1 state, C-4 link and O-1 operation names its one subdomain. An empty answer means the domain is one subdomain, named after the domain
 ```yaml
 - subdomain: identity
-  purpose: who is enrolled, and the User_ID each enrolled person holds
+  purpose: the users, each with its User_ID and web_contacts' reference for the person
 - subdomain: wallet
   purpose: the wallets each User_ID holds
 ```
@@ -247,7 +296,8 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-[]
+- federation: conformance
+  reason: The conformance federation lets web_contacts ask web_wallet to enroll a person.
 ```
 
 ## O. Operations
@@ -260,7 +310,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   subdomain: identity
   does: create
   thing: user
-  creates: a user at active, with the User_ID the service assigns; the enrollment for the contact reference; and the link between them
+  creates: a user at active, with the User_ID the service assigns, keeping the contact reference
   inputs:
     contact reference:
       type: text
@@ -271,42 +321,11 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     - refused, already enrolled
     - refused
   refuses:
-    refused, already enrolled: enrollment
+    refused, already enrolled: contact reference
   affects:
     user:
       change: created
       to: active
-    enrollment:
-      change: created
-      to: enrolled
-    enrolled as:
-      change: adds the user to its enrollment
-      link: adds
-  type: simple
-- operation: forget user
-  subdomain: identity
-  does: change
-  thing: enrollment
-  may_change: everything in the enrollment; forget deletes it, and its link to the user ends with it
-  keeps: the user, its User_ID and its wallets
-  inputs:
-    enrollment:
-      type: text
-      required: true
-      means: the enrollment's contact reference, web_contacts' own reference for the person
-  outcomes:
-    - user forgotten
-    - refused, not enrolled
-    - refused
-  finds:
-    enrollment:
-      missing: refused, not enrolled
-      out_of_state: refused, not enrolled
-  affects:
-    enrollment:
-      change: deleted
-      from: enrolled
-      to: forgotten
   type: simple
 - operation: open wallet
   subdomain: wallet
@@ -318,20 +337,19 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       type: text
       required: true
       means: the User_ID the wallet opens under
+    kind:
+      type: text
+      required: true
+      means: the wallet's kind, ETH, BTC or USD
   outcomes:
     - wallet opened
-    - refused, no such user
     - refused
-  finds:
-    user:
-      missing: refused, no such user
-      out_of_state: refused, no such user
-      in:
-        - active
   affects:
     wallet:
       change: created
       to: open
+      copies:
+        kind: kind
   type: simple
 - operation: list wallets
   subdomain: wallet
@@ -358,13 +376,103 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     - stage
   at_most: 100
   type: simple
+- operation: open eth wallet
+  subdomain: wallet
+  does: create
+  thing: wallet
+  creates: a wallet of kind ETH at open, with the wallet address the service assigns, under the User_ID
+  inputs:
+    user:
+      type: text
+      required: true
+      means: the User_ID the wallet opens under
+    kind:
+      type: text
+      required: false
+      when_empty: ETH
+      means: the wallet's kind, ETH when the entry is empty
+  outcomes:
+    - eth wallet opened
+    - refused
+  affects:
+    wallet:
+      change: created
+      to: open
+      copies:
+        kind: kind
+  type: simple
+- operation: open btc wallet
+  subdomain: wallet
+  does: create
+  thing: wallet
+  creates: a wallet of kind BTC at open, with the wallet address the service assigns, under the User_ID
+  inputs:
+    user:
+      type: text
+      required: true
+      means: the User_ID the wallet opens under
+    kind:
+      type: text
+      required: false
+      when_empty: BTC
+      means: the wallet's kind, BTC when the entry is empty
+  outcomes:
+    - btc wallet opened
+    - refused
+  affects:
+    wallet:
+      change: created
+      to: open
+      copies:
+        kind: kind
+  type: simple
+- operation: open usd wallet
+  subdomain: wallet
+  does: create
+  thing: wallet
+  creates: a wallet of kind USD at open, with the wallet address the service assigns, under the User_ID
+  inputs:
+    user:
+      type: text
+      required: true
+      means: the User_ID the wallet opens under
+    kind:
+      type: text
+      required: false
+      when_empty: USD
+      means: the wallet's kind, USD when the entry is empty
+  outcomes:
+    - usd wallet opened
+    - refused
+  affects:
+    wallet:
+      change: created
+      to: open
+      copies:
+        kind: kind
+  type: simple
 ```
 
 ### O-2 · rule · What must an operation meet?
 `many` · seeds `DPCN` · traces `6c` §5 (its governance), DP-2
 fields: `applies_to`, `holds` in CEL, `refuses_with`, `reason`
 ```yaml
-[]
+- applies_to: open wallet
+  holds: kind == 'ETH' || kind == 'BTC' || kind == 'USD'
+  refuses_with: The kind is ETH, BTC or USD.
+  reason: web_wallet keeps ether, bitcoin and US dollar wallets
+- applies_to: open eth wallet
+  holds: kind == 'ETH'
+  refuses_with: This operation opens only ETH wallets.
+  reason: each open operation opens wallets of its own kind
+- applies_to: open btc wallet
+  holds: kind == 'BTC'
+  refuses_with: This operation opens only BTC wallets.
+  reason: each open operation opens wallets of its own kind
+- applies_to: open usd wallet
+  holds: kind == 'USD'
+  refuses_with: This operation opens only USD wallets.
+  reason: each open operation opens wallets of its own kind
 ```
 
 ### O-3 · table · Which named tables do the rules look up?
@@ -383,10 +491,6 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
   meaning: A person KYC accepted holds a new User_ID.
   carries:
     - user
-- operation: forget user
-  event: user forgotten
-  meaning: web_wallet no longer links a person to a User_ID.
-  carries: []
 - operation: open wallet
   event: wallet opened
   meaning: A user holds a new wallet.
@@ -396,6 +500,21 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
   event: wallets listed
   meaning: The wallet operator looked at the wallets, and nothing changed.
   carries: []
+- operation: open eth wallet
+  event: eth wallet opened
+  meaning: A user holds an ether wallet.
+  carries:
+    - wallet
+- operation: open btc wallet
+  event: btc wallet opened
+  meaning: A user holds a bitcoin wallet.
+  carries:
+    - wallet
+- operation: open usd wallet
+  event: usd wallet opened
+  meaning: A user holds a US dollar wallet.
+  carries:
+    - wallet
 ```
 
 ### O-5 · case · Given a state, which outcome does a request give, and why?
@@ -404,27 +523,29 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
 ```yaml
 - when: enroll user
   caller: web_contacts
-  given: no enrollments
+  given: no users
   request:
     contact reference: a1f4e09c
   then: user enrolled
-  keeps: an enrollment at enrolled, a user at active with a new User_ID, the link between them, and a trail entry
+  keeps: a user at active with a new User_ID and the contact reference, and a trail entry
   delivers:
-    - wallet opened
-  because: no enrollment holds the reference; the event opens the first wallet
+    - btc wallet opened
+    - eth wallet opened
+    - usd wallet opened
+  because: no user holds the reference; the event opens the three wallets
 - when: enroll user
   caller: web_contacts
-  given: the enrollment of RN-1
+  given: the user of RN-1
   request:
     contact reference: a1f4e09c
   then: refused, already enrolled
   shows:
     message: This person is already enrolled.
   keeps: only a trail entry
-  because: an enrollment already holds the reference, so no second User_ID and no second wallet
+  because: a user already holds the reference, so no second User_ID and no second wallet
 - when: enroll user
   caller: wallet operator
-  given: no enrollments
+  given: no users
   request:
     contact reference: a1f4e09c
   then: refused
@@ -432,59 +553,23 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     message: Not authorized.
   keeps: only a trail entry
   because: only web_contacts enrolls a person
-- when: forget user
-  caller: web_contacts
-  given: the enrollment of RN-1
-  request:
-    enrollment: a1f4e09c
-  then: user forgotten
-  keeps: no enrollment and no link; the user and its wallet stay; and a trail entry
-  because: the enrollment holds the reference and stands at enrolled
-- when: forget user
-  caller: web_contacts
-  given: no enrollments
-  request:
-    enrollment: 5c7d2e81
-  then: refused, not enrolled
-  shows:
-    message: No wallet user has this reference.
-  keeps: only a trail entry
-  because: no enrollment holds the reference
-- when: forget user
-  caller: wallet operator
-  given: the enrollment of RN-1
-  request:
-    enrollment: a1f4e09c
-  then: refused
-  shows:
-    message: Not authorized.
-  keeps: only a trail entry
-  because: only web_contacts forgets a person
 - when: open wallet
   caller: wallet operator
-  given: the user of RN-1, with its first wallet
+  given: the user of RN-1, with its three wallets
   request:
     user: @RN-1
+    kind: ETH
   then: wallet opened
   shows:
     message: The wallet is open.
-  keeps: a second wallet at open under the User_ID, and a trail entry
+  keeps: a fourth wallet, of kind ETH, at open under the User_ID, and a trail entry
   because: one User_ID may hold several wallets
-- when: open wallet
-  caller: wallet operator
-  given: no enrollments
-  request:
-    user: 0000
-  then: refused, no such user
-  shows:
-    message: No user has this User_ID.
-  keeps: only a trail entry
-  because: no user has the User_ID
 - when: open wallet
   caller: web_contacts
   given: the user of RN-1
   request:
     user: @RN-1
+    kind: ETH
   then: refused
   shows:
     message: Not authorized.
@@ -492,20 +577,124 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: web_contacts never learns or uses a User_ID
 - when: list wallets
   caller: wallet operator
-  given: the user of RN-1, with its first wallet
+  given: the user of RN-1, with its three wallets
   request: {}
   then: wallets listed
   keeps: a trail entry
-  because: the operator sees each wallet's address and User_ID, and never the link
+  because: the operator sees each wallet's address and User_ID, and never a contact reference
 - when: list wallets
   caller: web_contacts
-  given: the user of RN-1, with its first wallet
+  given: the user of RN-1, with its three wallets
   request: {}
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
   because: web_contacts never sees a wallet
+- when: open wallet
+  caller: wallet operator
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+    kind: EUR
+  then: refused
+  shows:
+    message: The kind is ETH, BTC or USD.
+  keeps: only a trail entry
+  because: web_wallet keeps ether, bitcoin and US dollar wallets
+- when: open eth wallet
+  caller: wallet operator
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+  then: eth wallet opened
+  shows:
+    message: The ETH wallet is open.
+  keeps: a fourth wallet, of kind ETH, at open under the User_ID, and a trail entry
+  because: one User_ID may hold several wallets of a kind
+- when: open btc wallet
+  caller: wallet operator
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+  then: btc wallet opened
+  shows:
+    message: The BTC wallet is open.
+  keeps: a fourth wallet, of kind BTC, at open under the User_ID, and a trail entry
+  because: one User_ID may hold several wallets of a kind
+- when: open usd wallet
+  caller: wallet operator
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+  then: usd wallet opened
+  shows:
+    message: The USD wallet is open.
+  keeps: a fourth wallet, of kind USD, at open under the User_ID, and a trail entry
+  because: one User_ID may hold several wallets of a kind
+- when: open eth wallet
+  caller: web_contacts
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: web_contacts only enrolls, and only the wallet operator opens wallets
+- when: open btc wallet
+  caller: web_contacts
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: web_contacts only enrolls, and only the wallet operator opens wallets
+- when: open usd wallet
+  caller: web_contacts
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: web_contacts only enrolls, and only the wallet operator opens wallets
+- when: open eth wallet
+  caller: wallet operator
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+    kind: BTC
+  then: refused
+  shows:
+    message: This operation opens only ETH wallets.
+  keeps: only a trail entry
+  because: each open operation opens wallets of its own kind
+- when: open btc wallet
+  caller: wallet operator
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+    kind: USD
+  then: refused
+  shows:
+    message: This operation opens only BTC wallets.
+  keeps: only a trail entry
+  because: each open operation opens wallets of its own kind
+- when: open usd wallet
+  caller: wallet operator
+  given: the user of RN-1, with its three wallets
+  request:
+    user: @RN-1
+    kind: BTC
+  then: refused
+  shows:
+    message: This operation opens only USD wallets.
+  keeps: only a trail entry
+  because: each open operation opens wallets of its own kind
 ```
 
 ### O-6 · listens · Which operation does an event start?
@@ -519,19 +708,24 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
     - input: contact reference
       field: reference
   reason: KYC accepted the person at web_contacts, and web_wallet trusts that decision
-- operation: forget user
-  request: forget
-  from: web_contacts
-  inputs:
-    - input: enrollment
-      field: reference
-  reason: a forgotten person leaves no link behind in web_wallet
-- operation: open wallet
+- operation: open eth wallet
   event: user enrolled
   inputs:
     - input: user
       carried: user
-  reason: every enrolled user needs a wallet, and nobody has to ask for the first one
+  reason: every enrolled user needs a ether wallet, and nobody has to ask for it
+- operation: open btc wallet
+  event: user enrolled
+  inputs:
+    - input: user
+      carried: user
+  reason: every enrolled user needs a bitcoin wallet, and nobody has to ask for it
+- operation: open usd wallet
+  event: user enrolled
+  inputs:
+    - input: user
+      carried: user
+  reason: every enrolled user needs a US dollar wallet, and nobody has to ask for it
 ```
 
 ### O-7 · waits · Which operation does time start?
@@ -561,43 +755,18 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
   subdomain: identity
   identity: an identifier the service assigns as a keyed address at enrollment, the User_ID; it never changes
   fields:
-    stage:
-      type: text
-      role: lifecycle
-      required: true
-  written_by:
-    - enroll user
-- state: enrollment
-  lifecycle:
-    states:
-      - enrolled
-      - forgotten
-    initial:
-      - enrolled
-    final:
-      - forgotten
-    transitions:
-      - to: enrolled
-        by: enroll user
-      - from: enrolled
-        to: forgotten
-        by: forget user
-  subdomain: identity
-  identity:
-    - contact reference
-  same_when: exactly
-  fields:
     contact reference:
       type: text
-      role: identity
+      role: attribute
       required: true
+      unique_within: the service
+      refuses_with: This person is already enrolled.
     stage:
       type: text
       role: lifecycle
       required: true
   written_by:
     - enroll user
-    - forget user
 - state: wallet
   lifecycle:
     states:
@@ -609,6 +778,12 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
     transitions:
       - to: open
         by: open wallet
+      - to: open
+        by: open eth wallet
+      - to: open
+        by: open btc wallet
+      - to: open
+        by: open usd wallet
   subdomain: wallet
   identity: an identifier the service assigns as a keyed address when the wallet opens, the wallet address; it never changes
   fields:
@@ -617,12 +792,19 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       of: user
       role: attribute
       required: true
+    kind:
+      type: text
+      role: attribute
+      required: true
     stage:
       type: text
       role: lifecycle
       required: true
   written_by:
     - open wallet
+    - open eth wallet
+    - open btc wallet
+    - open usd wallet
 ```
 
 ### C-2 · computation · Which values does the domain work out?
@@ -643,13 +825,7 @@ fields: `effect`, `by`, `after`, `writes`, each field with its `type` and what i
 `many` · seeds `DPLT` · traces `6c` §5 (its stores), `3a` §6.2
 fields: `link`; `from` and `to`, each a state C-1 declares; `cardinality`, one of one to one, one to many or many to many; `when_from_goes` and `when_to_goes`, each one of ends the link, removes the other or refuses; `subdomain`, the B-7 subdomain that owns it
 ```yaml
-- link: enrolled as
-  from: enrollment
-  to: user
-  cardinality: one to one
-  when_from_goes: ends the link
-  when_to_goes: refuses
-  subdomain: identity
+[]
 ```
 
 ### C-5 · request_record · What does the domain record about every request, answered or refused?
@@ -663,8 +839,10 @@ fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_wi
   removed_by: nobody; the trail keeps every entry
   atomic_with:
     - enroll user
-    - forget user
     - open wallet
+    - open eth wallet
+    - open btc wallet
+    - open usd wallet
     - list wallets
   platform_records: the requests that the platform refuses before web_wallet runs. The platform keeps them under its own evidence rules.
 ```
@@ -697,21 +875,6 @@ fields: `service`, a word, named once in the domain; `takes`, each field a reque
   reply_within: 3600
   rule: web_wallet acts once on each enrollment request, and its reply gives only the outcome
   reason: web_contacts runs KYC, and web_wallet enrolls only a person KYC accepted
-- service: forget
-  takes:
-    reference:
-      type: text
-  replies:
-    user forgotten:
-      gives: {}
-    refused, not enrolled:
-      gives: {}
-    refused:
-      gives: {}
-  delivery: queued
-  reply_within: 3600
-  rule: web_wallet acts once on each forget request, and its reply gives only the outcome
-  reason: a forget at web_contacts reaches every member that holds the person
 ```
 
 ### M-1 · binding · Where does a capability run, or keep its state?
@@ -733,14 +896,16 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
   means: One enrolled person, as web_wallet knows them. As an input, its User_ID
 - term: User_ID
   means: The opaque identifier the service assigns a user at enrollment. It never changes
-- term: enrollment
-  means: The record that a reference is enrolled. Forget deletes it. As an input, its contact reference
+- term: enroll
+  means: Create a user, with a new User_ID, for web_contacts' reference. Not opening a wallet
 - term: wallet
   means: One account a user holds. As an input, its wallet address
 - term: wallet address
   means: The identifier the service assigns a wallet when it opens. Not the User_ID
 - term: forget
-  means: Delete a person's enrollment, which ends the link to their User_ID. The wallets stay
+  means: web_contacts deletes a contact, so nobody can work out its reference again. web_wallet runs nothing in CR_0
+- term: kind
+  means: What a wallet holds: ETH for ether, BTC for bitcoin, or USD for US dollars
 ```
 
 ## X. Open and parked

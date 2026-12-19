@@ -1,0 +1,928 @@
+{
+ "domain": "web_wallet",
+ "from": {
+  "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
+  "question": "O-5",
+  "requests": "42b14ff8ede596d16a60b7b1473855110c1852902ea6f2ded10fa2914ec3edd4",
+  "tool": "tools/lanes/ledger_to_run_cases.py"
+ },
+ "planted_defects": [
+  {
+   "in": "web_wallet::DBTI_ENROLL_USER#authorization",
+   "killed_by": [
+    3
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DBTI_OPEN_WALLET#authorization",
+   "killed_by": [
+    5
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DPCN_WEB_WALLET#WW-1",
+   "killed_by": [
+    8
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DBTI_LIST_WALLETS#authorization",
+   "killed_by": [
+    7
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DBTI_OPEN_ETH_WALLET#authorization",
+   "killed_by": [
+    12
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DPCN_WEB_WALLET#WW-2",
+   "killed_by": [
+    15
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DBTI_OPEN_BTC_WALLET#authorization",
+   "killed_by": [
+    13
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DPCN_WEB_WALLET#WW-3",
+   "killed_by": [
+    16
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DBTI_OPEN_USD_WALLET#authorization",
+   "killed_by": [
+    14
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DPCN_WEB_WALLET#WW-4",
+   "killed_by": [
+    17
+   ],
+   "kind": "rule_removed"
+  }
+ ],
+ "request_log": true,
+ "rule_coverage": [
+  {
+   "holds_in": [
+    1,
+    2
+   ],
+   "refuses_in": [
+    3
+   ],
+   "rule": "web_wallet::DBTI_ENROLL_USER#authorization"
+  },
+  {
+   "holds_in": [
+    4,
+    8
+   ],
+   "refuses_in": [
+    5
+   ],
+   "rule": "web_wallet::DBTI_OPEN_WALLET#authorization"
+  },
+  {
+   "holds_in": [
+    4,
+    5
+   ],
+   "refuses_in": [
+    8
+   ],
+   "rule": "web_wallet::DPCN_WEB_WALLET#WW-1"
+  },
+  {
+   "holds_in": [
+    6
+   ],
+   "refuses_in": [
+    7
+   ],
+   "rule": "web_wallet::DBTI_LIST_WALLETS#authorization"
+  },
+  {
+   "holds_in": [
+    9,
+    15
+   ],
+   "refuses_in": [
+    12
+   ],
+   "rule": "web_wallet::DBTI_OPEN_ETH_WALLET#authorization"
+  },
+  {
+   "holds_in": [
+    9,
+    12
+   ],
+   "refuses_in": [
+    15
+   ],
+   "rule": "web_wallet::DPCN_WEB_WALLET#WW-2"
+  },
+  {
+   "holds_in": [
+    10,
+    16
+   ],
+   "refuses_in": [
+    13
+   ],
+   "rule": "web_wallet::DBTI_OPEN_BTC_WALLET#authorization"
+  },
+  {
+   "holds_in": [
+    10,
+    13
+   ],
+   "refuses_in": [
+    16
+   ],
+   "rule": "web_wallet::DPCN_WEB_WALLET#WW-3"
+  },
+  {
+   "holds_in": [
+    11,
+    17
+   ],
+   "refuses_in": [
+    14
+   ],
+   "rule": "web_wallet::DBTI_OPEN_USD_WALLET#authorization"
+  },
+  {
+   "holds_in": [
+    11,
+    14
+   ],
+   "refuses_in": [
+    17
+   ],
+   "rule": "web_wallet::DPCN_WEB_WALLET#WW-4"
+  }
+ ],
+ "run_cases": [
+  {
+   "answer": {
+    "digest": "8fb3ccea8f413c0c3226ed283516a13b8f03b378fd25f64df6faa636397ef23d",
+    "item": 1,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 1,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_USER_ENROLLED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "active"
+      },
+      "type": "user"
+     }
+    ],
+    "delivers": [
+     "btc_wallet_opened",
+     "eth_wallet_opened",
+     "usd_wallet_opened"
+    ],
+    "gives": null,
+    "keeps": "a user at active with a new User_ID and the contact reference, and a trail entry",
+    "outcome": "user_enrolled",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [],
+   "public_name": "wallet.enroll",
+   "request": {
+    "contact_reference": "a1f4e09c"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_ENROLL_USER"
+  },
+  {
+   "answer": {
+    "digest": "fd105c1a132fe21863d620c442686b46ae904d352fd5c9199dbeb94cf82a32b2",
+    "item": 2,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 2,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_already_enrolled",
+    "result_class": "refused",
+    "shows": {
+     "message": "This person is already enrolled."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.enroll",
+   "request": {
+    "contact_reference": "a1f4e09c"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_ENROLL_USER"
+  },
+  {
+   "answer": {
+    "digest": "a7f4c34f784f43016b5e56f6d740e93cdf8800c8aacbc8840d257d9e5f97754a",
+    "item": 3,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 3,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.enroll",
+   "request": {
+    "contact_reference": "a1f4e09c"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_ENROLL_USER#authorization",
+   "workflow": "web_wallet::DBWF_ENROLL_USER"
+  },
+  {
+   "answer": {
+    "digest": "a14cc274213f9541c6cd04e319a39c32814b1ce41069b2f6ce2a4a2815fe77fc",
+    "item": 4,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 4,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_WALLET_OPENED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "open"
+      },
+      "type": "wallet"
+     }
+    ],
+    "gives": null,
+    "keeps": "a fourth wallet, of kind ETH, at open under the User_ID, and a trail entry",
+    "outcome": "wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The wallet is open."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open",
+   "request": {
+    "kind": "ETH",
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "d9712b4c2ec34f08f48fd88442ebd8aa7fbf5e789e23b3e0f34a1a4f1c3ec44e",
+    "item": 5,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 5,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open",
+   "request": {
+    "kind": "ETH",
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_OPEN_WALLET#authorization",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "40bd19ee2a45c32a0f6f0a003b0431db75270291ffb9b5e08c8c3bf9eb49b24a",
+    "item": 6,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 6,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_WALLETS_LISTED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "wallets_listed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.list",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_LIST_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "d80d16d5c89f47676e9a92d1a29668e8ecc7db3a1e258903ec3341abaf05fb01",
+    "item": 7,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 7,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.list",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_LIST_WALLETS#authorization",
+   "workflow": "web_wallet::DBWF_LIST_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "b74daf69427201de81428031c7e36519f25c4cadd0a233a19769380e6095dc61",
+    "item": 8,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 8,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "The kind is ETH, BTC or USD."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open",
+   "request": {
+    "kind": "EUR",
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-1",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "d02aa9fd62900db2e8ae745820504b87eeb062ab419e3a3dcecba12cde3ce925",
+    "item": 9,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 9,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_ETH_WALLET_OPENED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "open"
+      },
+      "type": "wallet"
+     }
+    ],
+    "gives": null,
+    "keeps": "a fourth wallet, of kind ETH, at open under the User_ID, and a trail entry",
+    "outcome": "eth_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The ETH wallet is open."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_eth",
+   "request": {
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "e2e0b1980a9bb363f3e4312e3ab2ab59588ed78f941a124ccca8bcb87cadf7e5",
+    "item": 10,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 10,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_BTC_WALLET_OPENED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "open"
+      },
+      "type": "wallet"
+     }
+    ],
+    "gives": null,
+    "keeps": "a fourth wallet, of kind BTC, at open under the User_ID, and a trail entry",
+    "outcome": "btc_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The BTC wallet is open."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_btc",
+   "request": {
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "84f3a9f04f770d0bee330a05d8d47804bf33cec56b7c63e134630f6df6d3dd01",
+    "item": 11,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 11,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_USD_WALLET_OPENED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "open"
+      },
+      "type": "wallet"
+     }
+    ],
+    "gives": null,
+    "keeps": "a fourth wallet, of kind USD, at open under the User_ID, and a trail entry",
+    "outcome": "usd_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The USD wallet is open."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_usd",
+   "request": {
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "beb1fdf343f9558aca9150c1e9904b146e71fdb8c2390e2b7abb71dcb3867b2a",
+    "item": 12,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 12,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_eth",
+   "request": {
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_OPEN_ETH_WALLET#authorization",
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "093d4baf5639053736dfe2861924b297537506e95f2f72dc5da1f422868be8c6",
+    "item": 13,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 13,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_btc",
+   "request": {
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_OPEN_BTC_WALLET#authorization",
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "960ce9f5b0e1932926cafc2a0533f69f21fa0b61d307729fcadb6abe4c14955c",
+    "item": 14,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 14,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_usd",
+   "request": {
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_OPEN_USD_WALLET#authorization",
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "724b013f8d3a4145884377a28d85175f4ec7287d1b1b75833a0e8d0e35df7218",
+    "item": 15,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 15,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "This operation opens only ETH wallets."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_eth",
+   "request": {
+    "kind": "BTC",
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-2",
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "2eacc32eee14f5aaf93fd6a888d0c6d13ec1f412492280c4043a10648c582241",
+    "item": 16,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 16,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "This operation opens only BTC wallets."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_btc",
+   "request": {
+    "kind": "USD",
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-3",
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "ca3cb8397c589116462c4800a8f079fe23a25ac254506bf47614ebf3f08f57bf",
+    "item": 17,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 17,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "This operation opens only USD wallets."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open_usd",
+   "request": {
+    "kind": "BTC",
+    "user": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-4",
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
+  }
+ ],
+ "transition_coverage": [
+  {
+   "by": "enroll user",
+   "from": null,
+   "object": "user",
+   "taken_in": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "to": "active"
+  },
+  {
+   "by": "open wallet",
+   "from": null,
+   "object": "wallet",
+   "taken_in": [
+    4
+   ],
+   "to": "open"
+  },
+  {
+   "by": "open eth wallet",
+   "from": null,
+   "object": "wallet",
+   "taken_in": [
+    1,
+    9
+   ],
+   "to": "open"
+  },
+  {
+   "by": "open btc wallet",
+   "from": null,
+   "object": "wallet",
+   "taken_in": [
+    1,
+    10
+   ],
+   "to": "open"
+  },
+  {
+   "by": "open usd wallet",
+   "from": null,
+   "object": "wallet",
+   "taken_in": [
+    1,
+    11
+   ],
+   "to": "open"
+  }
+ ]
+}

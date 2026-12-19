@@ -11,18 +11,24 @@ declaration:
   federation: conformance::FPNP_CONFORMANCE
   members:
     - domain: web_contacts
-      release: web_contacts.2@local_unsigned.0
-      seal: e7fc06f030511e2095430b4994f4126e655ffd3235bb908da4678e16eae664b0
+      release: web_contacts.3@local_unsigned.0
+      seal: c277edaaa13161f2a2841b31d48038b7da7bafe2629f9938ad705aff44b895ff
     - domain: web_mail_client
       release: web_mail_client.2@local_unsigned.0
       seal: 14fb4a4e68e06c91a16c246b0479a0dbcd912466468a0c7fe27fedbcd8e913d1
+    - domain: web_wallet
+      release: web_wallet.0@local_unsigned.0
+      seal: b128f037ee6597edca6bbf7bc24686e95ef15dff42c60d7ba5e974343c557775
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}
+    - {caller: web_contacts, contract: web_wallet::DBSC_ENROLL}
   provenance:
     ledger: conformance::FEDERATION_LEDGER_CONFORMANCE
     answers:
-      - {question: F-2, digest: e87467c664b166010b7a8241acd980dd84ae0343b7851901221634705effd60f}
+      - {question: F-2, digest: eba9c5a6037bc361a9021e10612d88bda578a703b6df5d93b7920e88a5f9d4a3}
       - {question: F-2, digest: 2ed24b7d67bddfd2024a2998f66109e50210446ec4debd6338e54b8d9a69ea84}
+      - {question: F-2, digest: 292639dfbea03ab6af2559d51f0625554b5ee90d0d6d469de455f3c47c87fae6}
       - {question: F-4, digest: f8b5f539a74f745660e13821a3624a9c173c18dd566249713ee605bbc7f67c14}
       - {question: F-4, digest: fc65d760e9131d195686637d7f37096494369ac78d96d98b724846d336e62e23}
+      - {question: F-4, digest: 2d978439d2a969fe926dc232909e09c50bef8492c8386c1120a1f8e375bee0ab}

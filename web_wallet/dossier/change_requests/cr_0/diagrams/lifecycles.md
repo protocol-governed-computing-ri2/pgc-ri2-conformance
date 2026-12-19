@@ -16,19 +16,6 @@ stateDiagram-v2
     class active final
 ```
 
-## enrollment
-
-```mermaid
-stateDiagram-v2
-    direction LR
-    state "enrolled" as enrolled
-    state "forgotten" as forgotten
-    [*] --> enrolled : enroll user
-    enrolled --> forgotten : forget user
-    classDef final font-weight:bold,stroke-width:3px
-    class forgotten final
-```
-
 ## wallet
 
 ```mermaid
@@ -36,6 +23,9 @@ stateDiagram-v2
     direction LR
     state "open" as open
     [*] --> open : open wallet
+    [*] --> open : open eth wallet
+    [*] --> open : open btc wallet
+    [*] --> open : open usd wallet
     classDef final font-weight:bold,stroke-width:3px
     class open final
 ```
