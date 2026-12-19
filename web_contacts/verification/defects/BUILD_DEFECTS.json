@@ -167,5 +167,17 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.steps: S6: web_contacts::DBWF_REGISTER_CONTACT routes created to notify_member, which is none of its steps"
+ },
+ {
+  "name": "CA-13: a domain artifact names an acceptor other than the domain's owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lib/ledger.py",
+    "old": "    return f\"{domain}_domain_owner\"\n",
+    "new": "    return f\"{domain}_owner\"\n"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check"
  }
 ]
