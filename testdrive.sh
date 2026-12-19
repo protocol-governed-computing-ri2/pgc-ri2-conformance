@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Run the conformance federation for people to use through their browser.
 #
-#   bash pgc-ri2-conformance/drive.sh           start the members on the store the last drive left
-#   bash pgc-ri2-conformance/drive.sh --fresh   start them on empty stores
+#   bash pgc-ri2-conformance/testdrive.sh           start the members on the store the last drive left
+#   bash pgc-ri2-conformance/testdrive.sh --fresh   start them on empty stores
 #
 # The script serves the releases manifest version 3 pins, each member in a serve process of its own
 # over the link (D135): web_contacts on 127.0.0.1:7879, web_mail_client on 7880 and web_wallet on
@@ -30,10 +30,10 @@ RELEASES=(
 case "${1:-}" in
   "") ;;
   --fresh) rm -rf "$DATA" ;;
-  *) echo "usage: drive.sh [--fresh]"; exit 2 ;;
+  *) echo "usage: testdrive.sh [--fresh]"; exit 2 ;;
 esac
 for r in "$FM" "${RELEASES[@]}"; do
-  [ -d "$r" ] || { echo "drive.sh: $r is missing; run conform.sh --clean first"; exit 1; }
+  [ -d "$r" ] || { echo "testdrive.sh: $r is missing; run conform.sh --clean first"; exit 1; }
 done
 
 # each member gets its own folder, its own secret, and one link key it shares with each peer
@@ -62,7 +62,7 @@ for _ in $(seq 1 50); do [ -s "$MAILBOX_SECRETS" ] && break; sleep 0.1; done
 for i in 0 1 2; do
   m=${MEMBERS[$i]}
   "$X/activate" "${RELEASES[$i]}" --data "$DATA/$m" > "$DATA/activate.$m.log" 2>&1 \
-    || { echo "drive.sh: activation refused $m; see $DATA/activate.$m.log"; stop; }
+    || { echo "testdrive.sh: activation refused $m; see $DATA/activate.$m.log"; stop; }
 done
 for i in 0 1 2; do
   m=${MEMBERS[$i]} peers=""
