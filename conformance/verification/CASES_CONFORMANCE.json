@@ -4,6 +4,7 @@
  "cases": [
   {
    "name": "SF-01: a registration waits for its notice, one notice goes, and the reply registers the contact",
+   "transports": ["one", "link"],
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
     {"check": {"stage": "awaiting_notice", "domain": "web_contacts", "type": "contact", "id": "@bachi"}},
@@ -13,6 +14,7 @@
   },
   {
    "name": "SF-02: the sender stops after its commit; the request crosses once, and a second delivery is dropped",
+   "transports": ["one", "link"],
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "stop": "after_commit"},
     {"check": {"stage": "awaiting_notice", "domain": "web_contacts", "type": "contact", "requests": {"domain": "web_contacts", "count": 1}}},
@@ -24,6 +26,7 @@
   },
   {
    "name": "SF-03: the receiver stops before it sends; on restart it sends once",
+   "transports": ["one", "link"],
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered"},
     {"deliver": "web_mail_client", "stop": "before_effect@web_mail_client.send_notice"},
@@ -34,6 +37,7 @@
   },
   {
    "name": "SF-03: the receiver stops after it sends and before it replies; on restart it replays the success",
+   "transports": ["one", "link"],
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered"},
     {"deliver": "web_mail_client", "stop": "after_effect@web_mail_client.send_notice"},
@@ -44,6 +48,7 @@
   {
    "name": "SF-04: the mail server takes the send and loses its acknowledgement; the notice is uncertain, and a retry sends nothing",
    "mailbox": {"inbox": [], "server": "loses_ack"},
+   "transports": ["one", "link"],
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_uncertain"}, {"operation": "web_contacts.mark_notice_uncertain", "outcome": "notice_uncertain"}]},
@@ -76,6 +81,31 @@
     {"run": "contacts.change_email", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "@bachi", "current_email": "fakepeachy+new@gmail.com"}, "expect": "contact_email_changed"},
     {"run": "contacts.forget", "domain": "web_contacts", "caller": "contacts administrator", "request": {"contact": "@bachi"}, "expect": "contact_forgotten"},
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@liam", "sends": 2}}
+   ]
+  },
+  {
+   "name": "SF-08: web_mail_client upgrades to release 2 while a notice waits; the pending request completes under the new release, with one send",
+   "starts_on": "earlier",
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
+    {"check": {"stage": "awaiting_notice", "domain": "web_contacts", "type": "contact", "id": "@bachi", "requests": {"domain": "web_contacts", "count": 1}}},
+    {"upgrade": true},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@bachi", "sends": 1}}
+   ]
+  },
+  {
+   "name": "SF-09: after the upgrade, neither member's earlier release takes its store back, and the pair still serves",
+   "starts_on": "earlier",
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"upgrade": true},
+    {"activate": "web_mail_client", "release": "web_mail_client.1@local_unsigned.0", "refused": "does not succeed"},
+    {"activate": "web_contacts", "release": "web_contacts.1@local_unsigned.0", "refused": "does not succeed"},
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "liam@omnibachi.org", "request": {"current_email": "liam@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
     {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@liam", "sends": 2}}
    ]
@@ -146,6 +176,22 @@
     {"run": "contacts.verify", "domain": "web_contacts", "caller": "member domain", "request": {"current_email": "fakepeachy@gmail.com"}, "expect": "person_verified", "gives": {"registered": false}},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
     {"run": "contacts.verify", "domain": "web_contacts", "caller": "member domain", "request": {"current_email": "fakepeachy@gmail.com"}, "expect": "person_verified", "gives": {"registered": true}}
+   ]
+  },
+  {
+   "name": "SF-13 and SF-18 over the link: each member refuses a post with a wrong key, from a stranger, for another recipient, under no permit or in another sender's name, and a forged reply runs nothing",
+   "transports": ["link"],
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"post": "web_mail_client", "from": "web_contacts", "key": "wrong", "item": {"entry": {"event_id": "forged", "from": "web_contacts", "request": "web_mail_client::DBSC_NOTICE", "takes": {"reference": "abababababababababababababababababababababababababababababababab"}}, "kind": "request", "to": "web_mail_client"}, "expect": "no valid signature"},
+    {"post": "web_mail_client", "from": "web_wallet", "item": {"entry": {"event_id": "forged", "from": "web_contacts", "request": "web_mail_client::DBSC_NOTICE", "takes": {"reference": "abababababababababababababababababababababababababababababababab"}}, "kind": "request", "to": "web_mail_client"}, "expect": "is no peer"},
+    {"post": "web_mail_client", "from": "web_contacts", "item": {"entry": {"event_id": "forged", "from": "web_contacts", "request": "web_mail_client::DBSC_NOTICE", "takes": {"reference": "abababababababababababababababababababababababababababababababab"}}, "kind": "request", "to": "web_contacts"}, "expect": "names the recipient"},
+    {"post": "web_mail_client", "from": "web_contacts", "item": {"entry": {"event_id": "forged", "from": "web_contacts", "request": "web_mail_client::DBSC_ADDRESS", "takes": {"reference": "abababababababababababababababababababababababababababababababab"}}, "kind": "request", "to": "web_mail_client"}, "expect": "permits web_contacts no request"},
+    {"post": "web_mail_client", "from": "web_contacts", "item": {"entry": {"event_id": "forged", "from": "web_wallet", "request": "web_mail_client::DBSC_NOTICE", "takes": {"reference": "abababababababababababababababababababababababababababababababab"}}, "kind": "request", "to": "web_mail_client"}, "expect": "names the sender"},
+    {"post": "web_contacts", "from": "web_mail_client", "item": {"entry": {"contract": "web_mail_client::DBSC_NOTICE", "event_id": "forged-reply", "from": "web_mail_client", "gives": {}, "outcome": "notice_not_sent", "reply_to": "forged"}, "kind": "reply", "to": "web_contacts"}, "expect": "admitted"},
+    {"settle": true, "expect": []},
+    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@bachi", "sends": 1}}
    ]
   },
   {

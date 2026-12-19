@@ -16,7 +16,7 @@
     {
      "do": "replace",
      "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
-     "old": "release: web_mail_client.1@local_unsigned.0",
+     "old": "release: web_mail_client.2@local_unsigned.0",
      "new": "release: web_mail_client.7@local_unsigned.0"
     }
    ],

@@ -29,5 +29,5 @@ declaration:
     answers:
       - {question: B-5, digest: a3588703410297a90fed606bba7b893c15b575cc4a4266c60b4b2afb5c48dfaf}
       - {question: B-6, digest: 517d75c9ed1c05fef0dfe1f3a9f76897ab4ff5d4dee490500d28e1fbe97ef54a}
-      - {question: O-1, digest: b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6}
+      - {question: O-1, digest: 56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487}
       - {question: O-6, digest: c6be0341e720fdade1d9e029acc8fa1115816760ab51be344c2fb3526ea748f8}

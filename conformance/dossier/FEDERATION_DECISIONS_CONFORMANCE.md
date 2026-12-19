@@ -61,4 +61,12 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: the session that closed the pair
+- question: F-2
+  cr: 2
+  answer_digest: 2ed24b7d67bddfd2024a2998f66109e50210446ec4debd6338e54b8d9a69ea84
+  designer_said: '"go ahead with web_mail_client CR_2 in one sweep"; manifest version 2 pins web_mail_client release 2, whose notice keeps its contract'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed the pair
 ```

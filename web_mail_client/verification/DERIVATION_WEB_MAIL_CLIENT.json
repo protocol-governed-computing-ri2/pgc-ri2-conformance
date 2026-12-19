@@ -29,8 +29,8 @@
     }
    ],
    "module": "7fb40586e846a9af43b2d56b20964ba51c8914cca6cb4f37f4535fa81d7c55ec",
-   "record": "6631240b91b11e155daeb868ba937d7d84e24c9a3edb742996835406459fa17d",
-   "snapshot": "c53e71d44aa00dda5f973cb88b8ca198d2c51bc045bf6e94eaff0648a4e9cfae",
+   "record": "b42ef9f4a5a0556d525a02c0bc4092ab85f8c0f7526854d5f4611d160aa9e9e0",
+   "snapshot": "aa00985d2114ab4cda2b75f27830dde0778369f3f330f4e48a34b99054809239",
    "why": ""
   },
   {
@@ -56,8 +56,8 @@
     }
    ],
    "module": "30035848f7bfbf979d5f5f0c0a8c11f6cfdd5cd71971fa3cb75aa252f07c45f5",
-   "record": "f5a450aaa0c6176000c995b4125b4d01c3a83a44c395f329389edfb3ecf2a867",
-   "snapshot": "c53e71d44aa00dda5f973cb88b8ca198d2c51bc045bf6e94eaff0648a4e9cfae",
+   "record": "fde644530c6c40fdb2a515c3ac7626b868aace56654b9c7e95b86e68a9060166",
+   "snapshot": "aa00985d2114ab4cda2b75f27830dde0778369f3f330f4e48a34b99054809239",
    "why": ""
   },
   {
@@ -80,8 +80,8 @@
     }
    ],
    "module": "4b1d0ff37aa342acd3058a4ec72ec320a39e42181556dfa5716d6d6641dfe163",
-   "record": "81aed5475e1b4ff0dcee4b592dc1db1e23f3e585f923fbb990f74c6a5531ce15",
-   "snapshot": "c53e71d44aa00dda5f973cb88b8ca198d2c51bc045bf6e94eaff0648a4e9cfae",
+   "record": "1e720c596f72e57db813c0c19e91f412c8c03eb5046036928323f366b5b0a8e5",
+   "snapshot": "aa00985d2114ab4cda2b75f27830dde0778369f3f330f4e48a34b99054809239",
    "why": ""
   },
   {
@@ -104,8 +104,8 @@
     }
    ],
    "module": "206ed56fd2987c7d33aac69e4207e95ffc5f12a5d514f938cc87413933d6507f",
-   "record": "49ffa02ee7b42e95ff5bca9a13feb9dffa6186ebdf81d42da8ad57d30aec17a9",
-   "snapshot": "c53e71d44aa00dda5f973cb88b8ca198d2c51bc045bf6e94eaff0648a4e9cfae",
+   "record": "71d1d112dc75d6f3a2c652bd323d1e8da53b50f0ef6572deddefde3d56e74e78",
+   "snapshot": "aa00985d2114ab4cda2b75f27830dde0778369f3f330f4e48a34b99054809239",
    "why": ""
   },
   {
@@ -119,7 +119,7 @@
    ],
    "inspector_reads": [
     {
-     "answer_sha256": "0097743628d5f4db52449767827def808e3d5f6af88ae925a5160845f58ce507",
+     "answer_sha256": "e3386e513068f8216125bb6fe591b9d13c51759941d441e7a66ab0e6f6d0b95a",
      "inputs": {
       "identity": "web_mail_client::DBCS_SEND_NOTICE"
      },
@@ -127,14 +127,14 @@
     }
    ],
    "module": "a3cdf0f59770caa3754c5c2f710ba252504a87b2e51fe64029b7d2ecd92af3f4",
-   "record": "946b7aab917239ba30d76fb78079f811d15c2a4742c2d7626cbf6a6f9e3f745b",
-   "snapshot": "c53e71d44aa00dda5f973cb88b8ca198d2c51bc045bf6e94eaff0648a4e9cfae",
+   "record": "a90f4cc14be2db9b735de09978f81247d8d77fa0938f32421bd3e7d3dbe7ef96",
+   "snapshot": "aa00985d2114ab4cda2b75f27830dde0778369f3f330f4e48a34b99054809239",
    "why": ""
   }
  ],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_MAIL_CLIENT.md",
-  "sha256": "6bc29c79111347e86a458bebb319fe7f6e20e27203d2833cdee5d4f73110c568"
+  "sha256": "eb4880916190b5db566036b2fe37977a12264c0c78fc24b4f4d76b7210f979ff"
  },
  "domain": "web_mail_client",
  "elements": [
@@ -327,7 +327,7 @@
   {
    "answers": [
     {
-     "digest": "b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6",
+     "digest": "56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487",
      "question": "O-1"
     },
     {
@@ -341,7 +341,7 @@
    ],
    "identity": "web_mail_client::DBCC_SEND_NOTICE",
    "kind": "capability_contract",
-   "sha256": "54acb6b9ed6656fd1b4c49eec197937422fdbe414162aab1681c9954ef4706f6"
+   "sha256": "38f56cdf6dc0a7db7da3814ad673c02c61db2154e2781559a8c779e251c5088b"
   },
   {
    "answers": [
@@ -422,7 +422,7 @@
   {
    "answers": [
     {
-     "digest": "b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6",
+     "digest": "56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487",
      "question": "O-1"
     },
     {
@@ -436,7 +436,7 @@
    ],
    "identity": "web_mail_client::DBCS_SEND_NOTICE",
    "kind": "domain_capability_side_effect",
-   "sha256": "b4518bd16835b03f207f36758123ef570a522f72bac7eac429ffb08defb82c6d"
+   "sha256": "5b9e8d8cd50db764e54477f891b7d1bf9c194422120c62def10a8f320b6fc276"
   },
   {
    "answers": [
@@ -611,7 +611,7 @@
      "question": "B-6"
     },
     {
-     "digest": "b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6",
+     "digest": "56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487",
      "question": "O-1"
     }
    ],
@@ -621,7 +621,7 @@
    ],
    "identity": "web_mail_client::DBTE_SEND_NOTICE",
    "kind": "transport_egress",
-   "sha256": "e0447d5102f89d72ad9aaab0cd7a842260447766412f3a4f5409c610a75bc338"
+   "sha256": "e049e846d493af8e24260da8eee9899adecc248022206cb59b81df6094886cdc"
   },
   {
    "answers": [
@@ -726,7 +726,7 @@
      "question": "B-6"
     },
     {
-     "digest": "b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6",
+     "digest": "56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487",
      "question": "O-1"
     },
     {
@@ -740,7 +740,7 @@
    ],
    "identity": "web_mail_client::DBTI_SEND_NOTICE",
    "kind": "transport_ingress",
-   "sha256": "a172c5e0985b0139ff8dc422b3e74b6c571b1227977edfe06d345d326b01b206"
+   "sha256": "fb614d3c1579002f6bd921f12fe836db7a77173fe2296e496752468a6f6296cb"
   },
   {
    "answers": [
@@ -805,7 +805,7 @@
   {
    "answers": [
     {
-     "digest": "b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6",
+     "digest": "56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487",
      "question": "O-1"
     }
    ],
@@ -815,7 +815,7 @@
    ],
    "identity": "web_mail_client::DBWF_SEND_NOTICE",
    "kind": "workflow",
-   "sha256": "5b75edbb38ae97cd72bf5451061fc2efcfa424eedcae2ef4e17c58a707d58f75"
+   "sha256": "5755ac616694777417ec437812a17c2807576ad409c83b7f2195c9b4517e56e9"
   },
   {
    "answers": [
@@ -830,7 +830,7 @@
    ],
    "identity": "web_mail_client::DERB_LIST_INBOX",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "5bb6ab83fdf42281071f72a64a255a75e4ec2433af2071e71abf0a8db0749cb5"
+   "sha256": "d9e526d9be2c822e4e0d9e7a77439ef54800bf69cd8cb5dba3f892ed76eed7bb"
   },
   {
    "answers": [
@@ -845,7 +845,7 @@
    ],
    "identity": "web_mail_client::DERB_MARK_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "216bd77b6cad4f424329fffce5dfcf7b7eb205f68f2575844f012019d0f4cadf"
+   "sha256": "ee11fde0bb8246a699ae942ca9b0636cc90fb47a28bf7d8d476bc4dc6dfb0c45"
   },
   {
    "answers": [
@@ -860,7 +860,7 @@
    ],
    "identity": "web_mail_client::DERB_OPEN_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "8f3a94a21787c9dfb32b83c800f580d5b3a4e3c0f901d8d2641bd08fdb145a6c"
+   "sha256": "602d832a8446a546599df46d2b27a368d94e5ec432512a0cf36b024df48e9d6f"
   },
   {
    "answers": [
@@ -875,7 +875,7 @@
    ],
    "identity": "web_mail_client::DERB_SEND_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "d104cb0c281fa5f50e7380a68d9fe7f2d2538e87dc311372a7ca259a28426c31"
+   "sha256": "252ec26034e8e412f53b4648712bbc37b21a799ab524bd78a36b60764113969b"
   },
   {
    "answers": [
@@ -890,7 +890,7 @@
    ],
    "identity": "web_mail_client::DERB_SEND_NOTICE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "09668400217c3ab4b5e7ccd4ee4784e5a68c9843803efff0356ad8b5e5a6fb35"
+   "sha256": "b6d805aea576f6264cfa3edbae0e2c2778de1d6f676ba97a12fa7e40bd433323"
   },
   {
    "answers": [
@@ -1178,9 +1178,9 @@
   }
  ],
  "ledger": {
-  "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md",
+  "file": "CR_2_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md",
   "identity": "web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT",
-  "sha256": "12a23678277a5c153ffc01014033ece5b1d94b8cffd4954db6a3982fd0ebabd5"
+  "sha256": "a1d7c7a17521825621390613afc10b1bb4d93ab8021f4f8d2afedcfd6a541d6b"
  },
  "measures": {
   "declaration": {
@@ -1211,8 +1211,8 @@
   {
    "cases_held": 36,
    "counts": true,
-   "record": "5f55c03f68f6cddaf77bdb1622a305d1194f9835144435b68203fdce354f6d48",
-   "snapshot": "36fb06485bc16a757194d2e152ff03573eab63f03552f8ccbe61f6df0484c690",
+   "record": "0a73e03d7eb04d18f9610a56d0f4e95479bc8a7f1cfe81ce3cfdfee59fb96efb",
+   "snapshot": "14fb4a4e68e06c91a16c246b0479a0dbcd912466468a0c7fe27fedbcd8e913d1",
    "why": ""
   }
  ],

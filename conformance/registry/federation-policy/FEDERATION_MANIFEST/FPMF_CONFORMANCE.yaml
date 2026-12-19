@@ -14,8 +14,8 @@ declaration:
       release: web_contacts.2@local_unsigned.0
       seal: e7fc06f030511e2095430b4994f4126e655ffd3235bb908da4678e16eae664b0
     - domain: web_mail_client
-      release: web_mail_client.1@local_unsigned.0
-      seal: 36fb06485bc16a757194d2e152ff03573eab63f03552f8ccbe61f6df0484c690
+      release: web_mail_client.2@local_unsigned.0
+      seal: 14fb4a4e68e06c91a16c246b0479a0dbcd912466468a0c7fe27fedbcd8e913d1
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}
@@ -23,6 +23,6 @@ declaration:
     ledger: conformance::FEDERATION_LEDGER_CONFORMANCE
     answers:
       - {question: F-2, digest: e87467c664b166010b7a8241acd980dd84ae0343b7851901221634705effd60f}
-      - {question: F-2, digest: e98fa3e0fb06a58639e7cbd97a3dbb6a0223730d7fde8a5aad3a9471cf66e093}
+      - {question: F-2, digest: 2ed24b7d67bddfd2024a2998f66109e50210446ec4debd6338e54b8d9a69ea84}
       - {question: F-4, digest: f8b5f539a74f745660e13821a3624a9c173c18dd566249713ee605bbc7f67c14}
       - {question: F-4, digest: fc65d760e9131d195686637d7f37096494369ac78d96d98b724846d336e62e23}

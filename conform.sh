@@ -264,10 +264,13 @@ section "web_mail_client"
 M=$C/web_mail_client
 CRM=$M/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_MAIL_CLIENT.md
 CR1M=$M/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md
+CR2M=$M/dossier/change_requests/cr_2/CR_2_REQUEST_WEB_MAIL_CLIENT.md
 check "web_mail_client's CR_0 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CRM" --check
 check "web_mail_client's CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
 check "web_mail_client's CR_1 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1M" --check
 check "web_mail_client's CR_1 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR1M" "$W" "$TMP/carry_mail1"
+check "web_mail_client's CR_2 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR2M" --check
+check "web_mail_client's CR_2 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR2M" "$W" "$TMP/carry_mail2"
 cr0_copy "$TMP/mail_release0" web_mail_client
 MC=$TMP/mail_release0/web_mail_client
 check "web_mail_client's CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
@@ -275,9 +278,17 @@ check "web_mail_client's CR_0 projects in a copy of the dossier that holds it al
 check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$MC" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
 MR0=$TMP/mail_releases/$(ls "$TMP/mail_releases" | head -1)
+cr_copy "$TMP/mail_release1" web_mail_client 1
+MC1C=$TMP/mail_release1/web_mail_client
+check "web_mail_client's CR_1 projects in a copy of the dossier that holds CR_0 and CR_1" "change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$MC1C/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md" "$W/pgc-ri2-transformation"
 check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$MC1C" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases" \
+  --change "$MC1C/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
+MR1=$(new_release "$TMP/mail_releases" "$(basename "$MR0")")
+check "web_mail_client's release 2 builds on release 1 from CR_2, the notice's new words, the same as a build from scratch" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$M" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases" \
-  --change "$M/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
+  --change "$M/dossier/CR_2_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR1"
 
 }
 
@@ -286,13 +297,14 @@ section "the conformance federation"
 # the pair composes under one manifest: release 1 of each, two authorities, and the two services
 # each may ask of the other. The manifest feeds run, deliver and serve an asker
 F=$C/conformance
-FM=$INTO/snapshots/federations/conformance/releases/1/manifest
+FM=$INTO/snapshots/federations/conformance/releases/2/manifest
+FM1=$INTO/snapshots/federations/conformance/releases/1/manifest
 WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/2/behavior
-MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/1/binding
+MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/2/binding
 check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
   python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
-  "$F/dossier/CR_1_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
-check "manifest version 0 seals on release 1 of both members, and version 1 on it with web_contacts' release 2, under two authorities, so it is a federation (SF-14)" "under 2 authorities, so it is a federation" \
+  "$F/dossier/CR_2_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
+check "manifest version 0 seals on release 1 of both members, version 1 on it with web_contacts' release 2, and version 2 on that with web_mail_client's release 2, under two authorities, so it is a federation (SF-14)" "under 2 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
 check "construction refuses each planted federation defect (F1, F5 to F8)" "cases, 0 failed" \
@@ -329,10 +341,17 @@ federation_probe() {
 check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
   "^serve takes both members" federation_probe
 # the recovery and privacy cases, each on a store of its own; SF-10 starts from release 0's scenario store
-check "the pair's recovery and privacy cases hold, and each open case says why (SF-01 to SF-18)" "cases, 0 failed" \
+# SF-08 and SF-09 start on manifest version 1 and upgrade web_mail_client to its release 2
+check "the pair's recovery and privacy cases hold, and each open case says why (SF-01 to SF-19)" "cases, 0 failed" \
   python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_CONFORMANCE.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
-  --secrets "$INTO/data/platform/secrets" --seed "$INTO/data"
+  --secrets "$INTO/data/platform/secrets" --seed "$INTO/data" --earlier "$FM1"
+# the link: each member in a serve process of its own, with its own store and link key, over HTTP.
+# SF-01 to SF-04 hold as on one platform, and each member refuses a forged post (SF-13, SF-18)
+check "the pair runs as two serve processes over the link: SF-01 to SF-04 hold as on one platform, and each member refuses a forged post (SF-13, SF-18)" "cases, 0 failed" \
+  python3 -I "$T/evidence/run_federation_link.py" "$FM" "$F/verification/CASES_CONFORMANCE.json" --store "$INTO/snapshots" \
+  --work "$TMP/federation_link" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
+  --secrets "$INTO/data/platform/secrets" --port 7980
 
 }
 
