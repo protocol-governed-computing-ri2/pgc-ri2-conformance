@@ -93,7 +93,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
 - through: a web page
   enters:
     user: a User_ID, or nothing for every wallet
-  sees: the wallets, each with its wallet address and User_ID
+  sees: the wallets, each with its wallet address, kind and User_ID
   updates: nothing
   messages:
     - Not authorized.
@@ -373,6 +373,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     when_none_given: lists every record
   visible:
     - user
+    - kind
     - stage
   at_most: 100
   type: simple

@@ -38,7 +38,7 @@ declaration:
     - {name: wallet_address, type: text, role: attribute, required: false, erased_by: forget_contact}
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
-    states: [awaiting_notice, registered, notice_failed, notice_uncertain, deleted]
+    states: [awaiting_notice, registered, notice_failed, notice_uncertain, kyc_accepted, deleted]
     initial: [awaiting_notice]
     final: [deleted]
     transitions:
@@ -49,12 +49,14 @@ declaration:
       - {from: notice_failed, to: awaiting_notice, by: retry_notice}
       - {from: notice_uncertain, to: notice_failed, by: confirm_non_delivery}
       - {from: registered, to: registered, by: change_contact_email}
+      - {from: registered, to: kyc_accepted, by: accept_kyc}
       - {from: registered, to: deleted, by: forget_contact}
       - {from: awaiting_notice, to: deleted, by: forget_contact}
       - {from: notice_failed, to: deleted, by: forget_contact}
       - {from: notice_uncertain, to: deleted, by: forget_contact}
+      - {from: kyc_accepted, to: deleted, by: forget_contact}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: 601a13b1235f8135ad0643f40321e59bcf87f31c87047d26509359f9488d07a7}
-      - {question: O-1, digest: 83285f1eea270f64cd75656fb91340cd606336324c0e5660e947d406b5f853ff}
+      - {question: C-1, digest: 71f59d301311414df6785aab81b595f5c061e43436f96380689a2737923dc747}
+      - {question: O-1, digest: aff12e5a508dda50f32f9ec7cf9a17880b7cb1604123096baf1aa5275821b94f}

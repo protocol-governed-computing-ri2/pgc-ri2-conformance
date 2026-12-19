@@ -10,7 +10,7 @@ envelope:
 declaration:
   domain: web_contacts
   change: new
-  subjects: "A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered."
+  subjects: "A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. The contacts administrator accepts KYC for a registered person who wants a wallet, and web_contacts then asks web_wallet to enroll them, under web_contacts' own reference for the person. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered."
   authority_claim:
     authority: claimed
     basis: "web_contacts holds people's names and email addresses, so its owner decides every change to its rules."
@@ -24,9 +24,9 @@ declaration:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: P-1, digest: 39226a0466312451b35bb0bab8f55908dc352b67ab034fd1b0f950df5eb64cdb}
-      - {question: P-2, digest: bfb06299de25f61414f7a5ae23f4f85514f919beacf08e2742c462907bcf7dec}
+      - {question: P-2, digest: c22adb58e7c1067f589ec228d54043660181fc2d1a4c7c6c03b5408c0c51a6d2}
       - {question: B-1, digest: a2d5568851ae4d0ec412c985340970034843feace50f8d3c921b4ae2740d493a}
       - {question: B-2, digest: ffa711648b4027e3d8e68b6b2e6cdda31c225ad10184b113b9830a8da352f819}
       - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
-      - {question: B-8, digest: 5e041cbea887026045e34f9e4d92a56e2ccde5cb5c9a18d256b61891f77a8008}
-      - {question: C-5, digest: 1bcd11dcf51065fafeafca7b3a801e14c3ef7e1adec6937626b6b359d56e7835}
+      - {question: B-8, digest: ccd54ebe9ce1e90e3dfe292ee718ee08b8a46f422fce66158bf39e01bb0e0bbc}
+      - {question: C-5, digest: 310da8449ab1b05c10b043cf848fc4311736432679ceba4894f530492c8a2ed0}

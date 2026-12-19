@@ -10,7 +10,7 @@
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_WALLET.md",
-  "sha256": "7ced04fed4af73ad5647829436db809860b5831fec4bce2b29901b1826ff5874"
+  "sha256": "11a011aa1c876c662801bb69f6020a5dc5d5782724dc5e53ac39537b55938b47"
  },
  "domain": "web_wallet",
  "elements": [
@@ -251,7 +251,7 @@
      "question": "B-6"
     },
     {
-     "digest": "2b42de6f23f208518c1a123eb3354ebb5a538b2a4ab6b18d6aceb2664770c7ad",
+     "digest": "b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1",
      "question": "O-1"
     }
    ],
@@ -261,7 +261,7 @@
    ],
    "identity": "web_wallet::DBTE_LIST_WALLETS",
    "kind": "transport_egress",
-   "sha256": "317607931c7577271538d8ec3559a2bb17d002b96df3854050f64c3bacfa4216"
+   "sha256": "48b6790f78f5849d9afaf711108c4b3a151c91e240a6123996a715530d5fd8e3"
   },
   {
    "answers": [
@@ -377,7 +377,7 @@
      "question": "B-6"
     },
     {
-     "digest": "2b42de6f23f208518c1a123eb3354ebb5a538b2a4ab6b18d6aceb2664770c7ad",
+     "digest": "b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1",
      "question": "O-1"
     }
    ],
@@ -387,7 +387,7 @@
    ],
    "identity": "web_wallet::DBTI_LIST_WALLETS",
    "kind": "transport_ingress",
-   "sha256": "5a831a483158ea75ddd266baa1df3203b8815d9a6e3af6878095d88decc4e9bf"
+   "sha256": "c9bdfe6439d23f6d39429f86755c9492bf5b0e1bca733c5e972ca971f36c515b"
   },
   {
    "answers": [
@@ -515,7 +515,7 @@
   {
    "answers": [
     {
-     "digest": "2b42de6f23f208518c1a123eb3354ebb5a538b2a4ab6b18d6aceb2664770c7ad",
+     "digest": "b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1",
      "question": "O-1"
     },
     {
@@ -529,7 +529,7 @@
    ],
    "identity": "web_wallet::DBWF_LIST_WALLETS",
    "kind": "workflow",
-   "sha256": "9f80e44e62c5717b13d3d526323fb13438dab7ea0a5e2b29f7172c49ac34a5a0"
+   "sha256": "a5c88db77b76eeccda3ee798f2e6f27bbaf48d25cec2cdaada45cb80259ef73a"
   },
   {
    "answers": [
@@ -923,7 +923,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
   "identity": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
-  "sha256": "a7f042c48cb9aea23f1350695c18f54fb259d996912300520c8a3d0535f3c9ae"
+  "sha256": "31f775bfa3f6d004ab7f953d02b475aa1d4be5aaf2a26ecf0f6f2ee4626844b5"
  },
  "measures": {
   "declaration": {
@@ -954,8 +954,8 @@
   {
    "cases_held": 17,
    "counts": true,
-   "record": "fdd55d3c969acfd05395c43056382f5e3b5c00578c5652ad713c0d91522766ba",
-   "snapshot": "b128f037ee6597edca6bbf7bc24686e95ef15dff42c60d7ba5e974343c557775",
+   "record": "1a3c8aa02137e22b7df73d26afea6922a15ce9719917e5322b4c2857b0fbd8ba",
+   "snapshot": "0c4a31098959845609d8410628e1d49cf5859d47a85faa070587ba7df34a6a56",
    "why": ""
   }
  ],

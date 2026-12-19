@@ -41,7 +41,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: f1eee69a709fdc0943d4ef251c0c3e77cab2f8c88430dda45309a70be750d0bf
+  answer_digest: f9b9afa6d9d733af31368e772c509472809308a83920f716efa803ff5b08162d
   designer_said: WF-4: confirmed in the package, from the CR Q4.9, Q4.10, Q4.13, Q8.4, Q8.8, Q8.14
   origin: designer_supplied
   confirmed_by: the owner
@@ -73,7 +73,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: 1377bc847f8409ca582254832fb969649a236a62c6ef5bcd97f82c9f8ac98325
+  answer_digest: bfdf6cde6b2ff4c1a239e31073d1ae0dee92acac094591c44a96428304259b73
   designer_said: WF-1 (decision), WF-3 (decision), WF-4 (decision), WF-5 (decision), WF-6 (decision), WF-7 (decision): confirmed in the package, from the CR Q4.1, Q4.2, Q4.3, Q4.10, Q4.11, Q5.1, Q5.2, Q8.1, Q8.5, Q8.11; Q4.4, Q4.8, Q4.10, Q6.6, Q8.3, Q8.7, Q8.13; Q4.4, Q6.5, Q8.17, Q8.23; Q4.4, Q6.5, Q8.18, Q8.24; Q4.4, Q6.5, Q8.19, Q8.25; Q4.9, Q4.10, Q4.13, Q8.4, Q8.8, Q8.14
   origin: designer_supplied
   confirmed_by: the owner
@@ -329,7 +329,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 2b42de6f23f208518c1a123eb3354ebb5a538b2a4ab6b18d6aceb2664770c7ad
+  answer_digest: b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1
   designer_said: WF-4: confirmed in the package, from the CR Q4.9, Q4.10, Q4.13, Q8.4, Q8.8, Q8.14
   origin: designer_supplied
   confirmed_by: the owner
@@ -361,7 +361,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 236efbda0e2c017f336b624a3f518572a2e16d912fc07f71d9e82b575693d5aa
+  answer_digest: a5d69325d88fc92a25f52f4f58d1f7234faa60568832e073b2805a1fc2dd1a31
   designer_said: WF-1 (decision), WF-3 (decision), WF-4 (decision), WF-5 (decision), WF-6 (decision), WF-7 (decision): confirmed in the package, from the CR Q4.1, Q4.2, Q4.3, Q4.10, Q4.11, Q5.1, Q5.2, Q8.1, Q8.5, Q8.11; Q4.4, Q4.8, Q4.10, Q6.6, Q8.3, Q8.7, Q8.13; Q4.4, Q6.5, Q8.17, Q8.23; Q4.4, Q6.5, Q8.18, Q8.24; Q4.4, Q6.5, Q8.19, Q8.25; Q4.9, Q4.10, Q4.13, Q8.4, Q8.8, Q8.14
   origin: designer_supplied
   confirmed_by: the owner

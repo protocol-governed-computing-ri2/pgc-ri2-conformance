@@ -208,7 +208,7 @@ AC-2:
    | Operation | Who | What happens | Refused when, and what the caller is told |
    | --- | --- | --- | --- |
    | `Q4.8` Open wallet | The wallet operator, for a User_ID and a kind | The wallet subdomain opens another wallet of that kind under the User_ID, with a new wallet address. It announces `DBEV_WALLET_OPENED` | The kind is none of ETH, BTC and USD: "The kind is ETH, BTC or USD." See also Q4.10 |
-   | `Q4.9` List wallets | The wallet operator | The service shows the wallets of the User_ID the operator gives, or every wallet when they give none: at most 100, in the order they opened, each with its wallet address and User_ID. It announces `DBEV_WALLETS_LISTED` | See Q4.10 |
+   | `Q4.9` List wallets | The wallet operator | The service shows the wallets of the User_ID the operator gives, or every wallet when they give none: at most 100, in the order they opened, each with its wallet address, kind and User_ID. It announces `DBEV_WALLETS_LISTED` | See Q4.10 |
 
 8. `Q4.10` The service refuses a caller who may not perform the operation with "Not authorized."
 9. `Q4.11` The service keeps each reference and User_ID exactly as given, and compares them exactly.
@@ -505,7 +505,7 @@ WF-4:
       same_when: exactly
       states: [open]
       when_none_given: lists every record
-    visible: [user, stage]
+    visible: [user, kind, stage]
     at_most: 100
     authorization:
       actors: [wallet operator]
@@ -523,7 +523,7 @@ WF-4:
       through: a web page
       enters:
         user: a User_ID, or nothing for every wallet
-      sees: the wallets, each with its wallet address and User_ID
+      sees: the wallets, each with its wallet address, kind and User_ID
       updates: nothing
     type: simple
     trigger: {intent: list wallets}

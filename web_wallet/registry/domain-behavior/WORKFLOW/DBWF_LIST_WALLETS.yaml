@@ -28,7 +28,7 @@ declaration:
         - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_wallet::DPOT_WALLET
-      visible: [user, stage]
+      visible: [user, kind, stage]
       at_most: 100
       states: [open]
       when_none: lists_every_record
@@ -36,5 +36,5 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: O-1, digest: 2b42de6f23f208518c1a123eb3354ebb5a538b2a4ab6b18d6aceb2664770c7ad}
+      - {question: O-1, digest: b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1}
       - {question: B-7, digest: de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a}

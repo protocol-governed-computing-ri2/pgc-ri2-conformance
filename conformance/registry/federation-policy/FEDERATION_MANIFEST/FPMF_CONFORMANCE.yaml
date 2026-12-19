@@ -18,7 +18,7 @@ declaration:
       seal: 14fb4a4e68e06c91a16c246b0479a0dbcd912466468a0c7fe27fedbcd8e913d1
     - domain: web_wallet
       release: web_wallet.0@local_unsigned.0
-      seal: b128f037ee6597edca6bbf7bc24686e95ef15dff42c60d7ba5e974343c557775
+      seal: 0c4a31098959845609d8410628e1d49cf5859d47a85faa070587ba7df34a6a56
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}

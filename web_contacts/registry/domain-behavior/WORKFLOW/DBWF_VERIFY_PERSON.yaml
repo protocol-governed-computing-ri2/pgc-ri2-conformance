@@ -31,11 +31,11 @@ declaration:
       visible: []
       at_most: 1
       answers: registered
-      states: [registered]
+      states: [registered, kyc_accepted]
       when_none: lists_nothing
   announces: [web_contacts::DBEV_PERSON_VERIFIED]
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 57baae48918fb50ccc3b4834cbbf8c3d25d8a85dab52bfac529dfe127d79548e}
+      - {question: O-1, digest: 605ce25ecb5ea30b6c6a3498b8ded6a436f3c6886fc05767dcb8a6638f3acd30}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
