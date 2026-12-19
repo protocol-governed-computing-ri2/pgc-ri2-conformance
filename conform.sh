@@ -5,6 +5,13 @@
 #   bash pgc-ri2-conformance/conform.sh --clean   move the workspace's snapshots/, evidence/ and data/ aside,
 #                                                 then build them fresh in the workspace
 #   add --verbose to either                       print a line for every check, not one for each section
+#   add --serial to either                        run the streams one after another, to read a failure in order
+#
+# After the platforms, the script runs its sections in streams. web_contacts and web_mail_client build
+# at once. Then the conformance federation, the web interface and the release test run at once. Each
+# stream keeps its own counts, log and check outputs, and the script prints each stream's lines whole,
+# in a fixed order. Seals that run at once share the store: construction binds each name under the
+# store's lock, and build.py builds the platform under its own lock.
 #
 # The script builds and tests the three machine workspaces, seals both platforms' genesis, and builds
 # web_contacts and web_mail_client (pgc-ri2-transformation/tools/build.py). Each domain builds as a
@@ -33,13 +40,15 @@
 # checks.log, one line per check, and out/, each check's output. The script exits 1 when any check fails.
 set -u
 
-usage() { echo "usage: conform.sh [--clean] [--verbose]"; exit 2; }
+usage() { echo "usage: conform.sh [--clean] [--verbose] [--serial]"; exit 2; }
 MODE=scratch
 VERBOSE=0
+SERIAL=0
 for a in "$@"; do
   case "$a" in
     --clean) MODE=clean ;;
     --verbose) VERBOSE=1 ;;
+    --serial) SERIAL=1 ;;
     *) usage ;;
   esac
 done
@@ -59,6 +68,8 @@ FAIL=0
 FAILED=()
 START=$SECONDS
 LAST=$SECONDS
+STREAM=main
+NCHK=0
 . "$HOME/.cargo/env"
 
 check() {
@@ -67,8 +78,8 @@ check() {
   local out code n
   out=$("$@" 2>&1)
   code=$?
-  n=$((PASS + FAIL + 1))
-  printf '%s\n' "$out" > "$TMP/out/$n.txt"
+  NCHK=$((NCHK + 1))
+  printf '%s\n' "$out" > "$TMP/out/$STREAM-$NCHK.txt"
   if [ $code -eq 0 ] && printf '%s\n' "$out" | grep -Eq -- "$want"; then
     PASS=$((PASS + 1))
     SECT_OK=$((SECT_OK + 1))
@@ -147,6 +158,43 @@ cr0_copy() {
   rm -f "$into/$dom/dossier/MANIFEST_$up.yaml.bak"
 }
 
+# the streams: after the platforms, the domains build at once, then the federation, the web interface
+# and the release test run at once. Each stream keeps its own counts, log and outputs, and the script
+# prints each stream's lines whole, in a fixed order. --serial runs them one after another
+run_stream() {
+  local name=$1
+  shift
+  (
+    STREAM=$name
+    LOG=$TMP/log.$name
+    PASS=0 FAIL=0 NCHK=0 SECT=""
+    FAILED=()
+    "$@"
+    section_end
+    echo "$PASS $FAIL" > "$TMP/count.$name"
+    printf '%s\n' ${FAILED[@]+"${FAILED[@]}"} > "$TMP/failed.$name"
+  ) > "$TMP/stream.$name" 2>&1
+}
+spawn() {
+  if [ $SERIAL = 1 ]; then run_stream "$@"; else run_stream "$@" & fi
+}
+join_streams() {
+  local name p f
+  wait
+  for name in "$@"; do
+    cat "$TMP/stream.$name"
+    [ -f "$TMP/log.$name" ] && cat "$TMP/log.$name" >> "$LOG"
+    read -r p f < "$TMP/count.$name"
+    PASS=$((PASS + p)) FAIL=$((FAIL + f))
+    while IFS= read -r line; do [ -n "$line" ] && FAILED+=("$line"); done < "$TMP/failed.$name"
+  done
+}
+
+# the paths more than one stream reads
+C0=$TMP/release0/web_contacts
+SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
+
+stream_contacts() {
 section "web_contacts"
 CR=$D/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md
 CR1=$D/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
@@ -188,6 +236,9 @@ SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
 check "the state cases pass on release 0 (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation of release 0" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
+}
+
+stream_mail() {
 section "web_mail_client"
 M=$C/web_mail_client
 CRM=$M/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_MAIL_CLIENT.md
@@ -207,6 +258,9 @@ check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a 
   python3 -I "$T/build.py" domain "$M" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases" \
   --change "$M/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
 
+}
+
+stream_federation() {
 section "the conformance federation"
 # the pair composes under one manifest: release 1 of each, two authorities, and the two services
 # each may ask of the other. The manifest feeds run, deliver and serve an asker
@@ -259,6 +313,9 @@ check "the pair's recovery and privacy cases hold, and each open case says why (
   --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
   --secrets "$INTO/data/platform/secrets" --seed "$INTO/data"
 
+}
+
+stream_web() {
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store
 web_probe() {
@@ -288,6 +345,9 @@ web_probe() {
 }
 check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 10 of 10$" web_probe
 
+}
+
+stream_release() {
 section "the release test: TEST_CR_1 and TEST_CR_2 on a copy of web_contacts"
 RT=$TMP/release_test
 mkdir -p "$RT"
@@ -350,6 +410,18 @@ check "activation at release 2 retires the note" "PBSW_DELETE_RECORD_TYPE web_co
 check "READ_RECORD_TYPE refuses the note, which release 2 does not seal" "seals no such record type" bash -c "$X/ready $R2S --data $RT/data --type web_contacts.note 2>&1; true"
 check "release 2 serves the store" "person_verified" "$X/run" "$R2S" "${VERIFY[@]}"
 
+}
+
+section_end
+spawn contacts stream_contacts
+spawn mail stream_mail
+join_streams contacts mail
+spawn federation stream_federation
+spawn web stream_web
+spawn release stream_release
+join_streams federation web release
+SECT="" LAST=$SECONDS
+
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
 python3 -I -c 'import json,sys; print("\n".join(f"{n["name"]} {n["identity"]}" for n in sorted(json.load(open(sys.argv[1])), key=lambda n: n["name"])))' \
@@ -361,7 +433,7 @@ section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
   --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" --defects "$D/verification/defects/BUILD_DEFECTS.json"
-sed 's/^/      /' "$TMP/out/$((PASS + FAIL)).txt"
+sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
 section_end
 printf '\n%s checks: %s passed, %s failed, in %ss. Scratch folder: %s\n' $((PASS + FAIL)) $PASS $FAIL $((SECONDS - START)) "$TMP"
