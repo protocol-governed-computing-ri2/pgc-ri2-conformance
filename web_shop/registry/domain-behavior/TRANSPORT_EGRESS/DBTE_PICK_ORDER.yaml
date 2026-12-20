@@ -10,13 +10,13 @@ envelope:
 declaration:
   operation_identity: shop.pick_order
   result_classes:
-    - {outcome: order_picked, result_class: accepted, says: The unit is picked.}
-    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
+    - {outcome: order_picked, result_class: accepted, says: The order is picked.}
+    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
     - {outcome: refused_not_paid, result_class: refused, says: The order is not paid.}
     - {outcome: refused, result_class: refused}
   normalization: []
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-6, digest: 32ef5b8ebe156a20f4f8d18c3842843b1aacd8ab43eb6971be50f70b08c7c81f}
-      - {question: O-1, digest: 0167e3fe29a6e7c7ce33f494ebd1bb4652b1393fc4665e751288ba0fbcbc7188}
+      - {question: B-6, digest: 6e92b66fe1e531d8b288a25c63a93cea6bd729f3d8119277a298abdd3378a20c}
+      - {question: O-1, digest: f56c5e3fb899d6f6b4953b2db401c34e72d2e37cbbee802ada74a292ebe6b2c5}

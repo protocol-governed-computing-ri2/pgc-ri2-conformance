@@ -13,24 +13,24 @@ declaration:
         operation_identity: shop.ship_order
         authorization: {when: "actor.name == 'warehouse'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
-          - {input: unit, from: "the unit's id"}
+          - {input: order, from: "the order's id"}
     - event:
         event: web_shop::DBEV_ORDER_PAID
         authorized_by: {constitution: web_shop::DPCN_WEB_SHOP, requirement: WS-101}
         inputs:
-          - {input: unit, carried: unit}
-        when: {carried: unit, in: [picked]}
+          - {input: order, carried: order}
+        when: {carried: order, in: [picked]}
     - event:
         event: web_shop::DBEV_ORDER_PICKED
         authorized_by: {constitution: web_shop::DPCN_WEB_SHOP, requirement: WS-102}
         inputs:
-          - {input: unit, carried: unit}
-        when: {carried: unit, in: [picked]}
+          - {input: order, carried: order}
+        when: {carried: order, in: [picked]}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 82bceb66285c29567f6e994cc0d419cd351d6d6ed24993e5a07726c0a3af59ad}
-      - {question: B-6, digest: 8c5828de5c03b0ee58df4b2f50045ce09d5c4cfd58ea0b6c7a50b3a111edaf1b}
-      - {question: O-1, digest: 818d79dce3441ef780c56a37d3cecb9b4783a50dad2309d5438390c3d5ee9dc5}
-      - {question: O-6, digest: 210bc43f58e6e277dd6572cfabaca3f439073e5303f7b12e5b4963068d4fe37e}
-      - {question: O-6, digest: 6f633341b6414dc916a9f4db63d8e03f1888703d40812c99bd504d405ecc4389}
+      - {question: B-5, digest: b26bfafb2a438bddeaffc6357752d84d664f889f2cff90e03749053466b9226f}
+      - {question: B-6, digest: 01abde975e0da38c429c5ce02bbf32855542913ca5de44592e44e10b283136d1}
+      - {question: O-1, digest: d15cfa236811127ab5a3ccc6d99e724aa3e62e8db65f8bf56dfa150753758a1b}
+      - {question: O-6, digest: f0bd8d64f3e66aefe48bb4be69afb4211fccfa67f8b96ac81a522692c287f590}
+      - {question: O-6, digest: fcd5a9bbaa0c6cbfb73c4b6873cf6d3c58fad50544170d7e51f19625b4af17f8}

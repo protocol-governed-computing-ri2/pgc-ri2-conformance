@@ -10,7 +10,7 @@ envelope:
 declaration:
   restates:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
-    digest: cfc165b8f69b5f50af9f5f474db2f5c9b2bf3a1004694970767cc7fd0406f560
+    digest: 87bd5aa2fa7e9c1e027980fccf8b5a0d1e69cb572e0aed78b2ec283d46b31fd0
   applies_to: [domain_behavior]
   enforcement:
     - requirement: WS-1
@@ -28,31 +28,26 @@ declaration:
       refuses_when: add_unit_rule_3
       evidence: observational
       title: "add unit, rule 3"
-    - requirement: WS-4
-      checked: execution
-      refuses_when: record_customer_rule_4
-      evidence: observational
-      title: "record customer, rule 4"
     - requirement: WS-101
       checked: execution
       evidence: observational
       title: ship order on order paid
-      reason: a picked unit that is paid for needs nothing more to ship
+      reason: a picked order that is paid for needs nothing more to ship
       authorizes: {operation: ship_order, on_event: order_paid}
     - requirement: WS-102
       checked: execution
       evidence: observational
       title: ship order on order picked
-      reason: a picked unit that is paid for needs nothing more to ship
+      reason: a picked order that is paid for needs nothing more to ship
       authorizes: {operation: ship_order, on_event: order_picked}
     - requirement: WS-201
       checked: execution
       evidence: observational
-      title: cancel order on unit ordered too long
+      title: expire order on order ordered too long
       reason: a unit no shopper pays for goes back on the shelf for the next customer
       authorizes:
-        operation: cancel_order
-        on_deadline: {record: unit, state: ordered}
+        operation: expire_order
+        on_deadline: {record: order, state: ordered}
   conditions:
     - condition: add_item_rule_1
       over: request
@@ -69,18 +64,12 @@ declaration:
       operation: add_unit
       check: "barcode.matches('[^ ]')"
       says: "'A unit needs a barcode.'"
-    - condition: record_customer_rule_4
-      over: request
-      operation: record_customer
-      check: "wallet_address.matches('[^ ]')"
-      says: "'A customer needs a wallet address.'"
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-2, digest: 45b9b3ed90a4f3b4d0a363250b2cb8e5fb4a383736229ba8c9cffce1abfcf4a9}
       - {question: O-2, digest: 561117530185b6ac3bc755b7f6a8917fad40f76fdcb8c574f88c954a145b2094}
       - {question: O-2, digest: 532ecb655cc77376030df4bcb17d10f3410bb4c43fe4910e80e0839db74936e4}
-      - {question: O-2, digest: fe4632a34bbaf6538fee7f6e7b627fcfd6f0062ff80037b8aeffadb95f6f16ae}
-      - {question: O-6, digest: 210bc43f58e6e277dd6572cfabaca3f439073e5303f7b12e5b4963068d4fe37e}
-      - {question: O-6, digest: 6f633341b6414dc916a9f4db63d8e03f1888703d40812c99bd504d405ecc4389}
-      - {question: O-7, digest: 88119c0ec0a29409b4f20ff465c20c50920abe4c7a3184924c42837409848626}
+      - {question: O-6, digest: f0bd8d64f3e66aefe48bb4be69afb4211fccfa67f8b96ac81a522692c287f590}
+      - {question: O-6, digest: fcd5a9bbaa0c6cbfb73c4b6873cf6d3c58fad50544170d7e51f19625b4af17f8}
+      - {question: O-7, digest: 9e3d0134328502081038a05ae6099a3729f2ff539f6c364ef710e616daf84fb4}

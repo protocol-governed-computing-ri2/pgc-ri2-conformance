@@ -61,126 +61,130 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {item: "@rn_1", barcode: ""}
   changes: []
 - case: 9
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: rn_29}
-  request: {unit: "@rn_5", customer: "7be2c41d"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+  request: {unit: "@rn_5"}
   changes:
-    - {type: unit, change: updated, record: {stage: ordered, customer: "@rn_29"}}
+    - {type: order, change: created, record: {stage: ordered}}
 - case: 10
-  caller: "shopper"
+  caller: "7a90c2ee"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: rn_29}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-  request: {unit: "@rn_5", customer: "7be2c41d"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}}
+    - {caller: "7a90c2ee", operation: join shop, inputs: {}}
+  request: {unit: "@rn_5"}
   changes: []
 - case: 11
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: rn_29}
-  request: {unit: "99", customer: "7be2c41d"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+  request: {unit: "99"}
   changes: []
 - case: 12
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+  request: {order: "@rn_9"}
   changes:
-    - {type: unit, change: updated, record: {stage: paid}}
+    - {type: order, change: updated, record: {stage: paid}}
 - case: 13
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@rn_9"}}
+  request: {order: "@rn_9"}
   changes: []
 - case: 14
   caller: "warehouse"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@rn_5"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@rn_9"}}
+  request: {order: "@rn_9"}
   changes:
-    - {type: unit, change: updated, record: {stage: picked}}
+    - {type: order, change: updated, record: {stage: picked}}
 - case: 15
   caller: "warehouse"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+  request: {order: "@rn_9"}
   changes: []
 - case: 16
   caller: "warehouse"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@rn_5"}}
-    - {caller: "warehouse", operation: pick order, inputs: {unit: "@rn_5"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@rn_9"}}
+    - {caller: "warehouse", operation: pick order, inputs: {order: "@rn_9"}}
+  request: {order: "@rn_9"}
   changes: []
 - case: 17
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+  request: {order: "@rn_9"}
   changes:
-    - {type: unit, change: updated, record: {stage: on_shelf}}
+    - {type: order, change: removed}
 - case: 18
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@rn_5"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@rn_9"}}
+  request: {order: "@rn_9"}
   changes: []
 - case: 19
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
   request: {unit: "@rn_5"}
   changes: []
 - case: 20
-  caller: "shopper"
+  caller: "d4b81f37"
   given: []
   request: {unit: "99"}
   changes: []
 - case: 21
-  caller: "shopper"
+  caller: "d4b81f37"
   given: []
   request: {title: "Teapot", price: "2400"}
   changes: []
 - case: 22
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@rn_5"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@rn_9"}}
+  request: {order: "@rn_9"}
   changes: []
 - case: 23
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
   request: {item: "@rn_1", barcode: "T-002"}
@@ -190,37 +194,38 @@ empty store. The requests under `given` are the requests of the cases the run ca
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: rn_29}
-  request: {unit: "@rn_5", customer: "7be2c41d"}
+  request: {unit: "@rn_5"}
   changes: []
 - case: 25
-  caller: "shopkeeper"
+  caller: "7a90c2ee"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "7a90c2ee", operation: join shop, inputs: {}}
+  request: {order: "@rn_9"}
   changes: []
 - case: 26
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@rn_5"}}
-    - {caller: "warehouse", operation: pick order, inputs: {unit: "@rn_5"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@rn_9"}}
+    - {caller: "warehouse", operation: pick order, inputs: {order: "@rn_9"}}
+  request: {order: "@rn_9"}
   changes: []
 - case: 27
-  caller: "warehouse"
+  caller: "7a90c2ee"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-  request: {unit: "@rn_5"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "7a90c2ee", operation: join shop, inputs: {}}
+  request: {order: "@rn_9"}
   changes: []
 - case: 28
   caller: ""
@@ -230,43 +235,132 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {unit: "@rn_5"}
   changes: []
 - case: 29
-  caller: "shopkeeper"
+  caller: "d4b81f37"
   given: []
-  request: {wallet address: "7be2c41d"}
+  request: {}
   changes:
-    - {type: customer, change: created, record: {stage: recorded}}
+    - {type: customer, change: created, record: {stage: joined}}
 - case: 30
-  caller: "shopkeeper"
+  caller: "d4b81f37"
   given:
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-  request: {wallet address: "7be2c41d"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+  request: {}
   changes: []
 - case: 31
-  caller: "shopkeeper"
+  caller: ""
   given: []
-  request: {wallet address: ""}
+  request: {}
   changes: []
 - case: 32
-  caller: "shopper"
+  caller: "shopkeeper"
   given: []
-  request: {wallet address: "7be2c41d"}
+  request: {}
   changes: []
 - case: 33
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-  request: {unit: "@rn_5", customer: "0c93aa5f"}
+  request: {unit: "@rn_5"}
   changes: []
 - case: 34
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: rn_29}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@rn_5", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: cancel order, inputs: {unit: "@rn_5"}}
-  request: {unit: "@rn_5", customer: "7be2c41d"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "d4b81f37", operation: cancel order, inputs: {order: "@rn_9"}}
+  request: {unit: "@rn_5"}
   changes:
-    - {type: unit, change: updated, record: {stage: ordered, customer: "@rn_29"}}
+    - {type: order, change: created, record: {stage: ordered}}
+- case: 35
+  cr: 1
+  caller: "7a90c2ee"
+  given: []
+  request: {}
+  changes:
+    - {type: customer, change: created, record: {stage: joined}}
+- case: 36
+  cr: 1
+  caller: "7a90c2ee"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+  request: {order: "@rn_9"}
+  changes: []
+- case: 37
+  cr: 1
+  caller: "7a90c2ee"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+  request: {order: "@rn_9"}
+  changes: []
+- case: 38
+  cr: 1
+  caller: "shopkeeper"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+  request: {order: "@rn_9"}
+  changes:
+    - {type: order, change: removed}
+- case: 39
+  cr: 1
+  caller: "d4b81f37"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+  request: {order: "@rn_9"}
+  changes: []
+- case: 40
+  cr: 1
+  caller: "warehouse"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}, as: rn_9}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@rn_9"}}
+  request: {stage: "paid"}
+  changes: []
+- case: 41
+  cr: 1
+  caller: "d4b81f37"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}}
+  request: {stage: ""}
+  changes: []
+- case: 42
+  cr: 1
+  caller: "d4b81f37"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}}
+  request: {stage: ""}
+  changes: []
+- case: 43
+  cr: 1
+  caller: "7a90c2ee"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: rn_1}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@rn_1", barcode: "T-001"}, as: rn_5}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@rn_5"}}
+  request: {stage: ""}
+  changes: []
 ```

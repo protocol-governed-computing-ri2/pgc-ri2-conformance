@@ -59,10 +59,10 @@
      "do": "replace",
      "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_CONFORMANCE.yaml",
      "old": "caller: web_contacts,",
-     "new": "caller: web_shop,"
+     "new": "caller: web_stranger,"
     }
    ],
-   "expect": "F7: the manifest lets web_shop ask web_mail_client::DBSC_NOTICE, and web_shop or web_mail_client is no member"
+   "expect": "F7: the manifest lets web_stranger ask web_mail_client::DBSC_NOTICE, and web_stranger or web_mail_client is no member"
   },
   {
    "name": "F7: a permit names a service its provider does not serve",

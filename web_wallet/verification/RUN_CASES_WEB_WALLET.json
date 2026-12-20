@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
   "question": "O-5",
-  "requests": "c54b08f000be1c32fce537c72affd9fc2635bc10abf411206b16ca05fa95ab7a",
+  "requests": "757b9ab355847439701d0c2d5d26dafecf8bdbb555325d461560012120b9df1b",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -109,7 +109,8 @@
   {
    "holds_in": [
     4,
-    8
+    8,
+    25
    ],
    "refuses_in": [
     5
@@ -119,7 +120,8 @@
   {
    "holds_in": [
     4,
-    5
+    5,
+    25
    ],
    "refuses_in": [
     8
@@ -138,7 +140,8 @@
   {
    "holds_in": [
     9,
-    15
+    15,
+    26
    ],
    "refuses_in": [
     12
@@ -148,7 +151,8 @@
   {
    "holds_in": [
     9,
-    12
+    12,
+    26
    ],
    "refuses_in": [
     15
@@ -158,7 +162,8 @@
   {
    "holds_in": [
     10,
-    16
+    16,
+    27
    ],
    "refuses_in": [
     13
@@ -168,7 +173,8 @@
   {
    "holds_in": [
     10,
-    13
+    13,
+    27
    ],
    "refuses_in": [
     16
@@ -178,7 +184,8 @@
   {
    "holds_in": [
     11,
-    17
+    17,
+    28
    ],
    "refuses_in": [
     14
@@ -188,7 +195,8 @@
   {
    "holds_in": [
     11,
-    14
+    14,
+    28
    ],
    "refuses_in": [
     17
@@ -228,7 +236,11 @@
     20,
     21,
     23,
-    24
+    24,
+    25,
+    26,
+    27,
+    28
    ],
    "refuses_in": [
     19,
@@ -1181,6 +1193,122 @@
    "runs_against": "the component",
    "stops_at": "web_wallet::DBTI_FORGET_USER#authorization",
    "workflow": "web_wallet::DBWF_FORGET_USER"
+  },
+  {
+   "answer": {
+    "digest": "64671f568f23796cab19b850b79a2b754a023c413ee0cd903aee3ee36ab2ee5b",
+    "item": 25,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 25,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "no new wallet, and a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.open",
+   "request": {
+    "kind": "ETH",
+    "user": "nobody"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "d86c1c2b581fe78b0499cf29239bfedc0bea42e03f032c423944c4d10aa95fec",
+    "item": 26,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 26,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "no new wallet, and a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.open_eth",
+   "request": {
+    "kind": "ETH",
+    "user": "nobody"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "d7312306bdce88bc60b2894562032e4e514788078675860ab77eed28ea5e69af",
+    "item": 27,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 27,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "no new wallet, and a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.open_btc",
+   "request": {
+    "kind": "BTC",
+    "user": "nobody"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "98f577c15096c819eb055373e650ef8f1b1e13acaab54735bd9968eff8150fae",
+    "item": 28,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 28,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "no new wallet, and a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.open_usd",
+   "request": {
+    "kind": "USD",
+    "user": "nobody"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
   }
  ],
  "transition_coverage": [

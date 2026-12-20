@@ -12,29 +12,27 @@ declaration:
   intent:
     operation: cancel_order
     inputs:
-      unit: {holds: reference, of: web_shop::DPOT_UNIT, required: true}
-    key: unit
+      order: {holds: reference, of: web_shop::DPOT_ORDER, required: true}
+    key: order
     affects:
-      - {target: web_shop::DPOT_UNIT, change: back on the shelf, from: ordered, to: on_shelf, erases: [customer]}
+      - {target: web_shop::DPOT_ORDER, change: deleted, from: ordered, to: cancelled}
   ingress: web_shop::DBTI_CANCEL_ORDER
   egress: web_shop::DBTE_CANCEL_ORDER
-  outcomes: [order_cancelled, refused_unit_not_stocked, refused_not_awaiting_payment, refused]
+  outcomes: [order_cancelled, refused_order_unknown, refused_not_awaiting_payment, refused]
   steps:
-    - step: update_unit
+    - step: delete_order
       inputs: []
       on:
-        - {outcome: updated, next: {end: order_cancelled}}
-        - {outcome: not_found, next: {end: refused_unit_not_stocked}}
+        - {outcome: deleted, next: {end: order_cancelled}}
+        - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_awaiting_payment}}
-        - {outcome: duplicate, next: {end: refused}}
         - {outcome: conflict, next: {end: refused}}
         - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_UPDATE_RECORD
-      record_type: web_shop::DPOT_UNIT
-      erases: [customer]
+      state: platform::PBSW_DELETE_RECORD
+      record_type: web_shop::DPOT_ORDER
   announces: [web_shop::DBEV_ORDER_CANCELLED]
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-1, digest: 0e0d3ad3305c75a92e8a955f5640b2dd7e38347300707ebb128c5c3f321820b6}
+      - {question: O-1, digest: 5e46e6dbcd7076b4e9b06ef4684d90341796823c40e55dd45922c6038399ba1f}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}

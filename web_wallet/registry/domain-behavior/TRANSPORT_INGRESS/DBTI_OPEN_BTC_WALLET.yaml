@@ -27,6 +27,6 @@ declaration:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
       - {question: B-5, digest: cbebf195d20d6c8ab7672d9984e8d450b981aa0e84c3aa9b1e5b2b39b636859f}
-      - {question: B-6, digest: 170a7d436d07feffa8ad6299e8dd1ceccf1e972e6a6424ccb9142ca342affc71}
-      - {question: O-1, digest: d65106cedc440ce46123b4e3f5a318b1a576d0a7f5fcdca7b53d5875f3ca7842}
+      - {question: B-6, digest: bd34d50f40e61e50f59c366343a5f2025bfe2cac00f2a654118da31504bb98ce}
+      - {question: O-1, digest: 6a113552202d3ca39b24f1ff36a5aa0db667b37b41ca21aa70089b8db181ab30}
       - {question: O-6, digest: 5edfb8a6172f84aa680f0dfca49bf513d0723cb0faec33a074e71f702c9e663c}

@@ -14,11 +14,12 @@ declaration:
     inputs:
       kind: {holds: text, required: false, when_empty: BTC}
       user: {holds: reference, of: web_wallet::DPOT_USER, required: true}
+    reads: [web_wallet::DPOT_USER]
     affects:
       - {target: web_wallet::DPOT_WALLET, change: created, to: open}
   ingress: web_wallet::DBTI_OPEN_BTC_WALLET
   egress: web_wallet::DBTE_OPEN_BTC_WALLET
-  outcomes: [btc_wallet_opened, refused]
+  outcomes: [btc_wallet_opened, refused_user_unknown, refused]
   steps:
     - step: check_open_btc_wallet
       contract: web_wallet::DBCC_CHECK_OPEN_BTC_WALLET
@@ -26,8 +27,19 @@ declaration:
         - {input: user, from: request, field: user}
         - {input: kind, from: request, field: kind}
       on:
-        - {outcome: passed, next: create_wallet}
+        - {outcome: passed, next: read_user}
         - {outcome: refused, next: {end: refused}}
+    - step: read_user
+      inputs: []
+      on:
+        - {outcome: found, next: create_wallet}
+        - {outcome: listed, next: {end: refused}}
+        - {outcome: not_found, next: {end: refused_user_unknown}}
+        - {outcome: refused, next: {end: refused}}
+      state: platform::PBSW_READ_RECORD
+      record_type: web_wallet::DPOT_USER
+      visible: []
+      states: [active]
     - step: create_wallet
       inputs:
         - {input: user, from: request, field: user}
@@ -43,5 +55,5 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: O-1, digest: d65106cedc440ce46123b4e3f5a318b1a576d0a7f5fcdca7b53d5875f3ca7842}
+      - {question: O-1, digest: 6a113552202d3ca39b24f1ff36a5aa0db667b37b41ca21aa70089b8db181ab30}
       - {question: B-7, digest: de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a}

@@ -528,4 +528,26 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "@rn_1"}
   changes:
     - {type: contact, change: removed}
+- case: 67
+  cr: 6
+  caller: "web_shop"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@rn_1"}}
+    - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@rn_1"}}
+  request: {current email: "fakepeachy@gmail.com"}
+  changes: []
+- case: 68
+  cr: 6
+  caller: "web_wallet"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@rn_1"}}
+    - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@rn_1"}}
+  request: {current email: "fakepeachy@gmail.com"}
+  changes: []
 ```

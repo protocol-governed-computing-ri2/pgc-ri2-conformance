@@ -11,12 +11,12 @@ declaration:
   operation_identity: shop.ship_order
   result_classes:
     - {outcome: order_shipped, result_class: accepted, says: The order is shipped.}
-    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
+    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
     - {outcome: refused_not_picked, result_class: refused, says: The order is not picked.}
     - {outcome: refused, result_class: refused}
   normalization: []
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-6, digest: 8c5828de5c03b0ee58df4b2f50045ce09d5c4cfd58ea0b6c7a50b3a111edaf1b}
-      - {question: O-1, digest: 818d79dce3441ef780c56a37d3cecb9b4783a50dad2309d5438390c3d5ee9dc5}
+      - {question: B-6, digest: 01abde975e0da38c429c5ce02bbf32855542913ca5de44592e44e10b283136d1}
+      - {question: O-1, digest: d15cfa236811127ab5a3ccc6d99e724aa3e62e8db65f8bf56dfa150753758a1b}

@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
   "question": "O-5",
-  "requests": "3b60041a52fc1377211b664d86835d0a054c82d2cbce8cfeb25887216607ee89",
+  "requests": "3ff2cfeeef5700383a51ca56392121d14790f87c06386bf7ad9cda0472a24bff",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -43,20 +43,6 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBTI_PLACE_ORDER#authorization",
-   "killed_by": [
-    24
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_shop::DBTI_PAY_ORDER#authorization",
-   "killed_by": [
-    25
-   ],
-   "kind": "rule_removed"
-  },
-  {
    "in": "web_shop::DBTI_PICK_ORDER#authorization",
    "killed_by": [
     22
@@ -71,13 +57,6 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBTI_CANCEL_ORDER#authorization",
-   "killed_by": [
-    27
-   ],
-   "kind": "rule_removed"
-  },
-  {
    "in": "web_shop::DBTI_VIEW_UNIT#authorization",
    "killed_by": [
     28
@@ -85,18 +64,29 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBTI_RECORD_CUSTOMER#authorization",
+   "in": "web_shop::DBTI_EXPIRE_ORDER#authorization",
    "killed_by": [
-    32
+    39
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DPCN_WEB_SHOP#WS-4",
+   "in": "web_shop::DBTI_LIST_ORDERS#authorization",
    "killed_by": [
-    31
+    41
    ],
    "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop: the caller's account",
+   "killed_by": [
+    33,
+    36,
+    37,
+    43
+   ],
+   "kind": "rule_removed",
+   "makes": "the run skips the check that the caller has an account (G1)"
   }
  ],
  "request_log": true,
@@ -163,29 +153,6 @@
   },
   {
    "holds_in": [
-    9,
-    10,
-    11,
-    33,
-    34
-   ],
-   "refuses_in": [
-    24
-   ],
-   "rule": "web_shop::DBTI_PLACE_ORDER#authorization"
-  },
-  {
-   "holds_in": [
-    12,
-    13
-   ],
-   "refuses_in": [
-    25
-   ],
-   "rule": "web_shop::DBTI_PAY_ORDER#authorization"
-  },
-  {
-   "holds_in": [
     14,
     15
    ],
@@ -205,16 +172,6 @@
   },
   {
    "holds_in": [
-    17,
-    18
-   ],
-   "refuses_in": [
-    27
-   ],
-   "rule": "web_shop::DBTI_CANCEL_ORDER#authorization"
-  },
-  {
-   "holds_in": [
     19,
     20
    ],
@@ -225,25 +182,71 @@
   },
   {
    "holds_in": [
-    29,
-    30,
-    31
+    38
    ],
    "refuses_in": [
-    32
+    39
    ],
-   "rule": "web_shop::DBTI_RECORD_CUSTOMER#authorization"
+   "rule": "web_shop::DBTI_EXPIRE_ORDER#authorization"
   },
   {
    "holds_in": [
-    29,
-    30,
-    32
+    40
    ],
    "refuses_in": [
-    31
+    41
    ],
-   "rule": "web_shop::DPCN_WEB_SHOP#WS-4"
+   "rule": "web_shop::DBTI_LIST_ORDERS#authorization"
+  },
+  {
+   "holds_in": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    34,
+    35,
+    38,
+    39,
+    40,
+    41,
+    42
+   ],
+   "refuses_in": [
+    33,
+    36,
+    37,
+    43
+   ],
+   "rule": "web_shop: the caller's account"
   }
  ],
  "run_cases": [
@@ -553,11 +556,11 @@
   },
   {
    "answer": {
-    "digest": "09e665687a47631703489743ee206a18f6454e1313ccefa44feb9a36d49df0c8",
+    "digest": "02e664e3305c34411bb75cc9aef166e180f3eaa4b31fecad918ea543d3395cc7",
     "item": 9,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 9,
    "expect": {
     "announces": [
@@ -565,16 +568,15 @@
     ],
     "changes": [
      {
-      "change": "updated",
+      "change": "created",
       "record": {
-       "customer": "@rn_29",
        "stage": "ordered"
       },
-      "type": "unit"
+      "type": "order"
      }
     ],
     "gives": null,
-    "keeps": "the unit, now ordered, and a trail entry",
+    "keeps": "an order at ordered, owned by the customer, and a trail entry",
     "outcome": "order_placed",
     "result_class": "accepted",
     "shows": {
@@ -603,18 +605,14 @@
      }
     },
     {
-     "as": "rn_29",
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     }
    ],
    "public_name": "shop.place_order",
    "request": {
-    "customer": "7be2c41d",
     "unit": "@rn_5"
    },
    "runs_against": "the component",
@@ -623,21 +621,21 @@
   },
   {
    "answer": {
-    "digest": "c0fee31f9a2834c779c6b35f9d1a53a08b862a4e2520b076c713c75965fb3049",
+    "digest": "3b1cd77c39e12c83c92689c242ac11862eb5c7f769e1feeb7efd27e2fb3461a0",
     "item": 10,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "7a90c2ee",
    "case": 10,
    "expect": {
     "announces": [],
     "changes": [],
     "gives": null,
     "keeps": "only a trail entry",
-    "outcome": "refused_unit_not_on_the_shelf",
+    "outcome": "refused_unit_already_ordered",
     "result_class": "refused",
     "shows": {
-     "message": "The unit is not on the shelf."
+     "message": "This unit is already ordered."
     }
    },
    "given": [
@@ -662,27 +660,28 @@
      }
     },
     {
-     "as": "rn_29",
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
+    },
+    {
+     "caller": "7a90c2ee",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     }
    ],
    "public_name": "shop.place_order",
    "request": {
-    "customer": "7be2c41d",
     "unit": "@rn_5"
    },
    "runs_against": "the component",
@@ -691,11 +690,11 @@
   },
   {
    "answer": {
-    "digest": "3261c193644e11f177167698c4db846609fb8295b2c04154e0af8e1b8088c725",
+    "digest": "98a2da9aff293bc05c62a8fc9263c52ed93d2b5d9169d5f9b93906a769ede0aa",
     "item": 11,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 11,
    "expect": {
     "announces": [],
@@ -710,18 +709,14 @@
    },
    "given": [
     {
-     "as": "rn_29",
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     }
    ],
    "public_name": "shop.place_order",
    "request": {
-    "customer": "7be2c41d",
     "unit": "99"
    },
    "runs_against": "the component",
@@ -730,11 +725,11 @@
   },
   {
    "answer": {
-    "digest": "51a079d8f0a916cdc91d35be776de07e303cb275a635d581eb6e3d372ca98e60",
+    "digest": "312664cd3a217fd1017e1595456ae9ae2d945aba6978a0e776c389d2d40e2920",
     "item": 12,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 12,
    "expect": {
     "announces": [
@@ -746,12 +741,12 @@
       "record": {
        "stage": "paid"
       },
-      "type": "unit"
+      "type": "order"
      }
     ],
     "delivers": [],
     "gives": null,
-    "keeps": "the unit, now paid, and a trail entry",
+    "keeps": "the order, now paid, and a trail entry",
     "outcome": "order_paid",
     "result_class": "accepted",
     "shows": {
@@ -780,26 +775,24 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     }
    ],
    "public_name": "shop.pay_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -807,11 +800,11 @@
   },
   {
    "answer": {
-    "digest": "c6ae9db7f1a431d8f57657bf0b3c5ba52a27d7af32c99ed12613b20bc2dca831",
+    "digest": "46acc790ae2673a97ab8287ebf3e10040c7f06d8ea588968ea79e86daa2d3fce",
     "item": 13,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 13,
    "expect": {
     "announces": [],
@@ -844,11 +837,34 @@
       "barcode": "T-001",
       "item": "@rn_1"
      }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "rn_9",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "order_paid",
+     "public_name": "shop.pay_order",
+     "request": {
+      "order": "@rn_9"
+     }
     }
    ],
    "public_name": "shop.pay_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -856,7 +872,7 @@
   },
   {
    "answer": {
-    "digest": "9c11ccf38dad52adee6a09ccd8cad6599e610dc4a3ea2def3432885c83d1e7a1",
+    "digest": "73412d013a78d109b97e3cc9a7e0ab71b27ec45e0e8b4511b9b1921cf6e50837",
     "item": 14,
     "question": "O-5"
    },
@@ -872,18 +888,18 @@
       "record": {
        "stage": "picked"
       },
-      "type": "unit"
+      "type": "order"
      }
     ],
     "delivers": [
      "order_shipped"
     ],
     "gives": null,
-    "keeps": "the unit, now picked, and a trail entry. The shop then ships it",
+    "keeps": "the order, now picked, and a trail entry. The shop then ships it",
     "outcome": "order_picked",
     "result_class": "accepted",
     "shows": {
-     "message": "The unit is picked."
+     "message": "The order is picked."
     }
    },
    "given": [
@@ -908,34 +924,32 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     },
     {
-     "caller": "shopper",
+     "caller": "d4b81f37",
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "unit": "@rn_5"
+      "order": "@rn_9"
      }
     }
    ],
    "public_name": "shop.pick_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -943,7 +957,7 @@
   },
   {
    "answer": {
-    "digest": "9318095c82ae8f3dbd1db570267a68721ec3db98799fecf9d3ef2b67e15a8e23",
+    "digest": "3895de0c1d37ce8347ab97cab6d68270e0977062c2914cc6c1b088aa52505394",
     "item": 15,
     "question": "O-5"
    },
@@ -982,26 +996,24 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     }
    ],
    "public_name": "shop.pick_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1009,7 +1021,7 @@
   },
   {
    "answer": {
-    "digest": "71555738f23cf063fcd61f589b1c46c43453c24b03b221ee993c3a8c57e1edc9",
+    "digest": "c26324267bde8e021462fb72ba84df90d4374b4b6b77e14ea029598ae084b7f0",
     "item": 16,
     "question": "O-5"
    },
@@ -1048,28 +1060,26 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     },
     {
-     "caller": "shopper",
+     "caller": "d4b81f37",
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "unit": "@rn_5"
+      "order": "@rn_9"
      }
     },
     {
@@ -1077,13 +1087,13 @@
      "expect": "order_picked",
      "public_name": "shop.pick_order",
      "request": {
-      "unit": "@rn_5"
+      "order": "@rn_9"
      }
     }
    ],
    "public_name": "shop.ship_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1091,11 +1101,11 @@
   },
   {
    "answer": {
-    "digest": "32e92e7ab68f04560c5513151b17b358c3efc72a694d43b0d272a80a2ca2ac66",
+    "digest": "6209f1fe6ec80276b68391a0bb64b79aabf10dc0825d870bef56a7f0e7d77c18",
     "item": 17,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 17,
    "expect": {
     "announces": [
@@ -1103,15 +1113,12 @@
     ],
     "changes": [
      {
-      "change": "updated",
-      "record": {
-       "stage": "on_shelf"
-      },
-      "type": "unit"
+      "change": "removed",
+      "type": "order"
      }
     ],
     "gives": null,
-    "keeps": "the unit, back on the shelf, and a trail entry",
+    "keeps": "no order, and a trail entry",
     "outcome": "order_cancelled",
     "result_class": "accepted",
     "shows": {
@@ -1140,26 +1147,24 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     }
    ],
    "public_name": "shop.cancel_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1167,11 +1172,11 @@
   },
   {
    "answer": {
-    "digest": "04d6ca5d14c326b157b7b4f4b84516ec0715cee0d7bfee611fc2fe6523e18f15",
+    "digest": "3e85d077c2676da732aaed4481aedce45de54d840623e8e08d7cee054e421fc7",
     "item": 18,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 18,
    "expect": {
     "announces": [],
@@ -1206,34 +1211,32 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     },
     {
-     "caller": "shopper",
+     "caller": "d4b81f37",
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "unit": "@rn_5"
+      "order": "@rn_9"
      }
     }
    ],
    "public_name": "shop.cancel_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1241,11 +1244,11 @@
   },
   {
    "answer": {
-    "digest": "79049387b952056ee01d399e0488029b5d8260ecd7529217f3c02e342f483ff9",
+    "digest": "36393e9b9c1078568040d6d4cac7c31bc4e856f2c28529d768af063983fea6a4",
     "item": 19,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 19,
    "expect": {
     "announces": [
@@ -1294,7 +1297,7 @@
     "item": 20,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 20,
    "expect": {
     "announces": [],
@@ -1322,7 +1325,7 @@
     "item": 21,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 21,
    "expect": {
     "announces": [],
@@ -1347,11 +1350,11 @@
   },
   {
    "answer": {
-    "digest": "2ef4542b94c4edb0be47f92ce1c4d45b52da759c02075fd785823899bb5c768a",
+    "digest": "7e8afed018a6258bb24b738bee19ce765033054bac464feec4802a908ec97fbc",
     "item": 22,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 22,
    "expect": {
     "announces": [],
@@ -1386,34 +1389,32 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     },
     {
-     "caller": "shopper",
+     "caller": "d4b81f37",
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "unit": "@rn_5"
+      "order": "@rn_9"
      }
     }
    ],
    "public_name": "shop.pick_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": "web_shop::DBTI_PICK_ORDER#authorization",
@@ -1425,7 +1426,7 @@
     "item": 23,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 23,
    "expect": {
     "announces": [],
@@ -1461,7 +1462,7 @@
   },
   {
    "answer": {
-    "digest": "2892f35c2f501a2f70f1bb0b963dd0ce82d0e5de39b7287c7f648003b0977aa3",
+    "digest": "ee5c79e413314f90f2c11802f05a02ec2c662a9a7d95a50b41d3a7b85f87305c",
     "item": 24,
     "question": "O-5"
    },
@@ -1475,7 +1476,7 @@
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
-     "message": "Not authorized."
+     "message": "Only a customer may do this. Join the shop first."
     }
    },
    "given": [
@@ -1498,20 +1499,10 @@
       "barcode": "T-001",
       "item": "@rn_1"
      }
-    },
-    {
-     "as": "rn_29",
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
     }
    ],
    "public_name": "shop.place_order",
    "request": {
-    "customer": "7be2c41d",
     "unit": "@rn_5"
    },
    "runs_against": "the component",
@@ -1520,21 +1511,21 @@
   },
   {
    "answer": {
-    "digest": "4e4bb8dcb9e266dba8424ffd088d7c805914906749a0faaa1a602404fbcfb63f",
+    "digest": "1197b9dd721028701a57176a1e314fa9c43c73369c7be6e8ab1a936a2bb47644",
     "item": 25,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "7a90c2ee",
    "case": 25,
    "expect": {
     "announces": [],
     "changes": [],
     "gives": null,
     "keeps": "only a trail entry",
-    "outcome": "refused",
+    "outcome": "refused_order_unknown",
     "result_class": "refused",
     "shows": {
-     "message": "Not authorized."
+     "message": "You have no such order."
     }
    },
    "given": [
@@ -1559,38 +1550,42 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
+    },
+    {
+     "caller": "7a90c2ee",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     }
    ],
    "public_name": "shop.pay_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_PAY_ORDER#authorization",
+   "stops_at": null,
    "workflow": "web_shop::DBWF_PAY_ORDER"
   },
   {
    "answer": {
-    "digest": "d3fde955a761e8af6a44b5ee7d7931451bcef73a01f9e18f3f5e9eb76669233f",
+    "digest": "18f3cddcd5cb1cefa0d97318803e7966d16eaa78c929ed2f6fb81f2a1c927ab9",
     "item": 26,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 26,
    "expect": {
     "announces": [],
@@ -1625,28 +1620,26 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     },
     {
-     "caller": "shopper",
+     "caller": "d4b81f37",
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "unit": "@rn_5"
+      "order": "@rn_9"
      }
     },
     {
@@ -1654,13 +1647,13 @@
      "expect": "order_picked",
      "public_name": "shop.pick_order",
      "request": {
-      "unit": "@rn_5"
+      "order": "@rn_9"
      }
     }
    ],
    "public_name": "shop.ship_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
    "stops_at": "web_shop::DBTI_SHIP_ORDER#authorization",
@@ -1668,21 +1661,21 @@
   },
   {
    "answer": {
-    "digest": "f991e7d5af560778a41aa72833fd7b2936c5e6ddb9bf68b89534a840d71d1abc",
+    "digest": "6a185f5db0652f11353ad297ac682c5668e039a5e2d6d9b593851e6557d070e5",
     "item": 27,
     "question": "O-5"
    },
-   "caller": "warehouse",
+   "caller": "7a90c2ee",
    "case": 27,
    "expect": {
     "announces": [],
     "changes": [],
     "gives": null,
     "keeps": "only a trail entry",
-    "outcome": "refused",
+    "outcome": "refused_order_unknown",
     "result_class": "refused",
     "shows": {
-     "message": "Not authorized."
+     "message": "You have no such order."
     }
    },
    "given": [
@@ -1707,29 +1700,33 @@
      }
     },
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
+    },
+    {
+     "caller": "7a90c2ee",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     }
    ],
    "public_name": "shop.cancel_order",
    "request": {
-    "unit": "@rn_5"
+    "order": "@rn_9"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_CANCEL_ORDER#authorization",
+   "stops_at": null,
    "workflow": "web_shop::DBWF_CANCEL_ORDER"
   },
   {
@@ -1783,86 +1780,80 @@
   },
   {
    "answer": {
-    "digest": "27580394c8c87eb1b486b6312c1924a7789f5bf2f459325a677f8bb22441cbe4",
+    "digest": "4954591a6c8641497a57e69cc5085e5942ab9a3a04491d40491fc4e97ea2d7b4",
     "item": 29,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "d4b81f37",
    "case": 29,
    "expect": {
     "announces": [
-     "web_shop::DBEV_CUSTOMER_RECORDED"
+     "web_shop::DBEV_SHOP_JOINED"
     ],
     "changes": [
      {
       "change": "created",
       "record": {
-       "stage": "recorded"
+       "stage": "joined"
       },
       "type": "customer"
      }
     ],
     "gives": null,
-    "keeps": "the customer with the wallet address 7be2c41d, and a trail entry",
-    "outcome": "customer_recorded",
+    "keeps": "a customer with web_contacts' reference, and a trail entry",
+    "outcome": "shop_joined",
     "result_class": "accepted",
     "shows": {
-     "message": "The customer is recorded."
+     "message": "Welcome to the shop. You may now order."
     }
    },
    "given": [],
-   "public_name": "shop.record_customer",
-   "request": {
-    "wallet_address": "7be2c41d"
-   },
+   "public_name": "shop.join_shop",
+   "request": {},
    "runs_against": "the component",
    "stops_at": null,
-   "workflow": "web_shop::DBWF_RECORD_CUSTOMER"
+   "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
    "answer": {
-    "digest": "e6a0be13812575e32864b07ee474386acdf5a9aa1f790770aae857c8efb6c1c4",
+    "digest": "942119756ca174cd5ac224877d416c9eab61a60128e9274a59f2f4250aad2e47",
     "item": 30,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "d4b81f37",
    "case": 30,
    "expect": {
     "announces": [],
     "changes": [],
     "gives": null,
     "keeps": "only a trail entry",
-    "outcome": "refused_customer_known",
+    "outcome": "refused_already_joined",
     "result_class": "refused",
     "shows": {
-     "message": "This customer is already recorded."
+     "message": "You have already joined the shop."
     }
    },
    "given": [
     {
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     }
    ],
-   "public_name": "shop.record_customer",
-   "request": {
-    "wallet_address": "7be2c41d"
-   },
+   "public_name": "shop.join_shop",
+   "request": {},
    "runs_against": "the component",
    "stops_at": null,
-   "workflow": "web_shop::DBWF_RECORD_CUSTOMER"
+   "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
    "answer": {
-    "digest": "b20b01f0267112853023b4c3ad6f3a97cf11aaf30bf57ed830c608152d5587de",
+    "digest": "ec4aa18eac85f463c7c1d6b139308ce7807d00195324ae2f31c4fa6f2dec7656",
     "item": 31,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "",
    "case": 31,
    "expect": {
     "announces": [],
@@ -1872,25 +1863,23 @@
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
-     "message": "A customer needs a wallet address."
+     "message": "Only a person who holds a wallet may join."
     }
    },
    "given": [],
-   "public_name": "shop.record_customer",
-   "request": {
-    "wallet_address": ""
-   },
+   "public_name": "shop.join_shop",
+   "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DPCN_WEB_SHOP#WS-4",
-   "workflow": "web_shop::DBWF_RECORD_CUSTOMER"
+   "stops_at": "web_shop::DBTI_JOIN_SHOP#authorization",
+   "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
    "answer": {
-    "digest": "4a3a2230fc99eed6503070ad2bc17197ea5cebfb28762b5af344fa4f481e276c",
+    "digest": "0997baedd06487e86f8871ee0e03fbe7a7cde0d143a479c55746bc573c24c631",
     "item": 32,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "shopkeeper",
    "case": 32,
    "expect": {
     "announces": [],
@@ -1900,35 +1889,33 @@
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
-     "message": "Not authorized."
+     "message": "Only a person who holds a wallet may join."
     }
    },
    "given": [],
-   "public_name": "shop.record_customer",
-   "request": {
-    "wallet_address": "7be2c41d"
-   },
+   "public_name": "shop.join_shop",
+   "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_RECORD_CUSTOMER#authorization",
-   "workflow": "web_shop::DBWF_RECORD_CUSTOMER"
+   "stops_at": "web_shop::DBTI_JOIN_SHOP#authorization",
+   "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
    "answer": {
-    "digest": "e09c04a456f082b870962287f8e2b256e7ff5d9a5a5778e037d78fa010563908",
+    "digest": "936eba55035d24a717ec0c190351203cbb30c116fea408977c6b3d3953703a85",
     "item": 33,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 33,
    "expect": {
     "announces": [],
     "changes": [],
     "gives": null,
-    "keeps": "the unit on the shelf, and a trail entry",
-    "outcome": "refused_no_wallet",
+    "keeps": "only a trail entry",
+    "outcome": "refused",
     "result_class": "refused",
     "shows": {
-     "message": "An order needs a recorded customer, who holds a wallet."
+     "message": "Only a customer may do this. Join the shop first."
     }
    },
    "given": [
@@ -1955,20 +1942,19 @@
    ],
    "public_name": "shop.place_order",
    "request": {
-    "customer": "0c93aa5f",
     "unit": "@rn_5"
    },
    "runs_against": "the component",
-   "stops_at": null,
+   "stops_at": "web_shop::DBTI_PLACE_ORDER#account",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   },
   {
    "answer": {
-    "digest": "6beb2aecd6f2957e9bfcb83991a8804bf81c455f000dd73983740c17b0f004e4",
+    "digest": "0158b8632d4b3201a7339f265dec8bf7247f10963b4d6cc31a98bb0bf753a90d",
     "item": 34,
     "question": "O-5"
    },
-   "caller": "shopper",
+   "caller": "d4b81f37",
    "case": 34,
    "expect": {
     "announces": [
@@ -1976,16 +1962,15 @@
     ],
     "changes": [
      {
-      "change": "updated",
+      "change": "created",
       "record": {
-       "customer": "@rn_29",
        "stage": "ordered"
       },
-      "type": "unit"
+      "type": "order"
      }
     ],
     "gives": null,
-    "keeps": "the unit, now ordered, and a trail entry",
+    "keeps": "a new order, and a trail entry",
     "outcome": "order_placed",
     "result_class": "accepted",
     "shows": {
@@ -2014,40 +1999,596 @@
      }
     },
     {
-     "as": "rn_29",
-     "caller": "shopkeeper",
-     "expect": "customer_recorded",
-     "public_name": "shop.record_customer",
-     "request": {
-      "wallet_address": "7be2c41d"
-     }
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
     },
     {
-     "caller": "shopper",
+     "as": "rn_9",
+     "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "customer": "7be2c41d",
       "unit": "@rn_5"
      }
     },
     {
-     "caller": "shopper",
+     "caller": "d4b81f37",
      "expect": "order_cancelled",
      "public_name": "shop.cancel_order",
      "request": {
-      "unit": "@rn_5"
+      "order": "@rn_9"
      }
     }
    ],
    "public_name": "shop.place_order",
    "request": {
-    "customer": "7be2c41d",
     "unit": "@rn_5"
    },
    "runs_against": "the component",
    "stops_at": null,
    "workflow": "web_shop::DBWF_PLACE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "ccda327c6eca798f16ebccc07d55d81111d2a1d10e466610e937d252529e3074",
+    "item": 35,
+    "question": "O-5"
+   },
+   "caller": "7a90c2ee",
+   "case": 35,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_SHOP_JOINED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "joined"
+      },
+      "type": "customer"
+     }
+    ],
+    "gives": null,
+    "keeps": "a customer with web_contacts' reference, and a trail entry",
+    "outcome": "shop_joined",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Welcome to the shop. You may now order."
+    }
+   },
+   "given": [],
+   "public_name": "shop.join_shop",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_JOIN_SHOP"
+  },
+  {
+   "answer": {
+    "digest": "4c63f6675ac476c0180156a0429ecf5e9f61ba05fb4e7e0e00a33df0cca78319",
+    "item": 36,
+    "question": "O-5"
+   },
+   "caller": "7a90c2ee",
+   "case": 36,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Only a customer may do this. Join the shop first."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "rn_9",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.cancel_order",
+   "request": {
+    "order": "@rn_9"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_CANCEL_ORDER#account",
+   "workflow": "web_shop::DBWF_CANCEL_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "ce26e5321e076240b1b3266b4a7182af58fca4a564ffd7ba9243f453a6805576",
+    "item": 37,
+    "question": "O-5"
+   },
+   "caller": "7a90c2ee",
+   "case": 37,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Only a customer may do this. Join the shop first."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "rn_9",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.pay_order",
+   "request": {
+    "order": "@rn_9"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_PAY_ORDER#account",
+   "workflow": "web_shop::DBWF_PAY_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "cb94e5963116e4b8daf4dfb7acd49e75fadcf2a01faad276d029733c4f538d01",
+    "item": 38,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 38,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ORDER_EXPIRED"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "order"
+     }
+    ],
+    "gives": null,
+    "keeps": "no order, and a trail entry",
+    "outcome": "order_expired",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The order is expired."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "rn_9",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.expire_order",
+   "request": {
+    "order": "@rn_9"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_EXPIRE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "bccf195671600df628beebc94b748524e41fcaa32b67e27b052e59d9123ec957",
+    "item": 39,
+    "question": "O-5"
+   },
+   "caller": "d4b81f37",
+   "case": 39,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "rn_9",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.expire_order",
+   "request": {
+    "order": "@rn_9"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_EXPIRE_ORDER#authorization",
+   "workflow": "web_shop::DBWF_EXPIRE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "3ab0a3cb5532c2215443d5ca593d5b9297340ebeadfa6a664cf57ed7077b6f1e",
+    "item": 40,
+    "question": "O-5"
+   },
+   "caller": "warehouse",
+   "case": 40,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ORDERS_LISTED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "orders_listed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "rn_9",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "order_paid",
+     "public_name": "shop.pay_order",
+     "request": {
+      "order": "@rn_9"
+     }
+    }
+   ],
+   "public_name": "shop.list_orders",
+   "request": {
+    "stage": "paid"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_LIST_ORDERS"
+  },
+  {
+   "answer": {
+    "digest": "1731e5d4e9d64d56bb87759badd7b6593af3cf440ca448f9d57dfbb5ef02a136",
+    "item": 41,
+    "question": "O-5"
+   },
+   "caller": "d4b81f37",
+   "case": 41,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.list_orders",
+   "request": {
+    "stage": ""
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_LIST_ORDERS#authorization",
+   "workflow": "web_shop::DBWF_LIST_ORDERS"
+  },
+  {
+   "answer": {
+    "digest": "7646aef9826efa017a9bf1f360b287fba0e1ee05451dd0613f1fad5392cf8e80",
+    "item": 42,
+    "question": "O-5"
+   },
+   "caller": "d4b81f37",
+   "case": 42,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_MY_ORDERS_LISTED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "my_orders_listed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.my_orders",
+   "request": {
+    "stage": ""
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_LIST_MY_ORDERS"
+  },
+  {
+   "answer": {
+    "digest": "b26753049854e1026af1b4132c230dfe7bf0acf6987432921d39e8acca418b4f",
+    "item": 43,
+    "question": "O-5"
+   },
+   "caller": "7a90c2ee",
+   "case": 43,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Only a customer may do this. Join the shop first."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.my_orders",
+   "request": {
+    "stage": ""
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_LIST_MY_ORDERS#account",
+   "workflow": "web_shop::DBWF_LIST_MY_ORDERS"
   }
  ],
  "transition_coverage": [
@@ -2079,7 +2620,15 @@
     27,
     28,
     33,
-    34
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
    ],
    "to": "listed"
   },
@@ -2107,18 +2656,28 @@
     27,
     28,
     33,
-    34
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
    ],
    "to": "on shelf"
   },
   {
-   "by": "place order",
-   "from": "on shelf",
-   "object": "unit",
+   "by": "join shop",
+   "from": null,
+   "object": "customer",
    "taken_in": [
     9,
     10,
+    11,
     12,
+    13,
     14,
     15,
     16,
@@ -2128,28 +2687,71 @@
     25,
     26,
     27,
-    34
+    29,
+    30,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+   ],
+   "to": "joined"
+  },
+  {
+   "by": "place order",
+   "from": null,
+   "object": "order",
+   "taken_in": [
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    22,
+    25,
+    26,
+    27,
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
    ],
    "to": "ordered"
   },
   {
    "by": "pay order",
    "from": "ordered",
-   "object": "unit",
+   "object": "order",
    "taken_in": [
     12,
+    13,
     14,
     16,
     18,
     22,
-    26
+    26,
+    40
    ],
    "to": "paid"
   },
   {
    "by": "pick order",
    "from": "paid",
-   "object": "unit",
+   "object": "order",
    "taken_in": [
     14,
     16,
@@ -2160,7 +2762,7 @@
   {
    "by": "ship order",
    "from": "picked",
-   "object": "unit",
+   "object": "order",
    "taken_in": [
     14
    ],
@@ -2169,37 +2771,21 @@
   {
    "by": "cancel order",
    "from": "ordered",
-   "object": "unit",
+   "object": "order",
    "taken_in": [
     17,
     34
    ],
-   "to": "on shelf"
+   "to": "cancelled"
   },
   {
-   "by": "record customer",
-   "from": null,
-   "object": "customer",
+   "by": "expire order",
+   "from": "ordered",
+   "object": "order",
    "taken_in": [
-    9,
-    10,
-    11,
-    12,
-    14,
-    15,
-    16,
-    17,
-    18,
-    22,
-    24,
-    25,
-    26,
-    27,
-    29,
-    30,
-    34
+    38
    ],
-   "to": "recorded"
+   "to": "cancelled"
   }
  ]
 }

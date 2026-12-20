@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "96846f9dc7ef6ba613f2406640a7155df8b4ca94df519adc76888fa4329e4075",
+  "requests": "228c32afb664faeb31ee8314e1adf56691bbdc3c07c6b2bcf2fdba09f225d597",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -152,6 +152,13 @@
    "in": "web_contacts::DBTI_COMPLETE_WALLET_NOTICE#authorization",
    "killed_by": [
     63
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DBTI_VOUCH_FOR_SHOPPER#authorization",
+   "killed_by": [
+    68
    ],
    "kind": "rule_removed"
   }
@@ -410,6 +417,15 @@
     63
    ],
    "rule": "web_contacts::DBTI_COMPLETE_WALLET_NOTICE#authorization"
+  },
+  {
+   "holds_in": [
+    67
+   ],
+   "refuses_in": [
+    68
+   ],
+   "rule": "web_contacts::DBTI_VOUCH_FOR_SHOPPER#authorization"
   }
  ],
  "run_cases": [
@@ -3762,6 +3778,154 @@
    "runs_against": "the component",
    "stops_at": null,
    "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "29421ca0a7d0a6246036ac57de3d63eac86679422d78bbb3718d1ddb2cceed02",
+    "item": 67,
+    "question": "O-5"
+   },
+   "caller": "web_shop",
+   "case": 67,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_SHOPPER_VOUCHED_FOR"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "shopper_vouched_for",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@rn_1"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@rn_1",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@rn_1"
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "wallet_notice_sent",
+     "public_name": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "contacts.vouch_for_shopper",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
+  },
+  {
+   "answer": {
+    "digest": "07ffbbdae3382a0c577b4a40416596fea7b32359f44519689ffefc3474d8a7e4",
+    "item": 68,
+    "question": "O-5"
+   },
+   "caller": "web_wallet",
+   "case": 68,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@rn_1"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@rn_1",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@rn_1"
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "wallet_notice_sent",
+     "public_name": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "contacts.vouch_for_shopper",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBTI_VOUCH_FOR_SHOPPER#authorization",
+   "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
   }
  ],
  "transition_coverage": [
@@ -3830,7 +3994,9 @@
     63,
     64,
     65,
-    66
+    66,
+    67,
+    68
    ],
    "to": "awaiting notice"
   },
@@ -3868,7 +4034,9 @@
     63,
     64,
     65,
-    66
+    66,
+    67,
+    68
    ],
    "to": "registered"
   },
@@ -3942,7 +4110,9 @@
     63,
     64,
     65,
-    66
+    66,
+    67,
+    68
    ],
    "to": "KYC accepted"
   },
@@ -3967,7 +4137,9 @@
     63,
     64,
     65,
-    66
+    66,
+    67,
+    68
    ],
    "to": "wallet notice pending"
   },
@@ -3978,7 +4150,9 @@
    "taken_in": [
     62,
     65,
-    66
+    66,
+    67,
+    68
    ],
    "to": "wallet holder"
   },

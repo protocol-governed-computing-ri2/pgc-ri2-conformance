@@ -9,11 +9,11 @@ envelope:
     accepted_by: [web_shop_domain_owner]
 declaration:
   event: order_picked
-  meaning: "The warehouse picked a paid unit, which is ready to ship."
-  subject: unit
+  meaning: "The warehouse picked a paid order, which is ready to ship."
+  subject: order
   carries:
-    unit: {holds: reference, of: web_shop::DPOT_UNIT, required: true}
+    order: {holds: reference, of: web_shop::DPOT_ORDER, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-4, digest: d95e3d14f98c9dc5a6244c6fcca1d4c91f7178de337ccd0dd7cfcaf7eca774c9}
+      - {question: O-4, digest: 221a5a8483f62cbbcf6212372b4b1a4fccfc993c05d6edb1bb05b7509f65fbca}

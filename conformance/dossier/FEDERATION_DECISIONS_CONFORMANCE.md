@@ -157,4 +157,36 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: the session that closed sweep 3's remainder
+- question: F-2
+  cr: 6
+  answer_digest: d2c954000a3962f78f53931992b88743b98ac116d424bfa5d1098038798de57d
+  designer_said: 'on the web_shop link, "Shall I build web_shop CR_1 with orders as their own record (option A)?", "yes"; manifest version 6 pins web_contacts release 6, which vouches for a wallet holder, web_wallet release 3, which opens a wallet only under a user it knows, and web_shop release 1, where a wallet holder owns their orders, and lets web_shop ask web_contacts to vouch'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that linked web_shop
+- question: F-2
+  cr: 6
+  answer_digest: 995ebb5936e404344780ae0047bfd7c1377e2f982714725fd10d22b34b2f966a
+  designer_said: 'on the web_shop link, "Shall I build web_shop CR_1 with orders as their own record (option A)?", "yes"; manifest version 6 pins web_contacts release 6, which vouches for a wallet holder, web_wallet release 3, which opens a wallet only under a user it knows, and web_shop release 1, where a wallet holder owns their orders, and lets web_shop ask web_contacts to vouch'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that linked web_shop
+- question: F-2
+  cr: 6
+  answer_digest: da8171825ecd3fec652c8bb9b8763ecbe99d74c3cc44dc2be8ad0bda792edcdb
+  designer_said: 'on the web_shop link, "Shall I build web_shop CR_1 with orders as their own record (option A)?", "yes"; manifest version 6 pins web_contacts release 6, which vouches for a wallet holder, web_wallet release 3, which opens a wallet only under a user it knows, and web_shop release 1, where a wallet holder owns their orders, and lets web_shop ask web_contacts to vouch'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that linked web_shop
+- question: F-4
+  cr: 6
+  answer_digest: ec6d5550a2563ff0dfa295d4300a804e3bb7a8216fdef745ff3041dd2c82f571
+  designer_said: 'on the web_shop link, "Shall I build web_shop CR_1 with orders as their own record (option A)?", "yes"; manifest version 6 pins web_contacts release 6, which vouches for a wallet holder, web_wallet release 3, which opens a wallet only under a user it knows, and web_shop release 1, where a wallet holder owns their orders, and lets web_shop ask web_contacts to vouch'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that linked web_shop
 ```
