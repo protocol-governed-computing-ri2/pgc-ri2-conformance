@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
   "question": "O-5",
-  "requests": "d3167fee04a69169cf2915d6d350d4ad352be6339d1af66e34562929267a66cc",
+  "requests": "c54b08f000be1c32fce537c72affd9fc2635bc10abf411206b16ca05fa95ab7a",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -78,9 +78,17 @@
    "kind": "rule_removed"
   },
   {
+   "in": "web_wallet::DBTI_FORGET_USER#authorization",
+   "killed_by": [
+    24
+   ],
+   "kind": "rule_removed"
+  },
+  {
    "in": "web_wallet: the caller's account",
    "killed_by": [
-    19
+    19,
+    22
    ],
    "kind": "rule_removed",
    "makes": "the run skips the check that the caller has an account (G1)"
@@ -189,6 +197,16 @@
   },
   {
    "holds_in": [
+    21,
+    23
+   ],
+   "refuses_in": [
+    24
+   ],
+   "rule": "web_wallet::DBTI_FORGET_USER#authorization"
+  },
+  {
+   "holds_in": [
     1,
     2,
     3,
@@ -207,10 +225,14 @@
     16,
     17,
     18,
-    20
+    20,
+    21,
+    23,
+    24
    ],
    "refuses_in": [
-    19
+    19,
+    22
    ],
    "rule": "web_wallet: the caller's account"
   }
@@ -998,6 +1020,167 @@
    "runs_against": "the component",
    "stops_at": "web_wallet::DBTI_LIST_MY_WALLETS#authorization",
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "b8ccc95b493b4e77ac58133b1d7ac34747efbe24ee766910f40afa5efb8e611a",
+    "item": 21,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 21,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_USER_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "user"
+     }
+    ],
+    "gives": null,
+    "keeps": "the three wallets and a trail entry; the user is gone",
+    "outcome": "user_forgotten",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "a1f4e09c"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_FORGET_USER"
+  },
+  {
+   "answer": {
+    "digest": "de631a4925c6655b073d23ce63003a9dbbd3c3ec5fac505885b3082ecc5c4490",
+    "item": 22,
+    "question": "O-5"
+   },
+   "caller": "a1f4e09c",
+   "case": 22,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    },
+    {
+     "caller": "web_contacts",
+     "expect": "user_forgotten",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_LIST_MY_WALLETS#account",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "b630079639538b1e676ab931d96921b3a1c6e9f37311cdc7df0595941c3bbce5",
+    "item": 23,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 23,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_enrolled",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user holds this reference."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "5c7d2e81"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_FORGET_USER"
+  },
+  {
+   "answer": {
+    "digest": "f5eafca6eea1c5543fe532b4ce3d2b247a61e256328dc6a51fde9ce49dc32a4e",
+    "item": 24,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 24,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "a1f4e09c"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_FORGET_USER#authorization",
+   "workflow": "web_wallet::DBWF_FORGET_USER"
   }
  ],
  "transition_coverage": [
@@ -1024,9 +1207,23 @@
     17,
     18,
     19,
-    20
+    20,
+    21,
+    22,
+    23,
+    24
    ],
    "to": "active"
+  },
+  {
+   "by": "forget user",
+   "from": "active",
+   "object": "user",
+   "taken_in": [
+    21,
+    22
+   ],
+   "to": "deleted"
   },
   {
    "by": "open wallet",

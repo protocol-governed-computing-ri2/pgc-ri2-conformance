@@ -28,10 +28,10 @@ declaration:
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPOT_CONTACT
       visible: [current_email]
-      states: [awaiting_notice]
+      states: [awaiting_notice, wallet_notice_pending]
   announces: [web_contacts::DBEV_ADDRESS_GIVEN]
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: f86d9bcc01dffbf6d329451b22c9ebdfcec6cee0974e745159a98ff3595d7d1a}
+      - {question: O-1, digest: ff087cf48bee8e9f499d8b4e2cfa3f1b24c7dd584a8b469708c85d7450af2fcf}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

@@ -42,16 +42,22 @@ declaration:
     - requirement: WW-102
       checked: execution
       evidence: observational
+      title: "forget user on web_contacts's request for forget"
+      reason: "web_contacts forgot the person, and web_wallet trusts that decision"
+      authorizes: {operation: forget_user, from: web_contacts, on_request: forget}
+    - requirement: WW-103
+      checked: execution
+      evidence: observational
       title: open eth wallet on user enrolled
       reason: "every enrolled user needs a ether wallet, and nobody has to ask for it"
       authorizes: {operation: open_eth_wallet, on_event: user_enrolled}
-    - requirement: WW-103
+    - requirement: WW-104
       checked: execution
       evidence: observational
       title: open btc wallet on user enrolled
       reason: "every enrolled user needs a bitcoin wallet, and nobody has to ask for it"
       authorizes: {operation: open_btc_wallet, on_event: user_enrolled}
-    - requirement: WW-104
+    - requirement: WW-105
       checked: execution
       evidence: observational
       title: open usd wallet on user enrolled
@@ -62,6 +68,11 @@ declaration:
       evidence: observational
       title: "enroll: queued delivery"
       reason: "web_wallet acts once on each enrollment request, and its reply gives only the outcome"
+    - requirement: WW-302
+      checked: execution
+      evidence: observational
+      title: "forget: queued delivery"
+      reason: "web_wallet acts once on each forget request, and its reply gives only the outcome"
   conditions:
     - condition: open_wallet_rule_1
       over: request
@@ -91,7 +102,9 @@ declaration:
       - {question: O-2, digest: e5022ccc4cf6b25884528f3e06dd99aae7fb95a4d172874c5554feb072dbce80}
       - {question: O-2, digest: c708dc4d345c44e0befad189ea50ad585e36bf1a437df4735652001a16e31f2c}
       - {question: O-6, digest: e52821e7837b8168d074f2c250817de8636a7af5ed09dc8a0e034ddb2f5d7e4b}
+      - {question: O-6, digest: 4a0f2d766b64c7fefdfc7d74fa932c1a1ccac1908ff6679cbd0d7494cae48651}
       - {question: O-6, digest: d1d07d5e3dc68d060f5662a129a4ce103b8400a956eb18a23bdcb8a1bf0d8304}
       - {question: O-6, digest: 5edfb8a6172f84aa680f0dfca49bf513d0723cb0faec33a074e71f702c9e663c}
       - {question: O-6, digest: 4c7be8ced0b7eb1f5e3adf6fc1b1fc381c2f6a2a4bfe8df958ae8f96656baa76}
       - {question: C-7, digest: b8d054f50c846699b9ed0420b256aaad7cc2b3a472ce0db8ca8562b177039c55}
+      - {question: C-7, digest: 0c211252cf117973be2eb0a321e3e6847bb5a4f2cf45066ca3231bc3a78b1692}

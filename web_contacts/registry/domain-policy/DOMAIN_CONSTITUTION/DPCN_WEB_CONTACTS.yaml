@@ -75,6 +75,21 @@ declaration:
       title: "give pseudonym on web_wallet's request for pseudonym"
       reason: "a person signs in once, and web_wallet sees them only under its own reference"
       authorizes: {operation: give_pseudonym, from: web_wallet, on_request: pseudonym}
+    - requirement: WC-108
+      checked: execution
+      evidence: observational
+      title: "request wallet notice on web_wallet's reply user enrolled to enroll"
+      reason: "the person's wallets are open, so web_contacts tells them"
+      authorizes: {operation: request_wallet_notice, on_reply: web_wallet::DBSC_ENROLL, outcome: user_enrolled}
+    - requirement: WC-109
+      checked: execution
+      evidence: observational
+      title: "complete wallet notice on web_mail_client's reply notice sent to wallet notice"
+      reason: the person knows their wallets are open once the notice reaches them
+      authorizes:
+        operation: complete_wallet_notice
+        on_reply: web_mail_client::DBSC_WALLET_NOTICE
+        outcome: notice_sent
     - requirement: WC-201
       checked: execution
       evidence: observational
@@ -128,6 +143,8 @@ declaration:
       - {question: O-6, digest: 4c7a91bed2414bb98ad023067cbbb26d1cecda4e98d9007f1cd4472ec6edc9aa}
       - {question: O-6, digest: 5c006154d472873075f3173242eef9be61cb3ab45cdc97834567bbe256e4c7bf}
       - {question: O-6, digest: 885a216bc3e24bef5ec51dc49e9af1e804114ba59d5360ee085637f848a81e50}
+      - {question: O-6, digest: 0e50789cbbf5c8bf1c2cca7eccc6ca4451d751c2fcabbfba2e4fe86929c72c30}
+      - {question: O-6, digest: 9bebe41938438b7b2d8e406986199813ec4d401167f6b4496859c7b85d745ebd}
       - {question: O-7, digest: 43c2a5ca2e03cc415d8be76c68f2f7243b8b4108d2a08679a48240ac3733325d}
       - {question: C-7, digest: 1c287cce0f7764b023dd279e36732daa806e411a99b966c3aa8fa16afa8b8cb5}
       - {question: C-7, digest: c64bd8ccf52870bc76c5f00673bd319ca05d03f3908e49c914c63468fe692695}

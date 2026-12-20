@@ -1,18 +1,18 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_POLICY
-name: web_mail_client.1@local_unsigned.0
-baseline: a433afb89f8d2960b32093c1be76681e7a75eadc5ead1b08125746cbd6a00994
+name: web_mail_client.3@local_unsigned.0
+baseline: c39d3d2006b79ef457cc2cec33536e92305d559a0704bd24c029731b5991b194
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_mail_client::DPAU_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_MAIL_CLIENT.yaml, sha256: 8099f7817affc34fa7b54e686e5fb5e388c52b4930a697a558e0cd0899766add}
-  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: fcd697ebad0afa224313376dd11824bc828fe4066b484b9bfdb2d0a9cc2263c2}
-  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: f8076dd1294476d42cae8e1a07a12af48758235576eda59921f8c0b13ed31802}
-  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 30bd9ce8a2d038bc218a88b0405adbf0219b5d87ba397d6740c73b4a6a827dfc}
+  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: 8c29e88f0ee30502c10691b689529c0decbedcd7840b40902106bcdc764a4c19}
+  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: 9bd425ca8a928ed5acd4b77366f129c9f06c1d7d9511adb9512bdc564b77cb49}
+  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 92f48435e918e02ec4c11e0f49ee0051c2cf58fb8ef052d49cef07ba8a48b316}
 removes:
   - web_mail_client::DBAC_MAILBOX_OWNER
+  - web_mail_client::DBAC_WEB_CONTACTS
   - web_mail_client::DBCC_CHECK_LIST_INBOX
   - web_mail_client::DBCC_CHECK_MARK_MESSAGE
   - web_mail_client::DBCC_CHECK_OPEN_MESSAGE
@@ -21,27 +21,35 @@ removes:
   - web_mail_client::DBCC_MARK_MESSAGE
   - web_mail_client::DBCC_OPEN_MESSAGE
   - web_mail_client::DBCC_SEND_MESSAGE
+  - web_mail_client::DBCC_SEND_NOTICE
   - web_mail_client::DBCS_LIST_INBOX
   - web_mail_client::DBCS_MARK_MESSAGE
   - web_mail_client::DBCS_OPEN_MESSAGE
   - web_mail_client::DBCS_SEND_MESSAGE
+  - web_mail_client::DBCS_SEND_NOTICE
   - web_mail_client::DBEV_INBOX_LISTED
   - web_mail_client::DBEV_MESSAGE_MARKED
   - web_mail_client::DBEV_MESSAGE_OPENED
   - web_mail_client::DBEV_MESSAGE_SENT
+  - web_mail_client::DBEV_NOTICE_SENT
+  - web_mail_client::DBSC_NOTICE
   - web_mail_client::DBTE_LIST_INBOX
   - web_mail_client::DBTE_MARK_MESSAGE
   - web_mail_client::DBTE_OPEN_MESSAGE
   - web_mail_client::DBTE_SEND_MESSAGE
+  - web_mail_client::DBTE_SEND_NOTICE
   - web_mail_client::DBTI_LIST_INBOX
   - web_mail_client::DBTI_MARK_MESSAGE
   - web_mail_client::DBTI_OPEN_MESSAGE
   - web_mail_client::DBTI_SEND_MESSAGE
+  - web_mail_client::DBTI_SEND_NOTICE
   - web_mail_client::DBWF_LIST_INBOX
   - web_mail_client::DBWF_MARK_MESSAGE
   - web_mail_client::DBWF_OPEN_MESSAGE
   - web_mail_client::DBWF_SEND_MESSAGE
+  - web_mail_client::DBWF_SEND_NOTICE
   - web_mail_client::DERB_LIST_INBOX
   - web_mail_client::DERB_MARK_MESSAGE
   - web_mail_client::DERB_OPEN_MESSAGE
   - web_mail_client::DERB_SEND_MESSAGE
+  - web_mail_client::DERB_SEND_NOTICE

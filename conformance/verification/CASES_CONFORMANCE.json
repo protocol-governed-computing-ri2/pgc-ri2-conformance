@@ -81,7 +81,7 @@
     {"run": "contacts.change_email", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "@bachi", "current_email": "fakepeachy+new@gmail.com"}, "expect": "contact_email_changed"},
     {"run": "contacts.forget", "domain": "web_contacts", "caller": "contacts administrator", "request": {"contact": "@bachi"}, "expect": "contact_forgotten"},
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
-    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}, {"operation": "web_wallet.forget_user", "outcome": "refused_not_enrolled"}]},
     {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@liam", "sends": 2}}
    ]
   },
@@ -165,7 +165,7 @@
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
     {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "@bachi"}, "expect": "contact_forgotten"},
-    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "no_address"}]},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "no_address"}, {"operation": "web_wallet.forget_user", "outcome": "refused_not_enrolled"}]},
     {"check": {"sends": 0, "log_holds_no": ["fakepeachy@gmail.com", "Bachi"]}}
    ]
   },
@@ -205,13 +205,13 @@
    ]
   },
   {
-   "name": "SF-20: KYC acceptance enrolls the person at web_wallet, which opens one ETH, one BTC and one USD wallet, and keeps no name or address",
+   "name": "SF-20: KYC acceptance enrolls the person at web_wallet, which opens one ETH, one BTC and one USD wallet and keeps no name or address; the wallet notice then makes them a wallet holder",
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
     {"run": "contacts.accept_kyc", "domain": "web_contacts", "caller": "contacts administrator", "request": {"contact": "@bachi", "kyc_grounds": "passport checked"}, "expect": "kyc_accepted"},
-    {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}]},
-    {"check": {"stage": "kyc_accepted", "domain": "web_contacts", "type": "contact", "id": "@bachi", "count": {"domain": "web_wallet", "type": "wallet", "count": 3}, "store_holds_no": {"domain": "web_wallet", "values": ["fakepeachy", "Bachi", "Peachy", "passport"]}}}
+    {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}, {"operation": "web_contacts.request_wallet_notice", "outcome": "wallet_notice_requested"}, {"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_wallet_notice", "outcome": "wallet_notice_sent"}]},
+    {"check": {"stage": "wallet_holder", "domain": "web_contacts", "type": "contact", "id": "@bachi", "count": {"domain": "web_wallet", "type": "wallet", "count": 3}, "store_holds_no": {"domain": "web_wallet", "values": ["fakepeachy", "Bachi", "Peachy", "passport"]}, "sends": 2}}
    ]
   },
   {
@@ -223,6 +223,19 @@
     {"settle": true, "expect": []},
     {"run": "contacts.verify", "domain": "web_contacts", "caller": "member domain", "request": {"current_email": "fakepeachy@gmail.com"}, "expect": "person_verified", "gives": {"registered": true}},
     {"check": {"stage": "kyc_rejected", "domain": "web_contacts", "type": "contact", "id": "@bachi", "requests": {"domain": "web_contacts", "count": 1}}}
+   ]
+  },
+  {
+   "name": "SF-22: a wallet holder is forgotten; web_contacts asks web_wallet to forget them, web_wallet deletes the user, and the three wallets stay under the User_ID alone",
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"run": "contacts.accept_kyc", "domain": "web_contacts", "caller": "contacts administrator", "request": {"contact": "@bachi", "kyc_grounds": "passport checked"}, "expect": "kyc_accepted"},
+    {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}, {"operation": "web_contacts.request_wallet_notice", "outcome": "wallet_notice_requested"}, {"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_wallet_notice", "outcome": "wallet_notice_sent"}]},
+    {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "@bachi"}, "expect": "contact_forgotten"},
+    {"settle": true, "expect": [{"operation": "web_wallet.forget_user", "outcome": "user_forgotten"}]},
+    {"check": {"count": {"domain": "web_wallet", "type": "user", "count": 0}}},
+    {"check": {"count": {"domain": "web_wallet", "type": "wallet", "count": 3}, "store_holds_no": {"domain": "web_wallet", "values": ["fakepeachy", "Bachi", "Peachy", "passport"]}}}
    ]
   }
  ]

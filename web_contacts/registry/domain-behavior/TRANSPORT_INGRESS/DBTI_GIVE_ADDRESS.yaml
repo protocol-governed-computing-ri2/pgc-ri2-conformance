@@ -25,7 +25,7 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: fbac126f48f8dcb0f3af479f5b453a1c2da5555da89229358528c843918da230}
+      - {question: B-5, digest: 3d2ba48c7d1f5bb64586a6fdd578769179590a41009326645e0b3114ace402d3}
       - {question: B-6, digest: 749f181ba3ba15c3fab98c06508f18939ad9d5ef2daf95edc09ecb9f32ea5def}
-      - {question: O-1, digest: f86d9bcc01dffbf6d329451b22c9ebdfcec6cee0974e745159a98ff3595d7d1a}
+      - {question: O-1, digest: ff087cf48bee8e9f499d8b4e2cfa3f1b24c7dd584a8b469708c85d7450af2fcf}
       - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}

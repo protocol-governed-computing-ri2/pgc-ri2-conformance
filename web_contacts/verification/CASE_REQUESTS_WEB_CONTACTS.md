@@ -455,4 +455,77 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
+- case: 60
+  cr: 5
+  caller: "web_wallet"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: updated, record: {stage: wallet_notice_pending}}
+- case: 61
+  cr: 5
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+  request: {contact: "@rn_1"}
+  changes: []
+- case: 62
+  cr: 5
+  caller: "web_mail_client"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: updated, record: {stage: wallet_holder}}
+- case: 63
+  cr: 5
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1"}
+  changes: []
+- case: 64
+  cr: 5
+  caller: "web_mail_client"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1"}
+  changes: []
+- case: 65
+  cr: 5
+  caller: "web_wallet"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@rn_1"}}
+    - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@rn_1"}}
+  request: {current email: "fakepeachy@gmail.com"}
+  changes: []
+- case: 66
+  cr: 5
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@rn_1"}}
+    - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: removed}
 ```

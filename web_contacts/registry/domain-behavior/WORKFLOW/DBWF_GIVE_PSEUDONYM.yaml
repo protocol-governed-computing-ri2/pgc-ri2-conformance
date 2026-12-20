@@ -30,11 +30,11 @@ declaration:
       record_type: web_contacts::DPOT_CONTACT
       visible: []
       at_most: 1
-      states: [kyc_accepted]
+      states: [kyc_accepted, wallet_notice_pending, wallet_holder]
       when_none: lists_nothing
   announces: [web_contacts::DBEV_PSEUDONYM_GIVEN]
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: ab79dea5f8d8debcdd3d404dea402e2b096f0fffe298adc3ac210d5b37bb2c85}
+      - {question: O-1, digest: e33dd0a3611e29ab05523ce612cd66a285f68988ecb42164db53da7e611a7f37}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

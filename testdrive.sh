@@ -4,7 +4,7 @@
 #   pgc-ri2-conformance/testdrive.sh           start on the store the last drive left
 #   pgc-ri2-conformance/testdrive.sh --fresh   start on empty stores
 #
-# One serve process runs the three members manifest version 4 pins, at http://127.0.0.1:7879/
+# One serve process runs the three members manifest version 5 pins, at http://127.0.0.1:7879/
 # (D139). Between requests it relays and delivers, so a registration completes and KYC opens the
 # wallets on their own. A stand-in mail server takes web_mail_client's notices and keeps them in
 # memory. The stores live in data/drive/. Ctrl-C stops everything.
@@ -22,11 +22,11 @@ EVIDENCE=${EVIDENCE:-$W/evidence}
 DATA=${DATA:-$W/data/drive}
 SECRETS=${SECRETS:-$W/data/platform/secrets}
 PORT=7879
-FM=$STORE/federations/conformance/releases/4/manifest
+FM=$STORE/federations/conformance/releases/5/manifest
 RELEASES=(
-  "$STORE/local_unsigned.0/web_contacts/releases/4/behavior"
-  "$STORE/local_unsigned.0/web_mail_client/releases/2/binding"
-  "$STORE/local_unsigned.0/web_wallet/releases/1/behavior"
+  "$STORE/local_unsigned.0/web_contacts/releases/5/behavior"
+  "$STORE/local_unsigned.0/web_mail_client/releases/3/binding"
+  "$STORE/local_unsigned.0/web_wallet/releases/2/behavior"
 )
 
 case "${1:-}" in

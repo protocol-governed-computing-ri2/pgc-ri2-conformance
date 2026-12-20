@@ -10,7 +10,7 @@ envelope:
 declaration:
   domain: web_contacts
   change: new
-  subjects: "A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. The contacts administrator accepts or rejects KYC for a registered person who wants a wallet. On acceptance web_contacts asks web_wallet to enroll them, and when they sign in, web_contacts gives web_wallet its own reference for them, so web_wallet shows them their own wallets. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered."
+  subjects: "A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. The contacts administrator accepts or rejects KYC for a registered person who wants a wallet. On acceptance web_contacts asks web_wallet to enroll them. Once web_wallet opens their wallets, web_contacts asks web_mail_client to tell them, and the sent notice makes them a wallet holder. When they sign in, web_contacts gives web_wallet its own reference for them, so web_wallet shows them their own wallets. A person may be forgotten at every stage, and the forget reaches web_wallet. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered."
   authority_claim:
     authority: claimed
     basis: "web_contacts holds people's names and email addresses, so its owner decides every change to its rules."
@@ -24,9 +24,9 @@ declaration:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: P-1, digest: 39226a0466312451b35bb0bab8f55908dc352b67ab034fd1b0f950df5eb64cdb}
-      - {question: P-2, digest: ae8adc04804d629e6d3771d0fc007e89da9072ac009ce73b1b5da840efbb8522}
+      - {question: P-2, digest: ad67ddc91e18f6ed5da3382e39def5daf283cf7233f98321c9e80fe3ca6f376b}
       - {question: B-1, digest: a2d5568851ae4d0ec412c985340970034843feace50f8d3c921b4ae2740d493a}
       - {question: B-2, digest: ffa711648b4027e3d8e68b6b2e6cdda31c225ad10184b113b9830a8da352f819}
       - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
-      - {question: B-8, digest: b7c9cc0dc925c84fa4cd86d6456d8cdd2b2b0ab3b4ecce0771ed933296073a45}
-      - {question: C-5, digest: 671112188b2bc7ebe72c4a4f935fb14ed0444f959831ed1a36d328c1c12ca425}
+      - {question: B-8, digest: 8a0c231e7d568327a5446ad6e289847e6ca5703ba59df10b4a9a54b01a84adce}
+      - {question: C-5, digest: 4de8969c4a637806d93a8b6ee25d46bb393126025d3b6b6258321be19ae11aa8}

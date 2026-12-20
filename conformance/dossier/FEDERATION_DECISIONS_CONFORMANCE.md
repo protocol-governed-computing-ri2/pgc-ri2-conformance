@@ -117,4 +117,44 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: the session that closed sweep 3
+- question: F-2
+  cr: 5
+  answer_digest: 284e70b97818b9b8922058c2ea5eaff9baf1f712fc6d429e7f603fd08d261e0f
+  designer_said: '"take care of all items for clean closure of the current slice"; manifest version 5 pins web_contacts release 5, which sends the wallet notice and lets a forget reach web_wallet, web_mail_client release 3, which sends the wallet notice, and web_wallet release 2, which forgets a user, and lets web_contacts ask web_mail_client for the wallet notice and web_wallet to forget a person'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed sweep 3's remainder
+- question: F-2
+  cr: 5
+  answer_digest: 52534026d2dbdab0f952436024b42effc1fb4c15f31330b1385a7c4ac6c00a77
+  designer_said: '"take care of all items for clean closure of the current slice"; manifest version 5 pins web_contacts release 5, which sends the wallet notice and lets a forget reach web_wallet, web_mail_client release 3, which sends the wallet notice, and web_wallet release 2, which forgets a user, and lets web_contacts ask web_mail_client for the wallet notice and web_wallet to forget a person'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed sweep 3's remainder
+- question: F-2
+  cr: 5
+  answer_digest: 1060810c429fb19280021b2dae5b0ac1ec6c57a15ba636c111bf0f33ccf9b0f9
+  designer_said: '"take care of all items for clean closure of the current slice"; manifest version 5 pins web_contacts release 5, which sends the wallet notice and lets a forget reach web_wallet, web_mail_client release 3, which sends the wallet notice, and web_wallet release 2, which forgets a user, and lets web_contacts ask web_mail_client for the wallet notice and web_wallet to forget a person'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed sweep 3's remainder
+- question: F-4
+  cr: 5
+  answer_digest: e2e89c45ee86754db75dd5e34f9722b06d7e87be28c264aa371504c11229c79d
+  designer_said: '"take care of all items for clean closure of the current slice"; manifest version 5 pins web_contacts release 5, which sends the wallet notice and lets a forget reach web_wallet, web_mail_client release 3, which sends the wallet notice, and web_wallet release 2, which forgets a user, and lets web_contacts ask web_mail_client for the wallet notice and web_wallet to forget a person'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed sweep 3's remainder
+- question: F-4
+  cr: 5
+  answer_digest: ddb2b721693d3bba5dffb7ea22bd7aa40ed1977a78520a2adefc4c9263de84c0
+  designer_said: '"take care of all items for clean closure of the current slice"; manifest version 5 pins web_contacts release 5, which sends the wallet notice and lets a forget reach web_wallet, web_mail_client release 3, which sends the wallet notice, and web_wallet release 2, which forgets a user, and lets web_contacts ask web_mail_client for the wallet notice and web_wallet to forget a person'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed sweep 3's remainder
 ```

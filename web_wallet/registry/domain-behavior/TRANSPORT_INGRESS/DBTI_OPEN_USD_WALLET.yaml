@@ -20,7 +20,7 @@ declaration:
           - {input: kind, from: "the wallet's kind, USD when the entry is empty"}
     - event:
         event: web_wallet::DBEV_USER_ENROLLED
-        authorized_by: {constitution: web_wallet::DPCN_WEB_WALLET, requirement: WW-104}
+        authorized_by: {constitution: web_wallet::DPCN_WEB_WALLET, requirement: WW-105}
         inputs:
           - {input: user, carried: user}
   provenance:

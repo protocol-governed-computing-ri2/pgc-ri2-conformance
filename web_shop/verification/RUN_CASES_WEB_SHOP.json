@@ -1,0 +1,2205 @@
+{
+ "domain": "web_shop",
+ "from": {
+  "ledger": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
+  "question": "O-5",
+  "requests": "3b60041a52fc1377211b664d86835d0a054c82d2cbce8cfeb25887216607ee89",
+  "tool": "tools/lanes/ledger_to_run_cases.py"
+ },
+ "planted_defects": [
+  {
+   "in": "web_shop::DBTI_ADD_ITEM#authorization",
+   "killed_by": [
+    21
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DPCN_WEB_SHOP#WS-1",
+   "killed_by": [
+    2
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DPCN_WEB_SHOP#WS-2",
+   "killed_by": [
+    3
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DBTI_ADD_UNIT#authorization",
+   "killed_by": [
+    23
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DPCN_WEB_SHOP#WS-3",
+   "killed_by": [
+    8
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DBTI_PLACE_ORDER#authorization",
+   "killed_by": [
+    24
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DBTI_PAY_ORDER#authorization",
+   "killed_by": [
+    25
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DBTI_PICK_ORDER#authorization",
+   "killed_by": [
+    22
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DBTI_SHIP_ORDER#authorization",
+   "killed_by": [
+    26
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DBTI_CANCEL_ORDER#authorization",
+   "killed_by": [
+    27
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DBTI_VIEW_UNIT#authorization",
+   "killed_by": [
+    28
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DBTI_RECORD_CUSTOMER#authorization",
+   "killed_by": [
+    32
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DPCN_WEB_SHOP#WS-4",
+   "killed_by": [
+    31
+   ],
+   "kind": "rule_removed"
+  }
+ ],
+ "request_log": true,
+ "rule_coverage": [
+  {
+   "holds_in": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "refuses_in": [
+    21
+   ],
+   "rule": "web_shop::DBTI_ADD_ITEM#authorization"
+  },
+  {
+   "holds_in": [
+    1,
+    3,
+    4,
+    21
+   ],
+   "refuses_in": [
+    2
+   ],
+   "rule": "web_shop::DPCN_WEB_SHOP#WS-1"
+  },
+  {
+   "holds_in": [
+    1,
+    2,
+    4,
+    21
+   ],
+   "refuses_in": [
+    3
+   ],
+   "rule": "web_shop::DPCN_WEB_SHOP#WS-2"
+  },
+  {
+   "holds_in": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "refuses_in": [
+    23
+   ],
+   "rule": "web_shop::DBTI_ADD_UNIT#authorization"
+  },
+  {
+   "holds_in": [
+    5,
+    6,
+    7,
+    23
+   ],
+   "refuses_in": [
+    8
+   ],
+   "rule": "web_shop::DPCN_WEB_SHOP#WS-3"
+  },
+  {
+   "holds_in": [
+    9,
+    10,
+    11,
+    33,
+    34
+   ],
+   "refuses_in": [
+    24
+   ],
+   "rule": "web_shop::DBTI_PLACE_ORDER#authorization"
+  },
+  {
+   "holds_in": [
+    12,
+    13
+   ],
+   "refuses_in": [
+    25
+   ],
+   "rule": "web_shop::DBTI_PAY_ORDER#authorization"
+  },
+  {
+   "holds_in": [
+    14,
+    15
+   ],
+   "refuses_in": [
+    22
+   ],
+   "rule": "web_shop::DBTI_PICK_ORDER#authorization"
+  },
+  {
+   "holds_in": [
+    16
+   ],
+   "refuses_in": [
+    26
+   ],
+   "rule": "web_shop::DBTI_SHIP_ORDER#authorization"
+  },
+  {
+   "holds_in": [
+    17,
+    18
+   ],
+   "refuses_in": [
+    27
+   ],
+   "rule": "web_shop::DBTI_CANCEL_ORDER#authorization"
+  },
+  {
+   "holds_in": [
+    19,
+    20
+   ],
+   "refuses_in": [
+    28
+   ],
+   "rule": "web_shop::DBTI_VIEW_UNIT#authorization"
+  },
+  {
+   "holds_in": [
+    29,
+    30,
+    31
+   ],
+   "refuses_in": [
+    32
+   ],
+   "rule": "web_shop::DBTI_RECORD_CUSTOMER#authorization"
+  },
+  {
+   "holds_in": [
+    29,
+    30,
+    32
+   ],
+   "refuses_in": [
+    31
+   ],
+   "rule": "web_shop::DPCN_WEB_SHOP#WS-4"
+  }
+ ],
+ "run_cases": [
+  {
+   "answer": {
+    "digest": "f040e9ffb2b1e08c2189aefc8ae68b095f6b1faa19adf3a66dbde1786d7293e1",
+    "item": 1,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 1,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ITEM_ADDED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "listed"
+      },
+      "type": "item"
+     }
+    ],
+    "gives": null,
+    "keeps": "the Teapot at 2400 pence, and a trail entry",
+    "outcome": "item_added",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The item is listed."
+    }
+   },
+   "given": [],
+   "public_name": "shop.add_item",
+   "request": {
+    "price": "2400",
+    "title": "Teapot"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_ADD_ITEM"
+  },
+  {
+   "answer": {
+    "digest": "f6b4b70ff66980b5875689cc2b3359055ee144537101b38920d2e288f3c590f7",
+    "item": 2,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 2,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "An item needs a title."
+    }
+   },
+   "given": [],
+   "public_name": "shop.add_item",
+   "request": {
+    "price": "2400",
+    "title": ""
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DPCN_WEB_SHOP#WS-1",
+   "workflow": "web_shop::DBWF_ADD_ITEM"
+  },
+  {
+   "answer": {
+    "digest": "45bbdac26d07730c3acbc6ddc1db7c9b77cbdf7c11a3031efc7f892dafb15f8c",
+    "item": 3,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 3,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "A price is a whole number of pence, such as 2400."
+    }
+   },
+   "given": [],
+   "public_name": "shop.add_item",
+   "request": {
+    "price": "cheap",
+    "title": "Teapot"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DPCN_WEB_SHOP#WS-2",
+   "workflow": "web_shop::DBWF_ADD_ITEM"
+  },
+  {
+   "answer": {
+    "digest": "916f013e52509fde43f2f2e202a9532800081f60ad068dd6a971563f7c8c182e",
+    "item": 4,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 4,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_title_in_use",
+    "result_class": "refused",
+    "shows": {
+     "message": "This item is already in the catalog."
+    }
+   },
+   "given": [
+    {
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    }
+   ],
+   "public_name": "shop.add_item",
+   "request": {
+    "price": "3000",
+    "title": "Teapot"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_ADD_ITEM"
+  },
+  {
+   "answer": {
+    "digest": "79663fd69a9504cfc03a532cf984c13a78e948140c31aeda3e4f8785ad41fe0f",
+    "item": 5,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 5,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_UNIT_ADDED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "on_shelf"
+      },
+      "type": "unit"
+     }
+    ],
+    "gives": null,
+    "keeps": "unit T-001 on the shelf, a unit of the Teapot, and a trail entry",
+    "outcome": "unit_added",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The unit is on the shelf."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    }
+   ],
+   "public_name": "shop.add_unit",
+   "request": {
+    "barcode": "T-001",
+    "item": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_ADD_UNIT"
+  },
+  {
+   "answer": {
+    "digest": "0905fb367ef754d586e6bb9b580d2d2c1308c8ebc66b13896c49bc23a34b1d9d",
+    "item": 6,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 6,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_item_not_listed",
+    "result_class": "refused",
+    "shows": {
+     "message": "No item of the catalog has this id."
+    }
+   },
+   "given": [],
+   "public_name": "shop.add_unit",
+   "request": {
+    "barcode": "T-009",
+    "item": "99"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_ADD_UNIT"
+  },
+  {
+   "answer": {
+    "digest": "581ba5ed6a5b5c938630e3a9f945d009cab5e5e51196d05213fca1b5d211b0cd",
+    "item": 7,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 7,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_barcode_in_use",
+    "result_class": "refused",
+    "shows": {
+     "message": "A unit already has this barcode."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "shop.add_unit",
+   "request": {
+    "barcode": "T-001",
+    "item": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_ADD_UNIT"
+  },
+  {
+   "answer": {
+    "digest": "2f47896836601b1c2080b03f4f2ac5252a99d292d84ba3a77a7c41ea013eaa49",
+    "item": 8,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 8,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "A unit needs a barcode."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    }
+   ],
+   "public_name": "shop.add_unit",
+   "request": {
+    "barcode": "",
+    "item": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DPCN_WEB_SHOP#WS-3",
+   "workflow": "web_shop::DBWF_ADD_UNIT"
+  },
+  {
+   "answer": {
+    "digest": "09e665687a47631703489743ee206a18f6454e1313ccefa44feb9a36d49df0c8",
+    "item": 9,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 9,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ORDER_PLACED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "customer": "@rn_29",
+       "stage": "ordered"
+      },
+      "type": "unit"
+     }
+    ],
+    "gives": null,
+    "keeps": "the unit, now ordered, and a trail entry",
+    "outcome": "order_placed",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The unit is ordered for you."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "as": "rn_29",
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    }
+   ],
+   "public_name": "shop.place_order",
+   "request": {
+    "customer": "7be2c41d",
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PLACE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "c0fee31f9a2834c779c6b35f9d1a53a08b862a4e2520b076c713c75965fb3049",
+    "item": 10,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 10,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_unit_not_on_the_shelf",
+    "result_class": "refused",
+    "shows": {
+     "message": "The unit is not on the shelf."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "as": "rn_29",
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.place_order",
+   "request": {
+    "customer": "7be2c41d",
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PLACE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "3261c193644e11f177167698c4db846609fb8295b2c04154e0af8e1b8088c725",
+    "item": 11,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 11,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_unit_not_stocked",
+    "result_class": "refused",
+    "shows": {
+     "message": "No unit has this id."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_29",
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    }
+   ],
+   "public_name": "shop.place_order",
+   "request": {
+    "customer": "7be2c41d",
+    "unit": "99"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PLACE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "51a079d8f0a916cdc91d35be776de07e303cb275a635d581eb6e3d372ca98e60",
+    "item": 12,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 12,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ORDER_PAID"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "paid"
+      },
+      "type": "unit"
+     }
+    ],
+    "delivers": [],
+    "gives": null,
+    "keeps": "the unit, now paid, and a trail entry",
+    "outcome": "order_paid",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The order is paid."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.pay_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PAY_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "c6ae9db7f1a431d8f57657bf0b3c5ba52a27d7af32c99ed12613b20bc2dca831",
+    "item": 13,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 13,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_awaiting_payment",
+    "result_class": "refused",
+    "shows": {
+     "message": "The order is not awaiting payment."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "shop.pay_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PAY_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "9c11ccf38dad52adee6a09ccd8cad6599e610dc4a3ea2def3432885c83d1e7a1",
+    "item": 14,
+    "question": "O-5"
+   },
+   "caller": "warehouse",
+   "case": 14,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ORDER_PICKED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "picked"
+      },
+      "type": "unit"
+     }
+    ],
+    "delivers": [
+     "order_shipped"
+    ],
+    "gives": null,
+    "keeps": "the unit, now picked, and a trail entry. The shop then ships it",
+    "outcome": "order_picked",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The unit is picked."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_paid",
+     "public_name": "shop.pay_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.pick_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PICK_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "9318095c82ae8f3dbd1db570267a68721ec3db98799fecf9d3ef2b67e15a8e23",
+    "item": 15,
+    "question": "O-5"
+   },
+   "caller": "warehouse",
+   "case": 15,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_paid",
+    "result_class": "refused",
+    "shows": {
+     "message": "The order is not paid."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.pick_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PICK_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "71555738f23cf063fcd61f589b1c46c43453c24b03b221ee993c3a8c57e1edc9",
+    "item": 16,
+    "question": "O-5"
+   },
+   "caller": "warehouse",
+   "case": 16,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_picked",
+    "result_class": "refused",
+    "shows": {
+     "message": "The order is not picked."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_paid",
+     "public_name": "shop.pay_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "warehouse",
+     "expect": "order_picked",
+     "public_name": "shop.pick_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.ship_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_SHIP_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "32e92e7ab68f04560c5513151b17b358c3efc72a694d43b0d272a80a2ca2ac66",
+    "item": 17,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 17,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ORDER_CANCELLED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "on_shelf"
+      },
+      "type": "unit"
+     }
+    ],
+    "gives": null,
+    "keeps": "the unit, back on the shelf, and a trail entry",
+    "outcome": "order_cancelled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The order is cancelled."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.cancel_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_CANCEL_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "04d6ca5d14c326b157b7b4f4b84516ec0715cee0d7bfee611fc2fe6523e18f15",
+    "item": 18,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 18,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_awaiting_payment",
+    "result_class": "refused",
+    "shows": {
+     "message": "The order is not awaiting payment."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_paid",
+     "public_name": "shop.pay_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.cancel_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_CANCEL_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "79049387b952056ee01d399e0488029b5d8260ecd7529217f3c02e342f483ff9",
+    "item": 19,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 19,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_UNIT_VIEWED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "unit_viewed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "shop.view_unit",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_VIEW_UNIT"
+  },
+  {
+   "answer": {
+    "digest": "b3423b99e03cbbb0f0a9187eb2e07d78d1715974798516c910265825ad667902",
+    "item": 20,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 20,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_unit_not_stocked",
+    "result_class": "refused",
+    "shows": {
+     "message": "No unit has this id."
+    }
+   },
+   "given": [],
+   "public_name": "shop.view_unit",
+   "request": {
+    "unit": "99"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_VIEW_UNIT"
+  },
+  {
+   "answer": {
+    "digest": "727fe66c2f256ae01f7ff4d5611f0cf3de9977378c0931a0d316bcc601635e5e",
+    "item": 21,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 21,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [],
+   "public_name": "shop.add_item",
+   "request": {
+    "price": "2400",
+    "title": "Teapot"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_ADD_ITEM#authorization",
+   "workflow": "web_shop::DBWF_ADD_ITEM"
+  },
+  {
+   "answer": {
+    "digest": "2ef4542b94c4edb0be47f92ce1c4d45b52da759c02075fd785823899bb5c768a",
+    "item": 22,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 22,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_paid",
+     "public_name": "shop.pay_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.pick_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_PICK_ORDER#authorization",
+   "workflow": "web_shop::DBWF_PICK_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "d05b9ff1447a5adccb9879cb88a262b24721b72eb89f785180b51c38ecefcacd",
+    "item": 23,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 23,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    }
+   ],
+   "public_name": "shop.add_unit",
+   "request": {
+    "barcode": "T-002",
+    "item": "@rn_1"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_ADD_UNIT#authorization",
+   "workflow": "web_shop::DBWF_ADD_UNIT"
+  },
+  {
+   "answer": {
+    "digest": "2892f35c2f501a2f70f1bb0b963dd0ce82d0e5de39b7287c7f648003b0977aa3",
+    "item": 24,
+    "question": "O-5"
+   },
+   "caller": "warehouse",
+   "case": 24,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "as": "rn_29",
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    }
+   ],
+   "public_name": "shop.place_order",
+   "request": {
+    "customer": "7be2c41d",
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_PLACE_ORDER#authorization",
+   "workflow": "web_shop::DBWF_PLACE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "4e4bb8dcb9e266dba8424ffd088d7c805914906749a0faaa1a602404fbcfb63f",
+    "item": 25,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 25,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.pay_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_PAY_ORDER#authorization",
+   "workflow": "web_shop::DBWF_PAY_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "d3fde955a761e8af6a44b5ee7d7931451bcef73a01f9e18f3f5e9eb76669233f",
+    "item": 26,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 26,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_paid",
+     "public_name": "shop.pay_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "warehouse",
+     "expect": "order_picked",
+     "public_name": "shop.pick_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.ship_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_SHIP_ORDER#authorization",
+   "workflow": "web_shop::DBWF_SHIP_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "f991e7d5af560778a41aa72833fd7b2936c5e6ddb9bf68b89534a840d71d1abc",
+    "item": 27,
+    "question": "O-5"
+   },
+   "caller": "warehouse",
+   "case": 27,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.cancel_order",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_CANCEL_ORDER#authorization",
+   "workflow": "web_shop::DBWF_CANCEL_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "7fdaaaa1d8c2bd2cc49ccb097690b957523607299f88b11fb65daf9dba7c2b2c",
+    "item": 28,
+    "question": "O-5"
+   },
+   "caller": "",
+   "case": 28,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "shop.view_unit",
+   "request": {
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_VIEW_UNIT#authorization",
+   "workflow": "web_shop::DBWF_VIEW_UNIT"
+  },
+  {
+   "answer": {
+    "digest": "27580394c8c87eb1b486b6312c1924a7789f5bf2f459325a677f8bb22441cbe4",
+    "item": 29,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 29,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_CUSTOMER_RECORDED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "recorded"
+      },
+      "type": "customer"
+     }
+    ],
+    "gives": null,
+    "keeps": "the customer with the wallet address 7be2c41d, and a trail entry",
+    "outcome": "customer_recorded",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The customer is recorded."
+    }
+   },
+   "given": [],
+   "public_name": "shop.record_customer",
+   "request": {
+    "wallet_address": "7be2c41d"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_RECORD_CUSTOMER"
+  },
+  {
+   "answer": {
+    "digest": "e6a0be13812575e32864b07ee474386acdf5a9aa1f790770aae857c8efb6c1c4",
+    "item": 30,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 30,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_customer_known",
+    "result_class": "refused",
+    "shows": {
+     "message": "This customer is already recorded."
+    }
+   },
+   "given": [
+    {
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    }
+   ],
+   "public_name": "shop.record_customer",
+   "request": {
+    "wallet_address": "7be2c41d"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_RECORD_CUSTOMER"
+  },
+  {
+   "answer": {
+    "digest": "b20b01f0267112853023b4c3ad6f3a97cf11aaf30bf57ed830c608152d5587de",
+    "item": 31,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
+   "case": 31,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "A customer needs a wallet address."
+    }
+   },
+   "given": [],
+   "public_name": "shop.record_customer",
+   "request": {
+    "wallet_address": ""
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DPCN_WEB_SHOP#WS-4",
+   "workflow": "web_shop::DBWF_RECORD_CUSTOMER"
+  },
+  {
+   "answer": {
+    "digest": "4a3a2230fc99eed6503070ad2bc17197ea5cebfb28762b5af344fa4f481e276c",
+    "item": 32,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 32,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [],
+   "public_name": "shop.record_customer",
+   "request": {
+    "wallet_address": "7be2c41d"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DBTI_RECORD_CUSTOMER#authorization",
+   "workflow": "web_shop::DBWF_RECORD_CUSTOMER"
+  },
+  {
+   "answer": {
+    "digest": "e09c04a456f082b870962287f8e2b256e7ff5d9a5a5778e037d78fa010563908",
+    "item": 33,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 33,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "the unit on the shelf, and a trail entry",
+    "outcome": "refused_no_wallet",
+    "result_class": "refused",
+    "shows": {
+     "message": "An order needs a recorded customer, who holds a wallet."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    }
+   ],
+   "public_name": "shop.place_order",
+   "request": {
+    "customer": "0c93aa5f",
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PLACE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "6beb2aecd6f2957e9bfcb83991a8804bf81c455f000dd73983740c17b0f004e4",
+    "item": 34,
+    "question": "O-5"
+   },
+   "caller": "shopper",
+   "case": 34,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ORDER_PLACED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "customer": "@rn_29",
+       "stage": "ordered"
+      },
+      "type": "unit"
+     }
+    ],
+    "gives": null,
+    "keeps": "the unit, now ordered, and a trail entry",
+    "outcome": "order_placed",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The unit is ordered for you."
+    }
+   },
+   "given": [
+    {
+     "as": "rn_1",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "rn_5",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@rn_1"
+     }
+    },
+    {
+     "as": "rn_29",
+     "caller": "shopkeeper",
+     "expect": "customer_recorded",
+     "public_name": "shop.record_customer",
+     "request": {
+      "wallet_address": "7be2c41d"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "customer": "7be2c41d",
+      "unit": "@rn_5"
+     }
+    },
+    {
+     "caller": "shopper",
+     "expect": "order_cancelled",
+     "public_name": "shop.cancel_order",
+     "request": {
+      "unit": "@rn_5"
+     }
+    }
+   ],
+   "public_name": "shop.place_order",
+   "request": {
+    "customer": "7be2c41d",
+    "unit": "@rn_5"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PLACE_ORDER"
+  }
+ ],
+ "transition_coverage": [
+  {
+   "by": "add item",
+   "from": null,
+   "object": "item",
+   "taken_in": [
+    1,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    33,
+    34
+   ],
+   "to": "listed"
+  },
+  {
+   "by": "add unit",
+   "from": null,
+   "object": "unit",
+   "taken_in": [
+    5,
+    7,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    33,
+    34
+   ],
+   "to": "on shelf"
+  },
+  {
+   "by": "place order",
+   "from": "on shelf",
+   "object": "unit",
+   "taken_in": [
+    9,
+    10,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    22,
+    25,
+    26,
+    27,
+    34
+   ],
+   "to": "ordered"
+  },
+  {
+   "by": "pay order",
+   "from": "ordered",
+   "object": "unit",
+   "taken_in": [
+    12,
+    14,
+    16,
+    18,
+    22,
+    26
+   ],
+   "to": "paid"
+  },
+  {
+   "by": "pick order",
+   "from": "paid",
+   "object": "unit",
+   "taken_in": [
+    14,
+    16,
+    26
+   ],
+   "to": "picked"
+  },
+  {
+   "by": "ship order",
+   "from": "picked",
+   "object": "unit",
+   "taken_in": [
+    14
+   ],
+   "to": "shipped"
+  },
+  {
+   "by": "cancel order",
+   "from": "ordered",
+   "object": "unit",
+   "taken_in": [
+    17,
+    34
+   ],
+   "to": "on shelf"
+  },
+  {
+   "by": "record customer",
+   "from": null,
+   "object": "customer",
+   "taken_in": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    22,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    34
+   ],
+   "to": "recorded"
+  }
+ ]
+}

@@ -17,7 +17,7 @@ declaration:
     affects:
       - target: web_contacts::DPOT_CONTACT
         change: deleted
-        from: [registered, awaiting_notice, notice_failed, notice_uncertain, kyc_accepted, kyc_rejected]
+        from: [registered, awaiting_notice, notice_failed, notice_uncertain, kyc_accepted, kyc_rejected, wallet_notice_pending, wallet_holder]
         to: deleted
         erases: [middle_name, last_name, current_email, registration_email, kyc_grounds, wallet_address]
   ingress: web_contacts::DBTI_FORGET_CONTACT
@@ -38,8 +38,14 @@ declaration:
         - {caller_is: contacts administrator}
         - {field: current_email, equals: caller}
   announces: [web_contacts::DBEV_CONTACT_FORGOTTEN]
+  requests:
+    - contract: web_wallet::DBSC_FORGET
+      on: contact_forgotten
+      about: contact
+      takes:
+        - {field: reference, from: reference}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 2e352106803974ca1eaeb879ae5f3cc2b0bf0a731e389b89ab28cb11614e329d}
+      - {question: O-1, digest: 522b8f2cbd1b2519ca039d23e5387a7a7c53c163d189e25ad5d09301a8f7799a}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
