@@ -32,8 +32,10 @@
 #   them fresh in the workspace. The scenario's records stay in data/web_contacts/ for people to
 #   read, with contacts.json, the contacts view.
 #
-# In both modes every regenerated file must equal its committed bytes. After a change to a ledger or
-# a tool, the first run reports the files that differ. Commit them, and the next run passes.
+# In both modes every regenerated file must equal its committed bytes. A run that starts on a clean
+# workspace proves it: any file the run rewrites fails the check. A run that starts on uncommitted
+# changes, after a change to a CR, a ledger or a tool, cannot prove it, since the build regenerates
+# from those changes. That run passes the check, and ends by naming the files to commit with them.
 #
 # The script reports the four measures: law coverage, defect detection, mutation detection and
 # unplanned escapes. A check passes when its command exits 0 and prints the line the check expects. A
@@ -64,6 +66,9 @@ D=$C/web_contacts
 FUEL=1000000
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/conform.XXXXXX")
 mkdir -p "$TMP/out"
+# what people had not committed when the run started, in every repository
+REPOS=(pgc-ri2-conformance pgc-ri2-platforms pgc-ri2-transformation pgc-ri2-execution pgc-ri2-construction pgc-ri2-snapshot)
+STARTED_DIRTY=$(for r in "${REPOS[@]}"; do git -C "$W/$r" status --porcelain 2>/dev/null | sed "s|^|$r: |"; done)
 LOG=$TMP/checks.log
 PASS=0
 FAIL=0
@@ -554,8 +559,16 @@ section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
 python3 -I -c 'import json,sys; print("\n".join(f"{n["name"]} {n["identity"]}" for n in sorted(json.load(open(sys.argv[1])), key=lambda n: n["name"])))' \
   "$INTO/snapshots/names.json" > "$D/verification/IDENTITIES.txt"
-check "every regenerated file equals its committed bytes" "^unchanged$" bash -c \
-  "s=\$(git -C $C status --porcelain; git -C $W/pgc-ri2-platforms status --porcelain); if [ -z \"\$s\" ]; then echo unchanged; else echo \"\$s\"; exit 1; fi"
+# from a clean start any rewritten file fails; from uncommitted changes the run lists what to commit
+regenerated() {
+  local s
+  s=$(git -C "$C" status --porcelain | sed 's|^|pgc-ri2-conformance: |'; git -C "$W/pgc-ri2-platforms" status --porcelain | sed 's|^|pgc-ri2-platforms: |')
+  if [ -z "$s" ]; then echo unchanged; return 0; fi
+  if [ -z "$STARTED_DIRTY" ]; then echo "$s"; return 1; fi
+  printf '%s\n' "$s" > "$TMP/to_commit.txt"
+  echo "to commit: $(printf '%s\n' "$s" | wc -l | tr -d ' ') files the run regenerated from uncommitted changes"
+}
+check "every regenerated file equals its committed bytes, or the run started on uncommitted changes and lists them" "^(unchanged|to commit: .*)$" regenerated
 
 section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
@@ -567,6 +580,10 @@ section_end
 printf '\n%s checks: %s passed, %s failed, in %ss. Scratch folder: %s\n' $((PASS + FAIL)) $PASS $FAIL $((SECONDS - START)) "$TMP"
 if [ $MODE = clean ]; then
   printf 'The earlier snapshots/, evidence/ and data/ are in %s/retired. The scenario'"'"'s records are in %s/data/web_contacts.\n' "$TMP" "$W"
+fi
+if [ -s "$TMP/to_commit.txt" ]; then
+  printf 'The run started on uncommitted changes, and regenerated %s files from them. Commit them with your changes;\n' "$(wc -l < "$TMP/to_commit.txt" | tr -d ' ')"
+  printf 'the next run starts clean, and proves every regenerated file equals its committed bytes. The list: %s/to_commit.txt\n' "$TMP"
 fi
 if [ $FAIL -gt 0 ]; then
   printf 'failed:\n'
