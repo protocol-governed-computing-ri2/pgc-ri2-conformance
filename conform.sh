@@ -17,9 +17,10 @@
 # web_contacts, web_mail_client and web_wallet (pgc-ri2-transformation/tools/build.py). Each domain
 # builds as a chain: release 0 from a copy of its dossier that holds CR_0 alone, each next release
 # from a copy that holds one CR more, and the dossier itself as its last release.
-# The conformance federation then seals each manifest version, the last on web_contacts' release 3,
-# web_mail_client's release 2 and web_wallet's release 0, and one registration crosses the pair:
-# web_mail_client asks web_contacts for the address under the manifest. The build regenerates every generated file in place, seals each proposal,
+# The conformance federation then seals each manifest version, the last on web_contacts' release 4,
+# web_mail_client's release 2 and web_wallet's release 1, and one registration crosses the pair:
+# web_mail_client asks web_contacts for the address under the manifest. One serve process then runs
+# all three members, and a person who signed in once sees their own wallets. The build regenerates every generated file in place, seals each proposal,
 # and runs the run cases. The script then runs the
 # checks the build leaves out: the change request checks, the planted build defects, the state cases
 # (SW), the scenario, and the release test. The release test builds a copy of web_contacts, applies
@@ -211,6 +212,7 @@ CR=$D/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md
 CR1=$D/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
 CR2=$D/dossier/change_requests/cr_2/CR_2_REQUEST_WEB_CONTACTS.md
 CR3=$D/dossier/change_requests/cr_3/CR_3_REQUEST_WEB_CONTACTS.md
+CR4=$D/dossier/change_requests/cr_4/CR_4_REQUEST_WEB_CONTACTS.md
 check "CR_0's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR" --check
 check "CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR" "$W" "$TMP/carry"
 check "CR_1's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR1" --check
@@ -219,6 +221,8 @@ check "CR_2's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$
 check "CR_2 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR2" "$W" "$TMP/carry2"
 check "CR_3's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR3" --check
 check "CR_3 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR3" "$W" "$TMP/carry3"
+check "CR_4's lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CR4" --check
+check "CR_4 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CR4" "$W" "$TMP/carry4"
 cr0_copy "$TMP/release0" web_contacts
 C0=$TMP/release0/web_contacts
 check "CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
@@ -242,9 +246,17 @@ check "release 2 builds on release 1 from CR_2, which forgets a person at every 
   python3 -I "$T/build.py" domain "$C2" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
   --change "$C2/dossier/CR_2_DIFF_WEB_CONTACTS.md" --predecessor "$R1C"
 R2C=$(new_release "$TMP/releases" "$(basename "$R0C") $(basename "$R1C")")
+cr_copy "$TMP/release3" web_contacts 3
+C3=$TMP/release3/web_contacts
+check "CR_3 projects in a copy of the dossier that holds CR_0 to CR_3" "change request 3" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$C3/dossier/change_requests/cr_3/CR_3_REQUEST_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
 check "release 3 builds on release 2 from CR_3, which accepts KYC and asks web_wallet to enroll the person, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$C3" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
+  --change "$C3/dossier/CR_3_DIFF_WEB_CONTACTS.md" --predecessor "$R2C"
+R3C=$(new_release "$TMP/releases" "$(basename "$R0C") $(basename "$R1C") $(basename "$R2C")")
+check "release 4 builds on release 3 from CR_4, which rejects KYC and gives web_wallet its reference for a signed-in person, the same as a build from scratch" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases" \
-  --change "$D/dossier/CR_3_DIFF_WEB_CONTACTS.md" --predecessor "$R2C"
+  --change "$D/dossier/CR_4_DIFF_WEB_CONTACTS.md" --predecessor "$R3C"
 check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $C0 $PL $W $C0/verification/defects/BUILD_DEFECTS.json"
 check "the build refuses a ledger the signed CR no longer projects" "differs from what change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md projects" \
@@ -308,10 +320,21 @@ stream_wallet() {
 section "web_wallet"
 WW=$C/web_wallet
 CRW=$WW/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_WALLET.md
+CRW1=$WW/dossier/change_requests/cr_1/CR_1_REQUEST_WEB_WALLET.md
 check "web_wallet's CR_0 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CRW" --check
 check "web_wallet's CR_0 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CRW" "$W" "$TMP/carry_wallet"
+check "web_wallet's CR_1 lines are numbered" "0 unnumbered, 0 other problems" python3 -I "$T/change_request/number_lines.py" "$CRW1" --check
+check "web_wallet's CR_1 checks clean" " 0 problems" python3 -I "$T/change_request/check_cr.py" "$CRW1" "$W" "$TMP/carry_wallet1"
+cr0_copy "$TMP/wallet_release0" web_wallet
+WC0=$TMP/wallet_release0/web_wallet
+check "web_wallet's CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$WC0/dossier/change_requests/cr_0/CR_0_REQUEST_WEB_WALLET.md" "$W/pgc-ri2-transformation"
 check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BTC and one USD wallet, and its run cases pass" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$WW" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
+  python3 -I "$T/build.py" domain "$WC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
+WR0=$TMP/wallet_releases/$(ls "$TMP/wallet_releases" | head -1)
+check "web_wallet's release 1 builds on release 0 from CR_1, which shows a person their own wallets, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$WW" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases" \
+  --change "$WW/dossier/CR_1_DIFF_WEB_WALLET.md" --predecessor "$WR0"
 
 }
 
@@ -320,14 +343,15 @@ section "the conformance federation"
 # the pair composes under one manifest: release 1 of each, two authorities, and the two services
 # each may ask of the other. The manifest feeds run, deliver and serve an asker
 F=$C/conformance
-FM=$INTO/snapshots/federations/conformance/releases/3/manifest
+FM=$INTO/snapshots/federations/conformance/releases/4/manifest
 FM1=$INTO/snapshots/federations/conformance/releases/1/manifest
-WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/3/behavior
+WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/4/behavior
+WW1=$INTO/snapshots/local_unsigned.0/web_wallet/releases/1/behavior
 MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/2/binding
 check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
   python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
-  "$F/dossier/CR_3_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
-check "manifest version 0 seals on release 1 of both members, version 1 with web_contacts' release 2, version 2 with web_mail_client's release 2, and version 3 with web_contacts' release 3 and web_wallet's release 0, under three authorities, so it is a federation (SF-14)" "under 3 authorities, so it is a federation" \
+  "$F/dossier/CR_4_FULL_FEDERATION_LEDGER_CONFORMANCE.md" "$F/dossier/FEDERATION_DECISIONS_CONFORMANCE.md"
+check "manifest version 0 seals on release 1 of both members, version 1 with web_contacts' release 2, version 2 with web_mail_client's release 2, version 3 with web_contacts' release 3 and web_wallet's release 0, and version 4 with web_contacts' release 4 and web_wallet's release 1, under three authorities, so it is a federation (SF-14)" "under 3 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
 check "construction refuses each planted federation defect (F1, F5 to F8)" "cases, 0 failed" \
@@ -366,8 +390,8 @@ check "web_mail_client asks web_contacts for the address under the manifest, and
   "^serve takes both members" federation_probe
 # the recovery and privacy cases, each on a store of its own; SF-10 starts from release 0's scenario store
 # SF-08 and SF-09 start on manifest version 1 and upgrade to the head manifest. SF-20 accepts KYC, and
-# web_wallet enrolls the person and opens their three wallets
-check "the members' recovery, privacy and enrollment cases hold, and each open case says why (SF-01 to SF-20)" "cases, 0 failed" \
+# web_wallet enrolls the person and opens their three wallets. SF-21 rejects KYC, and nothing opens
+check "the members' recovery, privacy and enrollment cases hold, and each open case says why (SF-01 to SF-21)" "cases, 0 failed" \
   python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_CONFORMANCE.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
   --secrets "$INTO/data/platform/secrets" --seed "$INTO/data" --earlier "$FM1"
@@ -377,6 +401,44 @@ check "the pair runs as two serve processes over the link: SF-01 to SF-04 hold a
   python3 -I "$T/evidence/run_federation_link.py" "$FM" "$F/verification/CASES_CONFORMANCE.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_link" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
   --secrets "$INTO/data/platform/secrets" --port 7980
+# one serve process runs all three members under the manifest: it relays and delivers between
+# requests (D139), and a person who signed in once sees their own wallets under web_contacts'
+# reference for them, which is all web_wallet learns (D138)
+front_door() {
+  local d=$TMP/front_door port=7995 n=0 pid sp
+  local U=http://127.0.0.1:$port P="Cookie: who=fakepeachy%40gmail.com" Q="Cookie: who=centristuprising%40gmail.com" A="Cookie: who=contacts%20administrator" O="Cookie: who=wallet%20operator"
+  mkdir -p "$d/data/platform/secrets"
+  cp "$INTO"/data/platform/secrets/*.secret "$d/data/platform/secrets/"
+  printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
+  "$X/stand-in" "$d/mailbox.json" --secrets "$d/data/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
+  sp=$!
+  for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
+  for r in "$WC1" "$MC1" "$WW1"; do "$X/activate" "$r" --data "$d/data" > /dev/null 2>&1; done
+  "$X/serve" "$WC1" "$MC1" "$WW1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
+  pid=$!
+  for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
+  txt() { sed 's/<[^>]*>/ /g' | tr -s ' \n' ' '; }
+  curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
+    --data-urlencode in.current_email=fakepeachy@gmail.com --data-urlencode in.web_wallet=true | txt | grep -q "Thank you for registering" && n=$((n + 1)) && echo "a person registers through the one server"
+  curl -s -H "$Q" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
+    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true > /dev/null
+  for _ in $(seq 1 100); do [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && break; sleep 0.2; done
+  [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && n=$((n + 1)) && echo "the one server relays the notices and completes both registrations"
+  curl -s -H "$A" -X POST "$U/op" --data-urlencode operation=contacts.accept_kyc --data-urlencode in.contact=1 \
+    --data-urlencode "in.kyc_grounds=passport checked" | txt | grep -q "KYC is accepted" && n=$((n + 1)) && echo "the administrator accepts KYC for the first person"
+  for _ in $(seq 1 100); do grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && break; sleep 0.2; done
+  grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && n=$((n + 1)) && echo "web_wallet enrolls the person and opens three wallets"
+  local mine
+  mine=$(curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=wallet.my_wallets | txt)
+  echo "$mine" | grep -q "Records 3" && echo "$mine" | grep -q ETH && echo "$mine" | grep -q BTC && echo "$mine" | grep -q USD && n=$((n + 1)) && echo "the person sees their own three wallets"
+  curl -s -H "$Q" -X POST "$U/op" --data-urlencode operation=wallet.my_wallets | txt | grep -q "Not authorized" && n=$((n + 1)) && echo "a person with no wallet is refused"
+  curl -s -H "$P" "$U/domain?ns=web_wallet" | txt | grep -q "My wallets" && n=$((n + 1)) && echo "web_wallet's page offers the person My wallets"
+  curl -s -H "$O" -X POST "$U/op" --data-urlencode operation=wallet.list | txt | grep -q "Records 3" && n=$((n + 1)) && echo "the wallet operator sees every wallet"
+  grep -rq fakepeachy "$d/data/web_wallet" || { n=$((n + 1)); echo "web_wallet's store holds no email address"; }
+  kill $pid $sp
+  echo "front door: $n of 9"
+}
+check "one server runs the three members, and a person who signed in once sees only their own wallets, under web_contacts' reference for them (D138, D139)" "^front door: 9 of 9$" front_door
 
 }
 

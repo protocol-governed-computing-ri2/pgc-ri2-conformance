@@ -1,0 +1,1805 @@
+# CR_4_DIFF_WEB_CONTACTS
+
+identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 4
+predecessor: `1795640d1f38ee81ac59cfde72827b5b49b0a01b28a420d719f5f28bb2c1d599` · baseline `bfb6d64cfa6bc92b798befe5fd70f04cb44b048b93803c02e64c1dd8235ca881`
+
+### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
+`value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
+fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
+```yaml
+statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. The contacts administrator accepts or rejects KYC for a registered person who wants a wallet. On acceptance web_contacts asks web_wallet to enroll them, and when they sign in, web_contacts gives web_wallet its own reference for them, so web_wallet shows them their own wallets. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
+leaves_out:
+  - The wallet notice, which a later change adds.
+  - A check that the person chose a wallet before KYC (Q9.3).
+  - Changing the current email after a KYC decision (Q9.4).
+  - Login with a link, which a later slice adds (Q9.5).
+  - The other members' check of each caller, which each member adds.
+  - A person's view of their own contact, which comes with login.
+  - Real sign-in security.
+```
+
+### P-3 · interface · How does the end user interact with the domain?
+`many` · seeds `DBTI`, `DBTE` · traces `6c` §5 (its boundary exposure), `5a`
+fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
+```yaml
+- through: a web page
+  enters:
+    contact: a first name, a middle name, a last name, a current email, and the web wallet choice
+  sees: one status
+  updates: registers a contact
+  messages:
+    - Please enter your first name and current email.
+    - Please check your name.
+    - Please check your current email.
+    - Registration is not available.
+    - Thank you for registering.
+    - This email address is already registered. Please log in.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: the contact's names, email addresses, web wallet choice and stage
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    stage: a stage, or nothing for every contact
+  sees: the contacts, each with its id, names, email addresses, web wallet choice and stage
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    current email: the new current email address
+  sees: one status
+  updates: the current email
+  messages:
+    - Please check your current email.
+    - Not authorized.
+    - This email address is already registered.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: one status
+  updates: deletes the contact
+  messages:
+    - Not authorized.
+    - The contact is deleted.
+- through: a call from another member domain
+  enters:
+    current email: the caller's email address
+  sees: registered, or not registered
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a reply from web_mail_client
+  enters:
+    contact: the contact the notice request was about
+  sees: the outcome
+  updates: moves the contact to registered
+  messages:
+    - Not authorized.
+- through: a reply from web_mail_client, or the notice deadline
+  enters:
+    contact: the contact the notice request was about
+  sees: the outcome
+  updates: moves the contact to notice failed
+  messages:
+    - Not authorized.
+- through: a reply from web_mail_client
+  enters:
+    contact: the contact the notice request was about
+  sees: the outcome
+  updates: moves the contact to notice uncertain
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: one status
+  updates: moves the contact back to awaiting notice, and asks for a new notice
+  messages:
+    - Not authorized.
+    - The notice is on its way again.
+    - Only a failed notice is retried.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: one status
+  updates: moves the contact to notice failed
+  messages:
+    - Not authorized.
+- through: an interactive request from web_mail_client
+  enters:
+    contact: web_contacts' reference for the person
+  sees: the current email, which it keeps nowhere
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    contact: the contact id and the KYC grounds
+  sees: one status
+  updates: moves the contact to KYC accepted, and asks web_wallet to enroll the person
+  messages:
+    - Not authorized.
+    - KYC is accepted. web_wallet opens the person's wallets.
+- through: a web page
+  enters:
+    contact: the contact id and the KYC grounds
+  sees: one status
+  updates: moves the contact to KYC rejected
+  messages:
+    - Not authorized.
+    - KYC is rejected. The person gets no wallet.
+- through: an interactive request from web_wallet
+  enters:
+    current email: the name the person signed in with
+  sees: web_wallet's reference for the person, or nothing
+  updates: nothing
+  messages:
+    - Not authorized.
+```
+
+### B-4 · actor · Who may call the domain, and how does the platform identify them?
+`many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
+fields: `actor`, `identified_by`; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
+```yaml
+- actor: person
+  identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
+- actor: contacts administrator
+  identified_by: the name contacts administrator, which the service takes on trust. The service reads that authorization and never grants it.
+- actor: member domain
+  identified_by: the name member domain, which the platform gives a call from another member of the federation, such as web_fun. Slice 2's federation names its members.
+- actor: web_mail_client
+  identified_by: the name web_mail_client, which the platform gives a reply or a request it relays from that member. The service reads that name and never grants it.
+- actor: web_wallet
+  identified_by: the name web_wallet, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+```
+
+### B-5 · authorization · Which actors may call each operation, and when?
+`many` · seeds `DBAC`, `DBTI` · traces `2e`, `6c` §5
+fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+```yaml
+- operation: register contact
+  actors:
+    - person
+  when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
+  refuses_with: Registration is not available.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (Q3.2, Q3.3)
+- operation: view contact
+  actors:
+    - person
+    - contacts administrator
+  when: actor.name != ''
+  guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads the contact
+  reason: a person sees only their own contact; the administrator sees any
+- operation: list contacts
+  actors:
+    - contacts administrator
+  when: actor.name == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads any contact
+  reason: only the administrator sees every contact
+- operation: change contact email
+  actors:
+    - person
+  when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
+  guard: contact.current_email == actor.name
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the person changes their own current email; staff and member roles never do (Q3.2, Q3.3)
+- operation: forget contact
+  actors:
+    - person
+    - contacts administrator
+  when: actor.name != ''
+  guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: a person asks to be forgotten; the administrator may forget any contact
+- operation: verify person
+  actors:
+    - member domain
+  when: actor.name == 'member domain'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads any contact
+  reason: web_contacts is the single source of people. Every other member serves only a registered person
+- operation: complete registration
+  actors:
+    - web_mail_client
+  when: actor.name == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the notice's reply completes a registration (Q4.3)
+- operation: fail notice
+  actors:
+    - web_mail_client
+  when: actor.name == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the notice's reply or its deadline fails a notice (Q4.4)
+- operation: mark notice uncertain
+  actors:
+    - web_mail_client
+  when: actor.name == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the notice's reply says the mail server's answer was lost (Q4.5)
+- operation: retry notice
+  actors:
+    - contacts administrator
+  when: actor.name == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: the administrator retries only a notice that failed for certain (Q4.6)
+- operation: confirm non-delivery
+  actors:
+    - contacts administrator
+  when: actor.name == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the administrator, who checked with the person, confirms that no email arrived (Q4.7)
+- operation: give address
+  actors:
+    - web_mail_client
+  when: actor.name == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads the contact
+  reason: web_mail_client needs the address only to send a pending notice (Q4.2)
+- operation: accept KYC
+  actors:
+    - contacts administrator
+  when: actor.name == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the administrator runs KYC (Q4.6)
+- operation: reject KYC
+  actors:
+    - contacts administrator
+  when: actor.name == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the administrator runs KYC (Q4.5)
+- operation: give pseudonym
+  actors:
+    - web_wallet
+  when: actor.name == 'web_wallet'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads any contact
+  reason: web_wallet serves a person only under its own reference for them (Q4.4)
+```
+
+### B-6 · public_operation · Which operations are offered from outside?
+`many` · seeds `DBTI`, `DBTE` · traces `6c` §5 (its boundary exposure), `5a`
+fields: `operation`, `public_name`, `result_classes`, each outcome with its result class; `says`, for an outcome a rule or the authorization does not refuse, the sentence a person sees (P-3); `adds`, for such an outcome, the words its sentence gains when a condition in CEL over the inputs holds, each with `when` and `words`
+```yaml
+- operation: register contact
+  public_name: contacts.register
+  result_classes:
+    contact registered: accepted
+    refused, email already registered: refused
+    refused: refused
+  says:
+    contact registered: Thank you for registering.
+    refused, email already registered: This email address is already registered. Please log in.
+  adds:
+    contact registered:
+      when: web_wallet == true
+      words: We will send another email after a wallet is set up.
+- operation: view contact
+  public_name: contacts.view
+  result_classes:
+    contact viewed: accepted
+    refused: refused
+- operation: list contacts
+  public_name: contacts.list
+  result_classes:
+    contacts listed: accepted
+    refused: refused
+- operation: change contact email
+  public_name: contacts.change_email
+  result_classes:
+    contact email changed: accepted
+    refused, email already registered: refused
+    refused: refused
+  says:
+    refused, email already registered: This email address is already registered.
+- operation: forget contact
+  public_name: contacts.forget
+  result_classes:
+    contact forgotten: accepted
+    refused: refused
+  says:
+    contact forgotten: The contact is deleted.
+- operation: verify person
+  public_name: contacts.verify
+  result_classes:
+    person verified: accepted
+    refused: refused
+- operation: complete registration
+  public_name: contacts.complete_registration
+  result_classes:
+    registration completed: accepted
+    refused: refused
+- operation: fail notice
+  public_name: contacts.fail_notice
+  result_classes:
+    notice failed: accepted
+    refused: refused
+- operation: mark notice uncertain
+  public_name: contacts.mark_notice_uncertain
+  result_classes:
+    notice uncertain: accepted
+    refused: refused
+- operation: retry notice
+  public_name: contacts.retry_notice
+  result_classes:
+    notice retried: accepted
+    refused, notice not failed: refused
+    refused: refused
+  says:
+    notice retried: The notice is on its way again.
+    refused, notice not failed: Only a failed notice is retried.
+- operation: confirm non-delivery
+  public_name: contacts.confirm_non_delivery
+  result_classes:
+    non-delivery confirmed: accepted
+    refused: refused
+- operation: give address
+  public_name: contacts.give_address
+  result_classes:
+    address given: accepted
+    refused, notice not pending: refused
+    refused: refused
+- operation: accept KYC
+  public_name: contacts.accept_kyc
+  result_classes:
+    KYC accepted: accepted
+    refused: refused
+  says:
+    KYC accepted: KYC is accepted. web_wallet opens the person's wallets.
+- operation: reject KYC
+  public_name: contacts.reject_kyc
+  result_classes:
+    KYC rejected: accepted
+    refused: refused
+  says:
+    KYC rejected: KYC is rejected. The person gets no wallet.
+- operation: give pseudonym
+  public_name: contacts.give_pseudonym
+  result_classes:
+    pseudonym given: accepted
+    refused: refused
+```
+
+### B-8 · federations · Which federations may compose the domain?
+`many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
+fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
+```yaml
+- federation: conformance
+  reason: The conformance federation lets web_contacts ask web_mail_client for each notice and web_wallet for each enrollment, lets web_mail_client ask for the address at send time, and lets web_wallet ask for a signed-in person's reference.
+```
+
+### O-1 · operation · What does the domain do when asked?
+`many` · seeds `DBWF`, `DBCC` · traces `6c` §5 (its workflows), `3a`
+fields: `operation`, `does`, one of create, change, read, query or compute; `thing` it acts on, which in a domain that remembers state is one C-1 state, one C-4 link or the C-5 record; `subdomain`, the B-7 subdomain it belongs to; `creates`; `may_change`; `keeps`; `inputs` as name and type, and for an optional input `when_empty`, the value it takes when left empty; `outcomes`; `refuses`, each outcome that reports a value already used, and what it names: a C-1 field of `thing`; a C-1 state the operation affects, whose identity the value already holds; or a one to one C-4 link the operation adds, which the found record already has; `finds`, each input that names a record by its identifier, with `missing`, the outcome when no record has it, and `out_of_state`, the outcome when the record is in none of the `from` states of `affects`, or, for a record the operation does not change, in none of the states `in` lists; `works_out`, the C-2 computation the operation runs before it changes anything; `filters`, for a query: `match`, each input and the field it matches; `same_when`; `states`, the lifecycle states it lists; and `when_none_given`, either lists nothing or lists every record; `shows`, for a read, each C-4 link whose records it shows beside the record; `visible`, for a read or a query, the C-1 fields of `thing` it shows, and no other; `at_most`, for a query, the most records it shows, in the order they were created; `answers`, for a query, the name under which it answers only whether a record matches, and nothing else; `ends`, each capability outcome and the operation outcome it ends with, or `goes on` for an outcome of `works_out` after which the operation continues; `routes`, each with `when` in CEL and `to`; `affects`, each state or link the operation changes, with its `change`, and for a state the `from` and `to` lifecycle states, where `from` lists every state a change leaves when it leaves several, `sets`, the fixed values a created record takes, `copies`, each field a created record takes from one of the operation's inputs, and `erases`, the fields of the changed record it erases, each an optional attribute that no O-4 event carries; and for a link `link`: adds or ends, and the whole set commits as one atomic change; `requests`, each queued service request the operation makes when it ends in `on`, one of its outcomes: `from`, the member that serves it; `service`, the C-7 service there; `about`, the C-1 state the operation affects that the request is about; and `takes`, each field the service takes and where it comes from: one of the operation's inputs, or `reference`, the member's own reference for the record; `asks`, the interactive request the operation makes before it acts: `from`, the member that serves it; `service`, the C-7 service there; `takes`, each field the service takes and the operation input it comes from; `gives`, each reply field the operation uses, with its `type`, and `as`, the input of the action it fills; and `ends`, each reply outcome and `no reply`, with `goes on` or the operation outcome it ends with. A queued request commits with the run. An interactive request waits for its reply inside the run, and the run keeps none of the reply's fields
+```yaml
+- operation: register contact
+  subdomain: contacts
+  does: create
+  thing: contact
+  creates: a contact at awaiting notice, with the contact id the platform assigns
+  inputs:
+    first name:
+      type: text
+      required: true
+      means: the person's first name
+    middle name:
+      type: text
+      required: false
+      when_empty: ""
+      means: the person's middle name
+    last name:
+      type: text
+      required: false
+      when_empty: ""
+      means: the person's last name
+    current email:
+      type: text
+      required: true
+      means: the email address the person registers from
+    web wallet:
+      type: yes_no
+      required: false
+      when_empty: false
+      means: true when the person wants a wallet
+  outcomes:
+    - contact registered
+    - refused, email already registered
+    - refused
+  refuses:
+    refused, email already registered: current email
+  affects:
+    contact:
+      change: created
+      to: awaiting notice
+      copies:
+        registration email: current email
+  requests:
+    - from: web_mail_client
+      service: notice
+      on: contact registered
+      about: contact
+      takes:
+        reference: reference
+  type: simple
+- operation: view contact
+  subdomain: contacts
+  does: read
+  thing: contact
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - contact viewed
+    - refused
+  finds:
+    contact:
+      missing: refused
+  visible:
+    - first name
+    - middle name
+    - last name
+    - current email
+    - registration email
+    - web wallet
+    - stage
+  type: simple
+- operation: list contacts
+  subdomain: contacts
+  does: query
+  thing: contact
+  inputs:
+    stage:
+      type: text
+      required: false
+      when_empty: ""
+      means: the stage to list, or nothing for every contact
+  outcomes:
+    - contacts listed
+    - refused
+  filters:
+    match:
+      stage: stage
+    same_when: exactly
+    states:
+      - awaiting notice
+      - registered
+      - notice failed
+      - notice uncertain
+      - KYC accepted
+      - KYC rejected
+    when_none_given: lists every record
+  visible:
+    - first name
+    - middle name
+    - last name
+    - current email
+    - registration email
+    - web wallet
+    - stage
+  at_most: 100
+  type: simple
+- operation: change contact email
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the current email
+  keeps: the contact id, the names, the registration email, the web wallet choice and the stage
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+    current email:
+      type: text
+      required: true
+      means: the new current email address
+  outcomes:
+    - contact email changed
+    - refused, email already registered
+    - refused
+  refuses:
+    refused, email already registered: current email
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: current email
+      from: registered
+      to: registered
+  type: simple
+- operation: forget contact
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: everything; forget deletes the contact
+  keeps: nothing; the contact id is never given again
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - contact forgotten
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: deleted
+      from:
+        - registered
+        - awaiting notice
+        - notice failed
+        - notice uncertain
+        - KYC accepted
+        - KYC rejected
+      to: deleted
+      erases:
+        - middle name
+        - last name
+        - current email
+        - registration email
+        - KYC grounds
+        - wallet address
+  type: simple
+- operation: verify person
+  subdomain: contacts
+  does: query
+  thing: contact
+  inputs:
+    current email:
+      type: text
+      required: true
+      means: the caller's email address, as the other member's platform names it
+  outcomes:
+    - person verified
+    - refused
+  filters:
+    match:
+      current email: current email
+    same_when: ignoring case and repeated spaces
+    states:
+      - registered
+      - KYC accepted
+      - KYC rejected
+    when_none_given: lists nothing
+  visible: []
+  at_most: 1
+  answers: registered
+  type: simple
+- operation: complete registration
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - registration completed
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: registered
+      from: awaiting notice
+      to: registered
+  type: simple
+- operation: fail notice
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - notice failed
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: notice failed
+      from: awaiting notice
+      to: notice failed
+  type: simple
+- operation: mark notice uncertain
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - notice uncertain
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: notice uncertain
+      from: awaiting notice
+      to: notice uncertain
+  type: simple
+- operation: retry notice
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - notice retried
+    - refused, notice not failed
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused, notice not failed
+  affects:
+    contact:
+      change: awaiting notice
+      from: notice failed
+      to: awaiting notice
+  requests:
+    - from: web_mail_client
+      service: notice
+      on: notice retried
+      about: contact
+      takes:
+        reference: reference
+  type: simple
+- operation: confirm non-delivery
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - non-delivery confirmed
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: notice failed
+      from: notice uncertain
+      to: notice failed
+  type: simple
+- operation: give address
+  subdomain: contacts
+  does: read
+  thing: contact
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact web_mail_client names by web_contacts' reference
+  outcomes:
+    - address given
+    - refused, notice not pending
+    - refused
+  finds:
+    contact:
+      missing: refused, notice not pending
+      out_of_state: refused, notice not pending
+      in:
+        - awaiting notice
+  visible:
+    - current email
+  type: simple
+- operation: accept KYC
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage and the KYC grounds
+  keeps: every other field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+    KYC grounds:
+      type: text
+      required: true
+      means: a short note of what the KYC review checked
+  outcomes:
+    - KYC accepted
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: KYC accepted
+      from: registered
+      to: KYC accepted
+  requests:
+    - from: web_wallet
+      service: enroll
+      on: KYC accepted
+      about: contact
+      takes:
+        reference: reference
+  type: simple
+- operation: reject KYC
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage and the KYC grounds
+  keeps: every other field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+    KYC grounds:
+      type: text
+      required: true
+      means: a short note of what the KYC review found
+  outcomes:
+    - KYC rejected
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: KYC rejected
+      from: registered
+      to: KYC rejected
+  type: simple
+- operation: give pseudonym
+  subdomain: contacts
+  does: query
+  thing: contact
+  inputs:
+    current email:
+      type: text
+      required: true
+      means: the name the person signed in with
+  outcomes:
+    - pseudonym given
+    - refused
+  filters:
+    match:
+      current email: current email
+    same_when: ignoring case and repeated spaces
+    states:
+      - KYC accepted
+    when_none_given: lists nothing
+  visible: []
+  at_most: 1
+  type: simple
+```
+
+### O-4 · announces · Which events does each operation announce?
+`many` · seeds `DBEV` · traces `3a` §8
+fields: `operation`; `event`, named once in the domain; `carries`, the C-1 states the operation affects whose identifiers the event carries; `meaning`, one sentence for the fact the event reports; `subject`, the carried state the fact is about, when the event carries more than one; `fields`, for each carried state, the fields the event carries with it; `published`, `yes` when other members of a federation may subscribe to the event
+```yaml
+- operation: register contact
+  event: contact registered
+  carries:
+    - contact
+  fields:
+    contact:
+      - web wallet
+- operation: view contact
+  event: contact viewed
+  carries: []
+- operation: list contacts
+  event: contacts listed
+  carries: []
+- operation: change contact email
+  event: contact email changed
+  carries:
+    - contact
+- operation: forget contact
+  event: contact forgotten
+  carries:
+    - contact
+- operation: verify person
+  event: person verified
+  carries: []
+- operation: complete registration
+  event: registration completed
+  meaning: A person's notice reached them, and they are registered.
+  carries:
+    - contact
+  fields:
+    contact:
+      - web wallet
+- operation: fail notice
+  event: notice failed
+  meaning: A person's notice did not go out, or no reply came in time.
+  carries:
+    - contact
+- operation: mark notice uncertain
+  event: notice uncertain
+  meaning: The mail server's answer about a person's notice was lost.
+  carries:
+    - contact
+- operation: retry notice
+  event: notice retried
+  meaning: The administrator asked for a failed notice again.
+  carries:
+    - contact
+- operation: confirm non-delivery
+  event: non-delivery confirmed
+  meaning: The administrator confirmed that an uncertain notice never arrived.
+  carries:
+    - contact
+- operation: give address
+  event: address given
+  meaning: web_contacts gave web_mail_client an address for a pending notice, and kept no copy.
+  carries: []
+- operation: accept KYC
+  event: KYC accepted
+  meaning: The administrator accepted a person's KYC, and web_wallet is asked to enroll them.
+  carries:
+    - contact
+- operation: reject KYC
+  event: KYC rejected
+  meaning: The administrator rejected a person's KYC, and the person gets no wallet.
+  carries:
+    - contact
+- operation: give pseudonym
+  event: pseudonym given
+  meaning: web_contacts gave web_wallet its reference for a signed-in person, or nothing.
+  carries: []
+```
+
+### O-5 · case · Given a state, which outcome does a request give, and why?
+`many` · seeds the run cases and planted defects · traces `industry`
+fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
+```yaml
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Bachi
+    last name: Peachy
+    current email: fakepeachy@gmail.com
+    web wallet: true
+  then: contact registered
+  shows:
+    message: Thank you for registering. We will send another email after a wallet is set up.
+  keeps: a contact at registered, with web wallet Yes and registration email fakepeachy@gmail.com, and a trail entry
+  because: no contact uses the address; the event carries web wallet Yes, which slice 2's KYC review hears
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Gomer
+    last name: Adams
+    current email: gomer.adams@omnibachi.org
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a contact at registered, with web wallet No, and a trail entry
+  because: web wallet left out means No
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Bachi
+    current email: centristuprising@gmail.com
+    web wallet: true
+  then: contact registered
+  shows:
+    message: Thank you for registering. We will send another email after a wallet is set up.
+  keeps: a contact at registered, with no middle or last name, and a trail entry
+  because: only the first name is required
+- when: register contact
+  caller: person
+  given: the contact of RN-1
+  request:
+    first name: Bachi
+    current email: " FakePeachy@Gmail.com "
+  then: refused, email already registered
+  shows:
+    message: This email address is already registered. Please log in.
+  keeps: only a trail entry
+  because: the address matches Bachi Peachy's, ignoring case and spaces
+- when: register contact
+  caller: isha.adams@omnibachi.org
+  given: no contacts
+  request:
+    first name: "   "
+    current email: isha.adams@omnibachi.org
+  then: refused
+  shows:
+    message: Please enter your first name and current email.
+  keeps: only a trail entry
+  because: spaces only count as left out
+- when: register contact
+  caller: isha.adams@omnibachi.org
+  given: no contacts
+  request:
+    first name: Isha
+    last name: Adams
+    current email: isha.adams@omnibachi
+  then: refused
+  shows:
+    message: Please check your current email.
+  keeps: only a trail entry
+  because: the domain holds no dot
+- when: register contact
+  caller: liam.adams@omnibachi.org
+  given: no contacts
+  request:
+    first name: L<iam>
+    last name: Adams
+    current email: liam.adams@omnibachi.org
+  then: refused
+  shows:
+    message: Please check your name.
+  keeps: only a trail entry
+  because: the first name holds < and >
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Liam
+    last name: Adams
+    current email: liam.adams@omnibachi.org
+    web wallet: false
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a contact at registered, with web wallet No, and a trail entry
+  because: a person who chooses No gets one sentence
+- when: register contact
+  caller: ""
+  given: no contacts
+  request:
+    first name: Liam
+    last name: Adams
+    current email: liam.adams@omnibachi.org
+  then: refused
+  shows:
+    message: Registration is not available.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name (S0)
+- when: view contact
+  caller: person
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+  then: contact viewed
+  keeps: a trail entry
+  because: the contact's current email is the caller's
+- when: view contact
+  caller: fakepeachy@gmail.com
+  given: the contacts of RN-1 and RN-2
+  request:
+    contact: @RN-2
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the guard refuses a contact whose current email is not the caller's
+- when: view contact
+  caller: ""
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name
+- when: list contacts
+  caller: contacts administrator
+  given: the contacts of RN-1 and RN-2
+  request: {}
+  then: contacts listed
+  keeps: a trail entry
+  because: with no stage given, the list holds every contact
+- when: list contacts
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1
+  request: {}
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator lists contacts
+- when: change contact email
+  caller: person
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    contact: @RN-1
+    current email: fakepeachy+new@gmail.com
+  then: contact email changed
+  keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
+  because: no contact uses the new address
+- when: change contact email
+  caller: person
+  given: the contacts of RN-1 and RN-2, with RN-1 registered as in RN-28
+  request:
+    contact: @RN-1
+    current email: gomer.adams@omnibachi.org
+  then: refused, email already registered
+  shows:
+    message: This email address is already registered.
+  keeps: only a trail entry
+  because: Gomer's contact uses the address
+- when: change contact email
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    contact: @RN-1
+    current email: fakepeachy@gmail
+  then: refused
+  shows:
+    message: Please check your current email.
+  keeps: only a trail entry
+  because: the domain holds no dot
+- when: change contact email
+  caller: ""
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+    current email: fakepeachy+new@gmail.com
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name
+- when: register contact
+  caller: person
+  given: the contact of RN-1, registered as in RN-28, whose current email changed as in RN-15
+  request:
+    first name: Isha
+    last name: Adams
+    current email: fakepeachy@gmail.com
+  then: refused, email already registered
+  shows:
+    message: This email address is already registered. Please log in.
+  keeps: only a trail entry
+  because: the address is Bachi Peachy's registration email, the contact's key
+- when: forget contact
+  caller: person
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    contact: @RN-1
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a person may ask to be forgotten
+- when: forget contact
+  caller: ""
+  given: the contact of RN-1
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name
+- when: register contact
+  caller: person
+  given: the contact of RN-1, registered as in RN-28 and forgotten as in RN-20
+  request:
+    first name: Bachi
+    last name: Peachy
+    current email: fakepeachy@gmail.com
+    web wallet: true
+  then: contact registered
+  shows:
+    message: Thank you for registering. We will send another email after a wallet is set up.
+  keeps: a new contact at awaiting notice, with a new contact id
+  because: forgetting deleted the old contact, so its addresses are free
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of RN-2, registered as in RN-29
+  request:
+    contact: @RN-2
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: the administrator may forget any contact
+- when: verify person
+  caller: member domain
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    current email: fakepeachy@gmail.com
+  then: person verified
+  keeps: a trail entry
+  because: a registered contact has the address
+- when: verify person
+  caller: member domain
+  given: no contacts
+  request:
+    current email: liam.adams@omnibachi.org
+  then: person verified
+  keeps: a trail entry
+  because: the answer is not registered, and the member refuses Liam
+- when: verify person
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1
+  request:
+    current email: fakepeachy@gmail.com
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only a member domain verifies a person
+- when: verify person
+  caller: member domain
+  given: the contact of RN-1
+  request:
+    current email: "   "
+  then: person verified
+  keeps: a trail entry
+  because: the answer is not registered; an empty address matches nobody
+- when: complete registration
+  caller: web_mail_client
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: registration completed
+  keeps: the contact at registered, and a trail entry
+  because: the notice reached the person
+- when: complete registration
+  caller: web_mail_client
+  given: the contact of RN-2, awaiting notice
+  request:
+    contact: @RN-2
+  then: registration completed
+  keeps: the contact at registered, and a trail entry
+  because: the notice reached the person
+- when: complete registration
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_mail_client's reply completes a registration
+- when: fail notice
+  caller: web_mail_client
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: notice failed
+  keeps: the contact at notice failed, and a trail entry
+  because: the mail server refused the notice
+- when: fail notice
+  caller: contacts administrator
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the administrator never fails a notice by hand
+- when: mark notice uncertain
+  caller: web_mail_client
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: notice uncertain
+  keeps: the contact at notice uncertain, and a trail entry
+  because: the person may have the email
+- when: retry notice
+  caller: contacts administrator
+  given: the contact of RN-1, whose notice failed as in RN-31
+  request:
+    contact: @RN-1
+  then: notice retried
+  shows:
+    message: The notice is on its way again.
+  keeps: the contact at awaiting notice, a new notice request, and a trail entry
+  because: a failed notice may be sent again
+- when: retry notice
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1, whose notice failed as in RN-31
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator retries a notice
+- when: retry notice
+  caller: contacts administrator
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: refused, notice not failed
+  shows:
+    message: Only a failed notice is retried.
+  keeps: only a trail entry
+  because: only a failed notice is retried
+- when: confirm non-delivery
+  caller: contacts administrator
+  given: the contact of RN-1, whose notice is uncertain as in RN-33
+  request:
+    contact: @RN-1
+  then: non-delivery confirmed
+  keeps: the contact at notice failed, and a trail entry
+  because: the administrator checked with the person
+- when: confirm non-delivery
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1, whose notice is uncertain as in RN-33
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator confirms non-delivery
+- when: give address
+  caller: web_mail_client
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: address given
+  keeps: a trail entry that holds no address
+  because: the contact awaits its notice
+- when: give address
+  caller: web_mail_client
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    contact: @RN-1
+  then: refused, notice not pending
+  keeps: only a trail entry
+  because: web_contacts gives the address only for a pending notice
+- when: give address
+  caller: contacts administrator
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_mail_client asks for an address
+- when: verify person
+  caller: member domain
+  given: the contact of RN-1, awaiting notice
+  request:
+    current email: fakepeachy@gmail.com
+  then: person verified
+  keeps: a trail entry
+  because: the answer is not registered while the notice waits
+- when: mark notice uncertain
+  caller: contacts administrator
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the administrator never marks a notice uncertain by hand
+- when: forget contact
+  caller: person
+  given: the contact of RN-1, awaiting notice
+  request:
+    contact: @RN-1
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a person may be forgotten at every stage
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of RN-1, at notice failed as in RN-31
+  request:
+    contact: @RN-1
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a failed notice holds no person back from being forgotten
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of RN-1, at notice uncertain as in RN-33
+  request:
+    contact: @RN-1
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: an uncertain notice holds no person back from being forgotten
+- when: give address
+  caller: web_mail_client
+  given: the contact of RN-1, forgotten as in RN-44 while the notice waited
+  request:
+    contact: @RN-1
+  then: refused, notice not pending
+  keeps: only a trail entry
+  because: the contact is deleted, so no notice is pending for it
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of RN-1, registered as in RN-28, with current email fakepeachy+new@gmail.com as in RN-15
+  request:
+    contact: @RN-1
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: the administrator may forget any contact
+- when: register contact
+  caller: person
+  given: the contact of RN-1, which changed its email as in RN-15 and was forgotten as in RN-48
+  request:
+    first name: Liam
+    current email: fakepeachy@gmail.com
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
+  because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
+- when: accept KYC
+  caller: contacts administrator
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    contact: @RN-1
+    KYC grounds: passport checked
+  then: KYC accepted
+  shows:
+    message: KYC is accepted. web_wallet opens the person's wallets.
+  keeps: the contact at KYC accepted with its KYC grounds, an enrollment request to web_wallet, and a trail entry
+  because: the person is registered, and the administrator runs KYC
+- when: accept KYC
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    contact: @RN-1
+    KYC grounds: passport checked
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator runs KYC
+- when: forget contact
+  caller: person
+  given: the contact of RN-1, at KYC accepted as in RN-50
+  request:
+    contact: @RN-1
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a person may be forgotten at every stage
+- when: verify person
+  caller: member domain
+  given: the contact of RN-1, at KYC accepted as in RN-50
+  request:
+    current email: fakepeachy@gmail.com
+  then: person verified
+  keeps: a trail entry
+  because: KYC accepted counts as registered
+- when: reject KYC
+  caller: contacts administrator
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    contact: @RN-1
+    KYC grounds: document expired
+  then: KYC rejected
+  shows:
+    message: KYC is rejected. The person gets no wallet.
+  keeps: the contact at KYC rejected with its KYC grounds, and a trail entry
+  because: the person is registered, and the administrator runs KYC
+- when: reject KYC
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1, registered as in RN-28
+  request:
+    contact: @RN-1
+    KYC grounds: document expired
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator runs KYC
+- when: verify person
+  caller: member domain
+  given: the contact of RN-1, at KYC rejected as in RN-55
+  request:
+    current email: fakepeachy@gmail.com
+  then: person verified
+  keeps: a trail entry
+  because: KYC rejected counts as registered
+- when: forget contact
+  caller: person
+  given: the contact of RN-1, at KYC rejected as in RN-55
+  request:
+    contact: @RN-1
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a person may be forgotten at every stage
+- when: give pseudonym
+  caller: web_wallet
+  given: the contact of RN-1, at KYC accepted as in RN-50
+  request:
+    current email: fakepeachy@gmail.com
+  then: pseudonym given
+  keeps: a trail entry
+  because: a contact at KYC accepted has the address
+- when: give pseudonym
+  caller: fakepeachy@gmail.com
+  given: the contact of RN-1, at KYC accepted as in RN-50
+  request:
+    current email: fakepeachy@gmail.com
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_wallet asks for a pseudonym
+```
+
+### O-6 · listens · Which operation does an event start?
+`many` · seeds `DPCN`, `DBTI` · traces `3a` §8
+fields: `operation`, the O-1 operation the answer starts; one of `event`, `request` or `reply`, what starts it; `from`, the member whose event, request or reply it is; `outcome`, for a reply, the reply's outcome; `inputs`, one for each input of the operation the answer fills, each with `input` and one of `carried`, `field`, `value` or `about`; `when`, for a join, the `carried` state or the record a reply is about, and the lifecycle states it must stand `in`; `holds` in CEL over `event`, the values the event carries, when the domain acts only on some of them; `refuses_with`, with `holds`; `reason`, why the domain lets the answer start the operation. An `event` is an O-4 event another operation announces, or with `from` an event another member of a federation publishes: each input then names `carried`, one of the C-1 states the event carries, and `field`, one of the fields O-4 says the event carries with that state, or none for the state's identifier, or `value`, a fixed text in place of `carried`. A `request` names a C-7 service the domain serves, with `from`, the member whose requests start the operation: each input then names `field`, one of the fields the service takes. A `reply` names the C-7 service of the member `from` that the domain asked, with `outcome`, the reply's outcome: each input then names `about`, which takes the record the request was about, or `field`, one of the fields the reply gives; and `when` names only `in`, the lifecycle states that record must stand in. The event, request or reply grants no authority: the answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
+```yaml
+- operation: give address
+  request: address
+  from: web_mail_client
+  inputs:
+    - input: contact
+      field: reference
+  reason: web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds
+- operation: complete registration
+  reply: notice
+  from: web_mail_client
+  outcome: notice sent
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: a person is registered once the notice reaches them
+- operation: fail notice
+  reply: notice
+  from: web_mail_client
+  outcome: notice not sent
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: the mail server refused the notice, so the administrator may retry it
+- operation: fail notice
+  reply: notice
+  from: web_mail_client
+  outcome: no address
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: web_mail_client sent nothing, so the administrator may retry it
+- operation: fail notice
+  reply: notice
+  from: web_mail_client
+  outcome: refused
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: web_mail_client refused the request, so nothing was sent
+- operation: mark notice uncertain
+  reply: notice
+  from: web_mail_client
+  outcome: notice uncertain
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: the person may have the email, so nobody sends it again on their own
+- operation: give pseudonym
+  request: pseudonym
+  from: web_wallet
+  inputs:
+    - input: current email
+      field: name
+  reason: a person signs in once, and web_wallet sees them only under its own reference
+```
+
+### C-1 · state · What does the domain remember?
+`many` · seeds `DPOT`, `DBCS` · traces `6c` §5 (its stores), DP-7, `3a` §6.2
+fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, and `normalize`, `lower case trimmed` for a value the platform stores and compares in that form; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
+```yaml
+- state: contact
+  lifecycle:
+    states:
+      - awaiting notice
+      - registered
+      - notice failed
+      - notice uncertain
+      - KYC accepted
+      - KYC rejected
+      - deleted
+    initial:
+      - awaiting notice
+    final:
+      - deleted
+    transitions:
+      - to: awaiting notice
+        by: register contact
+      - from: awaiting notice
+        to: registered
+        by: complete registration
+      - from: awaiting notice
+        to: notice failed
+        by: fail notice
+      - from: awaiting notice
+        to: notice uncertain
+        by: mark notice uncertain
+      - from: notice failed
+        to: awaiting notice
+        by: retry notice
+      - from: notice uncertain
+        to: notice failed
+        by: confirm non-delivery
+      - from: registered
+        to: registered
+        by: change contact email
+      - from: registered
+        to: KYC accepted
+        by: accept KYC
+      - from: registered
+        to: KYC rejected
+        by: reject KYC
+      - from: registered
+        to: deleted
+        by: forget contact
+      - from: awaiting notice
+        to: deleted
+        by: forget contact
+      - from: notice failed
+        to: deleted
+        by: forget contact
+      - from: notice uncertain
+        to: deleted
+        by: forget contact
+      - from: KYC accepted
+        to: deleted
+        by: forget contact
+      - from: KYC rejected
+        to: deleted
+        by: forget contact
+  subdomain: contacts
+  identity: an identifier the service assigns at registration; it never changes
+  key: registration email
+  reserves:
+    - current email
+    - registration email
+  fields:
+    first name:
+      type: text
+      role: attribute
+      required: true
+    middle name:
+      type: text
+      role: attribute
+      required: false
+    last name:
+      type: text
+      role: attribute
+      required: false
+    current email:
+      type: text
+      role: attribute
+      required: false
+      unique_within: the service
+      refuses_with: This email address is already registered.
+      normalize: lower case trimmed
+    registration email:
+      type: text
+      role: attribute
+      required: false
+      unique_within: the service
+      refuses_with: This email address is already registered.
+      normalize: lower case trimmed
+    web wallet:
+      type: yes_no
+      role: attribute
+      required: true
+    KYC grounds:
+      type: text
+      role: attribute
+      required: false
+    wallet address:
+      type: text
+      role: attribute
+      required: false
+    stage:
+      type: text
+      role: lifecycle
+      required: true
+  written_by:
+    - register contact
+    - change contact email
+    - forget contact
+```
+
+### C-5 · request_record · What does the domain record about every request, answered or refused?
+`many` · seeds `DBCS`, and requests to the platform lanes · traces `3e`, `6c` §5 (its stores), SM-7a
+fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_with`, the operations whose entry commits with their change; `platform_records`, the requests the platform refuses before the domain runs
+```yaml
+- record: the activity trail
+  holds: every request, admitted or refused. Each entry holds who asked, the operation, its position and time, the request identity, the contact id when there is one, and the outcome.
+  leaves_out: every personal detail of DN-8. A person appears only by their contact id.
+  reviewed_by: the contacts administrator
+  removed_by: nobody; the trail keeps every entry
+  atomic_with:
+    - register contact
+    - view contact
+    - list contacts
+    - change contact email
+    - forget contact
+    - verify person
+    - complete registration
+    - fail notice
+    - mark notice uncertain
+    - retry notice
+    - confirm non-delivery
+    - give address
+    - accept KYC
+    - reject KYC
+    - give pseudonym
+  platform_records: the requests that the platform refuses before web_contacts runs. The platform keeps them under its own evidence rules.
+```
+
+### C-7 · serves · Which requests does the domain serve for other members?
+`many` · seeds `DBSC`, `DPCN` · traces `2a` §7.4
+fields: `service`, a word, named once in the domain; `takes`, each field a request holds, with its `type`; a field named `reference` holds the caller's own reference for the record its request is about; `replies`, each reply outcome, with the fields it `gives`, each with its `type`; `delivery`, `queued`, delivered at least once, retried and then parked, or `interactive`, which keeps its caller waiting; `reply_within`, a whole number of seconds a caller waits for a reply; `rule`, one sentence for the delivery class's rule, which the machine writes as a row of the domain constitution; `reason`, why the domain serves the request. An O-6 answer names which operation each request starts
+```yaml
+- service: address
+  takes:
+    reference:
+      type: text
+  replies:
+    address given:
+      gives:
+        current email:
+          type: text
+    refused, notice not pending:
+      gives: {}
+    refused:
+      gives: {}
+  delivery: interactive
+  reply_within: 30
+  rule: web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it
+  reason: web_mail_client sends the notice, and needs the address only while it sends
+- service: pseudonym
+  takes:
+    name:
+      type: text
+  replies:
+    pseudonym given:
+      gives:
+        reference:
+          type: text
+    refused:
+      gives: {}
+  delivery: interactive
+  reply_within: 30
+  rule: web_contacts gives web_wallet only web_wallet's own reference for a person at KYC accepted, and nothing else
+  reason: web_wallet serves a signed-in person only under its own reference for them
+```
+
+### T-1 · terms · What does each term the domain uses mean?
+`many` · seeds the names in every kind · traces `industry`
+fields: `term`, `means`. The worker adds a term when the designer first uses it, and the designer confirms its meaning.
+```yaml
+- term: contact
+  means: The record of one registered person. As an input, its contact id
+- term: first name
+  means: The person's first name, as typed
+- term: middle name
+  means: The person's middle name, as typed, or nothing
+- term: last name
+  means: The person's last name, as typed, or nothing
+- term: current email
+  means: Where the service writes to the person, in lower case. It may change
+- term: registration email
+  means: The email address the person registered with, in lower case: the contact's key. It never changes
+- term: web wallet
+  means: Yes when the person wants a wallet, otherwise No. The service keeps it as a yes or no value
+- term: stage
+  means: Where a contact stands: awaiting notice, registered, notice failed, notice uncertain, KYC accepted, KYC rejected or deleted
+- term: forget
+  means: Delete a contact for good, which frees its addresses
+- term: KYC
+  means: The check of a person's identity before a wallet opens
+- term: wallet address
+  means: The pseudonymous account web_wallet knows a person by. Not the contact id
+- term: verify
+  means: Answer another member whether a caller is registered. Not to be confused with view
+- term: notice
+  means: The email web_mail_client sends a person who registers. Not the wallet email
+- term: reference
+  means: web_contacts' own reference for a contact, which it gives one member alone. Not the contact id
+- term: KYC grounds
+  means: A short note of what the KYC review checked. Not the KYC evidence, which stays outside the service
+- term: pseudonym
+  means: The reference web_contacts gives one member for a signed-in person. Not a sign-in name
+```

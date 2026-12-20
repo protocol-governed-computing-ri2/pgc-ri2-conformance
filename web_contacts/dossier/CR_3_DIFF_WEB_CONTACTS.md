@@ -1,7 +1,7 @@
 # CR_3_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 3
-predecessor: `c5e700f4b39ce27d04bb024297a86b995d39077d9e7b1bcb7af0405fd08dfd54` · baseline `e7fc06f030511e2095430b4994f4126e655ffd3235bb908da4678e16eae664b0`
+predecessor: `db7946ead24986a8a5a9e6496714f06ebc62bda8f4a44f9a2b7e0bd2bcb2e950` · baseline `8c13f5636b3fcbaadb2ba93aa476a5879b9b6c5ade19d9f0ccd6ce3be1ff1d7e`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
@@ -129,7 +129,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
 
 ### B-5 · authorization · Which actors may call each operation, and when?
 `many` · seeds `DBAC`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: register contact
   actors:

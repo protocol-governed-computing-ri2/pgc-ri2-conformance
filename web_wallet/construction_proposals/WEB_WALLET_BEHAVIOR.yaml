@@ -1,12 +1,13 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_BEHAVIOR
-name: web_wallet.0@local_unsigned.0
-baseline: d19e3569b3bf5bf50656a9be66990154d9ada8c4e0c16d6d1faf517fcc7f80b1
+name: web_wallet.1@local_unsigned.0
+baseline: 9294d6d5574ab193b6d7fb1aab55a77de918fe1740899917d5f85bc34da2b1b4
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
+  - {identity: web_wallet::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: e02c16a8783cd8d9ecc141a208c0b10753b8694c7833dca7479090aa31417020}
   - {identity: web_wallet::DBAC_WALLET_OPERATOR, file: ../registry/domain-behavior/ACTOR/DBAC_WALLET_OPERATOR.yaml, sha256: a6f6f2eabe803b8a7862197f1abf021f0dfa6dfbdbb71e0dce6508db765c8554}
   - {identity: web_wallet::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 3564fb8dc219ec238f2ed6b945f172cf997dcde9d9dce0eddcf13e20c6a215b8}
   - {identity: web_wallet::DBCC_CHECK_OPEN_BTC_WALLET, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_BTC_WALLET.yaml, sha256: 19781936c666b2900f6933bc7e4ea4f54eb5b1c625648a430d33d2545d67680b}
@@ -15,24 +16,28 @@ candidates:
   - {identity: web_wallet::DBCC_CHECK_OPEN_WALLET, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_WALLET.yaml, sha256: 049e5a812ba45f260b7d93058e2f65d1fa2870c6d0e539c74f14e46ab8040b03}
   - {identity: web_wallet::DBEV_BTC_WALLET_OPENED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_BTC_WALLET_OPENED.yaml, sha256: bd68912e64ee4468c0b831a698f265562d64883d1fd2e053bb3e0c8474e9e92f}
   - {identity: web_wallet::DBEV_ETH_WALLET_OPENED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_ETH_WALLET_OPENED.yaml, sha256: 00ce9b4187c8a5b82f4e7ac94c6e433c3e60db978120192f63167f5cf7b2edf1}
+  - {identity: web_wallet::DBEV_MY_WALLETS_LISTED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_MY_WALLETS_LISTED.yaml, sha256: 97acc9adcc54f7ba532c06f062e471e6a5e65b9479f7f33c6a10f04ab0568bb2}
   - {identity: web_wallet::DBEV_USD_WALLET_OPENED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_USD_WALLET_OPENED.yaml, sha256: db60372cd9ff8fb13ee4b4bdf1eca7fc1a99a20525f71ff7579347871be63d53}
   - {identity: web_wallet::DBEV_USER_ENROLLED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_USER_ENROLLED.yaml, sha256: db3a463e9d98819198002733833774a6d75fb08e2471fc62bbfd514b552c1e85}
   - {identity: web_wallet::DBEV_WALLETS_LISTED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_WALLETS_LISTED.yaml, sha256: ae0b09025c6cda70bba94bad24869fe1d806683dbebc24c8e4269a6cf0116e4f}
   - {identity: web_wallet::DBEV_WALLET_OPENED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_WALLET_OPENED.yaml, sha256: 7455e1f51e253cdfab833f3fc6c08fc17f7c161a5d89fa693867495bde7e52ea}
   - {identity: web_wallet::DBSC_ENROLL, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_ENROLL.yaml, sha256: 27e36e383271b8ac38b181b4eda1bb213e2329fd63aa6939391588b15be3dc1a}
   - {identity: web_wallet::DBTE_ENROLL_USER, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_ENROLL_USER.yaml, sha256: 806646191eed6a873d80277887c6cf8214b1fb31b97e0a15734a0dfa6c9d0c05}
+  - {identity: web_wallet::DBTE_LIST_MY_WALLETS, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_LIST_MY_WALLETS.yaml, sha256: 2717af71611f2c2f7ac014880b453327f4c3a0cebe20f79f468f21636f570ab5}
   - {identity: web_wallet::DBTE_LIST_WALLETS, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_LIST_WALLETS.yaml, sha256: 48b6790f78f5849d9afaf711108c4b3a151c91e240a6123996a715530d5fd8e3}
   - {identity: web_wallet::DBTE_OPEN_BTC_WALLET, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_OPEN_BTC_WALLET.yaml, sha256: 47cede5ce1f0e67a1fba74b38a5a178e76d29df931dfeb061d2a1d7539d3a4ad}
   - {identity: web_wallet::DBTE_OPEN_ETH_WALLET, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_OPEN_ETH_WALLET.yaml, sha256: c753f5f9a07618d252d69847b6edf71c1e050e2c901c56b3a4007f6b5220c999}
   - {identity: web_wallet::DBTE_OPEN_USD_WALLET, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_OPEN_USD_WALLET.yaml, sha256: 258e8e680cc3793b049f4c3f8ba43ab68cc9d551cc2f2323fd46a246bf9ee177}
   - {identity: web_wallet::DBTE_OPEN_WALLET, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_OPEN_WALLET.yaml, sha256: d084d9f2c6ba4a2be5601f11113b87fbff633d02554deb7fc15790d140ea967f}
   - {identity: web_wallet::DBTI_ENROLL_USER, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_ENROLL_USER.yaml, sha256: bb78811cc8a52b7993137ad581512a1e95a0fb759f348a8f9d21d883915d0430}
+  - {identity: web_wallet::DBTI_LIST_MY_WALLETS, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_MY_WALLETS.yaml, sha256: f2c2084147d347cee7e38d983881376a59dea46a85563917662dd980a43e25f4}
   - {identity: web_wallet::DBTI_LIST_WALLETS, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_WALLETS.yaml, sha256: c9bdfe6439d23f6d39429f86755c9492bf5b0e1bca733c5e972ca971f36c515b}
   - {identity: web_wallet::DBTI_OPEN_BTC_WALLET, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_OPEN_BTC_WALLET.yaml, sha256: 827c6db60457120f95a560bdbfd1a17a1a06acf753ef70882aad8e916ca94da4}
   - {identity: web_wallet::DBTI_OPEN_ETH_WALLET, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_OPEN_ETH_WALLET.yaml, sha256: d3ef54e5a952074e102f967707c6b61be9b69da3cb3d42239d07fb7e3bbe4970}
   - {identity: web_wallet::DBTI_OPEN_USD_WALLET, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_OPEN_USD_WALLET.yaml, sha256: 6aaba255caa5b6d5a4f37a23cf8eefc9304d4c4cf1d837bb172c3d2c70e22eef}
   - {identity: web_wallet::DBTI_OPEN_WALLET, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_OPEN_WALLET.yaml, sha256: d52687918fa5a1147ae7cdafb3bca5d01d6014f6c30a75b77028ec8673107bdc}
   - {identity: web_wallet::DBWF_ENROLL_USER, file: ../registry/domain-behavior/WORKFLOW/DBWF_ENROLL_USER.yaml, sha256: ffa4efaf677a254cd1b34a6317d41d9df1414e4bf33fc0a41fed96f6adccf0b4}
+  - {identity: web_wallet::DBWF_LIST_MY_WALLETS, file: ../registry/domain-behavior/WORKFLOW/DBWF_LIST_MY_WALLETS.yaml, sha256: 6f012b9066d43110116a8956427fc879f0037979c43755d16edafdccc7b57e94}
   - {identity: web_wallet::DBWF_LIST_WALLETS, file: ../registry/domain-behavior/WORKFLOW/DBWF_LIST_WALLETS.yaml, sha256: a5c88db77b76eeccda3ee798f2e6f27bbaf48d25cec2cdaada45cb80259ef73a}
   - {identity: web_wallet::DBWF_OPEN_BTC_WALLET, file: ../registry/domain-behavior/WORKFLOW/DBWF_OPEN_BTC_WALLET.yaml, sha256: ab0777622b8c8a94910f5a1337108ee0937c3528d60e37dae1a17bf0bf26b299}
   - {identity: web_wallet::DBWF_OPEN_ETH_WALLET, file: ../registry/domain-behavior/WORKFLOW/DBWF_OPEN_ETH_WALLET.yaml, sha256: 7ad816513e1edbfa2e1a655e0cbcb80d89518802f2d187cc92a2435823f6fe11}

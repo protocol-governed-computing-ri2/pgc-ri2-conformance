@@ -1,7 +1,7 @@
 # CR_3_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 3
-merges: `c5e700f4b39ce27d04bb024297a86b995d39077d9e7b1bcb7af0405fd08dfd54` · `2ab94a313be8c23f0f0a2ecf3687300f638c2af4fe46094cf9bb1865c4a67544`
+merges: `db7946ead24986a8a5a9e6496714f06ebc62bda8f4a44f9a2b7e0bd2bcb2e950` · `a2cb3fbbe4e3ffe5f82d5ac2f01b98b7d9e95cb364b0299a9c2e9500cde16112`
 
 ## P. Problem
 
@@ -190,7 +190,7 @@ fields: `domain`, `surface`
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`
+fields: `actor`, `identified_by`; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: person
   identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
@@ -204,7 +204,7 @@ fields: `actor`, `identified_by`
 
 ### B-5 · authorization · Which actors may call each operation, and when?
 `many` · seeds `DBAC`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: register contact
   actors:

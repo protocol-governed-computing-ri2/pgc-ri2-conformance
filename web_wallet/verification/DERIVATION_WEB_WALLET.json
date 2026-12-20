@@ -4,16 +4,31 @@
  "cases": {
   "against_a_planted_defect": 0,
   "file": "RUN_CASES_WEB_WALLET.json",
-  "run_cases": 17,
-  "sha256": "84b812cd62b7260acf7ccbeab780026cfbf5b1cea6d89a76f49c2589af83ac60"
+  "run_cases": 20,
+  "sha256": "3aea820d26ae672524a11830e8c2f860c06eebdb2541bd6fb16de2af1595fdc2"
  },
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_WALLET.md",
-  "sha256": "11a011aa1c876c662801bb69f6020a5dc5d5782724dc5e53ac39537b55938b47"
+  "sha256": "33de3e84ef7abcbfa41246871920f2dcedef0a80199e9f50610b2c979361be92"
  },
  "domain": "web_wallet",
  "elements": [
+  {
+   "answers": [
+    {
+     "digest": "3cf406f49fefdedeb5428e1d4cda788f66cd1ad85142eb329fef5b20df69397f",
+     "question": "B-4"
+    }
+   ],
+   "file": "registry/domain-behavior/ACTOR/DBAC_PERSON.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBAC_PERSON",
+   "kind": "actor",
+   "sha256": "e02c16a8783cd8d9ecc141a208c0b10753b8694c7833dca7479090aa31417020"
+  },
   {
    "answers": [
     {
@@ -153,6 +168,21 @@
   {
    "answers": [
     {
+     "digest": "5a5c8aeef6ccb696f4f63e3d1517d3a298e7c0004876e60b8d183beb585b9789",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_MY_WALLETS_LISTED.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_MY_WALLETS_LISTED",
+   "kind": "domain_event",
+   "sha256": "97acc9adcc54f7ba532c06f062e471e6a5e65b9479f7f33c6a10f04ab0568bb2"
+  },
+  {
+   "answers": [
+    {
      "digest": "60df464dc23a5b3ba5339e2ea204278cd570f529481c1a65728c94dbda0f2f1f",
      "question": "O-4"
     }
@@ -243,6 +273,25 @@
    "identity": "web_wallet::DBTE_ENROLL_USER",
    "kind": "transport_egress",
    "sha256": "806646191eed6a873d80277887c6cf8214b1fb31b97e0a15734a0dfa6c9d0c05"
+  },
+  {
+   "answers": [
+    {
+     "digest": "f3b58db31db7faa41e86fc9979c94aba6130cc8b0ddd3b2614d700a86e3b6f74",
+     "question": "B-6"
+    },
+    {
+     "digest": "0a97546c6334400592e35e3a025f3c9e43d26ddacd563552b951e4bfbf68962c",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_LIST_MY_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_LIST_MY_WALLETS",
+   "kind": "transport_egress",
+   "sha256": "2717af71611f2c2f7ac014880b453327f4c3a0cebe20f79f468f21636f570ab5"
   },
   {
    "answers": [
@@ -365,6 +414,29 @@
    "identity": "web_wallet::DBTI_ENROLL_USER",
    "kind": "transport_ingress",
    "sha256": "bb78811cc8a52b7993137ad581512a1e95a0fb759f348a8f9d21d883915d0430"
+  },
+  {
+   "answers": [
+    {
+     "digest": "1a20b6266836783ed307a56708f82de43f4fcf1f14cdf7e48403013f64c52c52",
+     "question": "B-5"
+    },
+    {
+     "digest": "f3b58db31db7faa41e86fc9979c94aba6130cc8b0ddd3b2614d700a86e3b6f74",
+     "question": "B-6"
+    },
+    {
+     "digest": "0a97546c6334400592e35e3a025f3c9e43d26ddacd563552b951e4bfbf68962c",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_MY_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_LIST_MY_WALLETS",
+   "kind": "transport_ingress",
+   "sha256": "f2c2084147d347cee7e38d983881376a59dea46a85563917662dd980a43e25f4"
   },
   {
    "answers": [
@@ -511,6 +583,25 @@
    "identity": "web_wallet::DBWF_ENROLL_USER",
    "kind": "workflow",
    "sha256": "ffa4efaf677a254cd1b34a6317d41d9df1414e4bf33fc0a41fed96f6adccf0b4"
+  },
+  {
+   "answers": [
+    {
+     "digest": "0a97546c6334400592e35e3a025f3c9e43d26ddacd563552b951e4bfbf68962c",
+     "question": "O-1"
+    },
+    {
+     "digest": "de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_LIST_MY_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "kind": "workflow",
+   "sha256": "6f012b9066d43110116a8956427fc879f0037979c43755d16edafdccc7b57e94"
   },
   {
    "answers": [
@@ -676,7 +767,7 @@
      "question": "P-1"
     },
     {
-     "digest": "4590c8f4b65aa6768a7e9916cece155b1e5b69f9b76cda14bde84fe68e6f250a",
+     "digest": "206bd216bbc7e293b6e4c32c74c264b5a0ab982b194d42ce2f1a001807a51407",
      "question": "P-2"
     },
     {
@@ -692,11 +783,11 @@
      "question": "B-3"
     },
     {
-     "digest": "a276a313004d49e2289776ee04f2ee59a652f17a9382ff984608b1d9a20bc782",
+     "digest": "47c9f4ed4782b2c3ef3429fc4cbe049d2178b937894d4256cb20306662706bd6",
      "question": "B-8"
     },
     {
-     "digest": "1d4df9f91ab67f9726a89b7f5326e25ce4fb184905a0daa588755aae035ab404",
+     "digest": "99a929be33a82ace68d99d4050c2be9e741e345f8234bab3b806ee90632474ff",
      "question": "C-5"
     }
    ],
@@ -706,7 +797,7 @@
    ],
    "identity": "web_wallet::DPNP_WEB_WALLET",
    "kind": "domain_profile",
-   "sha256": "c37ab4f26a3a88d78475ccc351efd627ad755a92ffe915d6e4714bcbc0e3e2b0"
+   "sha256": "9c3df40125ac257da3fffd151e461d85a8a8c1025514bdd246e4197e0c1f8016"
   },
   {
    "answers": [
@@ -726,7 +817,7 @@
   {
    "answers": [
     {
-     "digest": "dd8f8c6bd74492a66f154bc549efc56574f8b2a985cde6f226aa77892b593273",
+     "digest": "efa4c2d8df3d8835b3a6ef49f19f8b41603ec2af297e1cbb090bd314b487e8d8",
      "question": "C-1"
     }
    ],
@@ -736,7 +827,7 @@
    ],
    "identity": "web_wallet::DPOT_WALLET",
    "kind": "object_type",
-   "sha256": "fbcdce97a2e5091accd7a8980c41d68a7376ae4a309678680d290c8c64646539"
+   "sha256": "d706853662c4f03677d610bac5b301e1364ebfa8e918cd7c4662a0b53c47d873"
   },
   {
    "answers": [
@@ -779,11 +870,11 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "6f0c8dc52619f342eab2d81a744e2032066cba18163a7b7e22b7c9bfab9641e8",
+   "sha256": "95904a83808f2738c6d9d7139912992a8c2675bab9f0af5a6187274e1e467688",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
-   "sha256": "01a734131196f59306da6ef2ed4ae75fbe5c135f84ac25db08a3910757c58700",
+   "sha256": "98fcc05e8108fc3c88f969f057a6c14811e28ccae55ae34c33ed16dadfdc5c42",
    "tool": "tools/lanes/ledger_to_run_cases.py"
   }
  ],
@@ -817,7 +908,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "dab92269cae68c0ae0078671485dff25900e6c2698505f80af67a63e3fb066ee",
+   "answer_sha256": "005554326968c361b817ac1f14caa4dab3fffc60b8761b2fef6cc638de84e2d3",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -871,7 +962,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "b123ed3fc5e62af7f67dbe0478d29860c19c647695117cf9d28627a95b040e73",
+   "answer_sha256": "ff61d9796a8f9fbdf35a2506abb6583d64f4e82164764b56b45471863cea2203",
    "inputs": {
     "identity": "platform::PPKC_ACTOR"
    },
@@ -921,9 +1012,9 @@
   }
  ],
  "ledger": {
-  "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
+  "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
   "identity": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
-  "sha256": "31f775bfa3f6d004ab7f953d02b475aa1d4be5aaf2a26ecf0f6f2ee4626844b5"
+  "sha256": "5919edee234d0bf332108ba34690abd7fe34d4423557c21324e909f264af93c0"
  },
  "measures": {
   "declaration": {
@@ -936,14 +1027,14 @@
   "derivation": {
    "blocked": [],
    "full": true,
-   "match_regeneration": 38,
-   "of": 38
+   "match_regeneration": 43,
+   "of": 43
   },
   "verification": {
    "bound": 0,
-   "cases": 17,
+   "cases": 20,
    "cases_at_component": 0,
-   "cases_pass": 17,
+   "cases_pass": 20,
    "components_pass": 0,
    "full": true,
    "of": 0
@@ -952,15 +1043,15 @@
  "record": "derivation",
  "run_cases": [
   {
-   "cases_held": 17,
+   "cases_held": 20,
    "counts": true,
-   "record": "1a3c8aa02137e22b7df73d26afea6922a15ce9719917e5322b4c2857b0fbd8ba",
-   "snapshot": "0c4a31098959845609d8410628e1d49cf5859d47a85faa070587ba7df34a6a56",
+   "record": "49a0e6d961f7b53c1abc576479e850443ed0414218cd503326257301939902d0",
+   "snapshot": "346cb1e438aa23745e66f340fd52188fc2a0999a91d84c530dea062e15b3e502",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "740ff653330e79d51300c2ecffdb5607918ffc68ada8d1924b144abbb4ea4d11"
+  "sha256": "e237cf5523b26b9341912793615e822dc54c03edec938be570e62ea28594f6a2"
  }
 }

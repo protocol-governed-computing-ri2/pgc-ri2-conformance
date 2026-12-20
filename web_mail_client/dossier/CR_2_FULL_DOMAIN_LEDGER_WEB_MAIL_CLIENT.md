@@ -1,7 +1,7 @@
 # CR_2_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 2
-merges: `12a23678277a5c153ffc01014033ece5b1d94b8cffd4954db6a3982fd0ebabd5` · `16d54761df42902c1cbfeb5971bf6c5fcdf01d4bfe2f41981ce50141b8a38a46`
+merges: `effb2f8a40d2c9e77f3f808feb30d347fdefc522312d93fef2a1c94e85334990` · `71d837110aad85ca7df42df0c49ebfd327559d38b09925936ba4d6f5e7fb208a`
 
 ## P. Problem
 
@@ -143,7 +143,7 @@ fields: `domain`, `surface`
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`
+fields: `actor`, `identified_by`; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: mailbox owner
   identified_by: the name a person declares in the page's name field, taken on trust. The service runs on this machine only
@@ -153,7 +153,7 @@ fields: `actor`, `identified_by`
 
 ### B-5 · authorization · Which actors may call each operation, and when?
 `many` · seeds `DBAC`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`, `actors`, `when` in CEL; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: list inbox
   actors:

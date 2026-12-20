@@ -118,4 +118,25 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: rn_1}
   request: {user: "@rn_1", kind: "BTC"}
   changes: []
+- case: 18
+  cr: 1
+  caller: "a1f4e09c"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+  request: {}
+  changes: []
+- case: 19
+  cr: 1
+  caller: "5c7d2e81"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+  request: {}
+  changes: []
+- case: 20
+  cr: 1
+  caller: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+  request: {}
+  changes: []
 ```

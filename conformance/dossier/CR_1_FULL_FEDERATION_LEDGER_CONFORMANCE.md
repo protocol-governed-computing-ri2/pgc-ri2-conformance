@@ -1,7 +1,7 @@
 # CR_1_FULL_FEDERATION_LEDGER_CONFORMANCE
 
 identity: `conformance::FEDERATION_LEDGER_CONFORMANCE` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-merges: `c0b3cdf982a03072c2e8a90eed8965a7f1e54a47a1f8cd6ff7f6fd3ab78506dc` · `336658ade2e5914fd7ef3c66056c8b4754b7b48cf0d362a2f8abf6a936a0920c`
+merges: `c0b3cdf982a03072c2e8a90eed8965a7f1e54a47a1f8cd6ff7f6fd3ab78506dc` · `e670cbbb05c23b7efc4cfbb26c62003ca0ce08474247d67feafdd17a1766a2a1`
 
 ## F. Federation
 

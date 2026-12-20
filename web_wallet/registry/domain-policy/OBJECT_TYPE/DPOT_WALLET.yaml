@@ -15,6 +15,7 @@ declaration:
     - {name: user, type: reference, of: web_wallet::DPOT_USER, role: attribute, required: true}
     - {name: kind, type: text, role: attribute, required: true}
     - {name: stage, type: text, role: lifecycle, required: true}
+  object_owner: user
   lifecycle:
     states: [open]
     initial: [open]
@@ -27,4 +28,4 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: C-1, digest: dd8f8c6bd74492a66f154bc549efc56574f8b2a985cde6f226aa77892b593273}
+      - {question: C-1, digest: efa4c2d8df3d8835b3a6ef49f19f8b41603ec2af297e1cbb090bd314b487e8d8}

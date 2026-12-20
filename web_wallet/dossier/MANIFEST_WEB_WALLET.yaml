@@ -8,3 +8,10 @@ changes:
     approval:
       by: the web_wallet domain owner
       package: 265e869685c6eb7c266e611b01ed37a4a6d091e3c6fa4d497e39afb4059e5f67
+  - cr: 1
+    request: change_requests/cr_1/CR_1_REQUEST_WEB_WALLET.md
+    diff: CR_1_DIFF_WEB_WALLET.md
+    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_WALLET.md
+    approval:
+      by: the web_wallet domain owner
+      package: 8a6cc68fe61a0ee9bc705c726a079483fc68b56e8fba1ba8aac354463289744e

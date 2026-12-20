@@ -1,14 +1,15 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
-name: web_contacts.3@local_unsigned.0
-baseline: e7fc06f030511e2095430b4994f4126e655ffd3235bb908da4678e16eae664b0
+name: web_contacts.4@local_unsigned.0
+baseline: bfb6d64cfa6bc92b798befe5fd70f04cb44b048b93803c02e64c1dd8235ca881
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 9b264ed01b23c3dadc3b0cbc1005cb8bef2d6d53b8d4e20a065d716325f6a5e1}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: bce5feba9085bc9cd48712dc0db15791b17b0e63e692bf16ff0f09b61ec70b8d}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 1c7b0b081afc93b75eea3d87c9e5b263b534e1d8bdadb6b56f93e0bba3d96d4c}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: a9eb4766465d3fbb254921076bcb39fda3efc531fda8fad1f28035f395dad6e3}
+  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 86949b205365e677d688a9b5bb87a81690226c940124b767ac1dd71dc6038e7c}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_MEMBER_DOMAIN
@@ -22,6 +23,7 @@ removes:
   - web_contacts::DBEV_CONTACT_FORGOTTEN
   - web_contacts::DBEV_CONTACT_REGISTERED
   - web_contacts::DBEV_CONTACT_VIEWED
+  - web_contacts::DBEV_KYC_ACCEPTED
   - web_contacts::DBEV_NON_DELIVERY_CONFIRMED
   - web_contacts::DBEV_NOTICE_FAILED
   - web_contacts::DBEV_NOTICE_RETRIED
@@ -29,6 +31,7 @@ removes:
   - web_contacts::DBEV_PERSON_VERIFIED
   - web_contacts::DBEV_REGISTRATION_COMPLETED
   - web_contacts::DBSC_ADDRESS
+  - web_contacts::DBTE_ACCEPT_KYC
   - web_contacts::DBTE_CHANGE_CONTACT_EMAIL
   - web_contacts::DBTE_COMPLETE_REGISTRATION
   - web_contacts::DBTE_CONFIRM_NON_DELIVERY
@@ -41,6 +44,7 @@ removes:
   - web_contacts::DBTE_RETRY_NOTICE
   - web_contacts::DBTE_VERIFY_PERSON
   - web_contacts::DBTE_VIEW_CONTACT
+  - web_contacts::DBTI_ACCEPT_KYC
   - web_contacts::DBTI_CHANGE_CONTACT_EMAIL
   - web_contacts::DBTI_COMPLETE_REGISTRATION
   - web_contacts::DBTI_CONFIRM_NON_DELIVERY
@@ -53,6 +57,7 @@ removes:
   - web_contacts::DBTI_RETRY_NOTICE
   - web_contacts::DBTI_VERIFY_PERSON
   - web_contacts::DBTI_VIEW_CONTACT
+  - web_contacts::DBWF_ACCEPT_KYC
   - web_contacts::DBWF_CHANGE_CONTACT_EMAIL
   - web_contacts::DBWF_COMPLETE_REGISTRATION
   - web_contacts::DBWF_CONFIRM_NON_DELIVERY

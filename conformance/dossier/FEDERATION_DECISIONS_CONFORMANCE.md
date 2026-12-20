@@ -93,4 +93,28 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: the session that added web_wallet
+- question: F-2
+  cr: 4
+  answer_digest: 3b20651be8ac1a44764371ceead2496d2c0e9f292afb2cd53e1e50b24a675a4a
+  designer_said: '"close sweep-3 properly"; manifest version 4 pins web_contacts release 4, which rejects KYC and gives web_wallet its reference for a signed-in person, and web_wallet release 1, which shows a person their own wallets, and lets web_wallet ask web_contacts for that reference'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed sweep 3
+- question: F-2
+  cr: 4
+  answer_digest: f859e6b8fb2d2e403053eb9d37c8dace6011a30623e5618fd6972520dd60c5d9
+  designer_said: '"close sweep-3 properly"; manifest version 4 pins web_contacts release 4, which rejects KYC and gives web_wallet its reference for a signed-in person, and web_wallet release 1, which shows a person their own wallets, and lets web_wallet ask web_contacts for that reference'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed sweep 3
+- question: F-4
+  cr: 4
+  answer_digest: 8627c34df7e6f1ba9b7696da01f4e189baae27a3a5e95044e8a5ace08df2cf79
+  designer_said: '"close sweep-3 properly"; manifest version 4 pins web_contacts release 4, which rejects KYC and gives web_wallet its reference for a signed-in person, and web_wallet release 1, which shows a person their own wallets, and lets web_wallet ask web_contacts for that reference'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that closed sweep 3
 ```

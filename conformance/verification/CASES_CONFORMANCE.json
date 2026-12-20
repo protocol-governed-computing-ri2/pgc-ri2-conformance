@@ -213,6 +213,17 @@
     {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}]},
     {"check": {"stage": "kyc_accepted", "domain": "web_contacts", "type": "contact", "id": "@bachi", "count": {"domain": "web_wallet", "type": "wallet", "count": 3}, "store_holds_no": {"domain": "web_wallet", "values": ["fakepeachy", "Bachi", "Peachy", "passport"]}}}
    ]
+  },
+  {
+   "name": "SF-21: KYC rejection leaves the person registered for every member, and web_wallet enrolls no one and opens no wallet",
+   "steps": [
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"run": "contacts.reject_kyc", "domain": "web_contacts", "caller": "contacts administrator", "request": {"contact": "@bachi", "kyc_grounds": "document expired"}, "expect": "kyc_rejected"},
+    {"settle": true, "expect": []},
+    {"run": "contacts.verify", "domain": "web_contacts", "caller": "member domain", "request": {"current_email": "fakepeachy@gmail.com"}, "expect": "person_verified", "gives": {"registered": true}},
+    {"check": {"stage": "kyc_rejected", "domain": "web_contacts", "type": "contact", "id": "@bachi", "requests": {"domain": "web_contacts", "count": 1}}}
+   ]
   }
  ]
 }

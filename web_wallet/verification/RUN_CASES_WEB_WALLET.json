@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
   "question": "O-5",
-  "requests": "42b14ff8ede596d16a60b7b1473855110c1852902ea6f2ded10fa2914ec3edd4",
+  "requests": "d3167fee04a69169cf2915d6d350d4ad352be6339d1af66e34562929267a66cc",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -76,6 +76,14 @@
     17
    ],
    "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet: the caller's account",
+   "killed_by": [
+    19
+   ],
+   "kind": "rule_removed",
+   "makes": "the run skips the check that the caller has an account (G1)"
   }
  ],
  "request_log": true,
@@ -178,6 +186,33 @@
     17
    ],
    "rule": "web_wallet::DPCN_WEB_WALLET#WW-4"
+  },
+  {
+   "holds_in": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20
+   ],
+   "refuses_in": [
+    19
+   ],
+   "rule": "web_wallet: the caller's account"
   }
  ],
  "run_cases": [
@@ -858,6 +893,111 @@
    "runs_against": "the component",
    "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-4",
    "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "2475f20a9678cd78432ea9a9c57238ddaef40daf7971f0a947b16253ac444888",
+    "item": 18,
+    "question": "O-5"
+   },
+   "caller": "a1f4e09c",
+   "case": 18,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_MY_WALLETS_LISTED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "my_wallets_listed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "f016817ff4d3f63c9f42f01f6a41f1ce64572149e9659ad0d483cc97ac580ab2",
+    "item": 19,
+    "question": "O-5"
+   },
+   "caller": "5c7d2e81",
+   "case": 19,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_LIST_MY_WALLETS#account",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "a92cdd3b59a674c256fe225fa60a2f5b21095d026110b8c9d65ef9884a359fb7",
+    "item": 20,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 20,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DBTI_LIST_MY_WALLETS#authorization",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   }
  ],
  "transition_coverage": [
@@ -881,7 +1021,10 @@
     14,
     15,
     16,
-    17
+    17,
+    18,
+    19,
+    20
    ],
    "to": "active"
   },

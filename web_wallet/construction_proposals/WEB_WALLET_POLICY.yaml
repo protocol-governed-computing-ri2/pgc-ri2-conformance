@@ -1,16 +1,43 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_POLICY
-name: web_wallet.0@local_unsigned.0
-baseline: 9112b6b4b104db6c7c91ac40e17ad7bcc1ebe537b13817ba51d7178f0d999dbe
+name: web_wallet.1@local_unsigned.0
+baseline: fedc850ff507f840cf3cc8fecb9ab04145c14ee10ef259bddcc851cc6d4dcfe5
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: 98fc661d39c275c2e45ef7e1fe9a840c7b512e39020e70a91d2d6f58787261cb}
-  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 4c8f1010230950ceca2d5049dd4fdc280919a1fe2b3872174b6fb41e392f05ff}
-  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: c37ab4f26a3a88d78475ccc351efd627ad755a92ffe915d6e4714bcbc0e3e2b0}
-  - {identity: web_wallet::DPOT_USER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_USER.yaml, sha256: 366a00205256f56282e14c26d993acda879cefe2df2d4b04733947e8d99993c4}
-  - {identity: web_wallet::DPOT_WALLET, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_WALLET.yaml, sha256: fbcdce97a2e5091accd7a8980c41d68a7376ae4a309678680d290c8c64646539}
-  - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: f28f75520a84a6944010037859aa9169e05e038f2c7fb87a62e8bcee0274e206}
-  - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: 4e2a478525ba0ce5cb782324a11c44d0bcd267987a3d7c391f10ce911cef03db}
+  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: 9c3df40125ac257da3fffd151e461d85a8a8c1025514bdd246e4197e0c1f8016}
+  - {identity: web_wallet::DPOT_WALLET, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_WALLET.yaml, sha256: d706853662c4f03677d610bac5b301e1364ebfa8e918cd7c4662a0b53c47d873}
+removes:
+  - web_wallet::DBAC_WALLET_OPERATOR
+  - web_wallet::DBAC_WEB_CONTACTS
+  - web_wallet::DBCC_CHECK_OPEN_BTC_WALLET
+  - web_wallet::DBCC_CHECK_OPEN_ETH_WALLET
+  - web_wallet::DBCC_CHECK_OPEN_USD_WALLET
+  - web_wallet::DBCC_CHECK_OPEN_WALLET
+  - web_wallet::DBEV_BTC_WALLET_OPENED
+  - web_wallet::DBEV_ETH_WALLET_OPENED
+  - web_wallet::DBEV_USD_WALLET_OPENED
+  - web_wallet::DBEV_USER_ENROLLED
+  - web_wallet::DBEV_WALLETS_LISTED
+  - web_wallet::DBEV_WALLET_OPENED
+  - web_wallet::DBSC_ENROLL
+  - web_wallet::DBTE_ENROLL_USER
+  - web_wallet::DBTE_LIST_WALLETS
+  - web_wallet::DBTE_OPEN_BTC_WALLET
+  - web_wallet::DBTE_OPEN_ETH_WALLET
+  - web_wallet::DBTE_OPEN_USD_WALLET
+  - web_wallet::DBTE_OPEN_WALLET
+  - web_wallet::DBTI_ENROLL_USER
+  - web_wallet::DBTI_LIST_WALLETS
+  - web_wallet::DBTI_OPEN_BTC_WALLET
+  - web_wallet::DBTI_OPEN_ETH_WALLET
+  - web_wallet::DBTI_OPEN_USD_WALLET
+  - web_wallet::DBTI_OPEN_WALLET
+  - web_wallet::DBWF_ENROLL_USER
+  - web_wallet::DBWF_LIST_WALLETS
+  - web_wallet::DBWF_OPEN_BTC_WALLET
+  - web_wallet::DBWF_OPEN_ETH_WALLET
+  - web_wallet::DBWF_OPEN_USD_WALLET
+  - web_wallet::DBWF_OPEN_WALLET

@@ -401,4 +401,58 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
+- case: 54
+  cr: 4
+  caller: "contacts administrator"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1", KYC grounds: "document expired"}
+  changes:
+    - {type: contact, change: updated, record: {stage: kyc_rejected, kyc_grounds: "document expired"}}
+- case: 55
+  cr: 4
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+  request: {contact: "@rn_1", KYC grounds: "document expired"}
+  changes: []
+- case: 56
+  cr: 4
+  caller: "member domain"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: reject KYC, inputs: {contact: "@rn_1", KYC grounds: "document expired"}}
+  request: {current email: "fakepeachy@gmail.com"}
+  changes: []
+- case: 57
+  cr: 4
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: reject KYC, inputs: {contact: "@rn_1", KYC grounds: "document expired"}}
+  request: {contact: "@rn_1"}
+  changes:
+    - {type: contact, change: removed}
+- case: 58
+  cr: 4
+  caller: "web_wallet"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+  request: {current email: "fakepeachy@gmail.com"}
+  changes: []
+- case: 59
+  cr: 4
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: rn_1}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@rn_1"}}
+    - {caller: "contacts administrator", operation: accept KYC, inputs: {contact: "@rn_1", KYC grounds: "passport checked"}}
+  request: {current email: "fakepeachy@gmail.com"}
+  changes: []
 ```

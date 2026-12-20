@@ -1,7 +1,7 @@
 # CR_1_DIFF_CONFORMANCE
 
 identity: `conformance::FEDERATION_LEDGER_CONFORMANCE` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-predecessor: `c0b3cdf982a03072c2e8a90eed8965a7f1e54a47a1f8cd6ff7f6fd3ab78506dc` · baseline `931bb0eee1e664be86ad97ab44856960b831ff6166926d4c2349fe5751cde96b`
+predecessor: `c0b3cdf982a03072c2e8a90eed8965a7f1e54a47a1f8cd6ff7f6fd3ab78506dc` · baseline `6a7c5b96a9371871497b5508539c8643b10a8e90d5b21d18582e22be0c7ad834`
 
 ### F-2 · members · Which domain releases does the federation compose?
 `many` · seeds `FPMF` · traces design 2a §7.1
