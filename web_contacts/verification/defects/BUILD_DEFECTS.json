@@ -1,0 +1,183 @@
+[
+ {
+  "name": "the clean copy builds: its run cases pass through the state workflows",
+  "steps": [],
+  "expect": null
+ },
+ {
+  "name": "S3: a state step changes a record type its intent does not affect",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        intent[\"affects\"] = affects\n",
+    "new": "        intent[\"affects\"] = [x for x in affects if op[\"does\"] != \"create\"]\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S3: web_contacts::DBWF_REGISTER_CONTACT calls platform::PBSW_CREATE_RECORD on web_contacts::DPOT_CONTACT, which its intent does not affect"
+ },
+ {
+  "name": "S8: a state step's verb does not take the transition its intent declares",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"change\": \"UPDATE_RECORD\"}",
+    "new": "\"change\": \"CREATE_RECORD\"}"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S8: web_contacts::DBWF_CHANGE_CONTACT_EMAIL calls platform::PBSW_CREATE_RECORD, whose verb does not take the transition its intent declares on web_contacts::DPOT_CONTACT"
+ },
+ {
+  "name": "S4: a state step erases a field its intent does not erase",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "for f in affect.get(\"erases\") or []] if call == \"UPDATE_RECORD\" else []",
+    "new": "for f in affect.get(\"erases\") or [\"first name\"]] if call == \"UPDATE_RECORD\" else []"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S4: web_contacts::DBWF_CHANGE_CONTACT_EMAIL erases a field of web_contacts::DPOT_CONTACT that its intent does not erase"
+ },
+ {
+  "name": "S5: a guard names a field and compares it with nothing",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "alternatives.append({\"field\": plain(m.group(1)), \"equals\": \"caller\"})",
+    "new": "alternatives.append({\"field\": plain(m.group(1))})"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S5: a guard of web_contacts::DBWF_VIEW_CONTACT tests something other than the caller, a field of web_contacts::DPOT_CONTACT against the caller, or its state"
+ },
+ {
+  "name": "S2: a workflow step calls a record type state workflow",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"state\": plain(\"platform::PBSW_CREATE_RECORD\"),",
+    "new": "\"state\": plain(\"platform::PBSW_CREATE_RECORD_TYPE\"),"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S9: a read names no visible fields",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        step[\"visible\"] = [plain(word(f)) for f in op[\"visible\"]]\n",
+    "new": ""
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S1: a step names both a capability contract and a state workflow",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs, \"contract\": plain(\"platform::PBCC_KEYED_HASH\"),\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S1: a step names both a state workflow and a service it asks",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs, \"ask\": plain(\"web_mail_client::DBSC_NOTICE\"), \"gives\": {\"address\": {\"holds\": \"text\"}},\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S1: a step of web_contacts::DBWF_VIEW_CONTACT names a contract, a state workflow or a service it asks, and exactly one"
+ },
+ {
+  "name": "S11: a step names reply fields without asking a service",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs, \"gives\": {\"address\": {\"holds\": \"text\"}},\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S11: a step of web_contacts::DBWF_VIEW_CONTACT asks a service without naming the fields it uses or routing no_reply, or names gives without asking"
+ },
+ {
+  "name": "S7: a state step gives an input that is no field of its record type",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs + [{\"input\": plain(\"nickname\"), \"from\": \"request\", \"field\": plain(\"first_name\")}] if inputs else inputs,\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S10: a create is guarded with a record test",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"record_type\": plain(f\"{ns}::DPOT_{word(t).upper()}\"), \"guard\": guard, \"inputs\": inputs,",
+    "new": "\"record_type\": plain(f\"{ns}::DPOT_{word(t).upper()}\"), \"guard\": guard or [{\"in_state\": [plain(\"registered\")]}], \"inputs\": inputs,"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+ },
+ {
+  "name": "S6: two steps take one identity",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "s.setdefault(\"step\", of.get(s.get(\"contract\")))",
+    "new": "s.setdefault(\"step\", plain(\"create_contact\") if \"contract\" in s else None)"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S6: web_contacts::DBWF_REGISTER_CONTACT gives two steps one identity, or names a step request"
+ },
+ {
+  "name": "S6: a route names no step of its workflow",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "after = {\"next\": named[n + 1]} if n + 1 < len(order) else end(ok)",
+    "new": "after = {\"next\": plain(\"notify_member\")}"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S6: web_contacts::DBWF_REGISTER_CONTACT routes created to notify_member, which is none of its steps"
+ },
+ {
+  "name": "CA-13: a domain artifact names an acceptor other than the domain's owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lib/ledger.py",
+    "old": "    return f\"{domain}_domain_owner\"\n",
+    "new": "    return f\"{domain}_owner\"\n"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check"
+ }
+]

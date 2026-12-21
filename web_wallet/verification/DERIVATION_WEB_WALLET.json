@@ -1,0 +1,1160 @@
+{
+ "baseline": "binding",
+ "blocked": [],
+ "cases": {
+  "against_a_planted_defect": 0,
+  "file": "RUN_CASES_WEB_WALLET.json",
+  "run_cases": 28,
+  "sha256": "9b985298739cc3a1c948b9df89f00085c696fcf8892e9d94fff33b014e6e3f73"
+ },
+ "component_checks": [],
+ "decisions": {
+  "file": "DOMAIN_DECISIONS_WEB_WALLET.md",
+  "sha256": "ac080aa2ba24a7d46577ab578988ee37a8e3a48b4bb6d4315d56c2c410dd5564"
+ },
+ "domain": "web_wallet",
+ "elements": [
+  {
+   "answers": [
+    {
+     "digest": "3cf406f49fefdedeb5428e1d4cda788f66cd1ad85142eb329fef5b20df69397f",
+     "question": "B-4"
+    }
+   ],
+   "file": "registry/domain-behavior/ACTOR/DBAC_PERSON.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBAC_PERSON",
+   "kind": "actor",
+   "sha256": "e02c16a8783cd8d9ecc141a208c0b10753b8694c7833dca7479090aa31417020"
+  },
+  {
+   "answers": [
+    {
+     "digest": "2bf72acc6728bf42747c8c65a2a5d6bde71629579ed20859cf5f7ba015b7b20d",
+     "question": "B-4"
+    }
+   ],
+   "file": "registry/domain-behavior/ACTOR/DBAC_WALLET_OPERATOR.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBAC_WALLET_OPERATOR",
+   "kind": "actor",
+   "sha256": "a6f6f2eabe803b8a7862197f1abf021f0dfa6dfbdbb71e0dce6508db765c8554"
+  },
+  {
+   "answers": [
+    {
+     "digest": "ad1272c258e9897a94ccb8b62de668f3c50a8c48547ef403ebdba15c1159c74a",
+     "question": "B-4"
+    }
+   ],
+   "file": "registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBAC_WEB_CONTACTS",
+   "kind": "actor",
+   "sha256": "3564fb8dc219ec238f2ed6b945f172cf997dcde9d9dce0eddcf13e20c6a215b8"
+  },
+  {
+   "answers": [
+    {
+     "digest": "6a113552202d3ca39b24f1ff36a5aa0db667b37b41ca21aa70089b8db181ab30",
+     "question": "O-1"
+    },
+    {
+     "digest": "e5022ccc4cf6b25884528f3e06dd99aae7fb95a4d172874c5554feb072dbce80",
+     "question": "O-2"
+    }
+   ],
+   "file": "registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_BTC_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBCC_CHECK_OPEN_BTC_WALLET",
+   "kind": "capability_contract",
+   "sha256": "10af4e428980f7f7e7da3057e2853b7fa11255d30a68ea57d10f9316e49bf186"
+  },
+  {
+   "answers": [
+    {
+     "digest": "1f13102521680d23705440fcfb40b20557de0347a07c728c2a9033a08d22fa93",
+     "question": "O-1"
+    },
+    {
+     "digest": "ae262b69f8c48b813d869a382639d515a87cc2426fe1dfcfff20e6e256a0e3e0",
+     "question": "O-2"
+    }
+   ],
+   "file": "registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_ETH_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBCC_CHECK_OPEN_ETH_WALLET",
+   "kind": "capability_contract",
+   "sha256": "e5f00267699e7212a17dbb4ca8c629e648d8e97900842601f28fad597fb39bd2"
+  },
+  {
+   "answers": [
+    {
+     "digest": "544bd12e1130eb98521b23def843141bf247a375d304231d0cf31dd50974fa7b",
+     "question": "O-1"
+    },
+    {
+     "digest": "c708dc4d345c44e0befad189ea50ad585e36bf1a437df4735652001a16e31f2c",
+     "question": "O-2"
+    }
+   ],
+   "file": "registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_USD_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBCC_CHECK_OPEN_USD_WALLET",
+   "kind": "capability_contract",
+   "sha256": "8ef09113c4c2f17d1012605bcb0a783f358829c73ec9dfe8b55216afcb24f512"
+  },
+  {
+   "answers": [
+    {
+     "digest": "768be55224374cd63bb8ac81a046d4e6a6968e9c07dea6b216ad3c8bdfeb50e9",
+     "question": "O-1"
+    },
+    {
+     "digest": "c4c6b64e2d68fc6fb377686c83f935799a22f21c64bfd575b80a21e2a51af497",
+     "question": "O-2"
+    }
+   ],
+   "file": "registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBCC_CHECK_OPEN_WALLET",
+   "kind": "capability_contract",
+   "sha256": "b9467edda78d62944045dc36f76400d6550479386d5df7801adb0e8cf6a80406"
+  },
+  {
+   "answers": [
+    {
+     "digest": "3ae328f35a325725654b090b9b7c60ea9b17b29b5006b457c13de5af72d170cd",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_BTC_WALLET_OPENED.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_BTC_WALLET_OPENED",
+   "kind": "domain_event",
+   "sha256": "bd68912e64ee4468c0b831a698f265562d64883d1fd2e053bb3e0c8474e9e92f"
+  },
+  {
+   "answers": [
+    {
+     "digest": "77f56e52149f43733f668c7cf8fa87abd36314179bef2474de9b2e5ccd91a58e",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_ETH_WALLET_OPENED.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_ETH_WALLET_OPENED",
+   "kind": "domain_event",
+   "sha256": "00ce9b4187c8a5b82f4e7ac94c6e433c3e60db978120192f63167f5cf7b2edf1"
+  },
+  {
+   "answers": [
+    {
+     "digest": "5a5c8aeef6ccb696f4f63e3d1517d3a298e7c0004876e60b8d183beb585b9789",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_MY_WALLETS_LISTED.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_MY_WALLETS_LISTED",
+   "kind": "domain_event",
+   "sha256": "97acc9adcc54f7ba532c06f062e471e6a5e65b9479f7f33c6a10f04ab0568bb2"
+  },
+  {
+   "answers": [
+    {
+     "digest": "60df464dc23a5b3ba5339e2ea204278cd570f529481c1a65728c94dbda0f2f1f",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_USD_WALLET_OPENED.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_USD_WALLET_OPENED",
+   "kind": "domain_event",
+   "sha256": "db60372cd9ff8fb13ee4b4bdf1eca7fc1a99a20525f71ff7579347871be63d53"
+  },
+  {
+   "answers": [
+    {
+     "digest": "2c8bab17dce57e53f7c3cebdf3482e70eab07ca2bb615249739904a0a25fb623",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_USER_ENROLLED.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_USER_ENROLLED",
+   "kind": "domain_event",
+   "sha256": "db3a463e9d98819198002733833774a6d75fb08e2471fc62bbfd514b552c1e85"
+  },
+  {
+   "answers": [
+    {
+     "digest": "c7c70005f66ec1c2eef63c21f629a0bbc4cf58d7f7b0dcef706d9e476b6a0ef3",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_USER_FORGOTTEN.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_USER_FORGOTTEN",
+   "kind": "domain_event",
+   "sha256": "9064ac429d330d50698c86060e7ddefaa2db244d97a9843e94ad10d5cacc70b0"
+  },
+  {
+   "answers": [
+    {
+     "digest": "6d715e6c51e63a4d43b362c290a54db2452fac9103934090feeef1d258e16f77",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_WALLETS_LISTED.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_WALLETS_LISTED",
+   "kind": "domain_event",
+   "sha256": "ae0b09025c6cda70bba94bad24869fe1d806683dbebc24c8e4269a6cf0116e4f"
+  },
+  {
+   "answers": [
+    {
+     "digest": "f2cef31e0ec71d1c6f470ffadd7782e04e5528f3cbf438b7c65bbb192147e1d5",
+     "question": "O-4"
+    }
+   ],
+   "file": "registry/domain-behavior/DOMAIN_EVENT/DBEV_WALLET_OPENED.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBEV_WALLET_OPENED",
+   "kind": "domain_event",
+   "sha256": "7455e1f51e253cdfab833f3fc6c08fc17f7c161a5d89fa693867495bde7e52ea"
+  },
+  {
+   "answers": [
+    {
+     "digest": "b8d054f50c846699b9ed0420b256aaad7cc2b3a472ce0db8ca8562b177039c55",
+     "question": "C-7"
+    }
+   ],
+   "file": "registry/domain-behavior/SERVICE_CONTRACT/DBSC_ENROLL.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBSC_ENROLL",
+   "kind": "service_contract",
+   "sha256": "27e36e383271b8ac38b181b4eda1bb213e2329fd63aa6939391588b15be3dc1a"
+  },
+  {
+   "answers": [
+    {
+     "digest": "0c211252cf117973be2eb0a321e3e6847bb5a4f2cf45066ca3231bc3a78b1692",
+     "question": "C-7"
+    }
+   ],
+   "file": "registry/domain-behavior/SERVICE_CONTRACT/DBSC_FORGET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBSC_FORGET",
+   "kind": "service_contract",
+   "sha256": "23a9f5f5f72c4c28e7c051c27b7c059a5643c81b29cced607048b7462d72a99c"
+  },
+  {
+   "answers": [
+    {
+     "digest": "c325b43c94ebd8baf898fc70b41ac006d71e1499cc1d93116e635822663099ff",
+     "question": "B-6"
+    },
+    {
+     "digest": "1a60db864573c58d34fb564e2bae7b526435d6f84c2e16ab9e3cc6192b5e6cf9",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_ENROLL_USER.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_ENROLL_USER",
+   "kind": "transport_egress",
+   "sha256": "806646191eed6a873d80277887c6cf8214b1fb31b97e0a15734a0dfa6c9d0c05"
+  },
+  {
+   "answers": [
+    {
+     "digest": "1a9064b74955a8e7b757ff170628e5730ee05a72f6c3c1ce81794719f5a1937b",
+     "question": "B-6"
+    },
+    {
+     "digest": "75cc3b3ec7b81ae6ba7b47149665479b5aa095983afabf3ac0f1d30f4b598b40",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_FORGET_USER.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_FORGET_USER",
+   "kind": "transport_egress",
+   "sha256": "f1647e5d93a067a4c2158a19c074d3cd5f44d0f7d3e245b2d15c6955b6ec791e"
+  },
+  {
+   "answers": [
+    {
+     "digest": "f3b58db31db7faa41e86fc9979c94aba6130cc8b0ddd3b2614d700a86e3b6f74",
+     "question": "B-6"
+    },
+    {
+     "digest": "0a97546c6334400592e35e3a025f3c9e43d26ddacd563552b951e4bfbf68962c",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_LIST_MY_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_LIST_MY_WALLETS",
+   "kind": "transport_egress",
+   "sha256": "2717af71611f2c2f7ac014880b453327f4c3a0cebe20f79f468f21636f570ab5"
+  },
+  {
+   "answers": [
+    {
+     "digest": "ed01d0412c9abdc24aeba609679b021ee207757b09ea466db566e0698db9542b",
+     "question": "B-6"
+    },
+    {
+     "digest": "b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_LIST_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_LIST_WALLETS",
+   "kind": "transport_egress",
+   "sha256": "48b6790f78f5849d9afaf711108c4b3a151c91e240a6123996a715530d5fd8e3"
+  },
+  {
+   "answers": [
+    {
+     "digest": "bd34d50f40e61e50f59c366343a5f2025bfe2cac00f2a654118da31504bb98ce",
+     "question": "B-6"
+    },
+    {
+     "digest": "6a113552202d3ca39b24f1ff36a5aa0db667b37b41ca21aa70089b8db181ab30",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_OPEN_BTC_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_OPEN_BTC_WALLET",
+   "kind": "transport_egress",
+   "sha256": "d34ae62c00d73b17ba8c4163be12056ae2b42f5edc43b0e6b8523f33f37158ad"
+  },
+  {
+   "answers": [
+    {
+     "digest": "d56c4317c6598733379ed84f5b22b45c2c5a44a90b0a3f2c483d20276911aa6e",
+     "question": "B-6"
+    },
+    {
+     "digest": "1f13102521680d23705440fcfb40b20557de0347a07c728c2a9033a08d22fa93",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_OPEN_ETH_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_OPEN_ETH_WALLET",
+   "kind": "transport_egress",
+   "sha256": "f43d85e1b16026bb7091310c6119b30179d8966efdd22941355c3b12da51e1f6"
+  },
+  {
+   "answers": [
+    {
+     "digest": "ff3e8422d89b6ecc2fe851132b6a8d3e0b3a7e1dac72f9f35e17e146ed4be0f8",
+     "question": "B-6"
+    },
+    {
+     "digest": "544bd12e1130eb98521b23def843141bf247a375d304231d0cf31dd50974fa7b",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_OPEN_USD_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_OPEN_USD_WALLET",
+   "kind": "transport_egress",
+   "sha256": "439b3a2948d68fd505c15dffce12695006bbc34b0952b504afbaf1fa8dd042c6"
+  },
+  {
+   "answers": [
+    {
+     "digest": "71cf80a666d6a0adfba942a238447c955a7583aed5a34765abc37b17ee8e60db",
+     "question": "B-6"
+    },
+    {
+     "digest": "768be55224374cd63bb8ac81a046d4e6a6968e9c07dea6b216ad3c8bdfeb50e9",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_EGRESS/DBTE_OPEN_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTE_OPEN_WALLET",
+   "kind": "transport_egress",
+   "sha256": "fa54bf5dd70ad9533ed66597a75036e66471a68f72238946159f07c05ab848da"
+  },
+  {
+   "answers": [
+    {
+     "digest": "db207781921a83430b3d99a2d2b8ec4b1474f5e4c331434f90b0420285e9c24f",
+     "question": "B-5"
+    },
+    {
+     "digest": "c325b43c94ebd8baf898fc70b41ac006d71e1499cc1d93116e635822663099ff",
+     "question": "B-6"
+    },
+    {
+     "digest": "1a60db864573c58d34fb564e2bae7b526435d6f84c2e16ab9e3cc6192b5e6cf9",
+     "question": "O-1"
+    },
+    {
+     "digest": "e52821e7837b8168d074f2c250817de8636a7af5ed09dc8a0e034ddb2f5d7e4b",
+     "question": "O-6"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_ENROLL_USER.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_ENROLL_USER",
+   "kind": "transport_ingress",
+   "sha256": "bb78811cc8a52b7993137ad581512a1e95a0fb759f348a8f9d21d883915d0430"
+  },
+  {
+   "answers": [
+    {
+     "digest": "22271b8430f213a651f78d6d6d2e2b787fa9273f303a274688ff68a3d9091e30",
+     "question": "B-5"
+    },
+    {
+     "digest": "1a9064b74955a8e7b757ff170628e5730ee05a72f6c3c1ce81794719f5a1937b",
+     "question": "B-6"
+    },
+    {
+     "digest": "75cc3b3ec7b81ae6ba7b47149665479b5aa095983afabf3ac0f1d30f4b598b40",
+     "question": "O-1"
+    },
+    {
+     "digest": "4a0f2d766b64c7fefdfc7d74fa932c1a1ccac1908ff6679cbd0d7494cae48651",
+     "question": "O-6"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_FORGET_USER.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_FORGET_USER",
+   "kind": "transport_ingress",
+   "sha256": "4b93adcd164f3dd44809b0ab5639012bf0ae3a9f0462b31d29430fe61a55a3f1"
+  },
+  {
+   "answers": [
+    {
+     "digest": "1a20b6266836783ed307a56708f82de43f4fcf1f14cdf7e48403013f64c52c52",
+     "question": "B-5"
+    },
+    {
+     "digest": "f3b58db31db7faa41e86fc9979c94aba6130cc8b0ddd3b2614d700a86e3b6f74",
+     "question": "B-6"
+    },
+    {
+     "digest": "0a97546c6334400592e35e3a025f3c9e43d26ddacd563552b951e4bfbf68962c",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_MY_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_LIST_MY_WALLETS",
+   "kind": "transport_ingress",
+   "sha256": "f2c2084147d347cee7e38d983881376a59dea46a85563917662dd980a43e25f4"
+  },
+  {
+   "answers": [
+    {
+     "digest": "8763d63c499f2442aa76f86a5b3f9d175fa8a734ef16c913a90fba0d81355b92",
+     "question": "B-5"
+    },
+    {
+     "digest": "ed01d0412c9abdc24aeba609679b021ee207757b09ea466db566e0698db9542b",
+     "question": "B-6"
+    },
+    {
+     "digest": "b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_LIST_WALLETS",
+   "kind": "transport_ingress",
+   "sha256": "c9bdfe6439d23f6d39429f86755c9492bf5b0e1bca733c5e972ca971f36c515b"
+  },
+  {
+   "answers": [
+    {
+     "digest": "cbebf195d20d6c8ab7672d9984e8d450b981aa0e84c3aa9b1e5b2b39b636859f",
+     "question": "B-5"
+    },
+    {
+     "digest": "bd34d50f40e61e50f59c366343a5f2025bfe2cac00f2a654118da31504bb98ce",
+     "question": "B-6"
+    },
+    {
+     "digest": "6a113552202d3ca39b24f1ff36a5aa0db667b37b41ca21aa70089b8db181ab30",
+     "question": "O-1"
+    },
+    {
+     "digest": "5edfb8a6172f84aa680f0dfca49bf513d0723cb0faec33a074e71f702c9e663c",
+     "question": "O-6"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_OPEN_BTC_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_OPEN_BTC_WALLET",
+   "kind": "transport_ingress",
+   "sha256": "ea65193766acb1bb57d677b7f2f0c46cb45104954baca7d2c18392f86c84a43a"
+  },
+  {
+   "answers": [
+    {
+     "digest": "df873f26ef068cfa77616dc4edc2cb390a81237ef068c3ed7356e3e81eeace69",
+     "question": "B-5"
+    },
+    {
+     "digest": "d56c4317c6598733379ed84f5b22b45c2c5a44a90b0a3f2c483d20276911aa6e",
+     "question": "B-6"
+    },
+    {
+     "digest": "1f13102521680d23705440fcfb40b20557de0347a07c728c2a9033a08d22fa93",
+     "question": "O-1"
+    },
+    {
+     "digest": "d1d07d5e3dc68d060f5662a129a4ce103b8400a956eb18a23bdcb8a1bf0d8304",
+     "question": "O-6"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_OPEN_ETH_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_OPEN_ETH_WALLET",
+   "kind": "transport_ingress",
+   "sha256": "a6c0aefcdefb9da41ede348721477347e72e6c74a62e7401263717807b832c0a"
+  },
+  {
+   "answers": [
+    {
+     "digest": "14c8ba54fa29402cf1a3344f1e4927709b1d7ddb3aa7ff1ab9c0538600dbc30e",
+     "question": "B-5"
+    },
+    {
+     "digest": "ff3e8422d89b6ecc2fe851132b6a8d3e0b3a7e1dac72f9f35e17e146ed4be0f8",
+     "question": "B-6"
+    },
+    {
+     "digest": "544bd12e1130eb98521b23def843141bf247a375d304231d0cf31dd50974fa7b",
+     "question": "O-1"
+    },
+    {
+     "digest": "4c7be8ced0b7eb1f5e3adf6fc1b1fc381c2f6a2a4bfe8df958ae8f96656baa76",
+     "question": "O-6"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_OPEN_USD_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_OPEN_USD_WALLET",
+   "kind": "transport_ingress",
+   "sha256": "51e671594b9811e291100caca37370fe3f97ed1b3259b9f55ed24b789473bd3c"
+  },
+  {
+   "answers": [
+    {
+     "digest": "6115bf6fd974baea1f164c0caa7f1bbe3c0fd34a1241e94a3456205b9535a027",
+     "question": "B-5"
+    },
+    {
+     "digest": "71cf80a666d6a0adfba942a238447c955a7583aed5a34765abc37b17ee8e60db",
+     "question": "B-6"
+    },
+    {
+     "digest": "768be55224374cd63bb8ac81a046d4e6a6968e9c07dea6b216ad3c8bdfeb50e9",
+     "question": "O-1"
+    }
+   ],
+   "file": "registry/domain-behavior/TRANSPORT_INGRESS/DBTI_OPEN_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBTI_OPEN_WALLET",
+   "kind": "transport_ingress",
+   "sha256": "3715d599946000d095a7f8b1ffd2425e4f432a0448d1a8d1c22a47fcd34bb2e0"
+  },
+  {
+   "answers": [
+    {
+     "digest": "1a60db864573c58d34fb564e2bae7b526435d6f84c2e16ab9e3cc6192b5e6cf9",
+     "question": "O-1"
+    },
+    {
+     "digest": "9a8dbef3e2eaa861223ac9261ae513fea194abbbaddc7f6534af9fc93d74e19c",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_ENROLL_USER.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_ENROLL_USER",
+   "kind": "workflow",
+   "sha256": "ffa4efaf677a254cd1b34a6317d41d9df1414e4bf33fc0a41fed96f6adccf0b4"
+  },
+  {
+   "answers": [
+    {
+     "digest": "75cc3b3ec7b81ae6ba7b47149665479b5aa095983afabf3ac0f1d30f4b598b40",
+     "question": "O-1"
+    },
+    {
+     "digest": "9a8dbef3e2eaa861223ac9261ae513fea194abbbaddc7f6534af9fc93d74e19c",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_FORGET_USER.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_FORGET_USER",
+   "kind": "workflow",
+   "sha256": "4674c09c170b1177db5cacce8e61767f7ee5eb75bc2c43542bb0e98fe0525a20"
+  },
+  {
+   "answers": [
+    {
+     "digest": "0a97546c6334400592e35e3a025f3c9e43d26ddacd563552b951e4bfbf68962c",
+     "question": "O-1"
+    },
+    {
+     "digest": "de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_LIST_MY_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "kind": "workflow",
+   "sha256": "6f012b9066d43110116a8956427fc879f0037979c43755d16edafdccc7b57e94"
+  },
+  {
+   "answers": [
+    {
+     "digest": "b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1",
+     "question": "O-1"
+    },
+    {
+     "digest": "de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_LIST_WALLETS.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_LIST_WALLETS",
+   "kind": "workflow",
+   "sha256": "a5c88db77b76eeccda3ee798f2e6f27bbaf48d25cec2cdaada45cb80259ef73a"
+  },
+  {
+   "answers": [
+    {
+     "digest": "6a113552202d3ca39b24f1ff36a5aa0db667b37b41ca21aa70089b8db181ab30",
+     "question": "O-1"
+    },
+    {
+     "digest": "de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_OPEN_BTC_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_OPEN_BTC_WALLET",
+   "kind": "workflow",
+   "sha256": "97adb28ab29a1aaf4f8df4193e72ede5d17b234958ac2e51f6380502da91cfac"
+  },
+  {
+   "answers": [
+    {
+     "digest": "1f13102521680d23705440fcfb40b20557de0347a07c728c2a9033a08d22fa93",
+     "question": "O-1"
+    },
+    {
+     "digest": "de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_OPEN_ETH_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_OPEN_ETH_WALLET",
+   "kind": "workflow",
+   "sha256": "9ceb41c59532081660705e55d7ae7408358f1330fd7021b0eb940d8a2f058ebb"
+  },
+  {
+   "answers": [
+    {
+     "digest": "544bd12e1130eb98521b23def843141bf247a375d304231d0cf31dd50974fa7b",
+     "question": "O-1"
+    },
+    {
+     "digest": "de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_OPEN_USD_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_OPEN_USD_WALLET",
+   "kind": "workflow",
+   "sha256": "e3b2b97394811d513753d08536e53a78f26f5a48e34a659178c7108a57ba64d5"
+  },
+  {
+   "answers": [
+    {
+     "digest": "768be55224374cd63bb8ac81a046d4e6a6968e9c07dea6b216ad3c8bdfeb50e9",
+     "question": "O-1"
+    },
+    {
+     "digest": "de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-behavior/WORKFLOW/DBWF_OPEN_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DBWF_OPEN_WALLET",
+   "kind": "workflow",
+   "sha256": "362081fd11ffde624774501fb7aa1225abfb96cc4055decc472b21bf1bb72490"
+  },
+  {
+   "answers": [
+    {
+     "digest": "bb62682aa3f7d16e2f5e7b2b1f5f4f39d085fc996efd9c2b175ad53323057225",
+     "question": "B-2"
+    }
+   ],
+   "file": "registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml",
+   "governed_by": [
+    "platform::PPNP_LOCAL_UNSIGNED"
+   ],
+   "identity": "web_wallet::DPAU_WEB_WALLET",
+   "kind": "domain_authority",
+   "sha256": "98fc661d39c275c2e45ef7e1fe9a840c7b512e39020e70a91d2d6f58787261cb"
+  },
+  {
+   "answers": [
+    {
+     "digest": "c4c6b64e2d68fc6fb377686c83f935799a22f21c64bfd575b80a21e2a51af497",
+     "question": "O-2"
+    },
+    {
+     "digest": "ae262b69f8c48b813d869a382639d515a87cc2426fe1dfcfff20e6e256a0e3e0",
+     "question": "O-2"
+    },
+    {
+     "digest": "e5022ccc4cf6b25884528f3e06dd99aae7fb95a4d172874c5554feb072dbce80",
+     "question": "O-2"
+    },
+    {
+     "digest": "c708dc4d345c44e0befad189ea50ad585e36bf1a437df4735652001a16e31f2c",
+     "question": "O-2"
+    },
+    {
+     "digest": "e52821e7837b8168d074f2c250817de8636a7af5ed09dc8a0e034ddb2f5d7e4b",
+     "question": "O-6"
+    },
+    {
+     "digest": "4a0f2d766b64c7fefdfc7d74fa932c1a1ccac1908ff6679cbd0d7494cae48651",
+     "question": "O-6"
+    },
+    {
+     "digest": "d1d07d5e3dc68d060f5662a129a4ce103b8400a956eb18a23bdcb8a1bf0d8304",
+     "question": "O-6"
+    },
+    {
+     "digest": "5edfb8a6172f84aa680f0dfca49bf513d0723cb0faec33a074e71f702c9e663c",
+     "question": "O-6"
+    },
+    {
+     "digest": "4c7be8ced0b7eb1f5e3adf6fc1b1fc381c2f6a2a4bfe8df958ae8f96656baa76",
+     "question": "O-6"
+    },
+    {
+     "digest": "b8d054f50c846699b9ed0420b256aaad7cc2b3a472ce0db8ca8562b177039c55",
+     "question": "C-7"
+    },
+    {
+     "digest": "0c211252cf117973be2eb0a321e3e6847bb5a4f2cf45066ca3231bc3a78b1692",
+     "question": "C-7"
+    }
+   ],
+   "file": "registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DPCN_WEB_WALLET",
+   "kind": "domain_constitution",
+   "sha256": "b5d08c54d373a7e3c8631a46fd6120673e9c23f1f488aae75ab7deb880a0afc0"
+  },
+  {
+   "answers": [
+    {
+     "digest": "784755e69bf0333d7917c638fce57d7130f35482162727304e9b5c2a4c711c64",
+     "question": "P-1"
+    },
+    {
+     "digest": "688aeba56bcf7db7f65538882a70441a631ec1331a024c75171744f8fe7e81f1",
+     "question": "P-2"
+    },
+    {
+     "digest": "18f4239b09843954106d4e2aeb7a0390d3850e26f9bb49e48bfcdd865009e41b",
+     "question": "B-1"
+    },
+    {
+     "digest": "bb62682aa3f7d16e2f5e7b2b1f5f4f39d085fc996efd9c2b175ad53323057225",
+     "question": "B-2"
+    },
+    {
+     "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "question": "B-3"
+    },
+    {
+     "digest": "e95a83141083e414a7ba4dd744687a614caf10c64ae6f591634a4c078290a78f",
+     "question": "B-8"
+    },
+    {
+     "digest": "6812c7b779543ca1333a8b1d64b5891926a7e14dd27c90ff638d6b5c6fe87815",
+     "question": "C-5"
+    }
+   ],
+   "file": "registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml",
+   "governed_by": [
+    "platform::PPNP_LOCAL_UNSIGNED"
+   ],
+   "identity": "web_wallet::DPNP_WEB_WALLET",
+   "kind": "domain_profile",
+   "sha256": "541bbfdc4476f496614da8f3bed099a0807f1717c9b9dde2093d82fbf0ea2404"
+  },
+  {
+   "answers": [
+    {
+     "digest": "f26f4c63ff4116845cf9656ac2d9bda50d60d789f1a38f11e3aac1f296b67119",
+     "question": "C-1"
+    }
+   ],
+   "file": "registry/domain-policy/OBJECT_TYPE/DPOT_USER.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DPOT_USER",
+   "kind": "object_type",
+   "sha256": "57b0c9b29e567ba37f0aaf8076169e8ab5e99069bd56d8f1eec52d2ec7d37b13"
+  },
+  {
+   "answers": [
+    {
+     "digest": "efa4c2d8df3d8835b3a6ef49f19f8b41603ec2af297e1cbb090bd314b487e8d8",
+     "question": "C-1"
+    }
+   ],
+   "file": "registry/domain-policy/OBJECT_TYPE/DPOT_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DPOT_WALLET",
+   "kind": "object_type",
+   "sha256": "d706853662c4f03677d610bac5b301e1364ebfa8e918cd7c4662a0b53c47d873"
+  },
+  {
+   "answers": [
+    {
+     "digest": "9a8dbef3e2eaa861223ac9261ae513fea194abbbaddc7f6534af9fc93d74e19c",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DPSD_IDENTITY",
+   "kind": "subdomain",
+   "sha256": "f28f75520a84a6944010037859aa9169e05e038f2c7fb87a62e8bcee0274e206"
+  },
+  {
+   "answers": [
+    {
+     "digest": "de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a",
+     "question": "B-7"
+    }
+   ],
+   "file": "registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml",
+   "governed_by": [
+    "web_wallet::DPNP_WEB_WALLET"
+   ],
+   "identity": "web_wallet::DPSD_WALLET",
+   "kind": "subdomain",
+   "sha256": "4e2a478525ba0ce5cb782324a11c44d0bcd267987a3d7c391f10ce911cef03db"
+  }
+ ],
+ "generators": [
+  {
+   "sha256": "bcec3d9ea25808a4b0eada9520c509db915ca9f3e23c5f5721205ccbf44d1aa5",
+   "tool": "tools/lanes/ledger_to_models.py"
+  },
+  {
+   "sha256": "3da60714e0c48f73bcd10f0b6d1ed963b57be5e07f301c3c5732bcbcd71bb8ac",
+   "tool": "tools/lanes/ledger_to_policy.py"
+  },
+  {
+   "sha256": "b78e5eeec72537184c0655afa3e7d5ae6ad16d0a6841396a3a749e0eea791828",
+   "tool": "tools/lanes/ledger_to_behavior.py"
+  },
+  {
+   "sha256": "17198c6c814e4b5d688c2c2d5e2ed4d49c357a7549f2103c8b5eb8031f0f61ca",
+   "tool": "tools/lanes/ledger_to_run_cases.py"
+  }
+ ],
+ "inspector_reads": [
+  {
+   "answer_sha256": "6bc6d5d4812be6210f5eb79d2602af2759efc108fea8112bb9afea31d55d3de3",
+   "inputs": {
+    "identity": "platform::PPKV"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "250256fca200ca12ece6f2058c5656c8aa5a4736ba8b0ae72403c25d5afde51d",
+   "inputs": {
+    "identity": "platform::PPCN_MACHINE_BLOCK"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "3505141e8db1bbd6af319aae9708e22a518f0257235269c0600771219389c016",
+   "inputs": {
+    "identity": "platform::PPKC_SUBDOMAIN"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "3b74efa44188f1699fa080122d090e2d89768b990168660b6bc4d6cd54464709",
+   "inputs": {
+    "identity": "platform::PPKC_OBJECT_TYPE"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "5d90e494598d681f486dddce71ad16c673a894303821e489ffa0be15493b8131",
+   "inputs": {},
+   "read": "platform::PBRO_SNAPSHOT_SELF"
+  },
+  {
+   "answer_sha256": "a698a4f85ac65733a4a34a6462cf76a947f64a18fdab5c1619b077b450db3218",
+   "inputs": {
+    "identity": "platform::PPKC_DOMAIN_PROFILE"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "edc12af5ea555ebd97d260bfdcba84ca16234564ae4ab5618f07041eef21ac5e",
+   "inputs": {
+    "identity": "platform::PPKC_DOMAIN_AUTHORITY"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "c9b49b2ef8cf8c52d07e93a6bbf87b83966ca3412831cdbc4fb76ab7e3a142e1",
+   "inputs": {
+    "identity": "platform::PPKC_DOMAIN_CONSTITUTION"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "0b73d0ab2e49738c3fb2dd2d80a21f940d5e31a7580d60c6991ac22bc1e79e51",
+   "inputs": {
+    "kind": "interaction_binding"
+   },
+   "read": "platform::PBRO_ARTIFACTS_BY_KIND"
+  },
+  {
+   "answer_sha256": "24806730bd46afd19cffd0a0f230c63766d69cdf51d0e8d1972fbb6268d28e25",
+   "inputs": {
+    "identity": "platform::PBBD_LOCAL_UNSIGNED"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "ec1880925128c46009f7dcac2341d5e7cee3f9c4321eee23e2e7c7da408c1d24",
+   "inputs": {
+    "kind": "platform_capability_side_effect"
+   },
+   "read": "platform::PBRO_ARTIFACTS_BY_KIND"
+  },
+  {
+   "answer_sha256": "b87d0394910b0aad2e87e67416f9916dfb23fab6243069e8bedc71c49bda46ff",
+   "inputs": {
+    "identity": "platform::PBCS_KEYED_HASH"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "ff61d9796a8f9fbdf35a2506abb6583d64f4e82164764b56b45471863cea2203",
+   "inputs": {
+    "identity": "platform::PPKC_ACTOR"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "fd9f9d4bbcfae7a01bcbbb3c66ab286827f43935738c9d48d7ff557962b8e317",
+   "inputs": {
+    "identity": "platform::PPKC_TRANSPORT_INGRESS"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "89a91f3dddbd67665e3390321b301db75a72dd0b5ecda3c39c421a3140b53925",
+   "inputs": {
+    "identity": "platform::PPKC_WORKFLOW"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "068879f3420cdd893cf2daf5cff75b3e31ce5b85c751a76a34b48119aacefe55",
+   "inputs": {
+    "identity": "platform::PPKC_TRANSPORT_EGRESS"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "82dca5c5a8b07095f00f3d3099f7e7ad95026fa91589a7fa9c086ec8b1ada776",
+   "inputs": {
+    "identity": "platform::PPKC_CAPABILITY_CONTRACT"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "4caf2a2b637ca2ae170c9f14703e3526def5579a928d832b2a9da42e80997432",
+   "inputs": {
+    "identity": "platform::PPKC_SERVICE_CONTRACT"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
+   "answer_sha256": "5f536896326be6be800301d4248bfb61a64b5226e32a71afa9245d5f5a989c01",
+   "inputs": {
+    "identity": "platform::PPKC_DOMAIN_EVENT"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  }
+ ],
+ "ledger": {
+  "file": "CR_3_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
+  "identity": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
+  "sha256": "e9bb693120518f7e668c5a4a2c4e0024df0e8bebb78de69b3dd01192375cdf42"
+ },
+ "measures": {
+  "declaration": {
+   "answered": 30,
+   "full": true,
+   "of": 30,
+   "open": [],
+   "unanswered": []
+  },
+  "derivation": {
+   "blocked": [],
+   "full": true,
+   "match_regeneration": 48,
+   "of": 48
+  },
+  "verification": {
+   "bound": 0,
+   "cases": 28,
+   "cases_at_component": 0,
+   "cases_pass": 28,
+   "components_pass": 0,
+   "full": true,
+   "of": 0
+  }
+ },
+ "record": "derivation",
+ "run_cases": [
+  {
+   "cases_held": 28,
+   "counts": true,
+   "record": "3840962447fe16f8b276eb8a41f1d427db1cd49831236e14465260caad3dac8b",
+   "snapshot": "5ff669aa8bc4ef66589e79cbc4faedc87175d8317448c24cac2cd131aae4531d",
+   "why": ""
+  }
+ ],
+ "template": {
+  "file": "DOMAIN_LEDGER_TEMPLATE.md",
+  "sha256": "09bf2c27611aa7e15f641c0ff3e2ef3405b524cac30c53a18aa6936bcf51bf9a"
+ }
+}

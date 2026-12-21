@@ -1,0 +1,139 @@
+{
+  "domain": "web_contacts",
+  "about": "The six people of the cast register: three ask for a web wallet, three do not. Bachi Peachy tries to register a second time and is told the address is taken. Bachi Peachy views their own contact and is refused Gomer's. The contacts administrator lists every contact. Liam changes his current email, and a member domain verifies him by the new address. Isha forgets herself, and the administrator lists the five who remain.",
+  "steps": [
+    {
+      "caller": "fakepeachy@gmail.com",
+      "operation": "contacts.register",
+      "request": {
+        "current_email": "fakepeachy@gmail.com",
+        "first_name": "Bachi",
+        "last_name": "Peachy",
+        "web_wallet": true
+      },
+      "expect": "contact_registered",
+      "as": "peachy"
+    },
+    {
+      "caller": "bachipeachy@gmail.com",
+      "operation": "contacts.register",
+      "request": {
+        "current_email": "bachipeachy@gmail.com",
+        "first_name": "Bhash",
+        "last_name": "Ganti",
+        "web_wallet": true
+      },
+      "expect": "contact_registered",
+      "as": "bhash"
+    },
+    {
+      "caller": "centristuprising@gmail.com",
+      "operation": "contacts.register",
+      "request": {
+        "current_email": "centristuprising@gmail.com",
+        "first_name": "Bachi",
+        "web_wallet": true
+      },
+      "expect": "contact_registered",
+      "as": "bachi"
+    },
+    {
+      "caller": "gomer.adams@omnibachi.org",
+      "operation": "contacts.register",
+      "request": {
+        "current_email": "gomer.adams@omnibachi.org",
+        "first_name": "Gomer",
+        "last_name": "Adams",
+        "web_wallet": false
+      },
+      "expect": "contact_registered",
+      "as": "gomer"
+    },
+    {
+      "caller": "isha.adams@omnibachi.org",
+      "operation": "contacts.register",
+      "request": {
+        "current_email": "isha.adams@omnibachi.org",
+        "first_name": "Isha",
+        "last_name": "Adams",
+        "web_wallet": false
+      },
+      "expect": "contact_registered",
+      "as": "isha"
+    },
+    {
+      "caller": "liam.adams@omnibachi.org",
+      "operation": "contacts.register",
+      "request": {
+        "current_email": "liam.adams@omnibachi.org",
+        "first_name": "Liam",
+        "last_name": "Adams",
+        "web_wallet": false
+      },
+      "expect": "contact_registered",
+      "as": "liam"
+    },
+    {
+      "caller": "fakepeachy@gmail.com",
+      "operation": "contacts.register",
+      "request": {
+        "current_email": " FakePeachy@Gmail.com ",
+        "first_name": "Bachi"
+      },
+      "expect": "refused_email_already_registered"
+    },
+    {
+      "caller": "fakepeachy@gmail.com",
+      "operation": "contacts.view",
+      "request": {
+        "contact": "@peachy"
+      },
+      "expect": "contact_viewed"
+    },
+    {
+      "caller": "fakepeachy@gmail.com",
+      "operation": "contacts.view",
+      "request": {
+        "contact": "@gomer"
+      },
+      "expect": "refused"
+    },
+    {
+      "caller": "contacts administrator",
+      "operation": "contacts.list",
+      "request": {},
+      "expect": "contacts_listed"
+    },
+    {
+      "caller": "liam.adams@omnibachi.org",
+      "operation": "contacts.change_email",
+      "request": {
+        "contact": "@liam",
+        "current_email": "liam@omnibachi.org"
+      },
+      "expect": "contact_email_changed"
+    },
+    {
+      "caller": "member domain",
+      "operation": "contacts.verify",
+      "request": {
+        "current_email": "liam@omnibachi.org"
+      },
+      "expect": "person_verified"
+    },
+    {
+      "caller": "isha.adams@omnibachi.org",
+      "operation": "contacts.forget",
+      "request": {
+        "contact": "@isha"
+      },
+      "expect": "contact_forgotten"
+    },
+    {
+      "caller": "contacts administrator",
+      "operation": "contacts.list",
+      "request": {},
+      "expect": "contacts_listed"
+    }
+  ]
+}

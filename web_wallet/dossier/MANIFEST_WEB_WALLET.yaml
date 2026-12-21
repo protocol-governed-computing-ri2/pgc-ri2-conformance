@@ -1,0 +1,31 @@
+system: web_wallet
+decisions: DOMAIN_DECISIONS_WEB_WALLET.md
+also: []
+changes:
+  - cr: 0
+    request: change_requests/cr_0/CR_0_REQUEST_WEB_WALLET.md
+    ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md
+    approval:
+      by: the web_wallet domain owner
+      package: 265e869685c6eb7c266e611b01ed37a4a6d091e3c6fa4d497e39afb4059e5f67
+  - cr: 1
+    request: change_requests/cr_1/CR_1_REQUEST_WEB_WALLET.md
+    diff: CR_1_DIFF_WEB_WALLET.md
+    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_WALLET.md
+    approval:
+      by: the web_wallet domain owner
+      package: 8a6cc68fe61a0ee9bc705c726a079483fc68b56e8fba1ba8aac354463289744e
+  - cr: 2
+    request: change_requests/cr_2/CR_2_REQUEST_WEB_WALLET.md
+    diff: CR_2_DIFF_WEB_WALLET.md
+    ledger: CR_2_FULL_DOMAIN_LEDGER_WEB_WALLET.md
+    approval:
+      by: the web_wallet domain owner
+      package: 53af4da09cf7452d9d8f7478351f58fe7ac0ffdbe6820eb17d0f4ee08a3ad415
+  - cr: 3
+    request: change_requests/cr_3/CR_3_REQUEST_WEB_WALLET.md
+    diff: CR_3_DIFF_WEB_WALLET.md
+    ledger: CR_3_FULL_DOMAIN_LEDGER_WEB_WALLET.md
+    approval:
+      by: the web_wallet domain owner
+      package: e205c115067f4081ec4288e837827238e84b20e9911cb2f9f6429d26441adeb2
