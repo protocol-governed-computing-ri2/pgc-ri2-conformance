@@ -22,6 +22,7 @@ STORE=${STORE:-$W/snapshots}
 EVIDENCE=${EVIDENCE:-$W/evidence}
 DATA=${DATA:-$W/data/drive}
 SECRETS=${SECRETS:-$W/data/platform/secrets}
+GUIDE=$W/pgc-ri2-conformance/testdrive.txt
 PORT=7879
 FM=$STORE/federations/conformance/releases/6/manifest
 RELEASES=(
@@ -48,8 +49,19 @@ for m in web_contacts web_mail_client web_wallet web_shop; do
   [ -f "$DATA/platform/secrets/$m.secret" ] || cp "$SECRETS/$m.secret" "$DATA/platform/secrets/"
 done
 
+# Resume an already activated drive without approving a migration on the operator's behalf.
+for r in "${RELEASES[@]}"; do
+  status=$("$X/ready" "$r" --data "$DATA") || exit 1
+  if ! grep -qx 'ready: nothing to activate' <<< "$status"; then
+    "$X/activate" "$r" --data "$DATA" >> "$DATA/activate.log" 2>&1 || {
+      printf '%s\n' "$status" "testdrive.sh: activation refused $r; see $DATA/activate.log" >&2
+      exit 1
+    }
+  fi
+done
+
 PIDS=()
-stop() { kill "${PIDS[@]}" 2>/dev/null; wait 2>/dev/null; echo; echo "stopped; the stores stay in $DATA"; exit 0; }
+stop() { kill "${PIDS[@]}" 2>/dev/null; wait 2>/dev/null; echo; echo "stopped; the stores stay in $DATA"; exit "${1:-0}"; }
 trap stop INT TERM
 
 MAILBOX_SECRETS=$DATA/web_mail_client/mailbox.secrets
@@ -57,26 +69,28 @@ rm -f "$MAILBOX_SECRETS"
 "$X/stand-in" "$DATA/mailbox.json" --secrets "$MAILBOX_SECRETS" > "$DATA/stand-in.log" 2>&1 &
 PIDS+=($!)
 for _ in $(seq 1 50); do [ -s "$MAILBOX_SECRETS" ] && break; sleep 0.1; done
-for r in "${RELEASES[@]}"; do
-  "$X/activate" "$r" --data "$DATA" >> "$DATA/activate.log" 2>&1 || { echo "testdrive.sh: activation refused $r; see $DATA/activate.log"; stop; }
-done
-"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" > "$DATA/serve.log" 2>&1 &
+[ -s "$MAILBOX_SECRETS" ] || { echo "testdrive.sh: mail failed to start; see $DATA/stand-in.log" >&2; stop 1; }
+"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" --guide "$GUIDE" > "$DATA/serve.log" 2>&1 &
 PIDS+=($!)
-for _ in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$PORT/" && break; sleep 0.1; done
+server=$!
+started=no
+for _ in $(seq 1 50); do
+  kill -0 "$server" 2>/dev/null || break
+  if grep -q "^at http://" "$DATA/serve.log" && curl -fs -o /dev/null "http://127.0.0.1:$PORT/"; then started=yes; break; fi
+  sleep 0.1
+done
+if [ "$started" != yes ]; then
+  echo "testdrive.sh: server failed to start; see $DATA/serve.log" >&2
+  stop 1
+fi
 
 cat <<EOF
 
 The conformance federation is up at http://127.0.0.1:$PORT/. Sign in by name:
-a person by email address, "contacts administrator", "wallet operator", "shopkeeper" or "warehouse".
+a person by email address, "contacts administrator", "mailbox owner", "wallet operator", "shopkeeper" or "warehouse".
 
-A drive:
-  1. As a person, register in web_contacts with web wallet Yes. The notice completes it in seconds.
-  2. As the contacts administrator, accept KYC for the contact (contact id 1 for the first person).
-  3. As the same person, open web_wallet and choose My wallets: three wallets, ETH, BTC and USD.
-  4. As another person, My wallets refuses you. As the wallet operator, List shows every wallet.
-  5. As the shopkeeper, open web_shop: add an item, then a unit of it (item id 1 for the first item).
-  6. As the person with the wallets, open web_shop: join the shop, order unit 1, and pay for order 1.
-  7. As the warehouse, pick order 1. The shop ships it, and My orders shows the person it shipped.
+Open Guide on any page to follow these steps.
+$(awk '{print NR ". " $0}' "$GUIDE")
 
 The server's log, $DATA/serve.log, names every delivery. Ctrl-C stops everything.
 EOF

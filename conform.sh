@@ -572,20 +572,34 @@ web_probe() {
   for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
   curl -s "$U/" | grep -q 'href="/domain?ns=web_contacts">Web contacts<' && n=$((n + 1)) && echo "the splash page lists each domain the server serves"
   curl -s "$U/$C" | grep -q "Sign in" && n=$((n + 1)) && echo "a stranger is asked to sign in"
+  curl -s -D - -o /dev/null "$U/signin" --data-urlencode "name=centristuprising@gmail.com" --data-urlencode "next=/$C" |
+    grep -q "^Location: /$C" && n=$((n + 1)) && echo "sign-in returns to the selected domain"
   curl -s -H "$P" "$U/$C" | grep -q ">Register<" && n=$((n + 1)) && echo "a person's page offers Register"
   curl -s -H "$P" "$U/$C" | grep -q ">List<" || { n=$((n + 1)); echo "a person's page offers no List"; }
   curl -s -H "$P" "$U/op?name=contacts.register" | grep -q '<select name="in.web_wallet"><option value="false" selected>No' && n=$((n + 1)) && echo "the web wallet entry is a Yes/No choice set to No"
   # a person who wants a wallet has a Gmail mailbox, which can receive the notices (the cast's rule)
+  local result=$d/result.html
   curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
-    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true \
-    | grep -q "Thank you for registering. We will send another email after a wallet is set up." && n=$((n + 1)) && echo "the form registers Bachi, with the wallet message"
+    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true > "$result"
+  grep -q "Thank you for registering. We will send another email after a wallet is set up." "$result" && n=$((n + 1)) && echo "the form registers Bachi, with the wallet message"
+  grep -q 'Execution record' "$result" && ! grep -q 'name="in.first_name"' "$result" &&
+    n=$((n + 1)) && echo "success shows the receipt without repeating the registration form"
+  curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
+    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true > "$result"
+  grep -q 'value="Bachi"' "$result" && grep -q 'value="true" selected' "$result" &&
+    n=$((n + 1)) && echo "a duplicate registration keeps the entries for correction"
   curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" | grep -q "centristuprising@gmail.com" && n=$((n + 1)) && echo "the administrator's view holds Bachi"
   curl -s -H "$A" "$U/$C" | grep -q ">Register<" || { n=$((n + 1)); echo "the administrator's page offers no Register"; }
   curl -s -H "$P" "$U/view?domain=web_contacts&file=contacts" | grep -q "may not read this view" && n=$((n + 1)) && echo "a person may not read the view"
+  curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" --data-urlencode q=absent > "$result"
+  grep -q '0 of 1' "$result" && ! grep -q 'centristuprising@gmail.com' "$result" &&
+    n=$((n + 1)) && echo "search counts the records and omits unmatched rows"
+  curl -s -H "$P" "$U/view?domain=web_contacts&file=contacts" --data-urlencode q=Bachi |
+    grep -q "may not read this view" && n=$((n + 1)) && echo "search requires the same standing as the view"
   kill $pid
-  echo "web: $n of 10"
+  echo "web: $n of 15"
 }
-check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 10 of 10$" web_probe
+check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 15 of 15$" web_probe
 
 }
 
