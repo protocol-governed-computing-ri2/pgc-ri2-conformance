@@ -12,7 +12,9 @@ planted defect must be refused.
 | `cast/` | `CAST.json`: the six people that every case and scenario draws on | People |
 | `web_contacts/` | The contacts domain: the single source of people for every other member | Its owner, through a worker |
 | `web_mail_client/` | The mail client domain: reads the inbox and sends the notice | Its owner, through a worker |
-| `conformance/` | The federation of the two domains: its dossier (manifest, ledger and decisions), the scenario `SCENARIO_CONFORMANCE.json`, the 12 recovery and privacy cases `CASES_CONFORMANCE.json` and the planted defects `FEDERATION_DEFECTS.json` | The federation steward, through a worker |
+| `web_wallet/` | Enrollment and wallets | Its owner, through a worker |
+| `web_shop/` | Inventory and orders for wallet holders | Its owner, through a worker |
+| `conformance/` | The four-member federation, its dossier, scenarios, cases and planted defects | The federation steward, through a worker |
 
 Each domain folder has the five folders that every RI-2 domain has:
 
@@ -29,7 +31,7 @@ Each domain folder has the five folders that every RI-2 domain has:
 From the workspace root:
 
 ```sh
-bash pgc-ri2-conformance/conform.sh           # build into a scratch folder; the workspace stays as it is
+bash pgc-ri2-conformance/conform.sh           # use scratch snapshots, evidence and data
 bash pgc-ri2-conformance/conform.sh --clean   # build snapshots/, evidence/ and data/ fresh in the workspace
 ```
 
@@ -37,19 +39,34 @@ The suite also drives the web interface as people do: a person signs in, registe
 form, and only the administrator reads the contacts database. To use the system yourself, see the
 runbook, section 4.
 
-The script runs the machines, the readers, the platforms, each domain, the web interface, the release
-test and the measures. Its section "the conformance federation" then checks the federation ledger,
-seals the manifest under two authorities, plants eight federation defects, checks that `run`
-refuses a release the manifest does not pin, and replays the federation scenario against a
-stand-in mail server. Bachi registers, web_mail_client sends the notice after asking web_contacts
-for the address, and the reply completes the registration. The section then runs
-`CASES_CONFORMANCE.json`: each case gets a store of its own and states what it expects, and the check
-"the pair's recovery and privacy cases hold, and each open case says why (SF-01 to SF-18)" passes
-when every case holds or names its reason for staying open.
+The suite builds the machines, platforms, domain releases and federation
+manifests. It runs recovery, privacy and enrollment cases on one platform and
+selected cases over the HTTP link. It tests release changes on a copy of Contacts.
 
-The script prints one line per check, the four measures, and a summary. It exits 1 when any check
-fails. Every regenerated file must equal its committed bytes, so after a change to a ledger or a
-tool the first run names the files that differ. Commit them, and the next run passes.
+## Read the results
+
+- The final count covers shell checks. A failure sets exit code 1. A case
+  with a declared `open` reason still runs. If it falls short, the runner
+  reports the blocker and the enclosing check earns no pass. If it meets
+  its expectation, it passes. A setup error blocks the affected case
+  and fails the enclosing check even when the case has an open reason.
+- Behavior counts cover reported runtime, state and federation executions.
+  Executed equals passed plus failed. Rebuilds and transports count separately.
+  The state runner lists cases assigned to another check separately.
+- The two defect suites include positive controls. The Contacts build has
+  14 defects and one control. The federation has seven defects and one
+  control. The measures require results from both fixtures. Missing results,
+  unexpected admissions and failed controls fail the check.
+- Only an explicit `law` on an observed expected refusal earns coverage.
+  The federation tests check missing releases (F1), predecessor order (F5)
+  and domain acceptance (F6). F7 and F8 check service permissions outside
+  the current catalog. Workflow S-numbers belong to a different rule set.
+- Mutation counts describe the run-case model's predictions. The suite
+  runs no runtime mutants yet.
+
+The scratch folder holds `checks.log` and each check's output in `out/`.
+A clean run checks regenerated files against Git. A run that starts with
+uncommitted changes lists changed files for review.
 
 ## Check a change request
 

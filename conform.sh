@@ -39,7 +39,7 @@
 # changes, after a change to a CR, a ledger or a tool, cannot prove it, since the build regenerates
 # from those changes. That run passes the check, and ends by naming the files to commit with them.
 #
-# The script reports the four measures: law coverage, defect detection, mutation detection and
+# The script reports case executions, blocked cases and four measures: law coverage, defect detection, mutation detection and
 # unplanned escapes. A check passes when its command exits 0 and prints the line the check expects. A
 # failed check prints its command, what it wanted and its whole output, and the run goes on. By
 # default the script prints one line for each section and the final count. The scratch folder keeps
@@ -74,6 +74,7 @@ STARTED_DIRTY=$(for r in "${REPOS[@]}"; do git -C "$W/$r" status --porcelain 2>/
 LOG=$TMP/checks.log
 PASS=0
 FAIL=0
+BLOCKED=0
 FAILED=()
 START=$SECONDS
 LAST=$SECONDS
@@ -90,6 +91,15 @@ check() {
   NCHK=$((NCHK + 1))
   printf '%s\n' "$out" > "$TMP/out/$STREAM-$NCHK.txt"
   if [ $code -eq 0 ] && printf '%s\n' "$out" | grep -Eq -- "$want"; then
+    # A declared open case can block a check without turning it into a pass.
+    if printf '%s\n' "$out" | grep -Eq '^federation (one|link): .* [1-9][0-9]* blocked$'; then
+      BLOCKED=$((BLOCKED + 1))
+      SECT_BLOCKED=$((SECT_BLOCKED + 1))
+      printf 'OPEN  %4ds  %s\n' $((SECONDS - LAST)) "$name" | tee -a "$LOG"
+      printf '%s\n' "$out" | grep -E '^(open  |      open because |federation (one|link):)' | tee -a "$LOG"
+      LAST=$SECONDS
+      return 0
+    fi
     PASS=$((PASS + 1))
     SECT_OK=$((SECT_OK + 1))
     printf 'ok    %4ds  %s\n' $((SECONDS - LAST)) "$name" >> "$LOG"
@@ -112,16 +122,18 @@ check() {
 SECT=""
 SECT_OK=0
 SECT_FAIL=0
+SECT_BLOCKED=0
 SECT_START=$SECONDS
 section_end() {
   [ -n "$SECT" ] || return 0
   local mark=ok
+  [ $SECT_BLOCKED -gt 0 ] && mark=OPEN
   [ $SECT_FAIL -gt 0 ] && mark=FAIL
-  printf '%-4s  %4ds  %s: %s of %s checks pass\n' $mark $((SECONDS - SECT_START)) "$SECT" $SECT_OK $((SECT_OK + SECT_FAIL)) | tee -a "$LOG"
+  printf '%-4s  %4ds  %s: %s of %s checks pass\n' $mark $((SECONDS - SECT_START)) "$SECT" $SECT_OK $((SECT_OK + SECT_FAIL + SECT_BLOCKED)) | tee -a "$LOG"
 }
 section() {
   section_end
-  SECT=$1 SECT_OK=0 SECT_FAIL=0 SECT_START=$SECONDS
+  SECT=$1 SECT_OK=0 SECT_FAIL=0 SECT_BLOCKED=0 SECT_START=$SECONDS
   [ $VERBOSE = 1 ] && printf '\n== %s\n' "$1"
   return 0
 }
@@ -186,11 +198,11 @@ run_stream() {
   (
     STREAM=$name
     LOG=$TMP/log.$name
-    PASS=0 FAIL=0 NCHK=0 SECT=""
+    PASS=0 FAIL=0 BLOCKED=0 NCHK=0 SECT=""
     FAILED=()
     "$@"
     section_end
-    echo "$PASS $FAIL" > "$TMP/count.$name"
+    echo "$PASS $FAIL $BLOCKED" > "$TMP/count.$name"
     printf '%s\n' ${FAILED[@]+"${FAILED[@]}"} > "$TMP/failed.$name"
   ) > "$TMP/stream.$name" 2>&1
 }
@@ -198,13 +210,13 @@ spawn() {
   if [ $SERIAL = 1 ]; then run_stream "$@"; else run_stream "$@" & fi
 }
 join_streams() {
-  local name p f
+  local name p f b
   wait
   for name in "$@"; do
     cat "$TMP/stream.$name"
     [ -f "$TMP/log.$name" ] && cat "$TMP/log.$name" >> "$LOG"
-    read -r p f < "$TMP/count.$name"
-    PASS=$((PASS + p)) FAIL=$((FAIL + f))
+    read -r p f b < "$TMP/count.$name"
+    PASS=$((PASS + p)) FAIL=$((FAIL + f)) BLOCKED=$((BLOCKED + b))
     while IFS= read -r line; do [ -n "$line" ] && FAILED+=("$line"); done < "$TMP/failed.$name"
   done
 }
@@ -672,11 +684,12 @@ check "every regenerated file equals its committed bytes, or the run started on 
 section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
-  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" --defects "$D/verification/defects/BUILD_DEFECTS.json"
+  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" \
+  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$C/conformance/verification/defects/FEDERATION_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
 section_end
-printf '\n%s checks: %s passed, %s failed, in %ss. Scratch folder: %s\n' $((PASS + FAIL)) $PASS $FAIL $((SECONDS - START)) "$TMP"
+printf '\n%s checks: %s executed, %s passed, %s failed, %s blocked, in %ss. Scratch folder: %s\n' $((PASS + FAIL + BLOCKED)) $((PASS + FAIL)) $PASS $FAIL $BLOCKED $((SECONDS - START)) "$TMP"
 if [ $MODE = clean ]; then
   printf 'The earlier snapshots/, evidence/ and data/ are in %s/retired. The scenario'"'"'s records are in %s/data/web_contacts.\n' "$TMP" "$W"
 fi

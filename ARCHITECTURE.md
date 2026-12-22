@@ -39,17 +39,16 @@ on running domains and their data.
 - **Each guarantee of a state workflow has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
   SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the
   named test or planted defect instead.
-- **Each domain is an authority, and the `conformance` federation composes the pair.** web_contacts
-  and web_mail_client each accept the federation in their `CR_1`. The manifest lists both members by
-  their `seal`, and the requests each may make: web_contacts may ask web_mail_client for
-  `DBSC_NOTICE` (queued), and web_mail_client may ask web_contacts for `DBSC_ADDRESS`
-  (interactive). Construction checks both ends of each request (F7, F8) and reports a federation,
-  since the members answer to two authorities.
-- **The federation has its own cases.** `conformance/verification/SCENARIO_CONFORMANCE.json` runs
-  the registration across both members with `--federation`, and `FEDERATION_DEFECTS.json` plants
-  eight defects that construction must refuse: a generated manifest it must admit, F1, F5, F6, two
-  F7 and two F8.
-- **The pair has recovery and privacy cases.** `conformance/verification/CASES_CONFORMANCE.json`
-  holds 12 cases. The runner `run_federation_cases.py` gives each case a store of its own and a
-  stand-in mail server, and each case states its expected outcomes before it runs. A case that the
-  platform cannot carry yet names `open` and its reason.
+- **Each member answers to its own authority.** The first manifest combines
+  Contacts and Mail Client at R1. Manifest R6 pins Contacts R6, Mail Client
+  R3, Wallet R3 and Shop R1. Construction checks the service requests and
+  permissions in both directions (F7, F8).
+- **The federation checks seven planted defects and one control.**
+  `conformance/verification/defects/FEDERATION_DEFECTS.json` covers F1,
+  F5, F6 and two cases each for F7 and F8. Construction must admit the
+  unchanged manifest. Only explicit catalog law IDs on observed expected
+  refusals earn law coverage.
+- **Each transport runs its own cases.** The runners read
+  `conformance/verification/CASES_CONFORMANCE.json` and give each case
+  its own store and stand-in mail server. A declared open case that misses
+  its expectation counts as blocked. See [the report guide](README.md#read-the-results).
