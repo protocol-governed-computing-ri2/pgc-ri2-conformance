@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Serve just web_fun. The conformance federation can run separately on 7879.
+# Serve just web_fun. The web federation can run separately on 7879.
 set -eu
 W=$(cd "$(dirname "$0")/../.." && pwd)
 X=$W/pgc-ri2-execution/target/release

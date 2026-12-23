@@ -334,7 +334,7 @@ check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered"
 check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, and version 2 the shop path, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
-check "construction refuses each planted federation defect (F1, F5 to F8)" "cases, 0 failed" \
+check "construction refuses each planted federation defect (F1, F3, F5 to F8)" "cases, 0 failed" \
   python3 -I "$T/tests/change_cases.py" "$W/pgc-ri2-construction/target/release/construct" "$F/registry" "$INTO/snapshots" "$GEN" "$F/verification/defects/FEDERATION_DEFECTS.json"
 check "run refuses a release the manifest does not pin" "pins no member whose seal is" \
   bash -c "$X/run $SNAP contacts.verify --caller 'member domain' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM current_email=x 2>&1; true"

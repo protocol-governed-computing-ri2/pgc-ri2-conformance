@@ -4,7 +4,7 @@
 #   pgc-ri2-conformance/testdrive.sh           start on the store the last drive left
 #   pgc-ri2-conformance/testdrive.sh --fresh   start on empty stores
 #
-# One serve process runs the four members manifest version 6 pins, at http://127.0.0.1:7879/
+# One serve process runs the four members manifest version 2 pins, at http://127.0.0.1:7879/
 # (D139). Between requests it relays and delivers, so a registration completes and KYC opens the
 # wallets on their own. A stand-in mail server takes web_mail_client's notices and keeps them in
 # memory. The stores live in data/drive/. Ctrl-C stops everything.

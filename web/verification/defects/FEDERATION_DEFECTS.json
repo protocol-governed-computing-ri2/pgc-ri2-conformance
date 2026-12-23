@@ -102,6 +102,32 @@
     }
    ],
    "expect": "F8: web_contacts requests or asks web_mail_client::DBSC_NOTICE, and the manifest permits no such request"
+  },
+  {
+   "name": "F3: the manifest lets a member take an event its publisher does not publish",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "  requests:\n",
+     "new": "  subscriptions:\n    - {publisher: web_contacts, event: registration_completed, subscriber: web_wallet}\n  requests:\n"
+    }
+   ],
+   "law": "F3",
+   "expect": "F3: web_wallet subscribes to web_contacts::DBEV_REGISTRATION_COMPLETED, which web_contacts's seal does not publish"
+  },
+  {
+   "name": "F3: a subscription names a subscriber that is no member",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "  requests:\n",
+     "new": "  subscriptions:\n    - {publisher: web_contacts, event: registration_completed, subscriber: web_stranger}\n  requests:\n"
+    }
+   ],
+   "law": "F3",
+   "expect": "F3: the subscription to registration_completed names web_contacts and web_stranger, and the manifest lists no such member"
   }
  ]
 }
