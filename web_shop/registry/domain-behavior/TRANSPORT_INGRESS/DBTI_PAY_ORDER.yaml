@@ -11,12 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: shop.pay_order
-        authorization: {when: "actor.name == 'shopper'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: unit, from: "the unit's id"}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 6a9f239120478f8c429c73343689dd351eec68b2d3244d500bb3ac3c696f62f4}
       - {question: B-6, digest: 67e726b3b1d118d111a3878edf7cd6b348f02cf68f760a4aa5887a5b726cb200}
       - {question: O-1, digest: 4497e09c7e879dc413c7a236e08a3daf3cd9431b9e9ab5506003b5be554d99e4}

@@ -11,10 +11,6 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.register
-        authorization:
-          when: "actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'"
-          refuses_with: Registration is not available.
-          checked: before_the_entries
         normalization:
           - {input: first_name, from: "the person's first name"}
           - {input: middle_name, from: "the person's middle name"}
@@ -24,6 +20,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 8f74785eeafcb8c32bf5b49f483b3f27399b45cafd1139e438a711d9524ddf36}
       - {question: B-6, digest: 9be4b51f98ce2be33651801d9422aa6af834a1974bf1715dbad6499610fca66f}
       - {question: O-1, digest: 805060fc14cd4a9d684a527c4979ee25615aa7e96a047fd2a237112726c58496}

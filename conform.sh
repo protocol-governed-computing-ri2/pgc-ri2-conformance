@@ -185,7 +185,7 @@ check "the build refuses a ledger the contracts no longer project" "differs from
 check "the build refuses a change the owner has not approved" "change request 0 carries no approval" copy_build missing
 check "the build refuses an approval by someone other than the ledger's owner" "is approved by the contacts administrator" copy_build signer
 check "the build refuses a change whose contracts changed after the owner approved them" "the owner approved package" copy_build changed
-SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
+SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/binding
 check "the state cases pass on release 0 (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation of release 0" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 

@@ -11,16 +11,11 @@ declaration:
   paths:
     - command:
         operation_identity: wallet.open
-        authorization:
-          when: "actor.name == 'wallet operator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: user, from: the User_ID the wallet opens under}
           - {input: kind, from: "the wallet's kind, ETH, BTC or USD"}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: b661d0d357e0f0b5584cfb31926f16d3631eff89a819c791c99a2306de9c1241}
       - {question: B-6, digest: 39cc557743e0a204cb71af8392c2b036e79aa590228af7e0155ee5e5507ae40f}
       - {question: O-1, digest: 0fe2349a26a8030130a6cbd28ad839d447586066e629b80d89ba13088621e2f4}

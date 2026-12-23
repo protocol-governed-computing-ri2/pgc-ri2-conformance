@@ -11,12 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: shop.pick_order
-        authorization: {when: "actor.name == 'warehouse'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: unit, from: "the unit's id"}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: fa5827e8964de5e78949890096a3f9ac22db7b12c85927c38c95279f083aa213}
       - {question: B-6, digest: 32ef5b8ebe156a20f4f8d18c3842843b1aacd8ab43eb6971be50f70b08c7c81f}
       - {question: O-1, digest: 0167e3fe29a6e7c7ce33f494ebd1bb4652b1393fc4665e751288ba0fbcbc7188}

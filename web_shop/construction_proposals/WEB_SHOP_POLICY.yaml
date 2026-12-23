@@ -1,14 +1,14 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_POLICY
 name: web_shop.0@local_unsigned.0
-baseline: 58727f686cf242084637861870c3bd6238acb05f99d2bbcedfc0177d4daf256e
+baseline: f1002f8df71a511cd068452e5a72e6ebe9f3b63186d65c648a5fd028509d4973
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: 30de9eeb4ad0c0e59247475d6f0b81836272ea2c11a325d923d23cab44580ca0}
-  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: 05287384db0cc5b5eeb2fa8ccc2d0f087f17eff229d1a7b6374060403d6d725c}
+  - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: d6941b9f86dc68da1bfeb8e7fca0de5302f15ed337410824f518230e4af8fcd6}
+  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: d527d5342b5243418e9e353c3ca9d13c5cda08817a6c1d864fff05e2c3e0dc1f}
   - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: 28b41eb92a3dab3285b02262cdac470759507861dd042fd536b039fe52fdb09c}
   - {identity: web_shop::DPOT_CUSTOMER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CUSTOMER.yaml, sha256: 9dae3c809a03f8fe9c15af938e20f4d4b82a14a5efef3c34fd23f4f4f32eee14}
   - {identity: web_shop::DPOT_ITEM, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_ITEM.yaml, sha256: e3cbc2de6e1e84959b4b8764b6dd27b8fa6a516fffd99a7b11c2635c0adbc9e8}

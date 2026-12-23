@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BEHAVIOR
 name: web_contacts.0@local_unsigned.0
-baseline: 91a6f11a0f781f11c03bd728011473872c8b595fe985289e265f73934591413d
+baseline: 043899d808df56dfb8cba069d929edc54e91eba9f45f487b00ef45c804713626
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -24,12 +24,12 @@ candidates:
   - {identity: web_contacts::DBTE_REGISTER_CONTACT, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_REGISTER_CONTACT.yaml, sha256: 2063ba83348c1a794d40bdb6952f187f8244f4b5ddc5601af5a4a91563caf5cd}
   - {identity: web_contacts::DBTE_VERIFY_PERSON, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_VERIFY_PERSON.yaml, sha256: 7db7e827628780d6b64ed195f77dd83caf7c9604f7f9f9141f5d62942f89c62f}
   - {identity: web_contacts::DBTE_VIEW_CONTACT, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_VIEW_CONTACT.yaml, sha256: 38bcac0683d15bfec517c02d86b528fe9bc39be4ef9d32d94d672e99b0ead0f4}
-  - {identity: web_contacts::DBTI_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_CHANGE_CONTACT_EMAIL.yaml, sha256: 1014d42ffb388a419fe2bb9f9a66a68aaee278d7b0465a6c7a25f9ef7dc6dd49}
-  - {identity: web_contacts::DBTI_FORGET_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_FORGET_CONTACT.yaml, sha256: 9708f62c0e4e0bda49e7c91f14329202ea2b8f3473da42b8e4aa487441c1a0a7}
-  - {identity: web_contacts::DBTI_LIST_CONTACTS, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_CONTACTS.yaml, sha256: 16247e3a2ee77d8f8d4a79048b9b12b96dd8f3ee6915d0ac948bfa816627bb3d}
-  - {identity: web_contacts::DBTI_REGISTER_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_REGISTER_CONTACT.yaml, sha256: f32dc6f548884dd7d26e848b927066dd5f03e4eb32c4e6c5d7d089199867016c}
-  - {identity: web_contacts::DBTI_VERIFY_PERSON, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VERIFY_PERSON.yaml, sha256: 50a1284a2c7129cd49a144d1b9ae220e0d88f46419384bb6a21cbedec3acca43}
-  - {identity: web_contacts::DBTI_VIEW_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VIEW_CONTACT.yaml, sha256: 94797dcbc5919a749701a31118c11f608be9c17c303a88d8eca5d2565909b47c}
+  - {identity: web_contacts::DBTI_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_CHANGE_CONTACT_EMAIL.yaml, sha256: 4e21c330582446474e2a24ef8768c2ab6c7610a02142c5f8167034ebbcbaa067}
+  - {identity: web_contacts::DBTI_FORGET_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_FORGET_CONTACT.yaml, sha256: d0f6cc4b020b2339ddd407c2952c8e05f2c7558b2f03fcbd4675b595b16c78f0}
+  - {identity: web_contacts::DBTI_LIST_CONTACTS, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_LIST_CONTACTS.yaml, sha256: 88c555fa408c718aef26c3e5028dffaec4fa10a3e45751898d7cf022d997fda1}
+  - {identity: web_contacts::DBTI_REGISTER_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_REGISTER_CONTACT.yaml, sha256: 52ee806e528c0fc564b87ffe2c17cb40bf649fdb00faca1fdd51b9886cca8c5a}
+  - {identity: web_contacts::DBTI_VERIFY_PERSON, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VERIFY_PERSON.yaml, sha256: 238884226ad933343c8498bb84f83296a60295953cc5c543bc26e69297a1e85d}
+  - {identity: web_contacts::DBTI_VIEW_CONTACT, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_VIEW_CONTACT.yaml, sha256: 300524d5afc72cb8a2497ed46c27c0050e68309e9faa5a79b362f45ac2b4c769}
   - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: 1b19c922703f2c589e6bea8bbba02d340f2c57a12b4b93bb287ae92a969efab8}
   - {identity: web_contacts::DBWF_FORGET_CONTACT, file: ../registry/domain-behavior/WORKFLOW/DBWF_FORGET_CONTACT.yaml, sha256: c4c97df9c76fa95efc1aeaa1f79df5c6c73a480db3409626e7afd9fcb729a581}
   - {identity: web_contacts::DBWF_LIST_CONTACTS, file: ../registry/domain-behavior/WORKFLOW/DBWF_LIST_CONTACTS.yaml, sha256: 42ab227d4d0c028933ce1a51a6f8228677029ce5d91864dce5eb66f1684eaf0d}

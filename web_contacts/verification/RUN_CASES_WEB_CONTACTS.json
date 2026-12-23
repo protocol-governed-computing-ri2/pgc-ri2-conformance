@@ -8,7 +8,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_contacts::DBTI_REGISTER_CONTACT#authorization",
+   "in": "web_contacts::DESB_REGISTER_CONTACT#command",
    "killed_by": [
     9
    ],
@@ -36,7 +36,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_VIEW_CONTACT#authorization",
+   "in": "web_contacts::DESB_VIEW_CONTACT#command",
    "killed_by": [
     11,
     12
@@ -44,14 +44,14 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_LIST_CONTACTS#authorization",
+   "in": "web_contacts::DESB_LIST_CONTACTS#command",
    "killed_by": [
     14
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_CHANGE_CONTACT_EMAIL#authorization",
+   "in": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command",
    "killed_by": [
     18
    ],
@@ -65,14 +65,14 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_FORGET_CONTACT#authorization",
+   "in": "web_contacts::DESB_FORGET_CONTACT#command",
    "killed_by": [
     21
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_VERIFY_PERSON#authorization",
+   "in": "web_contacts::DESB_VERIFY_PERSON#command",
    "killed_by": [
     26
    ],
@@ -97,7 +97,7 @@
    "refuses_in": [
     9
    ],
-   "rule": "web_contacts::DBTI_REGISTER_CONTACT#authorization"
+   "rule": "web_contacts::DESB_REGISTER_CONTACT#command"
   },
   {
    "holds_in": [
@@ -161,7 +161,7 @@
     11,
     12
    ],
-   "rule": "web_contacts::DBTI_VIEW_CONTACT#authorization"
+   "rule": "web_contacts::DESB_VIEW_CONTACT#command"
   },
   {
    "holds_in": [
@@ -170,7 +170,7 @@
    "refuses_in": [
     14
    ],
-   "rule": "web_contacts::DBTI_LIST_CONTACTS#authorization"
+   "rule": "web_contacts::DESB_LIST_CONTACTS#command"
   },
   {
    "holds_in": [
@@ -181,7 +181,7 @@
    "refuses_in": [
     18
    ],
-   "rule": "web_contacts::DBTI_CHANGE_CONTACT_EMAIL#authorization"
+   "rule": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command"
   },
   {
    "holds_in": [
@@ -202,7 +202,7 @@
    "refuses_in": [
     21
    ],
-   "rule": "web_contacts::DBTI_FORGET_CONTACT#authorization"
+   "rule": "web_contacts::DESB_FORGET_CONTACT#command"
   },
   {
    "holds_in": [
@@ -213,7 +213,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_contacts::DBTI_VERIFY_PERSON#authorization"
+   "rule": "web_contacts::DESB_VERIFY_PERSON#command"
   }
  ],
  "run_cases": [
@@ -536,7 +536,7 @@
     "last_name": "Adams"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_REGISTER_CONTACT#authorization",
+   "stops_at": "web_contacts::DESB_REGISTER_CONTACT#command",
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
@@ -669,7 +669,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_VIEW_CONTACT#authorization",
+   "stops_at": "web_contacts::DESB_VIEW_CONTACT#command",
    "workflow": "web_contacts::DBWF_VIEW_CONTACT"
   },
   {
@@ -755,7 +755,7 @@
    "public_name": "contacts.list",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_LIST_CONTACTS#authorization",
+   "stops_at": "web_contacts::DESB_LIST_CONTACTS#command",
    "workflow": "web_contacts::DBWF_LIST_CONTACTS"
   },
   {
@@ -941,7 +941,7 @@
     "current_email": "fakepeachy+new@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_CHANGE_CONTACT_EMAIL#authorization",
+   "stops_at": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command",
    "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
   },
   {
@@ -1082,7 +1082,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_FORGET_CONTACT#authorization",
+   "stops_at": "web_contacts::DESB_FORGET_CONTACT#command",
    "workflow": "web_contacts::DBWF_FORGET_CONTACT"
   },
   {
@@ -1299,7 +1299,7 @@
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_VERIFY_PERSON#authorization",
+   "stops_at": "web_contacts::DESB_VERIFY_PERSON#command",
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
   },
   {

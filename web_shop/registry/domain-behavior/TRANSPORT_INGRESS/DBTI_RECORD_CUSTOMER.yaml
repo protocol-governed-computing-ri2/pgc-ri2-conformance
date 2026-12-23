@@ -11,12 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: shop.record_customer
-        authorization: {when: "actor.name == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: wallet_address, from: the wallet address web_wallet shows the person}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 57a3c9a2789304df4fbf4faa4321bb9c277ccddaecaded4712b1379ce8c87121}
       - {question: B-6, digest: 8cec9727be30c3c1471aa2a222788e4c94506b484e486c9f661eb54ba9356422}
       - {question: O-1, digest: 7c41305ffee90be4af22b1228c1a7937cb66ed59247b946c5042997ea3043017}

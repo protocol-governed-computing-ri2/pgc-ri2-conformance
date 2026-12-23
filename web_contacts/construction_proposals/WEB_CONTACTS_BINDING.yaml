@@ -1,0 +1,15 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_CONTACTS_BINDING
+name: web_contacts.0@local_unsigned.0
+baseline: 3c97767fb4cae3665a34b8df9f8872b27f0211c7bdee52d41f83ce2025d94766
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  policy:
+candidates:
+  - {identity: web_contacts::DESB_CHANGE_CONTACT_EMAIL, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CHANGE_CONTACT_EMAIL.yaml, sha256: 2984c616e8d03f4e3691534fc0f1aaadde10dad82c4373462039ac9edef357b5}
+  - {identity: web_contacts::DESB_FORGET_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_FORGET_CONTACT.yaml, sha256: 89b774ba4abb8e9594aa963c0458542d4f82002086a8836f8110b0e2327e82fa}
+  - {identity: web_contacts::DESB_LIST_CONTACTS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_CONTACTS.yaml, sha256: 81069ad5d9cc56ea0faafd051ecc6ddd98380b07876dcacd629ba1bfde5cc9b0}
+  - {identity: web_contacts::DESB_REGISTER_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_REGISTER_CONTACT.yaml, sha256: 79cfa3fd0666df4eb5b3342d1bd223d966a18b5536a2d4be5c706d5a8fed7064}
+  - {identity: web_contacts::DESB_VERIFY_PERSON, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VERIFY_PERSON.yaml, sha256: a3456a15be3c143d28be6003417e50c21a11f38d09e3a2fc7b844d98b290909f}
+  - {identity: web_contacts::DESB_VIEW_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VIEW_CONTACT.yaml, sha256: 77183d8ea03a975b1ac903b4d6945095f256eb53d9086af88368fa6cc8162169}

@@ -1,0 +1,18 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_SHOP_BINDING
+name: web_shop.0@local_unsigned.0
+baseline: 96b60eff9889c7d1c84c4f6f9c8cefc129833ea26343bd83985d7d0d93d6551d
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  policy:
+candidates:
+  - {identity: web_shop::DESB_ADD_ITEM, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ADD_ITEM.yaml, sha256: 6d6473a5ce8d62807dbca0724e0cea94343bb7a912da4ad9c2ab2f4a6edb73bd}
+  - {identity: web_shop::DESB_ADD_UNIT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ADD_UNIT.yaml, sha256: 2df9c9e92c749f4134c87fcd2f000e2a71de93a4d830835787d5a225b5b6cea3}
+  - {identity: web_shop::DESB_CANCEL_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CANCEL_ORDER.yaml, sha256: ce8ef5b50a18eeebdc0b6e490b9fcad5394a09bfc12f3b9091edc03ab544c98c}
+  - {identity: web_shop::DESB_PAY_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PAY_ORDER.yaml, sha256: f4f3683f0b101eb91ddd97c5cbd6077532e0618f2bceb851d4ef29a1077f94d1}
+  - {identity: web_shop::DESB_PICK_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PICK_ORDER.yaml, sha256: 3486a130c4b706c6fea215cc5bbe9bd2a6effbfd62327ce2698ca50796885d1b}
+  - {identity: web_shop::DESB_PLACE_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PLACE_ORDER.yaml, sha256: 7ab92e6d399bf4c0cff420967ec08801659e86e81231912d4d8d210a45b5c29e}
+  - {identity: web_shop::DESB_RECORD_CUSTOMER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_RECORD_CUSTOMER.yaml, sha256: e86b2954638a2916b8b4cd6c9d0e50f611ec1d004b013e7458d52df1eb1ef893}
+  - {identity: web_shop::DESB_SHIP_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_SHIP_ORDER.yaml, sha256: 4a87e3f85e4d7560e1129595be462a13bcf1d3852a0ca405e735eb508ba5ebb7}
+  - {identity: web_shop::DESB_VIEW_UNIT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VIEW_UNIT.yaml, sha256: 9604eee9380eb2d1a82565c57dccabf49b48839ce88b4eb2683efd30d92793cd}

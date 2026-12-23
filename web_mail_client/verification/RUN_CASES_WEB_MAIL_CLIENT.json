@@ -7,7 +7,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_mail_client::DBTI_LIST_INBOX#authorization",
+   "in": "web_mail_client::DESB_LIST_INBOX#command",
    "killed_by": [
     9
    ],
@@ -22,7 +22,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBTI_OPEN_MESSAGE#authorization",
+   "in": "web_mail_client::DESB_OPEN_MESSAGE#command",
    "killed_by": [
     16
    ],
@@ -37,7 +37,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBTI_MARK_MESSAGE#authorization",
+   "in": "web_mail_client::DESB_MARK_MESSAGE#command",
    "killed_by": [
     26
    ],
@@ -58,7 +58,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBTI_SEND_MESSAGE#authorization",
+   "in": "web_mail_client::DESB_SEND_MESSAGE#command",
    "killed_by": [
     34
    ],
@@ -88,7 +88,7 @@
    "refuses_in": [
     9
    ],
-   "rule": "web_mail_client::DBTI_LIST_INBOX#authorization"
+   "rule": "web_mail_client::DESB_LIST_INBOX#command"
   },
   {
    "holds_in": [
@@ -118,7 +118,7 @@
    "refuses_in": [
     16
    ],
-   "rule": "web_mail_client::DBTI_OPEN_MESSAGE#authorization"
+   "rule": "web_mail_client::DESB_OPEN_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -149,7 +149,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_mail_client::DBTI_MARK_MESSAGE#authorization"
+   "rule": "web_mail_client::DESB_MARK_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -198,7 +198,7 @@
    "refuses_in": [
     34
    ],
-   "rule": "web_mail_client::DBTI_SEND_MESSAGE#authorization"
+   "rule": "web_mail_client::DESB_SEND_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -667,7 +667,7 @@
     "page": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_LIST_INBOX#authorization",
+   "stops_at": "web_mail_client::DESB_LIST_INBOX#command",
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
@@ -1074,7 +1074,7 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_OPEN_MESSAGE#authorization",
+   "stops_at": "web_mail_client::DESB_OPEN_MESSAGE#command",
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
@@ -1688,7 +1688,7 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_MARK_MESSAGE#authorization",
+   "stops_at": "web_mail_client::DESB_MARK_MESSAGE#command",
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
@@ -2006,7 +2006,7 @@
     "to": "friend@example.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_SEND_MESSAGE#authorization",
+   "stops_at": "web_mail_client::DESB_SEND_MESSAGE#command",
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   }
  ]

@@ -11,22 +11,16 @@ declaration:
   paths:
     - command:
         operation_identity: wallet.open_usd
-        authorization:
-          when: "actor.name == 'wallet operator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: user, from: the User_ID the wallet opens under}
           - {input: kind, from: "the wallet's kind, USD when the entry is empty"}
     - event:
         event: web_wallet::DBEV_USER_ENROLLED
-        authorized_by: {constitution: web_wallet::DPCN_WEB_WALLET, requirement: WW-104}
         inputs:
           - {input: user, carried: user}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: af5cf4dd65f469048a96a79ccd6c0b6ddcf4ba2c34039ba79573da50e4f497d4}
       - {question: B-6, digest: d5beda2cb27354d7bdf3997117bdaef8f8c949820529a3f7eb192ec2a76c5702}
       - {question: O-1, digest: 42d07039c3b737a5196c5ac17a2e0e564666de23a1b711457b4f3b04bf558ca7}
       - {question: O-6, digest: 4c7be8ced0b7eb1f5e3adf6fc1b1fc381c2f6a2a4bfe8df958ae8f96656baa76}
