@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_BEHAVIOR
 name: web_fun.0@local_unsigned.0
-baseline: 914f3d1844ad4a3e8cf7fe94bcf0648b6f20d0f888657e9f6cba17f253113f98
+baseline: 937e483496961224314f55b60a4478c0c8cd9b221da713c45f1cdd5a8f1cb70e
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED

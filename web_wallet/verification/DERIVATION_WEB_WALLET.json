@@ -1077,11 +1077,11 @@
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
-   "sha256": "1099e78eaafac3427ccb58d271eed4356b78fd21ec715258a863145da037113c",
+   "sha256": "aefb1e0dd40f4c352a88ec57378e290abba3a5b0a0adb07f361744e27cb4a0ca",
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "823ccbc1cdca1f11324f4ccde2970e9dc6ef6e931c0a212eef77cecf76e4abb9",
+   "sha256": "e889d69d095df76ed7c3b6ddb5f68c516bb5ebfbdf89bfe54efb826d6b6e61d6",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -1119,7 +1119,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "2b4b65cab7b0f56f83102d9d27d491d5255f0d3574de00e5e895fe42d82dfd01",
+   "answer_sha256": "980d8cdb1d0413199c0e8bf270d65725a9388c1ac1d935456751efbadf03c251",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1131,7 +1131,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "edc12af5ea555ebd97d260bfdcba84ca16234564ae4ab5618f07041eef21ac5e",
+   "answer_sha256": "77b7f4ae517528dc6f24cdf2ed21a43246147ba6f1a43fe97fbc103d7d08bd60",
    "inputs": {
     "identity": "platform::PPKC_DOMAIN_AUTHORITY"
    },
@@ -1173,7 +1173,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "ff61d9796a8f9fbdf35a2506abb6583d64f4e82164764b56b45471863cea2203",
+   "answer_sha256": "4d47f8d56e1f63fe0cee409e3c0305e9e3a3f2c36b1f7352f4efce4d1a077169",
    "inputs": {
     "identity": "platform::PPKC_ACTOR"
    },
@@ -1232,7 +1232,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
   "identity": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
-  "sha256": "82af8393b27c4749116b8c2ab4acab9537453a22d789daf449a3a7eccae73349"
+  "sha256": "2eea1a41847a23daf596c0cf29ae3983775bc590c0f81be5e47274c0c00fb72b"
  },
  "measures": {
   "declaration": {
@@ -1263,13 +1263,13 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "38146fc987011f8ee72db7f4e26dd738e60164c3d707e63fb3510704b72bdc2e",
-   "snapshot": "67b2c3c1d3f162e96f77de0063b9ee96adc0076b08ef8e2fbeee42bcd4a462a2",
+   "record": "e067d1abc24a187383e69c162a77486b18dc3168f48df3f672611b3ad8988da9",
+   "snapshot": "58bd6457de006b520430eccc4a4549b3923d69c5c13e603e264de135332ec943",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "09bf2c27611aa7e15f641c0ff3e2ef3405b524cac30c53a18aa6936bcf51bf9a"
+  "sha256": "ad82717e22cfdcb1918f13ea86a7478520479213b245a3b4bd164729992c6e8b"
  }
 }

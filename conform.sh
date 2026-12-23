@@ -5,6 +5,11 @@
 #   bash pgc-ri2-conformance/conform.sh --clean   move the workspace's snapshots/, evidence/ and data/ aside,
 #                                                 then build them fresh in the workspace
 #   add --verbose to either                       print a line for every check, not one for each section
+#   add --serial to either                        run the streams one after another, to read a failure in order
+#
+# After the platforms, the five members build at once, each in a stream of its own. Then the
+# federation, the web interface and the release test run at once. Last come the regenerated files
+# and the measures. Each stream prints its lines whole, in a fixed order.
 #
 # The suite covers every member of the web federation, and web_fun on its own. Each change is a
 # parent, one child contract per workflow and their translation
@@ -39,13 +44,15 @@
 # output, and the run goes on. The scratch folder keeps checks.log, one line per check, and out/,
 # each check's output. The script exits 1 when any check fails.
 
-usage() { echo "usage: conform.sh [--clean] [--verbose]"; exit 2; }
+usage() { echo "usage: conform.sh [--clean] [--verbose] [--serial]"; exit 2; }
 MODE=scratch
 VERBOSE=0
+SERIAL=0
 for a in "$@"; do
   case "$a" in
     --clean) MODE=clean ;;
     --verbose) VERBOSE=1 ;;
+    --serial) SERIAL=1 ;;
     *) usage ;;
   esac
 done
@@ -175,6 +182,64 @@ cr_copy() {
   rm -f "$into/$dom/dossier/MANIFEST_$up.yaml.bak"
 }
 
+# the streams: after the platforms, the five members build at once; then the federation, the web
+# interface and the release test run at once. Each stream keeps its own counts, log and outputs, and
+# the script prints each stream's lines whole, in a fixed order. --serial runs them one after another
+run_stream() {
+  local name=$1
+  shift
+  (
+    STREAM=$name
+    LOG=$TMP/log.$name
+    PASS=0 FAIL=0 BLOCKED=0 NCHK=0 SECT=""
+    LAST=$SECONDS
+    FAILED=()
+    "$@"
+    section_end
+    echo "$PASS $FAIL $BLOCKED" > "$TMP/count.$name"
+    printf '%s\n' ${FAILED[@]+"${FAILED[@]}"} > "$TMP/failed.$name"
+  ) > "$TMP/stream.$name" 2>&1
+}
+spawn() {
+  if [ $SERIAL = 1 ]; then run_stream "$@"; else run_stream "$@" & fi
+}
+# a script's background jobs ignore Ctrl-C, so the script stops every stream and its children itself
+stop_tree() {
+  local c
+  kill -STOP "$1" 2>/dev/null
+  for c in $(pgrep -P "$1"); do stop_tree "$c"; done
+  kill -KILL "$1" 2>/dev/null
+}
+stop_streams() {
+  trap - INT TERM
+  local c
+  for c in $(pgrep -P $$); do stop_tree "$c"; done
+  printf '\nstopped: every stream and its children. Scratch folder: %s\n' "$TMP"
+  exit 130
+}
+trap stop_streams INT TERM
+join_streams() {
+  local name p f b line
+  wait
+  for name in "$@"; do
+    cat "$TMP/stream.$name"
+    [ -f "$TMP/log.$name" ] && cat "$TMP/log.$name" >> "$LOG"
+    read -r p f b < "$TMP/count.$name"
+    PASS=$((PASS + p)) FAIL=$((FAIL + f)) BLOCKED=$((BLOCKED + b))
+    while IFS= read -r line; do [ -n "$line" ] && FAILED+=("$line"); done < "$TMP/failed.$name"
+  done
+  LAST=$SECONDS
+}
+
+# the paths more than one stream reads
+SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/binding
+MD=$C/web_mail_client
+WD=$C/web_wallet
+SD=$C/web_shop
+FD=$C/web_fun
+F=$C/web
+
+stream_contacts() {
 section "web_contacts"
 check "CR_0's contracts read clean: every clause carries a permanent name" "clauses in 7 contracts" \
   python3 -I "$T/change_request/contract.py" "$CR"
@@ -242,6 +307,9 @@ SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/binding
 check "the state cases pass on release 0 (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation of release 0" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
+}
+
+stream_mail() {
 section "web_mail_client"
 MD=$C/web_mail_client
 CRM=$MD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md
@@ -265,6 +333,9 @@ check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a 
   python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases" \
   --change "$MD/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
 
+}
+
+stream_wallet() {
 section "web_wallet"
 WD=$C/web_wallet
 CRW=$WD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
@@ -279,6 +350,9 @@ check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BT
 check "construction refuses a request or event path with no grant, and a grant whose condition its constitution lacks" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WD $PL $W $WD/verification/defects/BUILD_DEFECTS.json"
 
+}
+
+stream_shop() {
 section "web_shop"
 SD=$C/web_shop
 CRS=$SD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
@@ -305,6 +379,9 @@ check "the shop's scenario runs every operation of release 1, and an hour expire
   "$X/run-scenario" "$INTO/snapshots/local_unsigned.0/web_shop/releases/1/binding" "$SD/verification/SCENARIO_WEB_SHOP.json" \
   --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
+}
+
+stream_fun() {
 section "web_fun"
 FD=$C/web_fun
 CRF=$FD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
@@ -319,6 +396,9 @@ check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases,
 check "the game's failed append, second request and request identity cases pass on the sealed binding" "^OK" \
   python3 -I "$FD/verification/check_game.py" "$X" "$INTO/snapshots/local_unsigned.0/web_fun/releases/0/binding"
 
+}
+
+stream_federation() {
 section "the web federation"
 # the members compose under one manifest in three versions: version 0 is the mail path, web_contacts'
 # release 1 and web_mail_client's release 0; version 1 adds the wallet path, web_contacts' release 2,
@@ -440,6 +520,9 @@ front_door() {
 }
 check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 15 of 15$" front_door
 
+}
+
+stream_web() {
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store
 web_probe() {
@@ -469,6 +552,9 @@ web_probe() {
 }
 check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 10 of 10$" web_probe
 
+}
+
+stream_release() {
 section "the release test: TEST_CR_1 and TEST_CR_2 on a copy of web_contacts"
 # the test change requests stay out of web_contacts' history: a copy that holds CR_0 alone takes
 # them as its CR_1 and CR_2, and builds into a store of its own
@@ -530,6 +616,21 @@ EXPECT2=$("$X/ready" "$R2S" --data "$RT/data" | sed -n 's/^activate with //p')
 check "activation at release 2 retires the note" "PBSW_DELETE_RECORD_TYPE web_contacts note: retired" "$X/activate" "$R2S" --data "$RT/data" $EXPECT2
 check "READ_RECORD_TYPE refuses the note, which release 2 does not seal" "seals no such record type" bash -c "$X/ready $R2S --data $RT/data --type web_contacts.note 2>&1; true"
 check "release 2 serves the store" "person_verified" "$X/run" "$R2S" "${VERIFY[@]}"
+
+}
+
+section_end
+SECT=""
+spawn contacts stream_contacts
+spawn mail stream_mail
+spawn wallet stream_wallet
+spawn shop stream_shop
+spawn fun stream_fun
+join_streams contacts mail wallet shop fun
+spawn federation stream_federation
+spawn web stream_web
+spawn release stream_release
+join_streams federation web release
 
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones

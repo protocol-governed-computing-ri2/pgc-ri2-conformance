@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `eea4f96401842dd6444d4ab876cd7f1c7d8f255a98ab9264caf07b94702b621a` · `8d45acad8096abffb4f7fc6fc69842f11b47dfb4191f314f2d5a2a710bdec162`
+merges: `7dcaf216f51e3918a32609590b7b7ff6173ed9a0a7bed8e9fb7e12455a102327` · `1e44227b129faed463424e7844be98d246d6e87dfb35a40309ec6d983a9ca3e8`
 
 ## P. Problem
 
@@ -166,7 +166,7 @@ owner: the web_contacts domain owner
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
-answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
+answers: `authority`, with its `basis` and optionally its `owner`, the principal who owns the domain, holds the role `domain owner` without a holding record and assigns every other role; or `concern`, with the authority it is a concern `of`
 ```yaml
 authority:
   basis: web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
@@ -181,7 +181,7 @@ fields: `domain`, `surface`
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
+fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: person
   identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.

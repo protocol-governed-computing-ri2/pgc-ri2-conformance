@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BINDING
 name: web_shop.1@local_unsigned.0
-baseline: 7c7eb5fa341953fd5ddb734c2b110da3509b03a40e4e121dc2e41edd5efeeb2f
+baseline: d6b4850b59114a5c352a869202adfb2a3eddb47a912521a3ed44d84136a1e21c
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED

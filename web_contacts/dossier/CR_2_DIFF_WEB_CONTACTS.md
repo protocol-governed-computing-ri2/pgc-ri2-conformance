@@ -1,7 +1,7 @@
 # CR_2_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 2
-predecessor: `58a4388d7be4eca5c282d764cb1897f4e27585b53339f1cd2f89627be46b771c` · baseline `266abf81027c330dfde7707995efd656926fbcc55758accf18862b4c53e79730`
+predecessor: `418be44b1f03ee0662b3dcf59262b8162ad16467d9033a52506d386a1129c34e` · baseline `57fc8cfe0be5c6bb8f1d8bf86ada43acaa08007dc0a7515905c45543accdccc8`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
@@ -157,7 +157,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
+fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: person
   identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.

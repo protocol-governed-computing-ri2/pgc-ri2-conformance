@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_SHOP
 
 identity: `web_shop::DOMAIN_LEDGER_WEB_SHOP` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `8f8e5030d7ff91fb4caad3b193d5d39822da80f1595bb86d8f69b49b4cf17220` · `6cb56a494611ec76625e5c2c6c9aa5f9b419617ac0d8b79c538dc7a204ee9480`
+merges: `fa8954ab611a90e9a49a619df48e50dda55636a84bad9bea4043a52b080f097a` · `63d86b115e1cbdc4c782c6863dd8df6472c49340955c75d35b92758a57f37d9d`
 
 ## P. Problem
 
@@ -181,7 +181,7 @@ owner: the web_shop domain owner
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
-answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
+answers: `authority`, with its `basis` and optionally its `owner`, the principal who owns the domain, holds the role `domain owner` without a holding record and assigns every other role; or `concern`, with the authority it is a concern `of`
 ```yaml
 authority:
   basis: The shop takes customers' orders, so its owner decides every change to its rules.
@@ -196,7 +196,7 @@ fields: `domain`, `surface`
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
+fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: shopkeeper
   identified_by: the name a person signs in with, taken on trust until login arrives

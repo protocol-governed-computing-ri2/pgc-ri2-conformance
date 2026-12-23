@@ -12,7 +12,7 @@ declaration:
   component:
     digest: 6933b76d4f278ec4b15a34ca07b071d94a581d5c1b0880545652d0d6fbd813fd
   check:
-    record: b38102e5463effce5fc614c74ef334f987b1feca4caec2fba55ce844b5459326
+    record: 471682271113ebe23144da560b880ace7e6720ac1326cda9831e0aad1b945f59
   place: result_log
   base: 54503
   per_record: 0

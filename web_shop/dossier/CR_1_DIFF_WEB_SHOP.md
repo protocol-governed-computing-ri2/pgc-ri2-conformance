@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_SHOP
 
 identity: `web_shop::DOMAIN_LEDGER_WEB_SHOP` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `8f8e5030d7ff91fb4caad3b193d5d39822da80f1595bb86d8f69b49b4cf17220` · baseline `b81a9aa4ecc81ac82e467db572a33be4d66f9e99b89dbdb11da177b740f1f5de`
+predecessor: `fa8954ab611a90e9a49a619df48e50dda55636a84bad9bea4043a52b080f097a` · baseline `f74ebc48c6ee85b4ddcc95bece2daa38ff02036ba2ddd02fc2c79a1d3159b988`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
@@ -149,7 +149,7 @@ fields: `need`, `keeps`, `reviewed_by`, `removed_by`
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
+fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: shopkeeper
   identified_by: the name a person signs in with, taken on trust until login arrives
