@@ -29,8 +29,8 @@
     }
    ],
    "module": "7fb40586e846a9af43b2d56b20964ba51c8914cca6cb4f37f4535fa81d7c55ec",
-   "record": "4bcd156de779afdc389a5cd1d67f251369749b83ac4b263e6302dc2e58105455",
-   "snapshot": "47360507a749108c1bbf6e8afebed59b6940ebdc9c9ec833dba5db21b763dffd",
+   "record": "936c72c320c8b13df6a84bea4cb58091574bce7e13582930c28560cfe6f2b420",
+   "snapshot": "018533b597ade7c06f22b9c37ec57f9ed8365a8fd7f1485b130e2349402a1c32",
    "why": ""
   },
   {
@@ -56,8 +56,8 @@
     }
    ],
    "module": "30035848f7bfbf979d5f5f0c0a8c11f6cfdd5cd71971fa3cb75aa252f07c45f5",
-   "record": "96350a108b6460d6e460123a08bb52be3f371ab25c7c077acaf3abfe62620ffb",
-   "snapshot": "47360507a749108c1bbf6e8afebed59b6940ebdc9c9ec833dba5db21b763dffd",
+   "record": "ba863d490945851266a67b2f48779ed54960f87ddb8cf872e075ceae7fc6c6c2",
+   "snapshot": "018533b597ade7c06f22b9c37ec57f9ed8365a8fd7f1485b130e2349402a1c32",
    "why": ""
   },
   {
@@ -80,8 +80,8 @@
     }
    ],
    "module": "4b1d0ff37aa342acd3058a4ec72ec320a39e42181556dfa5716d6d6641dfe163",
-   "record": "bd2053ee639dfd06874a9ae34db92c3737f71f0d89754677a52d38ab347d8fd2",
-   "snapshot": "47360507a749108c1bbf6e8afebed59b6940ebdc9c9ec833dba5db21b763dffd",
+   "record": "88fa1d6ad37df52f343cd6cab3f734a765c45b8edeae69df9ece09d5e8ef9eee",
+   "snapshot": "018533b597ade7c06f22b9c37ec57f9ed8365a8fd7f1485b130e2349402a1c32",
    "why": ""
   },
   {
@@ -104,8 +104,8 @@
     }
    ],
    "module": "206ed56fd2987c7d33aac69e4207e95ffc5f12a5d514f938cc87413933d6507f",
-   "record": "6d72af5e22ab5bbda59914bdd2e330f3d24d9755862badfa4c7d6a40b319888e",
-   "snapshot": "47360507a749108c1bbf6e8afebed59b6940ebdc9c9ec833dba5db21b763dffd",
+   "record": "b67437854ed12c8fcefcd330396648fe7f4e95bbf5306168d3915fc34c5cc763",
+   "snapshot": "018533b597ade7c06f22b9c37ec57f9ed8365a8fd7f1485b130e2349402a1c32",
    "why": ""
   },
   {
@@ -127,8 +127,8 @@
     }
    ],
    "module": "a3cdf0f59770caa3754c5c2f710ba252504a87b2e51fe64029b7d2ecd92af3f4",
-   "record": "572e8fde01ebbd7e6806ea5c102473509613506e24e5d508a468c28368912bc8",
-   "snapshot": "47360507a749108c1bbf6e8afebed59b6940ebdc9c9ec833dba5db21b763dffd",
+   "record": "aa3a946a5cc837d0e9546f528f51e0c0866af1ccb1cc179a5e7114743640076a",
+   "snapshot": "018533b597ade7c06f22b9c37ec57f9ed8365a8fd7f1485b130e2349402a1c32",
    "why": ""
   }
  ],
@@ -829,7 +829,7 @@
    ],
    "identity": "web_mail_client::DERB_LIST_INBOX",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "33541835b83c325671dc90ada434559829195fc1098ddc0793cfdc8c48d5b459"
+   "sha256": "910b57ccb66abad21ce6a508502296028f3ba101f1b7ac1d2229b6530ad73518"
   },
   {
    "answers": [
@@ -844,7 +844,7 @@
    ],
    "identity": "web_mail_client::DERB_MARK_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "a1509b779c93bc4f4c34612cdf74b90ac9e843254d30525de505e59cb517542c"
+   "sha256": "b8c12a677a11af7e07a1f5507c119e21198399b56bef7259fbbb11686498d22f"
   },
   {
    "answers": [
@@ -859,7 +859,7 @@
    ],
    "identity": "web_mail_client::DERB_OPEN_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "251227c1926db55b53e7d3cae06d6fc90dfb042490d3937dd73d5f1229d985b4"
+   "sha256": "6079b0f5940904c7cd1310d95d4572dcec7a78f9197edf2bb4c587e057d3b5cf"
   },
   {
    "answers": [
@@ -874,7 +874,7 @@
    ],
    "identity": "web_mail_client::DERB_SEND_MESSAGE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "15d22bed0f70c54b2851e022923dac2402df80e1b6fce2c703fbeadb84ba583b"
+   "sha256": "d7871c591b1b6e8fc4a10906dd815b5eaf218b6bcd05292b5b1d10514d100def"
   },
   {
    "answers": [
@@ -889,7 +889,7 @@
    ],
    "identity": "web_mail_client::DERB_SEND_NOTICE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "a338a97a34c11641afebb23603ad3ea6688c90fb7d5160ff43fc2dc3378f6744"
+   "sha256": "d969f8bedbab44a59be6eb645ed072749c4e67a66e859489d8d742460cb5a887"
   },
   {
    "answers": [
@@ -1115,7 +1115,7 @@
  ],
  "inspector_reads": [
   {
-   "answer_sha256": "21d6e744fe2ccc44ae42912fdde987b076b7af9a6e909c45ee6f421059f60a5e",
+   "answer_sha256": "419cc620537a7b91c4134a9ff8d9d1c2400355246ca13cb443b283ac86aca5a4",
    "inputs": {
     "identity": "platform::PPKV"
    },
@@ -1136,7 +1136,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "76d33e8b61aa3d75f87c47bcd8cc00bbfa54e5756e075b48f8209ad7cc8fdc38",
+   "answer_sha256": "75f91f0aec01f27439a7c116509f97b6e312b0a329d0ea01aaa192a865e05ec9",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1277,7 +1277,7 @@
  "ledger": {
   "file": "CR_2_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md",
   "identity": "web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT",
-  "sha256": "f03aad5a3b4cebfd5c94ac969ef6dd4b39ad051557513de99cbf7c5dacc2b627"
+  "sha256": "1c9882445aa7e8311f64e8aa15abd157d952f6924217c728198e92fa5f3c5cac"
  },
  "measures": {
   "declaration": {
@@ -1308,8 +1308,8 @@
   {
    "cases_held": 36,
    "counts": true,
-   "record": "693128f969283db19e1c054b5da8fbaa16737b8eb0361bdfc784c9d68c0b8622",
-   "snapshot": "f6c2fc818885cfa6b9c7d7a12a02b8091dab195e7729ee0e03d4c2cd3ba7607d",
+   "record": "2a3ae7089c321bc9195d7256b704b35df6ab4bf79a568c740bb33a626fd9cdef",
+   "snapshot": "908b333befcc2f8f14b02d75b4dc8aceb41e1f677cd873f2794bb34e22dccf6a",
    "why": ""
   }
  ],

@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_WALLET
 
 identity: `web_wallet::DOMAIN_LEDGER_WEB_WALLET` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `4fd571722a9ffa5abb5bbe71efc1bc19f3f90ead835ee69bd3c30e1fbe60105c` · `9c7e36445e91c74720d16e913142fb5b26deb55856baa292caee97f9f27504de`
+merges: `4fd571722a9ffa5abb5bbe71efc1bc19f3f90ead835ee69bd3c30e1fbe60105c` · `2cbe38141b7c01b0590d58ea59cfbc94fdb3a732102719189e31386ac2061805`
 
 ## P. Problem
 

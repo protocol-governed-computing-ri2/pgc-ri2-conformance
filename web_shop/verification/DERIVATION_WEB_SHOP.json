@@ -1354,7 +1354,7 @@
  ],
  "inspector_reads": [
   {
-   "answer_sha256": "21d6e744fe2ccc44ae42912fdde987b076b7af9a6e909c45ee6f421059f60a5e",
+   "answer_sha256": "419cc620537a7b91c4134a9ff8d9d1c2400355246ca13cb443b283ac86aca5a4",
    "inputs": {
     "identity": "platform::PPKV"
    },
@@ -1382,7 +1382,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "76d33e8b61aa3d75f87c47bcd8cc00bbfa54e5756e075b48f8209ad7cc8fdc38",
+   "answer_sha256": "75f91f0aec01f27439a7c116509f97b6e312b0a329d0ea01aaa192a865e05ec9",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1474,7 +1474,7 @@
  "ledger": {
   "file": "CR_2_FULL_DOMAIN_LEDGER_WEB_SHOP.md",
   "identity": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
-  "sha256": "03bfcca6ef32b57786631ad21daeb601cf4fedf54abd03eb22148ab0fc996bae"
+  "sha256": "880073a5f57b7cac9c1111f53c63cb142092930db64cf2d3d5bc48cb16b42025"
  },
  "measures": {
   "declaration": {
@@ -1505,8 +1505,8 @@
   {
    "cases_held": 43,
    "counts": true,
-   "record": "e304cc982544abb0f0d6a3430f8c55e88667f6c79d19ba7ecbdd57bd3af56c59",
-   "snapshot": "b1f229cd3258e3711a215b0328c521ea2e5522310c7a66bd7f54872d00ca0586",
+   "record": "b9a49668503111520f48dd3b49508f4c93d1fed0242851c3c6d493c74ef5f1da",
+   "snapshot": "b2abfc36d8362a15e5987a035503c9ab6e8dd2054016d6c71521f5983c9629a3",
    "why": ""
   }
  ],

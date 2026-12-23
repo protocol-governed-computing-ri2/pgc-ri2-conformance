@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_WALLET
 
 identity: `web_wallet::DOMAIN_LEDGER_WEB_WALLET` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `4fd571722a9ffa5abb5bbe71efc1bc19f3f90ead835ee69bd3c30e1fbe60105c` · baseline `115357b3ba1cb9b909bbe30c15672a906413d0a0fdec000ccc34581e4e7a2928`
+predecessor: `4fd571722a9ffa5abb5bbe71efc1bc19f3f90ead835ee69bd3c30e1fbe60105c` · baseline `007b3787c088003184ee58e1057047ea5e2d92374ebf38f301281682d6105b9a`
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4

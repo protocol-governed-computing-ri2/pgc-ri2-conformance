@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_FUN
 
 identity: `web_fun::DOMAIN_LEDGER_WEB_FUN` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `5d4d0dbb603bccd643a133312dcb3ba57a3084ca61d88c68573a3b5a14dd0ef0` · `2a4de6fe01e498ae070c72b48c9f7fc09b54c9ac5cddd267fd51ffc3dda99de6`
+merges: `5d4d0dbb603bccd643a133312dcb3ba57a3084ca61d88c68573a3b5a14dd0ef0` · `f0fd2747a6a3d0a42dd1d857de49b952739cd0de40b23d07c2fe5295b0a0d358`
 
 ## P. Problem
 
