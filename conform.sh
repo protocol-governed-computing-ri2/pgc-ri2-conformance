@@ -301,6 +301,9 @@ SR0=$TMP/shop_releases/$(ls "$TMP/shop_releases" | head -1)
 check "web_shop's release 1 builds on release 0 from CR_1: a wallet holder joins and owns their orders, the same as a build from scratch" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases1" \
   --change "$SD/dossier/CR_1_DIFF_WEB_SHOP.md" --predecessor "$SR0"
+check "the shop's scenario runs every operation of release 1, and an hour expires each unpaid order" "every operation exercised" \
+  "$X/run-scenario" "$INTO/snapshots/local_unsigned.0/web_shop/releases/1/binding" "$SD/verification/SCENARIO_WEB_SHOP.json" \
+  --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
 section "web_fun"
 FD=$C/web_fun
@@ -433,6 +436,97 @@ front_door() {
   echo "front door: $n of 15"
 }
 check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 15 of 15$" front_door
+
+section "the web interface"
+# a person and the administrator use the system as people do: through its pages, on a fresh store
+web_probe() {
+  local d=$TMP/web port=7993 n=0 pid
+  local U=http://127.0.0.1:$port P="Cookie: who=centristuprising%40gmail.com" A="Cookie: who=contacts%20administrator" C="domain?ns=web_contacts"
+  mkdir -p "$d"
+  # the server changes no store, so it refuses one that activation has not brought in line (decision 7)
+  "$X/serve" "$SNAP" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port 2>&1 | grep -q "is not ready" && n=$((n + 1)) && echo "the server refuses a store no activation readied"
+  "$X/activate" "$SNAP" --data "$d/data" > "$d/activate.log" 2>&1
+  "$X/serve" "$SNAP" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port > "$d/serve.log" 2>&1 &
+  pid=$!
+  for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
+  curl -s "$U/" | grep -q 'href="/domain?ns=web_contacts">Web contacts<' && n=$((n + 1)) && echo "the splash page lists each domain the server serves"
+  curl -s "$U/$C" | grep -q "Sign in" && n=$((n + 1)) && echo "a stranger is asked to sign in"
+  curl -s -H "$P" "$U/$C" | grep -q ">Register<" && n=$((n + 1)) && echo "a person's page offers Register"
+  curl -s -H "$P" "$U/$C" | grep -q ">List<" || { n=$((n + 1)); echo "a person's page offers no List"; }
+  curl -s -H "$P" "$U/op?name=contacts.register" | grep -q '<select name="in.web_wallet"><option value="false" selected>No' && n=$((n + 1)) && echo "the web wallet entry is a Yes/No choice set to No"
+  # a person who wants a wallet has a Gmail mailbox, which can receive the notices (the cast's rule)
+  curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
+    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true \
+    | grep -q "Thank you for registering. We will send another email after a wallet is set up." && n=$((n + 1)) && echo "the form registers Bachi, with the wallet message"
+  curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" | grep -q "centristuprising@gmail.com" && n=$((n + 1)) && echo "the administrator's view holds Bachi"
+  curl -s -H "$A" "$U/$C" | grep -q ">Register<" || { n=$((n + 1)); echo "the administrator's page offers no Register"; }
+  curl -s -H "$P" "$U/view?domain=web_contacts&file=contacts" | grep -q "may not read this view" && n=$((n + 1)) && echo "a person may not read the view"
+  kill $pid
+  echo "web: $n of 10"
+}
+check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 10 of 10$" web_probe
+
+section "the release test: TEST_CR_1 and TEST_CR_2 on a copy of web_contacts"
+# the test change requests stay out of web_contacts' history: a copy that holds CR_0 alone takes
+# them as its CR_1 and CR_2, and builds into a store of its own
+RT=$TMP/release_test
+cr_copy "$RT" web_contacts 0
+python3 -I "$T/change_request/package_to_ledger.py" "$RT/web_contacts/dossier/change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation" > /dev/null
+cp -R "$D/verification/release_tests/cr_1" "$RT/web_contacts/dossier/change_requests/"
+python3 -I "$T/build.py" platform "$PL" --workspace "$W" --into "$RT/into" > /dev/null
+check "release 0 of the copy packages" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$RT/web_contacts" --platform "$PL" --workspace "$W" --into "$RT/into" --package "$RT/releases"
+R0=$RT/releases/$(ls "$RT/releases" | head -1)
+HEAD=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$R0/release.json" 2>/dev/null)
+check "TEST_CR_1 projects onto release 0, and changes C-1" "changes .*C-1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$RT/web_contacts/dossier/change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation" --baseline "$HEAD"
+check "the owner approves TEST_CR_1's package" "approves change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$RT/web_contacts/dossier/change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation" --approve "the web_contacts domain owner"
+BEFORE=$(ls "$RT/releases")
+check "TEST_CR_1 builds release 1 on release 0, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$RT/web_contacts" --platform "$PL" --workspace "$W" --into "$RT/into" --package "$RT/releases" \
+  --change "$RT/web_contacts/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$R0"
+RS=$RT/into/snapshots/local_unsigned.0/web_contacts/releases
+R1S=""
+for l in binding behavior policy; do if [ -d "$RS/1/$l" ]; then R1S=$RS/1/$l; break; fi; done
+VERIFY=(contacts.verify --caller "member domain" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL current_email=liam@omnibachi.org)
+check "the scenario fills release 0's store" "every operation exercised" "$X/run-scenario" "$RS/0/binding" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL
+check "release 1 refuses the store until activation migrates it" "runs UPDATE_RECORD_TYPE first" "$X/run" "$R1S" "${VERIFY[@]}"
+STORE=$RT/data/web_contacts/records.json
+check "readiness at release 1 reports UPDATE_RECORD_TYPE on the contact, and changes nothing (SW-12)" "^unchanged: .*contact: activation gives updated" bash -c \
+  "b=\$(shasum -a 256 < $STORE); r=\$($X/ready $R1S --data $RT/data); a=\$(shasum -a 256 < $STORE); [ \"\$b\" = \"\$a\" ] && echo \"unchanged: \$(echo \$r)\""
+EXPECT=$("$X/ready" "$R1S" --data "$RT/data" | sed -n 's/^activate with //p')
+check "activation refuses a revision the operator did not approve" "the operator approved revision 0" bash -c "$X/activate $R1S --data $RT/data --expect web_contacts=0 2>&1; true"
+check "activation at the approved revision calls UPDATE_RECORD_TYPE on the contact" "PBSW_UPDATE_RECORD_TYPE web_contacts contact: updated" "$X/activate" "$R1S" --data "$RT/data" $EXPECT
+check "every contact holds the new phone field, and the type is at revision 2" "^migrated 5 of 5, type revision 2$" \
+  python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); r=d["records"]["contact"]; n=sum(1 for v in r.values() if v.get("phone")==""); print("migrated %d of %d, type revision %d" % (n, len(r), d["types"]["contact"]["revision"]))' "$RT/data/web_contacts/records.json"
+check "READ_RECORD_TYPE answers the contact's definition at revision 2" "PBSW_READ_RECORD_TYPE web_contacts contact: found" "$X/ready" "$R1S" --data "$RT/data" --type web_contacts.contact --revision 2
+check "READ_RECORD_TYPE finds no revision 1, which the store no longer holds" "PBSW_READ_RECORD_TYPE web_contacts contact: not_found" "$X/ready" "$R1S" --data "$RT/data" --type web_contacts.contact --revision 1
+check "release 1 serves the migrated store" "person_verified" "$X/run" "$R1S" "${VERIFY[@]}"
+check "release 0 refuses the migrated store" "runs UPDATE_RECORD_TYPE first" "$X/run" "$RS/0/binding" "${VERIFY[@]}"
+check "readiness refuses to take the store back to release 0" "does not succeed the release that established it" bash -c "$X/ready $RS/0/binding --data $RT/data 2>&1; true"
+# TEST_CR_2 removes the note that TEST_CR_1 added, so release 2 retires a record type
+R1=$RT/releases/$(comm -13 <(echo "$BEFORE") <(ls "$RT/releases") | head -1)
+HEAD1=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$R1/release.json" 2>/dev/null)
+cp -R "$D/verification/release_tests/cr_2" "$RT/web_contacts/dossier/change_requests/"
+check "TEST_CR_2 removes the note's elements from release 1, and changes C-1" "changes .*C-1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$RT/web_contacts/dossier/change_requests/cr_2/CR_2_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation" --baseline "$HEAD1"
+check "the owner approves TEST_CR_2's package" "approves change request 2" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$RT/web_contacts/dossier/change_requests/cr_2/CR_2_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation" --approve "the web_contacts domain owner"
+check "TEST_CR_2 builds release 2 on release 1, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$RT/web_contacts" --platform "$PL" --workspace "$W" --into "$RT/into" --package "$RT/releases" \
+  --change "$RT/web_contacts/dossier/CR_2_DIFF_WEB_CONTACTS.md" --predecessor "$R1"
+R2S=""
+for l in binding behavior policy; do if [ -d "$RS/2/$l" ]; then R2S=$RS/2/$l; break; fi; done
+cp -R "$RT/data" "$RT/noted"
+check "the administrator adds a note at release 1, in a copy of the store" "note_added" \
+  "$X/run" "$R1S" contacts.add_note --caller "contacts administrator" --data "$RT/noted" --evidence "$RT/evidence" --fuel $FUEL "text=Call back on Monday."
+check "readiness at release 2 refuses to retire the note while one remains" "1 of its records remain" bash -c "$X/ready $R2S --data $RT/noted 2>&1; true"
+check "readiness at release 2 reports DELETE_RECORD_TYPE on the note" "note: activation gives retired" "$X/ready" "$R2S" --data "$RT/data"
+EXPECT2=$("$X/ready" "$R2S" --data "$RT/data" | sed -n 's/^activate with //p')
+check "activation at release 2 retires the note" "PBSW_DELETE_RECORD_TYPE web_contacts note: retired" "$X/activate" "$R2S" --data "$RT/data" $EXPECT2
+check "READ_RECORD_TYPE refuses the note, which release 2 does not seal" "seals no such record type" bash -c "$X/ready $R2S --data $RT/data --type web_contacts.note 2>&1; true"
+check "release 2 serves the store" "person_verified" "$X/run" "$R2S" "${VERIFY[@]}"
 
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
