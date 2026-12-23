@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [mailbox_owner]
         authorization:
-          when: "actor.name == 'mailbox owner'"
+          when: "actor.role == 'mailbox owner'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: only the mailbox owner changes the mailbox
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
-      - {question: B-5, digest: 00e48b23b910cbe5c58952de7beb43082905bfefb2ab964650a199f55bf2fa3a}
+      - {question: B-5, digest: d4b5960a89059829bed04793f0e2fe19a7031b0ce3562f05250afaf05a81b460}

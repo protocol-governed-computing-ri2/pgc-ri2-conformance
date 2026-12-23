@@ -11,17 +11,17 @@ declaration:
   federation: web::FPNP_WEB
   members:
     - domain: web_contacts
-      release: web_contacts.3@local_unsigned.0
-      seal: c98a5080a20fe4d3adb2755b8c5a007171c4b1d66254d5ed5e805f06e59a32ec
+      release: web_contacts.4@local_unsigned.0
+      seal: c2b636db64239a1b01445569b58767cbbed23f564e082453d848e9ddfade10c4
     - domain: web_mail_client
-      release: web_mail_client.1@local_unsigned.0
-      seal: 13ea4195796b9751c3f1cbb1f242570f8d12ab00b482c54c0100cbe9ff30b0eb
+      release: web_mail_client.2@local_unsigned.0
+      seal: f6c2fc818885cfa6b9c7d7a12a02b8091dab195e7729ee0e03d4c2cd3ba7607d
     - domain: web_wallet
-      release: web_wallet.0@local_unsigned.0
-      seal: 115357b3ba1cb9b909bbe30c15672a906413d0a0fdec000ccc34581e4e7a2928
+      release: web_wallet.1@local_unsigned.0
+      seal: 7c4665142040c9e99d4404286f15cbcdfcd09829ff53931205e11ef1e9c390e5
     - domain: web_shop
-      release: web_shop.1@local_unsigned.0
-      seal: 9693d1e3ad5f87837445ace715e99d6214a9943130d180c76fa62a3b4c676d00
+      release: web_shop.2@local_unsigned.0
+      seal: b1f229cd3258e3711a215b0328c521ea2e5522310c7a66bd7f54872d00ca0586
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}
@@ -33,10 +33,10 @@ declaration:
   provenance:
     ledger: web::FEDERATION_LEDGER_WEB
     answers:
-      - {question: F-2, digest: eba9c5a6037bc361a9021e10612d88bda578a703b6df5d93b7920e88a5f9d4a3}
-      - {question: F-2, digest: e98fa3e0fb06a58639e7cbd97a3dbb6a0223730d7fde8a5aad3a9471cf66e093}
-      - {question: F-2, digest: 292639dfbea03ab6af2559d51f0625554b5ee90d0d6d469de455f3c47c87fae6}
-      - {question: F-2, digest: da8171825ecd3fec652c8bb9b8763ecbe99d74c3cc44dc2be8ad0bda792edcdb}
+      - {question: F-2, digest: 3b20651be8ac1a44764371ceead2496d2c0e9f292afb2cd53e1e50b24a675a4a}
+      - {question: F-2, digest: 2ed24b7d67bddfd2024a2998f66109e50210446ec4debd6338e54b8d9a69ea84}
+      - {question: F-2, digest: f859e6b8fb2d2e403053eb9d37c8dace6011a30623e5618fd6972520dd60c5d9}
+      - {question: F-2, digest: c47412c9334680aa7245becc629bed8bed8ff80d2ee8e632d9bbbeca6754bc23}
       - {question: F-4, digest: f8b5f539a74f745660e13821a3624a9c173c18dd566249713ee605bbc7f67c14}
       - {question: F-4, digest: fc65d760e9131d195686637d7f37096494369ac78d96d98b724846d336e62e23}
       - {question: F-4, digest: 2d978439d2a969fe926dc232909e09c50bef8492c8386c1120a1f8e375bee0ab}

@@ -1143,4 +1143,84 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
+- question: B-2
+  cr: 2
+  answer_digest: d34af7ce52b9dd642ca45b8086732674d8016f1881a19edcef8e14b3b6c24046
+  designer_said: profile.authority: confirmed in the package, from the CR CR_2:scope.owner_principal
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 2
+  answer_digest: e1369df8375af8d308293fe7dcb699cf34e650bb51a31c0929ac382485c0ce68
+  designer_said: actor.mailbox_owner: confirmed in the package, from the CR CR_2:actor.mailbox_owner, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 2
+  answer_digest: d14f13e5c0bd059adad4be8e9f9bb618526e4b0a11f8576ff664293d59548f96
+  designer_said: actor.web_contacts: confirmed in the package, from the CR CR_2:actor.web_contacts, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 2
+  answer_digest: 4573d3f511a9f7cfd0dd808fe1501201b35f01d443e8e3effef22b952ace2b6a
+  designer_said: actor.mailbox_owner (decision), actor.web_contacts (decision): confirmed in the package, from the CR CR_2:actor.mailbox_owner, CR_2:scope.change; CR_2:actor.web_contacts, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: d2e1275e1de405c1aa58b7111a11191125812c3f1a0445fc981d648a33d16d77
+  designer_said: workflow.list_inbox: confirmed in the package, from the CR CR_2:workflow.list_inbox, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: a94dfb302efa3c573d766e2e2c9ef0a8814381c43faae07bb9036fff4b3fca4e
+  designer_said: workflow.open_message: confirmed in the package, from the CR CR_2:workflow.open_message, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: d4b5960a89059829bed04793f0e2fe19a7031b0ce3562f05250afaf05a81b460
+  designer_said: workflow.mark_message: confirmed in the package, from the CR CR_2:workflow.mark_message, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: a0c0117919e869ee2690121a2f0d66009f1d1cb80c474f1f872f08885fa6d0d3
+  designer_said: workflow.send_message: confirmed in the package, from the CR CR_2:workflow.send_message, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: e0181333e4b646e7cb373bd4792a889c84b8969eda9cf43f7a2edd29c8c897c5
+  designer_said: workflow.send_notice: confirmed in the package, from the CR CR_2:workflow.send_notice, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: c82a2bdc64be20894e6eb260582ee119c0106d7637e3dd26952e3ff5254f3f72
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR CR_2:workflow.list_inbox, CR_2:scope.change; CR_2:workflow.mark_message, CR_2:scope.change; CR_2:workflow.open_message, CR_2:scope.change; CR_2:workflow.send_message, CR_2:scope.change; CR_2:workflow.send_notice, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
 ```

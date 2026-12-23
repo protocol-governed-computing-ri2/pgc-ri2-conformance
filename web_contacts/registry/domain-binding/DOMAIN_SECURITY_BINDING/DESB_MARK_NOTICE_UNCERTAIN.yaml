@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [web_mail_client]
         authorization:
-          when: "actor.name == 'web_mail_client'"
+          when: "actor.role == 'web_mail_client'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "only the notice's reply says the mail server's answer was lost (workflow.mark_notice_uncertain)"
@@ -24,5 +24,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: ec9112fa8219fa29992f4feb44d9d625e531cd0e1ea17eb9201943889c94d922}
+      - {question: B-5, digest: 0e94fe4be439592bb5885e4f34b2b2d3293e30c90261bdb1d6363fe8f23abc45}
       - {question: O-6, digest: 5c006154d472873075f3173242eef9be61cb3ab45cdc97834567bbe256e4c7bf}

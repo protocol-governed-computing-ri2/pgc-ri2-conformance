@@ -13,9 +13,12 @@ declaration:
     - grant: command
       command:
         actors: [person, contacts_administrator]
-        authorization: {when: "actor.name != ''", refuses_with: Not authorized., checked: before_the_entries}
+        authorization:
+          when: "actor.role == 'person' || actor.role == 'contacts administrator'"
+          refuses_with: Not authorized.
+          checked: before_the_entries
       reason: "a person sees only their own contact; the administrator sees any"
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 8467139a64ad8cda87f8ed149f8f26dd53f41db125fc3bc92e4433a942542a0d}
+      - {question: B-5, digest: 2ba718dd040ad57f3cd5dd26588df74b13950b7c1260ea740fa7d6590df19165}

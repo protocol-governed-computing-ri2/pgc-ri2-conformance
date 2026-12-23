@@ -3,7 +3,7 @@ envelope:
   identity: web_fun::DPNP_WEB_FUN
   kind: domain_profile
   governance:
-    authority: platform::PPAU_DOMAINS
+    authority: web_fun::DPAU_WEB_FUN
     governed_by: [platform::PPNP_LOCAL_UNSIGNED]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_fun_domain_owner]
@@ -12,7 +12,8 @@ declaration:
   change: new
   subjects: "One Collatz step. Halve the current number if it is even. If it is odd, triple it and add 1. Both operations on an odd number together count as one step. Playing the game. The player enters a positive whole number on a simple web page and sees its sequence. The step budget is the most steps a run may take. The service repeats the step in a loop. It must never use recursion or run forever. Keeping results. For each run that reaches 1, the service tries to append the start and its sequence to the result log described in section 2. A person cleans up the log by hand."
   authority_claim:
-    concern_of: platform::PPAU_DOMAINS
+    authority: claimed
+    basis: "web_fun keeps the Collatz runs its users ask for, so its owner decides every change to its rules."
   depends_on: []
   federations: []
   kinds_proposed: []
@@ -25,7 +26,7 @@ declaration:
       - {question: P-1, digest: 88cf51998167be9f0a94ff4054914a455999963964383059a69d64abb7a0901e}
       - {question: P-2, digest: ea6f56ee5ade0d863b79c56174b40d52dc9f8dcf2c82b55895d6394db3725e93}
       - {question: B-1, digest: 50a2f24b1c47b3316952ac9732afd68e41db95b6e0379ac7b723192355e5bf73}
-      - {question: B-2, digest: 6af37f8b17fd8969dde1b10677a69ce05f4b12cce4cd26f243c64cb802b028d3}
+      - {question: B-2, digest: c4f9389889273405cf57d95b4ca9e443eb5e3b580b4f98c6970cef074156ae7f}
       - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
       - {question: B-8, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
       - {question: C-5, digest: b16903915e533413a5c3e8e5db9ef8acb317003a5bea4e9040cf87d76af52db4}

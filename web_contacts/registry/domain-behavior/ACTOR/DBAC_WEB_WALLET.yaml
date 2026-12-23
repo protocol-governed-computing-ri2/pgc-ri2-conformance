@@ -11,7 +11,8 @@ declaration:
   actor: web_wallet
   identified_by: declared_name
   declared_as: web_wallet
+  kind: member
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: be769b81491be332a0901880cb6d380d0b8c3745517863cf57100b9942d7259e}
+      - {question: B-4, digest: 2b8c12d6d6a6bd36f19068725c120b31132b2225ae4b41de3500de14d44c35a3}

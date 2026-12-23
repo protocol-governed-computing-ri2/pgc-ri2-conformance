@@ -32,12 +32,12 @@ DATA=${DATA:-$W/data/drive}
 SECRETS=${SECRETS:-$W/data/platform/secrets}
 GUIDE=$W/pgc-ri2-conformance/testdrive.txt
 PORT=7879
-FM=$STORE/federations/web/releases/2/manifest
+FM=$STORE/federations/web/releases/3/manifest
 RELEASES=(
-  "$STORE/local_unsigned.0/web_contacts/releases/3/binding"
-  "$STORE/local_unsigned.0/web_mail_client/releases/1/binding"
-  "$STORE/local_unsigned.0/web_wallet/releases/0/binding"
-  "$STORE/local_unsigned.0/web_shop/releases/1/binding"
+  "$STORE/local_unsigned.0/web_contacts/releases/4/binding"
+  "$STORE/local_unsigned.0/web_mail_client/releases/2/binding"
+  "$STORE/local_unsigned.0/web_wallet/releases/1/binding"
+  "$STORE/local_unsigned.0/web_shop/releases/2/binding"
 )
 
 GMAIL=no
@@ -78,6 +78,20 @@ for r in "${RELEASES[@]}"; do
   fi
 done
 
+# the owner, Bhash Ganti, gives each cast person the roles the cast lists, once per domain: a drive
+# that resumes keeps every holding the owner changed since. A role belongs to the domain that declares it
+OWNER=bachipeachy@gmail.com
+for r in "${RELEASES[@]}"; do
+  ns=$(basename "$(dirname "$(dirname "$(dirname "$r")")")")
+  [ -f "$DATA/$ns/roles.given" ] && continue
+  python3 -I -c 'import json,sys; [print(p["email_address"] + "\t" + w) for p in json.load(open(sys.argv[1]))["people"] for w in p["roles"]]' \
+    "$W/pgc-ri2-conformance/cast/CAST.json" | while IFS=$'\t' read -r who role; do
+    out=$("$X/roles" assign "$r" --data "$DATA" --evidence "$EVIDENCE" --by "$OWNER" "$who" "$role" 2>&1)
+    case "$out" in *"declares no role"*|*"is assigned"*) ;; *) echo "testdrive.sh: $ns: $out" >&2 ;; esac
+  done
+  touch "$DATA/$ns/roles.given"
+done
+
 PIDS=()
 stop() { kill "${PIDS[@]}" 2>/dev/null; wait 2>/dev/null; echo; echo "stopped; the stores stay in $DATA"; exit "${1:-0}"; }
 trap stop INT TERM
@@ -110,10 +124,7 @@ else
   [ -s "$MAILBOX_SECRETS" ] || { echo "testdrive.sh: mail failed to start; see $DATA/stand-in.log" >&2; stop 1; }
   MAIL_NOTE="Mail reaches a stand-in mailbox, owner@example.org. Every message it sends goes to $DATA/mail_sent.json."
 fi
-# each cast person's roles, so a person acts in every role they hold without signing in again
-python3 -I -c 'import json,sys; print(json.dumps({p["email_address"]: p["roles"] for p in json.load(open(sys.argv[1]))["people"]}, indent=1))' \
-  "$W/pgc-ri2-conformance/cast/CAST.json" > "$DATA/roles.json"
-"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" --guide "$GUIDE" --roles "$DATA/roles.json" > "$DATA/serve.log" 2>&1 &
+"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" --guide "$GUIDE" > "$DATA/serve.log" 2>&1 &
 PIDS+=($!)
 server=$!
 started=no
@@ -130,8 +141,8 @@ fi
 cat <<EOF
 
 The web federation is up at http://127.0.0.1:$PORT/. Sign in by email address. Each person acts
-in every role the cast gives them: bachipeachy@gmail.com holds every role. A role word such as
-"wallet operator" still works as a sign-in name.
+in every role the owner gave them, as the cast lists them: bachipeachy@gmail.com holds every role
+but the warehouse, which web_shop keeps apart from the shopkeeper and liam.adams@omnibachi.org holds.
 
 $MAIL_NOTE
 

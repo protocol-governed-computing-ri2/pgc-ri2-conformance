@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [wallet_operator]
         authorization:
-          when: "actor.name == 'wallet operator'"
+          when: "actor.role == 'wallet operator'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: only the wallet operator sees the wallets
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: 8763d63c499f2442aa76f86a5b3f9d175fa8a734ef16c913a90fba0d81355b92}
+      - {question: B-5, digest: b8b8e683dc53729e0d05b80e2e1ea776694847411b0542974d35ea4a57dbf15f}

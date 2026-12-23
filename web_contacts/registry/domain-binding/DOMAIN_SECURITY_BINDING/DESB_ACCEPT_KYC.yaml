@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [contacts_administrator]
         authorization:
-          when: "actor.name == 'contacts administrator'"
+          when: "actor.role == 'contacts administrator'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: only the administrator runs KYC (workflow.accept_kyc)
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 5ae9b60bcd57b5be4b8bbcc05813d8c49621cb74060add2bacf62d296448ab33}
+      - {question: B-5, digest: fdd9f877e668e46d5ff328c79b3d04934d2f9b23f388e9aa6b21464b76767b4e}

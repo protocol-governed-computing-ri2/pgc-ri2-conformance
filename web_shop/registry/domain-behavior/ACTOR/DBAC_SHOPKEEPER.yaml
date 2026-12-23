@@ -11,7 +11,8 @@ declaration:
   actor: shopkeeper
   identified_by: declared_name
   declared_as: shopkeeper
+  kind: role
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-4, digest: b1f7c4459691e028d468ac2f55513ff8e242d71a50621a507b00fecd5f1718e2}
+      - {question: B-4, digest: ea5f4e02ce202d709eb8d670494c5afc0b84b86bc0622415fa9b2baf552f80bf}

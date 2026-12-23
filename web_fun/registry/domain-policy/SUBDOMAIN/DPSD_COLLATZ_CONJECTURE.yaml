@@ -3,7 +3,7 @@ envelope:
   identity: web_fun::DPSD_COLLATZ_CONJECTURE
   kind: subdomain
   governance:
-    authority: platform::PPAU_DOMAINS
+    authority: web_fun::DPAU_WEB_FUN
     governed_by: [web_fun::DPNP_WEB_FUN]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_fun_domain_owner]

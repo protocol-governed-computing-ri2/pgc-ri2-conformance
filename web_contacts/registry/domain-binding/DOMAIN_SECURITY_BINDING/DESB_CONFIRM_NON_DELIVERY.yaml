@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [contacts_administrator]
         authorization:
-          when: "actor.name == 'contacts administrator'"
+          when: "actor.role == 'contacts administrator'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "only the administrator, who checked with the person, confirms that no email arrived (workflow.confirm_non_delivery)"
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 2fd0ae71602fbcaf562e274b46e3ab339b447c7c3a8c2dac20191620490789b7}
+      - {question: B-5, digest: acb863f5a78533afbb4a80cec3d6e9015300df8bbfaa8ef79db54981bce04fa0}

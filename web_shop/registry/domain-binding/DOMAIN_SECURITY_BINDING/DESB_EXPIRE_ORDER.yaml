@@ -13,7 +13,7 @@ declaration:
     - grant: command
       command:
         actors: [shopkeeper]
-        authorization: {when: "actor.name == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
+        authorization: {when: "actor.role == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
       reason: the shopkeeper may free a unit by hand before the hour does
     - grant: deadline_order_ordered
       deadline: {record: web_shop::DPOT_ORDER, state: ordered}
@@ -21,5 +21,5 @@ declaration:
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 0de842aba248f7bdced7bb2d7b8a460a96306ebc63d61a1738179156d91d0dad}
+      - {question: B-5, digest: 198a826024c0ae1e012a045e81f0c8fd0b8d4cc8ca15d729ce7216acaabb7116}
       - {question: O-7, digest: 9e3d0134328502081038a05ae6099a3729f2ff539f6c364ef710e616daf84fb4}

@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [web_mail_client]
         authorization:
-          when: "actor.name == 'web_mail_client'"
+          when: "actor.role == 'web_mail_client'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "only the wallet notice's reply completes it (workflow.complete_wallet_notice)"
@@ -24,5 +24,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 72dc8ee0936169ed82ed3577b9584a6522617ecd862bca1bf291408c2cd74c25}
+      - {question: B-5, digest: 4a08774196d90edc0c545b28372ba1ae0d063edb773fd6c2e49d19d91fdc38ba}
       - {question: O-6, digest: 9bebe41938438b7b2d8e406986199813ec4d401167f6b4496859c7b85d745ebd}

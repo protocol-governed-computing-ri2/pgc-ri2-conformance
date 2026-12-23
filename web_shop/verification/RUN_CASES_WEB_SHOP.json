@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
   "question": "O-5",
-  "requests": "75035c185cff0284a1f4b0d34ebe17cd6c7a20b1633de6240c9f14f5269cf0b2",
+  "requests": "cac4a484a78231a93d340254a5ab529c2d629ca6e204c28d10e8130d205f7ea0",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -251,12 +251,13 @@
  ],
  "run_cases": [
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "f040e9ffb2b1e08c2189aefc8ae68b095f6b1faa19adf3a66dbde1786d7293e1",
     "item": 1,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 1,
    "expect": {
     "announces": [
@@ -280,6 +281,12 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.add_item",
    "request": {
     "price": "2400",
@@ -290,12 +297,13 @@
    "workflow": "web_shop::DBWF_ADD_ITEM"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "f6b4b70ff66980b5875689cc2b3359055ee144537101b38920d2e288f3c590f7",
     "item": 2,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 2,
    "expect": {
     "announces": [],
@@ -309,6 +317,12 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.add_item",
    "request": {
     "price": "2400",
@@ -319,12 +333,13 @@
    "workflow": "web_shop::DBWF_ADD_ITEM"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "45bbdac26d07730c3acbc6ddc1db7c9b77cbdf7c11a3031efc7f892dafb15f8c",
     "item": 3,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 3,
    "expect": {
     "announces": [],
@@ -338,6 +353,12 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.add_item",
    "request": {
     "price": "cheap",
@@ -348,12 +369,13 @@
    "workflow": "web_shop::DBWF_ADD_ITEM"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "75f97f65a1f09769b58ce3b70f4ddfaa14d8d945fbe93952818686dc97216407",
     "item": 4,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 4,
    "expect": {
     "announces": [],
@@ -368,13 +390,20 @@
    },
    "given": [
     {
-     "caller": "shopkeeper",
+     "acting_as": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
       "price": "2400",
       "title": "Teapot"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.add_item",
@@ -387,12 +416,13 @@
    "workflow": "web_shop::DBWF_ADD_ITEM"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "cafd358dc5884698e41fd9935e25b8111a826ffc6439389b46674f5e1f8bbfe8",
     "item": 5,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 5,
    "expect": {
     "announces": [
@@ -417,14 +447,21 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
       "price": "2400",
       "title": "Teapot"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.add_unit",
@@ -437,12 +474,13 @@
    "workflow": "web_shop::DBWF_ADD_UNIT"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "0905fb367ef754d586e6bb9b580d2d2c1308c8ebc66b13896c49bc23a34b1d9d",
     "item": 6,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 6,
    "expect": {
     "announces": [],
@@ -456,6 +494,12 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.add_unit",
    "request": {
     "barcode": "T-009",
@@ -466,12 +510,13 @@
    "workflow": "web_shop::DBWF_ADD_UNIT"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "f097904e98dd3be656a2e96e8601394cbb01eaec1bfb669a1e037c1280ac702c",
     "item": 7,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 7,
    "expect": {
     "announces": [],
@@ -486,8 +531,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -496,13 +542,20 @@
      }
     },
     {
-     "caller": "shopkeeper",
+     "acting_as": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
       "item": "@add_item_case_lists"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.add_unit",
@@ -515,12 +568,13 @@
    "workflow": "web_shop::DBWF_ADD_UNIT"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "f094c9343c2f961efd771c35c6b42e85900def90fb6d5c0743828cc3c9ad31ba",
     "item": 8,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 8,
    "expect": {
     "announces": [],
@@ -535,14 +589,21 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
       "price": "2400",
       "title": "Teapot"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.add_unit",
@@ -585,8 +646,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -595,8 +657,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -609,6 +672,12 @@
      "expect": "shop_joined",
      "public_name": "shop.join_shop",
      "request": {}
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.place_order",
@@ -640,8 +709,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -650,8 +720,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -678,6 +749,12 @@
      "expect": "shop_joined",
      "public_name": "shop.join_shop",
      "request": {}
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.place_order",
@@ -755,8 +832,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -765,8 +843,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -788,6 +867,12 @@
      "request": {
       "unit": "@add_unit_case_on_shelf"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.pay_order",
@@ -819,8 +904,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -829,8 +915,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -862,6 +949,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.pay_order",
    "request": {
     "order": "@place_order_case_orders"
@@ -871,12 +964,13 @@
    "workflow": "web_shop::DBWF_PAY_ORDER"
   },
   {
+   "acting_as": "warehouse",
    "answer": {
     "digest": "58dfd0b21c0c55e7829af2c27ee9ac6fbc92293b14a602a1792a909fb5cd71ca",
     "item": 14,
     "question": "O-5"
    },
-   "caller": "warehouse",
+   "caller": "liam.adams@omnibachi.org",
    "case": 14,
    "expect": {
     "announces": [
@@ -904,8 +998,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -914,8 +1009,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -947,6 +1043,16 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    },
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "warehouse"
+    }
+   ],
    "public_name": "shop.pick_order",
    "request": {
     "order": "@place_order_case_orders"
@@ -956,12 +1062,13 @@
    "workflow": "web_shop::DBWF_PICK_ORDER"
   },
   {
+   "acting_as": "warehouse",
    "answer": {
     "digest": "b59968ff0e9a713e55aa8377def2f190ec0e8de8209f032afd209f1d627ba814",
     "item": 15,
     "question": "O-5"
    },
-   "caller": "warehouse",
+   "caller": "liam.adams@omnibachi.org",
    "case": 15,
    "expect": {
     "announces": [],
@@ -976,8 +1083,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -986,8 +1094,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1011,6 +1120,16 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    },
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "warehouse"
+    }
+   ],
    "public_name": "shop.pick_order",
    "request": {
     "order": "@place_order_case_orders"
@@ -1020,12 +1139,13 @@
    "workflow": "web_shop::DBWF_PICK_ORDER"
   },
   {
+   "acting_as": "warehouse",
    "answer": {
     "digest": "e32f5d247b09b78ca8f0495dc6e6ffbc00ba5f757e99e80fa5c9811cc5ef3fd5",
     "item": 16,
     "question": "O-5"
    },
-   "caller": "warehouse",
+   "caller": "liam.adams@omnibachi.org",
    "case": 16,
    "expect": {
     "announces": [],
@@ -1040,8 +1160,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1050,8 +1171,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1083,12 +1205,23 @@
      }
     },
     {
-     "caller": "warehouse",
+     "acting_as": "warehouse",
+     "caller": "liam.adams@omnibachi.org",
      "expect": "order_picked",
      "public_name": "shop.pick_order",
      "request": {
       "order": "@place_order_case_orders"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    },
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "warehouse"
     }
    ],
    "public_name": "shop.ship_order",
@@ -1127,8 +1260,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1137,8 +1271,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1160,6 +1295,12 @@
      "request": {
       "unit": "@add_unit_case_on_shelf"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.cancel_order",
@@ -1191,8 +1332,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1201,8 +1343,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1234,6 +1377,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.cancel_order",
    "request": {
     "order": "@place_order_case_orders"
@@ -1263,8 +1412,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1273,14 +1423,21 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
       "item": "@add_item_case_lists"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.view_unit",
@@ -1345,7 +1502,7 @@
     "title": "Teapot"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_ADD_ITEM#command",
+   "stops_at": "web_shop::DESB_ADD_ITEM#role",
    "workflow": "web_shop::DBWF_ADD_ITEM"
   },
   {
@@ -1369,8 +1526,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1379,8 +1537,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1412,12 +1571,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.pick_order",
    "request": {
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_PICK_ORDER#command",
+   "stops_at": "web_shop::DESB_PICK_ORDER#role",
    "workflow": "web_shop::DBWF_PICK_ORDER"
   },
   {
@@ -1441,8 +1606,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1451,22 +1617,29 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.add_unit",
    "request": {
     "barcode": "T-002",
     "item": "@add_item_case_lists"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_ADD_UNIT#command",
+   "stops_at": "web_shop::DESB_ADD_UNIT#role",
    "workflow": "web_shop::DBWF_ADD_UNIT"
   },
   {
+   "acting_as": "warehouse",
    "answer": {
     "digest": "73b6fcf9dd5b6b2c85f9f11d719ccb048b6230210fb53693de606e4b9ccdbe14",
     "item": 24,
     "question": "O-5"
    },
-   "caller": "warehouse",
+   "caller": "liam.adams@omnibachi.org",
    "case": 24,
    "expect": {
     "announces": [],
@@ -1481,8 +1654,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1491,8 +1665,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1501,12 +1676,22 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    },
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "warehouse"
+    }
+   ],
    "public_name": "shop.place_order",
    "request": {
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_PLACE_ORDER#command",
+   "stops_at": "web_shop::DESB_PLACE_ORDER#role",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   },
   {
@@ -1530,8 +1715,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1540,8 +1726,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1573,7 +1760,8 @@
      }
     },
     {
-     "caller": "warehouse",
+     "acting_as": "warehouse",
+     "caller": "liam.adams@omnibachi.org",
      "expect": "order_picked",
      "public_name": "shop.pick_order",
      "request": {
@@ -1581,12 +1769,22 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    },
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "warehouse"
+    }
+   ],
    "public_name": "shop.ship_order",
    "request": {
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_SHIP_ORDER#command",
+   "stops_at": "web_shop::DESB_SHIP_ORDER#role",
    "workflow": "web_shop::DBWF_SHIP_ORDER"
   },
   {
@@ -1610,8 +1808,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1620,8 +1819,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1630,12 +1830,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.view_unit",
    "request": {
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_VIEW_UNIT#command",
+   "stops_at": "web_shop::DESB_VIEW_UNIT#role",
    "workflow": "web_shop::DBWF_VIEW_UNIT"
   },
   {
@@ -1669,8 +1875,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1679,8 +1886,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1710,6 +1918,12 @@
      "request": {
       "order": "@place_order_case_orders"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.place_order",
@@ -1812,16 +2026,17 @@
    "public_name": "shop.join_shop",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_JOIN_SHOP#command",
+   "stops_at": "web_shop::DESB_JOIN_SHOP#role",
    "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "0997baedd06487e86f8871ee0e03fbe7a7cde0d143a479c55746bc573c24c631",
     "item": 31,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 31,
    "expect": {
     "announces": [],
@@ -1835,10 +2050,16 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.join_shop",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_JOIN_SHOP#command",
+   "stops_at": "web_shop::DESB_JOIN_SHOP#role",
    "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
@@ -1862,8 +2083,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1872,14 +2094,21 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
       "item": "@add_item_case_lists"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.place_order",
@@ -1947,8 +2176,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -1957,8 +2187,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -1986,6 +2217,12 @@
      "expect": "shop_joined",
      "public_name": "shop.join_shop",
      "request": {}
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.pay_order",
@@ -2017,8 +2254,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2027,8 +2265,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2056,6 +2295,12 @@
      "expect": "shop_joined",
      "public_name": "shop.join_shop",
      "request": {}
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.cancel_order",
@@ -2087,8 +2332,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2097,8 +2343,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2120,6 +2367,12 @@
      "request": {
       "unit": "@add_unit_case_on_shelf"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.cancel_order",
@@ -2151,8 +2404,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2161,8 +2415,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2186,6 +2441,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.pay_order",
    "request": {
     "order": "@place_order_case_orders"
@@ -2195,12 +2456,13 @@
    "workflow": "web_shop::DBWF_PAY_ORDER"
   },
   {
+   "acting_as": "shopkeeper",
    "answer": {
     "digest": "d40af7e51976b3aada6d76b3ff2b9a4016689e4a7d4c80cc9352dbf25bb428cc",
     "item": 38,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
+   "caller": "isha.adams@omnibachi.org",
    "case": 38,
    "expect": {
     "announces": [
@@ -2222,8 +2484,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2232,8 +2495,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2255,6 +2519,12 @@
      "request": {
       "unit": "@add_unit_case_on_shelf"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.expire_order",
@@ -2286,8 +2556,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2296,8 +2567,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2321,21 +2593,28 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.expire_order",
    "request": {
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_EXPIRE_ORDER#command",
+   "stops_at": "web_shop::DESB_EXPIRE_ORDER#role",
    "workflow": "web_shop::DBWF_EXPIRE_ORDER"
   },
   {
+   "acting_as": "warehouse",
    "answer": {
     "digest": "910fc37d558d7ace570ead19dfb288bd0778457fea265a5ed407a22285924453",
     "item": 40,
     "question": "O-5"
    },
-   "caller": "warehouse",
+   "caller": "liam.adams@omnibachi.org",
    "case": 40,
    "expect": {
     "announces": [
@@ -2350,8 +2629,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2360,8 +2640,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2393,6 +2674,16 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    },
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "warehouse"
+    }
+   ],
    "public_name": "shop.list_orders",
    "request": {
     "stage": "paid"
@@ -2422,8 +2713,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2432,8 +2724,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2456,12 +2749,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
    "public_name": "shop.list_orders",
    "request": {
     "stage": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_LIST_ORDERS#command",
+   "stops_at": "web_shop::DESB_LIST_ORDERS#role",
    "workflow": "web_shop::DBWF_LIST_ORDERS"
   },
   {
@@ -2485,8 +2784,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2495,8 +2795,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2517,6 +2818,12 @@
      "request": {
       "unit": "@add_unit_case_on_shelf"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.my_orders",
@@ -2548,8 +2855,9 @@
    },
    "given": [
     {
+     "acting_as": "shopkeeper",
      "as": "add_item_case_lists",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "item_added",
      "public_name": "shop.add_item",
      "request": {
@@ -2558,8 +2866,9 @@
      }
     },
     {
+     "acting_as": "shopkeeper",
      "as": "add_unit_case_on_shelf",
-     "caller": "shopkeeper",
+     "caller": "isha.adams@omnibachi.org",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
@@ -2580,6 +2889,12 @@
      "request": {
       "unit": "@add_unit_case_on_shelf"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
     }
    ],
    "public_name": "shop.my_orders",

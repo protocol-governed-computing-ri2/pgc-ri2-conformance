@@ -1,7 +1,7 @@
 # CR_2_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 2
-merges: `afa514cb25e57591514142d089a545c8407c3fde0fb8b9e4535922d8b36894f5` · `524251b4cbf1cfcfdba9e3aa6557c6f3a7f66b1cb9e56387f0f340ac3e6ef627`
+merges: `b4fc35fffea4340ebb888fb69da98d8ae90829895f0bd1c978adb1a8d22e71a7` · `91fc87415f470ac03437bd2d10fbcccd2c94201ced15be7bbb00dc2bf77187bf`
 
 ## P. Problem
 
@@ -234,7 +234,7 @@ fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in princip
 
 ### B-5 · authorization · Which actors may call each operation, and when?
 `many` · seeds `DBAC`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the actors declare a kind, `actor.role`, the actor the caller acts as; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: register contact
   actors:
@@ -1140,7 +1140,7 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
 
 ### O-5 · case · Given a state, which outcome does a request give, and why?
 `many` · seeds the run cases and planted defects · traces `industry`
-fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
+fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
 ```yaml
 - when: register contact
   caller: person

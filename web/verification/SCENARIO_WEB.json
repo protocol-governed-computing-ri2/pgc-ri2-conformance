@@ -1,7 +1,55 @@
 {
  "federation": "web",
- "about": "Every person in the cast registers with web_contacts, and web_mail_client sends each one the notice that completes their registration. The contacts administrator then accepts KYC for each person who asked for a wallet. web_wallet enrolls each one under web_contacts' reference alone, and opens one ETH, one BTC and one USD wallet for them. The wallet notice makes each of them a wallet holder. Last, a member domain verifies Bachi Peachy by the address. After the run, web_wallet's views list three users and nine wallets, under User_IDs and references, never under a name.",
+ "about": "Bhash Ganti, who owns every member, first gives each cast person the roles the cast lists. Every person in the cast then registers with web_contacts, and web_mail_client sends each one the notice that completes their registration. Bhash, acting as the contacts administrator, then accepts KYC for each person who asked for a wallet. web_wallet enrolls each one under web_contacts' reference alone, and opens one ETH, one BTC and one USD wallet for them. The wallet notice makes each of them a wallet holder. Last, a member domain verifies Bachi Peachy by the address. After the run, web_wallet's views list three users and nine wallets, under User_IDs and references, never under a name.",
  "steps": [
+  {
+   "assign": "contacts administrator",
+   "domain": "web_contacts",
+   "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "mailbox owner",
+   "domain": "web_mail_client",
+   "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "mailbox owner",
+   "domain": "web_mail_client",
+   "principal": "fakepeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "wallet operator",
+   "domain": "web_wallet",
+   "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "wallet operator",
+   "domain": "web_wallet",
+   "principal": "gomer.adams@omnibachi.org",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "shopkeeper",
+   "domain": "web_shop",
+   "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "shopkeeper",
+   "domain": "web_shop",
+   "principal": "isha.adams@omnibachi.org",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "warehouse",
+   "domain": "web_shop",
+   "principal": "liam.adams@omnibachi.org",
+   "by": "bachipeachy@gmail.com"
+  },
   {
    "caller": "fakepeachy@gmail.com",
    "domain": "web_contacts",
@@ -140,7 +188,7 @@
    ]
   },
   {
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "domain": "web_contacts",
    "operation": "contacts.accept_kyc",
    "request": {
@@ -177,10 +225,11 @@
      "operation": "web_contacts.complete_wallet_notice",
      "outcome": "wallet_notice_sent"
     }
-   ]
+   ],
+   "role": "contacts administrator"
   },
   {
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "domain": "web_contacts",
    "operation": "contacts.accept_kyc",
    "request": {
@@ -217,10 +266,11 @@
      "operation": "web_contacts.complete_wallet_notice",
      "outcome": "wallet_notice_sent"
     }
-   ]
+   ],
+   "role": "contacts administrator"
   },
   {
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "domain": "web_contacts",
    "operation": "contacts.accept_kyc",
    "request": {
@@ -257,7 +307,8 @@
      "operation": "web_contacts.complete_wallet_notice",
      "outcome": "wallet_notice_sent"
     }
-   ]
+   ],
+   "role": "contacts administrator"
   },
   {
    "caller": "member domain",

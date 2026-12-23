@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "e7b7aea592969d4abb7996bc9aa84fe5c77f17c03bf133115eb8800f2ad8c02c",
+  "requests": "40ca3676a8f2f56ec0820dd7059f04e7a4ea2ebe7b0c5fc6354543c84dc8b256",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -748,7 +748,7 @@
     "last_name": "Adams"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_REGISTER_CONTACT#command",
+   "stops_at": "web_contacts::DESB_REGISTER_CONTACT#role",
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
@@ -881,16 +881,17 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_VIEW_CONTACT#command",
+   "stops_at": "web_contacts::DESB_VIEW_CONTACT#role",
    "workflow": "web_contacts::DBWF_VIEW_CONTACT"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "e45d54196609fae8f7b0b62baa2fa9d84e5cac593e7608b705519df2c6421f4c",
     "item": 13,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 13,
    "expect": {
     "announces": [
@@ -924,6 +925,12 @@
       "first_name": "Gomer",
       "last_name": "Adams"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.list",
@@ -967,7 +974,7 @@
    "public_name": "contacts.list",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_LIST_CONTACTS#command",
+   "stops_at": "web_contacts::DESB_LIST_CONTACTS#role",
    "workflow": "web_contacts::DBWF_LIST_CONTACTS"
   },
   {
@@ -1177,7 +1184,7 @@
     "current_email": "fakepeachy+new@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command",
+   "stops_at": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#role",
    "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
   },
   {
@@ -1334,7 +1341,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_FORGET_CONTACT#command",
+   "stops_at": "web_contacts::DESB_FORGET_CONTACT#role",
    "workflow": "web_contacts::DBWF_FORGET_CONTACT"
   },
   {
@@ -1408,12 +1415,13 @@
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "edad438a976cfd039dedd17125ee017de311e8e424336ec9727c93903c671355",
     "item": 23,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 23,
    "expect": {
     "announces": [
@@ -1452,6 +1460,12 @@
      "request": {
       "contact": "@register_contact_case_wallet_left_out"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.forget",
@@ -1576,7 +1590,7 @@
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_VERIFY_PERSON#command",
+   "stops_at": "web_contacts::DESB_VERIFY_PERSON#role",
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
   },
   {
@@ -1754,7 +1768,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_COMPLETE_REGISTRATION#command",
+   "stops_at": "web_contacts::DESB_COMPLETE_REGISTRATION#role",
    "workflow": "web_contacts::DBWF_COMPLETE_REGISTRATION"
   },
   {
@@ -1807,12 +1821,13 @@
    "workflow": "web_contacts::DBWF_FAIL_NOTICE"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "5b3ad3669f4fe1e013c21fd1328a360294b127b06f648682a39b7c15e82cdc0a",
     "item": 32,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 32,
    "expect": {
     "announces": [],
@@ -1839,12 +1854,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.fail_notice",
    "request": {
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_FAIL_NOTICE#command",
+   "stops_at": "web_contacts::DESB_FAIL_NOTICE#role",
    "workflow": "web_contacts::DBWF_FAIL_NOTICE"
   },
   {
@@ -1897,12 +1918,13 @@
    "workflow": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "1a0f9670ee16b8f6f228e4aebd7b1010160101812584efcbe0f19f9d6ac67ce9",
     "item": 34,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 34,
    "expect": {
     "announces": [
@@ -1945,6 +1967,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.retry_notice",
@@ -2001,16 +2029,17 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_RETRY_NOTICE#command",
+   "stops_at": "web_contacts::DESB_RETRY_NOTICE#role",
    "workflow": "web_contacts::DBWF_RETRY_NOTICE"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "eb19caf360fb50f5de20229beb9f0262b537d4ea5b34fb8555be12a4e078afbe",
     "item": 36,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 36,
    "expect": {
     "announces": [],
@@ -2037,6 +2066,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.retry_notice",
    "request": {
     "contact": "@register_contact_case_wants_wallet"
@@ -2046,12 +2081,13 @@
    "workflow": "web_contacts::DBWF_RETRY_NOTICE"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "fdb6123260201700c1ae15d35d922041c738493a42ad86b8bde6414feeb762cf",
     "item": 37,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 37,
    "expect": {
     "announces": [
@@ -2092,6 +2128,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.confirm_non_delivery",
@@ -2148,7 +2190,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command",
+   "stops_at": "web_contacts::DESB_CONFIRM_NON_DELIVERY#role",
    "workflow": "web_contacts::DBWF_CONFIRM_NON_DELIVERY"
   },
   {
@@ -2240,12 +2282,13 @@
    "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "95606ad73d6006ee65ea66759a288530e9093a7827e22bbbfac724006b4105ff",
     "item": 41,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 41,
    "expect": {
     "announces": [],
@@ -2272,12 +2315,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.give_address",
    "request": {
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_GIVE_ADDRESS#command",
+   "stops_at": "web_contacts::DESB_GIVE_ADDRESS#role",
    "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
   },
   {
@@ -2321,12 +2370,13 @@
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "766cb068591c0e11333675fd470723377b1821a92fad8d78e3dcad2a13e3c07c",
     "item": 43,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 43,
    "expect": {
     "announces": [],
@@ -2353,12 +2403,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.mark_notice_uncertain",
    "request": {
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command",
+   "stops_at": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#role",
    "workflow": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN"
   },
   {
@@ -2410,12 +2466,13 @@
    "workflow": "web_contacts::DBWF_FORGET_CONTACT"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "bcd8785d5f11043f0ccc0cc51236e4826da0d364364c71dee6c51ce1a9a71662",
     "item": 45,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 45,
    "expect": {
     "announces": [
@@ -2457,6 +2514,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.forget",
    "request": {
     "contact": "@register_contact_case_wants_wallet"
@@ -2466,12 +2529,13 @@
    "workflow": "web_contacts::DBWF_FORGET_CONTACT"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "f3d3d10b4d2da02af11cb849f78d9424c1308604a5d12349d9d99ffa6ba94529",
     "item": 46,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 46,
    "expect": {
     "announces": [
@@ -2511,6 +2575,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.forget",
@@ -2569,12 +2639,13 @@
    "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "711d972171bf6bca729012119bdccda9dc226b0f7d8d129867b5deb4ecc4aebf",
     "item": 48,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 48,
    "expect": {
     "announces": [
@@ -2623,6 +2694,12 @@
       "contact": "@register_contact_case_wants_wallet",
       "current_email": "fakepeachy+new@gmail.com"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.forget",
@@ -2693,12 +2770,19 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "contact_forgotten",
      "public_name": "contacts.forget",
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.register",
@@ -2711,12 +2795,13 @@
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "77bb41ccc39bbeda5c3dd4d21b390cdd803b575ad510a134d214dce889efe976",
     "item": 50,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 50,
    "expect": {
     "announces": [
@@ -2760,6 +2845,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.accept_kyc",
@@ -2818,7 +2909,7 @@
     "kyc_grounds": "passport checked"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_ACCEPT_KYC#command",
+   "stops_at": "web_contacts::DESB_ACCEPT_KYC#role",
    "workflow": "web_contacts::DBWF_ACCEPT_KYC"
   },
   {
@@ -2869,13 +2960,20 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
       "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.forget",
@@ -2927,13 +3025,20 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
       "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.verify",
@@ -2945,12 +3050,13 @@
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
   },
   {
+   "acting_as": "contacts administrator",
    "answer": {
     "digest": "c8467f1746eed47bac1d6f0d41e319c198bc51bbe6fc239a93329c16c462c994",
     "item": 54,
     "question": "O-5"
    },
-   "caller": "contacts administrator",
+   "caller": "bachipeachy@gmail.com",
    "case": 54,
    "expect": {
     "announces": [
@@ -2994,6 +3100,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.reject_kyc",
@@ -3052,7 +3164,7 @@
     "kyc_grounds": "document expired"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_REJECT_KYC#command",
+   "stops_at": "web_contacts::DESB_REJECT_KYC#role",
    "workflow": "web_contacts::DBWF_REJECT_KYC"
   },
   {
@@ -3096,13 +3208,20 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_rejected",
      "public_name": "contacts.reject_kyc",
      "request": {
       "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "document expired"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.verify",
@@ -3161,13 +3280,20 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_rejected",
      "public_name": "contacts.reject_kyc",
      "request": {
       "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "document expired"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.forget",
@@ -3219,13 +3345,20 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
       "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.give_pseudonym",
@@ -3277,7 +3410,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3286,12 +3420,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.give_pseudonym",
    "request": {
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_GIVE_PSEUDONYM#command",
+   "stops_at": "web_contacts::DESB_GIVE_PSEUDONYM#role",
    "workflow": "web_contacts::DBWF_GIVE_PSEUDONYM"
   },
   {
@@ -3343,13 +3483,20 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
       "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.request_wallet_notice",
@@ -3401,7 +3548,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3410,12 +3558,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.request_wallet_notice",
    "request": {
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command",
+   "stops_at": "web_contacts::DESB_REQUEST_WALLET_NOTICE#role",
    "workflow": "web_contacts::DBWF_REQUEST_WALLET_NOTICE"
   },
   {
@@ -3467,7 +3621,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3482,6 +3637,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.complete_wallet_notice",
@@ -3533,7 +3694,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3550,12 +3712,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.complete_wallet_notice",
    "request": {
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command",
+   "stops_at": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#role",
    "workflow": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE"
   },
   {
@@ -3599,7 +3767,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3614,6 +3783,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.give_address",
@@ -3665,7 +3840,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3688,6 +3864,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.give_pseudonym",
@@ -3746,7 +3928,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3769,6 +3952,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.forget",
@@ -3820,7 +4009,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3843,6 +4033,12 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
     }
    ],
    "public_name": "contacts.vouch_for_shopper",
@@ -3894,7 +4090,8 @@
      }
     },
     {
-     "caller": "contacts administrator",
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
@@ -3919,12 +4116,18 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
    "public_name": "contacts.vouch_for_shopper",
    "request": {
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command",
+   "stops_at": "web_contacts::DESB_VOUCH_FOR_SHOPPER#role",
    "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
   }
  ],

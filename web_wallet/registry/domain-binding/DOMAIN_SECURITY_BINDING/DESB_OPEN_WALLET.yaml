@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [wallet_operator]
         authorization:
-          when: "actor.name == 'wallet operator'"
+          when: "actor.role == 'wallet operator'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "the wallet operator opens another wallet for a user; the first wallet opens when the user is enrolled (purpose.three_kinds)"
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: b661d0d357e0f0b5584cfb31926f16d3631eff89a819c791c99a2306de9c1241}
+      - {question: B-5, digest: a0eb5532c8d46d9aff8b18c5d7031c015682b4203299a42c1a8377a3b5d95030}

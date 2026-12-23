@@ -11,7 +11,8 @@ declaration:
   actor: person
   identified_by: declared_name
   declared_as: person
+  kind: person
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: 29eef5bbc82a0f18b0ec16fe5405c8c664d68f6e20807e1cb5746bdd8d1325d6}
+      - {question: B-4, digest: 9ed3acde1b8f84123078e99044cb2a530442144033ce7310c759e0bb55535201}

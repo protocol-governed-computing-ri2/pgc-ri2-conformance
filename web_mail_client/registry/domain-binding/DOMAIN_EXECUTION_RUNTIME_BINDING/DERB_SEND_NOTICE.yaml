@@ -12,7 +12,7 @@ declaration:
   component:
     digest: a3cdf0f59770caa3754c5c2f710ba252504a87b2e51fe64029b7d2ecd92af3f4
   check:
-    record: 8abc4d62112a9e3ef582bd150020652c62568581a47651517985663c6b28657d
+    record: 572e8fde01ebbd7e6806ea5c102473509613506e24e5d508a468c28368912bc8
   place: mailbox
   base: 55655
   per_record: 0

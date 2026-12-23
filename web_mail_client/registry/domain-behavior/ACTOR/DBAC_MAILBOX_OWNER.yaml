@@ -11,7 +11,8 @@ declaration:
   actor: mailbox_owner
   identified_by: declared_name
   declared_as: mailbox owner
+  kind: role
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
-      - {question: B-4, digest: 797649cc2394c9b415dbe45a44acb968dd23ea626a76101ff631e7c217b508f9}
+      - {question: B-4, digest: e1369df8375af8d308293fe7dcb699cf34e650bb51a31c0929ac382485c0ce68}

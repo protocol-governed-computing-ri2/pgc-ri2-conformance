@@ -1,18 +1,18 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BEHAVIOR
-name: web_contacts.3@local_unsigned.0
-baseline: ada4fc3ee0157e39ab6090c94174d2217c6123286b7afe8147774d4a6a0d582c
+name: web_contacts.4@local_unsigned.0
+baseline: 4e0d2491b1b5b11354a6485962d3e841cdd356fdc27e45a80bc9fb9b18acf6a9
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DBAC_CONTACTS_ADMINISTRATOR, file: ../registry/domain-behavior/ACTOR/DBAC_CONTACTS_ADMINISTRATOR.yaml, sha256: ec3fc3f0ffc9336309e78df39eeeab43e30032422c20d091a0dd27ceb69c4c67}
-  - {identity: web_contacts::DBAC_MEMBER_DOMAIN, file: ../registry/domain-behavior/ACTOR/DBAC_MEMBER_DOMAIN.yaml, sha256: c0d8ffd66fe54147704d689f0a6603ff09e0b6666349de4b7ee96bcbd9fd6a84}
-  - {identity: web_contacts::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 613eda20da565747cae1b9b2700ed6ce90faf136aceeb9cddfc6c204a9f59c32}
-  - {identity: web_contacts::DBAC_WEB_MAIL_CLIENT, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_MAIL_CLIENT.yaml, sha256: 4129910ceeacdec6aa70a3b26a7e34dc87799f2a94bd3c4c1f376f8133d91dbf}
-  - {identity: web_contacts::DBAC_WEB_SHOP, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_SHOP.yaml, sha256: d9c7a2ef6fc59f6db228a4106bfd5bed0ab4c93080e6403f942342bf84215bd1}
-  - {identity: web_contacts::DBAC_WEB_WALLET, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_WALLET.yaml, sha256: 44c2bbbf3a61a0323cdc6118b2145b2119e348e63f7060d7b23ac52a72458570}
+  - {identity: web_contacts::DBAC_CONTACTS_ADMINISTRATOR, file: ../registry/domain-behavior/ACTOR/DBAC_CONTACTS_ADMINISTRATOR.yaml, sha256: f7878a4a26b427e54a66e5a7a2c5156486c6a39be2d6d5221bbd2d458d1e5680}
+  - {identity: web_contacts::DBAC_MEMBER_DOMAIN, file: ../registry/domain-behavior/ACTOR/DBAC_MEMBER_DOMAIN.yaml, sha256: 8181d0c7319df89da569eb6dacdc98fb6cb0e8a9c312bc75ca69d544c0408801}
+  - {identity: web_contacts::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: e27e605301b1c522500f5aa0743f85ebb0ee445feb5756beddb2318846c13a77}
+  - {identity: web_contacts::DBAC_WEB_MAIL_CLIENT, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_MAIL_CLIENT.yaml, sha256: f20e07a4387a5a4847941bafb5a325f78c5819a5a51beab4807ec3b7c133f5b2}
+  - {identity: web_contacts::DBAC_WEB_SHOP, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_SHOP.yaml, sha256: 1e33b5a38ac0023b6a490cc5e745f31b263e92f9c470cbf5fa5acd88726b4783}
+  - {identity: web_contacts::DBAC_WEB_WALLET, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_WALLET.yaml, sha256: 375309389cd641e902a3ef09974c15b8db8c25ed106f1d42273953e775ff9452}
   - {identity: web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_CHANGE_CONTACT_EMAIL.yaml, sha256: dde03c2eeeabcdd03ea67d7989b6b4e1b3f45e522988797e77da0298bb226210}
   - {identity: web_contacts::DBCC_CHECK_REGISTER_CONTACT, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_REGISTER_CONTACT.yaml, sha256: ae63fcee44cf3eae6375c0b82c11dd1fec4778da965db35ef4acf27e3bae6e9f}
   - {identity: web_contacts::DBEV_ADDRESS_GIVEN, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_ADDRESS_GIVEN.yaml, sha256: a081c67ede5d06ce628ed0647033079b75fcbde2bd7ce373d9c6949a381b168f}

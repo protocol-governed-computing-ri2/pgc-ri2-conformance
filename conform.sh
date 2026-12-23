@@ -279,9 +279,20 @@ R2=$TMP/releases2/$(ls "$TMP/releases2" | head -1)
 CR3=$D/dossier/change_requests/cr_3/CR_3_PARENT_WEB_CONTACTS.md
 check "CR_3, the shop path, checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CR3" "$W" "$TMP/carry3"
+cr_copy "$TMP/contacts_release3" web_contacts 3
+DC3=$TMP/contacts_release3/web_contacts
+check "CR_3 projects in a copy of the dossier that holds CR_0 to CR_3 alone" "change request 3" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$DC3/dossier/change_requests/cr_3/CR_3_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
 check "release 3 builds on release 2 from CR_3, the shop path, the same as a build from scratch" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases3" \
-  --change "$D/dossier/CR_3_DIFF_WEB_CONTACTS.md" --predecessor "$R2"
+  python3 -I "$T/build.py" domain "$DC3" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases3" \
+  --change "$DC3/dossier/CR_3_DIFF_WEB_CONTACTS.md" --predecessor "$R2"
+R3=$TMP/releases3/$(ls "$TMP/releases3" | head -1)
+CR4=$D/dossier/change_requests/cr_4/CR_4_PARENT_WEB_CONTACTS.md
+check "CR_4, the contacts administrator as a role, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR4" "$W" "$TMP/carry4"
+check "release 4 builds on release 3 from CR_4: a person acts as the contacts administrator only while they hold the role" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases4" \
+  --change "$D/dossier/CR_4_DIFF_WEB_CONTACTS.md" --predecessor "$R3"
 check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $DC0 $PL $W $D/verification/defects/BUILD_DEFECTS.json"
 # a copy of the domain, with one edit, built into its own scratch store
@@ -329,9 +340,20 @@ check "web_mail_client's CR_0 projects in a copy of the dossier that holds it al
 check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server, and only web_contacts asks for a notice" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$MC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
 MR0=$TMP/mail_releases/$(ls "$TMP/mail_releases" | head -1)
+cr_copy "$TMP/mail_release1" web_mail_client 1
+MC1C=$TMP/mail_release1/web_mail_client
+check "web_mail_client's CR_1 projects in a copy of the dossier that holds CR_0 and CR_1 alone" "change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$MC1C/dossier/change_requests/cr_1/CR_1_PARENT_WEB_MAIL_CLIENT.md" "$W/pgc-ri2-transformation"
 check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a build from scratch" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases" \
-  --change "$MD/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
+  python3 -I "$T/build.py" domain "$MC1C" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases1" \
+  --change "$MC1C/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
+MR1=$TMP/mail_releases1/$(ls "$TMP/mail_releases1" | head -1)
+CR2M=$MD/dossier/change_requests/cr_2/CR_2_PARENT_WEB_MAIL_CLIENT.md
+check "web_mail_client's CR_2, the mailbox owner as a role, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR2M" "$W" "$TMP/carry_mail2"
+check "web_mail_client's release 2 builds on release 1 from CR_2: a person reads the mailbox only while they hold the mailbox owner role" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases2" \
+  --change "$MD/dossier/CR_2_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR1"
 
 }
 
@@ -345,10 +367,40 @@ check "every web_wallet name survives a new note, heading, message and refusal" 
   python3 -I "$T/tests/contract_cases.py" "$WD" open_wallet rule.valid_kind
 check "web_wallet's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRW" "$W" "$TMP/carry_wallet"
+CR1W=$WD/dossier/change_requests/cr_1/CR_1_PARENT_WEB_WALLET.md
+check "web_wallet's CR_1, the wallet operator as a role, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR1W" "$W" "$TMP/carry_wallet1"
+cr_copy "$TMP/wallet_release0" web_wallet 0
+WC0=$TMP/wallet_release0/web_wallet
+check "web_wallet's CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$WC0/dossier/change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md" "$W/pgc-ri2-transformation"
 check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BTC and one USD wallet, a person lists their own, and a forget deletes the user" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
+  python3 -I "$T/build.py" domain "$WC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
 check "construction refuses a request or event path with no grant, and a grant whose condition its constitution lacks" "cases, 0 failed" \
-  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WD $PL $W $WD/verification/defects/BUILD_DEFECTS.json"
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WC0 $PL $W $WC0/verification/defects/BUILD_DEFECTS.json"
+WR0=$TMP/wallet_releases/$(ls "$TMP/wallet_releases" | head -1)
+check "web_wallet's release 1 builds on release 0 from CR_1: a person acts as the wallet operator only while they hold the role" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases" \
+  --change "$WD/dossier/CR_1_DIFF_WEB_WALLET.md" --predecessor "$WR0"
+# the owner assigns and revokes the role in a store of its own; only the owner may, and only a role
+# the domain declares (doc/PRINCIPALS_AND_ROLES.md §8)
+WW2=$INTO/snapshots/local_unsigned.0/web_wallet/releases/1/binding
+RD=$TMP/wallet_roles
+mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW2" --data "$RD" > /dev/null 2>&1
+OWNER=bachipeachy@gmail.com
+GOMER=gomer.adams@omnibachi.org
+held_run() { "$X/run" "$WW2" wallet.list --caller "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL; }
+check "only web_wallet's owner assigns a role" "Only the owner of web_wallet assigns or revokes its roles" \
+  bash -c "'$X/roles' assign '$WW2' --data '$RD' --evidence '$INTO/evidence' --by '$GOMER' '$GOMER' 'wallet operator'; [ \$? -eq 1 ]"
+check "the owner assigns only a role web_wallet declares" "web_wallet declares no role shopkeeper" \
+  bash -c "'$X/roles' assign '$WW2' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' shopkeeper; [ \$? -eq 1 ]"
+check "a person who holds no role is refused acting in it" "#role: You do not hold the role wallet operator" held_run
+check "the owner assigns the role, and the person then lists the wallets as the wallet operator" "wallets_listed \\(accepted\\)" \
+  bash -c "'$X/roles' assign '$WW2' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW2' wallet.list --caller '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
+check "the owner revokes the role, and the next request is refused" "#role: You do not hold the role wallet operator" \
+  bash -c "'$X/roles' revoke '$WW2' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW2' wallet.list --caller '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
+check "web_wallet's store keeps each holding under a keyed reference, and no sign-in name" "^keyed$" \
+  bash -c "grep -rq gomer '$RD' && echo plain || echo keyed"
 
 }
 
@@ -372,9 +424,30 @@ check "web_shop's CR_0 projects in a copy of the dossier that holds it alone" "c
 check "web_shop's release 0 builds from CR_0: only a recorded customer, who holds a wallet, may order, and its run cases pass" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$SC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases"
 SR0=$TMP/shop_releases/$(ls "$TMP/shop_releases" | head -1)
+cr_copy "$TMP/shop_release1" web_shop 1
+SC1=$TMP/shop_release1/web_shop
+check "web_shop's CR_1 projects in a copy of the dossier that holds CR_0 and CR_1 alone" "change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$SC1/dossier/change_requests/cr_1/CR_1_PARENT_WEB_SHOP.md" "$W/pgc-ri2-transformation"
 check "web_shop's release 1 builds on release 0 from CR_1: a wallet holder joins and owns their orders, the same as a build from scratch" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases1" \
-  --change "$SD/dossier/CR_1_DIFF_WEB_SHOP.md" --predecessor "$SR0"
+  python3 -I "$T/build.py" domain "$SC1" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases1" \
+  --change "$SC1/dossier/CR_1_DIFF_WEB_SHOP.md" --predecessor "$SR0"
+SR1=$TMP/shop_releases1/$(ls "$TMP/shop_releases1" | head -1)
+CR2S=$SD/dossier/change_requests/cr_2/CR_2_PARENT_WEB_SHOP.md
+check "web_shop's CR_2, the shopkeeper and the warehouse as roles kept apart, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR2S" "$W" "$TMP/carry_shop2"
+check "web_shop's release 2 builds on release 1 from CR_2: a person acts in a shop role only while they hold it" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases2" \
+  --change "$SD/dossier/CR_2_DIFF_WEB_SHOP.md" --predecessor "$SR1"
+# the owner gives Isha the shopkeeper role; the warehouse role is kept apart from it, so the owner
+# cannot give her that too, and gives it to Liam (doc/PRINCIPALS_AND_ROLES.md §8)
+SH2=$INTO/snapshots/local_unsigned.0/web_shop/releases/2/binding
+SRD=$TMP/shop_roles
+mkdir -p "$SRD/platform/secrets" && cp "$INTO/data/platform/secrets/web_shop.secret" "$SRD/platform/secrets/" && "$X/activate" "$SH2" --data "$SRD" > /dev/null 2>&1
+shop_role() { "$X/roles" "$1" "$SH2" --data "$SRD" --evidence "$INTO/evidence" --by bachipeachy@gmail.com "$2" "$3"; }
+check "the owner gives Isha the shopkeeper role" "shopkeeper is assigned" shop_role assign isha.adams@omnibachi.org shopkeeper
+check "the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper" "keeps apart from warehouse" \
+  bash -c "'$X/roles' assign '$SH2' --data '$SRD' --evidence '$INTO/evidence' --by bachipeachy@gmail.com isha.adams@omnibachi.org warehouse; [ \$? -eq 1 ]"
+check "the owner gives Liam the warehouse role" "warehouse is assigned" shop_role assign liam.adams@omnibachi.org warehouse
 check "the shop's scenario runs every operation of release 1, and an hour expires each unpaid order" "every operation exercised" \
   "$X/run-scenario" "$INTO/snapshots/local_unsigned.0/web_shop/releases/1/binding" "$SD/verification/SCENARIO_WEB_SHOP.json" \
   --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
@@ -391,8 +464,19 @@ check "every web_fun name survives a new note, heading, message and refusal" "co
   python3 -I "$T/tests/contract_cases.py" "$FD" compute_sequence rule.valid_start
 check "web_fun's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRF" "$W" "$TMP/carry_fun"
+cr_copy "$TMP/fun_release0" web_fun 0
+FC0=$TMP/fun_release0/web_fun
+check "web_fun's CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$FC0/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md" "$W/pgc-ri2-transformation"
 check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases, the planted loop included" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$FD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/fun_releases"
+  python3 -I "$T/build.py" domain "$FC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/fun_releases"
+FR0=$TMP/fun_releases/$(ls "$TMP/fun_releases" | head -1)
+CR1F=$FD/dossier/change_requests/cr_1/CR_1_PARENT_WEB_FUN.md
+check "web_fun's CR_1, an authority of its own with the collatz user as a role, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR1F" "$W" "$TMP/carry_fun1"
+check "web_fun's release 1 builds on release 0 from CR_1: a person asks for a sequence only while they hold the collatz user role" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$FD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/fun_releases1" \
+  --change "$FD/dossier/CR_1_DIFF_WEB_FUN.md" --predecessor "$FR0"
 check "the game's failed append, second request and request identity cases pass on the sealed binding" "^OK" \
   python3 -I "$FD/verification/check_game.py" "$X" "$INTO/snapshots/local_unsigned.0/web_fun/releases/0/binding"
 
@@ -400,21 +484,23 @@ check "the game's failed append, second request and request identity cases pass 
 
 stream_federation() {
 section "the web federation"
-# the members compose under one manifest in three versions: version 0 is the mail path, web_contacts'
+# the members compose under one manifest in four versions: version 0 is the mail path, web_contacts'
 # release 1 and web_mail_client's release 0; version 1 adds the wallet path, web_contacts' release 2,
 # web_mail_client's release 1 and web_wallet's release 0; version 2 adds the shop path, web_contacts'
-# release 3 and web_shop's release 1. The manifest feeds run, deliver and serve an asker
+# release 3 and web_shop's release 1; version 3 pins each member's roles release: web_contacts' release
+# 4, web_mail_client's release 2, web_wallet's release 1 and web_shop's release 2. The manifest feeds
+# run, deliver and serve an asker
 F=$C/web
-FM=$INTO/snapshots/federations/web/releases/2/manifest
+FM=$INTO/snapshots/federations/web/releases/3/manifest
 FM0=$INTO/snapshots/federations/web/releases/0/manifest
-WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/3/binding
-MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/1/binding
-WW1=$INTO/snapshots/local_unsigned.0/web_wallet/releases/0/binding
-WS1=$INTO/snapshots/local_unsigned.0/web_shop/releases/1/binding
+WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/4/binding
+MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/2/binding
+WW1=$INTO/snapshots/local_unsigned.0/web_wallet/releases/1/binding
+WS1=$INTO/snapshots/local_unsigned.0/web_shop/releases/2/binding
 check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
   python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
-  "$F/dossier/CR_2_FULL_FEDERATION_LEDGER_WEB.md" "$F/dossier/FEDERATION_DECISIONS_WEB.md"
-check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, and version 2 the shop path, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
+  "$F/dossier/CR_3_FULL_FEDERATION_LEDGER_WEB.md" "$F/dossier/FEDERATION_DECISIONS_WEB.md"
+check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, version 2 the shop path, and version 3 each member's roles, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
 check "construction refuses each planted federation defect (F1, F3, F5 to F8)" "cases, 0 failed" \
@@ -429,9 +515,8 @@ federation_probe() {
   rm -rf "$fd"
   mkdir -p "$d"
   mkdir -p "$fd/platform/secrets"
-  cp "$INTO"/data/platform/secrets/web_contacts.secret "$fd/platform/secrets/"
-  [ -f "$INTO/data/platform/secrets/web_mail_client.secret" ] && cp "$INTO/data/platform/secrets/web_mail_client.secret" "$fd/platform/secrets/"
-  [ -f "$INTO/data/platform/secrets/web_wallet.secret" ] && cp "$INTO/data/platform/secrets/web_wallet.secret" "$fd/platform/secrets/"
+  # every member's secret: a holding is keyed by the member's own reference for the person
+  for m in web_contacts web_mail_client web_wallet web_shop; do cp "$INTO/data/platform/secrets/$m.secret" "$fd/platform/secrets/"; done
   printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
   "$X/stand-in" "$d/mailbox.json" --secrets "$fd/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
   pid=$!
@@ -458,7 +543,7 @@ check "web_mail_client asks web_contacts for the address under the manifest, and
 # SF-08 and SF-09 start on manifest version 0 and upgrade to the head manifest. SF-20 accepts KYC, and
 # web_wallet enrolls the person, opens their three wallets, and the wallet notice makes them a wallet
 # holder. SF-21 rejects KYC, and nothing opens. SF-22 forgets a wallet holder at both members
-check "the members' recovery, privacy and enrollment cases hold, and each open case says why (SF-01 to SF-22)" "cases, 0 failed" \
+check "the members' recovery, privacy, enrollment and role cases hold, and each open case says why (SF-01 to SF-23)" "cases, 0 failed" \
   python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_WEB.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
   --secrets "$INTO/data/platform/secrets" --seed "$INTO/data" --earlier "$FM0"
@@ -474,7 +559,8 @@ check "the pair runs as two serve processes over the link: SF-01 to SF-04 hold a
 # join web_shop and reach their own orders, and nobody else's (D147)
 front_door() {
   local d=$TMP/front_door port=7995 n=0 pid sp
-  local U=http://127.0.0.1:$port P="Cookie: who=fakepeachy%40gmail.com" Q="Cookie: who=centristuprising%40gmail.com" A="Cookie: who=contacts%20administrator" O="Cookie: who=wallet%20operator" K="Cookie: who=shopkeeper" H="Cookie: who=warehouse"
+  # staff sign in as themselves, and act in the roles the owner gave them
+  local U=http://127.0.0.1:$port P="Cookie: who=fakepeachy%40gmail.com" Q="Cookie: who=centristuprising%40gmail.com" A="Cookie: who=bachipeachy%40gmail.com" O="Cookie: who=gomer.adams%40omnibachi.org" K="Cookie: who=isha.adams%40omnibachi.org" H="Cookie: who=liam.adams%40omnibachi.org"
   mkdir -p "$d/data/platform/secrets"
   cp "$INTO"/data/platform/secrets/*.secret "$d/data/platform/secrets/"
   printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
@@ -482,6 +568,11 @@ front_door() {
   sp=$!
   for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
   for r in "$WC1" "$MC1" "$WW1" "$WS1"; do "$X/activate" "$r" --data "$d/data" > /dev/null 2>&1; done
+  give() { "$X/roles" assign "$1" --data "$d/data" --evidence "$INTO/evidence" --by bachipeachy@gmail.com "$2" "$3" > /dev/null; }
+  give "$WC1" bachipeachy@gmail.com "contacts administrator"
+  give "$WW1" gomer.adams@omnibachi.org "wallet operator"
+  give "$WS1" isha.adams@omnibachi.org shopkeeper
+  give "$WS1" liam.adams@omnibachi.org warehouse
   "$X/serve" "$WC1" "$MC1" "$WW1" "$WS1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
   pid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
@@ -493,7 +584,7 @@ front_door() {
   for _ in $(seq 1 100); do [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && break; sleep 0.2; done
   [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && n=$((n + 1)) && echo "the one server relays the notices and completes both registrations"
   curl -s -H "$A" -X POST "$U/op" --data-urlencode operation=contacts.accept_kyc --data-urlencode in.contact=1 \
-    --data-urlencode "in.kyc_grounds=passport checked" | txt | grep -q "KYC is accepted" && n=$((n + 1)) && echo "the administrator accepts KYC for the first person"
+    --data-urlencode "in.kyc_grounds=passport checked" | txt | grep -q "Acting as contacts administrator.*KYC is accepted" && n=$((n + 1)) && echo "Bhash, acting as the contacts administrator, accepts KYC for the first person"
   for _ in $(seq 1 100); do grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && break; sleep 0.2; done
   grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && n=$((n + 1)) && echo "web_wallet enrolls the person and opens three wallets"
   local mine
@@ -515,10 +606,12 @@ front_door() {
   for _ in $(seq 1 50); do ask "$P" shop.my_orders | grep -q shipped && break; sleep 0.2; done
   ask "$P" shop.my_orders | grep -q shipped && n=$((n + 1)) && echo "the shop ships the order, and the person sees it in My orders"
   grep -rq fakepeachy "$d/data/web_shop" || { n=$((n + 1)); echo "web_shop's store holds no email address"; }
+  # each holding sits under the member's own reference for the person, never their sign-in name
+  grep -Eq "bachipeachy|gomer|isha|liam" "$d"/data/*/records.json || { n=$((n + 1)); echo "no store keeps a staff member's sign-in name"; }
   kill $pid $sp
-  echo "front door: $n of 15"
+  echo "front door: $n of 16"
 }
-check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 15 of 15$" front_door
+check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 16 of 16$" front_door
 
 }
 

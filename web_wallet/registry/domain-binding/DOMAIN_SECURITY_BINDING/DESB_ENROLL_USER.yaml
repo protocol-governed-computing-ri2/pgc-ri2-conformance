@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [web_contacts]
         authorization:
-          when: "actor.name == 'web_contacts'"
+          when: "actor.role == 'web_contacts'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "only web_contacts enrolls a person, once KYC accepts them (actor.web_contacts)"
@@ -24,5 +24,5 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: 3ee75f5d519b24b9f7d2010f7d5333b41defa1095625a13028d9f3e25d4c3d69}
+      - {question: B-5, digest: fc61ac2b0525d8d6fca5a1f61dd1289474ab03056f0896f7afe0872732d41726}
       - {question: O-6, digest: e52821e7837b8168d074f2c250817de8636a7af5ed09dc8a0e034ddb2f5d7e4b}

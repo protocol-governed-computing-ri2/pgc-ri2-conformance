@@ -3,7 +3,7 @@ envelope:
   identity: web_fun::DERB_WORK_OUT_THE_SEQUENCE
   kind: domain_execution_runtime_binding
   governance:
-    authority: platform::PPAU_DOMAINS
+    authority: web_fun::DPAU_WEB_FUN
     governed_by: [web_fun::DPNP_WEB_FUN]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_fun_domain_owner]
@@ -12,7 +12,7 @@ declaration:
   component:
     digest: 4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552
   check:
-    record: 92ebc2fb9b4d405a55700fffa78f7cdd79906a1d139ca97b18a295179fdd4172
+    record: 1fcdb720a5cf2cc16a87708ef695fb27102181d21d22e32f1b456272e95ae83f
   place: local
   base: 453028
   per_record: 0

@@ -13,9 +13,9 @@ declaration:
     - grant: command
       command:
         actors: [shopkeeper]
-        authorization: {when: "actor.name == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
+        authorization: {when: "actor.role == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
       reason: only the shopkeeper stocks the shelf
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 0abbdef3f4e768272b48991a8310651eb82ca8188ef46befa6330b6dd4561567}
+      - {question: B-5, digest: 921631faa3f0cb092435afbf16d7fce8017a2875ae0a42de2bf55fbc9f9f6f59}

@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [person]
         authorization:
-          when: "actor.name != '' && actor.name != 'wallet operator' && actor.name != 'web_contacts'"
+          when: "actor.role == 'person'"
           refuses_with: Not authorized.
           checked: before_the_entries
           account: {object_type: web_wallet::DPOT_USER, field: contact_reference, if_none: refuse}
@@ -22,4 +22,4 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: 10b23c20740dc0306ead813e906d32a77f2a3b94f44b0d2ebd5a4fe1ac565099}
+      - {question: B-5, digest: 16217dbe8fb69f9c20f0bbcec1198b51f43dbaed8d72988e4122c7e4cd3b6a8e}

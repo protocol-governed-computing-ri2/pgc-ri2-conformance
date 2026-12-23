@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [shopper]
         authorization:
-          when: "actor.name != '' && actor.name != 'shopkeeper' && actor.name != 'warehouse'"
+          when: "actor.role == 'shopper'"
           refuses_with: Only a customer may do this. Join the shop first.
           checked: before_the_entries
           account: {object_type: web_shop::DPOT_CUSTOMER, field: contact_reference, if_none: refuse}
@@ -22,4 +22,4 @@ declaration:
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: cfefddc79843cc97914cf650d54b0e3d67ae854b74a214b965c17ebb034727b5}
+      - {question: B-5, digest: 97d43baffd5f9289b94d64c1a4bae6abd29ec90db93888465720001355b8f030}

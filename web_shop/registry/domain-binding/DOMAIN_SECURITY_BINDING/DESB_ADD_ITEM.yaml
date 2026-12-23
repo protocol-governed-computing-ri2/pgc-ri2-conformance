@@ -13,9 +13,9 @@ declaration:
     - grant: command
       command:
         actors: [shopkeeper]
-        authorization: {when: "actor.name == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
+        authorization: {when: "actor.role == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
       reason: only the shopkeeper changes the catalog
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: c37e191cd6e75da5fec6342079ad06883b531c33fb74019539e28928bb417f75}
+      - {question: B-5, digest: 3a10360523fdfdeb2c3cf0f931d555dfaf8aa0fdde1f91920e5cf023fae97fb4}
