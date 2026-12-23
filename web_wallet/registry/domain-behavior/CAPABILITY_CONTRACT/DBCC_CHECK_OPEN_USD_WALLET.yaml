@@ -22,5 +22,5 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: O-1, digest: 42d07039c3b737a5196c5ac17a2e0e564666de23a1b711457b4f3b04bf558ca7}
+      - {question: O-1, digest: 544bd12e1130eb98521b23def843141bf247a375d304231d0cf31dd50974fa7b}
       - {question: O-2, digest: c708dc4d345c44e0befad189ea50ad585e36bf1a437df4735652001a16e31f2c}

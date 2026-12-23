@@ -118,4 +118,68 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls", kind: "BTC"}
   changes: []
+- case: 18
+  caller: "a1f4e09c"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+  request: {}
+  changes: []
+- case: 19
+  caller: "5c7d2e81"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+  request: {}
+  changes: []
+- case: 20
+  caller: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+  request: {}
+  changes: []
+- case: 21
+  caller: "web_contacts"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+  request: {user: "a1f4e09c"}
+  changes:
+    - {type: user, change: removed}
+- case: 22
+  caller: "a1f4e09c"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+    - {caller: "web_contacts", operation: forget user, inputs: {user: "a1f4e09c"}}
+  request: {}
+  changes: []
+- case: 23
+  caller: "web_contacts"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
+  request: {user: "5c7d2e81"}
+  changes: []
+- case: 24
+  caller: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+  request: {user: "a1f4e09c"}
+  changes: []
+- case: 25
+  caller: "wallet operator"
+  given: []
+  request: {user: "nobody", kind: "ETH"}
+  changes: []
+- case: 26
+  caller: "wallet operator"
+  given: []
+  request: {user: "nobody", kind: "ETH"}
+  changes: []
+- case: 27
+  caller: "wallet operator"
+  given: []
+  request: {user: "nobody", kind: "BTC"}
+  changes: []
+- case: 28
+  caller: "wallet operator"
+  given: []
+  request: {user: "nobody", kind: "USD"}
+  changes: []
 ```

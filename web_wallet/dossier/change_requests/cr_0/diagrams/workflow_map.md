@@ -32,6 +32,14 @@ flowchart LR
     actor_wallet_operator(["wallet operator"]) -->|"open usd wallet"| workflow_open_usd_wallet
     workflow_open_usd_wallet --> event_usd_wallet_opened>"usd wallet opened"]
     event_usd_wallet_opened -.-> event_usd_wallet_opened_none["no listener yet"]
+    workflow_list_my_wallets["list my wallets"]
+    actor_person(["person"]) -->|"list my wallets"| workflow_list_my_wallets
+    workflow_list_my_wallets --> event_my_wallets_listed>"my wallets listed"]
+    event_my_wallets_listed -.-> event_my_wallets_listed_none["no listener yet"]
+    workflow_forget_user["forget user"]
+    actor_web_contacts(["web_contacts"]) -->|"forget user"| workflow_forget_user
+    workflow_forget_user --> event_user_forgotten>"user forgotten"]
+    event_user_forgotten -.-> event_user_forgotten_none["no listener yet"]
 ```
 
 | Workflow | Trigger | Announces | Heard by |
@@ -42,3 +50,5 @@ flowchart LR
 | open eth wallet (workflow.open_eth_wallet) | intent: open eth wallet | eth wallet opened (event.eth_wallet_opened) | nobody yet |
 | open btc wallet (workflow.open_btc_wallet) | intent: open btc wallet | btc wallet opened (event.btc_wallet_opened) | nobody yet |
 | open usd wallet (workflow.open_usd_wallet) | intent: open usd wallet | usd wallet opened (event.usd_wallet_opened) | nobody yet |
+| list my wallets (workflow.list_my_wallets) | intent: list my wallets | my wallets listed (event.my_wallets_listed) | nobody yet |
+| forget user (workflow.forget_user) | intent: forget user | user forgotten (event.user_forgotten) | nobody yet |

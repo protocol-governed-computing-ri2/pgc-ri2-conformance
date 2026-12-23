@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
   "question": "O-5",
-  "requests": "82d6cc38681763a15fa783ba08be5d20a6438e5d3b715f3b212ba72be6fe65d4",
+  "requests": "14dda172470dc05f81705fa9e5c836157c49007be9d490d278fdac8110323680",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -76,6 +76,22 @@
     17
    ],
    "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet::DESB_FORGET_USER#command",
+   "killed_by": [
+    24
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_wallet: the caller's account",
+   "killed_by": [
+    19,
+    22
+   ],
+   "kind": "rule_removed",
+   "makes": "the run skips the check that the caller has an account (G1)"
   }
  ],
  "request_log": true,
@@ -93,7 +109,8 @@
   {
    "holds_in": [
     4,
-    8
+    8,
+    25
    ],
    "refuses_in": [
     5
@@ -103,7 +120,8 @@
   {
    "holds_in": [
     4,
-    5
+    5,
+    25
    ],
    "refuses_in": [
     8
@@ -122,7 +140,8 @@
   {
    "holds_in": [
     9,
-    15
+    15,
+    26
    ],
    "refuses_in": [
     12
@@ -132,7 +151,8 @@
   {
    "holds_in": [
     9,
-    12
+    12,
+    26
    ],
    "refuses_in": [
     15
@@ -142,7 +162,8 @@
   {
    "holds_in": [
     10,
-    16
+    16,
+    27
    ],
    "refuses_in": [
     13
@@ -152,7 +173,8 @@
   {
    "holds_in": [
     10,
-    13
+    13,
+    27
    ],
    "refuses_in": [
     16
@@ -162,7 +184,8 @@
   {
    "holds_in": [
     11,
-    17
+    17,
+    28
    ],
    "refuses_in": [
     14
@@ -172,12 +195,58 @@
   {
    "holds_in": [
     11,
-    14
+    14,
+    28
    ],
    "refuses_in": [
     17
    ],
    "rule": "web_wallet::DPCN_WEB_WALLET#WW-4"
+  },
+  {
+   "holds_in": [
+    21,
+    23
+   ],
+   "refuses_in": [
+    24
+   ],
+   "rule": "web_wallet::DESB_FORGET_USER#command"
+  },
+  {
+   "holds_in": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "refuses_in": [
+    19,
+    22
+   ],
+   "rule": "web_wallet: the caller's account"
   }
  ],
  "run_cases": [
@@ -858,6 +927,388 @@
    "runs_against": "the component",
    "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-4",
    "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "dd8b9e7f3bc9f10561fdbe9285b756af86d547eb8860cd85e411519acdcf148b",
+    "item": 18,
+    "question": "O-5"
+   },
+   "caller": "a1f4e09c",
+   "case": 18,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_MY_WALLETS_LISTED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "my_wallets_listed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "1af79744431684c9a3ea47e32ec85f30c1d65417c90bb1196140b87778bce14d",
+    "item": 19,
+    "question": "O-5"
+   },
+   "caller": "5c7d2e81",
+   "case": 19,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DESB_LIST_MY_WALLETS#account",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "31be67a280f0336e76d1088d4a804c07e436bd15c4ff907e1b0e72ee2eb759bb",
+    "item": 20,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 20,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DESB_LIST_MY_WALLETS#command",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "d193e3bafea2afec9bd364518174ac35407643dcbd82fd1b141f14de0f6cea1d",
+    "item": 21,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 21,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_USER_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "user"
+     }
+    ],
+    "gives": null,
+    "keeps": "the three wallets and a trail entry; the user is gone",
+    "outcome": "user_forgotten",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "enroll_user_case_enrolls",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "a1f4e09c"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_FORGET_USER"
+  },
+  {
+   "answer": {
+    "digest": "df61df6c376e7f5a2f5a3265b2a02278b87716febbe502c16b8358e2433d94a3",
+    "item": 22,
+    "question": "O-5"
+   },
+   "caller": "a1f4e09c",
+   "case": 22,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    },
+    {
+     "caller": "web_contacts",
+     "expect": "user_forgotten",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DESB_LIST_MY_WALLETS#account",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "24d34c3560949a9477e05e852bfe0259b49546018ab493a187f0c1712088172b",
+    "item": 23,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 23,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_enrolled",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user holds this reference."
+    }
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "5c7d2e81"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_FORGET_USER"
+  },
+  {
+   "answer": {
+    "digest": "0e2875649a3e9a167150db330236cb416d733dc34af16240353b0af9b8e5c613",
+    "item": 24,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 24,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "enroll_user_case_enrolls",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "a1f4e09c"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DESB_FORGET_USER#command",
+   "workflow": "web_wallet::DBWF_FORGET_USER"
+  },
+  {
+   "answer": {
+    "digest": "64671f568f23796cab19b850b79a2b754a023c413ee0cd903aee3ee36ab2ee5b",
+    "item": 25,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 25,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "no new wallet, and a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.open",
+   "request": {
+    "kind": "ETH",
+    "user": "nobody"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "d86c1c2b581fe78b0499cf29239bfedc0bea42e03f032c423944c4d10aa95fec",
+    "item": 26,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 26,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "no new wallet, and a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.open_eth",
+   "request": {
+    "kind": "ETH",
+    "user": "nobody"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "d7312306bdce88bc60b2894562032e4e514788078675860ab77eed28ea5e69af",
+    "item": 27,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 27,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "no new wallet, and a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.open_btc",
+   "request": {
+    "kind": "BTC",
+    "user": "nobody"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
+  },
+  {
+   "answer": {
+    "digest": "98f577c15096c819eb055373e650ef8f1b1e13acaab54735bd9968eff8150fae",
+    "item": 28,
+    "question": "O-5"
+   },
+   "caller": "wallet operator",
+   "case": 28,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "no new wallet, and a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [],
+   "public_name": "wallet.open_usd",
+   "request": {
+    "kind": "USD",
+    "user": "nobody"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
   }
  ],
  "transition_coverage": [
@@ -881,9 +1332,26 @@
     14,
     15,
     16,
-    17
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
    ],
    "to": "active"
+  },
+  {
+   "by": "forget user",
+   "from": "active",
+   "object": "user",
+   "taken_in": [
+    21,
+    22
+   ],
+   "to": "deleted"
   },
   {
    "by": "open wallet",

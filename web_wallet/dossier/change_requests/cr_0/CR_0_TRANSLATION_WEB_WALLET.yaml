@@ -60,60 +60,13 @@ profile.problem:
   label: decision
   since: CR_0
   value:
-    statement: web_wallet opens and keeps wallets for people that web_contacts has registered and KYC has accepted. It knows each person by a User_ID, and never by who they are. When KYC accepts a person who asked for a wallet, web_contacts asks web_wallet to enroll them, under web_contacts' own reference for the person. The identity subdomain gives the person a User_ID, opaque and never changing, and alone keeps that reference on the user. The wallet subdomain opens three wallets under the User_ID, one each for ETH, BTC and USD, and the wallet operator may open more. When web_contacts forgets the person, it deletes the contact, and nobody can work out the reference again.
+    statement: web_wallet opens and keeps wallets for people that web_contacts has registered and KYC has accepted. It knows each person by a User_ID, and never by who they are. When KYC accepts a person who asked for a wallet, web_contacts asks web_wallet to enroll them, under web_contacts' own reference for the person. The identity subdomain gives the person a User_ID, opaque and never changing, and alone keeps that reference on the user. The wallet subdomain opens three wallets under the User_ID, one each for ETH, BTC and USD, and the wallet operator may open more for a user web_wallet knows. A person who signs in sees their own wallets: web_contacts gives web_wallet its reference for them, and the platform finds their user by it. When web_contacts forgets the person, it asks web_wallet to forget them too. web_wallet deletes the user with the reference, and the wallets stay under the User_ID alone.
     leaves_out:
       - Personal profiles, KYC and its evidence, which web_contacts keeps.
-      - A person's own view of their wallets, which waits for login.
-      - Telling web_contacts that the wallets opened, and the wallet notice, which a later change adds.
+      - A person opening a wallet themselves, which a later change adds.
+      - Closing the wallets of a forgotten user, which a later change adds.
       - A wallet address worked out from a key, balances and transactions.
       - Paying web_shop from a wallet.
-      - A forget inside web_wallet, which waits for a state step that finds a record by a unique field.
-    clarified:
-      - asked: May the worker add a one-paragraph summary of the requirements?
-        answered_in:
-          - purpose.summary
-      - asked: Who calls web_wallet, and who must never reach a reference?
-        answered_in:
-          - actor.web_contacts
-          - actor.wallet_operator
-          - scope.person
-          - enroll_user/input.start
-      - asked: How does enrollment start, what does forget leave, and what does web_contacts hear back?
-        answered_in:
-          - enroll_user/input.start
-          - enroll_user/contact_reference
-          - enroll_user/rule.already_enrolled
-          - enroll_user/step.create
-          - enroll_user/end.enrolled
-          - purpose.three_kinds
-          - policy.forget
-          - scope.forget_in_wallet
-      - asked: When are two users the same, and what of the same request twice?
-        answered_in:
-          - policy.one_user
-          - policy.retries
-          - policy.returning_person
-      - asked: Which subdomain keeps which record, and what stays private?
-        answered_in:
-          - scope.subdomains
-          - record.user.user_id
-          - record.user.stage
-          - record.user.contact_reference
-          - policy.no_other_tie
-          - record.wallet.wallet_address
-          - record.wallet.user
-          - record.wallet.kind
-          - record.wallet.stage
-          - privacy.reference_in_identity
-          - privacy.nothing_out
-          - policy.forget
-      - asked: Which choices did this change settle, and which wait?
-        answered_in:
-          - policy.keyed_addresses
-          - scope.kyc_enrollment
-          - scope.authority
-          - scope.own_wallets
-          - privacy.platform_gaps
 profile.owner:
   kind: owner
   title: Who decides this domain?
@@ -158,8 +111,8 @@ profile.federations:
   label: decision
   since: CR_0
   value:
-    - federation: conformance
-      reason: The conformance federation lets web_contacts ask web_wallet to enroll a person.
+    - federation: web
+      reason: The web federation lets web_contacts ask web_wallet to enroll and to forget a person, and lets web_wallet ask web_contacts for its reference for a signed-in person.
 profile.privacy:
   kind: privacy
   title: Which details are personal, and where must they never appear?
@@ -221,8 +174,6 @@ profile.workflows:
   from:
     - scope.later
     - scope.kyc_enrollment
-    - scope.forget_in_wallet
-    - scope.own_wallets
   feeds: []
   label: decision
   since: CR_0
@@ -235,18 +186,26 @@ profile.workflows:
         - open eth wallet
         - open btc wallet
         - open usd wallet
-      plan: this change
-    - change: web_contacts CR_3
+      plan: enrollment and the three wallets
+    - change: CR_0
       workflow:
-        - accept KYC
-      plan: KYC at web_contacts requests an enrollment
+        - list my wallets
+      plan: a person sees their own wallets
+    - change: CR_0
+      workflow:
+        - forget user
+      plan: web_wallet forgets a person when web_contacts does
+    - change: CR_0
+      workflow:
+        - open wallet
+        - open eth wallet
+        - open btc wallet
+        - open usd wallet
+      plan: every wallet opens under a user web_wallet knows
     - change: later
       workflow:
-        - sign in
-        - see my wallets
         - open my own wallet
-        - forget a user
-      plan: waits for login
+      plan: a person's own upkeep
 event.user_enrolled:
   kind: event
   title: A user is enrolled
@@ -360,6 +319,8 @@ lifecycle.user:
   from:
     - record.user.contact_reference
     - transition.enroll
+    - transition.forget
+    - policy.forget
   feeds:
     - C-1
   label: decision
@@ -369,13 +330,17 @@ lifecycle.user:
     lifecycle:
       states:
         - active
+        - deleted
       initial:
         - active
       final:
-        - active
+        - deleted
       transitions:
         - to: active
           by: enroll user
+        - from: active
+          to: deleted
+          by: forget user
 lifecycle.wallet:
   kind: lifecycle
   title: The wallet's stages
@@ -430,6 +395,24 @@ listener.enroll_request:
       - input: contact reference
         field: reference
     reason: KYC accepted the person at web_contacts, and web_wallet trusts that decision
+listener.forget_request:
+  kind: listener
+  title: web_contacts' forget request forgets the user
+  from:
+    - workflow.forget_user
+    - forget_user/input.start
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: forget user
+    request: forget
+    from: web_contacts
+    inputs:
+      - input: user
+        field: reference
+    reason: web_contacts forgot the person, and web_wallet trusts that decision
 listener.open_eth:
   kind: listener
   title: An enrolled user gets their ETH wallet
@@ -496,6 +479,7 @@ record.user:
     - privacy.reference_in_identity
     - policy.one_user
     - policy.keyed_addresses
+    - policy.forget
   feeds:
     - C-1
   label: decision
@@ -517,6 +501,7 @@ record.user:
         required: true
     written_by:
       - enroll user
+      - forget user
 record.wallet:
   kind: record
   title: The wallet
@@ -527,6 +512,7 @@ record.wallet:
     - record.wallet.stage
     - purpose.three_kinds
     - policy.keyed_addresses
+    - privacy.own_wallets
   feeds:
     - C-1
   label: decision
@@ -535,6 +521,7 @@ record.wallet:
     state: wallet
     subdomain: wallet
     identity: an identifier the service assigns as a keyed address when the wallet opens, the wallet address; it never changes
+    object_owner: user
     fields:
       user:
         type: reference
@@ -1002,6 +989,8 @@ request.activity_trail:
         - open btc wallet
         - open usd wallet
         - list wallets
+        - list my wallets
+        - forget user
       platform_records: the requests that the platform refuses before web_wallet runs. The platform keeps them under its own evidence rules.
 rule.one_user_per_reference:
   kind: rule
@@ -1335,6 +1324,8 @@ workflow.open_wallet:
     - open_wallet/kind
     - open_wallet/rule.permission
     - open_wallet/end.opened
+    - open_wallet/step.find_user
+    - open_wallet/end.user_unknown
   feeds:
     - O-1
     - B-5
@@ -1361,7 +1352,14 @@ workflow.open_wallet:
         means: the wallet's kind, ETH, BTC or USD
     outcomes:
       - wallet opened
+      - refused, user unknown
       - refused
+    finds:
+      user:
+        missing: refused, user unknown
+        out_of_state: refused, user unknown
+        in:
+          - active
     affects:
       wallet:
         change: created
@@ -1380,9 +1378,11 @@ workflow.open_wallet:
       public_name: wallet.open
       result_classes:
         wallet opened: accepted
+        refused, user unknown: refused
         refused: refused
       says:
         wallet opened: The wallet is open.
+        refused, user unknown: No user has this User_ID.
     interface:
       through: a web page
       enters:
@@ -1489,6 +1489,9 @@ workflow.open_eth_wallet:
     - open_eth_wallet/rule.only_eth
     - open_eth_wallet/step.open
     - open_eth_wallet/end.opened
+    - open_eth_wallet/step.find_user
+    - open_eth_wallet/end.user_unknown
+    - privacy.reference_in_identity
   feeds:
     - O-1
     - B-5
@@ -1516,7 +1519,14 @@ workflow.open_eth_wallet:
         means: the wallet's kind, ETH when the entry is empty
     outcomes:
       - eth wallet opened
+      - refused, user unknown
       - refused
+    finds:
+      user:
+        missing: refused, user unknown
+        out_of_state: refused, user unknown
+        in:
+          - active
     affects:
       wallet:
         change: created
@@ -1535,9 +1545,11 @@ workflow.open_eth_wallet:
       public_name: wallet.open_eth
       result_classes:
         eth wallet opened: accepted
+        refused, user unknown: refused
         refused: refused
       says:
         eth wallet opened: The ETH wallet is open.
+        refused, user unknown: No user has this User_ID.
     interface:
       through: a web page
       enters:
@@ -1571,6 +1583,9 @@ workflow.open_btc_wallet:
     - open_btc_wallet/rule.only_btc
     - open_btc_wallet/step.open
     - open_btc_wallet/end.opened
+    - open_btc_wallet/step.find_user
+    - open_btc_wallet/end.user_unknown
+    - privacy.reference_in_identity
   feeds:
     - O-1
     - B-5
@@ -1598,7 +1613,14 @@ workflow.open_btc_wallet:
         means: the wallet's kind, BTC when the entry is empty
     outcomes:
       - btc wallet opened
+      - refused, user unknown
       - refused
+    finds:
+      user:
+        missing: refused, user unknown
+        out_of_state: refused, user unknown
+        in:
+          - active
     affects:
       wallet:
         change: created
@@ -1617,9 +1639,11 @@ workflow.open_btc_wallet:
       public_name: wallet.open_btc
       result_classes:
         btc wallet opened: accepted
+        refused, user unknown: refused
         refused: refused
       says:
         btc wallet opened: The BTC wallet is open.
+        refused, user unknown: No user has this User_ID.
     interface:
       through: a web page
       enters:
@@ -1653,6 +1677,9 @@ workflow.open_usd_wallet:
     - open_usd_wallet/rule.only_usd
     - open_usd_wallet/step.open
     - open_usd_wallet/end.opened
+    - open_usd_wallet/step.find_user
+    - open_usd_wallet/end.user_unknown
+    - privacy.reference_in_identity
   feeds:
     - O-1
     - B-5
@@ -1680,7 +1707,14 @@ workflow.open_usd_wallet:
         means: the wallet's kind, USD when the entry is empty
     outcomes:
       - usd wallet opened
+      - refused, user unknown
       - refused
+    finds:
+      user:
+        missing: refused, user unknown
+        out_of_state: refused, user unknown
+        in:
+          - active
     affects:
       wallet:
         change: created
@@ -1699,9 +1733,11 @@ workflow.open_usd_wallet:
       public_name: wallet.open_usd
       result_classes:
         usd wallet opened: accepted
+        refused, user unknown: refused
         refused: refused
       says:
         usd wallet opened: The USD wallet is open.
+        refused, user unknown: No user has this User_ID.
     interface:
       through: a web page
       enters:
@@ -1717,3 +1753,499 @@ workflow.open_usd_wallet:
       - wallet
       - the activity trail entry
     sisters: []
+actor.person:
+  kind: actor
+  title: A person who holds wallets
+  from:
+    - actor.person
+    - scope.person
+    - privacy.own_wallets
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: person
+    sample_name: a1f4e09c
+    signs_in_through:
+      from: web_contacts
+      service: pseudonym
+    identified_by: web_contacts' reference for them, which the platform gives in place of their sign-in name. The service reads that reference and never grants it.
+workflow.list_my_wallets:
+  kind: workflow
+  title: List my wallets
+  from:
+    - workflow.list_my_wallets
+    - list_my_wallets/input.start
+    - list_my_wallets/kind
+    - list_my_wallets/rule.permission
+    - list_my_wallets/step.list
+    - list_my_wallets/end.listed
+    - scope.person
+    - privacy.own_wallets
+    - privacy.reference_in_identity
+    - policy.no_authority_from_ids
+    - setting.list_size
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: list my wallets
+    subdomain: wallet
+    does: query
+    thing: wallet
+    inputs:
+      kind:
+        type: text
+        required: false
+        when_empty: ""
+        means: the kind to list, or nothing for every kind
+    outcomes:
+      - my wallets listed
+      - refused
+    filters:
+      match:
+        kind: kind
+      same_when: exactly
+      states:
+        - open
+      when_none_given: lists every record
+    visible:
+      - kind
+      - stage
+    at_most: 100
+    authorization:
+      actors:
+        - person
+      account: true
+      when: actor.name != '' && actor.name != 'wallet operator' && actor.name != 'web_contacts'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_wallet reads any wallet
+      reason: a person sees only the wallets their own user holds (workflow.list_my_wallets)
+    public:
+      public_name: wallet.my_wallets
+      result_classes:
+        my wallets listed: accepted
+        refused: refused
+    interface:
+      through: a web page
+      enters:
+        kind: a kind, or nothing for every wallet
+      sees: their own wallets, each with its wallet address, kind and stage
+      updates: nothing
+    type: simple
+    trigger:
+      intent: list my wallets
+    announces:
+      - event.my_wallets_listed
+    saved_together:
+      - the activity trail entry
+    sisters: []
+event.my_wallets_listed:
+  kind: event
+  title: A person listed their wallets
+  from:
+    - event.my_wallets_listed
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: list my wallets
+    event: my wallets listed
+    meaning: A person looked at their own wallets, and nothing changed.
+    carries: []
+    heard_by: []
+list_my_wallets/case.own_wallets:
+  kind: case
+  title: A person lists their own wallets
+  from:
+    - list_my_wallets/case.own_wallets
+    - testing.references
+    - list_my_wallets/testing.defaults
+    - list_my_wallets/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list my wallets
+    caller: person
+    after:
+      - enroll_user/case.enrolls
+    given: the user of enroll_user/case.enrolls, with its three wallets
+    request: {}
+    then: my wallets listed
+    keeps: a trail entry
+    because: the reference names the user of enroll_user/case.enrolls, which owns the three wallets
+list_my_wallets/case.no_wallet:
+  kind: case
+  title: A person who holds no wallet is refused
+  from:
+    - list_my_wallets/case.no_wallet
+    - testing.references
+    - list_my_wallets/testing.defaults
+    - list_my_wallets/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list my wallets
+    caller: 5c7d2e81
+    after:
+      - enroll_user/case.enrolls
+    given: the user of enroll_user/case.enrolls, with its three wallets
+    request: {}
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: no user holds the reference 5c7d2e81
+list_my_wallets/case.operator_refused:
+  kind: case
+  title: The wallet operator has no wallets of their own
+  from:
+    - list_my_wallets/case.operator_refused
+    - testing.references
+    - list_my_wallets/testing.defaults
+    - list_my_wallets/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list my wallets
+    caller: wallet operator
+    after:
+      - enroll_user/case.enrolls
+    given: the user of enroll_user/case.enrolls, with its three wallets
+    request: {}
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only a person lists their own wallets
+workflow.forget_user:
+  kind: workflow
+  title: Forget a user
+  from:
+    - workflow.forget_user
+    - forget_user/input.start
+    - forget_user/user
+    - forget_user/rule.permission
+    - forget_user/step.delete
+    - forget_user/step.wallets_stay
+    - forget_user/step.reply
+    - forget_user/end.forgotten
+    - forget_user/end.not_enrolled
+    - policy.forget
+    - transition.forget
+    - term.forget
+    - policy.no_authority_from_ids
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: forget user
+    subdomain: identity
+    does: change
+    thing: user
+    may_change: everything; forget deletes the user
+    keeps: nothing; the User_ID stays only on the wallets
+    inputs:
+      user:
+        type: text
+        required: true
+        by: contact reference
+        means: web_contacts' own reference for the person
+    outcomes:
+      - user forgotten
+      - refused, not enrolled
+      - refused
+    finds:
+      user:
+        missing: refused, not enrolled
+        out_of_state: refused, not enrolled
+    affects:
+      user:
+        change: deleted
+        from: active
+        to: deleted
+    authorization:
+      actors:
+        - web_contacts
+      when: actor.name == 'web_contacts'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_wallet changes anything
+      reason: only web_contacts forgets a person, when it forgets the contact (purpose.three_kinds)
+    public:
+      public_name: wallet.forget
+      result_classes:
+        user forgotten: accepted
+        refused, not enrolled: refused
+        refused: refused
+      says:
+        user forgotten: The user is deleted. Their wallets stay under the User_ID.
+        refused, not enrolled: No user holds this reference.
+    interface:
+      through: a request from web_contacts
+      enters:
+        user: web_contacts' own reference for the person
+      sees: the outcome, and nothing else
+      updates: deletes the user
+    type: simple
+    trigger:
+      intent: forget user
+    announces:
+      - event.user_forgotten
+    saved_together:
+      - user
+      - the activity trail entry
+    sisters: []
+service.forget:
+  kind: service
+  title: web_contacts asks web_wallet to forget a person
+  from:
+    - workflow.forget_user
+    - forget_user/input.start
+    - forget_user/step.reply
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: forget
+    takes:
+      reference:
+        type: text
+    replies:
+      user forgotten:
+        gives: {}
+      refused, not enrolled:
+        gives: {}
+      refused:
+        gives: {}
+    delivery: queued
+    reply_within: 3600
+    rule: web_wallet acts once on each forget request, and its reply gives only the outcome
+    reason: web_contacts forgets the person, and web_wallet follows so no record links the User_ID to them
+event.user_forgotten:
+  kind: event
+  title: A user is forgotten
+  from:
+    - event.user_forgotten
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: forget user
+    event: user forgotten
+    meaning: web_wallet deleted a user, and no record links their User_ID to a person any more.
+    carries: []
+    heard_by: []
+forget_user/case.forgets:
+  kind: case
+  title: web_contacts forgets a person
+  from:
+    - forget_user/case.forgets
+    - testing.references
+    - forget_user/testing.defaults
+    - forget_user/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget user
+    caller: web_contacts
+    after:
+      - enroll_user/case.enrolls
+    given: the user of enroll_user/case.enrolls, with its three wallets
+    request:
+      user: a1f4e09c
+    then: user forgotten
+    keeps: the three wallets and a trail entry; the user is gone
+    because: the reference names the user of enroll_user/case.enrolls
+list_my_wallets/case.forgotten:
+  kind: case
+  title: A forgotten person has no wallets of their own
+  from:
+    - list_my_wallets/case.forgotten
+    - testing.references
+    - list_my_wallets/testing.defaults
+    - list_my_wallets/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list my wallets
+    caller: person
+    after:
+      - enroll_user/case.enrolls
+      - forget_user/case.forgets
+    given: the user of enroll_user/case.enrolls, forgotten
+    request: {}
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: no user holds the reference a1f4e09c any more
+forget_user/case.not_enrolled:
+  kind: case
+  title: A reference that names no user is refused
+  from:
+    - forget_user/case.not_enrolled
+    - testing.references
+    - forget_user/testing.defaults
+    - forget_user/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget user
+    caller: web_contacts
+    after:
+      - enroll_user/case.enrolls
+    given: the user of enroll_user/case.enrolls, with its three wallets
+    request:
+      user: 5c7d2e81
+    then: refused, not enrolled
+    shows:
+      message: No user holds this reference.
+    keeps: only a trail entry
+    because: no user holds the reference 5c7d2e81
+forget_user/case.only_web_contacts:
+  kind: case
+  title: The wallet operator cannot forget a person
+  from:
+    - forget_user/case.only_web_contacts
+    - testing.references
+    - forget_user/testing.defaults
+    - forget_user/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget user
+    caller: wallet operator
+    after:
+      - enroll_user/case.enrolls
+    given: the user of enroll_user/case.enrolls, with its three wallets
+    request:
+      user: a1f4e09c
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only web_contacts forgets a person
+open_wallet/case.unknown_user:
+  kind: case
+  title: Open wallet refuses a User_ID nobody holds
+  from:
+    - open_wallet/case.unknown_user
+    - testing.references
+    - open_wallet/testing.defaults
+    - open_wallet/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open wallet
+    caller: wallet operator
+    given: no users
+    request:
+      user: nobody
+      kind: ETH
+    then: refused, user unknown
+    shows:
+      message: No user has this User_ID.
+    keeps: no new wallet, and a trail entry
+    because: no user has the User_ID
+open_eth_wallet/case.unknown_user:
+  kind: case
+  title: Open eth wallet refuses a User_ID nobody holds
+  from:
+    - open_eth_wallet/case.unknown_user
+    - testing.references
+    - open_eth_wallet/testing.defaults
+    - open_eth_wallet/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open eth wallet
+    caller: wallet operator
+    given: no users
+    request:
+      user: nobody
+      kind: ETH
+    then: refused, user unknown
+    shows:
+      message: No user has this User_ID.
+    keeps: no new wallet, and a trail entry
+    because: no user has the User_ID
+open_btc_wallet/case.unknown_user:
+  kind: case
+  title: Open btc wallet refuses a User_ID nobody holds
+  from:
+    - open_btc_wallet/case.unknown_user
+    - testing.references
+    - open_btc_wallet/testing.defaults
+    - open_btc_wallet/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open btc wallet
+    caller: wallet operator
+    given: no users
+    request:
+      user: nobody
+      kind: BTC
+    then: refused, user unknown
+    shows:
+      message: No user has this User_ID.
+    keeps: no new wallet, and a trail entry
+    because: no user has the User_ID
+open_usd_wallet/case.unknown_user:
+  kind: case
+  title: Open usd wallet refuses a User_ID nobody holds
+  from:
+    - open_usd_wallet/case.unknown_user
+    - testing.references
+    - open_usd_wallet/testing.defaults
+    - open_usd_wallet/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open usd wallet
+    caller: wallet operator
+    given: no users
+    request:
+      user: nobody
+      kind: USD
+    then: refused, user unknown
+    shows:
+      message: No user has this User_ID.
+    keeps: no new wallet, and a trail entry
+    because: no user has the User_ID

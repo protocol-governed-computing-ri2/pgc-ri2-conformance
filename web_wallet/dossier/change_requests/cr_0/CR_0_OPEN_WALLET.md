@@ -24,11 +24,13 @@
 
 ### What happens after the checks pass
 
-1. `step.open` · The wallet subdomain opens another wallet of that kind under the User_ID, with a new wallet address. It announces `event.wallet_opened`.
+1. `step.find_user` · The wallet subdomain finds the active user the User_ID names, and opens nothing when no active user has it.
+2. `step.open` · The wallet subdomain opens another wallet of that kind under the User_ID, with a new wallet address. It announces `event.wallet_opened`.
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |
 | `end.opened` | Wallet opened | “The wallet is open.” | A new wallet at open |
+| `end.user_unknown` | Refused, user unknown | “No user has this User_ID.” | Nothing |
 
 ### Test cases
 
@@ -40,3 +42,4 @@
 | `case.another_wallet` | – | The wallet operator opens another ETH wallet for its User_ID | `end.opened`; the User_ID holds four wallets |
 | `case.only_operator` | – | web_contacts opens a wallet for its User_ID | `rule.permission` |
 | `case.unknown_kind` | – | The wallet operator opens a wallet of kind EUR for its User_ID | `rule.valid_kind` |
+| `case.unknown_user` | No users | The wallet operator opens a wallet of kind ETH for the User_ID `nobody`, which web_wallet never assigns | `end.user_unknown` |

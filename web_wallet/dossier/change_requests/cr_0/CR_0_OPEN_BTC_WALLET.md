@@ -24,11 +24,13 @@
 
 ### What happens after the checks pass
 
-1. `step.open` · The wallet subdomain opens a BTC wallet under the User_ID, with a new wallet address, in a run of its own. It announces `event.btc_wallet_opened`.
+1. `step.find_user` · The wallet subdomain finds the active user the User_ID names, and opens nothing when no active user has it. After enrollment the check always passes, since the event names the user just enrolled.
+2. `step.open` · The wallet subdomain opens a BTC wallet under the User_ID, with a new wallet address, in a run of its own. It announces `event.btc_wallet_opened`.
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |
 | `end.opened` | BTC wallet opened | “The BTC wallet is open.” | A new BTC wallet at open |
+| `end.user_unknown` | Refused, user unknown | “No user has this User_ID.” | Nothing |
 
 ### Test cases
 
@@ -40,3 +42,4 @@
 | `case.opens` | – | The wallet operator opens a BTC wallet through `wallet.open_btc` | `end.opened`; the User_ID holds four wallets |
 | `case.only_operator` | – | web_contacts opens a BTC wallet through `wallet.open_btc` | `rule.permission` |
 | `case.other_kind` | – | The wallet operator opens a wallet of kind USD through `wallet.open_btc` | `rule.only_btc` |
+| `case.unknown_user` | No users | The wallet operator opens a BTC wallet through `wallet.open_btc` of kind BTC for the User_ID `nobody`, which web_wallet never assigns | `end.user_unknown` |

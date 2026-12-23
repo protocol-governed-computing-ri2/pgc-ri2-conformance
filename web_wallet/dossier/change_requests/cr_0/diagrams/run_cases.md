@@ -21,3 +21,14 @@
 | open_eth_wallet/case.other_kind, Open ETH wallet opens only ETH wallets | the user of enroll_user/case.enrolls, with its three wallets | user: @enroll_user/case.enrolls, kind: BTC | refused | This operation opens only ETH wallets. | in RI-2 |
 | open_btc_wallet/case.other_kind, Open BTC wallet opens only BTC wallets | the user of enroll_user/case.enrolls, with its three wallets | user: @enroll_user/case.enrolls, kind: USD | refused | This operation opens only BTC wallets. | in RI-2 |
 | open_usd_wallet/case.other_kind, Open USD wallet opens only USD wallets | the user of enroll_user/case.enrolls, with its three wallets | user: @enroll_user/case.enrolls, kind: BTC | refused | This operation opens only USD wallets. | in RI-2 |
+| list_my_wallets/case.own_wallets, A person lists their own wallets | the user of enroll_user/case.enrolls, with its three wallets |  | my wallets listed | — | in RI-2 |
+| list_my_wallets/case.no_wallet, A person who holds no wallet is refused | the user of enroll_user/case.enrolls, with its three wallets |  | refused | Not authorized. | in RI-2 |
+| list_my_wallets/case.operator_refused, The wallet operator has no wallets of their own | the user of enroll_user/case.enrolls, with its three wallets |  | refused | Not authorized. | in RI-2 |
+| forget_user/case.forgets, web_contacts forgets a person | the user of enroll_user/case.enrolls, with its three wallets | user: a1f4e09c | user forgotten | — | in RI-2 |
+| list_my_wallets/case.forgotten, A forgotten person has no wallets of their own | the user of enroll_user/case.enrolls, forgotten |  | refused | Not authorized. | in RI-2 |
+| forget_user/case.not_enrolled, A reference that names no user is refused | the user of enroll_user/case.enrolls, with its three wallets | user: 5c7d2e81 | refused, not enrolled | No user holds this reference. | in RI-2 |
+| forget_user/case.only_web_contacts, The wallet operator cannot forget a person | the user of enroll_user/case.enrolls, with its three wallets | user: a1f4e09c | refused | Not authorized. | in RI-2 |
+| open_wallet/case.unknown_user, Open wallet refuses a User_ID nobody holds | no users | user: nobody, kind: ETH | refused, user unknown | No user has this User_ID. | in RI-2 |
+| open_eth_wallet/case.unknown_user, Open eth wallet refuses a User_ID nobody holds | no users | user: nobody, kind: ETH | refused, user unknown | No user has this User_ID. | in RI-2 |
+| open_btc_wallet/case.unknown_user, Open btc wallet refuses a User_ID nobody holds | no users | user: nobody, kind: BTC | refused, user unknown | No user has this User_ID. | in RI-2 |
+| open_usd_wallet/case.unknown_user, Open usd wallet refuses a User_ID nobody holds | no users | user: nobody, kind: USD | refused, user unknown | No user has this User_ID. | in RI-2 |

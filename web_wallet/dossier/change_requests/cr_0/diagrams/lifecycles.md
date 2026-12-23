@@ -11,9 +11,11 @@ in a final stage: RI-2 never removes it.
 stateDiagram-v2
     direction LR
     state "active" as active
+    state "deleted" as deleted
     [*] --> active : enroll user
+    active --> deleted : forget user
     classDef final font-weight:bold,stroke-width:3px
-    class active final
+    class deleted final
 ```
 
 ## wallet

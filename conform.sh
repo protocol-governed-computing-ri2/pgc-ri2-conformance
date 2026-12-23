@@ -266,13 +266,13 @@ check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a 
 section "web_wallet"
 WD=$C/web_wallet
 CRW=$WD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
-check "web_wallet's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 7 contracts" \
+check "web_wallet's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 9 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRW"
 check "every web_wallet name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$WD" open_wallet rule.valid_kind
 check "web_wallet's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRW" "$W" "$TMP/carry_wallet"
-check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BTC and one USD wallet, and its run cases pass" "^release [0-9a-f]{64}" \
+check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BTC and one USD wallet, a person lists their own, and a forget deletes the user" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
 check "construction refuses a request or event path with no grant, and a grant whose condition its constitution lacks" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WD $PL $W $WD/verification/defects/BUILD_DEFECTS.json"

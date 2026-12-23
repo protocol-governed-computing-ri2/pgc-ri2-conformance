@@ -8,9 +8,9 @@ closure:
   policy:
 candidates:
   - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: f44762d962232644c2574bd2ba58931f628e7e23bbacd23c2d4216401022d4d3}
-  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 477e6145b4313b35c11adb383cca63c29512cf64a2d47b75f9843abef1a39c21}
-  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: d8e1d4182134ba59c21f0718fd832969fd996d2075b34281734e43c1dbf5b2eb}
-  - {identity: web_wallet::DPOT_USER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_USER.yaml, sha256: 366a00205256f56282e14c26d993acda879cefe2df2d4b04733947e8d99993c4}
-  - {identity: web_wallet::DPOT_WALLET, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_WALLET.yaml, sha256: fbcdce97a2e5091accd7a8980c41d68a7376ae4a309678680d290c8c64646539}
+  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 52204ec57bbedba14731555f2152cb057a85d3c0997cb4085c857be0c2d22c08}
+  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: 8c78825bc40465739311f461ed130f0e8ffc0184ca9210274997f2d548ecfbed}
+  - {identity: web_wallet::DPOT_USER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_USER.yaml, sha256: 57b0c9b29e567ba37f0aaf8076169e8ab5e99069bd56d8f1eec52d2ec7d37b13}
+  - {identity: web_wallet::DPOT_WALLET, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_WALLET.yaml, sha256: d706853662c4f03677d610bac5b301e1364ebfa8e918cd7c4662a0b53c47d873}
   - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: f28f75520a84a6944010037859aa9169e05e038f2c7fb87a62e8bcee0274e206}
   - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: 4e2a478525ba0ce5cb782324a11c44d0bcd267987a3d7c391f10ce911cef03db}
