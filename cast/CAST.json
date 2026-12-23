@@ -1,80 +1,82 @@
 {
-  "because": "Every conformance case and scenario draws its people from this cast, so a reader of data/ sees names they recognize, and no step makes up a person. web_contacts registers every person here first, and every other member serves only a registered person. Mail goes to the stand-in mail server; only the manual Gmail smoke test reaches a real mailbox. A person who wants a wallet has a real Gmail mailbox, so the notices and the wallet email reach a working client. The omnibachi.org addresses get mailboxes when web_mail_server serves them.",
-  "people": [
-    {
-      "handle": "peachy",
-      "first_name": "Bachi",
-      "middle_name": "",
-      "last_name": "Peachy",
-      "email_address": "fakepeachy@gmail.com",
-      "real_mailbox": true,
-      "web_wallet": "Yes",
-      "roles": [
-        "customer",
-        "mailbox owner"
-      ]
-    },
-    {
-      "handle": "bhash",
-      "first_name": "Bhash",
-      "middle_name": "",
-      "last_name": "Ganti",
-      "email_address": "bachipeachy@gmail.com",
-      "real_mailbox": true,
-      "web_wallet": "Yes",
-      "roles": [
-        "customer",
-        "contacts administrator"
-      ]
-    },
-    {
-      "handle": "bachi",
-      "first_name": "Bachi",
-      "middle_name": "",
-      "last_name": "",
-      "email_address": "centristuprising@gmail.com",
-      "real_mailbox": true,
-      "web_wallet": "Yes",
-      "roles": [
-        "customer"
-      ],
-      "tests": "a person with one name only: registration takes a first name alone"
-    },
-    {
-      "handle": "gomer",
-      "first_name": "Gomer",
-      "middle_name": "",
-      "last_name": "Adams",
-      "email_address": "gomer.adams@omnibachi.org",
-      "real_mailbox": false,
-      "web_wallet": "No",
-      "roles": [
-        "compliance officer"
-      ]
-    },
-    {
-      "handle": "isha",
-      "first_name": "Isha",
-      "middle_name": "",
-      "last_name": "Adams",
-      "email_address": "isha.adams@omnibachi.org",
-      "real_mailbox": false,
-      "web_wallet": "No",
-      "roles": [
-        "shopkeeper"
-      ]
-    },
-    {
-      "handle": "liam",
-      "first_name": "Liam",
-      "middle_name": "",
-      "last_name": "Adams",
-      "email_address": "liam.adams@omnibachi.org",
-      "real_mailbox": false,
-      "web_wallet": "No",
-      "roles": [
-        "player"
-      ]
-    }
-  ]
+ "because": "Every conformance case and scenario draws its people from this cast, so a reader of data/ sees names they recognize, and no step makes up a person. web_contacts registers every person here first, and every other member serves only a registered person. Mail goes to the stand-in mail server; only the manual Gmail smoke test reaches a real mailbox. A person who wants a wallet has a real Gmail mailbox, so the notices and the wallet email reach a working client. The omnibachi.org addresses get mailboxes when web_mail_server serves them. Each person's roles are the role words the domains declare. A test drive passes them to serve, so a person acts in each role they hold without signing in again. Bhash Ganti owns every domain and holds every role.",
+ "people": [
+  {
+   "handle": "peachy",
+   "first_name": "Bachi",
+   "middle_name": "",
+   "last_name": "Peachy",
+   "email_address": "fakepeachy@gmail.com",
+   "real_mailbox": true,
+   "web_wallet": "Yes",
+   "roles": [
+    "mailbox owner"
+   ]
+  },
+  {
+   "handle": "bhash",
+   "first_name": "Bhash",
+   "middle_name": "",
+   "last_name": "Ganti",
+   "email_address": "bachipeachy@gmail.com",
+   "real_mailbox": true,
+   "web_wallet": "Yes",
+   "roles": [
+    "contacts administrator",
+    "mailbox owner",
+    "wallet operator",
+    "shopkeeper",
+    "warehouse",
+    "collatz user"
+   ]
+  },
+  {
+   "handle": "bachi",
+   "first_name": "Bachi",
+   "middle_name": "",
+   "last_name": "",
+   "email_address": "centristuprising@gmail.com",
+   "real_mailbox": true,
+   "web_wallet": "Yes",
+   "roles": [],
+   "tests": "a person with one name only: registration takes a first name alone"
+  },
+  {
+   "handle": "gomer",
+   "first_name": "Gomer",
+   "middle_name": "",
+   "last_name": "Adams",
+   "email_address": "gomer.adams@omnibachi.org",
+   "real_mailbox": false,
+   "web_wallet": "No",
+   "roles": [
+    "wallet operator"
+   ]
+  },
+  {
+   "handle": "isha",
+   "first_name": "Isha",
+   "middle_name": "",
+   "last_name": "Adams",
+   "email_address": "isha.adams@omnibachi.org",
+   "real_mailbox": false,
+   "web_wallet": "No",
+   "roles": [
+    "shopkeeper",
+    "warehouse"
+   ]
+  },
+  {
+   "handle": "liam",
+   "first_name": "Liam",
+   "middle_name": "",
+   "last_name": "Adams",
+   "email_address": "liam.adams@omnibachi.org",
+   "real_mailbox": false,
+   "web_wallet": "No",
+   "roles": [
+    "collatz user"
+   ]
+  }
+ ]
 }

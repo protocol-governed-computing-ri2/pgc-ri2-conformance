@@ -110,7 +110,10 @@ else
   [ -s "$MAILBOX_SECRETS" ] || { echo "testdrive.sh: mail failed to start; see $DATA/stand-in.log" >&2; stop 1; }
   MAIL_NOTE="Mail reaches a stand-in mailbox, owner@example.org. Every message it sends goes to $DATA/mail_sent.json."
 fi
-"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" --guide "$GUIDE" > "$DATA/serve.log" 2>&1 &
+# each cast person's roles, so a person acts in every role they hold without signing in again
+python3 -I -c 'import json,sys; print(json.dumps({p["email_address"]: p["roles"] for p in json.load(open(sys.argv[1]))["people"]}, indent=1))' \
+  "$W/pgc-ri2-conformance/cast/CAST.json" > "$DATA/roles.json"
+"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" --guide "$GUIDE" --roles "$DATA/roles.json" > "$DATA/serve.log" 2>&1 &
 PIDS+=($!)
 server=$!
 started=no
@@ -126,8 +129,9 @@ fi
 
 cat <<EOF
 
-The web federation is up at http://127.0.0.1:$PORT/. Sign in by name:
-a person by email address, "contacts administrator", "mailbox owner", "wallet operator", "shopkeeper" or "warehouse".
+The web federation is up at http://127.0.0.1:$PORT/. Sign in by email address. Each person acts
+in every role the cast gives them: bachipeachy@gmail.com holds every role. A role word such as
+"wallet operator" still works as a sign-in name.
 
 $MAIL_NOTE
 
