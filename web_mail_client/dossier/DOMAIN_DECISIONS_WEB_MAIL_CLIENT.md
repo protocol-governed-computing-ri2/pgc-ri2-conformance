@@ -17,8 +17,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-2
   cr: 0
-  answer_digest: dad5561c135623147e543e9f22bc472a34e979f7be8cbf2b0127bdd1c980485b
-  designer_said: profile.problem: confirmed in the package, from the CR scope.later, purpose.summary, purpose.reach_mailbox, purpose.govern_every_request
+  answer_digest: 7b897ae17338319ddcfa0221787a7a562ac7961ad29979a97d6f1cbfee7c1d89
+  designer_said: profile.problem: confirmed in the package, from the CR scope.later, purpose.summary, purpose.reach_mailbox, purpose.govern_every_request, purpose.same_as_before, send_notice/input.start, send_notice/reference, scope.open
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -57,8 +57,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: 8be5e1f875122310cdee1a26de812a715e684566e2ac3e9e20a2c9b3be1574c2
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  answer_digest: bc2aa942d39fc1a9b31463c83875c671cda0b08528be9c8ec4f9d03d0861e4cb
+  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: P-3
+  cr: 0
+  answer_digest: 74ca8d4a6cd3ced5643b6ea9a0172cc1543c4721d3c0d4bcfc8af61b7940f29b
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -105,7 +113,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-2
   cr: 0
-  answer_digest: 6af37f8b17fd8969dde1b10677a69ce05f4b12cce4cd26f243c64cb802b028d3
+  answer_digest: 557be5bb27f84d03ac910faf6577730d0410cc6c920023ff0698bbc1adc0d45f
   designer_said: profile.authority: confirmed in the package, from the CR scope.authority
   origin: designer_supplied
   confirmed_by: the owner
@@ -129,8 +137,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 9f71965bc847d5c014fb090916c8d6210cc982dacfbe6921eded3465acf561b2
-  designer_said: actor.mailbox_owner: confirmed in the package, from the CR actor.mailbox_owner, list_inbox/rule.permission
+  answer_digest: ad1272c258e9897a94ccb8b62de668f3c50a8c48547ef403ebdba15c1159c74a
+  designer_said: actor.web_contacts: confirmed in the package, from the CR actor.web_contacts, policy.notice_service, policy.asks_address
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 0
+  answer_digest: 488ebd616e57d53cd6fdb5fd8cd33d156d86ceeb882a477802819d47788034e4
+  designer_said: actor.mailbox_owner (decision), actor.web_contacts (decision): confirmed in the package, from the CR actor.mailbox_owner, list_inbox/rule.permission; actor.web_contacts, policy.notice_service, policy.asks_address
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -169,8 +185,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: d95cb63d2b076fd4bb77ffd5d32f93fe4f4354f2e3656281c9f6ad2902205c79
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  answer_digest: 05407d36e5b72ad8d35392135aff4cf0a29f8296e3328c25d51874bcbd6c12cd
+  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 0
+  answer_digest: 9d80d937a2d0f02d3ccea6f4fd2e756e03a8038e86fcbf7ad284631dd0337dda
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -209,8 +233,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-6
   cr: 0
-  answer_digest: e15d41a67a961d44a9dd21379dc3c45d31a51092f73f1dd127026f69249dc962
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  answer_digest: 517d75c9ed1c05fef0dfe1f3a9f76897ab4ff5d4dee490500d28e1fbe97ef54a
+  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-6
+  cr: 0
+  answer_digest: 967a81cc75ccc68b51fa1dc40f452cc677de06ee34b94d636a9ae7ffbf30501f
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -225,8 +257,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-8
   cr: 0
-  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  designer_said: no block of the package feeds it: confirmed empty in the package
+  answer_digest: 33376f1148a3b2515f4cade2411bb0a999ac2dac05b3b883daddbd83b1691804
+  designer_said: profile.federations: confirmed in the package, from the CR scope.federation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-8
+  cr: 0
+  answer_digest: d43d92111a434a56d33d57bb88e195eea2bebdb0274f53101fa12765b0f01a52
+  designer_said: profile.federations: confirmed in the package, from the CR scope.federation
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -265,8 +305,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 309865e3b0a2b3d4d3ea535ff30f7ea2075295f6bba580ecb66ced6eeef976a4
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  answer_digest: b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6
+  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 0
+  answer_digest: 27752abec476329705e6d01e3c395fdda14957e7f71f84a90add4f6aef1e69e2
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -361,8 +409,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-4
   cr: 0
-  answer_digest: fe7a4f8c273555649f65deda9b821f45017ee42b4bc2f8f381d90ed83e2ef4bf
-  designer_said: event.inbox_listed (decision), event.message_opened (decision), event.message_marked (decision), event.message_sent (decision): confirmed in the package, from the CR event.inbox_listed, purpose.same_as_before; event.message_marked, purpose.same_as_before; event.message_opened, purpose.same_as_before; event.message_sent, purpose.same_as_before
+  answer_digest: f725ae61ec962cd703147c2ba8ad5b0687733a5b89ef4f9fbfed704fa623b671
+  designer_said: event.notice_sent: confirmed in the package, from the CR event.notice_sent
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-4
+  cr: 0
+  answer_digest: 36d21030d02a4cb333c3d6ab929cea69ae10a6e7acb6880eec5160dbdf5569ad
+  designer_said: event.inbox_listed (decision), event.message_opened (decision), event.message_marked (decision), event.message_sent (decision), event.notice_sent (decision): confirmed in the package, from the CR event.inbox_listed, purpose.same_as_before; event.message_marked, purpose.same_as_before; event.message_opened, purpose.same_as_before; event.message_sent, purpose.same_as_before; event.notice_sent
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -641,16 +697,40 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 85a37c4c964bc81a62d5e7ff73a762db222b646a10eefc5c1cc4be2631a6c4de
-  designer_said: list_inbox/case.newest_first (decision), list_inbox/case.empty_inbox (decision), list_inbox/case.page_past_end (decision), list_inbox/case.page_not_number (decision), list_inbox/case.page_zero (decision), list_inbox/case.page_with_spaces (decision), list_inbox/case.password_refused (decision), list_inbox/case.no_answer (decision), list_inbox/case.stranger (decision), open_message/case.stays_unread (decision), open_message/case.missing_message (decision), open_message/case.id_not_number (decision), open_message/case.id_leading_zero (decision), open_message/case.password_refused (decision), open_message/case.no_answer (decision), open_message/case.stranger (decision), mark_message/case.marks_read (decision), mark_message/case.already_marked (decision), mark_message/case.flag_stays_unread (decision), mark_message/case.marks_unread (decision), mark_message/case.missing_message (decision), mark_message/case.id_not_number (decision), mark_message/case.unknown_mark (decision), mark_message/case.password_refused (decision), mark_message/case.no_answer (decision), mark_message/case.stranger (decision), send_message/case.sends (decision), send_message/case.two_addresses (decision), send_message/case.no_subject_no_text (decision), send_message/case.not_an_address (decision), send_message/case.no_address (decision), send_message/case.password_refused (decision), send_message/case.no_answer (decision), send_message/case.stranger (decision): confirmed in the package, from the CR list_inbox/case.empty_inbox, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.newest_first, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.no_answer, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.page_not_number, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.page_past_end, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.page_with_spaces, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.page_zero, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.password_refused, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.stranger, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; mark_message/case.already_marked, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.flag_stays_unread, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.id_not_number, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.marks_read, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.marks_unread, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.missing_message, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.no_answer, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.password_refused, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.stranger, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.unknown_mark, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; open_message/case.id_leading_zero, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.id_not_number, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.missing_message, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.no_answer, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.password_refused, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.stays_unread, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.stranger, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; send_message/case.no_address, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.no_answer, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.no_subject_no_text, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.not_an_address, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.password_refused, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.sends, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.stranger, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.two_addresses, testing.stand_in, send_message/testing.defaults, send_message/testing.notation
+  answer_digest: 35bec112dc41ef3768bfb153bfcacc10a0e22db1e0a94ad23eebb82d8152035f
+  designer_said: send_notice/case.no_address: confirmed in the package, from the CR send_notice/case.no_address, testing.reference, send_notice/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 0
+  answer_digest: f976bd4397820790ce47478584b8525c59c377630f73204c58ea48833419dd9a
+  designer_said: send_notice/case.only_web_contacts: confirmed in the package, from the CR send_notice/case.only_web_contacts, testing.reference, send_notice/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 0
+  answer_digest: 9a32eb009f94e3ea85f1362295fb0aecc8b24fb2a3320a615c3026bcf67d6a3e
+  designer_said: list_inbox/case.newest_first (decision), list_inbox/case.empty_inbox (decision), list_inbox/case.page_past_end (decision), list_inbox/case.page_not_number (decision), list_inbox/case.page_zero (decision), list_inbox/case.page_with_spaces (decision), list_inbox/case.password_refused (decision), list_inbox/case.no_answer (decision), list_inbox/case.stranger (decision), open_message/case.stays_unread (decision), open_message/case.missing_message (decision), open_message/case.id_not_number (decision), open_message/case.id_leading_zero (decision), open_message/case.password_refused (decision), open_message/case.no_answer (decision), open_message/case.stranger (decision), mark_message/case.marks_read (decision), mark_message/case.already_marked (decision), mark_message/case.flag_stays_unread (decision), mark_message/case.marks_unread (decision), mark_message/case.missing_message (decision), mark_message/case.id_not_number (decision), mark_message/case.unknown_mark (decision), mark_message/case.password_refused (decision), mark_message/case.no_answer (decision), mark_message/case.stranger (decision), send_message/case.sends (decision), send_message/case.two_addresses (decision), send_message/case.no_subject_no_text (decision), send_message/case.not_an_address (decision), send_message/case.no_address (decision), send_message/case.password_refused (decision), send_message/case.no_answer (decision), send_message/case.stranger (decision), send_notice/case.no_address (decision), send_notice/case.only_web_contacts (decision): confirmed in the package, from the CR list_inbox/case.empty_inbox, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.newest_first, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.no_answer, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.page_not_number, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.page_past_end, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.page_with_spaces, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.page_zero, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.password_refused, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; list_inbox/case.stranger, testing.stand_in, list_inbox/testing.defaults, list_inbox/testing.notation; mark_message/case.already_marked, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.flag_stays_unread, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.id_not_number, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.marks_read, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.marks_unread, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.missing_message, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.no_answer, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.password_refused, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.stranger, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; mark_message/case.unknown_mark, testing.stand_in, mark_message/testing.defaults, mark_message/testing.notation; open_message/case.id_leading_zero, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.id_not_number, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.missing_message, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.no_answer, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.password_refused, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.stays_unread, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; open_message/case.stranger, testing.stand_in, open_message/testing.defaults, open_message/testing.notation; send_message/case.no_address, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.no_answer, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.no_subject_no_text, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.not_an_address, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.password_refused, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.sends, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.stranger, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_message/case.two_addresses, testing.stand_in, send_message/testing.defaults, send_message/testing.notation; send_notice/case.no_address, testing.reference, send_notice/testing.defaults; send_notice/case.only_web_contacts, testing.reference, send_notice/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  designer_said: no block of the package feeds it: confirmed empty in the package
+  answer_digest: c6be0341e720fdade1d9e029acc8fa1115816760ab51be344c2fb3526ea748f8
+  designer_said: listener.notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, policy.notice_service
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-6
+  cr: 0
+  answer_digest: bf8924a5417c01dce4f1842b56d8d348cb2580ec3707f9b09ba9f40e9de20a6f
+  designer_said: listener.notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, policy.notice_service
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -745,16 +825,32 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-6
   cr: 0
-  answer_digest: 934efdfccb23eb5d2e261e09cbf047bd5e4d6e35dec698f4fac7cc81242b8224
-  designer_said: outside_service.list_inbox (decision), outside_service.open_message (decision), outside_service.mark_message (decision), outside_service.send_message (decision): confirmed in the package, from the CR list_inbox/step.ask, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, policy.keeps_nothing, scope.mail_server; mark_message/step.ask, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, scope.mail_server; open_message/step.ask, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, scope.mail_server; send_message/step.send, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, scope.mail_server
+  answer_digest: 8ba1b24fe797ca45b5b2d2efe5b0e84260224304106011e5c17a76db189a4b2a
+  designer_said: outside_service.send_notice: confirmed in the package, from the CR send_notice/step.send, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: C-6
+  cr: 0
+  answer_digest: e46bfea10208c32a300b4aed28bfb5a7a0412a02ea9390dd82d0e2f17a212e3d
+  designer_said: outside_service.list_inbox (decision), outside_service.open_message (decision), outside_service.mark_message (decision), outside_service.send_message (decision), outside_service.send_notice (decision): confirmed in the package, from the CR list_inbox/step.ask, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, policy.keeps_nothing, scope.mail_server; mark_message/step.ask, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, scope.mail_server; open_message/step.ask, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, scope.mail_server; send_message/step.send, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, scope.mail_server; send_notice/step.send, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: C-7
   cr: 0
-  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  designer_said: no block of the package feeds it: confirmed empty in the package
+  answer_digest: 60863d52f6b24398c75f856d5c609b6fad40ee0be739ea08970b0cfe8d715501
+  designer_said: service.notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.reply, policy.notice_service, policy.asks_address
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: C-7
+  cr: 0
+  answer_digest: 03e95da155ca7f9b5ce5576753246828625cbe3271ba569d0aed8a73b39ea2ac
+  designer_said: service.notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.reply, policy.notice_service, policy.asks_address
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -793,8 +889,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: M-1
   cr: 0
-  answer_digest: 357cf44c0c99f174131cff2798bfff317490d95f49cfc8d9391754df937abd68
-  designer_said: binding.list_inbox (platform constraint), binding.open_message (platform constraint), binding.mark_message (platform constraint), binding.send_message (platform constraint): confirmed in the package, from the CR list_inbox/step.ask, policy.keeps_nothing; mark_message/step.ask, policy.keeps_nothing; open_message/step.ask, policy.keeps_nothing; send_message/step.send, policy.keeps_nothing
+  answer_digest: 0909571d3935838efb7b4d6192526a74cd99f78ba9566c8a90003aa334401836
+  designer_said: binding.send_notice: confirmed in the package, from the CR send_notice/step.send
+  origin: pgc_constraint
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: M-1
+  cr: 0
+  answer_digest: 0fe0c44af78167fa030caa09c2341765b310ae52910950714a42f7397c23afc4
+  designer_said: binding.list_inbox (platform constraint), binding.open_message (platform constraint), binding.mark_message (platform constraint), binding.send_message (platform constraint), binding.send_notice (platform constraint): confirmed in the package, from the CR list_inbox/step.ask, policy.keeps_nothing; mark_message/step.ask, policy.keeps_nothing; open_message/step.ask, policy.keeps_nothing; send_message/step.send, policy.keeps_nothing; send_notice/step.send
   origin: pgc_constraint
   confirmed_by: the owner
   confirmation: explicit
@@ -945,8 +1049,24 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: T-1
   cr: 0
-  answer_digest: 4055f8c4874cef372d048169faf18964ac7a2baf5c643c16d679788c4ec4dfa3
-  designer_said: term.mailbox (decision), term.inbox (decision), term.page (decision), term.message (decision), term.message_id (decision), term.mark (decision), term.mail_server (decision), term.app_password (decision), term.secrets_file (decision), term.mailbox_owner (decision), term.name (decision), term.debug_log (decision), term.activity_trail (decision), term.plain_text (decision), term.sent_folder (decision), term.to (decision), term.subject (decision), term.text (decision): confirmed in the package, from the CR term.activity_trail; term.app_password; term.debug_log; term.inbox; term.mail_server; term.mailbox; term.mailbox_owner; term.mark; term.message; term.message_id; term.name; term.page; term.plain_text; term.secrets_file; term.sent_folder; term.subject; term.text; term.to
+  answer_digest: c42300bd779598d439dd255cfba5dd8311b1f1270f16eca83df72b089244b6ea
+  designer_said: term.reference: confirmed in the package, from the CR term.reference
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: T-1
+  cr: 0
+  answer_digest: e4addec151eee0facf8f00092a023fde019c2e80e9547e75b0f25ea6e4766174
+  designer_said: term.notice: confirmed in the package, from the CR term.notice
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: T-1
+  cr: 0
+  answer_digest: 4a30a4f0a4d1f1c97bd56401c90b1f7520a0fcd26dc221fa3919ba2637df9bfb
+  designer_said: term.mailbox (decision), term.inbox (decision), term.page (decision), term.message (decision), term.message_id (decision), term.mark (decision), term.mail_server (decision), term.app_password (decision), term.secrets_file (decision), term.mailbox_owner (decision), term.name (decision), term.debug_log (decision), term.activity_trail (decision), term.plain_text (decision), term.sent_folder (decision), term.to (decision), term.subject (decision), term.text (decision), term.reference (decision), term.notice (decision): confirmed in the package, from the CR term.activity_trail; term.app_password; term.debug_log; term.inbox; term.mail_server; term.mailbox; term.mailbox_owner; term.mark; term.message; term.message_id; term.name; term.notice; term.page; term.plain_text; term.reference; term.secrets_file; term.sent_folder; term.subject; term.text; term.to
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit

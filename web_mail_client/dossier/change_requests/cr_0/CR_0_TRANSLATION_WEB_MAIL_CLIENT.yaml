@@ -84,18 +84,23 @@ profile.problem:
     - purpose.summary
     - purpose.reach_mailbox
     - purpose.govern_every_request
+    - purpose.same_as_before
+    - send_notice/input.start
+    - send_notice/reference
+    - scope.open
   feeds:
     - P-2
   label: decision
   since: CR_0
   value:
-    statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials.
+    statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, at the address web_contacts gives at send time, and keeps that address nowhere.
     leaves_out:
       - Several people or several mailboxes.
       - Folders other than the inbox, and moving or deleting messages.
       - Marks other than read and flagged, and marking several messages at once.
       - Copies and blind copies, attachments, HTML display, replies, forwards and drafts.
       - Search, sorting and threads.
+      - The wallet notice, and sending a notice again.
 profile.owner:
   kind: owner
   title: Who decides this domain?
@@ -117,8 +122,8 @@ profile.authority:
   label: decision
   since: CR_0
   value:
-    concern:
-      of: platform::PPAU_DOMAINS
+    authority:
+      basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
 profile.depends_on:
   kind: depends_on
   title: Which other domains does it read?
@@ -151,6 +156,7 @@ profile.workflows:
   title: Which workflows does the business intend?
   from:
     - purpose.summary
+    - event.notice_sent
   feeds: []
   label: decision
   since: CR_0
@@ -167,6 +173,9 @@ profile.workflows:
     - change: CR_0
       workflow: send a message
       plan: sends plain text to one or more addresses
+    - change: CR_0
+      workflow: send a notice
+      plan: sends web_contacts' notice to the address web_contacts gives at send time
 event.inbox_listed:
   kind: event
   title: The inbox was listed
@@ -2094,3 +2103,342 @@ workflow.send_message:
     saved_together:
       - the activity trail entry
     sisters: []
+profile.federations:
+  kind: federations
+  title: Which federations may compose the domain?
+  from:
+    - scope.federation
+  feeds:
+    - B-8
+  label: decision
+  since: CR_0
+  value:
+    - federation: web
+      reason: The web federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
+actor.web_contacts:
+  kind: actor
+  title: web_contacts, the contacts service
+  from:
+    - actor.web_contacts
+    - policy.notice_service
+    - policy.asks_address
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: web_contacts
+    sample_name: web_contacts
+    identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+workflow.send_notice:
+  kind: workflow
+  title: Send a notice
+  from:
+    - send_notice/input.start
+    - send_notice/reference
+    - send_notice/step.ask_address
+    - send_notice/step.send
+    - send_notice/end.no_address
+    - send_notice/end.notice_sent
+    - send_notice/end.not_sent
+    - send_notice/end.uncertain
+    - send_notice/step.reply
+    - send_notice/rule.permission
+    - setting.notice_subject
+    - send_notice/subject
+    - setting.notice_text
+    - send_notice/text
+    - workflow.send_notice
+    - event.notice_sent
+    - scope.address_service
+    - purpose.summary
+    - policy.check_order
+    - policy.keeps_no_notice
+    - privacy.address
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    does: create
+    thing: a message, sent from the mailbox
+    creates: one sent notice, which the mail server keeps in its sent folder
+    inputs:
+      reference:
+        type: text
+        required: true
+        means: web_contacts' own reference for the person
+      subject:
+        type: text
+        required: false
+        when_empty: Thank you for registering
+        means: the notice's subject
+      text:
+        type: text
+        required: false
+        when_empty: Thank you for registering with web_contacts.
+        means: the notice's plain text
+    outcomes:
+      - notice sent
+      - notice not sent
+      - notice uncertain
+      - no address
+      - refused
+    asks:
+      from: web_contacts
+      service: address
+      takes:
+        reference: reference
+      gives:
+        current email:
+          type: text
+          as: to
+      ends:
+        address given: goes on
+        refused, notice not pending: no address
+        refused: no address
+        no reply: no address
+    routes: []
+    authorization:
+      actors:
+        - web_contacts
+      when: actor.name == 'web_contacts'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before the service reaches web_contacts or the mailbox
+      reason: only web_contacts asks for a notice, and only about a person it registered (actor.web_contacts)
+    public:
+      public_name: web_mail_client.send_notice
+      result_classes:
+        notice sent: accepted
+        notice not sent: refused
+        notice uncertain: unavailable
+        no address: unavailable
+        refused: refused
+      says:
+        notice not sent: The notice was not sent.
+        notice uncertain: The mail server's answer does not say whether it took the notice.
+        no address: web_contacts gave no address, so no notice went out.
+    interface:
+      through: a request from web_contacts
+      enters:
+        reference: web_contacts' own reference for the person
+      sees: the outcome, and nothing else
+      updates: one sent notice, at Gmail
+    type: simple
+    trigger:
+      intent: send notice
+    announces:
+      - event.notice_sent
+    saved_together:
+      - the activity trail entry
+    sisters: []
+outside_service.send_notice:
+  kind: outside
+  title: The mail server sends a notice
+  from:
+    - send_notice/step.send
+    - send_notice/end.notice_sent
+    - send_notice/end.not_sent
+    - send_notice/end.uncertain
+  feeds:
+    - C-6
+  label: decision
+  since: CR_0
+  value:
+    - operation: send notice
+      reaches: a mail server
+      asks: send
+      answers:
+        mutated: notice sent
+        not_mutated: notice not sent
+        unknown: notice uncertain
+      gives: {}
+binding.send_notice:
+  kind: binding
+  title: Where sending a notice runs
+  from:
+    - send_notice/step.send
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    - capability: send notice
+      place: mailbox
+service.notice:
+  kind: service
+  title: web_contacts asks web_mail_client for a notice
+  from:
+    - send_notice/input.start
+    - send_notice/reference
+    - send_notice/step.reply
+    - policy.notice_service
+    - policy.asks_address
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: notice
+    takes:
+      reference:
+        type: text
+    replies:
+      notice sent:
+        gives: {}
+      notice not sent:
+        gives: {}
+      notice uncertain:
+        gives: {}
+      no address:
+        gives: {}
+      refused:
+        gives: {}
+    delivery: queued
+    reply_within: 600
+    rule: web_mail_client acts once on each notice request, and its reply gives only the outcome
+    reason: web_contacts registers people, and the mailbox thanks each one
+listener.notice:
+  kind: listener
+  title: web_contacts' notice request sends the notice
+  from:
+    - send_notice/input.start
+    - send_notice/reference
+    - policy.notice_service
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    request: notice
+    from: web_contacts
+    inputs:
+      - input: reference
+        field: reference
+    reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+table.notice:
+  kind: values
+  title: The notice
+  from:
+    - setting.notice_subject
+    - setting.notice_text
+    - send_notice/subject
+    - send_notice/text
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    subject of the notice: Thank you for registering
+    text of the notice: Thank you for registering with web_contacts.
+term.reference:
+  kind: term
+  title: Reference
+  from:
+    - term.reference
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: reference
+    means: web_contacts' own reference for a person, which it gives web_mail_client alone. Not the person's email address
+term.notice:
+  kind: term
+  title: Notice
+  from:
+    - term.notice
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: notice
+    means: The message the mailbox sends a person web_contacts registered, on web_contacts' request
+event.notice_sent:
+  kind: event
+  title: A notice was sent
+  from:
+    - event.notice_sent
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    event: notice sent
+    meaning: The mailbox sent a notice web_contacts asked for.
+    carries: []
+    heard_by: []
+send_notice/case.no_address:
+  kind: case
+  title: With no address, no notice goes out
+  from:
+    - send_notice/case.no_address
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: web_contacts
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: no address
+    shows:
+      message: web_contacts gave no address, so no notice went out.
+    keeps: a trail entry, and nothing in the sent folder
+    because: no member answers the address request here, so the ask ends in no reply
+send_notice/case.only_web_contacts:
+  kind: case
+  title: Only web_contacts asks for a notice
+  from:
+    - send_notice/case.only_web_contacts
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only web_contacts asks for a notice
+send_notice/case.address_given:
+  kind: case
+  title: web_contacts gives the address, and the notice goes out
+  from:
+    - send_notice/case.address_given
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: web_contacts
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: notice sent
+    keeps: one notice in the sent folder, and a trail entry that holds no address
+    runs_from: the pair's federation
+    because: web_contacts answers the address request; this case runs in the pair's federation

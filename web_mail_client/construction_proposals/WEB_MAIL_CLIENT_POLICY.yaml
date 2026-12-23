@@ -7,6 +7,7 @@ closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: feaeeb39a1f547d7f3cd2e11bb6cc91d1bf3e1f9d65a59fe65ee3c616460a66c}
-  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: 04bbdc25cd9850e4eb3d3d9382705935ed69e86be2ed4e4b20eea77d98c3e436}
-  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 8245a765cd79eccbfddbb608fe45f94af0f776c7a089ad1d649448eacbdb1f2b}
+  - {identity: web_mail_client::DPAU_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_MAIL_CLIENT.yaml, sha256: 0e18cbda00ddeaefd38c80991db8ef2121e14ca1e20fb30b49014fc14d60c993}
+  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: 317b196db790713b199166bbcf3e80a38168b21eea9bffde15b7ae1f9f49d5d2}
+  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: c6ef0ceb0e5a448c3d6915eb696cd9ab7226a3b9fa8c73788aa867f7c00426f8}
+  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 30bd9ce8a2d038bc218a88b0405adbf0219b5d87ba397d6740c73b4a6a827dfc}

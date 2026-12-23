@@ -22,6 +22,10 @@ flowchart LR
     actor_mailbox_owner(["mailbox owner"]) -->|"send message"| workflow_send_message
     workflow_send_message --> event_message_sent>"message sent"]
     event_message_sent -.-> event_message_sent_none["no listener yet"]
+    workflow_send_notice["send notice"]
+    actor_web_contacts(["web_contacts"]) -->|"send notice"| workflow_send_notice
+    workflow_send_notice --> event_notice_sent>"notice sent"]
+    event_notice_sent -.-> event_notice_sent_none["no listener yet"]
 ```
 
 | Workflow | Trigger | Announces | Heard by |
@@ -30,3 +34,4 @@ flowchart LR
 | open message (workflow.open_message) | intent: open message | message opened (event.message_opened) | nobody yet |
 | mark message (workflow.mark_message) | intent: mark message | message marked (event.message_marked) | nobody yet |
 | send message (workflow.send_message) | intent: send message | message sent (event.message_sent) | nobody yet |
+| send notice (workflow.send_notice) | intent: send notice | notice sent (event.notice_sent) | nobody yet |

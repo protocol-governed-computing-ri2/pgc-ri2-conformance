@@ -3,7 +3,7 @@ envelope:
   identity: web_mail_client::DBTI_SEND_MESSAGE
   kind: transport_ingress
   governance:
-    authority: platform::PPAU_DOMAINS
+    authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]

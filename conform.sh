@@ -192,13 +192,13 @@ check "the scenario runs every operation of release 0" "every operation exercise
 section "web_mail_client"
 MD=$C/web_mail_client
 CRM=$MD/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_MAIL_CLIENT.md
-check "web_mail_client's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 5 contracts" \
+check "web_mail_client's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 6 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRM"
 check "every web_mail_client name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$MD" mark_message rule.valid_mark
 check "web_mail_client's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
-check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server" "^release [0-9a-f]{64}" \
+check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server, and only web_contacts asks for a notice" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
 
 section "web_wallet"

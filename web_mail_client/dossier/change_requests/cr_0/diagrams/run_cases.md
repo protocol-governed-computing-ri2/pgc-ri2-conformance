@@ -38,3 +38,6 @@
 | send_message/case.password_refused, The mail server refuses the password | inbox: , server: rejects | to: friend@example.org, subject: Hello, text:  | not sent | The message was not sent. | in RI-2 |
 | send_message/case.no_answer, The mail server does not answer | inbox: , server: closed | to: friend@example.org, subject: Hello, text:  | not sent | The message was not sent. | in RI-2 |
 | send_message/case.stranger, Another name may not send | inbox:  | to: friend@example.org, subject: Hello, text:  | refused | Not authorized. | in RI-2 |
+| send_notice/case.no_address, With no address, no notice goes out | inbox:  | reference: 9e1c47b2 | no address | web_contacts gave no address, so no notice went out. | in RI-2 |
+| send_notice/case.only_web_contacts, Only web_contacts asks for a notice | inbox:  | reference: 9e1c47b2 | refused | Not authorized. | in RI-2 |
+| send_notice/case.address_given, web_contacts gives the address, and the notice goes out | inbox:  | reference: 9e1c47b2 | notice sent | — | package only |
