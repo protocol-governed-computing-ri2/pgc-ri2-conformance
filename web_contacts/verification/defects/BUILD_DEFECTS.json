@@ -179,5 +179,47 @@
    }
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check"
+ },
+ {
+  "name": "U2: a command grant admits an actor its domain does not declare",
+  "law": "U2",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    grants = [{\"grant\": \"command\", \"command\": {\"actors\": [plain(word(x)) for x in auth[\"actors\"]],",
+    "new": "    grants = [{\"grant\": \"command\", \"command\": {\"actors\": [plain(word(x)) for x in auth[\"actors\"]] + [\"stranger\"],"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.grants: U2: web_contacts::DESB_REGISTER_CONTACT#command admits an actor its domain does not declare"
+ },
+ {
+  "name": "U1: a grant holds two triggers",
+  "law": "U1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    for pol in listens:\n        if \"request\" in pol:",
+    "new": "    grants[0][\"member_event\"] = {\"from\": \"web_mail_client\", \"event\": \"sent\"}\n    for pol in listens:\n        if \"request\" in pol:"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.grants: U1: web_contacts::DESB_REGISTER_CONTACT holds a grant that is not exactly one trigger, a second command grant, or two grants of one name"
+ },
+ {
+  "name": "T3: a grant names a deadline the ingress does not take",
+  "law": "T3",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    for pol in listens:\n        if \"request\" in pol:",
+    "new": "    grants.append({\"grant\": \"deadline_contact_kept\", \"deadline\": {\"record\": plain(f\"{ns}::DPOT_CONTACT\"), \"state\": \"kept\"}, \"reason\": \"no path takes it\"})\n    for pol in listens:\n        if \"request\" in pol:"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.grants: T3: web_contacts::DESB_REGISTER_CONTACT#deadline_contact_kept grants a trigger the ingress of web_contacts::DBWF_REGISTER_CONTACT does not take"
  }
 ]
