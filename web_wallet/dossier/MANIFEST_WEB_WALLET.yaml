@@ -3,8 +3,8 @@ decisions: DOMAIN_DECISIONS_WEB_WALLET.md
 also: []
 changes:
   - cr: 0
-    request: change_requests/cr_0/CR_0_CONTRACT_WEB_WALLET.md
+    request: change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md
     approval:
       by: the web_wallet domain owner
-      package: 62ba1d9886454809418cf717339f925d12cc1f097cf06b4eb66072a0125e96df
+      package: c26cd19b6c698372ec009424c2e5fadafbd6bece007919d5ed6d787d7b8f8177

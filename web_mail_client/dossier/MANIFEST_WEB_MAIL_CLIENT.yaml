@@ -3,15 +3,15 @@ decisions: DOMAIN_DECISIONS_WEB_MAIL_CLIENT.md
 also: []
 changes:
   - cr: 0
-    request: change_requests/cr_0/CR_0_CONTRACT_WEB_MAIL_CLIENT.md
+    request: change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
     approval:
       by: the web_mail_client owner
-      package: 296cb2959eaed0f31efe37e1b9aeef9098f79d1a5185c05d78a8752bb28afeca
+      package: 1a440d0339d597636984034c58e5f2abe343fefbfbc6438f1c6e905578a15b22
   - cr: 1
-    request: change_requests/cr_1/CR_1_CONTRACT_WEB_MAIL_CLIENT.md
+    request: change_requests/cr_1/CR_1_PARENT_WEB_MAIL_CLIENT.md
     diff: CR_1_DIFF_WEB_MAIL_CLIENT.md
     ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
     approval:
       by: the web_mail_client owner
-      package: 09e984e99512df94bc372861d14449f590935c5444a11f22522b9eec193a04ef
+      package: 47b52c55d9ba6bdcd8c8f987041a7dd2a1befc0986a8a234f021833907232250

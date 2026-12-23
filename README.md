@@ -74,7 +74,7 @@ From the workspace root:
 
 ```sh
 W=~/protocol-governed-computing-ri2
-CR=$W/pgc-ri2-conformance/web_contacts/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_CONTACTS.md
+CR=$W/pgc-ri2-conformance/web_contacts/dossier/change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md
 python3 -I $W/pgc-ri2-transformation/tools/change_request/contract.py $CR --review
 python3 -I $W/pgc-ri2-transformation/tools/change_request/check_cr.py $CR $W $(dirname $CR)/carry
 ```

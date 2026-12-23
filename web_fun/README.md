@@ -1,6 +1,6 @@
 # Web fun · Collatz conjecture
 
-[CR_0](collatz_conjecture/cr_0/CR_0_CONTRACT_COLLATZ_CONJECTURE.md) and
+[CR_0](collatz_conjecture/cr_0/CR_0_PARENT_COLLATZ_CONJECTURE.md) and
 [Compute sequence](collatz_conjecture/cr_0/CR_0_1_COMPUTE_SEQUENCE.md) define this standalone game.
 The [dossier manifest](dossier/MANIFEST_WEB_FUN.yaml) lists the generated request, the full ledger,
 the decision log and the package approval. The game has no federation membership.

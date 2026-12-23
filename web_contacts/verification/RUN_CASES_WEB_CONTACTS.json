@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "9bcecd54aacb87d67645717751340682f62b33f4d0234fbc172bafcaba1c4be0",
+  "requests": "e7b7aea592969d4abb7996bc9aa84fe5c77f17c03bf133115eb8800f2ad8c02c",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -77,6 +77,90 @@
     26
    ],
    "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_COMPLETE_REGISTRATION#command",
+   "killed_by": [
+    30
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_FAIL_NOTICE#command",
+   "killed_by": [
+    32
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command",
+   "killed_by": [
+    43
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_RETRY_NOTICE#command",
+   "killed_by": [
+    35
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command",
+   "killed_by": [
+    38
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_GIVE_ADDRESS#command",
+   "killed_by": [
+    41
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_ACCEPT_KYC#command",
+   "killed_by": [
+    51
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_REJECT_KYC#command",
+   "killed_by": [
+    55
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_GIVE_PSEUDONYM#command",
+   "killed_by": [
+    59
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command",
+   "killed_by": [
+    61
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command",
+   "killed_by": [
+    63
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command",
+   "killed_by": [
+    68
+   ],
+   "kind": "rule_removed"
   }
  ],
  "request_log": true,
@@ -92,7 +176,8 @@
     7,
     8,
     19,
-    22
+    22,
+    49
    ],
    "refuses_in": [
     9
@@ -110,7 +195,8 @@
     8,
     9,
     19,
-    22
+    22,
+    49
    ],
    "refuses_in": [
     5
@@ -128,7 +214,8 @@
     8,
     9,
     19,
-    22
+    22,
+    49
    ],
    "refuses_in": [
     7
@@ -146,7 +233,8 @@
     8,
     9,
     19,
-    22
+    22,
+    49
    ],
    "refuses_in": [
     6
@@ -197,7 +285,14 @@
   {
    "holds_in": [
     20,
-    23
+    23,
+    44,
+    45,
+    46,
+    48,
+    52,
+    57,
+    66
    ],
    "refuses_in": [
     21
@@ -208,12 +303,129 @@
    "holds_in": [
     24,
     25,
-    27
+    27,
+    42,
+    53,
+    56
    ],
    "refuses_in": [
     26
    ],
    "rule": "web_contacts::DESB_VERIFY_PERSON#command"
+  },
+  {
+   "holds_in": [
+    28,
+    29
+   ],
+   "refuses_in": [
+    30
+   ],
+   "rule": "web_contacts::DESB_COMPLETE_REGISTRATION#command"
+  },
+  {
+   "holds_in": [
+    31
+   ],
+   "refuses_in": [
+    32
+   ],
+   "rule": "web_contacts::DESB_FAIL_NOTICE#command"
+  },
+  {
+   "holds_in": [
+    33
+   ],
+   "refuses_in": [
+    43
+   ],
+   "rule": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command"
+  },
+  {
+   "holds_in": [
+    34,
+    36
+   ],
+   "refuses_in": [
+    35
+   ],
+   "rule": "web_contacts::DESB_RETRY_NOTICE#command"
+  },
+  {
+   "holds_in": [
+    37
+   ],
+   "refuses_in": [
+    38
+   ],
+   "rule": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command"
+  },
+  {
+   "holds_in": [
+    39,
+    40,
+    47,
+    64
+   ],
+   "refuses_in": [
+    41
+   ],
+   "rule": "web_contacts::DESB_GIVE_ADDRESS#command"
+  },
+  {
+   "holds_in": [
+    50
+   ],
+   "refuses_in": [
+    51
+   ],
+   "rule": "web_contacts::DESB_ACCEPT_KYC#command"
+  },
+  {
+   "holds_in": [
+    54
+   ],
+   "refuses_in": [
+    55
+   ],
+   "rule": "web_contacts::DESB_REJECT_KYC#command"
+  },
+  {
+   "holds_in": [
+    58,
+    65
+   ],
+   "refuses_in": [
+    59
+   ],
+   "rule": "web_contacts::DESB_GIVE_PSEUDONYM#command"
+  },
+  {
+   "holds_in": [
+    60
+   ],
+   "refuses_in": [
+    61
+   ],
+   "rule": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command"
+  },
+  {
+   "holds_in": [
+    62
+   ],
+   "refuses_in": [
+    63
+   ],
+   "rule": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command"
+  },
+  {
+   "holds_in": [
+    67
+   ],
+   "refuses_in": [
+    68
+   ],
+   "rule": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command"
   }
  ],
  "run_cases": [
@@ -233,7 +445,7 @@
      {
       "change": "created",
       "record": {
-       "stage": "registered"
+       "stage": "awaiting_notice"
       },
       "type": "contact"
      }
@@ -274,7 +486,7 @@
      {
       "change": "created",
       "record": {
-       "stage": "registered"
+       "stage": "awaiting_notice"
       },
       "type": "contact"
      }
@@ -314,7 +526,7 @@
      {
       "change": "created",
       "record": {
-       "stage": "registered"
+       "stage": "awaiting_notice"
       },
       "type": "contact"
      }
@@ -484,7 +696,7 @@
      {
       "change": "created",
       "record": {
-       "stage": "registered"
+       "stage": "awaiting_notice"
       },
       "type": "contact"
      }
@@ -760,7 +972,7 @@
   },
   {
    "answer": {
-    "digest": "953f1e18695bc1076ae502c08d3984fbd42b3897656d79f6e29910c79101ee7a",
+    "digest": "66bd3d05ee9e3d65b3fdecbbedc35f2c8daac65a34bff7fe4fc700bc34a9a5f2",
     "item": 15,
     "question": "O-5"
    },
@@ -797,6 +1009,14 @@
       "last_name": "Peachy",
       "web_wallet": true
      }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
     }
    ],
    "public_name": "contacts.change_email",
@@ -810,7 +1030,7 @@
   },
   {
    "answer": {
-    "digest": "5e52505868eadee40dcc1f26f74b66f29995f00f60de3c87595410f8e4b38947",
+    "digest": "e7545f714f43fd32cc0858d1a003bc049e370c9897bea3e270be851cc2378794",
     "item": 16,
     "question": "O-5"
    },
@@ -849,6 +1069,14 @@
       "first_name": "Gomer",
       "last_name": "Adams"
      }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
     }
    ],
    "public_name": "contacts.change_email",
@@ -862,7 +1090,7 @@
   },
   {
    "answer": {
-    "digest": "bfc11d8790900847bb71a6eec85ae910f9c16bc48f0d65e687e50451613eb41d",
+    "digest": "7bcec4d74a2d110bd4b4474533582b67cc893f3fee0b23da61a0c7f23a2fe67a",
     "item": 17,
     "question": "O-5"
    },
@@ -890,6 +1118,14 @@
       "first_name": "Bachi",
       "last_name": "Peachy",
       "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -946,7 +1182,7 @@
   },
   {
    "answer": {
-    "digest": "2e48aaa7d003e483aae5e4f7afd478d3508259e9c1388b818f2b18857aba4edb",
+    "digest": "15210cfbaa97fa165bfe448c629f8245bab3a97494c3c2c9de4d973cce5619be",
     "item": 19,
     "question": "O-5"
    },
@@ -977,6 +1213,14 @@
      }
     },
     {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_email_changed",
      "public_name": "contacts.change_email",
@@ -998,7 +1242,7 @@
   },
   {
    "answer": {
-    "digest": "a4025557641a479d170be5953ffd386ac056cdbf00c2a5beabb02a61cfdc08ab",
+    "digest": "fb89f3516e495983e64d9fda3df2ec993025999e29e4d91b0e253a6ee66f6bc8",
     "item": 20,
     "question": "O-5"
    },
@@ -1033,6 +1277,14 @@
       "first_name": "Bachi",
       "last_name": "Peachy",
       "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -1087,7 +1339,7 @@
   },
   {
    "answer": {
-    "digest": "6729580a6b1984dfaaf949c503e9e3f4d2359a8124dac5550144be8a5847b787",
+    "digest": "4b04ee3cfd3c96bdaf10cfa1d2fc2074432c175aca5314f5511f10169b1bc9eb",
     "item": 22,
     "question": "O-5"
    },
@@ -1101,13 +1353,13 @@
      {
       "change": "created",
       "record": {
-       "stage": "registered"
+       "stage": "awaiting_notice"
       },
       "type": "contact"
      }
     ],
     "gives": null,
-    "keeps": "a new contact at registered, with a new contact id",
+    "keeps": "a new contact at awaiting notice, with a new contact id",
     "outcome": "contact_registered",
     "result_class": "accepted",
     "shows": {
@@ -1125,6 +1377,14 @@
       "first_name": "Bachi",
       "last_name": "Peachy",
       "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -1149,7 +1409,7 @@
   },
   {
    "answer": {
-    "digest": "9fa19eadf7a4f78e5a42702edfc073c5421b57757863b444290cf4d4d2e120a1",
+    "digest": "edad438a976cfd039dedd17125ee017de311e8e424336ec9727c93903c671355",
     "item": 23,
     "question": "O-5"
    },
@@ -1184,6 +1444,14 @@
       "first_name": "Gomer",
       "last_name": "Adams"
      }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wallet_left_out"
+     }
     }
    ],
    "public_name": "contacts.forget",
@@ -1196,7 +1464,7 @@
   },
   {
    "answer": {
-    "digest": "0a021693ccf46cba0bbd7f5c5ff341208802c20523e91e96645736425f71f24e",
+    "digest": "b04e4379f32bf1fd58d60f5afcb3c53fc3e199d34cc17be2a060c4d4c0bdf215",
     "item": 24,
     "question": "O-5"
    },
@@ -1215,6 +1483,7 @@
    },
    "given": [
     {
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1223,6 +1492,14 @@
       "first_name": "Bachi",
       "last_name": "Peachy",
       "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -1341,6 +1618,2314 @@
    "runs_against": "the component",
    "stops_at": null,
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
+  },
+  {
+   "answer": {
+    "digest": "afdd6a65449ebbeac46596e2fc8dc0f008a2ab92bbe51d48d7c3d014cbf9cbc0",
+    "item": 28,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 28,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_REGISTRATION_COMPLETED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "registered"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at registered, and a trail entry",
+    "outcome": "registration_completed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.complete_registration",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_COMPLETE_REGISTRATION"
+  },
+  {
+   "answer": {
+    "digest": "b7df7b4f88289ee45798d0d14f24a1203af16d319cb830985c4b5102ab4b846d",
+    "item": 29,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 29,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_REGISTRATION_COMPLETED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "registered"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at registered, and a trail entry",
+    "outcome": "registration_completed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wallet_left_out",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "gomer.adams@omnibachi.org",
+      "first_name": "Gomer",
+      "last_name": "Adams"
+     }
+    }
+   ],
+   "public_name": "contacts.complete_registration",
+   "request": {
+    "contact": "@register_contact_case_wallet_left_out"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_COMPLETE_REGISTRATION"
+  },
+  {
+   "answer": {
+    "digest": "c5964292577afa2ab5bd002e3e44fcf022962b047324d314017bec6b0905c1c4",
+    "item": 30,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 30,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.complete_registration",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_COMPLETE_REGISTRATION#command",
+   "workflow": "web_contacts::DBWF_COMPLETE_REGISTRATION"
+  },
+  {
+   "answer": {
+    "digest": "4fc803e7af5c026385ea5e64ce7fe77a78a959e98620ffc0209816085fea18f2",
+    "item": 31,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 31,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_NOTICE_FAILED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "notice_failed"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at notice failed, and a trail entry",
+    "outcome": "notice_failed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.fail_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FAIL_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "5b3ad3669f4fe1e013c21fd1328a360294b127b06f648682a39b7c15e82cdc0a",
+    "item": 32,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 32,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.fail_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_FAIL_NOTICE#command",
+   "workflow": "web_contacts::DBWF_FAIL_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "3c98550295a43061062e29c70b4b487c3af65a0ef59186ad4782d05fefd9c5cb",
+    "item": 33,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 33,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_NOTICE_UNCERTAIN"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "notice_uncertain"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at notice uncertain, and a trail entry",
+    "outcome": "notice_uncertain",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.mark_notice_uncertain",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN"
+  },
+  {
+   "answer": {
+    "digest": "1a0f9670ee16b8f6f228e4aebd7b1010160101812584efcbe0f19f9d6ac67ce9",
+    "item": 34,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 34,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_NOTICE_RETRIED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "awaiting_notice"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at awaiting notice, a new notice request, and a trail entry",
+    "outcome": "notice_retried",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The notice is on its way again."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "notice_failed",
+     "public_name": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.retry_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_RETRY_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "2254dd06ccbf47aada0f789dea378fe9f1178cbc8a5251bfddf16370059821be",
+    "item": 35,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 35,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "notice_failed",
+     "public_name": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.retry_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_RETRY_NOTICE#command",
+   "workflow": "web_contacts::DBWF_RETRY_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "eb19caf360fb50f5de20229beb9f0262b537d4ea5b34fb8555be12a4e078afbe",
+    "item": 36,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 36,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_notice_not_failed",
+    "result_class": "refused",
+    "shows": {
+     "message": "Only a failed notice is retried."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.retry_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_RETRY_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "fdb6123260201700c1ae15d35d922041c738493a42ad86b8bde6414feeb762cf",
+    "item": 37,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 37,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_NON_DELIVERY_CONFIRMED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "notice_failed"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at notice failed, and a trail entry",
+    "outcome": "non_delivery_confirmed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "notice_uncertain",
+     "public_name": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_non_delivery",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CONFIRM_NON_DELIVERY"
+  },
+  {
+   "answer": {
+    "digest": "c2b352d249438f7a4d2b04ddc6ffde5f0341b08a0df3c9a5baaa922ba4f537a4",
+    "item": 38,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 38,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "notice_uncertain",
+     "public_name": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_non_delivery",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command",
+   "workflow": "web_contacts::DBWF_CONFIRM_NON_DELIVERY"
+  },
+  {
+   "answer": {
+    "digest": "fcda1a0ebe4d2a6c9a250b3e0033da3a954c076517a1d072c5eb6e7ae07247d1",
+    "item": 39,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 39,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_ADDRESS_GIVEN"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry that holds no address",
+    "outcome": "address_given",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.give_address",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
+  },
+  {
+   "answer": {
+    "digest": "8e07c926a910a166c021e334aff642dae2e3a4cdff2e39361c6021159cb3c521",
+    "item": 40,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 40,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_notice_not_pending",
+    "result_class": "refused",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.give_address",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
+  },
+  {
+   "answer": {
+    "digest": "95606ad73d6006ee65ea66759a288530e9093a7827e22bbbfac724006b4105ff",
+    "item": 41,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 41,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.give_address",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_GIVE_ADDRESS#command",
+   "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
+  },
+  {
+   "answer": {
+    "digest": "37638bcd92147195e0fe4306a7d4669f0cc867b8b9e49ecb492db24738441cfb",
+    "item": 42,
+    "question": "O-5"
+   },
+   "caller": "member domain",
+   "case": 42,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_PERSON_VERIFIED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "person_verified",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.verify",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_VERIFY_PERSON"
+  },
+  {
+   "answer": {
+    "digest": "766cb068591c0e11333675fd470723377b1821a92fad8d78e3dcad2a13e3c07c",
+    "item": 43,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 43,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.mark_notice_uncertain",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command",
+   "workflow": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN"
+  },
+  {
+   "answer": {
+    "digest": "bc3f091645efc904ceb2daa44ec4d1c44bfdd6a5afb76b90a39e7e30e67cf852",
+    "item": 44,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 44,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "bcd8785d5f11043f0ccc0cc51236e4826da0d364364c71dee6c51ce1a9a71662",
+    "item": 45,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 45,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "notice_failed",
+     "public_name": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "f3d3d10b4d2da02af11cb849f78d9424c1308604a5d12349d9d99ffa6ba94529",
+    "item": 46,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 46,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "notice_uncertain",
+     "public_name": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "f85d8ed1ed57c5ed4d461061b2ff7b492da39aa3a93fe5b4d8fcbedd5e35f57c",
+    "item": 47,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 47,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_notice_not_pending",
+    "result_class": "refused",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.give_address",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
+  },
+  {
+   "answer": {
+    "digest": "711d972171bf6bca729012119bdccda9dc226b0f7d8d129867b5deb4ecc4aebf",
+    "item": 48,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 48,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "current_email": "fakepeachy+new@gmail.com"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "fb38376fa054d38aee2d91fa1d3f437737c3369618c8f2a74df196b1cbb2db60",
+    "item": 49,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 49,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_REGISTERED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "awaiting_notice"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com",
+    "outcome": "contact_registered",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Thank you for registering."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "current_email": "fakepeachy+new@gmail.com"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.register",
+   "request": {
+    "current_email": "fakepeachy@gmail.com",
+    "first_name": "Liam"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "77bb41ccc39bbeda5c3dd4d21b390cdd803b575ad510a134d214dce889efe976",
+    "item": 50,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 50,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_KYC_ACCEPTED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "kyc_grounds": "passport checked",
+       "stage": "kyc_accepted"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at KYC accepted with its KYC grounds, an enrollment request to web_wallet, and a trail entry",
+    "outcome": "kyc_accepted",
+    "result_class": "accepted",
+    "shows": {
+     "message": "KYC is accepted. web_wallet opens the person's wallets."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.accept_kyc",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet",
+    "kyc_grounds": "passport checked"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_ACCEPT_KYC"
+  },
+  {
+   "answer": {
+    "digest": "97fff8fddd6f79fd49578c5be9b1a6fd3ed9f604d02a78cc5024eaf92e5e799a",
+    "item": 51,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 51,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.accept_kyc",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet",
+    "kyc_grounds": "passport checked"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_ACCEPT_KYC#command",
+   "workflow": "web_contacts::DBWF_ACCEPT_KYC"
+  },
+  {
+   "answer": {
+    "digest": "0551bc48db1b664caedec11af13c9ee29313fbbe0f68049dbb22e0262002c2f0",
+    "item": 52,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 52,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "e3cc24727d0fe368214ac6a69f6568518d716ff263f61dc12656fe2273c140ef",
+    "item": 53,
+    "question": "O-5"
+   },
+   "caller": "member domain",
+   "case": 53,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_PERSON_VERIFIED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "person_verified",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    }
+   ],
+   "public_name": "contacts.verify",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_VERIFY_PERSON"
+  },
+  {
+   "answer": {
+    "digest": "c8467f1746eed47bac1d6f0d41e319c198bc51bbe6fc239a93329c16c462c994",
+    "item": 54,
+    "question": "O-5"
+   },
+   "caller": "contacts administrator",
+   "case": 54,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_KYC_REJECTED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "kyc_grounds": "document expired",
+       "stage": "kyc_rejected"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at KYC rejected with its KYC grounds, and a trail entry",
+    "outcome": "kyc_rejected",
+    "result_class": "accepted",
+    "shows": {
+     "message": "KYC is rejected. The person gets no wallet."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.reject_kyc",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet",
+    "kyc_grounds": "document expired"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_REJECT_KYC"
+  },
+  {
+   "answer": {
+    "digest": "2fabc37c8e994b056a2cf375c32e8dac5668a905db0f000c81f8e795c2443a3a",
+    "item": 55,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 55,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.reject_kyc",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet",
+    "kyc_grounds": "document expired"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_REJECT_KYC#command",
+   "workflow": "web_contacts::DBWF_REJECT_KYC"
+  },
+  {
+   "answer": {
+    "digest": "a14d23d86c88d6a1c5fe6b1c91b675e511436c9d90c7cdb8bf7be2f7195764b1",
+    "item": 56,
+    "question": "O-5"
+   },
+   "caller": "member domain",
+   "case": 56,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_PERSON_VERIFIED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "person_verified",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_rejected",
+     "public_name": "contacts.reject_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "document expired"
+     }
+    }
+   ],
+   "public_name": "contacts.verify",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_VERIFY_PERSON"
+  },
+  {
+   "answer": {
+    "digest": "eb0d57e50945a666e227ee66676edb55e5cf4549fa4b82d08f92c3080f6e1859",
+    "item": 57,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 57,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_rejected",
+     "public_name": "contacts.reject_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "document expired"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "6a83be058bdfc39b8b1ca6149be95dcaf0928e85e57e1e33d63f73fe02c53309",
+    "item": 58,
+    "question": "O-5"
+   },
+   "caller": "web_wallet",
+   "case": 58,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_PSEUDONYM_GIVEN"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "pseudonym_given",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    }
+   ],
+   "public_name": "contacts.give_pseudonym",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_GIVE_PSEUDONYM"
+  },
+  {
+   "answer": {
+    "digest": "75e23b393d633562cbc873b27eaa0cf773133a86e1516d713aaa6e0af27dbe43",
+    "item": 59,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 59,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    }
+   ],
+   "public_name": "contacts.give_pseudonym",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_GIVE_PSEUDONYM#command",
+   "workflow": "web_contacts::DBWF_GIVE_PSEUDONYM"
+  },
+  {
+   "answer": {
+    "digest": "58f20512072287b7568b5283dfc5c2efafeb1717da02c1bef57cefa0a5790b88",
+    "item": 60,
+    "question": "O-5"
+   },
+   "caller": "web_wallet",
+   "case": 60,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_WALLET_NOTICE_REQUESTED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "wallet_notice_pending"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at wallet notice pending, a wallet notice request to web_mail_client, and a trail entry",
+    "outcome": "wallet_notice_requested",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    }
+   ],
+   "public_name": "contacts.request_wallet_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_REQUEST_WALLET_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "4f295ee5ac0fc65dde9a5e6df363274b56cbaec56d26a13fdd6e4ad467ed4f54",
+    "item": 61,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 61,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    }
+   ],
+   "public_name": "contacts.request_wallet_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command",
+   "workflow": "web_contacts::DBWF_REQUEST_WALLET_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "b8ffae5124bc3c659b1b37597d7df5682c531718662fb3d45aa9734ff299b0b6",
+    "item": 62,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 62,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_WALLET_NOTICE_SENT"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "wallet_holder"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at wallet holder, and a trail entry",
+    "outcome": "wallet_notice_sent",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.complete_wallet_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "ae341a14b54b56b22ded245791f2f8e79dd7bf028f766d93f9373c2f4d140759",
+    "item": 63,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 63,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.complete_wallet_notice",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command",
+   "workflow": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE"
+  },
+  {
+   "answer": {
+    "digest": "53706bc4c1a0d24e9c729242c9ad1dc4c621af43fe55aa798f1ebaf20d647b61",
+    "item": 64,
+    "question": "O-5"
+   },
+   "caller": "web_mail_client",
+   "case": 64,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_ADDRESS_GIVEN"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry that holds no address",
+    "outcome": "address_given",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.give_address",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
+  },
+  {
+   "answer": {
+    "digest": "91b809abd2d994442bca516f0612e628dd5d38893a36cfe5c153aa7985203837",
+    "item": 65,
+    "question": "O-5"
+   },
+   "caller": "web_wallet",
+   "case": 65,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_PSEUDONYM_GIVEN"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "pseudonym_given",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "wallet_notice_sent",
+     "public_name": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.give_pseudonym",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_GIVE_PSEUDONYM"
+  },
+  {
+   "answer": {
+    "digest": "111bcd3b018dc1c53c5e648a51326e3b78a6432b049ef76df5e9fe3869c715ef",
+    "item": 66,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 66,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+    ],
+    "changes": [
+     {
+      "change": "removed",
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "no contact, a forget request to web_wallet, and a trail entry",
+    "outcome": "contact_forgotten",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The contact is deleted."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "wallet_notice_sent",
+     "public_name": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "862dd20f8f8471f8eab87da54f8b8b61c7e10009b38d1af790633476573ebd95",
+    "item": 67,
+    "question": "O-5"
+   },
+   "caller": "web_shop",
+   "case": 67,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_SHOPPER_VOUCHED_FOR"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "shopper_vouched_for",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "wallet_notice_sent",
+     "public_name": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.vouch_for_shopper",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
+  },
+  {
+   "answer": {
+    "digest": "d1efe0c5256546ab110e7e946a7fc78f0741e34d2e2d32d8f824ea0a2c651bfe",
+    "item": 68,
+    "question": "O-5"
+   },
+   "caller": "web_wallet",
+   "case": 68,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "contacts administrator",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "kyc_grounds": "passport checked"
+     }
+    },
+    {
+     "caller": "web_wallet",
+     "expect": "wallet_notice_requested",
+     "public_name": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "wallet_notice_sent",
+     "public_name": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.vouch_for_shopper",
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command",
+   "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
   }
  ],
  "transition_coverage": [
@@ -1370,9 +3955,132 @@
     23,
     24,
     26,
-    27
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68
+   ],
+   "to": "awaiting notice"
+  },
+  {
+   "by": "complete registration",
+   "from": "awaiting notice",
+   "object": "contact",
+   "taken_in": [
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    40,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68
    ],
    "to": "registered"
+  },
+  {
+   "by": "fail notice",
+   "from": "awaiting notice",
+   "object": "contact",
+   "taken_in": [
+    31,
+    34,
+    35,
+    45
+   ],
+   "to": "notice failed"
+  },
+  {
+   "by": "mark notice uncertain",
+   "from": "awaiting notice",
+   "object": "contact",
+   "taken_in": [
+    33,
+    37,
+    38,
+    46
+   ],
+   "to": "notice uncertain"
+  },
+  {
+   "by": "retry notice",
+   "from": "notice failed",
+   "object": "contact",
+   "taken_in": [
+    34
+   ],
+   "to": "awaiting notice"
+  },
+  {
+   "by": "confirm non-delivery",
+   "from": "notice uncertain",
+   "object": "contact",
+   "taken_in": [
+    37
+   ],
+   "to": "notice failed"
   },
   {
    "by": "change contact email",
@@ -1380,9 +4088,73 @@
    "object": "contact",
    "taken_in": [
     15,
-    19
+    19,
+    48,
+    49
    ],
    "to": "registered"
+  },
+  {
+   "by": "accept KYC",
+   "from": "registered",
+   "object": "contact",
+   "taken_in": [
+    50,
+    52,
+    53,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68
+   ],
+   "to": "KYC accepted"
+  },
+  {
+   "by": "reject KYC",
+   "from": "registered",
+   "object": "contact",
+   "taken_in": [
+    54,
+    56,
+    57
+   ],
+   "to": "KYC rejected"
+  },
+  {
+   "by": "request wallet notice",
+   "from": "KYC accepted",
+   "object": "contact",
+   "taken_in": [
+    60,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68
+   ],
+   "to": "wallet notice pending"
+  },
+  {
+   "by": "complete wallet notice",
+   "from": "wallet notice pending",
+   "object": "contact",
+   "taken_in": [
+    62,
+    65,
+    66,
+    67,
+    68
+   ],
+   "to": "wallet holder"
   },
   {
    "by": "forget contact",
@@ -1391,7 +4163,156 @@
    "taken_in": [
     20,
     22,
-    23
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52,
+    57,
+    66
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "awaiting notice",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52,
+    57,
+    66
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "notice failed",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52,
+    57,
+    66
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "notice uncertain",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52,
+    57,
+    66
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "KYC accepted",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52,
+    57,
+    66
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "KYC rejected",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52,
+    57,
+    66
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "wallet notice pending",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52,
+    57,
+    66
+   ],
+   "to": "deleted"
+  },
+  {
+   "by": "forget contact",
+   "from": "wallet holder",
+   "object": "contact",
+   "taken_in": [
+    20,
+    22,
+    23,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52,
+    57,
+    66
    ],
    "to": "deleted"
   }

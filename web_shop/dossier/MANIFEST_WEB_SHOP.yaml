@@ -3,8 +3,8 @@ decisions: DOMAIN_DECISIONS_WEB_SHOP.md
 also: []
 changes:
   - cr: 0
-    request: change_requests/cr_0/CR_0_CONTRACT_WEB_SHOP.md
+    request: change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_SHOP.md
     approval:
       by: the web_shop domain owner
-      package: 09e582d5d848672fa04a0c01d60e9a4981198cae650eda03398550616c9c9b77
+      package: c6d1ed6bdf5d221fbe4552dad13ba27073a3cd6cd617023c7c998189c52285b4

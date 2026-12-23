@@ -54,7 +54,7 @@ T=$W/pgc-ri2-transformation/tools
 X=$W/pgc-ri2-execution/target/release
 PL=$W/pgc-ri2-platforms/platforms/local_unsigned
 D=$C/web_contacts
-CR=$D/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_CONTACTS.md
+CR=$D/dossier/change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md
 FUEL=1000000
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/conform.XXXXXX")
 mkdir -p "$TMP/out"
@@ -180,13 +180,46 @@ check "every name survives a new note, heading, message and refusal; a missing o
   python3 -I "$T/tests/contract_cases.py" "$D" register_contact rule.valid_names
 check "CR_0 checks clean: every clause feeds an element, and every case runs as its rules say" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CR" "$W" "$TMP/carry"
+CR1=$D/dossier/change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md
+check "CR_1, the mail path, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR1" "$W" "$TMP/carry1"
+cr_copy "$TMP/contacts_release0" web_contacts 0
+DC0=$TMP/contacts_release0/web_contacts
+check "CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$DC0/dossier/change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
 check "release 0 builds from CR_0: its run cases pass, and its derivation matches" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases"
+  python3 -I "$T/build.py" domain "$DC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases"
+R0=$TMP/releases/$(ls "$TMP/releases" | head -1)
+cr_copy "$TMP/contacts_release1" web_contacts 1
+DC1=$TMP/contacts_release1/web_contacts
+check "CR_1 projects in a copy of the dossier that holds CR_0 and CR_1 alone" "change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$DC1/dossier/change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
+check "release 1 builds on release 0 from CR_1, the mail path, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$DC1" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases1" \
+  --change "$DC1/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$R0"
+R1=$TMP/releases1/$(ls "$TMP/releases1" | head -1)
+CR2=$D/dossier/change_requests/cr_2/CR_2_PARENT_WEB_CONTACTS.md
+check "CR_2, the wallet path, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR2" "$W" "$TMP/carry2"
+cr_copy "$TMP/contacts_release2" web_contacts 2
+DC2=$TMP/contacts_release2/web_contacts
+check "CR_2 projects in a copy of the dossier that holds CR_0 to CR_2 alone" "change request 2" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$DC2/dossier/change_requests/cr_2/CR_2_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
+check "release 2 builds on release 1 from CR_2, the wallet path, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$DC2" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases2" \
+  --change "$DC2/dossier/CR_2_DIFF_WEB_CONTACTS.md" --predecessor "$R1"
+R2=$TMP/releases2/$(ls "$TMP/releases2" | head -1)
+CR3=$D/dossier/change_requests/cr_3/CR_3_PARENT_WEB_CONTACTS.md
+check "CR_3, the shop path, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR3" "$W" "$TMP/carry3"
+check "release 3 builds on release 2 from CR_3, the shop path, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases3" \
+  --change "$D/dossier/CR_3_DIFF_WEB_CONTACTS.md" --predecessor "$R2"
 check "construction refuses each planted build defect" "cases, 0 failed" \
-  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $D $PL $W $D/verification/defects/BUILD_DEFECTS.json"
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $DC0 $PL $W $D/verification/defects/BUILD_DEFECTS.json"
 # a copy of the domain, with one edit, built into its own scratch store
 copy_build() {
-  local c=$TMP/copies/$1; mkdir -p "$c"; cp -R "$D" "$c/"
+  local c=$TMP/copies/$1; mkdir -p "$c"; cp -R "$DC0" "$c/"
   rm -rf "$c"/web_contacts/implementation/*/target
   local cr0=$c/web_contacts/dossier/change_requests/cr_0 m=$c/web_contacts/dossier/MANIFEST_WEB_CONTACTS.yaml
   case $1 in
@@ -195,11 +228,11 @@ copy_build() {
     signer) sed -i.bak 's/by: the web_contacts domain owner/by: the contacts administrator/' "$m" ;;
     changed) sed -i.bak 's/“Please check your name\.”/“Check the name.”/' "$cr0/CR_0_REGISTER_CONTACT.md"
              sed -i.bak 's/refuses_with: Please check your name\./refuses_with: Check the name./' "$cr0/CR_0_TRANSLATION_WEB_CONTACTS.yaml"
-             python3 -I "$T/change_request/package_to_ledger.py" "$cr0/CR_0_CONTRACT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation" > /dev/null ;;
+             python3 -I "$T/change_request/package_to_ledger.py" "$cr0/CR_0_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation" > /dev/null ;;
   esac
   python3 -I "$T/build.py" domain "$c/web_contacts" --platform "$PL" --workspace "$W" --into "$c/into" 2>&1; true
 }
-check "the build refuses a ledger the contracts no longer project" "differs from what change_requests/cr_0/CR_0_CONTRACT_WEB_CONTACTS.md projects" copy_build stale
+check "the build refuses a ledger the contracts no longer project" "differs from what change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md projects" copy_build stale
 check "the build refuses a change the owner has not approved" "change request 0 carries no approval" copy_build missing
 check "the build refuses an approval by someone other than the ledger's owner" "is approved by the contacts administrator" copy_build signer
 check "the build refuses a change whose contracts changed after the owner approved them" "the owner approved package" copy_build changed
@@ -209,20 +242,20 @@ check "the scenario runs every operation of release 0" "every operation exercise
 
 section "web_mail_client"
 MD=$C/web_mail_client
-CRM=$MD/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_MAIL_CLIENT.md
+CRM=$MD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md
 check "web_mail_client's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 6 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRM"
 check "every web_mail_client name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$MD" mark_message rule.valid_mark
 check "web_mail_client's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
-CR1M=$MD/dossier/change_requests/cr_1/CR_1_CONTRACT_WEB_MAIL_CLIENT.md
+CR1M=$MD/dossier/change_requests/cr_1/CR_1_PARENT_WEB_MAIL_CLIENT.md
 check "web_mail_client's CR_1, the notice's words, checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CR1M" "$W" "$TMP/carry_mail1"
 cr_copy "$TMP/mail_release0" web_mail_client 0
 MC0=$TMP/mail_release0/web_mail_client
 check "web_mail_client's CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
-  python3 -I "$T/change_request/package_to_ledger.py" "$MC0/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_MAIL_CLIENT.md" "$W/pgc-ri2-transformation"
+  python3 -I "$T/change_request/package_to_ledger.py" "$MC0/dossier/change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md" "$W/pgc-ri2-transformation"
 check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server, and only web_contacts asks for a notice" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$MC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
 MR0=$TMP/mail_releases/$(ls "$TMP/mail_releases" | head -1)
@@ -232,7 +265,7 @@ check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a 
 
 section "web_wallet"
 WD=$C/web_wallet
-CRW=$WD/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_WALLET.md
+CRW=$WD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
 check "web_wallet's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 7 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRW"
 check "every web_wallet name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
@@ -246,7 +279,7 @@ check "construction refuses a request or event path with no grant, and a grant w
 
 section "web_shop"
 SD=$C/web_shop
-CRS=$SD/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_SHOP.md
+CRS=$SD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
 check "web_shop's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 10 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRS"
 check "every web_shop name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
@@ -258,7 +291,7 @@ check "web_shop's release 0 builds from CR_0: only a recorded customer, who hold
 
 section "web_fun"
 FD=$C/web_fun
-CRF=$FD/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_FUN.md
+CRF=$FD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
 check "web_fun's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 2 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRF"
 check "every web_fun name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \

@@ -9,6 +9,8 @@
 > Enrollment comes first, because every wallet opens under a user. The three wallets of an enrolled
 > user open on their own when enrollment announces the user. Staff upkeep, opening another wallet
 > and listing the wallets, comes after.
+>
+> Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
 
 ## Authoritative
 

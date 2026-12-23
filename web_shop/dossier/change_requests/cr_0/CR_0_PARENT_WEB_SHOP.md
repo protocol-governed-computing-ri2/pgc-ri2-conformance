@@ -10,6 +10,8 @@
 > The catalog and the shelf come first, because an order names a unit on the shelf. Recording a
 > customer comes next, because the shop takes an order only from a customer it knows. The order's
 > stages follow in the order they happen, and viewing a unit comes last.
+>
+> Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
 
 ## Authoritative
 

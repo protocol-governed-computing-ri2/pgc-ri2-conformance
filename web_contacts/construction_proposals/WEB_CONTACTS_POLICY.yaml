@@ -1,13 +1,106 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
-name: web_contacts.0@local_unsigned.0
-baseline: f1002f8df71a511cd068452e5a72e6ebe9f3b63186d65c648a5fd028509d4973
+name: web_contacts.3@local_unsigned.0
+baseline: d44a0006c19af154ba6b5245305b8f2b28866834b402e4be27eed3f9a8b9fdf5
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 2c4a613dc1e2ae4c207006fc5edd17f4edcdda01f485feeef164a6b70766d718}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 97c6d669a4c5e9fbe26c39a9d15b56c62d7fca834afe72af2a4b6754abf324f8}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: cc6b0df74b8b7dc11d391b086fcb012e360631eafb12609939edfc9b38ef4bd5}
-  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: 8abbbe957d80af35762babe0e53bb75d0b9932b36db34174ffdbd934ca128a1b}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 56e19a796f2f310df1ebab900641c36c3b25cde7649ab68b7c09965631dcc35d}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 1bd75f85ca9a777a6d8808a5e37a94a69972908e16a13a4e947eabefee0493d2}
+removes:
+  - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
+  - web_contacts::DBAC_MEMBER_DOMAIN
+  - web_contacts::DBAC_PERSON
+  - web_contacts::DBAC_WEB_MAIL_CLIENT
+  - web_contacts::DBAC_WEB_WALLET
+  - web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBCC_CHECK_REGISTER_CONTACT
+  - web_contacts::DBEV_ADDRESS_GIVEN
+  - web_contacts::DBEV_CONTACTS_LISTED
+  - web_contacts::DBEV_CONTACT_EMAIL_CHANGED
+  - web_contacts::DBEV_CONTACT_FORGOTTEN
+  - web_contacts::DBEV_CONTACT_REGISTERED
+  - web_contacts::DBEV_CONTACT_VIEWED
+  - web_contacts::DBEV_KYC_ACCEPTED
+  - web_contacts::DBEV_KYC_REJECTED
+  - web_contacts::DBEV_NON_DELIVERY_CONFIRMED
+  - web_contacts::DBEV_NOTICE_FAILED
+  - web_contacts::DBEV_NOTICE_RETRIED
+  - web_contacts::DBEV_NOTICE_UNCERTAIN
+  - web_contacts::DBEV_PERSON_VERIFIED
+  - web_contacts::DBEV_PSEUDONYM_GIVEN
+  - web_contacts::DBEV_REGISTRATION_COMPLETED
+  - web_contacts::DBEV_WALLET_NOTICE_REQUESTED
+  - web_contacts::DBEV_WALLET_NOTICE_SENT
+  - web_contacts::DBSC_ADDRESS
+  - web_contacts::DBSC_PSEUDONYM
+  - web_contacts::DBTE_ACCEPT_KYC
+  - web_contacts::DBTE_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBTE_COMPLETE_REGISTRATION
+  - web_contacts::DBTE_COMPLETE_WALLET_NOTICE
+  - web_contacts::DBTE_CONFIRM_NON_DELIVERY
+  - web_contacts::DBTE_FAIL_NOTICE
+  - web_contacts::DBTE_FORGET_CONTACT
+  - web_contacts::DBTE_GIVE_ADDRESS
+  - web_contacts::DBTE_GIVE_PSEUDONYM
+  - web_contacts::DBTE_LIST_CONTACTS
+  - web_contacts::DBTE_MARK_NOTICE_UNCERTAIN
+  - web_contacts::DBTE_REGISTER_CONTACT
+  - web_contacts::DBTE_REJECT_KYC
+  - web_contacts::DBTE_REQUEST_WALLET_NOTICE
+  - web_contacts::DBTE_RETRY_NOTICE
+  - web_contacts::DBTE_VERIFY_PERSON
+  - web_contacts::DBTE_VIEW_CONTACT
+  - web_contacts::DBTI_ACCEPT_KYC
+  - web_contacts::DBTI_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBTI_COMPLETE_REGISTRATION
+  - web_contacts::DBTI_COMPLETE_WALLET_NOTICE
+  - web_contacts::DBTI_CONFIRM_NON_DELIVERY
+  - web_contacts::DBTI_FAIL_NOTICE
+  - web_contacts::DBTI_FORGET_CONTACT
+  - web_contacts::DBTI_GIVE_ADDRESS
+  - web_contacts::DBTI_GIVE_PSEUDONYM
+  - web_contacts::DBTI_LIST_CONTACTS
+  - web_contacts::DBTI_MARK_NOTICE_UNCERTAIN
+  - web_contacts::DBTI_REGISTER_CONTACT
+  - web_contacts::DBTI_REJECT_KYC
+  - web_contacts::DBTI_REQUEST_WALLET_NOTICE
+  - web_contacts::DBTI_RETRY_NOTICE
+  - web_contacts::DBTI_VERIFY_PERSON
+  - web_contacts::DBTI_VIEW_CONTACT
+  - web_contacts::DBWF_ACCEPT_KYC
+  - web_contacts::DBWF_CHANGE_CONTACT_EMAIL
+  - web_contacts::DBWF_COMPLETE_REGISTRATION
+  - web_contacts::DBWF_COMPLETE_WALLET_NOTICE
+  - web_contacts::DBWF_CONFIRM_NON_DELIVERY
+  - web_contacts::DBWF_FAIL_NOTICE
+  - web_contacts::DBWF_FORGET_CONTACT
+  - web_contacts::DBWF_GIVE_ADDRESS
+  - web_contacts::DBWF_GIVE_PSEUDONYM
+  - web_contacts::DBWF_LIST_CONTACTS
+  - web_contacts::DBWF_MARK_NOTICE_UNCERTAIN
+  - web_contacts::DBWF_REGISTER_CONTACT
+  - web_contacts::DBWF_REJECT_KYC
+  - web_contacts::DBWF_REQUEST_WALLET_NOTICE
+  - web_contacts::DBWF_RETRY_NOTICE
+  - web_contacts::DBWF_VERIFY_PERSON
+  - web_contacts::DBWF_VIEW_CONTACT
+  - web_contacts::DESB_ACCEPT_KYC
+  - web_contacts::DESB_CHANGE_CONTACT_EMAIL
+  - web_contacts::DESB_COMPLETE_REGISTRATION
+  - web_contacts::DESB_COMPLETE_WALLET_NOTICE
+  - web_contacts::DESB_CONFIRM_NON_DELIVERY
+  - web_contacts::DESB_FAIL_NOTICE
+  - web_contacts::DESB_FORGET_CONTACT
+  - web_contacts::DESB_GIVE_ADDRESS
+  - web_contacts::DESB_GIVE_PSEUDONYM
+  - web_contacts::DESB_LIST_CONTACTS
+  - web_contacts::DESB_MARK_NOTICE_UNCERTAIN
+  - web_contacts::DESB_REGISTER_CONTACT
+  - web_contacts::DESB_REJECT_KYC
+  - web_contacts::DESB_REQUEST_WALLET_NOTICE
+  - web_contacts::DESB_RETRY_NOTICE
+  - web_contacts::DESB_VERIFY_PERSON
+  - web_contacts::DESB_VIEW_CONTACT

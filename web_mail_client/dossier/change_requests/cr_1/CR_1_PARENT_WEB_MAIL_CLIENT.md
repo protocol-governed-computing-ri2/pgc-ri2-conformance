@@ -5,6 +5,8 @@
 > CR_1 gives the notice its words. The subject welcomes the person, and the text says that the
 > email completes their registration. This change holds only what it changes: the tools compose it
 > with CR_0 into the full package.
+>
+> Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
 
 ## Authoritative
 

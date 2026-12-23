@@ -3,8 +3,29 @@ decisions: DOMAIN_DECISIONS_WEB_CONTACTS.md
 also: []
 changes:
   - cr: 0
-    request: change_requests/cr_0/CR_0_CONTRACT_WEB_CONTACTS.md
+    request: change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
     approval:
       by: the web_contacts domain owner
-      package: 5f4949ea2b7cc4d0aa33b2cd6090cd5b5b4f7f20cae52cd23ee9b3ca998a9281
+      package: 5e35695a66a5bebeed94f84912fe86c47427badee5e6ac9b7e4d5ee51110f695
+  - cr: 1
+    request: change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md
+    diff: CR_1_DIFF_WEB_CONTACTS.md
+    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
+    approval:
+      by: the web_contacts domain owner
+      package: fd730fede29497f53d9b8f8186699561ab198523e054e38fcba58693cea8e83c
+  - cr: 2
+    request: change_requests/cr_2/CR_2_PARENT_WEB_CONTACTS.md
+    diff: CR_2_DIFF_WEB_CONTACTS.md
+    ledger: CR_2_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
+    approval:
+      by: the web_contacts domain owner
+      package: a221875de3e33c865a396cd1373e60d92f11225aa2f8dba4c58d7c9efb526e24
+  - cr: 3
+    request: change_requests/cr_3/CR_3_PARENT_WEB_CONTACTS.md
+    diff: CR_3_DIFF_WEB_CONTACTS.md
+    ledger: CR_3_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
+    approval:
+      by: the web_contacts domain owner
+      package: f01892080a30ffe719640c42c8e11713d187f65e13e4e9d951a8ae28f0633149

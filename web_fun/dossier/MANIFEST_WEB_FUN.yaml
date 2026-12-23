@@ -3,8 +3,8 @@ decisions: DOMAIN_DECISIONS_WEB_FUN.md
 also: []
 changes:
   - cr: 0
-    request: change_requests/cr_0/CR_0_CONTRACT_WEB_FUN.md
+    request: change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_FUN.md
     approval:
       by: the web_fun domain owner
-      package: 7e969d511b243c42eef79c1c22f89412d1aea4ed132221ee1be463652c99ba90
+      package: e0a441748258328a00574cd97bc1562458c28722de21f9b9db89653c2523159e

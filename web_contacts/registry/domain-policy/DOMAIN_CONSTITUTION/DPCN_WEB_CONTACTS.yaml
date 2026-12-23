@@ -3,7 +3,7 @@ envelope:
   identity: web_contacts::DPCN_WEB_CONTACTS
   kind: domain_constitution
   governance:
-    authority: platform::PPAU_DOMAINS
+    authority: web_contacts::DPAU_WEB_CONTACTS
     governed_by: [web_contacts::DPNP_WEB_CONTACTS]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_contacts_domain_owner]
@@ -33,6 +33,76 @@ declaration:
       refuses_when: change_contact_email_rule_4
       evidence: observational
       title: "change contact email, rule 4"
+    - requirement: WC-101
+      checked: execution
+      evidence: observational
+      title: "give address on web_mail_client's request for address"
+      reason: "web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds"
+    - requirement: WC-102
+      checked: execution
+      evidence: observational
+      title: "complete registration on web_mail_client's reply notice sent to notice"
+      reason: a person is registered once the notice reaches them
+    - requirement: WC-103
+      checked: execution
+      evidence: observational
+      title: "fail notice on web_mail_client's reply notice not sent to notice"
+      reason: "the mail server refused the notice, so the administrator may retry it"
+    - requirement: WC-104
+      checked: execution
+      evidence: observational
+      title: "fail notice on web_mail_client's reply no address to notice"
+      reason: "web_mail_client sent nothing, so the administrator may retry it"
+    - requirement: WC-105
+      checked: execution
+      evidence: observational
+      title: "fail notice on web_mail_client's reply refused to notice"
+      reason: "web_mail_client refused the request, so nothing was sent"
+    - requirement: WC-106
+      checked: execution
+      evidence: observational
+      title: "mark notice uncertain on web_mail_client's reply notice uncertain to notice"
+      reason: "the person may have the email, so nobody sends it again on their own"
+    - requirement: WC-107
+      checked: execution
+      evidence: observational
+      title: "give pseudonym on web_wallet's request for pseudonym"
+      reason: "a person signs in once, and web_wallet sees them only under its own reference"
+    - requirement: WC-108
+      checked: execution
+      evidence: observational
+      title: "request wallet notice on web_wallet's reply user enrolled to enroll"
+      reason: "the person's wallets are open, so web_contacts tells them"
+    - requirement: WC-109
+      checked: execution
+      evidence: observational
+      title: "complete wallet notice on web_mail_client's reply notice sent to wallet notice"
+      reason: the person knows their wallets are open once the notice reaches them
+    - requirement: WC-110
+      checked: execution
+      evidence: observational
+      title: "vouch for shopper on web_shop's request for shopper"
+      reason: "a person signs in once, and web_shop sees them only under its own reference"
+    - requirement: WC-201
+      checked: execution
+      evidence: observational
+      title: fail notice on contact awaiting notice too long
+      reason: a person should not wait without end for their registration to complete
+    - requirement: WC-301
+      checked: execution
+      evidence: observational
+      title: "address: interactive delivery"
+      reason: "web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it"
+    - requirement: WC-302
+      checked: execution
+      evidence: observational
+      title: "pseudonym: interactive delivery"
+      reason: "web_contacts gives web_wallet only web_wallet's own reference for a person at KYC accepted, and nothing else"
+    - requirement: WC-303
+      checked: execution
+      evidence: observational
+      title: "shopper: interactive delivery"
+      reason: "web_contacts gives web_shop only web_shop's own reference for a wallet holder, and nothing else"
   conditions:
     - condition: register_contact_rule_1
       over: request
@@ -61,3 +131,17 @@ declaration:
       - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
       - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}
       - {question: O-2, digest: 7be201a5d8e8ed9e31d59483dfa3f68482a3946ec972647928c1af49b4bbbfa1}
+      - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}
+      - {question: O-6, digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8}
+      - {question: O-6, digest: 6366e15c5890c7a30c418dfff64824f95e9ffc294c1680824f3f18cf4e139c95}
+      - {question: O-6, digest: 511b9e39e88c49bc3429eec8676d5cad21511599a4c0983828bc4ab1e69987f6}
+      - {question: O-6, digest: 4c7a91bed2414bb98ad023067cbbb26d1cecda4e98d9007f1cd4472ec6edc9aa}
+      - {question: O-6, digest: 5c006154d472873075f3173242eef9be61cb3ab45cdc97834567bbe256e4c7bf}
+      - {question: O-6, digest: 885a216bc3e24bef5ec51dc49e9af1e804114ba59d5360ee085637f848a81e50}
+      - {question: O-6, digest: 0e50789cbbf5c8bf1c2cca7eccc6ca4451d751c2fcabbfba2e4fe86929c72c30}
+      - {question: O-6, digest: 9bebe41938438b7b2d8e406986199813ec4d401167f6b4496859c7b85d745ebd}
+      - {question: O-6, digest: c2e7ac53362a9140ddc75e5109c8f9d29d3659b5afd97dca7f0f576d0068df1a}
+      - {question: O-7, digest: 43c2a5ca2e03cc415d8be76c68f2f7243b8b4108d2a08679a48240ac3733325d}
+      - {question: C-7, digest: 1c287cce0f7764b023dd279e36732daa806e411a99b966c3aa8fa16afa8b8cb5}
+      - {question: C-7, digest: c64bd8ccf52870bc76c5f00673bd319ca05d03f3908e49c914c63468fe692695}
+      - {question: C-7, digest: fb910b257fdadab8ca01d50dec5e06029b3d2c57f10d68edc50a6b8167398372}
