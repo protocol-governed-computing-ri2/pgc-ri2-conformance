@@ -11,12 +11,11 @@ declaration:
   operation_identity: wallet.open_usd
   result_classes:
     - {outcome: usd_wallet_opened, result_class: accepted, says: The USD wallet is open.}
-    - {outcome: refused_user_unknown, result_class: refused, says: No user has this User_ID.}
     - {outcome: refused, result_class: refused}
   normalization:
     - {output: id, to: the id}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-6, digest: ff3e8422d89b6ecc2fe851132b6a8d3e0b3a7e1dac72f9f35e17e146ed4be0f8}
-      - {question: O-1, digest: 544bd12e1130eb98521b23def843141bf247a375d304231d0cf31dd50974fa7b}
+      - {question: B-6, digest: d5beda2cb27354d7bdf3997117bdaef8f8c949820529a3f7eb192ec2a76c5702}
+      - {question: O-1, digest: 42d07039c3b737a5196c5ac17a2e0e564666de23a1b711457b4f3b04bf558ca7}

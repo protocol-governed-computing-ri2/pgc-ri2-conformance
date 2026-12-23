@@ -29,44 +29,49 @@ leaves_out:
 clarified:
   - asked: May the worker add a one-paragraph summary of the requirements?
     answered_in:
-      - Q2.10
+      - purpose.summary
   - asked: Who calls web_wallet, and who must never reach a reference?
     answered_in:
-      - Q3.1
-      - Q3.2
-      - Q3.3
-      - Q3.4
+      - actor.web_contacts
+      - actor.wallet_operator
+      - scope.person
+      - enroll_user/input.start
   - asked: How does enrollment start, what does forget leave, and what does web_contacts hear back?
     answered_in:
-      - Q4.1
-      - Q4.2
-      - Q4.3
-      - Q4.4
-      - Q4.5
-      - Q4.6
+      - enroll_user/input.start
+      - enroll_user/contact_reference
+      - enroll_user/rule.already_enrolled
+      - enroll_user/step.create
+      - enroll_user/end.enrolled
+      - purpose.three_kinds
+      - policy.forget
+      - scope.forget_in_wallet
   - asked: When are two users the same, and what of the same request twice?
     answered_in:
-      - Q5.1
-      - Q5.2
-      - Q5.3
+      - policy.one_user
+      - policy.retries
+      - policy.returning_person
   - asked: Which subdomain keeps which record, and what stays private?
     answered_in:
-      - Q6.1
-      - Q6.2
-      - Q6.3
-      - Q6.4
-      - Q6.5
-      - Q6.6
-      - Q6.7
-      - Q6.8
+      - scope.subdomains
+      - record.user.user_id
+      - record.user.stage
+      - record.user.contact_reference
+      - policy.no_other_tie
+      - record.wallet.wallet_address
+      - record.wallet.user
+      - record.wallet.kind
+      - record.wallet.stage
+      - privacy.reference_in_identity
+      - privacy.nothing_out
+      - policy.forget
   - asked: Which choices did this change settle, and which wait?
     answered_in:
-      - Q9.7
-      - Q9.8
-      - Q9.9
-      - Q9.10
-      - Q9.11
-      - Q9.12
+      - policy.keyed_addresses
+      - scope.kyc_enrollment
+      - scope.authority
+      - scope.own_wallets
+      - privacy.platform_gaps
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -192,7 +197,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
-  reason: only web_contacts enrolls a person, once KYC accepts them (Q3.1)
+  reason: only web_contacts enrolls a person, once KYC accepts them (actor.web_contacts)
 - operation: open wallet
   actors:
     - wallet operator
@@ -200,7 +205,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
-  reason: the wallet operator opens another wallet for a user; the first wallet opens when the user is enrolled (Q4.4)
+  reason: the wallet operator opens another wallet for a user; the first wallet opens when the user is enrolled (purpose.three_kinds)
 - operation: list wallets
   actors:
     - wallet operator
@@ -216,7 +221,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
-  reason: enrollment opens a user's ether wallet (Q4.4); the wallet operator may open one again
+  reason: enrollment opens a user's ether wallet (purpose.three_kinds); the wallet operator may open one again
 - operation: open btc wallet
   actors:
     - wallet operator
@@ -224,7 +229,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
-  reason: enrollment opens a user's bitcoin wallet (Q4.4); the wallet operator may open one again
+  reason: enrollment opens a user's bitcoin wallet (purpose.three_kinds); the wallet operator may open one again
 - operation: open usd wallet
   actors:
     - wallet operator
@@ -232,7 +237,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
-  reason: enrollment opens a user's US dollar wallet (Q4.4); the wallet operator may open one again
+  reason: enrollment opens a user's US dollar wallet (purpose.three_kinds); the wallet operator may open one again
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -536,7 +541,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: no user holds the reference; the event opens the three wallets
 - when: enroll user
   caller: web_contacts
-  given: the user of RN-1
+  given: the user of enroll_user/case.enrolls
   request:
     contact reference: a1f4e09c
   then: refused, already enrolled
@@ -556,9 +561,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only web_contacts enrolls a person
 - when: open wallet
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
     kind: ETH
   then: wallet opened
   shows:
@@ -567,9 +572,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: one User_ID may hold several wallets
 - when: open wallet
   caller: web_contacts
-  given: the user of RN-1
+  given: the user of enroll_user/case.enrolls
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
     kind: ETH
   then: refused
   shows:
@@ -578,14 +583,14 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: web_contacts never learns or uses a User_ID
 - when: list wallets
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request: {}
   then: wallets listed
   keeps: a trail entry
   because: the operator sees each wallet's address and User_ID, and never a contact reference
 - when: list wallets
   caller: web_contacts
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request: {}
   then: refused
   shows:
@@ -594,9 +599,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: web_contacts never sees a wallet
 - when: open wallet
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
     kind: EUR
   then: refused
   shows:
@@ -605,9 +610,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: web_wallet keeps ether, bitcoin and US dollar wallets
 - when: open eth wallet
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
   then: eth wallet opened
   shows:
     message: The ETH wallet is open.
@@ -615,9 +620,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: one User_ID may hold several wallets of a kind
 - when: open btc wallet
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
   then: btc wallet opened
   shows:
     message: The BTC wallet is open.
@@ -625,9 +630,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: one User_ID may hold several wallets of a kind
 - when: open usd wallet
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
   then: usd wallet opened
   shows:
     message: The USD wallet is open.
@@ -635,9 +640,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: one User_ID may hold several wallets of a kind
 - when: open eth wallet
   caller: web_contacts
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
   then: refused
   shows:
     message: Not authorized.
@@ -645,9 +650,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: web_contacts only enrolls, and only the wallet operator opens wallets
 - when: open btc wallet
   caller: web_contacts
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
   then: refused
   shows:
     message: Not authorized.
@@ -655,9 +660,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: web_contacts only enrolls, and only the wallet operator opens wallets
 - when: open usd wallet
   caller: web_contacts
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
   then: refused
   shows:
     message: Not authorized.
@@ -665,9 +670,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: web_contacts only enrolls, and only the wallet operator opens wallets
 - when: open eth wallet
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
     kind: BTC
   then: refused
   shows:
@@ -676,9 +681,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: each open operation opens wallets of its own kind
 - when: open btc wallet
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
     kind: USD
   then: refused
   shows:
@@ -687,9 +692,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: each open operation opens wallets of its own kind
 - when: open usd wallet
   caller: wallet operator
-  given: the user of RN-1, with its three wallets
+  given: the user of enroll_user/case.enrolls, with its three wallets
   request:
-    user: @RN-1
+    user: @enroll_user/case.enrolls
     kind: BTC
   then: refused
   shows:

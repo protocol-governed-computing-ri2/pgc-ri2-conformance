@@ -20,13 +20,12 @@ declaration:
       refuses_with: This person is already enrolled.
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
-    states: [active, deleted]
+    states: [active]
     initial: [active]
-    final: [deleted]
+    final: [active]
     transitions:
       - {to: active, by: enroll_user}
-      - {from: active, to: deleted, by: forget_user}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: C-1, digest: f26f4c63ff4116845cf9656ac2d9bda50d60d789f1a38f11e3aac1f296b67119}
+      - {question: C-1, digest: d189bdf708270c5269e36c49893cf8121ffd55f2af44f0d73201b85dc148abc2}

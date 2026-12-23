@@ -11,12 +11,11 @@ declaration:
   operation_identity: wallet.open_btc
   result_classes:
     - {outcome: btc_wallet_opened, result_class: accepted, says: The BTC wallet is open.}
-    - {outcome: refused_user_unknown, result_class: refused, says: No user has this User_ID.}
     - {outcome: refused, result_class: refused}
   normalization:
     - {output: id, to: the id}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-6, digest: bd34d50f40e61e50f59c366343a5f2025bfe2cac00f2a654118da31504bb98ce}
-      - {question: O-1, digest: 6a113552202d3ca39b24f1ff36a5aa0db667b37b41ca21aa70089b8db181ab30}
+      - {question: B-6, digest: 170a7d436d07feffa8ad6299e8dd1ceccf1e972e6a6424ccb9142ca342affc71}
+      - {question: O-1, digest: d65106cedc440ce46123b4e3f5a318b1a576d0a7f5fcdca7b53d5875f3ca7842}

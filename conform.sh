@@ -7,7 +7,7 @@
 #   add --verbose to either                       print a line for every check, not one for each section
 #
 # The suite covers the domains its CRs have reached, one at a time, in dependency order. It now
-# holds web_contacts and web_mail_client, each standalone at CR_0. Each change is a parent contract,
+# holds web_contacts, web_mail_client and web_wallet, each standalone at CR_0. Each change is a parent contract,
 # one child contract per workflow and their translation
 # (pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md).
 #
@@ -18,6 +18,7 @@
 # the checks the build leaves out: the planted build defects, the refusals of a stale projection and
 # of a missing, wrong or outdated approval, the state cases (SW) and the scenario. web_mail_client
 # then checks and builds the same way, and its run cases run against the stand-in mail server.
+# web_wallet checks and builds the same way, and its enrollment opens three wallets.
 #
 # - The default mode writes snapshots, records and data to a scratch folder.
 # - --clean moves the workspace's snapshots/, evidence/ and data/ into the scratch folder, and builds
@@ -199,6 +200,18 @@ check "web_mail_client's CR_0 checks clean" " 0 problems" \
 check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
 
+section "web_wallet"
+WD=$C/web_wallet
+CRW=$WD/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_WALLET.md
+check "web_wallet's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 7 contracts" \
+  python3 -I "$T/change_request/contract.py" "$CRW"
+check "every web_wallet name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
+  python3 -I "$T/tests/contract_cases.py" "$WD" open_wallet rule.valid_kind
+check "web_wallet's CR_0 checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CRW" "$W" "$TMP/carry_wallet"
+check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BTC and one USD wallet, and its run cases pass" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
+
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
 python3 -I -c 'import json,sys; print("\n".join(f"{n["name"]} {n["identity"]}" for n in sorted(json.load(open(sys.argv[1])), key=lambda n: n["name"])))' \
@@ -217,7 +230,7 @@ check "every regenerated file equals its committed bytes, or the run started on 
 section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
-  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" \
+  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" \
   --defects "$D/verification/defects/BUILD_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
