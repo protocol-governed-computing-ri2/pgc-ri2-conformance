@@ -5,3 +5,4 @@ Try My wallets with a different, unregistered address. Access is refused. Sign i
 As shopkeeper, open Shop. Add an item, then add a unit using the item ID. On a fresh drive, the first item and unit each have ID 1.
 Return as the wallet holder. In Shop, join the shop, place an order for the unit and pay for the order. The first order on a fresh drive has ID 1.
 As warehouse, pick that order. Return as the buyer and choose My orders to see it ship.
+As mailbox owner, open Mail. List the inbox, open a letter and mark it read. Send a message to owner@example.org, or to your own Gmail address on a --gmail drive, and list the inbox again to see it arrive. On the stand-in, data/drive/mail_sent.json shows every message sent, with each registration notice and wallet announcement.
