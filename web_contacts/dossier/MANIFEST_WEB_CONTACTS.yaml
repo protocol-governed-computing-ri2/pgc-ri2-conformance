@@ -3,50 +3,8 @@ decisions: DOMAIN_DECISIONS_WEB_CONTACTS.md
 also: []
 changes:
   - cr: 0
-    request: change_requests/cr_0/CR_0_REQUEST_WEB_CONTACTS.md
+    request: change_requests/cr_0/CR_0_CONTRACT_WEB_CONTACTS.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
     approval:
       by: the web_contacts domain owner
-      package: 00580435b634139e016241e5be999187fe916c6555dc63c98a3dd72c72d27a8c
-  - cr: 1
-    request: change_requests/cr_1/CR_1_REQUEST_WEB_CONTACTS.md
-    diff: CR_1_DIFF_WEB_CONTACTS.md
-    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
-    approval:
-      by: the web_contacts domain owner
-      package: d76ebca86bc5289f070e748d1e3b20b1284d784444d02d2fc65fc3c3d1490030
-  - cr: 2
-    request: change_requests/cr_2/CR_2_REQUEST_WEB_CONTACTS.md
-    diff: CR_2_DIFF_WEB_CONTACTS.md
-    ledger: CR_2_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
-    approval:
-      by: the web_contacts domain owner
-      package: ebb77379ec72d2dcf6b70dd42369d5b1270bd097510b3738d04c4d42400386b8
-  - cr: 3
-    request: change_requests/cr_3/CR_3_REQUEST_WEB_CONTACTS.md
-    diff: CR_3_DIFF_WEB_CONTACTS.md
-    ledger: CR_3_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
-    approval:
-      by: the web_contacts domain owner
-      package: fcdda7680be9dee54f1823af06de511e60d9429dcf1b3f09db33627d81531dc4
-  - cr: 4
-    request: change_requests/cr_4/CR_4_REQUEST_WEB_CONTACTS.md
-    diff: CR_4_DIFF_WEB_CONTACTS.md
-    ledger: CR_4_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
-    approval:
-      by: the web_contacts domain owner
-      package: 473cc04891c530992936d5390da4b68f219e8a8d146e3d222435683a1eeed627
-  - cr: 5
-    request: change_requests/cr_5/CR_5_REQUEST_WEB_CONTACTS.md
-    diff: CR_5_DIFF_WEB_CONTACTS.md
-    ledger: CR_5_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
-    approval:
-      by: the web_contacts domain owner
-      package: e45c85b85a40fdc5157a68e414a5d0d8e1010981f55c5d9c7337fc32d2bc6998
-  - cr: 6
-    request: change_requests/cr_6/CR_6_REQUEST_WEB_CONTACTS.md
-    diff: CR_6_DIFF_WEB_CONTACTS.md
-    ledger: CR_6_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
-    approval:
-      by: the web_contacts domain owner
-      package: e78138e371b015a4d7f6c4d267064b15b3f2f5b611932ad573c3af6ec7d53ec0
+      package: 5f4949ea2b7cc4d0aa33b2cd6090cd5b5b4f7f20cae52cd23ee9b3ca998a9281

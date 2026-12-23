@@ -1,44 +1,44 @@
 # Workflow map
 
-> Drawn by `draw_diagrams.py` from the package's blocks. Do not edit: `check_cr.py` draws it again and compares.
+> Drawn by `draw_diagrams.py` from the package's elements. Do not edit: `check_cr.py` draws it again and compares.
 
 Who starts each workflow, what it announces, and who hears it.
 
 ```mermaid
 flowchart LR
-    wf_1["register contact"]
-    ac_1(["person"]) -->|"register contact"| wf_1
-    wf_1 --> ev_1>"contact registered"]
-    ev_1 -.-> ev_1_none["no listener yet"]
-    wf_2["view contact"]
-    ac_1(["person"]) -->|"view contact"| wf_2
-    ac_2(["contacts administrator"]) -->|"view contact"| wf_2
-    wf_2 --> ev_2>"contact viewed"]
-    ev_2 -.-> ev_2_none["no listener yet"]
-    wf_3["list contacts"]
-    ac_2(["contacts administrator"]) -->|"list contacts"| wf_3
-    wf_3 --> ev_3>"contacts listed"]
-    ev_3 -.-> ev_3_none["no listener yet"]
-    wf_4["change contact email"]
-    ac_1(["person"]) -->|"change contact email"| wf_4
-    wf_4 --> ev_4>"contact email changed"]
-    ev_4 -.-> ev_4_none["no listener yet"]
-    wf_5["forget contact"]
-    ac_1(["person"]) -->|"forget contact"| wf_5
-    ac_2(["contacts administrator"]) -->|"forget contact"| wf_5
-    wf_5 --> ev_5>"contact forgotten"]
-    ev_5 -.-> ev_5_none["no listener yet"]
-    wf_6["verify person"]
-    ac_3(["member domain"]) -->|"verify person"| wf_6
-    wf_6 --> ev_6>"person verified"]
-    ev_6 -.-> ev_6_none["no listener yet"]
+    workflow_register_contact["register contact"]
+    actor_person(["person"]) -->|"register contact"| workflow_register_contact
+    workflow_register_contact --> event_contact_registered>"contact registered"]
+    event_contact_registered -.-> event_contact_registered_none["no listener yet"]
+    workflow_view_contact["view contact"]
+    actor_person(["person"]) -->|"view contact"| workflow_view_contact
+    actor_contacts_administrator(["contacts administrator"]) -->|"view contact"| workflow_view_contact
+    workflow_view_contact --> event_contact_viewed>"contact viewed"]
+    event_contact_viewed -.-> event_contact_viewed_none["no listener yet"]
+    workflow_list_contacts["list contacts"]
+    actor_contacts_administrator(["contacts administrator"]) -->|"list contacts"| workflow_list_contacts
+    workflow_list_contacts --> event_contacts_listed>"contacts listed"]
+    event_contacts_listed -.-> event_contacts_listed_none["no listener yet"]
+    workflow_change_contact_email["change contact email"]
+    actor_person(["person"]) -->|"change contact email"| workflow_change_contact_email
+    workflow_change_contact_email --> event_contact_email_changed>"contact email changed"]
+    event_contact_email_changed -.-> event_contact_email_changed_none["no listener yet"]
+    workflow_forget_contact["forget contact"]
+    actor_person(["person"]) -->|"forget contact"| workflow_forget_contact
+    actor_contacts_administrator(["contacts administrator"]) -->|"forget contact"| workflow_forget_contact
+    workflow_forget_contact --> event_contact_forgotten>"contact forgotten"]
+    event_contact_forgotten -.-> event_contact_forgotten_none["no listener yet"]
+    workflow_verify_person["verify person"]
+    actor_member_domain(["member domain"]) -->|"verify person"| workflow_verify_person
+    workflow_verify_person --> event_person_verified>"person verified"]
+    event_person_verified -.-> event_person_verified_none["no listener yet"]
 ```
 
 | Workflow | Trigger | Announces | Heard by |
 | --- | --- | --- | --- |
-| register contact (WF-1) | intent: register contact | contact registered (EV-1) | nobody yet |
-| view contact (WF-2) | intent: view contact | contact viewed (EV-2) | nobody yet |
-| list contacts (WF-3) | intent: list contacts | contacts listed (EV-3) | nobody yet |
-| change contact email (WF-4) | intent: change contact email | contact email changed (EV-4) | nobody yet |
-| forget contact (WF-5) | intent: forget contact | contact forgotten (EV-5) | nobody yet |
-| verify person (WF-6) | intent: verify person | person verified (EV-6) | nobody yet |
+| register contact (workflow.register_contact) | intent: register contact | contact registered (event.contact_registered) | nobody yet |
+| view contact (workflow.view_contact) | intent: view contact | contact viewed (event.contact_viewed) | nobody yet |
+| list contacts (workflow.list_contacts) | intent: list contacts | contacts listed (event.contacts_listed) | nobody yet |
+| change contact email (workflow.change_contact_email) | intent: change contact email | contact email changed (event.contact_email_changed) | nobody yet |
+| forget contact (workflow.forget_contact) | intent: forget contact | contact forgotten (event.contact_forgotten) | nobody yet |
+| verify person (workflow.verify_person) | intent: verify person | person verified (event.person_verified) | nobody yet |

@@ -3,7 +3,7 @@ envelope:
   identity: web_contacts::DBTI_CHANGE_CONTACT_EMAIL
   kind: transport_ingress
   governance:
-    authority: web_contacts::DPAU_WEB_CONTACTS
+    authority: platform::PPAU_DOMAINS
     governed_by: [web_contacts::DPNP_WEB_CONTACTS]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_contacts_domain_owner]
@@ -21,6 +21,6 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: df87ecdbd099f4e3d2ebb315ac7ea85d7531229bd807fba99f62e14566f144ca}
+      - {question: B-5, digest: e85fd24802a88032f0dde5bcd7442e992a7e80ca705745f1db910386c04f5259}
       - {question: B-6, digest: e12232742ed3e615db4b05230a3023f16323434f96fd864e13c08ff4c02f8056}
       - {question: O-1, digest: 02ea7bd82f6835ce4a13c3773c2f9f6093c3b6a713f48b5b0bb5a58e0eee786c}
