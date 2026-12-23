@@ -344,9 +344,7 @@
    "caller": "mailbox owner",
    "case": 3,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_INBOX_LISTED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S1",
     "outcome": "no_such_page",
@@ -550,9 +548,7 @@
    "caller": "mailbox owner",
    "case": 7,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_INBOX_LISTED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S3",
     "outcome": "mailbox_refused_the_password",
@@ -590,9 +586,7 @@
    "caller": "mailbox owner",
    "case": 8,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_INBOX_LISTED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S4",
     "outcome": "mail_server_did_not_answer",
@@ -760,9 +754,7 @@
    "caller": "mailbox owner",
    "case": 11,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_OPENED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S1",
     "outcome": "no_such_message",
@@ -957,9 +949,7 @@
    "caller": "mailbox owner",
    "case": 14,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_OPENED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S3",
     "outcome": "mailbox_refused_the_password",
@@ -997,9 +987,7 @@
    "caller": "mailbox owner",
    "case": 15,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_OPENED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S4",
     "outcome": "mail_server_did_not_answer",
@@ -1168,9 +1156,7 @@
    "caller": "mailbox owner",
    "case": 18,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_MARKED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "every mark unchanged, and a trail entry with S4",
     "outcome": "no_change",
@@ -1368,9 +1354,7 @@
    "caller": "mailbox owner",
    "case": 21,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_MARKED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "every mark unchanged, and a trail entry with S5",
     "outcome": "not_marked",
@@ -1568,9 +1552,7 @@
    "caller": "mailbox owner",
    "case": 24,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_MARKED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S5",
     "outcome": "not_marked",
@@ -1609,9 +1591,7 @@
    "caller": "mailbox owner",
    "case": 25,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_MARKED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S5",
     "outcome": "not_marked",
@@ -1911,9 +1891,7 @@
    "caller": "mailbox owner",
    "case": 32,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_SENT"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "nothing in the sent folder, and only a trail entry with S3",
     "outcome": "not_sent",
@@ -1953,9 +1931,7 @@
    "caller": "mailbox owner",
    "case": 33,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_SENT"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "nothing in the sent folder, and only a trail entry with S3",
     "outcome": "not_sent",
@@ -2034,9 +2010,7 @@
    "caller": "web_contacts",
    "case": 35,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_NOTICE_SENT"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "a trail entry, and nothing in the sent folder",
     "outcome": "no_address",

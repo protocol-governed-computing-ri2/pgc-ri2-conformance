@@ -7,7 +7,7 @@
 #   add --verbose to either                       print a line for every check, not one for each section
 #
 # The suite covers the domains its CRs have reached, one at a time, in dependency order. It now
-# holds web_contacts, web_mail_client, web_wallet and web_shop, each standalone at CR_0. Each change is a parent contract,
+# holds web_contacts, web_mail_client, web_wallet, web_shop and web_fun, each standalone. Each change is a parent contract,
 # one child contract per workflow and their translation
 # (pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md).
 #
@@ -256,6 +256,20 @@ check "web_shop's CR_0 checks clean" " 0 problems" \
 check "web_shop's release 0 builds from CR_0: only a recorded customer, who holds a wallet, may order, and its run cases pass" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases"
 
+section "web_fun"
+FD=$C/web_fun
+CRF=$FD/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_FUN.md
+check "web_fun's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 2 contracts" \
+  python3 -I "$T/change_request/contract.py" "$CRF"
+check "every web_fun name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
+  python3 -I "$T/tests/contract_cases.py" "$FD" compute_sequence rule.valid_start
+check "web_fun's CR_0 checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CRF" "$W" "$TMP/carry_fun"
+check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases, the planted loop included" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$FD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/fun_releases"
+check "the game's failed append, second request and request identity cases pass on the sealed binding" "^OK" \
+  python3 -I "$FD/verification/check_game.py" "$X" "$INTO/snapshots/local_unsigned.0/web_fun/releases/0/binding"
+
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
 python3 -I -c 'import json,sys; print("\n".join(f"{n["name"]} {n["identity"]}" for n in sorted(json.load(open(sys.argv[1])), key=lambda n: n["name"])))' \
@@ -274,7 +288,7 @@ check "every regenerated file equals its committed bytes, or the run started on 
 section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
-  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" \
+  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" "$C/web_fun/verification/RUN_CASES_WEB_FUN.json" \
   --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
