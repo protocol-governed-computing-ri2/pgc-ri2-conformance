@@ -21,8 +21,12 @@ declaration:
     - grant: request_notice
       service: {contract: web_mail_client::DBSC_NOTICE, from: web_contacts}
       reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+    - grant: request_wallet_notice
+      service: {contract: web_mail_client::DBSC_WALLET_NOTICE, from: web_contacts}
+      reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
       - {question: B-5, digest: 05407d36e5b72ad8d35392135aff4cf0a29f8296e3328c25d51874bcbd6c12cd}
       - {question: O-6, digest: c6be0341e720fdade1d9e029acc8fa1115816760ab51be344c2fb3526ea748f8}
+      - {question: O-6, digest: fa71ecec07e80d39b69fd9ffe6cd68fa6457649df846780fdf4e6caeb8e0fb14}

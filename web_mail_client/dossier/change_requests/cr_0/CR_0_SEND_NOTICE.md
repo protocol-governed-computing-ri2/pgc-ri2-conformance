@@ -9,6 +9,7 @@
 ### What the caller does
 
 1. `input.start` · web_contacts asks web_mail_client for a notice about a person. The request holds one field, the reference: web_contacts' own reference for the person.
+2. `input.wallet_notice` · web_contacts asks for a wallet notice the same way, through the service `wallet notice`. The run takes the subject and text of `setting.wallet_notice_subject` and `setting.wallet_notice_text` in place of the notice's.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |

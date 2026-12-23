@@ -17,7 +17,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-2
   cr: 0
-  answer_digest: 7b897ae17338319ddcfa0221787a7a562ac7961ad29979a97d6f1cbfee7c1d89
+  answer_digest: 2b1eafb07acdba3bd6fba0be2993b3783975e074e01b2e05d5dc1179e68d8f5a
   designer_said: profile.problem: confirmed in the package, from the CR scope.later, purpose.summary, purpose.reach_mailbox, purpose.govern_every_request, purpose.same_as_before, send_notice/input.start, send_notice/reference, scope.open
   origin: designer_supplied
   confirmed_by: the owner
@@ -257,7 +257,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-8
   cr: 0
-  answer_digest: 33376f1148a3b2515f4cade2411bb0a999ac2dac05b3b883daddbd83b1691804
+  answer_digest: ecae79bc216d5b285ff5d28116a08630186b41c95939714595fb9e119059e9d4
   designer_said: profile.federations: confirmed in the package, from the CR scope.federation
   origin: designer_supplied
   confirmed_by: the owner
@@ -265,7 +265,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-8
   cr: 0
-  answer_digest: d43d92111a434a56d33d57bb88e195eea2bebdb0274f53101fa12765b0f01a52
+  answer_digest: 202509074bb10dde61f790efccde4410f18ac31a2b987dcd42f61006d4cd9188
   designer_said: profile.federations: confirmed in the package, from the CR scope.federation
   origin: designer_supplied
   confirmed_by: the owner
@@ -729,8 +729,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: bf8924a5417c01dce4f1842b56d8d348cb2580ec3707f9b09ba9f40e9de20a6f
-  designer_said: listener.notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, policy.notice_service
+  answer_digest: fa71ecec07e80d39b69fd9ffe6cd68fa6457649df846780fdf4e6caeb8e0fb14
+  designer_said: listener.wallet_notice: confirmed in the package, from the CR policy.wallet_notice_service, send_notice/input.wallet_notice, setting.wallet_notice_subject, setting.wallet_notice_text
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-6
+  cr: 0
+  answer_digest: caeb6feed476f6f256a9fa598c059bfa235af53953fecd6064714f4693253979
+  designer_said: listener.notice (decision), listener.wallet_notice (decision): confirmed in the package, from the CR policy.wallet_notice_service, send_notice/input.wallet_notice, setting.wallet_notice_subject, setting.wallet_notice_text; send_notice/input.start, send_notice/reference, policy.notice_service
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -849,8 +857,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-7
   cr: 0
-  answer_digest: 03e95da155ca7f9b5ce5576753246828625cbe3271ba569d0aed8a73b39ea2ac
-  designer_said: service.notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.reply, policy.notice_service, policy.asks_address
+  answer_digest: fd8b668d578a5faa4efcc26ce8faa0759c7e7cd6c8301e636bafdf1fdbfe1fe7
+  designer_said: service.wallet_notice: confirmed in the package, from the CR policy.wallet_notice_service
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: C-7
+  cr: 0
+  answer_digest: 3827299a28785a95d501aa7dd2b4ca7c2390be46a3bfd51507ea18d2958c70a5
+  designer_said: service.notice (decision), service.wallet_notice (decision): confirmed in the package, from the CR policy.wallet_notice_service; send_notice/input.start, send_notice/reference, send_notice/step.reply, policy.notice_service, policy.asks_address
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -1065,10 +1081,66 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: T-1
   cr: 0
-  answer_digest: 4a30a4f0a4d1f1c97bd56401c90b1f7520a0fcd26dc221fa3919ba2637df9bfb
-  designer_said: term.mailbox (decision), term.inbox (decision), term.page (decision), term.message (decision), term.message_id (decision), term.mark (decision), term.mail_server (decision), term.app_password (decision), term.secrets_file (decision), term.mailbox_owner (decision), term.name (decision), term.debug_log (decision), term.activity_trail (decision), term.plain_text (decision), term.sent_folder (decision), term.to (decision), term.subject (decision), term.text (decision), term.reference (decision), term.notice (decision): confirmed in the package, from the CR term.activity_trail; term.app_password; term.debug_log; term.inbox; term.mail_server; term.mailbox; term.mailbox_owner; term.mark; term.message; term.message_id; term.name; term.notice; term.page; term.plain_text; term.reference; term.secrets_file; term.sent_folder; term.subject; term.text; term.to
+  answer_digest: 36b98b8f971cf9f1303ab0c973310dd178045d8824e77285754c520e97605a55
+  designer_said: term.wallet_notice: confirmed in the package, from the CR term.wallet_notice
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: T-1
+  cr: 0
+  answer_digest: 4a59bbc3622889e617ad21b447e68503d55923e0a26d6f132093752127681d60
+  designer_said: term.mailbox (decision), term.inbox (decision), term.page (decision), term.message (decision), term.message_id (decision), term.mark (decision), term.mail_server (decision), term.app_password (decision), term.secrets_file (decision), term.mailbox_owner (decision), term.name (decision), term.debug_log (decision), term.activity_trail (decision), term.plain_text (decision), term.sent_folder (decision), term.to (decision), term.subject (decision), term.text (decision), term.reference (decision), term.notice (decision), term.wallet_notice (decision): confirmed in the package, from the CR term.activity_trail; term.app_password; term.debug_log; term.inbox; term.mail_server; term.mailbox; term.mailbox_owner; term.mark; term.message; term.message_id; term.name; term.notice; term.page; term.plain_text; term.reference; term.secrets_file; term.sent_folder; term.subject; term.text; term.to; term.wallet_notice
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 1
+  answer_digest: 1b82dd5f0f38ab3fa98df372a113a037b12a94e55f917ab3e175c59f8247c7da
+  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 1
+  answer_digest: acbd038d7ed8e8942c018fa8d3ab49ebc052cfcefd677129d7a049bf59b34e3f
+  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 1
+  answer_digest: 82698e9fab0b4c5c8be975748b957aba2e2039ad814da4fcfbaa78e09dda5c2c
+  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 1
+  answer_digest: d98773e5cfd3ec81f3a1074066ca3bf71e73c1f34087f838473ad1dd95ede9c0
+  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 1
+  answer_digest: 56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487
+  designer_said: workflow.send_notice: confirmed in the package, from the CR CR_1:scope.change, CR_1:scope.settled, CR_1:setting.notice_subject, CR_1:setting.notice_text
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 1
+  answer_digest: 69e4b9304f8f4d411cca993fe3b55fedfdfc0f6239f12b11a86c38267c84e3a8
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR CR_1:scope.change, CR_1:scope.settled, CR_1:setting.notice_subject, CR_1:setting.notice_text; mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
   worker: change_request/package_to_ledger.py
 ```

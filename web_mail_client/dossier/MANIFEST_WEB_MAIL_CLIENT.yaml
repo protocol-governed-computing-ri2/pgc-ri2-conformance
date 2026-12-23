@@ -7,4 +7,11 @@ changes:
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
     approval:
       by: the web_mail_client owner
-      package: 41b4a98419a358cc3299f591351899a7ba8f6f18895cbb2580a3ac493cc7524f
+      package: 296cb2959eaed0f31efe37e1b9aeef9098f79d1a5185c05d78a8752bb28afeca
+  - cr: 1
+    request: change_requests/cr_1/CR_1_CONTRACT_WEB_MAIL_CLIENT.md
+    diff: CR_1_DIFF_WEB_MAIL_CLIENT.md
+    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
+    approval:
+      by: the web_mail_client owner
+      package: 09e984e99512df94bc372861d14449f590935c5444a11f22522b9eec193a04ef

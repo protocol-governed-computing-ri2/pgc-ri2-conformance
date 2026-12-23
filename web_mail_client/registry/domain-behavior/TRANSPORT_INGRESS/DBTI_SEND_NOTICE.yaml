@@ -19,9 +19,16 @@ declaration:
         contract: web_mail_client::DBSC_NOTICE
         inputs:
           - {input: reference, field: reference}
+    - service:
+        contract: web_mail_client::DBSC_WALLET_NOTICE
+        inputs:
+          - {input: reference, field: reference}
+          - {input: subject, value: Your wallets are open}
+          - {input: text, value: "web_wallet opened your ETH, BTC and USD wallets. Sign in to see them."}
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
       - {question: B-6, digest: 517d75c9ed1c05fef0dfe1f3a9f76897ab4ff5d4dee490500d28e1fbe97ef54a}
-      - {question: O-1, digest: b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6}
+      - {question: O-1, digest: 56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487}
       - {question: O-6, digest: c6be0341e720fdade1d9e029acc8fa1115816760ab51be344c2fb3526ea748f8}
+      - {question: O-6, digest: fa71ecec07e80d39b69fd9ffe6cd68fa6457649df846780fdf4e6caeb8e0fb14}

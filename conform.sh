@@ -155,6 +155,24 @@ for p in local_unsigned signed_federated; do
   check "$p's genesis proposal checks clean" " 0 refused" bash -c "cd $W/pgc-ri2-platforms/platforms/$p && python3 -I $T/lanes/check_lanes.py construction_proposals/GENESIS_$P.yaml"
 done
 
+# a domain with later CRs builds as a chain: release 0 from a copy of its dossier that holds CR_0
+# alone, each next release from a copy that holds one CR more, and the dossier itself as its last
+# release
+cr_copy() {
+  local into=$1 dom=$2 keep=$3 up k
+  up=$(printf '%s' "$2" | tr a-z A-Z)
+  mkdir -p "$into"
+  cp -R "$C/$dom" "$into/"
+  rm -rf "$into/$dom"/implementation/*/target
+  for k in 1 2 3 4 5 6 7 8 9; do
+    [ $k -gt $keep ] && rm -rf "$into/$dom/dossier/change_requests/cr_$k" "$into/$dom"/dossier/CR_${k}_*
+  done
+  rm -rf "$into/$dom/registry" "$into/$dom/construction_proposals"
+  mkdir -p "$into/$dom/registry" "$into/$dom/construction_proposals"
+  sed -i.bak "/^  - cr: $((keep + 1))\$/,\$d" "$into/$dom/dossier/MANIFEST_$up.yaml"
+  rm -f "$into/$dom/dossier/MANIFEST_$up.yaml.bak"
+}
+
 section "web_contacts"
 check "CR_0's contracts read clean: every clause carries a permanent name" "clauses in 7 contracts" \
   python3 -I "$T/change_request/contract.py" "$CR"
@@ -198,8 +216,19 @@ check "every web_mail_client name survives a new note, heading, message and refu
   python3 -I "$T/tests/contract_cases.py" "$MD" mark_message rule.valid_mark
 check "web_mail_client's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
+CR1M=$MD/dossier/change_requests/cr_1/CR_1_CONTRACT_WEB_MAIL_CLIENT.md
+check "web_mail_client's CR_1, the notice's words, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR1M" "$W" "$TMP/carry_mail1"
+cr_copy "$TMP/mail_release0" web_mail_client 0
+MC0=$TMP/mail_release0/web_mail_client
+check "web_mail_client's CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$MC0/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_MAIL_CLIENT.md" "$W/pgc-ri2-transformation"
 check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server, and only web_contacts asks for a notice" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
+  python3 -I "$T/build.py" domain "$MC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
+MR0=$TMP/mail_releases/$(ls "$TMP/mail_releases" | head -1)
+check "web_mail_client's release 1 builds on release 0 from CR_1, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases" \
+  --change "$MD/dossier/CR_1_DIFF_WEB_MAIL_CLIENT.md" --predecessor "$MR0"
 
 section "web_wallet"
 WD=$C/web_wallet

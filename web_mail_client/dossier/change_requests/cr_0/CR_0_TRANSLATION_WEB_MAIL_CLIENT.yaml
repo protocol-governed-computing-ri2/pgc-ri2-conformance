@@ -93,14 +93,14 @@ profile.problem:
   label: decision
   since: CR_0
   value:
-    statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, at the address web_contacts gives at send time, and keeps that address nowhere.
+    statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, or a wallet notice once their wallets open, at the address web_contacts gives at send time, and keeps that address nowhere.
     leaves_out:
       - Several people or several mailboxes.
       - Folders other than the inbox, and moving or deleting messages.
       - Marks other than read and flagged, and marking several messages at once.
       - Copies and blind copies, attachments, HTML display, replies, forwards and drafts.
       - Search, sorting and threads.
-      - The wallet notice, and sending a notice again.
+      - Sending a notice again.
 profile.owner:
   kind: owner
   title: Who decides this domain?
@@ -2114,7 +2114,7 @@ profile.federations:
   since: CR_0
   value:
     - federation: web
-      reason: The web federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
+      reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, and lets web_mail_client ask for the address at send time.
 actor.web_contacts:
   kind: actor
   title: web_contacts, the contacts service
@@ -2303,6 +2303,35 @@ service.notice:
     reply_within: 600
     rule: web_mail_client acts once on each notice request, and its reply gives only the outcome
     reason: web_contacts registers people, and the mailbox thanks each one
+service.wallet_notice:
+  kind: service
+  title: web_contacts asks web_mail_client for a wallet notice
+  from:
+    - policy.wallet_notice_service
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: wallet notice
+    takes:
+      reference:
+        type: text
+    replies:
+      notice sent:
+        gives: {}
+      notice not sent:
+        gives: {}
+      notice uncertain:
+        gives: {}
+      no address:
+        gives: {}
+      refused:
+        gives: {}
+    delivery: queued
+    reply_within: 600
+    rule: web_mail_client acts once on each wallet notice request, and its reply gives only the outcome
+    reason: web_contacts tells a person their wallets are open, and the mailbox sends that email
 listener.notice:
   kind: listener
   title: web_contacts' notice request sends the notice
@@ -2322,6 +2351,30 @@ listener.notice:
       - input: reference
         field: reference
     reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+listener.wallet_notice:
+  kind: listener
+  title: web_contacts' wallet notice request sends the notice
+  from:
+    - policy.wallet_notice_service
+    - send_notice/input.wallet_notice
+    - setting.wallet_notice_subject
+    - setting.wallet_notice_text
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    request: wallet notice
+    from: web_contacts
+    inputs:
+      - input: reference
+        field: reference
+      - input: subject
+        value: Your wallets are open
+      - input: text
+        value: web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.
+    reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
 table.notice:
   kind: values
   title: The notice
@@ -2442,3 +2495,15 @@ send_notice/case.address_given:
     keeps: one notice in the sent folder, and a trail entry that holds no address
     runs_from: the pair's federation
     because: web_contacts answers the address request; this case runs in the pair's federation
+term.wallet_notice:
+  kind: term
+  title: Wallet notice
+  from:
+    - term.wallet_notice
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: wallet notice
+    means: The message the mailbox sends a person once their wallets open, on web_contacts' request, in the mailbox owner's words. Not the notice

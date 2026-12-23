@@ -18,14 +18,14 @@ name: web_mail_client
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, at the address web_contacts gives at send time, and keeps that address nowhere.
+statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, or a wallet notice once their wallets open, at the address web_contacts gives at send time, and keeps that address nowhere.
 leaves_out:
   - Several people or several mailboxes.
   - Folders other than the inbox, and moving or deleting messages.
   - Marks other than read and flagged, and marking several messages at once.
   - Copies and blind copies, attachments, HTML display, replies, forwards and drafts.
   - Search, sorting and threads.
-  - The wallet notice, and sending a notice again.
+  - Sending a notice again.
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -272,7 +272,7 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
 - federation: web
-  reason: The web federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
+  reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ## O. Operations
@@ -1090,6 +1090,17 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
     - input: reference
       field: reference
   reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+- operation: send notice
+  request: wallet notice
+  from: web_contacts
+  inputs:
+    - input: reference
+      field: reference
+    - input: subject
+      value: Your wallets are open
+    - input: text
+      value: web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.
+  reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
 ```
 
 ### O-7 · waits · Which operation does time start?
@@ -1254,6 +1265,25 @@ fields: `service`, a word, named once in the domain; `takes`, each field a reque
   reply_within: 600
   rule: web_mail_client acts once on each notice request, and its reply gives only the outcome
   reason: web_contacts registers people, and the mailbox thanks each one
+- service: wallet notice
+  takes:
+    reference:
+      type: text
+  replies:
+    notice sent:
+      gives: {}
+    notice not sent:
+      gives: {}
+    notice uncertain:
+      gives: {}
+    no address:
+      gives: {}
+    refused:
+      gives: {}
+  delivery: queued
+  reply_within: 600
+  rule: web_mail_client acts once on each wallet notice request, and its reply gives only the outcome
+  reason: web_contacts tells a person their wallets are open, and the mailbox sends that email
 ```
 
 ### M-1 · binding · Where does a capability run, or keep its state?
@@ -1318,6 +1348,8 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
   means: web_contacts' own reference for a person, which it gives web_mail_client alone. Not the person's email address
 - term: notice
   means: The message the mailbox sends a person web_contacts registered, on web_contacts' request
+- term: wallet notice
+  means: The message the mailbox sends a person once their wallets open, on web_contacts' request, in the mailbox owner's words. Not the notice
 ```
 
 ## X. Open and parked
