@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_POLICY
 name: web_shop.1@local_unsigned.0
-baseline: f74ebc48c6ee85b4ddcc95bece2daa38ff02036ba2ddd02fc2c79a1d3159b988
+baseline: 3469672898ce59cf180112f0e91afc41ccab99296aef23e4e5d38f5a23c3e81f
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED

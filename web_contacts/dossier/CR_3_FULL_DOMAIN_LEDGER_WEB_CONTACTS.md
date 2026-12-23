@@ -1,7 +1,7 @@
 # CR_3_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 3
-merges: `679bb451afaa6c1aa96e56fd119f56a0a5c9b7888189c4ee518c7a0ebecfdf91` · `e89607be53588d726e44669befa8d9f85019eef0f25b53d67e6f785dd2f261b7`
+merges: `d486ca00b448ad1080e48f99870602687c7eaaadd47ce66d03fe3dcb38f1a779` · `17565c1f04f6b9f1ae738549e037f4b03b7dd2cc7a273439d658f15debe270ad`
 
 ## P. Problem
 

@@ -1382,7 +1382,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "980d8cdb1d0413199c0e8bf270d65725a9388c1ac1d935456751efbadf03c251",
+   "answer_sha256": "76d33e8b61aa3d75f87c47bcd8cc00bbfa54e5756e075b48f8209ad7cc8fdc38",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1474,7 +1474,7 @@
  "ledger": {
   "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_SHOP.md",
   "identity": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
-  "sha256": "88e490d1e83c4d9007333f6604a6e2845877d66aaca3ec87f1dbe54ecd2b22f3"
+  "sha256": "9e68665eeed5fe0baa765471e9a5d7124ffff7e932aa4023831e9aec356e85ca"
  },
  "measures": {
   "declaration": {
@@ -1505,8 +1505,8 @@
   {
    "cases_held": 43,
    "counts": true,
-   "record": "6db8d09d201aad87b4ebb3455d5ed061208be8f8fc330baa350c6d4b6264d7dd",
-   "snapshot": "841429ea1c14426735f8810b8557ff8e169ba518e1c1705eb37862cb6132585c",
+   "record": "0ea7ea9ea47e8437dc020a7f5731ee548e9b6fc16213c7dfd2afb7462f1812c8",
+   "snapshot": "9693d1e3ad5f87837445ace715e99d6214a9943130d180c76fa62a3b4c676d00",
    "why": ""
   }
  ],

@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_SHOP
 
 identity: `web_shop::DOMAIN_LEDGER_WEB_SHOP` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `fa8954ab611a90e9a49a619df48e50dda55636a84bad9bea4043a52b080f097a` · `63d86b115e1cbdc4c782c6863dd8df6472c49340955c75d35b92758a57f37d9d`
+merges: `fa8954ab611a90e9a49a619df48e50dda55636a84bad9bea4043a52b080f097a` · `f2580ec3c997c4fa3642a37f006cedf059fd528bb3809e4bbeae0f66993f4df1`
 
 ## P. Problem
 
