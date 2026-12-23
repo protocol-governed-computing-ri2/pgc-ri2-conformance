@@ -13,9 +13,8 @@ declaration:
         operation_identity: shop.place_order
         normalization:
           - {input: unit, from: "the unit's id"}
-          - {input: customer, from: "the customer's wallet address"}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-6, digest: 9c49a04a0c8c74aacdcf964abec944e2da3426b74a47c4c68b49a50d35ddedd3}
-      - {question: O-1, digest: be1d3e59fcb3b91164bc7e39e9ee897e4a215de6350e44d74ef832b025b374da}
+      - {question: B-6, digest: 8ad4a468c0e952fc62358db60482d30d77a117c6b19c0cfaf816d4e836a8b519}
+      - {question: O-1, digest: 651d26f7b8fd72be98ed35b39eff3d24724e4eea27d5131866913f3e194dd600}

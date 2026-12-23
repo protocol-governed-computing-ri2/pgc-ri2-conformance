@@ -61,126 +61,130 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {item: "@add_item_case_lists", barcode: ""}
   changes: []
 - case: 9
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: record_customer_case_records}
-  request: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+  request: {unit: "@add_unit_case_on_shelf"}
   changes:
-    - {type: unit, change: updated, record: {stage: ordered, customer: "@record_customer_case_records"}}
+    - {type: order, change: created, record: {stage: ordered}}
 - case: 10
-  caller: "shopper"
+  caller: "7a90c2ee"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: record_customer_case_records}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-  request: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}}
+    - {caller: "7a90c2ee", operation: join shop, inputs: {}}
+  request: {unit: "@add_unit_case_on_shelf"}
   changes: []
 - case: 11
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: record_customer_case_records}
-  request: {unit: "99", customer: "7be2c41d"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+  request: {unit: "99"}
   changes: []
 - case: 12
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+  request: {order: "@place_order_case_orders"}
   changes:
-    - {type: unit, change: updated, record: {stage: paid}}
+    - {type: order, change: updated, record: {stage: paid}}
 - case: 13
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@place_order_case_orders"}}
+  request: {order: "@place_order_case_orders"}
   changes: []
 - case: 14
   caller: "warehouse"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@add_unit_case_on_shelf"}}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@place_order_case_orders"}}
+  request: {order: "@place_order_case_orders"}
   changes:
-    - {type: unit, change: updated, record: {stage: picked}}
+    - {type: order, change: updated, record: {stage: picked}}
 - case: 15
   caller: "warehouse"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+  request: {order: "@place_order_case_orders"}
   changes: []
 - case: 16
   caller: "warehouse"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@add_unit_case_on_shelf"}}
-    - {caller: "warehouse", operation: pick order, inputs: {unit: "@add_unit_case_on_shelf"}}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@place_order_case_orders"}}
+    - {caller: "warehouse", operation: pick order, inputs: {order: "@place_order_case_orders"}}
+  request: {order: "@place_order_case_orders"}
   changes: []
 - case: 17
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+  request: {order: "@place_order_case_orders"}
   changes:
-    - {type: unit, change: updated, record: {stage: on_shelf}}
+    - {type: order, change: removed}
 - case: 18
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@add_unit_case_on_shelf"}}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@place_order_case_orders"}}
+  request: {order: "@place_order_case_orders"}
   changes: []
 - case: 19
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
   request: {unit: "@add_unit_case_on_shelf"}
   changes: []
 - case: 20
-  caller: "shopper"
+  caller: "d4b81f37"
   given: []
   request: {unit: "99"}
   changes: []
 - case: 21
-  caller: "shopper"
+  caller: "d4b81f37"
   given: []
   request: {title: "Teapot", price: "2400"}
   changes: []
 - case: 22
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@add_unit_case_on_shelf"}}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@place_order_case_orders"}}
+  request: {order: "@place_order_case_orders"}
   changes: []
 - case: 23
-  caller: "shopper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
   request: {item: "@add_item_case_lists", barcode: "T-002"}
@@ -190,83 +194,180 @@ empty store. The requests under `given` are the requests of the cases the run ca
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: record_customer_case_records}
-  request: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}
+  request: {unit: "@add_unit_case_on_shelf"}
   changes: []
 - case: 25
-  caller: "shopkeeper"
+  caller: "d4b81f37"
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-  request: {unit: "@add_unit_case_on_shelf"}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@place_order_case_orders"}}
+    - {caller: "warehouse", operation: pick order, inputs: {order: "@place_order_case_orders"}}
+  request: {order: "@place_order_case_orders"}
   changes: []
 - case: 26
-  caller: "shopper"
-  given:
-    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
-    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: pay order, inputs: {unit: "@add_unit_case_on_shelf"}}
-    - {caller: "warehouse", operation: pick order, inputs: {unit: "@add_unit_case_on_shelf"}}
-  request: {unit: "@add_unit_case_on_shelf"}
-  changes: []
-- case: 27
-  caller: "warehouse"
-  given:
-    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
-    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-  request: {unit: "@add_unit_case_on_shelf"}
-  changes: []
-- case: 28
   caller: ""
   given:
     - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
     - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
   request: {unit: "@add_unit_case_on_shelf"}
   changes: []
-- case: 29
-  caller: "shopkeeper"
-  given: []
-  request: {wallet address: "7be2c41d"}
-  changes:
-    - {type: customer, change: created, record: {stage: recorded}}
-- case: 30
-  caller: "shopkeeper"
+- case: 27
+  caller: "d4b81f37"
   given:
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}}
-  request: {wallet address: "7be2c41d"}
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "d4b81f37", operation: cancel order, inputs: {order: "@place_order_case_orders"}}
+  request: {unit: "@add_unit_case_on_shelf"}
+  changes:
+    - {type: order, change: created, record: {stage: ordered}}
+- case: 28
+  cr: 1
+  caller: "d4b81f37"
+  given: []
+  request: {}
+  changes:
+    - {type: customer, change: created, record: {stage: joined}}
+- case: 29
+  cr: 1
+  caller: "d4b81f37"
+  given:
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+  request: {}
+  changes: []
+- case: 30
+  cr: 1
+  caller: ""
+  given: []
+  request: {}
   changes: []
 - case: 31
+  cr: 1
   caller: "shopkeeper"
   given: []
-  request: {wallet address: ""}
+  request: {}
   changes: []
 - case: 32
-  caller: "shopper"
-  given: []
-  request: {wallet address: "7be2c41d"}
+  cr: 1
+  caller: "d4b81f37"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+  request: {unit: "@add_unit_case_on_shelf"}
   changes: []
 - case: 33
-  caller: "shopper"
-  given:
-    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
-    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-  request: {unit: "@add_unit_case_on_shelf", customer: "0c93aa5f"}
-  changes: []
-- case: 34
-  caller: "shopper"
-  given:
-    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
-    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
-    - {caller: "shopkeeper", operation: record customer, inputs: {wallet address: "7be2c41d"}, as: record_customer_case_records}
-    - {caller: "shopper", operation: place order, inputs: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}}
-    - {caller: "shopper", operation: cancel order, inputs: {unit: "@add_unit_case_on_shelf"}}
-  request: {unit: "@add_unit_case_on_shelf", customer: "7be2c41d"}
+  cr: 1
+  caller: "7a90c2ee"
+  given: []
+  request: {}
   changes:
-    - {type: unit, change: updated, record: {stage: ordered, customer: "@record_customer_case_records"}}
+    - {type: customer, change: created, record: {stage: joined}}
+- case: 34
+  cr: 1
+  caller: "7a90c2ee"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "7a90c2ee", operation: join shop, inputs: {}}
+  request: {order: "@place_order_case_orders"}
+  changes: []
+- case: 35
+  cr: 1
+  caller: "7a90c2ee"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "7a90c2ee", operation: join shop, inputs: {}}
+  request: {order: "@place_order_case_orders"}
+  changes: []
+- case: 36
+  cr: 1
+  caller: "7a90c2ee"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+  request: {order: "@place_order_case_orders"}
+  changes: []
+- case: 37
+  cr: 1
+  caller: "7a90c2ee"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+  request: {order: "@place_order_case_orders"}
+  changes: []
+- case: 38
+  cr: 1
+  caller: "shopkeeper"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+  request: {order: "@place_order_case_orders"}
+  changes:
+    - {type: order, change: removed}
+- case: 39
+  cr: 1
+  caller: "d4b81f37"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+  request: {order: "@place_order_case_orders"}
+  changes: []
+- case: 40
+  cr: 1
+  caller: "warehouse"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
+    - {caller: "d4b81f37", operation: pay order, inputs: {order: "@place_order_case_orders"}}
+  request: {stage: "paid"}
+  changes: []
+- case: 41
+  cr: 1
+  caller: "d4b81f37"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}}
+  request: {stage: ""}
+  changes: []
+- case: 42
+  cr: 1
+  caller: "d4b81f37"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}}
+  request: {stage: ""}
+  changes: []
+- case: 43
+  cr: 1
+  caller: "7a90c2ee"
+  given:
+    - {caller: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}}
+  request: {stage: ""}
+  changes: []
 ```

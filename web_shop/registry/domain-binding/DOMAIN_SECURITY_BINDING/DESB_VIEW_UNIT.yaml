@@ -14,8 +14,8 @@ declaration:
       command:
         actors: [shopkeeper, shopper, warehouse]
         authorization: {when: "actor.name != ''", refuses_with: Not authorized., checked: before_the_entries}
-      reason: anyone who gives a name may see where a unit stands
+      reason: anyone who gives a name may see a unit
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: ead1fe406b47bbbfc298f9534a861f0efec81b569b085d4fa40702a9d98493a9}
+      - {question: B-5, digest: f6fc7e0a8168624c20efd234bd300012b4871743ae3b7d0c0c376bf9e89b2fa0}

@@ -12,20 +12,20 @@ declaration:
   subdomain: web_shop::DPSD_SHOP
   identified_by: assigned
   fields:
-    - name: wallet_address
+    - name: contact_reference
       type: text
       role: attribute
       required: true
       unique_within: service
-      refuses_with: This customer is already recorded.
+      refuses_with: You have already joined the shop.
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
-    states: [recorded]
-    initial: [recorded]
-    final: [recorded]
+    states: [joined]
+    initial: [joined]
+    final: [joined]
     transitions:
-      - {to: recorded, by: record_customer}
+      - {to: joined, by: join_shop}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: C-1, digest: 0922da547b78c035b62709d345605bb1467849dee211dc45abd5ea109e29daad}
+      - {question: C-1, digest: f350d94cb04b2906e492aa0879fe0e2497655d9d8e28bbc785b99b97f11e6393}

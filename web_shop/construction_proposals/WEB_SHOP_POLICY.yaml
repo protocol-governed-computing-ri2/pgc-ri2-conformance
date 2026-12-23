@@ -1,16 +1,66 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_POLICY
-name: web_shop.0@local_unsigned.0
-baseline: f1002f8df71a511cd068452e5a72e6ebe9f3b63186d65c648a5fd028509d4973
+name: web_shop.1@local_unsigned.0
+baseline: b81a9aa4ecc81ac82e467db572a33be4d66f9e99b89dbdb11da177b740f1f5de
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: d6941b9f86dc68da1bfeb8e7fca0de5302f15ed337410824f518230e4af8fcd6}
-  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: d527d5342b5243418e9e353c3ca9d13c5cda08817a6c1d864fff05e2c3e0dc1f}
-  - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: 28b41eb92a3dab3285b02262cdac470759507861dd042fd536b039fe52fdb09c}
-  - {identity: web_shop::DPOT_CUSTOMER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CUSTOMER.yaml, sha256: 9dae3c809a03f8fe9c15af938e20f4d4b82a14a5efef3c34fd23f4f4f32eee14}
-  - {identity: web_shop::DPOT_ITEM, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_ITEM.yaml, sha256: e3cbc2de6e1e84959b4b8764b6dd27b8fa6a516fffd99a7b11c2635c0adbc9e8}
-  - {identity: web_shop::DPOT_UNIT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_UNIT.yaml, sha256: 9e368febc5f7afe3f7bd1a37562805f4d3a6afcfa63e50dc800757bffa6ca59b}
-  - {identity: web_shop::DPSD_SHOP, file: ../registry/domain-policy/SUBDOMAIN/DPSD_SHOP.yaml, sha256: 7d9234ce00fce6d6e5bff280ec1bebebedacf6972dcf291842c066ac0ba94682}
+  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: a97477510de7a3e913ab098648f0ce12153ba29b9cfd3ea38d306d4fe1ed3d5a}
+  - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: 811128621b3cf3d7dc41ebf33df9000dcba5e86bbe4bbdd9d1ec8c1f4bdae5b0}
+  - {identity: web_shop::DPOT_CUSTOMER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CUSTOMER.yaml, sha256: 6f815f341b98577118fa160744115b660708a97ceff8525859a3b7b64afcf4aa}
+  - {identity: web_shop::DPOT_ORDER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_ORDER.yaml, sha256: 4b81e26308a453187c9a9799404a39d16410c4cc7e87a64bc59e99d9b4d104f7}
+  - {identity: web_shop::DPOT_UNIT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_UNIT.yaml, sha256: 5a0c06f690d862bdcaf597200153542aec91813811fe3707c0f3049050e01c86}
+removes:
+  - web_shop::DBAC_SHOPKEEPER
+  - web_shop::DBAC_SHOPPER
+  - web_shop::DBAC_WAREHOUSE
+  - web_shop::DBCC_CHECK_ADD_ITEM
+  - web_shop::DBCC_CHECK_ADD_UNIT
+  - web_shop::DBCC_CHECK_RECORD_CUSTOMER
+  - web_shop::DBEV_CUSTOMER_RECORDED
+  - web_shop::DBEV_ITEM_ADDED
+  - web_shop::DBEV_ORDER_CANCELLED
+  - web_shop::DBEV_ORDER_PAID
+  - web_shop::DBEV_ORDER_PICKED
+  - web_shop::DBEV_ORDER_PLACED
+  - web_shop::DBEV_ORDER_SHIPPED
+  - web_shop::DBEV_UNIT_ADDED
+  - web_shop::DBEV_UNIT_VIEWED
+  - web_shop::DBTE_ADD_ITEM
+  - web_shop::DBTE_ADD_UNIT
+  - web_shop::DBTE_CANCEL_ORDER
+  - web_shop::DBTE_PAY_ORDER
+  - web_shop::DBTE_PICK_ORDER
+  - web_shop::DBTE_PLACE_ORDER
+  - web_shop::DBTE_RECORD_CUSTOMER
+  - web_shop::DBTE_SHIP_ORDER
+  - web_shop::DBTE_VIEW_UNIT
+  - web_shop::DBTI_ADD_ITEM
+  - web_shop::DBTI_ADD_UNIT
+  - web_shop::DBTI_CANCEL_ORDER
+  - web_shop::DBTI_PAY_ORDER
+  - web_shop::DBTI_PICK_ORDER
+  - web_shop::DBTI_PLACE_ORDER
+  - web_shop::DBTI_RECORD_CUSTOMER
+  - web_shop::DBTI_SHIP_ORDER
+  - web_shop::DBTI_VIEW_UNIT
+  - web_shop::DBWF_ADD_ITEM
+  - web_shop::DBWF_ADD_UNIT
+  - web_shop::DBWF_CANCEL_ORDER
+  - web_shop::DBWF_PAY_ORDER
+  - web_shop::DBWF_PICK_ORDER
+  - web_shop::DBWF_PLACE_ORDER
+  - web_shop::DBWF_RECORD_CUSTOMER
+  - web_shop::DBWF_SHIP_ORDER
+  - web_shop::DBWF_VIEW_UNIT
+  - web_shop::DESB_ADD_ITEM
+  - web_shop::DESB_ADD_UNIT
+  - web_shop::DESB_CANCEL_ORDER
+  - web_shop::DESB_PAY_ORDER
+  - web_shop::DESB_PICK_ORDER
+  - web_shop::DESB_PLACE_ORDER
+  - web_shop::DESB_RECORD_CUSTOMER
+  - web_shop::DESB_SHIP_ORDER
+  - web_shop::DESB_VIEW_UNIT

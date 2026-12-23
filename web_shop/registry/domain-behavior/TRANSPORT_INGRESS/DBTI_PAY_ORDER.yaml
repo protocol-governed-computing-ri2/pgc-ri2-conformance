@@ -12,9 +12,9 @@ declaration:
     - command:
         operation_identity: shop.pay_order
         normalization:
-          - {input: unit, from: "the unit's id"}
+          - {input: order, from: "the order's id"}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-6, digest: 67e726b3b1d118d111a3878edf7cd6b348f02cf68f760a4aa5887a5b726cb200}
-      - {question: O-1, digest: 4497e09c7e879dc413c7a236e08a3daf3cd9431b9e9ab5506003b5be554d99e4}
+      - {question: B-6, digest: 084b72b97f7fb43d57d10eccab5498e34f80b1ac8ec23fa4e525021e5ff94a3d}
+      - {question: O-1, digest: 53b5de5b29a16cf3ad3640454e58c800bf24bac00a42582e484930ea3c456545}

@@ -10,12 +10,12 @@ envelope:
 declaration:
   domain: web_shop
   change: new
-  subjects: "A small online shop on one machine, made to test how a process waits. The shopkeeper lists items and puts units of them on the shelf. A shopper orders one unit and pays for it, the warehouse picks it, and the shop ships it as soon as it is picked. An order left unpaid for an hour cancels itself, and its unit goes back on the shelf. Each unit sells once, so its stage is its order's stage. Every customer holds a wallet: the shopkeeper records each customer by a wallet address, and the shop refuses an order from anyone it has not recorded."
+  subjects: "A small online shop on one machine, made to test how a process waits. The shopkeeper lists items and puts units of them on the shelf. A shopper orders one unit and pays for it, the warehouse picks it, and the shop ships it as soon as it is picked. An order left unpaid for an hour cancels itself, and its unit may be ordered again. Each unit sells once. Only a person who holds a wallet shops: web_contacts vouches for them when they sign in, under its own reference, and the shop never learns who they are. A person joins the shop once, and then pays for, cancels and sees only their own orders."
   authority_claim:
     authority: claimed
     basis: "The shop takes customers' orders, so its owner decides every change to its rules."
   depends_on: []
-  federations: []
+  federations: [web]
   kinds_proposed: []
   request_log:
     reviewed_by: support_staff
@@ -24,9 +24,9 @@ declaration:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: P-1, digest: 2938997ac73b3644b266134e81db67ebccf429aef0d521c82add850b367e046b}
-      - {question: P-2, digest: ab17bb3a94050ed9d9c393265e5d2bafc6c989dd807a42404e9ff7382627b902}
+      - {question: P-2, digest: cf5bd0a3fc35bd0d6f76ebeaae5c74f11b89a17bb98453b1d849702846946581}
       - {question: B-1, digest: 2aaf761285a47a51102a5fa64f686964eef4c91a782478ceada7ec866d308e8c}
       - {question: B-2, digest: b63edc85b832190accd83c29ebbb8aed5fcfccbfc58377a41f24ae4116a5dc9d}
       - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
-      - {question: B-8, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
-      - {question: C-5, digest: 1af2e82fc363f1bdc80877a4381388fad8ba2b048742c14fc761a780f356385a}
+      - {question: B-8, digest: 8d315bee32a0b9dea9b118eb7a6a58e216bdfcd874a7beacc4d88c69ba2c334b}
+      - {question: C-5, digest: 09fe55413a3fcf708578e2fad30a6ab2a60ea6fab6aeeb46519c10f8b5567f28}

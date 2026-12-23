@@ -13,9 +13,13 @@ declaration:
     - grant: command
       command:
         actors: [shopper]
-        authorization: {when: "actor.name == 'shopper'", refuses_with: Not authorized., checked: before_the_entries}
-      reason: "a shopper orders, as the customer their wallet address names"
+        authorization:
+          when: "actor.name != '' && actor.name != 'shopkeeper' && actor.name != 'warehouse'"
+          refuses_with: Only a customer may do this. Join the shop first.
+          checked: before_the_entries
+          account: {object_type: web_shop::DPOT_CUSTOMER, field: contact_reference, if_none: refuse}
+      reason: "only a customer orders, and the order is theirs alone"
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 7b08a8196f0ac6e3965c7872b9d2ec398ffc05adc45afd78d212ac82f8f774c1}
+      - {question: B-5, digest: 8769dccae1ec9c2a4fe398df4ced26ffb7265ff160488d988ad4cb19fb005ef0}

@@ -12,28 +12,28 @@ declaration:
   intent:
     operation: ship_order
     inputs:
-      unit: {holds: reference, of: web_shop::DPOT_UNIT, required: true}
-    key: unit
+      order: {holds: reference, of: web_shop::DPOT_ORDER, required: true}
+    key: order
     affects:
-      - {target: web_shop::DPOT_UNIT, change: shipped, from: picked, to: shipped}
+      - {target: web_shop::DPOT_ORDER, change: shipped, from: picked, to: shipped}
   ingress: web_shop::DBTI_SHIP_ORDER
   egress: web_shop::DBTE_SHIP_ORDER
-  outcomes: [order_shipped, refused_unit_not_stocked, refused_not_picked, refused]
+  outcomes: [order_shipped, refused_order_unknown, refused_not_picked, refused]
   steps:
-    - step: update_unit
+    - step: update_order
       inputs: []
       on:
         - {outcome: updated, next: {end: order_shipped}}
-        - {outcome: not_found, next: {end: refused_unit_not_stocked}}
+        - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_picked}}
         - {outcome: duplicate, next: {end: refused}}
         - {outcome: conflict, next: {end: refused}}
         - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_UPDATE_RECORD
-      record_type: web_shop::DPOT_UNIT
+      record_type: web_shop::DPOT_ORDER
   announces: [web_shop::DBEV_ORDER_SHIPPED]
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-1, digest: 818d79dce3441ef780c56a37d3cecb9b4783a50dad2309d5438390c3d5ee9dc5}
+      - {question: O-1, digest: d15cfa236811127ab5a3ccc6d99e724aa3e62e8db65f8bf56dfa150753758a1b}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}

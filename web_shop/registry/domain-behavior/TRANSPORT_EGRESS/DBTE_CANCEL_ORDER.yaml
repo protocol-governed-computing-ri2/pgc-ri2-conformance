@@ -11,12 +11,12 @@ declaration:
   operation_identity: shop.cancel_order
   result_classes:
     - {outcome: order_cancelled, result_class: accepted, says: The order is cancelled.}
-    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
+    - {outcome: refused_order_unknown, result_class: refused, says: You have no such order.}
     - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
     - {outcome: refused, result_class: refused}
   normalization: []
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-6, digest: 946fe6c561f1958799f553f09688dd772ce3a16a40f1f975541a4947b095e456}
-      - {question: O-1, digest: 0e0d3ad3305c75a92e8a955f5640b2dd7e38347300707ebb128c5c3f321820b6}
+      - {question: B-6, digest: 4a08f27fd3bc22973c04982c7a526fdd7220585dbfdebe3f344ec5403d9ae1ec}
+      - {question: O-1, digest: 5e46e6dbcd7076b4e9b06ef4684d90341796823c40e55dd45922c6038399ba1f}

@@ -13,13 +13,13 @@ declaration:
     - grant: command
       command:
         actors: [shopper]
-        authorization: {when: "actor.name == 'shopper'", refuses_with: Not authorized., checked: before_the_entries}
-      reason: a shopper may cancel an order not yet paid
-    - grant: deadline_unit_ordered
-      deadline: {record: web_shop::DPOT_UNIT, state: ordered}
-      reason: a unit no shopper pays for goes back on the shelf for the next customer
+        authorization:
+          when: "actor.name != '' && actor.name != 'shopkeeper' && actor.name != 'warehouse'"
+          refuses_with: Only a customer may do this. Join the shop first.
+          checked: before_the_entries
+          account: {object_type: web_shop::DPOT_CUSTOMER, field: contact_reference, if_none: refuse}
+      reason: a customer may cancel their own order until they pay
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 7e11098745da65e0f60bcf77948102c20dc725afe9ade51edfa35bbc991480ec}
-      - {question: O-7, digest: 88119c0ec0a29409b4f20ff465c20c50920abe4c7a3184924c42837409848626}
+      - {question: B-5, digest: 6bf8604d154b70c19c38d2bfc5150ca6f2a24d887cb3461f582e1c3f7d8c0fab}

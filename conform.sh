@@ -286,8 +286,19 @@ check "every web_shop name survives a new note, heading, message and refusal" "c
   python3 -I "$T/tests/contract_cases.py" "$SD" place_order rule.not_on_shelf
 check "web_shop's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRS" "$W" "$TMP/carry_shop"
+CR1S=$SD/dossier/change_requests/cr_1/CR_1_PARENT_WEB_SHOP.md
+check "web_shop's CR_1, the shop's link to web_contacts, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR1S" "$W" "$TMP/carry_shop1"
+cr_copy "$TMP/shop_release0" web_shop 0
+SC0=$TMP/shop_release0/web_shop
+check "web_shop's CR_0 projects in a copy of the dossier that holds it alone" "change request 0" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$SC0/dossier/change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md" "$W/pgc-ri2-transformation"
 check "web_shop's release 0 builds from CR_0: only a recorded customer, who holds a wallet, may order, and its run cases pass" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases"
+  python3 -I "$T/build.py" domain "$SC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases"
+SR0=$TMP/shop_releases/$(ls "$TMP/shop_releases" | head -1)
+check "web_shop's release 1 builds on release 0 from CR_1: a wallet holder joins and owns their orders, the same as a build from scratch" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases1" \
+  --change "$SD/dossier/CR_1_DIFF_WEB_SHOP.md" --predecessor "$SR0"
 
 section "web_fun"
 FD=$C/web_fun
