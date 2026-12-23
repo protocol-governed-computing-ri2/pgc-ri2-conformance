@@ -33,21 +33,16 @@ declaration:
       evidence: observational
       title: ship order on order paid
       reason: a picked order that is paid for needs nothing more to ship
-      authorizes: {operation: ship_order, on_event: order_paid}
     - requirement: WS-102
       checked: execution
       evidence: observational
       title: ship order on order picked
       reason: a picked order that is paid for needs nothing more to ship
-      authorizes: {operation: ship_order, on_event: order_picked}
     - requirement: WS-201
       checked: execution
       evidence: observational
       title: expire order on order ordered too long
       reason: a unit no shopper pays for goes back on the shelf for the next customer
-      authorizes:
-        operation: expire_order
-        on_deadline: {record: order, state: ordered}
   conditions:
     - condition: add_item_rule_1
       over: request

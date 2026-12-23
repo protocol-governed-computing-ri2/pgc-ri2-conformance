@@ -1,0 +1,2509 @@
+actor.mailbox_owner:
+  kind: actor
+  title: The mailbox owner
+  from:
+    - actor.mailbox_owner
+    - list_inbox/rule.permission
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: mailbox owner
+    sample_name: mailbox owner
+    identified_by: the name a person declares in the page's name field, taken on trust. The service runs on this machine only
+binding.list_inbox:
+  kind: binding
+  title: Where each capability runs
+  from:
+    - list_inbox/step.ask
+    - policy.keeps_nothing
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    - capability: list inbox
+      place: mailbox
+binding.open_message:
+  kind: binding
+  title: Where opening a message runs
+  from:
+    - open_message/step.ask
+    - policy.keeps_nothing
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    - capability: open message
+      place: mailbox
+binding.mark_message:
+  kind: binding
+  title: Where marking a message runs
+  from:
+    - mark_message/step.ask
+    - policy.keeps_nothing
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    - capability: mark message
+      place: mailbox
+binding.send_message:
+  kind: binding
+  title: Where sending a message runs
+  from:
+    - send_message/step.send
+    - policy.keeps_nothing
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    - capability: send message
+      place: mailbox
+profile.domain:
+  kind: domain
+  title: What is the domain, and is it new?
+  from:
+    - scope.owner
+  feeds:
+    - P-1
+  label: decision
+  since: CR_0
+  value:
+    change: new
+    name: web_mail_client
+profile.problem:
+  kind: problem
+  title: What does the domain do, and what does it leave out?
+  from:
+    - scope.later
+    - purpose.summary
+    - purpose.reach_mailbox
+    - purpose.govern_every_request
+    - purpose.same_as_before
+    - send_notice/input.start
+    - send_notice/reference
+    - scope.open
+  feeds:
+    - P-2
+  label: decision
+  since: CR_0
+  value:
+    statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, or a wallet notice once their wallets open, at the address web_contacts gives at send time, and keeps that address nowhere.
+    leaves_out:
+      - Several people or several mailboxes.
+      - Folders other than the inbox, and moving or deleting messages.
+      - Marks other than read and flagged, and marking several messages at once.
+      - Copies and blind copies, attachments, HTML display, replies, forwards and drafts.
+      - Search, sorting and threads.
+      - Sending a notice again.
+profile.owner:
+  kind: owner
+  title: Who decides this domain?
+  from:
+    - scope.owner
+  feeds:
+    - B-1
+  label: decision
+  since: CR_0
+  value:
+    owner: the web_mail_client owner
+profile.authority:
+  kind: authority_claim
+  title: Is the domain an authority, or a concern of one?
+  from:
+    - scope.authority
+  feeds:
+    - B-2
+  label: decision
+  since: CR_0
+  value:
+    authority:
+      basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
+profile.depends_on:
+  kind: depends_on
+  title: Which other domains does it read?
+  from:
+    - scope.authority
+  feeds:
+    - B-3
+  label: decision
+  since: CR_0
+  value: []
+profile.platform_support:
+  kind: platform_support
+  title: What do support staff need from the platform?
+  from:
+    - policy.secrets_file
+    - privacy.debug_log
+  feeds:
+    - P-4
+  label: decision
+  since: CR_0
+  value:
+    - need: the platform's debug log: a line with a timestamp when each run starts, naming the public operation, and one when it ends, with its outcome and result class. The log holds no inputs, results or caller names
+      for: troubleshooting
+      kept: as long as the platform's debug log keeps it
+    - need: the mailbox's secrets file, which the first-start page writes once: the person's name, Gmail address and app password. Only the platform reads it, and no snapshot, ledger, request or record holds it
+      for: reaching the mailbox
+      kept: until the person deletes it
+profile.workflows:
+  kind: workflows
+  title: Which workflows does the business intend?
+  from:
+    - purpose.summary
+    - event.notice_sent
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    - change: CR_0
+      workflow: list the inbox
+      plan: lists the inbox, 50 messages to a page
+    - change: CR_0
+      workflow: open a message
+      plan: shows one message, and changes no mark
+    - change: CR_0
+      workflow: mark a message
+      plan: marks it read, unread, flagged or unflagged
+    - change: CR_0
+      workflow: send a message
+      plan: sends plain text to one or more addresses
+    - change: CR_0
+      workflow: send a notice
+      plan: sends web_contacts' notice to the address web_contacts gives at send time
+event.inbox_listed:
+  kind: event
+  title: The inbox was listed
+  from:
+    - event.inbox_listed
+    - purpose.same_as_before
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: list inbox
+    event: inbox listed
+    meaning: The person read one page of their inbox at the mail server, and nothing changed.
+    carries: []
+    heard_by: []
+event.message_opened:
+  kind: event
+  title: A message was opened
+  from:
+    - event.message_opened
+    - purpose.same_as_before
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: open message
+    event: message opened
+    meaning: The person opened one message at the mail server.
+    carries: []
+    heard_by: []
+event.message_marked:
+  kind: event
+  title: A message was marked
+  from:
+    - event.message_marked
+    - purpose.same_as_before
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: mark message
+    event: message marked
+    meaning: The person changed the read or flagged mark of one message at the mail server.
+    carries: []
+    heard_by: []
+event.message_sent:
+  kind: event
+  title: A message was sent
+  from:
+    - event.message_sent
+    - purpose.same_as_before
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: send message
+    event: message sent
+    meaning: The person sent a message from their mailbox, through the mail server.
+    carries: []
+    heard_by: []
+outside_service.list_inbox:
+  kind: outside
+  title: The mail server
+  from:
+    - list_inbox/step.ask
+    - list_inbox/rule.valid_page
+    - list_inbox/end.no_such_page
+    - list_inbox/end.listed
+    - list_inbox/end.password_refused
+    - list_inbox/end.no_answer
+    - policy.keeps_nothing
+    - scope.mail_server
+  feeds:
+    - C-6
+  label: decision
+  since: CR_0
+  value:
+    - operation: list inbox
+      reaches: a mail server
+      asks: list
+      answers:
+        answered: inbox listed
+        not_found: no such page
+        credentials_rejected: the mailbox refused the password
+        unreachable: the mail server did not answer
+        timed_out: the mail server did not answer
+      gives:
+        messages:
+          type: list of message summaries
+          means: the page's messages, newest first: each message's id, sender, subject, date, and whether it is read, flagged and carries an attachment
+        more:
+          type: yes or no
+          means: whether older messages exist
+outside_service.open_message:
+  kind: outside
+  title: The mail server opens a message
+  from:
+    - open_message/step.ask
+    - open_message/rule.valid_message_id
+    - open_message/end.no_such_message
+    - open_message/end.opened
+    - open_message/end.password_refused
+    - open_message/end.no_answer
+    - scope.mail_server
+  feeds:
+    - C-6
+  label: decision
+  since: CR_0
+  value:
+    - operation: open message
+      reaches: a mail server
+      asks: open
+      answers:
+        answered: message opened
+        not_found: no such message
+        credentials_rejected: the mailbox refused the password
+        unreachable: the mail server did not answer
+        timed_out: the mail server did not answer
+      gives:
+        message:
+          type: text
+          means: the message's id
+        from:
+          type: text
+          means: the sender
+        to:
+          type: text
+          means: the recipients
+        subject:
+          type: text
+          means: the subject
+        date:
+          type: text
+          means: the date the message carries
+        text:
+          type: text
+          means: the plain text, empty when the message has none
+        has text:
+          type: yes or no
+          means: whether the message has a plain-text part
+        seen:
+          type: yes or no
+          means: whether the message is read
+        flagged:
+          type: yes or no
+          means: whether the message is flagged
+        attachment:
+          type: yes or no
+          means: whether the message carries an attachment
+outside_service.mark_message:
+  kind: outside
+  title: The mail server sets a mark
+  from:
+    - mark_message/step.ask
+    - mark_message/end.marked
+    - mark_message/end.no_change
+    - mark_message/end.not_marked
+    - mark_message/end.outcome_unknown
+    - scope.mail_server
+  feeds:
+    - C-6
+  label: decision
+  since: CR_0
+  value:
+    - operation: mark message
+      reaches: a mail server
+      asks: mark
+      answers:
+        mutated: message marked
+        unchanged: no change
+        not_mutated: not marked
+        unknown: outcome unknown
+      gives: {}
+outside_service.send_message:
+  kind: outside
+  title: The mail server sends a message
+  from:
+    - send_message/step.send
+    - send_message/end.sent
+    - send_message/end.not_sent
+    - send_message/end.outcome_unknown
+    - scope.mail_server
+  feeds:
+    - C-6
+  label: decision
+  since: CR_0
+  value:
+    - operation: send message
+      reaches: a mail server
+      asks: send
+      answers:
+        mutated: message sent
+        not_mutated: not sent
+        unknown: outcome unknown
+      gives: {}
+list_inbox/case.newest_first:
+  kind: case
+  title: The inbox, newest first
+  from:
+    - list_inbox/case.newest_first
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      page: ""
+    then: inbox listed
+    keeps: every mark unchanged, and a trail entry with S2 and the event inbox listed
+    because: listing reads the inbox, newest first, and changes no mark
+list_inbox/case.empty_inbox:
+  kind: case
+  title: An empty inbox
+  from:
+    - list_inbox/case.empty_inbox
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      page: ""
+    then: inbox listed
+    keeps: every mark unchanged, and a trail entry with S2 and the event inbox listed
+    because: an empty inbox is a valid answer
+list_inbox/case.page_past_end:
+  kind: case
+  title: A page past the end
+  from:
+    - list_inbox/case.page_past_end
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      page: "2"
+    then: no such page
+    shows:
+      message: No such page.
+    keeps: only a trail entry with S1
+    because: two messages fill one page of 50
+list_inbox/case.page_not_number:
+  kind: case
+  title: A page that is not a number
+  from:
+    - list_inbox/case.page_not_number
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      page: two
+    then: refused
+    shows:
+      message: No such page.
+    keeps: only a trail entry with S1
+    because: a page is a whole number from 1, checked before the service reaches the mail server
+list_inbox/case.page_zero:
+  kind: case
+  title: Page 0
+  from:
+    - list_inbox/case.page_zero
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      page: "0"
+    then: refused
+    shows:
+      message: No such page.
+    keeps: only a trail entry with S1
+    because: pages count from 1
+list_inbox/case.page_with_spaces:
+  kind: case
+  title: Spaces around the page
+  from:
+    - list_inbox/case.page_with_spaces
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      page: " 1 "
+    then: inbox listed
+    keeps: every mark unchanged, and a trail entry with S2 and the event inbox listed
+    because: spaces at either end are removed, so the page is 1
+list_inbox/case.password_refused:
+  kind: case
+  title: The mail server refuses the password
+  from:
+    - list_inbox/case.password_refused
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: mailbox owner
+    given:
+      inbox: []
+      server: rejects
+    request:
+      page: ""
+    then: the mailbox refused the password
+    shows:
+      message: The mailbox refused the password.
+    keeps: only a trail entry with S3
+    because: the mail server decides who reaches the mailbox
+list_inbox/case.no_answer:
+  kind: case
+  title: The mail server does not answer
+  from:
+    - list_inbox/case.no_answer
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: mailbox owner
+    given:
+      inbox: []
+      server: closed
+    request:
+      page: ""
+    then: the mail server did not answer
+    shows:
+      message: The mail server did not answer.
+    keeps: only a trail entry with S4
+    because: the service never shows a stored copy as the mailbox
+list_inbox/case.stranger:
+  kind: case
+  title: Another name is not authorized
+  from:
+    - list_inbox/case.stranger
+    - testing.stand_in
+    - list_inbox/testing.defaults
+    - list_inbox/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: list inbox
+    caller: stranger
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      page: ""
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry with S0
+    because: only the exact name mailbox owner may list the inbox, and the name is checked first
+open_message/case.stays_unread:
+  kind: case
+  title: Opening a message keeps it unread
+  from:
+    - open_message/case.stays_unread
+    - testing.stand_in
+    - open_message/testing.defaults
+    - open_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "2"
+    then: message opened
+    keeps: every mark unchanged, and a trail entry with S2 and the event message opened
+    because: opening a message reads it and changes no mark
+open_message/case.missing_message:
+  kind: case
+  title: A message the inbox lacks
+  from:
+    - open_message/case.missing_message
+    - testing.stand_in
+    - open_message/testing.defaults
+    - open_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "7"
+    then: no such message
+    shows:
+      message: No such message.
+    keeps: only a trail entry with S1
+    because: the inbox holds no message 7
+open_message/case.id_not_number:
+  kind: case
+  title: A message id that is not a number
+  from:
+    - open_message/case.id_not_number
+    - testing.stand_in
+    - open_message/testing.defaults
+    - open_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: two
+    then: refused
+    shows:
+      message: No such message.
+    keeps: only a trail entry with S1
+    because: a message id is a whole number from 1, checked before the service reaches the mail server
+open_message/case.id_leading_zero:
+  kind: case
+  title: A message id that begins with 0
+  from:
+    - open_message/case.id_leading_zero
+    - testing.stand_in
+    - open_message/testing.defaults
+    - open_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: 01
+    then: refused
+    shows:
+      message: No such message.
+    keeps: only a trail entry with S1
+    because: a message id does not begin with 0
+open_message/case.password_refused:
+  kind: case
+  title: The mail server refuses the password
+  from:
+    - open_message/case.password_refused
+    - testing.stand_in
+    - open_message/testing.defaults
+    - open_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open message
+    caller: mailbox owner
+    given:
+      inbox: []
+      server: rejects
+    request:
+      message: "1"
+    then: the mailbox refused the password
+    shows:
+      message: The mailbox refused the password.
+    keeps: only a trail entry with S3
+    because: the mail server decides who reaches the mailbox
+open_message/case.no_answer:
+  kind: case
+  title: The mail server does not answer
+  from:
+    - open_message/case.no_answer
+    - testing.stand_in
+    - open_message/testing.defaults
+    - open_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open message
+    caller: mailbox owner
+    given:
+      inbox: []
+      server: closed
+    request:
+      message: "1"
+    then: the mail server did not answer
+    shows:
+      message: The mail server did not answer.
+    keeps: only a trail entry with S4
+    because: the service never shows a stored copy as the mailbox
+open_message/case.stranger:
+  kind: case
+  title: Another name may not open a message
+  from:
+    - open_message/case.stranger
+    - testing.stand_in
+    - open_message/testing.defaults
+    - open_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open message
+    caller: stranger
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "1"
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry with S0
+    because: only the exact name mailbox owner may open a message, and the name is checked first
+mark_message/case.marks_read:
+  kind: case
+  title: An unread message is marked read
+  from:
+    - mark_message/case.marks_read
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "2"
+      mark: read
+    then: message marked
+    keeps: Bob's message read, and a trail entry with S3 and the event message marked
+    because: the mail server set the mark
+mark_message/case.already_marked:
+  kind: case
+  title: A mark the message already has
+  from:
+    - mark_message/case.already_marked
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "1"
+      mark: read
+    then: no change
+    shows:
+      message: No change: the message already has that mark.
+    keeps: every mark unchanged, and a trail entry with S4
+    because: Ann's message is already read
+mark_message/case.flag_stays_unread:
+  kind: case
+  title: A message is flagged and stays unread
+  from:
+    - mark_message/case.flag_stays_unread
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "2"
+      mark: flagged
+    then: message marked
+    keeps: Bob's message flagged and unread, and a trail entry with S3 and the event message marked
+    because: a mark changes only that one mark
+mark_message/case.marks_unread:
+  kind: case
+  title: A read message is marked unread
+  from:
+    - mark_message/case.marks_unread
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "1"
+      mark: unread
+    then: message marked
+    keeps: Ann's message unread, and a trail entry with S3 and the event message marked
+    because: the mail server set the mark
+mark_message/case.missing_message:
+  kind: case
+  title: A message the inbox lacks
+  from:
+    - mark_message/case.missing_message
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "7"
+      mark: read
+    then: not marked
+    shows:
+      message: The mark was not set.
+    keeps: every mark unchanged, and a trail entry with S5
+    because: the inbox holds no message 7
+mark_message/case.id_not_number:
+  kind: case
+  title: A message id that is not a number
+  from:
+    - mark_message/case.id_not_number
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: two
+      mark: read
+    then: refused
+    shows:
+      message: No such message.
+    keeps: only a trail entry with S1
+    because: a message id is a whole number from 1, checked before the service reaches the mail server
+mark_message/case.unknown_mark:
+  kind: case
+  title: A mark that is not one of the four
+  from:
+    - mark_message/case.unknown_mark
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "1"
+      mark: starred
+    then: refused
+    shows:
+      message: Choose read, unread, flagged or unflagged.
+    keeps: only a trail entry with S2
+    because: a mark is one of the four the mailbox keeps
+mark_message/case.password_refused:
+  kind: case
+  title: The mail server refuses the password
+  from:
+    - mark_message/case.password_refused
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox: []
+      server: rejects
+    request:
+      message: "1"
+      mark: read
+    then: not marked
+    shows:
+      message: The mark was not set.
+    keeps: only a trail entry with S5
+    because: the mail server decides who reaches the mailbox
+mark_message/case.no_answer:
+  kind: case
+  title: The mail server does not answer
+  from:
+    - mark_message/case.no_answer
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: mailbox owner
+    given:
+      inbox: []
+      server: closed
+    request:
+      message: "1"
+      mark: read
+    then: not marked
+    shows:
+      message: The mark was not set.
+    keeps: only a trail entry with S5
+    because: no mark is set when the mail server cannot be reached
+mark_message/case.stranger:
+  kind: case
+  title: Another name may not mark a message
+  from:
+    - mark_message/case.stranger
+    - testing.stand_in
+    - mark_message/testing.defaults
+    - mark_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark message
+    caller: stranger
+    given:
+      inbox:
+        - from: Ann <ann@example.org>
+          to: owner@example.org
+          subject: Lunch on Friday
+          date: Mon, 2 Mar 2026 10:00:00 +0000
+          text: Shall we meet at noon?
+          seen: true
+        - from: Bob <bob@example.org>
+          to: owner@example.org
+          subject: The report
+          date: Tue, 3 Mar 2026 09:30:00 +0000
+          text: Attached.
+          attachment: true
+    request:
+      message: "1"
+      mark: read
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry with S0
+    because: only the exact name mailbox owner may mark a message, and the name is checked first
+send_message/case.sends:
+  kind: case
+  title: A message is sent
+  from:
+    - send_message/case.sends
+    - testing.stand_in
+    - send_message/testing.defaults
+    - send_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send message
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      to: friend@example.org
+      subject: Hello
+      text: See you soon.
+    then: message sent
+    keeps: one message in the sent folder, and a trail entry with S2 and the event message sent
+    because: the mail server took the message
+send_message/case.two_addresses:
+  kind: case
+  title: A message to two addresses
+  from:
+    - send_message/case.two_addresses
+    - testing.stand_in
+    - send_message/testing.defaults
+    - send_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send message
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      to: friend@example.org, other@example.org
+      subject: Hello
+      text: See you soon.
+    then: message sent
+    keeps: one message in the sent folder, to both addresses
+    because: commas separate the addresses
+send_message/case.no_subject_no_text:
+  kind: case
+  title: A message with no subject and no text
+  from:
+    - send_message/case.no_subject_no_text
+    - testing.stand_in
+    - send_message/testing.defaults
+    - send_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send message
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      to: friend@example.org
+      subject: ""
+      text: ""
+    then: message sent
+    keeps: one message in the sent folder
+    because: the subject and the text may be left out
+send_message/case.not_an_address:
+  kind: case
+  title: An address that is no email address
+  from:
+    - send_message/case.not_an_address
+    - testing.stand_in
+    - send_message/testing.defaults
+    - send_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send message
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      to: nobody
+      subject: Hello
+      text: ""
+    then: refused
+    shows:
+      message: Enter at least one email address.
+    keeps: nothing in the sent folder, and only a trail entry with S1
+    because: a message needs somewhere to go
+send_message/case.no_address:
+  kind: case
+  title: No address at all
+  from:
+    - send_message/case.no_address
+    - testing.stand_in
+    - send_message/testing.defaults
+    - send_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send message
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      to: ""
+      subject: Hello
+      text: ""
+    then: refused
+    shows:
+      message: Enter at least one email address.
+    keeps: nothing in the sent folder, and only a trail entry with S1
+    because: a message needs somewhere to go
+send_message/case.password_refused:
+  kind: case
+  title: The mail server refuses the password
+  from:
+    - send_message/case.password_refused
+    - testing.stand_in
+    - send_message/testing.defaults
+    - send_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send message
+    caller: mailbox owner
+    given:
+      inbox: []
+      server: rejects
+    request:
+      to: friend@example.org
+      subject: Hello
+      text: ""
+    then: not sent
+    shows:
+      message: The message was not sent.
+    keeps: nothing in the sent folder, and only a trail entry with S3
+    because: the mail server decides who sends from the mailbox
+send_message/case.no_answer:
+  kind: case
+  title: The mail server does not answer
+  from:
+    - send_message/case.no_answer
+    - testing.stand_in
+    - send_message/testing.defaults
+    - send_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send message
+    caller: mailbox owner
+    given:
+      inbox: []
+      server: closed
+    request:
+      to: friend@example.org
+      subject: Hello
+      text: ""
+    then: not sent
+    shows:
+      message: The message was not sent.
+    keeps: nothing in the sent folder, and only a trail entry with S3
+    because: the mail server could not be reached before the message left
+send_message/case.stranger:
+  kind: case
+  title: Another name may not send
+  from:
+    - send_message/case.stranger
+    - testing.stand_in
+    - send_message/testing.defaults
+    - send_message/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send message
+    caller: stranger
+    given:
+      inbox: []
+    request:
+      to: friend@example.org
+      subject: Hello
+      text: ""
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: nothing in the sent folder, and only a trail entry with S0
+    because: only the exact name mailbox owner may send, and the name is checked first
+request.activity_trail:
+  kind: request_record
+  title: The activity trail
+  from:
+    - privacy.activity_trail
+    - privacy.no_content
+    - send_message/case.sends
+    - send_message/case.stranger
+    - privacy.execution_records
+  feeds:
+    - C-5
+  label: decision
+  since: CR_0
+  value:
+    - record: the activity trail
+      holds: every request to list the inbox, or to open, mark or send a message, admitted or refused. Each entry holds its position and time, the intent, the status shown, and the event announced.
+      leaves_out: the page, the message id, the mark, the addresses, the messages, their senders, recipients, subjects and text, and the name
+      reviewed_by: support staff
+      removed_by: nobody; the trail keeps every entry
+      atomic_with: []
+      platform_records: the requests that the platform refuses before web_mail_client runs. The platform keeps them under its own evidence rules.
+list_inbox/rule.valid_page:
+  kind: rule
+  title: The page is left out, or a whole number from 1
+  from:
+    - list_inbox/page
+    - list_inbox/rule.valid_page
+    - list_inbox/input.prepare
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: list inbox
+    holds: page.matches('^ *$') || page.matches('^ *[1-9][0-9]* *$')
+    refuses_with: No such page.
+open_message/rule.valid_message_id:
+  kind: rule
+  title: The message id is a whole number from 1
+  from:
+    - open_message/message
+    - open_message/rule.valid_message_id
+  feeds:
+    - O-2
+  label: accepted default
+  since: CR_0
+  value:
+    applies_to: open message
+    holds: message.matches('^[1-9][0-9]*$')
+    refuses_with: No such message.
+mark_message/rule.valid_message_id:
+  kind: rule
+  title: The message id to mark is a whole number from 1
+  from:
+    - mark_message/message
+    - mark_message/rule.valid_message_id
+  feeds:
+    - O-2
+  label: accepted default
+  since: CR_0
+  value:
+    applies_to: mark message
+    holds: message.matches('^[1-9][0-9]*$')
+    refuses_with: No such message.
+mark_message/rule.valid_mark:
+  kind: rule
+  title: The mark is one of the four the mailbox keeps
+  from:
+    - mark_message/mark
+    - mark_message/rule.valid_mark
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: mark message
+    holds: mark == 'read' || mark == 'unread' || mark == 'flagged' || mark == 'unflagged'
+    refuses_with: Choose read, unread, flagged or unflagged.
+send_message/rule.has_address:
+  kind: rule
+  title: The message goes to at least one email address
+  from:
+    - send_message/to
+    - send_message/rule.has_address
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: send message
+    holds: to.matches('^ *[^@ ,]+@[^@ ,]+')
+    refuses_with: Enter at least one email address.
+term.mailbox:
+  kind: term
+  title: Mailbox
+  from:
+    - term.mailbox
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: mailbox
+    means: the one Gmail account the person already has. It stays at Gmail
+term.inbox:
+  kind: term
+  title: Inbox
+  from:
+    - term.inbox
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: inbox
+    means: the mailbox's inbox folder, the only folder the service reads
+term.page:
+  kind: term
+  title: Page
+  from:
+    - term.page
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: page
+    means: up to 50 messages of the inbox, newest first. Pages count from 1
+term.message:
+  kind: term
+  title: Message
+  from:
+    - term.message
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: message
+    means: one message of the inbox, named by its id
+term.message_id:
+  kind: term
+  title: Message id
+  from:
+    - term.message_id
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: message id
+    means: the number the inbox gives a message, which the list shows and later workflows use to open or mark it
+term.mark:
+  kind: term
+  title: Mark
+  from:
+    - term.mark
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: mark
+    means: whether a message is unread, flagged or carries an attachment, as Gmail keeps it
+term.mail_server:
+  kind: term
+  title: Mail server
+  from:
+    - term.mail_server
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: mail server
+    means: Gmail's server, which the service reaches through IMAP
+term.app_password:
+  kind: term
+  title: App password
+  from:
+    - term.app_password
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: app password
+    means: the password Gmail issues for one application, kept only in the secrets file
+term.secrets_file:
+  kind: term
+  title: Secrets file
+  from:
+    - term.secrets_file
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: secrets file
+    means: the file on the person's machine that holds their name, Gmail address and app password
+term.mailbox_owner:
+  kind: term
+  title: Mailbox owner
+  from:
+    - term.mailbox_owner
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: mailbox owner
+    means: the only actor who may list the inbox, and open, mark or send a message: a person who types exactly mailbox owner in the page's name field
+term.name:
+  kind: term
+  title: Name
+  from:
+    - term.name
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: name
+    means: the name a person declares in the page's name field
+term.debug_log:
+  kind: term
+  title: Debug log
+  from:
+    - term.debug_log
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: debug log
+    means: the platform's timestamped log of each run's start and end, for troubleshooting
+term.activity_trail:
+  kind: term
+  title: Activity trail
+  from:
+    - term.activity_trail
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: activity trail
+    means: the list of every request, admitted or refused, in order, with its time, status and event. It holds no page, content or name
+term.plain_text:
+  kind: term
+  title: Plain text
+  from:
+    - term.plain_text
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: plain text
+    means: the part of a message written without formatting, which the service shows. The service shows no HTML
+term.sent_folder:
+  kind: term
+  title: Sent folder
+  from:
+    - term.sent_folder
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: sent folder
+    means: the mailbox's folder where Gmail keeps each message the person sends
+term.to:
+  kind: term
+  title: To
+  from:
+    - term.to
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: to
+    means: the email addresses a message the person sends goes to, separated by commas
+term.subject:
+  kind: term
+  title: Subject
+  from:
+    - term.subject
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: subject
+    means: the line that names what a message is about
+term.text:
+  kind: term
+  title: Text
+  from:
+    - term.text
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: text
+    means: a message's plain text, the body the person writes or reads
+table.settings:
+  kind: values
+  title: Settings
+  from:
+    - setting.page_size
+    - setting.longest_wait
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    messages to a page: "50"
+    longest wait for the mail server: 30 seconds
+workflow.list_inbox:
+  kind: workflow
+  title: List the inbox
+  from:
+    - policy.secrets_file
+    - list_inbox/input.start
+    - policy.check_order
+    - list_inbox/page
+    - list_inbox/step.ask
+    - list_inbox/rule.permission
+    - list_inbox/rule.valid_page
+    - list_inbox/end.no_such_page
+    - list_inbox/end.listed
+    - list_inbox/end.password_refused
+    - list_inbox/end.no_answer
+    - event.inbox_listed
+    - workflow.list_inbox
+    - list_inbox/input.prepare
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: list inbox
+    does: read
+    thing: the inbox
+    inputs:
+      page:
+        type: text
+        required: false
+        when_empty: "1"
+        means: which page of the inbox to show
+    outcomes:
+      - inbox listed
+      - no such page
+      - the mailbox refused the password
+      - the mail server did not answer
+      - refused
+    routes: []
+    authorization:
+      actors:
+        - mailbox owner
+      when: actor.name == 'mailbox owner'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before the service reaches the mailbox
+      reason: only the mailbox owner reads the mailbox
+    public:
+      public_name: web_mail_client.list_inbox
+      result_classes:
+        inbox listed: accepted
+        no such page: refused
+        the mailbox refused the password: refused
+        the mail server did not answer: unavailable
+        refused: refused
+      says:
+        no such page: No such page.
+        the mailbox refused the password: The mailbox refused the password.
+        the mail server did not answer: The mail server did not answer.
+    interface:
+      through: a web page on this machine
+      enters:
+        name: required, declared and taken on trust
+        page: which page of the inbox to show, 1 when left empty
+      sees: the inbox, 50 messages to a page, newest first, each with its sender, subject, date and its unread, flagged and attachment marks, and whether older messages exist
+      updates: nothing
+      messages:
+        - Not authorized.
+        - No such page.
+        - The mailbox refused the password.
+        - The mail server did not answer.
+    type: simple
+    trigger:
+      intent: list inbox
+    announces:
+      - event.inbox_listed
+    statuses:
+      S0: the authorization
+      S1:
+        - list_inbox/rule.valid_page
+        - no such page
+      S2: inbox listed
+      S3: the mailbox refused the password
+      S4: the mail server did not answer
+    saved_together:
+      - the activity trail entry
+    sisters: []
+workflow.open_message:
+  kind: workflow
+  title: Open a message
+  from:
+    - open_message/input.start
+    - policy.check_order
+    - open_message/step.ask
+    - open_message/rule.permission
+    - open_message/rule.valid_message_id
+    - open_message/end.no_such_message
+    - open_message/end.opened
+    - open_message/end.password_refused
+    - open_message/end.no_answer
+    - event.message_opened
+    - workflow.open_message
+    - open_message/message
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: open message
+    does: read
+    thing: a message
+    keeps: every mark of the message unchanged
+    inputs:
+      message:
+        type: text
+        required: true
+        means: the message's id in the inbox
+    outcomes:
+      - message opened
+      - no such message
+      - the mailbox refused the password
+      - the mail server did not answer
+      - refused
+    routes: []
+    authorization:
+      actors:
+        - mailbox owner
+      when: actor.name == 'mailbox owner'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before the service reaches the mailbox
+      reason: only the mailbox owner reads the mailbox
+    public:
+      public_name: web_mail_client.open_message
+      result_classes:
+        message opened: accepted
+        no such message: refused
+        the mailbox refused the password: refused
+        the mail server did not answer: unavailable
+        refused: refused
+      says:
+        no such message: No such message.
+        the mailbox refused the password: The mailbox refused the password.
+        the mail server did not answer: The mail server did not answer.
+    interface:
+      through: a web page on this machine
+      enters:
+        name: required, declared and taken on trust
+        message: the id of the message to open, from the inbox list
+      sees: one message's sender, recipients, subject, date and plain text, and its read, flagged and attachment marks
+      updates: nothing
+      messages:
+        - Not authorized.
+        - No such message.
+        - The mailbox refused the password.
+        - The mail server did not answer.
+    type: simple
+    trigger:
+      intent: open message
+    announces:
+      - event.message_opened
+    statuses:
+      S0: the authorization
+      S1:
+        - open_message/rule.valid_message_id
+        - no such message
+      S2: message opened
+      S3: the mailbox refused the password
+      S4: the mail server did not answer
+    saved_together:
+      - the activity trail entry
+    sisters: []
+workflow.mark_message:
+  kind: workflow
+  title: Mark a message
+  from:
+    - mark_message/input.start
+    - mark_message/step.ask
+    - policy.check_order
+    - mark_message/rule.permission
+    - mark_message/rule.valid_message_id
+    - mark_message/rule.valid_mark
+    - mark_message/end.marked
+    - mark_message/end.no_change
+    - mark_message/end.not_marked
+    - mark_message/end.outcome_unknown
+    - event.message_marked
+    - workflow.mark_message
+    - mark_message/message
+    - mark_message/mark
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: mark message
+    does: change
+    thing: a message's read or flagged mark
+    may_change: one mark of one message
+    inputs:
+      message:
+        type: text
+        required: true
+        means: the message's id in the inbox
+      mark:
+        type: text
+        required: true
+        means: read, unread, flagged or unflagged
+    outcomes:
+      - message marked
+      - no change
+      - not marked
+      - outcome unknown
+      - refused
+    routes: []
+    authorization:
+      actors:
+        - mailbox owner
+      when: actor.name == 'mailbox owner'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before the service reaches the mailbox
+      reason: only the mailbox owner changes the mailbox
+    public:
+      public_name: web_mail_client.mark_message
+      result_classes:
+        message marked: accepted
+        no change: accepted
+        not marked: refused
+        outcome unknown: unavailable
+        refused: refused
+      says:
+        no change: No change: the message already has that mark.
+        not marked: The mark was not set.
+        outcome unknown: The mail server's answer does not say whether it took the request.
+    interface:
+      through: a web page on this machine
+      enters:
+        name: required, declared and taken on trust
+        message: the id of the message to mark, from the message page
+        mark: read, unread, flagged or unflagged
+      sees: whether the mark was set
+      updates: one read or flagged mark of one message, at Gmail
+      messages:
+        - Not authorized.
+        - No such message.
+        - Choose read, unread, flagged or unflagged.
+        - "No change: the message already has that mark."
+        - The mark was not set.
+        - The mail server's answer does not say whether it took the request.
+    type: simple
+    trigger:
+      intent: mark message
+    announces:
+      - event.message_marked
+    statuses:
+      S0: the authorization
+      S1:
+        - mark_message/rule.valid_message_id
+      S2:
+        - mark_message/rule.valid_mark
+      S3: message marked
+      S4: no change
+      S5: not marked
+      S6: outcome unknown
+    saved_together:
+      - the activity trail entry
+    sisters: []
+workflow.send_message:
+  kind: workflow
+  title: Send a message
+  from:
+    - send_message/input.start
+    - send_message/subject
+    - send_message/text
+    - send_message/step.send
+    - policy.check_order
+    - send_message/rule.permission
+    - send_message/rule.has_address
+    - send_message/end.sent
+    - send_message/end.not_sent
+    - send_message/end.outcome_unknown
+    - event.message_sent
+    - workflow.send_message
+    - send_message/to
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: send message
+    does: create
+    thing: a message, sent from the mailbox
+    creates: one sent message, which the mail server keeps in its sent folder
+    inputs:
+      to:
+        type: text
+        required: true
+        means: one or more email addresses, separated by commas
+      subject:
+        type: text
+        required: false
+        when_empty: ""
+        means: the subject
+      text:
+        type: text
+        required: false
+        when_empty: ""
+        means: the message's plain text
+    outcomes:
+      - message sent
+      - not sent
+      - outcome unknown
+      - refused
+    routes: []
+    authorization:
+      actors:
+        - mailbox owner
+      when: actor.name == 'mailbox owner'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before the service reaches the mailbox
+      reason: only the mailbox owner sends from the mailbox
+    public:
+      public_name: web_mail_client.send_message
+      result_classes:
+        message sent: accepted
+        not sent: refused
+        outcome unknown: unavailable
+        refused: refused
+      says:
+        not sent: The message was not sent.
+        outcome unknown: The mail server's answer does not say whether it took the request.
+    interface:
+      through: a web page on this machine
+      enters:
+        name: required, declared and taken on trust
+        to: one or more email addresses, separated by commas
+        subject: the subject, which may be left out
+        text: the message's plain text, which may be left out
+      sees: whether the message was sent
+      updates: one sent message, at Gmail
+      messages:
+        - Not authorized.
+        - Enter at least one email address.
+        - The message was not sent.
+        - The mail server's answer does not say whether it took the request.
+    type: simple
+    trigger:
+      intent: send message
+    announces:
+      - event.message_sent
+    statuses:
+      S0: the authorization
+      S1:
+        - send_message/rule.has_address
+      S2: message sent
+      S3: not sent
+      S4: outcome unknown
+    saved_together:
+      - the activity trail entry
+    sisters: []
+profile.federations:
+  kind: federations
+  title: Which federations may compose the domain?
+  from:
+    - scope.federation
+  feeds:
+    - B-8
+  label: decision
+  since: CR_0
+  value:
+    - federation: web
+      reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, and lets web_mail_client ask for the address at send time.
+actor.web_contacts:
+  kind: actor
+  title: web_contacts, the contacts service
+  from:
+    - actor.web_contacts
+    - policy.notice_service
+    - policy.asks_address
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: web_contacts
+    sample_name: web_contacts
+    identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+workflow.send_notice:
+  kind: workflow
+  title: Send a notice
+  from:
+    - send_notice/input.start
+    - send_notice/reference
+    - send_notice/step.ask_address
+    - send_notice/step.send
+    - send_notice/end.no_address
+    - send_notice/end.notice_sent
+    - send_notice/end.not_sent
+    - send_notice/end.uncertain
+    - send_notice/step.reply
+    - send_notice/rule.permission
+    - setting.notice_subject
+    - send_notice/subject
+    - setting.notice_text
+    - send_notice/text
+    - workflow.send_notice
+    - event.notice_sent
+    - scope.address_service
+    - purpose.summary
+    - policy.check_order
+    - policy.keeps_no_notice
+    - privacy.address
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    does: create
+    thing: a message, sent from the mailbox
+    creates: one sent notice, which the mail server keeps in its sent folder
+    inputs:
+      reference:
+        type: text
+        required: true
+        means: web_contacts' own reference for the person
+      subject:
+        type: text
+        required: false
+        when_empty: Thank you for registering
+        means: the notice's subject
+      text:
+        type: text
+        required: false
+        when_empty: Thank you for registering with web_contacts.
+        means: the notice's plain text
+    outcomes:
+      - notice sent
+      - notice not sent
+      - notice uncertain
+      - no address
+      - refused
+    asks:
+      from: web_contacts
+      service: address
+      takes:
+        reference: reference
+      gives:
+        current email:
+          type: text
+          as: to
+      ends:
+        address given: goes on
+        refused, notice not pending: no address
+        refused: no address
+        no reply: no address
+    routes: []
+    authorization:
+      actors:
+        - web_contacts
+      when: actor.name == 'web_contacts'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before the service reaches web_contacts or the mailbox
+      reason: only web_contacts asks for a notice, and only about a person it registered (actor.web_contacts)
+    public:
+      public_name: web_mail_client.send_notice
+      result_classes:
+        notice sent: accepted
+        notice not sent: refused
+        notice uncertain: unavailable
+        no address: unavailable
+        refused: refused
+      says:
+        notice not sent: The notice was not sent.
+        notice uncertain: The mail server's answer does not say whether it took the notice.
+        no address: web_contacts gave no address, so no notice went out.
+    interface:
+      through: a request from web_contacts
+      enters:
+        reference: web_contacts' own reference for the person
+      sees: the outcome, and nothing else
+      updates: one sent notice, at Gmail
+    type: simple
+    trigger:
+      intent: send notice
+    announces:
+      - event.notice_sent
+    saved_together:
+      - the activity trail entry
+    sisters: []
+outside_service.send_notice:
+  kind: outside
+  title: The mail server sends a notice
+  from:
+    - send_notice/step.send
+    - send_notice/end.notice_sent
+    - send_notice/end.not_sent
+    - send_notice/end.uncertain
+  feeds:
+    - C-6
+  label: decision
+  since: CR_0
+  value:
+    - operation: send notice
+      reaches: a mail server
+      asks: send
+      answers:
+        mutated: notice sent
+        not_mutated: notice not sent
+        unknown: notice uncertain
+      gives: {}
+binding.send_notice:
+  kind: binding
+  title: Where sending a notice runs
+  from:
+    - send_notice/step.send
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    - capability: send notice
+      place: mailbox
+service.notice:
+  kind: service
+  title: web_contacts asks web_mail_client for a notice
+  from:
+    - send_notice/input.start
+    - send_notice/reference
+    - send_notice/step.reply
+    - policy.notice_service
+    - policy.asks_address
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: notice
+    takes:
+      reference:
+        type: text
+    replies:
+      notice sent:
+        gives: {}
+      notice not sent:
+        gives: {}
+      notice uncertain:
+        gives: {}
+      no address:
+        gives: {}
+      refused:
+        gives: {}
+    delivery: queued
+    reply_within: 600
+    rule: web_mail_client acts once on each notice request, and its reply gives only the outcome
+    reason: web_contacts registers people, and the mailbox thanks each one
+service.wallet_notice:
+  kind: service
+  title: web_contacts asks web_mail_client for a wallet notice
+  from:
+    - policy.wallet_notice_service
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: wallet notice
+    takes:
+      reference:
+        type: text
+    replies:
+      notice sent:
+        gives: {}
+      notice not sent:
+        gives: {}
+      notice uncertain:
+        gives: {}
+      no address:
+        gives: {}
+      refused:
+        gives: {}
+    delivery: queued
+    reply_within: 600
+    rule: web_mail_client acts once on each wallet notice request, and its reply gives only the outcome
+    reason: web_contacts tells a person their wallets are open, and the mailbox sends that email
+listener.notice:
+  kind: listener
+  title: web_contacts' notice request sends the notice
+  from:
+    - send_notice/input.start
+    - send_notice/reference
+    - policy.notice_service
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    request: notice
+    from: web_contacts
+    inputs:
+      - input: reference
+        field: reference
+    reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+listener.wallet_notice:
+  kind: listener
+  title: web_contacts' wallet notice request sends the notice
+  from:
+    - policy.wallet_notice_service
+    - send_notice/input.wallet_notice
+    - setting.wallet_notice_subject
+    - setting.wallet_notice_text
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    request: wallet notice
+    from: web_contacts
+    inputs:
+      - input: reference
+        field: reference
+      - input: subject
+        value: Your wallets are open
+      - input: text
+        value: web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.
+    reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
+table.notice:
+  kind: values
+  title: The notice
+  from:
+    - setting.notice_subject
+    - setting.notice_text
+    - send_notice/subject
+    - send_notice/text
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    subject of the notice: Thank you for registering
+    text of the notice: Thank you for registering with web_contacts.
+term.reference:
+  kind: term
+  title: Reference
+  from:
+    - term.reference
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: reference
+    means: web_contacts' own reference for a person, which it gives web_mail_client alone. Not the person's email address
+term.notice:
+  kind: term
+  title: Notice
+  from:
+    - term.notice
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: notice
+    means: The message the mailbox sends a person web_contacts registered, on web_contacts' request
+event.notice_sent:
+  kind: event
+  title: A notice was sent
+  from:
+    - event.notice_sent
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    event: notice sent
+    meaning: The mailbox sent a notice web_contacts asked for.
+    carries: []
+    heard_by: []
+send_notice/case.no_address:
+  kind: case
+  title: With no address, no notice goes out
+  from:
+    - send_notice/case.no_address
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: web_contacts
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: no address
+    shows:
+      message: web_contacts gave no address, so no notice went out.
+    keeps: a trail entry, and nothing in the sent folder
+    because: no member answers the address request here, so the ask ends in no reply
+send_notice/case.only_web_contacts:
+  kind: case
+  title: Only web_contacts asks for a notice
+  from:
+    - send_notice/case.only_web_contacts
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only web_contacts asks for a notice
+send_notice/case.address_given:
+  kind: case
+  title: web_contacts gives the address, and the notice goes out
+  from:
+    - send_notice/case.address_given
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: web_contacts
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: notice sent
+    keeps: one notice in the sent folder, and a trail entry that holds no address
+    runs_from: the pair's federation
+    because: web_contacts answers the address request; this case runs in the pair's federation
+term.wallet_notice:
+  kind: term
+  title: Wallet notice
+  from:
+    - term.wallet_notice
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: wallet notice
+    means: The message the mailbox sends a person once their wallets open, on web_contacts' request, in the mailbox owner's words. Not the notice

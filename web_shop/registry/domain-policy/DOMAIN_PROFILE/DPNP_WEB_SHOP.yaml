@@ -15,7 +15,7 @@ declaration:
     authority: claimed
     basis: "The shop takes customers' orders, so its owner decides every change to its rules."
   depends_on: []
-  federations: [conformance]
+  federations: [web]
   kinds_proposed: []
   request_log:
     reviewed_by: support_staff
@@ -28,5 +28,5 @@ declaration:
       - {question: B-1, digest: 2aaf761285a47a51102a5fa64f686964eef4c91a782478ceada7ec866d308e8c}
       - {question: B-2, digest: b63edc85b832190accd83c29ebbb8aed5fcfccbfc58377a41f24ae4116a5dc9d}
       - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
-      - {question: B-8, digest: 2104af22a912e08c1a7269f2de632a5fc811c77a6ca98d7425b2e5862625f1e5}
+      - {question: B-8, digest: 8d315bee32a0b9dea9b118eb7a6a58e216bdfcd874a7beacc4d88c69ba2c334b}
       - {question: C-5, digest: 09fe55413a3fcf708578e2fad30a6ab2a60ea6fab6aeeb46519c10f8b5567f28}

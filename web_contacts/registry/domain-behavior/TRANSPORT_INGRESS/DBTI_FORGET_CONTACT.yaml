@@ -11,12 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.forget
-        authorization: {when: "actor.name != ''", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: contact, from: the contact id}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 2bdb10ed73e62d2ab68ffeaf500503735771c0c8bbdb850f1589e4499c57a0de}
       - {question: B-6, digest: e43477ff04d164b076c00ecac09568fb90b703444e71309bf60e4a81f284b75b}
       - {question: O-1, digest: 522b8f2cbd1b2519ca039d23e5387a7a7c53c163d189e25ad5d09301a8f7799a}

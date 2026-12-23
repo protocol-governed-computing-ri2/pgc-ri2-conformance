@@ -1,6 +1,6 @@
 # Records
 
-> Drawn by `draw_diagrams.py` from the package's blocks. Do not edit: `check_cr.py` draws it again and compares.
+> Drawn by `draw_diagrams.py` from the package's elements. Do not edit: `check_cr.py` draws it again and compares.
 
 ```mermaid
 erDiagram
@@ -17,7 +17,7 @@ erDiagram
 
 ## user
 
-Blocks: LC-1, RC-1. Identity: an identifier the service assigns as a keyed address at enrollment, the User_ID; it never changes.
+Blocks: lifecycle.user, record.user. Identity: an identifier the service assigns as a keyed address at enrollment, the User_ID; it never changes.
 
 | Field | Type | Role | Required | Unique | Changes | Erased when |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Blocks: LC-1, RC-1. Identity: an identifier the service assigns as a keyed addre
 
 ## wallet
 
-Blocks: LC-3, RC-3. Identity: an identifier the service assigns as a keyed address when the wallet opens, the wallet address; it never changes.
+Blocks: lifecycle.wallet, record.wallet. Identity: an identifier the service assigns as a keyed address when the wallet opens, the wallet address; it never changes.
 
 | Field | Type | Role | Required | Unique | Changes | Erased when |
 | --- | --- | --- | --- | --- | --- | --- |

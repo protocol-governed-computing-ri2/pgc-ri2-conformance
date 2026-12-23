@@ -1,6 +1,6 @@
 # Records
 
-> Drawn by `draw_diagrams.py` from the package's blocks. Do not edit: `check_cr.py` draws it again and compares.
+> Drawn by `draw_diagrams.py` from the package's elements. Do not edit: `check_cr.py` draws it again and compares.
 
 ```mermaid
 erDiagram
@@ -19,7 +19,7 @@ erDiagram
 
 ## contact
 
-Blocks: LC-1, RC-1. Identity: an identifier the service assigns at registration; it never changes.
+Blocks: lifecycle.contact, record.contact. Identity: an identifier the service assigns at registration; it never changes.
 
 | Field | Type | Role | Required | Unique | Changes | Erased when |
 | --- | --- | --- | --- | --- | --- | --- |

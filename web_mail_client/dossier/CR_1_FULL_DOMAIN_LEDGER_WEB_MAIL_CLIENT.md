@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `7b11b25e829013ebb9247c1008331c91e03c6fb7b814dbe54b8b5c490f8b98ca` · `d6570803dce644aab04236cc49d1203879d0fe1e373dd66f7e03069fd27f0461`
+merges: `f543f8d0fbcd9cc297590f74e0f1a89ad5d86ec5eb0828b5182f24c136d98ba9` · `85c1de3811d1bfbc0d5c695912069c076d20f66e06fc665a877d1987214d9976`
 
 ## P. Problem
 
@@ -19,14 +19,14 @@ name: web_mail_client
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, at the address web_contacts gives at send time, and keeps that address nowhere.
+statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, or a wallet notice once their wallets open, at the address web_contacts gives at send time, and keeps that address nowhere.
 leaves_out:
   - Several people or several mailboxes.
   - Folders other than the inbox, and moving or deleting messages.
   - Marks other than read and flagged, and marking several messages at once.
   - Copies and blind copies, attachments, HTML display, replies, forwards and drafts.
   - Search, sorting and threads.
-  - The wallet notice, and sending a notice again.
+  - Sending a notice again.
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -194,7 +194,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before the service reaches web_contacts or the mailbox
-  reason: only web_contacts asks for a notice, and only about a person it registered (Q3.1)
+  reason: only web_contacts asks for a notice, and only about a person it registered (actor.web_contacts)
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -272,8 +272,8 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-- federation: conformance
-  reason: The conformance federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
+- federation: web
+  reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ## O. Operations
@@ -375,12 +375,12 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     subject:
       type: text
       required: false
-      when_empty: Thank you for registering
+      when_empty: Welcome to web_contacts
       means: the notice's subject
     text:
       type: text
       required: false
-      when_empty: Thank you for registering with web_contacts.
+      when_empty: Thank you for registering with web_contacts. This email confirms your address, and your registration is complete.
       means: the notice's plain text
   outcomes:
     - notice sent
@@ -1091,6 +1091,17 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
     - input: reference
       field: reference
   reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+- operation: send notice
+  request: wallet notice
+  from: web_contacts
+  inputs:
+    - input: reference
+      field: reference
+    - input: subject
+      value: Your wallets are open
+    - input: text
+      value: web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.
+  reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
 ```
 
 ### O-7 · waits · Which operation does time start?
@@ -1255,6 +1266,25 @@ fields: `service`, a word, named once in the domain; `takes`, each field a reque
   reply_within: 600
   rule: web_mail_client acts once on each notice request, and its reply gives only the outcome
   reason: web_contacts registers people, and the mailbox thanks each one
+- service: wallet notice
+  takes:
+    reference:
+      type: text
+  replies:
+    notice sent:
+      gives: {}
+    notice not sent:
+      gives: {}
+    notice uncertain:
+      gives: {}
+    no address:
+      gives: {}
+    refused:
+      gives: {}
+  delivery: queued
+  reply_within: 600
+  rule: web_mail_client acts once on each wallet notice request, and its reply gives only the outcome
+  reason: web_contacts tells a person their wallets are open, and the mailbox sends that email
 ```
 
 ### M-1 · binding · Where does a capability run, or keep its state?
@@ -1319,6 +1349,8 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
   means: web_contacts' own reference for a person, which it gives web_mail_client alone. Not the person's email address
 - term: notice
   means: The message the mailbox sends a person web_contacts registered, on web_contacts' request
+- term: wallet notice
+  means: The message the mailbox sends a person once their wallets open, on web_contacts' request, in the mailbox owner's words. Not the notice
 ```
 
 ## X. Open and parked

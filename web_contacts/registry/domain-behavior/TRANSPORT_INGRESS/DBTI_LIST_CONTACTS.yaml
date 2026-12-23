@@ -11,15 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.list
-        authorization:
-          when: "actor.name == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: stage, from: "the stage to list, or nothing for every contact"}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: ebe585fdcb37db771ab10c15650892962053be30996867ff0f26890512fef591}
       - {question: B-6, digest: 9eacf0c2973fd1c6b5d50ede22bb14f86a0b3abe503d3c78bd41b611c05bca02}
       - {question: O-1, digest: 250dcc01731260cc82bff87ddf408cb7119ddf6cdb70ad8bc76aff50c1de40b6}

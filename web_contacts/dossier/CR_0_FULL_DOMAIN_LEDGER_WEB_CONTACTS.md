@@ -29,96 +29,95 @@ leaves_out:
 clarified:
   - asked: May the worker add a one-paragraph summary of the requirements?
     answered_in:
-      - Q2.19
+      - purpose.summary
   - asked: What may a person do, and never do? Who else takes part?
     answered_in:
-      - Q3.1
-      - Q3.2
-      - Q3.3
+      - actor.person
+      - actor.contacts_administrator
+      - actor.member_domain
   - asked: How does the service know who asks?
     answered_in:
-      - Q3.4
+      - actor.person
   - asked: Do web_mail or the KYC reviewer call web_contacts?
     answered_in:
-      - Q3.5
+      - scope.later
   - asked: Which fields does registration take, and when is each valid? What may a name hold?
     answered_in:
-      - Q4.2
-      - Q4.3
-      - Q4.4
-      - Q4.5
-      - Q4.6
-      - Q4.7
-      - Q4.8
+      - register_contact/input.start
+      - register_contact/first_name
+      - register_contact/middle_name
+      - register_contact/last_name
+      - register_contact/current_email
+      - register_contact/web_wallet
+      - register_contact/input.prepare
+      - policy.email_prepared
   - asked: Which statuses can registration end in, and which comes first?
     answered_in:
-      - Q4.11
-      - Q4.12
-      - Q4.13
-      - Q4.14
-      - Q4.15
-      - Q4.16
-      - Q4.28
+      - policy.check_order
+      - register_contact/rule.permission
+      - register_contact/rule.required_entries
+      - register_contact/rule.valid_names
+      - register_contact/rule.valid_email
+      - register_contact/rule.already_registered
+      - register_contact/end.registered
+      - register_contact/end.registered_with_wallet
   - asked: A refusal announces no event. How does a duplicate get its login link?
     answered_in:
-      - Q4.17
+      - register_contact/rule.already_registered
   - asked: Which upkeep operations exist, and may any other field change?
     answered_in:
-      - Q4.18
-      - Q4.19
-      - Q4.20
-      - Q4.21
-      - Q4.22
-      - Q4.24
-      - Q4.25
+      - policy.upkeep_refusal
+      - view_contact/step.show
+      - list_contacts/step.list
+      - change_contact_email/step.replace
+      - forget_contact/step.delete
+      - policy.no_other_change
   - asked: How does another member check that a caller is registered, and what does it learn?
     answered_in:
-      - Q4.23
+      - verify_person/step.answer
   - asked: When are two registrations the same person, and what of the same request twice or after forgetting?
     answered_in:
-      - Q5.1
-      - Q5.2
-      - Q5.3
-      - Q5.4
-      - Q5.5
+      - policy.email_taken
+      - policy.email_key
+      - policy.forget_frees
+      - policy.email_as_written
+      - policy.retries
   - asked: Which fields does the contact hold, now and for every later slice?
     answered_in:
-      - Q6.1
-      - Q6.2
-      - Q6.3
-      - Q6.4
-      - Q6.5
-      - Q6.6
-      - Q6.7
-      - Q6.8
-      - Q6.9
-      - Q6.10
-      - Q6.11
+      - policy.one_record
+      - record.contact.contact_id
+      - record.contact.first_name
+      - record.contact.middle_name
+      - record.contact.last_name
+      - record.contact.current_email
+      - record.contact.registration_email
+      - record.contact.web_wallet
+      - record.contact.stage
+      - record.contact.kyc_grounds
+      - record.contact.wallet_address
   - asked: Where do people inspect the contacts database, and is it the store?
     answered_in:
-      - Q6.12
+      - privacy.contacts_file
   - asked: How does web_wallet know a person without knowing who they are?
     answered_in:
-      - Q6.11
-      - Q6.14
+      - record.contact.wallet_address
+      - privacy.no_personal_details
   - asked: What stays private, and what does the activity trail hold?
     answered_in:
-      - Q6.14
-      - Q6.15
-      - Q6.16
+      - privacy.no_personal_details
+      - privacy.activity_trail
+      - policy.forget_frees
   - asked: Which events does the domain announce, and who picks them up?
     answered_in:
-      - Q7.1
-      - Q7.2
-      - Q7.3
-      - Q7.4
-      - Q7.5
-      - Q7.6
-      - Q7.7
+      - scope.later
+      - scope.thank_you_notice
+      - scope.kyc_review
+      - scope.login
+      - scope.open_wallet
+      - scope.verify_callers
   - asked: Which cast do the examples use, and how does an example show a mistake?
     answered_in:
-      - Q10.1
-      - Q10.2
+      - testing.cast
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -249,7 +248,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Registration is not available.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (Q3.2, Q3.3)
+  reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (actor.contacts_administrator, actor.member_domain)
 - operation: view contact
   actors:
     - person
@@ -276,7 +275,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the person changes their own current email; staff and member roles never do (Q3.2, Q3.3)
+  reason: only the person changes their own current email; staff and member roles never do (actor.contacts_administrator, actor.member_domain)
 - operation: forget contact
   actors:
     - person
@@ -561,7 +560,7 @@ fields: `applies_to`, `holds` in CEL, `refuses_with`, `reason`
 - applies_to: register contact
   holds: size(first_name) <= 100 && size(middle_name) <= 100 && size(last_name) <= 100 && !first_name.matches('[<>@]') && !middle_name.matches('[<>@]') && !last_name.matches('[<>@]')
   refuses_with: Please check your name.
-  reason: a name has at most 100 characters, and holds no <, > or @ (status S2, VL-1)
+  reason: a name has at most 100 characters, and holds no <, > or @ (status S2, table.settings)
 - applies_to: register contact
   holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
   refuses_with: Please check your current email.
@@ -652,7 +651,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the first name is required
 - when: register contact
   caller: person
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
     first name: Bachi
     current email: " FakePeachy@Gmail.com "
@@ -723,17 +722,17 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name (S0)
 - when: view contact
   caller: person
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: contact viewed
   keeps: a trail entry
   because: the contact's current email is the caller's
 - when: view contact
   caller: fakepeachy@gmail.com
-  given: the contacts of RN-1 and RN-2
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
   request:
-    contact: @RN-2
+    contact: @register_contact/case.wallet_left_out
   then: refused
   shows:
     message: Not authorized.
@@ -741,9 +740,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the guard refuses a contact whose current email is not the caller's
 - when: view contact
   caller: ""
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -751,14 +750,14 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name
 - when: list contacts
   caller: contacts administrator
-  given: the contacts of RN-1 and RN-2
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
   request: {}
   then: contacts listed
   keeps: a trail entry
   because: with no stage given, the list holds every contact
 - when: list contacts
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request: {}
   then: refused
   shows:
@@ -767,18 +766,18 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the administrator lists contacts
 - when: change contact email
   caller: person
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
     current email: fakepeachy+new@gmail.com
   then: contact email changed
   keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
   because: no contact uses the new address
 - when: change contact email
   caller: person
-  given: the contacts of RN-1 and RN-2
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
     current email: gomer.adams@omnibachi.org
   then: refused, email already registered
   shows:
@@ -787,9 +786,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: Gomer's contact uses the address
 - when: change contact email
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
     current email: fakepeachy@gmail
   then: refused
   shows:
@@ -798,9 +797,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the domain holds no dot
 - when: change contact email
   caller: ""
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
     current email: fakepeachy+new@gmail.com
   then: refused
   shows:
@@ -809,7 +808,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name
 - when: register contact
   caller: person
-  given: the contact of RN-1, whose current email changed as in RN-15
+  given: the contact of register_contact/case.wants_wallet, whose current email changed as in change_contact_email/case.changes_email
   request:
     first name: Isha
     last name: Adams
@@ -821,9 +820,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the address is Bachi Peachy's registration email, the contact's key
 - when: forget contact
   caller: person
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -831,9 +830,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a person may ask to be forgotten
 - when: forget contact
   caller: ""
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -841,7 +840,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name
 - when: register contact
   caller: person
-  given: the contact of RN-1, forgotten as in RN-20
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
   request:
     first name: Bachi
     last name: Peachy
@@ -854,9 +853,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: forgetting deleted the old contact, so its addresses are free
 - when: forget contact
   caller: contacts administrator
-  given: the contact of RN-2
+  given: the contact of register_contact/case.wallet_left_out
   request:
-    contact: @RN-2
+    contact: @register_contact/case.wallet_left_out
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -864,7 +863,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the administrator may forget any contact
 - when: verify person
   caller: member domain
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
     current email: fakepeachy@gmail.com
   then: person verified
@@ -880,7 +879,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the answer is not registered, and the member refuses Liam
 - when: verify person
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
     current email: fakepeachy@gmail.com
   then: refused
@@ -890,7 +889,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only a member domain verifies a person
 - when: verify person
   caller: member domain
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
     current email: "   "
   then: person verified
@@ -1018,7 +1017,7 @@ fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_wi
 ```yaml
 - record: the activity trail
   holds: every request, admitted or refused. Each entry holds who asked, the operation, its position and time, the request identity, the contact id when there is one, and the outcome.
-  leaves_out: every personal detail of DN-8. A person appears only by their contact id.
+  leaves_out: every personal detail of profile.privacy. A person appears only by their contact id.
   reviewed_by: the contacts administrator
   removed_by: nobody; the trail keeps every entry
   atomic_with:

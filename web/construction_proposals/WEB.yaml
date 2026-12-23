@@ -1,0 +1,10 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB
+name: web.2@local_unsigned.0
+baseline: a9f277e18ea0facab59f55803610af107c096fa86551c987e8867d1e2651b41a
+proposed_by: federation_steward
+closure:
+  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  policy:
+candidates:
+  - {identity: web::FPMF_WEB, file: ../registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml, sha256: 343a5a476c08a1a9492013865e3173133c174b2cf177534d57384788db1374b9}

@@ -3,15 +3,15 @@ decisions: DOMAIN_DECISIONS_WEB_SHOP.md
 also: []
 changes:
   - cr: 0
-    request: change_requests/cr_0/CR_0_REQUEST_WEB_SHOP.md
+    request: change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_SHOP.md
     approval:
       by: the web_shop domain owner
-      package: 088f5a9c340f853ed0e5a262e08192a5c1446af4942982eb5f86f8a00819e4f0
+      package: c6d1ed6bdf5d221fbe4552dad13ba27073a3cd6cd617023c7c998189c52285b4
   - cr: 1
-    request: change_requests/cr_1/CR_1_REQUEST_WEB_SHOP.md
+    request: change_requests/cr_1/CR_1_PARENT_WEB_SHOP.md
     diff: CR_1_DIFF_WEB_SHOP.md
     ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_SHOP.md
     approval:
       by: the web_shop domain owner
-      package: 26e6a9f9c62c8d923c5172f01fad2586f0600bf42abbf3639e1a40891cbd785b
+      package: fcb2db0ddd6657a43b19c13f5931656056f3474d73b7452d00dcb862b596c809

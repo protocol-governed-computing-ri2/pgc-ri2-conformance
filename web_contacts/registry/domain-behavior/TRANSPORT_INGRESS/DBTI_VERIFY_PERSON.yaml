@@ -11,15 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.verify
-        authorization:
-          when: "actor.name == 'member domain'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: current_email, from: "the caller's email address, as the other member's platform names it"}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 4423a6fd98e56c1bea00dc700c7ecc792a75f7764f12f7e217ea720b494da2a8}
       - {question: B-6, digest: 69781558efff0e5a4c4c9b36137895d97125509ce0beaaca8234cefafaed2c35}
       - {question: O-1, digest: 35bd3c853e3753442e9087fb6d160217e7bc33f7bb2c3d7959888cc9f46b9edd}

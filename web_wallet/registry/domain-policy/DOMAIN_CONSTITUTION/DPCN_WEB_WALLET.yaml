@@ -38,31 +38,26 @@ declaration:
       evidence: observational
       title: "enroll user on web_contacts's request for enroll"
       reason: "KYC accepted the person at web_contacts, and web_wallet trusts that decision"
-      authorizes: {operation: enroll_user, from: web_contacts, on_request: enroll}
     - requirement: WW-102
       checked: execution
       evidence: observational
       title: "forget user on web_contacts's request for forget"
       reason: "web_contacts forgot the person, and web_wallet trusts that decision"
-      authorizes: {operation: forget_user, from: web_contacts, on_request: forget}
     - requirement: WW-103
       checked: execution
       evidence: observational
       title: open eth wallet on user enrolled
       reason: "every enrolled user needs a ether wallet, and nobody has to ask for it"
-      authorizes: {operation: open_eth_wallet, on_event: user_enrolled}
     - requirement: WW-104
       checked: execution
       evidence: observational
       title: open btc wallet on user enrolled
       reason: "every enrolled user needs a bitcoin wallet, and nobody has to ask for it"
-      authorizes: {operation: open_btc_wallet, on_event: user_enrolled}
     - requirement: WW-105
       checked: execution
       evidence: observational
       title: open usd wallet on user enrolled
       reason: "every enrolled user needs a US dollar wallet, and nobody has to ask for it"
-      authorizes: {operation: open_usd_wallet, on_event: user_enrolled}
     - requirement: WW-301
       checked: execution
       evidence: observational

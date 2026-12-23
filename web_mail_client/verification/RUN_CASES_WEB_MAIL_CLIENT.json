@@ -7,7 +7,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_mail_client::DBTI_LIST_INBOX#authorization",
+   "in": "web_mail_client::DESB_LIST_INBOX#command",
    "killed_by": [
     9
    ],
@@ -22,7 +22,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBTI_OPEN_MESSAGE#authorization",
+   "in": "web_mail_client::DESB_OPEN_MESSAGE#command",
    "killed_by": [
     16
    ],
@@ -37,7 +37,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBTI_MARK_MESSAGE#authorization",
+   "in": "web_mail_client::DESB_MARK_MESSAGE#command",
    "killed_by": [
     26
    ],
@@ -58,7 +58,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBTI_SEND_MESSAGE#authorization",
+   "in": "web_mail_client::DESB_SEND_MESSAGE#command",
    "killed_by": [
     34
    ],
@@ -73,7 +73,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBTI_SEND_NOTICE#authorization",
+   "in": "web_mail_client::DESB_SEND_NOTICE#command",
    "killed_by": [
     36
    ],
@@ -95,7 +95,7 @@
    "refuses_in": [
     9
    ],
-   "rule": "web_mail_client::DBTI_LIST_INBOX#authorization"
+   "rule": "web_mail_client::DESB_LIST_INBOX#command"
   },
   {
    "holds_in": [
@@ -125,7 +125,7 @@
    "refuses_in": [
     16
    ],
-   "rule": "web_mail_client::DBTI_OPEN_MESSAGE#authorization"
+   "rule": "web_mail_client::DESB_OPEN_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -156,7 +156,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_mail_client::DBTI_MARK_MESSAGE#authorization"
+   "rule": "web_mail_client::DESB_MARK_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -205,7 +205,7 @@
    "refuses_in": [
     34
    ],
-   "rule": "web_mail_client::DBTI_SEND_MESSAGE#authorization"
+   "rule": "web_mail_client::DESB_SEND_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -229,7 +229,7 @@
    "refuses_in": [
     36
    ],
-   "rule": "web_mail_client::DBTI_SEND_NOTICE#authorization"
+   "rule": "web_mail_client::DESB_SEND_NOTICE#command"
   }
  ],
  "run_cases": [
@@ -344,9 +344,7 @@
    "caller": "mailbox owner",
    "case": 3,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_INBOX_LISTED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S1",
     "outcome": "no_such_page",
@@ -550,9 +548,7 @@
    "caller": "mailbox owner",
    "case": 7,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_INBOX_LISTED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S3",
     "outcome": "mailbox_refused_the_password",
@@ -590,9 +586,7 @@
    "caller": "mailbox owner",
    "case": 8,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_INBOX_LISTED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S4",
     "outcome": "mail_server_did_not_answer",
@@ -683,7 +677,7 @@
     "page": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_LIST_INBOX#authorization",
+   "stops_at": "web_mail_client::DESB_LIST_INBOX#command",
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
@@ -760,9 +754,7 @@
    "caller": "mailbox owner",
    "case": 11,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_OPENED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S1",
     "outcome": "no_such_message",
@@ -957,9 +949,7 @@
    "caller": "mailbox owner",
    "case": 14,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_OPENED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S3",
     "outcome": "mailbox_refused_the_password",
@@ -997,9 +987,7 @@
    "caller": "mailbox owner",
    "case": 15,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_OPENED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S4",
     "outcome": "mail_server_did_not_answer",
@@ -1090,7 +1078,7 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_OPEN_MESSAGE#authorization",
+   "stops_at": "web_mail_client::DESB_OPEN_MESSAGE#command",
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
@@ -1168,9 +1156,7 @@
    "caller": "mailbox owner",
    "case": 18,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_MARKED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "every mark unchanged, and a trail entry with S4",
     "outcome": "no_change",
@@ -1368,9 +1354,7 @@
    "caller": "mailbox owner",
    "case": 21,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_MARKED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "every mark unchanged, and a trail entry with S5",
     "outcome": "not_marked",
@@ -1568,9 +1552,7 @@
    "caller": "mailbox owner",
    "case": 24,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_MARKED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S5",
     "outcome": "not_marked",
@@ -1609,9 +1591,7 @@
    "caller": "mailbox owner",
    "case": 25,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_MARKED"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "only a trail entry with S5",
     "outcome": "not_marked",
@@ -1704,7 +1684,7 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_MARK_MESSAGE#authorization",
+   "stops_at": "web_mail_client::DESB_MARK_MESSAGE#command",
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
@@ -1911,9 +1891,7 @@
    "caller": "mailbox owner",
    "case": 32,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_SENT"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "nothing in the sent folder, and only a trail entry with S3",
     "outcome": "not_sent",
@@ -1953,9 +1931,7 @@
    "caller": "mailbox owner",
    "case": 33,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_MESSAGE_SENT"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "nothing in the sent folder, and only a trail entry with S3",
     "outcome": "not_sent",
@@ -2022,7 +1998,7 @@
     "to": "friend@example.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_SEND_MESSAGE#authorization",
+   "stops_at": "web_mail_client::DESB_SEND_MESSAGE#command",
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
@@ -2034,9 +2010,7 @@
    "caller": "web_contacts",
    "case": 35,
    "expect": {
-    "announces": [
-     "web_mail_client::DBEV_NOTICE_SENT"
-    ],
+    "announces": [],
     "gives": null,
     "keeps": "a trail entry, and nothing in the sent folder",
     "outcome": "no_address",
@@ -2102,7 +2076,7 @@
     "text": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBTI_SEND_NOTICE#authorization",
+   "stops_at": "web_mail_client::DESB_SEND_NOTICE#command",
    "workflow": "web_mail_client::DBWF_SEND_NOTICE"
   }
  ]

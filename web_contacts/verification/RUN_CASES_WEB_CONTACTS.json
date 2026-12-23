@@ -3,12 +3,12 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "228c32afb664faeb31ee8314e1adf56691bbdc3c07c6b2bcf2fdba09f225d597",
+  "requests": "e7b7aea592969d4abb7996bc9aa84fe5c77f17c03bf133115eb8800f2ad8c02c",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
   {
-   "in": "web_contacts::DBTI_REGISTER_CONTACT#authorization",
+   "in": "web_contacts::DESB_REGISTER_CONTACT#command",
    "killed_by": [
     9
    ],
@@ -36,7 +36,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_VIEW_CONTACT#authorization",
+   "in": "web_contacts::DESB_VIEW_CONTACT#command",
    "killed_by": [
     11,
     12
@@ -44,14 +44,14 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_LIST_CONTACTS#authorization",
+   "in": "web_contacts::DESB_LIST_CONTACTS#command",
    "killed_by": [
     14
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_CHANGE_CONTACT_EMAIL#authorization",
+   "in": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command",
    "killed_by": [
     18
    ],
@@ -65,98 +65,98 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_FORGET_CONTACT#authorization",
+   "in": "web_contacts::DESB_FORGET_CONTACT#command",
    "killed_by": [
     21
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_VERIFY_PERSON#authorization",
+   "in": "web_contacts::DESB_VERIFY_PERSON#command",
    "killed_by": [
     26
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_COMPLETE_REGISTRATION#authorization",
+   "in": "web_contacts::DESB_COMPLETE_REGISTRATION#command",
    "killed_by": [
     30
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_FAIL_NOTICE#authorization",
+   "in": "web_contacts::DESB_FAIL_NOTICE#command",
    "killed_by": [
     32
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_MARK_NOTICE_UNCERTAIN#authorization",
+   "in": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command",
    "killed_by": [
     43
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_RETRY_NOTICE#authorization",
+   "in": "web_contacts::DESB_RETRY_NOTICE#command",
    "killed_by": [
     35
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_CONFIRM_NON_DELIVERY#authorization",
+   "in": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command",
    "killed_by": [
     38
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_GIVE_ADDRESS#authorization",
+   "in": "web_contacts::DESB_GIVE_ADDRESS#command",
    "killed_by": [
     41
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_ACCEPT_KYC#authorization",
+   "in": "web_contacts::DESB_ACCEPT_KYC#command",
    "killed_by": [
     51
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_REJECT_KYC#authorization",
+   "in": "web_contacts::DESB_REJECT_KYC#command",
    "killed_by": [
     55
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_GIVE_PSEUDONYM#authorization",
+   "in": "web_contacts::DESB_GIVE_PSEUDONYM#command",
    "killed_by": [
     59
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_REQUEST_WALLET_NOTICE#authorization",
+   "in": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command",
    "killed_by": [
     61
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_COMPLETE_WALLET_NOTICE#authorization",
+   "in": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command",
    "killed_by": [
     63
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DBTI_VOUCH_FOR_SHOPPER#authorization",
+   "in": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command",
    "killed_by": [
     68
    ],
@@ -182,7 +182,7 @@
    "refuses_in": [
     9
    ],
-   "rule": "web_contacts::DBTI_REGISTER_CONTACT#authorization"
+   "rule": "web_contacts::DESB_REGISTER_CONTACT#command"
   },
   {
    "holds_in": [
@@ -249,7 +249,7 @@
     11,
     12
    ],
-   "rule": "web_contacts::DBTI_VIEW_CONTACT#authorization"
+   "rule": "web_contacts::DESB_VIEW_CONTACT#command"
   },
   {
    "holds_in": [
@@ -258,7 +258,7 @@
    "refuses_in": [
     14
    ],
-   "rule": "web_contacts::DBTI_LIST_CONTACTS#authorization"
+   "rule": "web_contacts::DESB_LIST_CONTACTS#command"
   },
   {
    "holds_in": [
@@ -269,7 +269,7 @@
    "refuses_in": [
     18
    ],
-   "rule": "web_contacts::DBTI_CHANGE_CONTACT_EMAIL#authorization"
+   "rule": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command"
   },
   {
    "holds_in": [
@@ -297,7 +297,7 @@
    "refuses_in": [
     21
    ],
-   "rule": "web_contacts::DBTI_FORGET_CONTACT#authorization"
+   "rule": "web_contacts::DESB_FORGET_CONTACT#command"
   },
   {
    "holds_in": [
@@ -311,7 +311,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_contacts::DBTI_VERIFY_PERSON#authorization"
+   "rule": "web_contacts::DESB_VERIFY_PERSON#command"
   },
   {
    "holds_in": [
@@ -321,7 +321,7 @@
    "refuses_in": [
     30
    ],
-   "rule": "web_contacts::DBTI_COMPLETE_REGISTRATION#authorization"
+   "rule": "web_contacts::DESB_COMPLETE_REGISTRATION#command"
   },
   {
    "holds_in": [
@@ -330,7 +330,7 @@
    "refuses_in": [
     32
    ],
-   "rule": "web_contacts::DBTI_FAIL_NOTICE#authorization"
+   "rule": "web_contacts::DESB_FAIL_NOTICE#command"
   },
   {
    "holds_in": [
@@ -339,7 +339,7 @@
    "refuses_in": [
     43
    ],
-   "rule": "web_contacts::DBTI_MARK_NOTICE_UNCERTAIN#authorization"
+   "rule": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command"
   },
   {
    "holds_in": [
@@ -349,7 +349,7 @@
    "refuses_in": [
     35
    ],
-   "rule": "web_contacts::DBTI_RETRY_NOTICE#authorization"
+   "rule": "web_contacts::DESB_RETRY_NOTICE#command"
   },
   {
    "holds_in": [
@@ -358,7 +358,7 @@
    "refuses_in": [
     38
    ],
-   "rule": "web_contacts::DBTI_CONFIRM_NON_DELIVERY#authorization"
+   "rule": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command"
   },
   {
    "holds_in": [
@@ -370,7 +370,7 @@
    "refuses_in": [
     41
    ],
-   "rule": "web_contacts::DBTI_GIVE_ADDRESS#authorization"
+   "rule": "web_contacts::DESB_GIVE_ADDRESS#command"
   },
   {
    "holds_in": [
@@ -379,7 +379,7 @@
    "refuses_in": [
     51
    ],
-   "rule": "web_contacts::DBTI_ACCEPT_KYC#authorization"
+   "rule": "web_contacts::DESB_ACCEPT_KYC#command"
   },
   {
    "holds_in": [
@@ -388,7 +388,7 @@
    "refuses_in": [
     55
    ],
-   "rule": "web_contacts::DBTI_REJECT_KYC#authorization"
+   "rule": "web_contacts::DESB_REJECT_KYC#command"
   },
   {
    "holds_in": [
@@ -398,7 +398,7 @@
    "refuses_in": [
     59
    ],
-   "rule": "web_contacts::DBTI_GIVE_PSEUDONYM#authorization"
+   "rule": "web_contacts::DESB_GIVE_PSEUDONYM#command"
   },
   {
    "holds_in": [
@@ -407,7 +407,7 @@
    "refuses_in": [
     61
    ],
-   "rule": "web_contacts::DBTI_REQUEST_WALLET_NOTICE#authorization"
+   "rule": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command"
   },
   {
    "holds_in": [
@@ -416,7 +416,7 @@
    "refuses_in": [
     63
    ],
-   "rule": "web_contacts::DBTI_COMPLETE_WALLET_NOTICE#authorization"
+   "rule": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command"
   },
   {
    "holds_in": [
@@ -425,7 +425,7 @@
    "refuses_in": [
     68
    ],
-   "rule": "web_contacts::DBTI_VOUCH_FOR_SHOPPER#authorization"
+   "rule": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command"
   }
  ],
  "run_cases": [
@@ -552,7 +552,7 @@
   },
   {
    "answer": {
-    "digest": "b2ed401a274477d026a6fe531182a0316ebf9fb331d3db9e5700f15e64b5e6d5",
+    "digest": "ee67bb3deb1e67eb66fd53b96257fd86b420311c0b045f2052a7915bdcbaf8c6",
     "item": 4,
     "question": "O-5"
    },
@@ -748,12 +748,12 @@
     "last_name": "Adams"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_REGISTER_CONTACT#authorization",
+   "stops_at": "web_contacts::DESB_REGISTER_CONTACT#command",
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
    "answer": {
-    "digest": "98884a6ae9c459f8c17a3171913ae24f49ded7f9cc8a6eadebcfc7f220e3448d",
+    "digest": "7533c4c9429cfeb06c23659bb0f723c2d39b79be9edb8d7602860d1335fa3150",
     "item": 10,
     "question": "O-5"
    },
@@ -772,7 +772,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -786,7 +786,7 @@
    ],
    "public_name": "contacts.view",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -794,7 +794,7 @@
   },
   {
    "answer": {
-    "digest": "f73f9dde24dc2cec74dbd2fb924bb84305130123eb4292da1f96bee58278a0fe",
+    "digest": "cc086eb541d410cf1b63271c10166a1185e1b36a54b215c94ce50f7b7a96c02f",
     "item": 11,
     "question": "O-5"
    },
@@ -824,7 +824,7 @@
      }
     },
     {
-     "as": "rn_2",
+     "as": "register_contact_case_wallet_left_out",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -837,7 +837,7 @@
    ],
    "public_name": "contacts.view",
    "request": {
-    "contact": "@rn_2"
+    "contact": "@register_contact_case_wallet_left_out"
    },
    "runs_against": "the component",
    "stops_at": "web_contacts::DBWF_VIEW_CONTACT#guard",
@@ -845,7 +845,7 @@
   },
   {
    "answer": {
-    "digest": "bf48c9dff169e597acdb7a2876646a9e152844005e75eedd9fbb7ad470a14652",
+    "digest": "480a37011cf4ca4f4b20771a762ac08cb87cc6c9baa7f8b9875948a0c31a0235",
     "item": 12,
     "question": "O-5"
    },
@@ -864,7 +864,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -878,15 +878,15 @@
    ],
    "public_name": "contacts.view",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_VIEW_CONTACT#authorization",
+   "stops_at": "web_contacts::DESB_VIEW_CONTACT#command",
    "workflow": "web_contacts::DBWF_VIEW_CONTACT"
   },
   {
    "answer": {
-    "digest": "7de738b209fbb07985a6449a6c2d6398663992202d4b3dad3ac148e328ee99c3",
+    "digest": "e45d54196609fae8f7b0b62baa2fa9d84e5cac593e7608b705519df2c6421f4c",
     "item": 13,
     "question": "O-5"
    },
@@ -934,7 +934,7 @@
   },
   {
    "answer": {
-    "digest": "db23c54fd3d45309664d2e97c5d71725e2c5382b586643712228d1874cf34289",
+    "digest": "5eb9fdac43e66165330df821248cafe744903049241162b7b04abc8222e16cbb",
     "item": 14,
     "question": "O-5"
    },
@@ -967,12 +967,12 @@
    "public_name": "contacts.list",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_LIST_CONTACTS#authorization",
+   "stops_at": "web_contacts::DESB_LIST_CONTACTS#command",
    "workflow": "web_contacts::DBWF_LIST_CONTACTS"
   },
   {
    "answer": {
-    "digest": "722364d325d88ee4164b714caa7c7ba4d0ff1aeb25a95c80859410b026e14f3a",
+    "digest": "66bd3d05ee9e3d65b3fdecbbedc35f2c8daac65a34bff7fe4fc700bc34a9a5f2",
     "item": 15,
     "question": "O-5"
    },
@@ -999,7 +999,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1015,13 +1015,13 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.change_email",
    "request": {
-    "contact": "@rn_1",
+    "contact": "@register_contact_case_wants_wallet",
     "current_email": "fakepeachy+new@gmail.com"
    },
    "runs_against": "the component",
@@ -1030,7 +1030,7 @@
   },
   {
    "answer": {
-    "digest": "642dccd20d4c5b7713d24a2958dabfdf791e91fc8ce8af025634b31adca0872f",
+    "digest": "e7545f714f43fd32cc0858d1a003bc049e370c9897bea3e270be851cc2378794",
     "item": 16,
     "question": "O-5"
    },
@@ -1049,7 +1049,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1075,13 +1075,13 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.change_email",
    "request": {
-    "contact": "@rn_1",
+    "contact": "@register_contact_case_wants_wallet",
     "current_email": "gomer.adams@omnibachi.org"
    },
    "runs_against": "the component",
@@ -1090,7 +1090,7 @@
   },
   {
    "answer": {
-    "digest": "0cc736d629d067ee34140abf04108229b3b20472a6a497f6b2148ea02393f96b",
+    "digest": "7bcec4d74a2d110bd4b4474533582b67cc893f3fee0b23da61a0c7f23a2fe67a",
     "item": 17,
     "question": "O-5"
    },
@@ -1109,7 +1109,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1125,13 +1125,13 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.change_email",
    "request": {
-    "contact": "@rn_1",
+    "contact": "@register_contact_case_wants_wallet",
     "current_email": "fakepeachy@gmail"
    },
    "runs_against": "the component",
@@ -1140,7 +1140,7 @@
   },
   {
    "answer": {
-    "digest": "acee4b57222b13e09fc9e423dbc04716585ce3ec0c374e819650425be098a669",
+    "digest": "8572b1c5368ca58fb8f8a294f8bc4a6a3f8bcf6571cb0751b84e21664e9609a6",
     "item": 18,
     "question": "O-5"
    },
@@ -1159,7 +1159,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1173,16 +1173,16 @@
    ],
    "public_name": "contacts.change_email",
    "request": {
-    "contact": "@rn_1",
+    "contact": "@register_contact_case_wants_wallet",
     "current_email": "fakepeachy+new@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_CHANGE_CONTACT_EMAIL#authorization",
+   "stops_at": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command",
    "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
   },
   {
    "answer": {
-    "digest": "b97a2e26ca26f484225bee4489356f664edf47a378d1dbe7f96931097dd724ca",
+    "digest": "15210cfbaa97fa165bfe448c629f8245bab3a97494c3c2c9de4d973cce5619be",
     "item": 19,
     "question": "O-5"
    },
@@ -1201,7 +1201,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1217,7 +1217,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -1225,7 +1225,7 @@
      "expect": "contact_email_changed",
      "public_name": "contacts.change_email",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "current_email": "fakepeachy+new@gmail.com"
      }
     }
@@ -1242,7 +1242,7 @@
   },
   {
    "answer": {
-    "digest": "3fc02c22bc81ac6f6d32c27b97d1aa6bba2b6c15bce75b1e12d15d1b197ab9b3",
+    "digest": "fb89f3516e495983e64d9fda3df2ec993025999e29e4d91b0e253a6ee66f6bc8",
     "item": 20,
     "question": "O-5"
    },
@@ -1268,7 +1268,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1284,13 +1284,13 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1298,7 +1298,7 @@
   },
   {
    "answer": {
-    "digest": "eb4fe8f74a30ffb766e0b0d0b778ffcb2445882bb0e8e0bb2d105f76670b085d",
+    "digest": "385c3e3d6b14d71ee7e8db91a412b3e813c81e5dcb1de1f41df33909fca61239",
     "item": 21,
     "question": "O-5"
    },
@@ -1317,7 +1317,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1331,15 +1331,15 @@
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_FORGET_CONTACT#authorization",
+   "stops_at": "web_contacts::DESB_FORGET_CONTACT#command",
    "workflow": "web_contacts::DBWF_FORGET_CONTACT"
   },
   {
    "answer": {
-    "digest": "7e874171a463870f3f668e4bf56d3a98b5585e5bed793cdfc1893ecabf003ffc",
+    "digest": "4b04ee3cfd3c96bdaf10cfa1d2fc2074432c175aca5314f5511f10169b1bc9eb",
     "item": 22,
     "question": "O-5"
    },
@@ -1368,7 +1368,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1384,7 +1384,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -1392,7 +1392,7 @@
      "expect": "contact_forgotten",
      "public_name": "contacts.forget",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -1409,7 +1409,7 @@
   },
   {
    "answer": {
-    "digest": "c2da9acdd0defe1db065ada7917c4a0645be997b0d06420cf9834d55d2e999a5",
+    "digest": "edad438a976cfd039dedd17125ee017de311e8e424336ec9727c93903c671355",
     "item": 23,
     "question": "O-5"
    },
@@ -1435,7 +1435,7 @@
    },
    "given": [
     {
-     "as": "rn_2",
+     "as": "register_contact_case_wallet_left_out",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1450,13 +1450,13 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_2"
+      "contact": "@register_contact_case_wallet_left_out"
      }
     }
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_2"
+    "contact": "@register_contact_case_wallet_left_out"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1464,7 +1464,7 @@
   },
   {
    "answer": {
-    "digest": "db0509652ec11647736f1d4aff44419cb3fb531b303894627d509139d47ef260",
+    "digest": "b04e4379f32bf1fd58d60f5afcb3c53fc3e199d34cc17be2a060c4d4c0bdf215",
     "item": 24,
     "question": "O-5"
    },
@@ -1483,7 +1483,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1499,7 +1499,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -1541,7 +1541,7 @@
   },
   {
    "answer": {
-    "digest": "6abe7cfc796d237d291d4be5a0caecc88300ddb6197edbb665f8c6276f0b2b7b",
+    "digest": "70d494528d735caff69d95238dd347bfbf48da60ad5217722d6b92d0fead2543",
     "item": 26,
     "question": "O-5"
    },
@@ -1576,12 +1576,12 @@
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_VERIFY_PERSON#authorization",
+   "stops_at": "web_contacts::DESB_VERIFY_PERSON#command",
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
   },
   {
    "answer": {
-    "digest": "80559587daa5a328451860ec407e5f7a88e1d29c1c7744a74030ff0cc373e446",
+    "digest": "a2ae18200fbb0304182eb7fa7dad5c1a4febeffc05e7aea19d5847526b6ee5b4",
     "item": 27,
     "question": "O-5"
    },
@@ -1621,7 +1621,7 @@
   },
   {
    "answer": {
-    "digest": "43d66d16f612df93241894afa3bca293052b1a31e13c9ed47bb659a62782b9e7",
+    "digest": "afdd6a65449ebbeac46596e2fc8dc0f008a2ab92bbe51d48d7c3d014cbf9cbc0",
     "item": 28,
     "question": "O-5"
    },
@@ -1648,7 +1648,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1662,7 +1662,7 @@
    ],
    "public_name": "contacts.complete_registration",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1670,7 +1670,7 @@
   },
   {
    "answer": {
-    "digest": "06b3dd012eb45e95157c8bf47068f6934cb1aaee3be76890205d9284a5eb1746",
+    "digest": "b7df7b4f88289ee45798d0d14f24a1203af16d319cb830985c4b5102ab4b846d",
     "item": 29,
     "question": "O-5"
    },
@@ -1697,7 +1697,7 @@
    },
    "given": [
     {
-     "as": "rn_2",
+     "as": "register_contact_case_wallet_left_out",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1710,7 +1710,7 @@
    ],
    "public_name": "contacts.complete_registration",
    "request": {
-    "contact": "@rn_2"
+    "contact": "@register_contact_case_wallet_left_out"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1718,7 +1718,7 @@
   },
   {
    "answer": {
-    "digest": "d3f2e1de58734d8c3b827a4931cac882b04ade822728276b6851ffd08d38d052",
+    "digest": "c5964292577afa2ab5bd002e3e44fcf022962b047324d314017bec6b0905c1c4",
     "item": 30,
     "question": "O-5"
    },
@@ -1737,7 +1737,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1751,15 +1751,15 @@
    ],
    "public_name": "contacts.complete_registration",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_COMPLETE_REGISTRATION#authorization",
+   "stops_at": "web_contacts::DESB_COMPLETE_REGISTRATION#command",
    "workflow": "web_contacts::DBWF_COMPLETE_REGISTRATION"
   },
   {
    "answer": {
-    "digest": "fc80357751cf068eaa0231d7f68c2df7447e48191401d01391c699092614cc27",
+    "digest": "4fc803e7af5c026385ea5e64ce7fe77a78a959e98620ffc0209816085fea18f2",
     "item": 31,
     "question": "O-5"
    },
@@ -1786,7 +1786,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1800,7 +1800,7 @@
    ],
    "public_name": "contacts.fail_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1808,7 +1808,7 @@
   },
   {
    "answer": {
-    "digest": "72c533094c19aa75d60f637e0cbd4b416ef671ed013e0603a0118b1d02e053a8",
+    "digest": "5b3ad3669f4fe1e013c21fd1328a360294b127b06f648682a39b7c15e82cdc0a",
     "item": 32,
     "question": "O-5"
    },
@@ -1827,7 +1827,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1841,15 +1841,15 @@
    ],
    "public_name": "contacts.fail_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_FAIL_NOTICE#authorization",
+   "stops_at": "web_contacts::DESB_FAIL_NOTICE#command",
    "workflow": "web_contacts::DBWF_FAIL_NOTICE"
   },
   {
    "answer": {
-    "digest": "e7da6148d628be8bc59494e80976e5a1bfdc8cd88d7214147b45550594fdc2bc",
+    "digest": "3c98550295a43061062e29c70b4b487c3af65a0ef59186ad4782d05fefd9c5cb",
     "item": 33,
     "question": "O-5"
    },
@@ -1876,7 +1876,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1890,7 +1890,7 @@
    ],
    "public_name": "contacts.mark_notice_uncertain",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1898,7 +1898,7 @@
   },
   {
    "answer": {
-    "digest": "db686756af8103fd2272b9b8e5d1c1910d02db137f068b94e0caccb9df7a92b2",
+    "digest": "1a0f9670ee16b8f6f228e4aebd7b1010160101812584efcbe0f19f9d6ac67ce9",
     "item": 34,
     "question": "O-5"
    },
@@ -1927,7 +1927,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1943,13 +1943,13 @@
      "expect": "notice_failed",
      "public_name": "contacts.fail_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.retry_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1957,7 +1957,7 @@
   },
   {
    "answer": {
-    "digest": "5b704c892bf7f7cd18816c88e1c416c96a73e9383216e8007a0d68b51096fdb0",
+    "digest": "2254dd06ccbf47aada0f789dea378fe9f1178cbc8a5251bfddf16370059821be",
     "item": 35,
     "question": "O-5"
    },
@@ -1976,7 +1976,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -1992,21 +1992,21 @@
      "expect": "notice_failed",
      "public_name": "contacts.fail_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.retry_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_RETRY_NOTICE#authorization",
+   "stops_at": "web_contacts::DESB_RETRY_NOTICE#command",
    "workflow": "web_contacts::DBWF_RETRY_NOTICE"
   },
   {
    "answer": {
-    "digest": "88c3648ce300b9bc8483e578cd9b63afa2f29eeb5a06b193a779a0dc458033b7",
+    "digest": "eb19caf360fb50f5de20229beb9f0262b537d4ea5b34fb8555be12a4e078afbe",
     "item": 36,
     "question": "O-5"
    },
@@ -2025,7 +2025,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2039,7 +2039,7 @@
    ],
    "public_name": "contacts.retry_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2047,7 +2047,7 @@
   },
   {
    "answer": {
-    "digest": "1c296cfcdea402b5cdd2e3a17ee3df6a101db1b5f79d2473adaa4ba3e8bb02c0",
+    "digest": "fdb6123260201700c1ae15d35d922041c738493a42ad86b8bde6414feeb762cf",
     "item": 37,
     "question": "O-5"
    },
@@ -2074,7 +2074,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2090,13 +2090,13 @@
      "expect": "notice_uncertain",
      "public_name": "contacts.mark_notice_uncertain",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.confirm_non_delivery",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2104,7 +2104,7 @@
   },
   {
    "answer": {
-    "digest": "6c9cdeffdefa47c520257490fb417bdeb47d4af1503dc297a4453f86bc3e9e56",
+    "digest": "c2b352d249438f7a4d2b04ddc6ffde5f0341b08a0df3c9a5baaa922ba4f537a4",
     "item": 38,
     "question": "O-5"
    },
@@ -2123,7 +2123,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2139,21 +2139,21 @@
      "expect": "notice_uncertain",
      "public_name": "contacts.mark_notice_uncertain",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.confirm_non_delivery",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_CONFIRM_NON_DELIVERY#authorization",
+   "stops_at": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command",
    "workflow": "web_contacts::DBWF_CONFIRM_NON_DELIVERY"
   },
   {
    "answer": {
-    "digest": "96ac28e0e84a9bceffddb47b0b0549b0c2d18c51f89c8cdeeb4bfb33a94be6cf",
+    "digest": "fcda1a0ebe4d2a6c9a250b3e0033da3a954c076517a1d072c5eb6e7ae07247d1",
     "item": 39,
     "question": "O-5"
    },
@@ -2172,7 +2172,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2186,7 +2186,7 @@
    ],
    "public_name": "contacts.give_address",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2194,7 +2194,7 @@
   },
   {
    "answer": {
-    "digest": "1a9d60841e776586fb76aae381b53595fcdf8afb6dc5ba26576110c4dcfc31bd",
+    "digest": "8e07c926a910a166c021e334aff642dae2e3a4cdff2e39361c6021159cb3c521",
     "item": 40,
     "question": "O-5"
    },
@@ -2211,7 +2211,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2227,13 +2227,13 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.give_address",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2241,7 +2241,7 @@
   },
   {
    "answer": {
-    "digest": "c2ba97275d3fd217054b171bf2594ca0f3a73d592d659217503a947b0a29730b",
+    "digest": "95606ad73d6006ee65ea66759a288530e9093a7827e22bbbfac724006b4105ff",
     "item": 41,
     "question": "O-5"
    },
@@ -2260,7 +2260,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2274,15 +2274,15 @@
    ],
    "public_name": "contacts.give_address",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_GIVE_ADDRESS#authorization",
+   "stops_at": "web_contacts::DESB_GIVE_ADDRESS#command",
    "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
   },
   {
    "answer": {
-    "digest": "4b118601a893ba0689a6778d457367dd017082afd8e52303bc0e49c8a4d195d6",
+    "digest": "37638bcd92147195e0fe4306a7d4669f0cc867b8b9e49ecb492db24738441cfb",
     "item": 42,
     "question": "O-5"
    },
@@ -2322,7 +2322,7 @@
   },
   {
    "answer": {
-    "digest": "3ed7fd1ea01c133bc093aa9b047c58a6c2be30fc36a68a02f6312c719da5504b",
+    "digest": "766cb068591c0e11333675fd470723377b1821a92fad8d78e3dcad2a13e3c07c",
     "item": 43,
     "question": "O-5"
    },
@@ -2341,7 +2341,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2355,15 +2355,15 @@
    ],
    "public_name": "contacts.mark_notice_uncertain",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_MARK_NOTICE_UNCERTAIN#authorization",
+   "stops_at": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command",
    "workflow": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN"
   },
   {
    "answer": {
-    "digest": "d73cc7b5f06d406fb7c2d28882e36d84ad0463b988c79293cc51cd58d467d325",
+    "digest": "bc3f091645efc904ceb2daa44ec4d1c44bfdd6a5afb76b90a39e7e30e67cf852",
     "item": 44,
     "question": "O-5"
    },
@@ -2389,7 +2389,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2403,7 +2403,7 @@
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2411,7 +2411,7 @@
   },
   {
    "answer": {
-    "digest": "d5e1236c5d7c74358dc7a28dd869ad95f48463f47fee31edff8a3f0499a41281",
+    "digest": "bcd8785d5f11043f0ccc0cc51236e4826da0d364364c71dee6c51ce1a9a71662",
     "item": 45,
     "question": "O-5"
    },
@@ -2437,7 +2437,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2453,13 +2453,13 @@
      "expect": "notice_failed",
      "public_name": "contacts.fail_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2467,7 +2467,7 @@
   },
   {
    "answer": {
-    "digest": "af0ddad3cc28885fdee29d895c7064e30b8f9e8b7a402f8ecc98aa6d5bf33f33",
+    "digest": "f3d3d10b4d2da02af11cb849f78d9424c1308604a5d12349d9d99ffa6ba94529",
     "item": 46,
     "question": "O-5"
    },
@@ -2493,7 +2493,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2509,13 +2509,13 @@
      "expect": "notice_uncertain",
      "public_name": "contacts.mark_notice_uncertain",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2523,7 +2523,7 @@
   },
   {
    "answer": {
-    "digest": "210173f143d2e0c954d113e34750422f83a28abe822c703653fbf51d91f1f6ed",
+    "digest": "f85d8ed1ed57c5ed4d461061b2ff7b492da39aa3a93fe5b4d8fcbedd5e35f57c",
     "item": 47,
     "question": "O-5"
    },
@@ -2540,7 +2540,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2556,13 +2556,13 @@
      "expect": "contact_forgotten",
      "public_name": "contacts.forget",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.give_address",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2570,7 +2570,7 @@
   },
   {
    "answer": {
-    "digest": "31ddbd9569c76e1b167b25162fd8a415b4ac603149ba0abd0ab136a3fc420dde",
+    "digest": "711d972171bf6bca729012119bdccda9dc226b0f7d8d129867b5deb4ecc4aebf",
     "item": 48,
     "question": "O-5"
    },
@@ -2596,7 +2596,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2612,7 +2612,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -2620,14 +2620,14 @@
      "expect": "contact_email_changed",
      "public_name": "contacts.change_email",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "current_email": "fakepeachy+new@gmail.com"
      }
     }
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2635,7 +2635,7 @@
   },
   {
    "answer": {
-    "digest": "54b89401742a43c7359dcc60ca4bbd9cdff83498d94dbf19e4338e872e6b10cb",
+    "digest": "fb38376fa054d38aee2d91fa1d3f437737c3369618c8f2a74df196b1cbb2db60",
     "item": 49,
     "question": "O-5"
    },
@@ -2664,7 +2664,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2680,7 +2680,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -2688,7 +2688,7 @@
      "expect": "contact_email_changed",
      "public_name": "contacts.change_email",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "current_email": "fakepeachy+new@gmail.com"
      }
     },
@@ -2697,7 +2697,7 @@
      "expect": "contact_forgotten",
      "public_name": "contacts.forget",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -2712,7 +2712,7 @@
   },
   {
    "answer": {
-    "digest": "a7a188ee961230d67e5f07182e5368550f456b756557e8f8fb103b80858d8d45",
+    "digest": "77bb41ccc39bbeda5c3dd4d21b390cdd803b575ad510a134d214dce889efe976",
     "item": 50,
     "question": "O-5"
    },
@@ -2742,7 +2742,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2758,13 +2758,13 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.accept_kyc",
    "request": {
-    "contact": "@rn_1",
+    "contact": "@register_contact_case_wants_wallet",
     "kyc_grounds": "passport checked"
    },
    "runs_against": "the component",
@@ -2773,7 +2773,7 @@
   },
   {
    "answer": {
-    "digest": "b120ee8a2d0ead5aa07723e2ec0becc2315edf1c2a8118ca19fbfd06b98dbe9f",
+    "digest": "97fff8fddd6f79fd49578c5be9b1a6fd3ed9f604d02a78cc5024eaf92e5e799a",
     "item": 51,
     "question": "O-5"
    },
@@ -2792,7 +2792,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2808,22 +2808,22 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.accept_kyc",
    "request": {
-    "contact": "@rn_1",
+    "contact": "@register_contact_case_wants_wallet",
     "kyc_grounds": "passport checked"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_ACCEPT_KYC#authorization",
+   "stops_at": "web_contacts::DESB_ACCEPT_KYC#command",
    "workflow": "web_contacts::DBWF_ACCEPT_KYC"
   },
   {
    "answer": {
-    "digest": "30cb630563fc63b63b595d7ed55faa2c154467edc769dda9ad1c87907abc16bc",
+    "digest": "0551bc48db1b664caedec11af13c9ee29313fbbe0f68049dbb22e0262002c2f0",
     "item": 52,
     "question": "O-5"
    },
@@ -2849,7 +2849,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2865,7 +2865,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -2873,14 +2873,14 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     }
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2888,7 +2888,7 @@
   },
   {
    "answer": {
-    "digest": "f8762a25d3420cd7335dcfd451276702f1e8c20e997c928078ba667d25d7bdfe",
+    "digest": "e3cc24727d0fe368214ac6a69f6568518d716ff263f61dc12656fe2273c140ef",
     "item": 53,
     "question": "O-5"
    },
@@ -2907,7 +2907,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2923,7 +2923,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -2931,7 +2931,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     }
@@ -2946,7 +2946,7 @@
   },
   {
    "answer": {
-    "digest": "98759e668ec407e17e85a12f4a219cc4e20bf444a2e2f05233114b1c3815aec3",
+    "digest": "c8467f1746eed47bac1d6f0d41e319c198bc51bbe6fc239a93329c16c462c994",
     "item": 54,
     "question": "O-5"
    },
@@ -2976,7 +2976,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -2992,13 +2992,13 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.reject_kyc",
    "request": {
-    "contact": "@rn_1",
+    "contact": "@register_contact_case_wants_wallet",
     "kyc_grounds": "document expired"
    },
    "runs_against": "the component",
@@ -3007,7 +3007,7 @@
   },
   {
    "answer": {
-    "digest": "626e46c67f5c3fd40ceaae7b7853e822ff426ec84f628b5355b9657dd6f4ce50",
+    "digest": "2fabc37c8e994b056a2cf375c32e8dac5668a905db0f000c81f8e795c2443a3a",
     "item": 55,
     "question": "O-5"
    },
@@ -3026,7 +3026,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3042,22 +3042,22 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.reject_kyc",
    "request": {
-    "contact": "@rn_1",
+    "contact": "@register_contact_case_wants_wallet",
     "kyc_grounds": "document expired"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_REJECT_KYC#authorization",
+   "stops_at": "web_contacts::DESB_REJECT_KYC#command",
    "workflow": "web_contacts::DBWF_REJECT_KYC"
   },
   {
    "answer": {
-    "digest": "4439c0e296e3cc864ce95025d529c7c300f04e8581d5142d3d4aeaed42eef252",
+    "digest": "a14d23d86c88d6a1c5fe6b1c91b675e511436c9d90c7cdb8bf7be2f7195764b1",
     "item": 56,
     "question": "O-5"
    },
@@ -3076,7 +3076,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3092,7 +3092,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3100,7 +3100,7 @@
      "expect": "kyc_rejected",
      "public_name": "contacts.reject_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "document expired"
      }
     }
@@ -3115,7 +3115,7 @@
   },
   {
    "answer": {
-    "digest": "0fc504980f607e8c946757a556f67ec85126b97f8ac27eae513dc8f673f068aa",
+    "digest": "eb0d57e50945a666e227ee66676edb55e5cf4549fa4b82d08f92c3080f6e1859",
     "item": 57,
     "question": "O-5"
    },
@@ -3141,7 +3141,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3157,7 +3157,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3165,14 +3165,14 @@
      "expect": "kyc_rejected",
      "public_name": "contacts.reject_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "document expired"
      }
     }
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -3180,7 +3180,7 @@
   },
   {
    "answer": {
-    "digest": "e5c2197ca69383cce9e61e2e59101392bf8fa39da15902a542bae50ab5522296",
+    "digest": "6a83be058bdfc39b8b1ca6149be95dcaf0928e85e57e1e33d63f73fe02c53309",
     "item": 58,
     "question": "O-5"
    },
@@ -3199,7 +3199,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3215,7 +3215,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3223,7 +3223,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     }
@@ -3238,7 +3238,7 @@
   },
   {
    "answer": {
-    "digest": "14c939dce7147b053047d3730ddbc1c01851668fd417cbcaceb6f3cebacfec4d",
+    "digest": "75e23b393d633562cbc873b27eaa0cf773133a86e1516d713aaa6e0af27dbe43",
     "item": 59,
     "question": "O-5"
    },
@@ -3257,7 +3257,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3273,7 +3273,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3281,7 +3281,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     }
@@ -3291,12 +3291,12 @@
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_GIVE_PSEUDONYM#authorization",
+   "stops_at": "web_contacts::DESB_GIVE_PSEUDONYM#command",
    "workflow": "web_contacts::DBWF_GIVE_PSEUDONYM"
   },
   {
    "answer": {
-    "digest": "8d49d30f26a76341061b37962d13b7d0d32607d6a36cbe7c86d3ce0e10b7aa9b",
+    "digest": "58f20512072287b7568b5283dfc5c2efafeb1717da02c1bef57cefa0a5790b88",
     "item": 60,
     "question": "O-5"
    },
@@ -3323,7 +3323,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3339,7 +3339,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3347,14 +3347,14 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     }
    ],
    "public_name": "contacts.request_wallet_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -3362,7 +3362,7 @@
   },
   {
    "answer": {
-    "digest": "928889086d69d4e310181402ebf320148d5e9dfaf9f71949323404795746e828",
+    "digest": "4f295ee5ac0fc65dde9a5e6df363274b56cbaec56d26a13fdd6e4ad467ed4f54",
     "item": 61,
     "question": "O-5"
    },
@@ -3381,7 +3381,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3397,7 +3397,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3405,22 +3405,22 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     }
    ],
    "public_name": "contacts.request_wallet_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_REQUEST_WALLET_NOTICE#authorization",
+   "stops_at": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command",
    "workflow": "web_contacts::DBWF_REQUEST_WALLET_NOTICE"
   },
   {
    "answer": {
-    "digest": "e9ee89af06f999b1b2bc07e7a536683ff1c30cd40ab0784fae7dad9d98a4df5d",
+    "digest": "b8ffae5124bc3c659b1b37597d7df5682c531718662fb3d45aa9734ff299b0b6",
     "item": 62,
     "question": "O-5"
    },
@@ -3447,7 +3447,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3463,7 +3463,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3471,7 +3471,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     },
@@ -3480,13 +3480,13 @@
      "expect": "wallet_notice_requested",
      "public_name": "contacts.request_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.complete_wallet_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -3494,7 +3494,7 @@
   },
   {
    "answer": {
-    "digest": "eed29958f5772862bc7285d33ae300857bf81522cc72bcc796899109f22424ea",
+    "digest": "ae341a14b54b56b22ded245791f2f8e79dd7bf028f766d93f9373c2f4d140759",
     "item": 63,
     "question": "O-5"
    },
@@ -3513,7 +3513,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3529,7 +3529,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3537,7 +3537,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     },
@@ -3546,21 +3546,21 @@
      "expect": "wallet_notice_requested",
      "public_name": "contacts.request_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.complete_wallet_notice",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_COMPLETE_WALLET_NOTICE#authorization",
+   "stops_at": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command",
    "workflow": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE"
   },
   {
    "answer": {
-    "digest": "c10d73b0247aaed5715d0c1d80385a4f803dd37ae9a95f3c97465b958d4c51e4",
+    "digest": "53706bc4c1a0d24e9c729242c9ad1dc4c621af43fe55aa798f1ebaf20d647b61",
     "item": 64,
     "question": "O-5"
    },
@@ -3579,7 +3579,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3595,7 +3595,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3603,7 +3603,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     },
@@ -3612,13 +3612,13 @@
      "expect": "wallet_notice_requested",
      "public_name": "contacts.request_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.give_address",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -3626,7 +3626,7 @@
   },
   {
    "answer": {
-    "digest": "1e85c517ea2d6e131759952a64829e44a283630a83f9d566193ce6e57280f2d5",
+    "digest": "91b809abd2d994442bca516f0612e628dd5d38893a36cfe5c153aa7985203837",
     "item": 65,
     "question": "O-5"
    },
@@ -3645,7 +3645,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3661,7 +3661,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3669,7 +3669,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     },
@@ -3678,7 +3678,7 @@
      "expect": "wallet_notice_requested",
      "public_name": "contacts.request_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3686,7 +3686,7 @@
      "expect": "wallet_notice_sent",
      "public_name": "contacts.complete_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -3700,7 +3700,7 @@
   },
   {
    "answer": {
-    "digest": "c8d9696c566df97f8527b381aa74fa5203f42cc85723ff7d534cd505d9054821",
+    "digest": "111bcd3b018dc1c53c5e648a51326e3b78a6432b049ef76df5e9fe3869c715ef",
     "item": 66,
     "question": "O-5"
    },
@@ -3726,7 +3726,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3742,7 +3742,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3750,7 +3750,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     },
@@ -3759,7 +3759,7 @@
      "expect": "wallet_notice_requested",
      "public_name": "contacts.request_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3767,13 +3767,13 @@
      "expect": "wallet_notice_sent",
      "public_name": "contacts.complete_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
    "public_name": "contacts.forget",
    "request": {
-    "contact": "@rn_1"
+    "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -3781,7 +3781,7 @@
   },
   {
    "answer": {
-    "digest": "29421ca0a7d0a6246036ac57de3d63eac86679422d78bbb3718d1ddb2cceed02",
+    "digest": "862dd20f8f8471f8eab87da54f8b8b61c7e10009b38d1af790633476573ebd95",
     "item": 67,
     "question": "O-5"
    },
@@ -3800,7 +3800,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3816,7 +3816,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3824,7 +3824,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     },
@@ -3833,7 +3833,7 @@
      "expect": "wallet_notice_requested",
      "public_name": "contacts.request_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3841,7 +3841,7 @@
      "expect": "wallet_notice_sent",
      "public_name": "contacts.complete_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -3855,7 +3855,7 @@
   },
   {
    "answer": {
-    "digest": "07ffbbdae3382a0c577b4a40416596fea7b32359f44519689ffefc3474d8a7e4",
+    "digest": "d1efe0c5256546ab110e7e946a7fc78f0741e34d2e2d32d8f824ea0a2c651bfe",
     "item": 68,
     "question": "O-5"
    },
@@ -3874,7 +3874,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "register_contact_case_wants_wallet",
      "caller": "fakepeachy@gmail.com",
      "expect": "contact_registered",
      "public_name": "contacts.register",
@@ -3890,7 +3890,7 @@
      "expect": "registration_completed",
      "public_name": "contacts.complete_registration",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3898,7 +3898,7 @@
      "expect": "kyc_accepted",
      "public_name": "contacts.accept_kyc",
      "request": {
-      "contact": "@rn_1",
+      "contact": "@register_contact_case_wants_wallet",
       "kyc_grounds": "passport checked"
      }
     },
@@ -3907,7 +3907,7 @@
      "expect": "wallet_notice_requested",
      "public_name": "contacts.request_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     },
     {
@@ -3915,7 +3915,7 @@
      "expect": "wallet_notice_sent",
      "public_name": "contacts.complete_wallet_notice",
      "request": {
-      "contact": "@rn_1"
+      "contact": "@register_contact_case_wants_wallet"
      }
     }
    ],
@@ -3924,7 +3924,7 @@
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBTI_VOUCH_FOR_SHOPPER#authorization",
+   "stops_at": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command",
    "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
   }
  ],

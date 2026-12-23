@@ -11,18 +11,15 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.vouch_for_shopper
-        authorization: {when: "actor.name == 'web_shop'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: current_email, from: the name the person signed in with}
     - service:
         contract: web_contacts::DBSC_SHOPPER
-        authorized_by: {constitution: web_contacts::DPCN_WEB_CONTACTS, requirement: WC-110}
         inputs:
           - {input: current_email, field: name}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: c8395753f7a3fe47f98642b346b3525652f28a3c872ce5e8a18e45c25ab6982d}
       - {question: B-6, digest: 15c747519876a3adc40466f5820b055bb2642b10bb1dd8d4f14a532a8981f34a}
       - {question: O-1, digest: c68062c2e49fbd1d6851aece355d28c19cc4bcaf074596c1c4f0edd356ed98c4}
       - {question: O-6, digest: c2e7ac53362a9140ddc75e5109c8f9d29d3659b5afd97dca7f0f576d0068df1a}

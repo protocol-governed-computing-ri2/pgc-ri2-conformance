@@ -1,33 +1,33 @@
 # Run cases
 
-> Drawn by `draw_diagrams.py` from the package's blocks. Do not edit: `check_cr.py` draws it again and compares.
+> Drawn by `draw_diagrams.py` from the package's elements. Do not edit: `check_cr.py` draws it again and compares.
 
 | Case | Given | Request | Then | Shows | Runs |
 | --- | --- | --- | --- | --- | --- |
-| RN-1, A person who wants a wallet registers | no contacts | first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: True | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
-| RN-2, A person registers, with web wallet left out | no contacts | first name: Gomer, last name: Adams, current email: gomer.adams@omnibachi.org | contact registered | Thank you for registering. | in RI-2 |
-| RN-3, A person with one name registers | no contacts | first name: Bachi, current email: centristuprising@gmail.com, web wallet: True | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
-| RN-4, An address is registered once, ignoring case and spaces | the contact of RN-1 | first name: Bachi, current email:  FakePeachy@Gmail.com  | refused, email already registered | This email address is already registered. Please log in. | in RI-2 |
-| RN-5, The first name is required | no contacts | first name:    , current email: isha.adams@omnibachi.org | refused | Please enter your first name and current email. | in RI-2 |
-| RN-6, The current email must be valid | no contacts | first name: Isha, last name: Adams, current email: isha.adams@omnibachi | refused | Please check your current email. | in RI-2 |
-| RN-7, A name holds no < > or @ | no contacts | first name: L<iam>, last name: Adams, current email: liam.adams@omnibachi.org | refused | Please check your name. | in RI-2 |
-| RN-8, A person who wants no wallet registers | no contacts | first name: Liam, last name: Adams, current email: liam.adams@omnibachi.org, web wallet: False | contact registered | Thank you for registering. | in RI-2 |
-| RN-9, A caller the platform cannot name may not register | no contacts | first name: Liam, last name: Adams, current email: liam.adams@omnibachi.org | refused | Registration is not available. | in RI-2 |
-| RN-10, A person views their own contact | the contact of RN-1 | contact: @RN-1 | contact viewed | — | in RI-2 |
-| RN-11, A person may not view another's contact | the contacts of RN-1 and RN-2 | contact: @RN-2 | refused | Not authorized. | in RI-2 |
-| RN-12, A caller the platform cannot name may not view | the contact of RN-1 | contact: @RN-1 | refused | Not authorized. | in RI-2 |
-| RN-13, The administrator lists contacts | the contacts of RN-1 and RN-2 |  | contacts listed | — | in RI-2 |
-| RN-14, A person may not list contacts | the contact of RN-1 |  | refused | Not authorized. | in RI-2 |
-| RN-15, A person changes their current email | the contact of RN-1 | contact: @RN-1, current email: fakepeachy+new@gmail.com | contact email changed | — | in RI-2 |
-| RN-16, A new current email must be free | the contacts of RN-1 and RN-2 | contact: @RN-1, current email: gomer.adams@omnibachi.org | refused, email already registered | This email address is already registered. | in RI-2 |
-| RN-17, A new current email must be valid | the contact of RN-1 | contact: @RN-1, current email: fakepeachy@gmail | refused | Please check your current email. | in RI-2 |
-| RN-18, A caller the platform cannot name may not change an email | the contact of RN-1 | contact: @RN-1, current email: fakepeachy+new@gmail.com | refused | Not authorized. | in RI-2 |
-| RN-19, A registration email stays taken after the current email changes | the contact of RN-1, whose current email changed as in RN-15 | first name: Isha, last name: Adams, current email: fakepeachy@gmail.com | refused, email already registered | This email address is already registered. Please log in. | in RI-2 |
-| RN-20, A person asks to be forgotten | the contact of RN-1 | contact: @RN-1 | contact forgotten | The contact is deleted. | in RI-2 |
-| RN-21, A caller the platform cannot name may not forget a contact | the contact of RN-1 | contact: @RN-1 | refused | Not authorized. | in RI-2 |
-| RN-22, A forgotten person's address is free again | the contact of RN-1, forgotten as in RN-20 | first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: True | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
-| RN-23, The administrator forgets a contact | the contact of RN-2 | contact: @RN-2 | contact forgotten | The contact is deleted. | in RI-2 |
-| RN-24, A member verifies a registered person | the contact of RN-1 | current email: fakepeachy@gmail.com | person verified | — | in RI-2 |
-| RN-25, A member verifies a person who is not registered | no contacts | current email: liam.adams@omnibachi.org | person verified | — | in RI-2 |
-| RN-26, Only a member domain verifies | the contact of RN-1 | current email: fakepeachy@gmail.com | refused | Not authorized. | in RI-2 |
-| RN-27, A member verifies an address of spaces only | the contact of RN-1 | current email:     | person verified | — | in RI-2 |
+| register_contact/case.wants_wallet, A person who wants a wallet registers | no contacts | first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: True | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
+| register_contact/case.wallet_left_out, A person registers, with web wallet left out | no contacts | first name: Gomer, last name: Adams, current email: gomer.adams@omnibachi.org | contact registered | Thank you for registering. | in RI-2 |
+| register_contact/case.one_name, A person with one name registers | no contacts | first name: Bachi, current email: centristuprising@gmail.com, web wallet: True | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
+| register_contact/case.already_registered, An address is registered once, ignoring case and spaces | the contact of register_contact/case.wants_wallet | first name: Bachi, current email:  FakePeachy@Gmail.com  | refused, email already registered | This email address is already registered. Please log in. | in RI-2 |
+| register_contact/case.first_name_required, The first name is required | no contacts | first name:    , current email: isha.adams@omnibachi.org | refused | Please enter your first name and current email. | in RI-2 |
+| register_contact/case.invalid_email, The current email must be valid | no contacts | first name: Isha, last name: Adams, current email: isha.adams@omnibachi | refused | Please check your current email. | in RI-2 |
+| register_contact/case.name_symbols, A name holds no < > or @ | no contacts | first name: L<iam>, last name: Adams, current email: liam.adams@omnibachi.org | refused | Please check your name. | in RI-2 |
+| register_contact/case.wants_no_wallet, A person who wants no wallet registers | no contacts | first name: Liam, last name: Adams, current email: liam.adams@omnibachi.org, web wallet: False | contact registered | Thank you for registering. | in RI-2 |
+| register_contact/case.unnamed_caller, A caller the platform cannot name may not register | no contacts | first name: Liam, last name: Adams, current email: liam.adams@omnibachi.org | refused | Registration is not available. | in RI-2 |
+| view_contact/case.own_contact, A person views their own contact | the contact of register_contact/case.wants_wallet | contact: @register_contact/case.wants_wallet | contact viewed | — | in RI-2 |
+| view_contact/case.another_contact, A person may not view another's contact | the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out | contact: @register_contact/case.wallet_left_out | refused | Not authorized. | in RI-2 |
+| view_contact/case.unnamed_caller, A caller the platform cannot name may not view | the contact of register_contact/case.wants_wallet | contact: @register_contact/case.wants_wallet | refused | Not authorized. | in RI-2 |
+| list_contacts/case.administrator_lists, The administrator lists contacts | the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out |  | contacts listed | — | in RI-2 |
+| list_contacts/case.person_may_not_list, A person may not list contacts | the contact of register_contact/case.wants_wallet |  | refused | Not authorized. | in RI-2 |
+| change_contact_email/case.changes_email, A person changes their current email | the contact of register_contact/case.wants_wallet | contact: @register_contact/case.wants_wallet, current email: fakepeachy+new@gmail.com | contact email changed | — | in RI-2 |
+| change_contact_email/case.email_taken, A new current email must be free | the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out | contact: @register_contact/case.wants_wallet, current email: gomer.adams@omnibachi.org | refused, email already registered | This email address is already registered. | in RI-2 |
+| change_contact_email/case.invalid_email, A new current email must be valid | the contact of register_contact/case.wants_wallet | contact: @register_contact/case.wants_wallet, current email: fakepeachy@gmail | refused | Please check your current email. | in RI-2 |
+| change_contact_email/case.unnamed_caller, A caller the platform cannot name may not change an email | the contact of register_contact/case.wants_wallet | contact: @register_contact/case.wants_wallet, current email: fakepeachy+new@gmail.com | refused | Not authorized. | in RI-2 |
+| register_contact/case.registration_email_stays_taken, A registration email stays taken after the current email changes | the contact of register_contact/case.wants_wallet, whose current email changed as in change_contact_email/case.changes_email | first name: Isha, last name: Adams, current email: fakepeachy@gmail.com | refused, email already registered | This email address is already registered. Please log in. | in RI-2 |
+| forget_contact/case.person_forgets, A person asks to be forgotten | the contact of register_contact/case.wants_wallet | contact: @register_contact/case.wants_wallet | contact forgotten | The contact is deleted. | in RI-2 |
+| forget_contact/case.unnamed_caller, A caller the platform cannot name may not forget a contact | the contact of register_contact/case.wants_wallet | contact: @register_contact/case.wants_wallet | refused | Not authorized. | in RI-2 |
+| register_contact/case.address_free_after_forget, A forgotten person's address is free again | the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets | first name: Bachi, last name: Peachy, current email: fakepeachy@gmail.com, web wallet: True | contact registered | Thank you for registering. We will send another email after a wallet is set up. | in RI-2 |
+| forget_contact/case.administrator_forgets, The administrator forgets a contact | the contact of register_contact/case.wallet_left_out | contact: @register_contact/case.wallet_left_out | contact forgotten | The contact is deleted. | in RI-2 |
+| verify_person/case.registered, A member verifies a registered person | the contact of register_contact/case.wants_wallet | current email: fakepeachy@gmail.com | person verified | — | in RI-2 |
+| verify_person/case.not_registered, A member verifies a person who is not registered | no contacts | current email: liam.adams@omnibachi.org | person verified | — | in RI-2 |
+| verify_person/case.only_member_domain, Only a member domain verifies | the contact of register_contact/case.wants_wallet | current email: fakepeachy@gmail.com | refused | Not authorized. | in RI-2 |
+| verify_person/case.blank_address, A member verifies an address of spaces only | the contact of register_contact/case.wants_wallet | current email:     | person verified | — | in RI-2 |

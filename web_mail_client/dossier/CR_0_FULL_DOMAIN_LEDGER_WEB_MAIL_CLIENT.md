@@ -18,13 +18,14 @@ name: web_mail_client
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials.
+statement: One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, or a wallet notice once their wallets open, at the address web_contacts gives at send time, and keeps that address nowhere.
 leaves_out:
   - Several people or several mailboxes.
   - Folders other than the inbox, and moving or deleting messages.
   - Marks other than read and flagged, and marking several messages at once.
   - Copies and blind copies, attachments, HTML display, replies, forwards and drafts.
   - Search, sorting and threads.
+  - Sending a notice again.
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -82,6 +83,16 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
     - Not authorized.
     - The message was not sent.
     - The mail server's answer does not say whether it took the request.
+- through: a request from web_contacts
+  enters:
+    reference: web_contacts' own reference for the person
+  sees: the outcome, and nothing else
+  updates: one sent notice, at Gmail
+  messages:
+    - Not authorized.
+    - The notice was not sent.
+    - The mail server's answer does not say whether it took the notice.
+    - web_contacts gave no address, so no notice went out.
 ```
 
 ### Back office: the support staff's view
@@ -118,8 +129,8 @@ owner: the web_mail_client owner
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
 answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
 ```yaml
-concern:
-  of: platform::PPAU_DOMAINS
+authority:
+  basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -135,6 +146,8 @@ fields: `actor`, `identified_by`; `signs_in_through`, for a person another membe
 ```yaml
 - actor: mailbox owner
   identified_by: the name a person declares in the page's name field, taken on trust. The service runs on this machine only
+- actor: web_contacts
+  identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
 ```
 
 ### B-5 · authorization · Which actors may call each operation, and when?
@@ -173,6 +186,14 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   keeps: the activity trail keeps every request, admitted or refused
   checked: before the service reaches the mailbox
   reason: only the mailbox owner sends from the mailbox
+- operation: send notice
+  actors:
+    - web_contacts
+  when: actor.name == 'web_contacts'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before the service reaches web_contacts or the mailbox
+  reason: only web_contacts asks for a notice, and only about a person it registered (actor.web_contacts)
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -225,6 +246,18 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
   says:
     not sent: The message was not sent.
     outcome unknown: The mail server's answer does not say whether it took the request.
+- operation: send notice
+  public_name: web_mail_client.send_notice
+  result_classes:
+    notice sent: accepted
+    notice not sent: refused
+    notice uncertain: unavailable
+    no address: unavailable
+    refused: refused
+  says:
+    notice not sent: The notice was not sent.
+    notice uncertain: The mail server's answer does not say whether it took the notice.
+    no address: web_contacts gave no address, so no notice went out.
 ```
 
 ### B-7 · subdomain · Which parts of the domain own their own records?
@@ -238,7 +271,8 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-[]
+- federation: web
+  reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ## O. Operations
@@ -328,6 +362,47 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     - refused
   routes: []
   type: simple
+- operation: send notice
+  does: create
+  thing: a message, sent from the mailbox
+  creates: one sent notice, which the mail server keeps in its sent folder
+  inputs:
+    reference:
+      type: text
+      required: true
+      means: web_contacts' own reference for the person
+    subject:
+      type: text
+      required: false
+      when_empty: Thank you for registering
+      means: the notice's subject
+    text:
+      type: text
+      required: false
+      when_empty: Thank you for registering with web_contacts.
+      means: the notice's plain text
+  outcomes:
+    - notice sent
+    - notice not sent
+    - notice uncertain
+    - no address
+    - refused
+  asks:
+    from: web_contacts
+    service: address
+    takes:
+      reference: reference
+    gives:
+      current email:
+        type: text
+        as: to
+    ends:
+      address given: goes on
+      refused, notice not pending: no address
+      refused: no address
+      no reply: no address
+  routes: []
+  type: simple
 ```
 
 ### O-2 · rule · What must an operation meet?
@@ -377,6 +452,10 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
 - operation: send message
   event: message sent
   meaning: The person sent a message from their mailbox, through the mail server.
+  carries: []
+- operation: send notice
+  event: notice sent
+  meaning: The mailbox sent a notice web_contacts asked for.
   carries: []
 ```
 
@@ -976,13 +1055,52 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     message: Not authorized.
   keeps: nothing in the sent folder, and only a trail entry with S0
   because: only the exact name mailbox owner may send, and the name is checked first
+- when: send notice
+  caller: web_contacts
+  given:
+    inbox: []
+  request:
+    reference: 9e1c47b2
+  then: no address
+  shows:
+    message: web_contacts gave no address, so no notice went out.
+  keeps: a trail entry, and nothing in the sent folder
+  because: no member answers the address request here, so the ask ends in no reply
+- when: send notice
+  caller: mailbox owner
+  given:
+    inbox: []
+  request:
+    reference: 9e1c47b2
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_contacts asks for a notice
 ```
 
 ### O-6 · listens · Which operation does an event start?
 `many` · seeds `DPCN`, `DBTI` · traces `3a` §8
 fields: `operation`, the O-1 operation the answer starts; one of `event`, `request` or `reply`, what starts it; `from`, the member whose event, request or reply it is; `outcome`, for a reply, the reply's outcome; `inputs`, one for each input of the operation the answer fills, each with `input` and one of `carried`, `field`, `value` or `about`; `when`, for a join, the `carried` state or the record a reply is about, and the lifecycle states it must stand `in`; `holds` in CEL over `event`, the values the event carries, when the domain acts only on some of them; `refuses_with`, with `holds`; `reason`, why the domain lets the answer start the operation. An `event` is an O-4 event another operation announces, or with `from` an event another member of a federation publishes: each input then names `carried`, one of the C-1 states the event carries, and `field`, one of the fields O-4 says the event carries with that state, or none for the state's identifier, or `value`, a fixed text in place of `carried`. A `request` names a C-7 service the domain serves, with `from`, the member whose requests start the operation: each input then names `field`, one of the fields the service takes, or `value`, a fixed text. A `reply` names the C-7 service of the member `from` that the domain asked, with `outcome`, the reply's outcome: each input then names `about`, which takes the record the request was about, or `field`, one of the fields the reply gives; and `when` names only `in`, the lifecycle states that record must stand in. The event, request or reply grants no authority: the answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
 ```yaml
-[]
+- operation: send notice
+  request: notice
+  from: web_contacts
+  inputs:
+    - input: reference
+      field: reference
+  reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+- operation: send notice
+  request: wallet notice
+  from: web_contacts
+  inputs:
+    - input: reference
+      field: reference
+    - input: subject
+      value: Your wallets are open
+    - input: text
+      value: web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.
+  reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
 ```
 
 ### O-7 · waits · Which operation does time start?
@@ -1112,6 +1230,14 @@ fields: `operation`; `reaches`, an outside system the platform offers, such as a
     not_mutated: not sent
     unknown: outcome unknown
   gives: {}
+- operation: send notice
+  reaches: a mail server
+  asks: send
+  answers:
+    mutated: notice sent
+    not_mutated: notice not sent
+    unknown: notice uncertain
+  gives: {}
 ```
 
 ## M. Asked by the machine
@@ -1120,7 +1246,44 @@ fields: `operation`; `reaches`, an outside system the platform offers, such as a
 `many` · seeds `DBSC`, `DPCN` · traces `2a` §7.4
 fields: `service`, a word, named once in the domain; `takes`, each field a request holds, with its `type`; a field named `reference` holds the caller's own reference for the record its request is about; `replies`, each reply outcome, with the fields it `gives`, each with its `type`; `delivery`, `queued`, delivered at least once, retried and then parked, or `interactive`, which keeps its caller waiting; `reply_within`, a whole number of seconds a caller waits for a reply; `rule`, one sentence for the delivery class's rule, which the machine writes as a row of the domain constitution; `reason`, why the domain serves the request. An O-6 answer names which operation each request starts
 ```yaml
-[]
+- service: notice
+  takes:
+    reference:
+      type: text
+  replies:
+    notice sent:
+      gives: {}
+    notice not sent:
+      gives: {}
+    notice uncertain:
+      gives: {}
+    no address:
+      gives: {}
+    refused:
+      gives: {}
+  delivery: queued
+  reply_within: 600
+  rule: web_mail_client acts once on each notice request, and its reply gives only the outcome
+  reason: web_contacts registers people, and the mailbox thanks each one
+- service: wallet notice
+  takes:
+    reference:
+      type: text
+  replies:
+    notice sent:
+      gives: {}
+    notice not sent:
+      gives: {}
+    notice uncertain:
+      gives: {}
+    no address:
+      gives: {}
+    refused:
+      gives: {}
+  delivery: queued
+  reply_within: 600
+  rule: web_mail_client acts once on each wallet notice request, and its reply gives only the outcome
+  reason: web_contacts tells a person their wallets are open, and the mailbox sends that email
 ```
 
 ### M-1 · binding · Where does a capability run, or keep its state?
@@ -1134,6 +1297,8 @@ fields: `capability`, `place`. Answer only when the machine asks. `[]` means it 
 - capability: mark message
   place: mailbox
 - capability: send message
+  place: mailbox
+- capability: send notice
   place: mailbox
 ```
 
@@ -1179,6 +1344,12 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
   means: the line that names what a message is about
 - term: text
   means: a message's plain text, the body the person writes or reads
+- term: reference
+  means: web_contacts' own reference for a person, which it gives web_mail_client alone. Not the person's email address
+- term: notice
+  means: The message the mailbox sends a person web_contacts registered, on web_contacts' request
+- term: wallet notice
+  means: The message the mailbox sends a person once their wallets open, on web_contacts' request, in the mailbox owner's words. Not the notice
 ```
 
 ## X. Open and parked

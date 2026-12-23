@@ -1,0 +1,133 @@
+{
+ "proposal": "WEB",
+ "profile": "platform::PPNP_LOCAL_UNSIGNED",
+ "proposed_by": "federation_steward",
+ "name": "web.0@local_unsigned.0",
+ "lists": "federation-policy",
+ "cases": [
+  {
+   "name": "the generated manifest",
+   "steps": [],
+   "expect": null
+  },
+  {
+   "name": "F1: a member names a release the store does not hold",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "release: web_mail_client.1@local_unsigned.0",
+     "new": "release: web_mail_client.7@local_unsigned.0"
+    }
+   ],
+   "law": "F1",
+   "expect": "F1: member web_mail_client: the store holds no seal named web_mail_client.7@local_unsigned.0:binding or web_mail_client.7@local_unsigned.0:behavior"
+  },
+  {
+   "name": "F5: a later manifest version seals on the genesis, not on the version before it",
+   "release": "web.1@local_unsigned.0",
+   "steps": [],
+   "law": "F5",
+   "expect": "F5: web.1@local_unsigned.0 seals on version 0"
+  },
+  {
+   "name": "F6 (SF-14): the manifest composes a federation its members have not accepted",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_PROFILE/FPNP_WEB.yaml",
+     "old": "identity: web::FPNP_WEB",
+     "new": "identity: other_suite::FPNP_OTHER_SUITE"
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "governed_by: [web::FPNP_WEB]",
+     "new": "governed_by: [other_suite::FPNP_OTHER_SUITE]"
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "federation: web::FPNP_WEB",
+     "new": "federation: other_suite::FPNP_OTHER_SUITE"
+    }
+   ],
+   "law": "F6",
+   "expect": "F6: member web_contacts does not accept other_suite: its sealed profile names no such federation"
+  },
+  {
+   "name": "F7: a permit names a caller that is no member",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "caller: web_contacts,",
+     "new": "caller: web_stranger,"
+    }
+   ],
+   "expect": "F7: the manifest lets web_stranger ask web_mail_client::DBSC_NOTICE, and web_stranger or web_mail_client is no member"
+  },
+  {
+   "name": "F7: a permit names a service its provider does not serve",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "contract: web_contacts::DBSC_ADDRESS",
+     "new": "contract: web_contacts::DBSC_PHONE"
+    }
+   ],
+   "expect": "F7: the manifest lets web_mail_client ask web_contacts::DBSC_PHONE, and the seal of web_contacts holds no such service contract"
+  },
+  {
+   "name": "F8: a member asks a service the manifest does not permit",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "    - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}\n",
+     "new": ""
+    }
+   ],
+   "expect": "F8: web_mail_client requests or asks web_contacts::DBSC_ADDRESS, and the manifest permits no such request"
+  },
+  {
+   "name": "F8: a member requests a service the manifest does not permit",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "    - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}\n",
+     "new": ""
+    }
+   ],
+   "expect": "F8: web_contacts requests or asks web_mail_client::DBSC_NOTICE, and the manifest permits no such request"
+  },
+  {
+   "name": "F3: the manifest lets a member take an event its publisher does not publish",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "  requests:\n",
+     "new": "  subscriptions:\n    - {publisher: web_contacts, event: registration_completed, subscriber: web_wallet}\n  requests:\n"
+    }
+   ],
+   "law": "F3",
+   "expect": "F3: web_wallet subscribes to web_contacts::DBEV_REGISTRATION_COMPLETED, which web_contacts's seal does not publish"
+  },
+  {
+   "name": "F3: a subscription names a subscriber that is no member",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "  requests:\n",
+     "new": "  subscriptions:\n    - {publisher: web_contacts, event: registration_completed, subscriber: web_stranger}\n  requests:\n"
+    }
+   ],
+   "law": "F3",
+   "expect": "F3: the subscription to registration_completed names web_contacts and web_stranger, and the manifest lists no such member"
+  }
+ ]
+}

@@ -11,20 +11,17 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.request_wallet_notice
-        authorization: {when: "actor.name == 'web_wallet'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: contact, from: the contact web_wallet enrolled}
     - reply:
         contract: web_wallet::DBSC_ENROLL
         outcome: user_enrolled
-        authorized_by: {constitution: web_contacts::DPCN_WEB_CONTACTS, requirement: WC-108}
         inputs:
           - {input: contact, from: about}
         when: {in: [kyc_accepted]}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 5c37fda36b10cf74b2866b0dc19fcf252f61bf35e2b42c15dcb2afb7bae63a49}
       - {question: B-6, digest: 62730f82a742b137889bbd21f98d0cfc2ea752a7a25ed343d1a153473bf2f677}
       - {question: O-1, digest: f79ec0cf69396f56686f9dc7482b1d749b674139f8570816987685d0e678f6ba}
       - {question: O-6, digest: 0e50789cbbf5c8bf1c2cca7eccc6ca4451d751c2fcabbfba2e4fe86929c72c30}

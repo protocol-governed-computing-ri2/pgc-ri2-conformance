@@ -11,15 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.retry_notice
-        authorization:
-          when: "actor.name == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: contact, from: the contact id}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 29af95f9aad2448848542f792b8d3405842e2320795ac1b439577fdfe525358c}
       - {question: B-6, digest: bd7f205495ce8ed40b6eb0ebe9ed21c1fd18842ebecdcceb6c82f6750722079c}
       - {question: O-1, digest: 925333f7a406d46e34c86b3727f4509eed1a04e61a127b2e7dfc59cbaf320ef7}

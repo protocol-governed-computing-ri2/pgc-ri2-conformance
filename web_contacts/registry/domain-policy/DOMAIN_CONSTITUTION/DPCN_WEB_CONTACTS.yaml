@@ -10,7 +10,7 @@ envelope:
 declaration:
   restates:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
-    digest: 627d94d913aa56639af7df8b9e5481d51a39b268cf74c6c3d03516c58931a148
+    digest: 2e4ac92550470100c55c6fb6407736e0a1d375cde2c19f4e6847e3cdfab4d9a2
   applies_to: [domain_behavior]
   enforcement:
     - requirement: WC-1
@@ -38,72 +38,56 @@ declaration:
       evidence: observational
       title: "give address on web_mail_client's request for address"
       reason: "web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds"
-      authorizes: {operation: give_address, from: web_mail_client, on_request: address}
     - requirement: WC-102
       checked: execution
       evidence: observational
       title: "complete registration on web_mail_client's reply notice sent to notice"
       reason: a person is registered once the notice reaches them
-      authorizes: {operation: complete_registration, on_reply: web_mail_client::DBSC_NOTICE, outcome: notice_sent}
     - requirement: WC-103
       checked: execution
       evidence: observational
       title: "fail notice on web_mail_client's reply notice not sent to notice"
       reason: "the mail server refused the notice, so the administrator may retry it"
-      authorizes: {operation: fail_notice, on_reply: web_mail_client::DBSC_NOTICE, outcome: notice_not_sent}
     - requirement: WC-104
       checked: execution
       evidence: observational
       title: "fail notice on web_mail_client's reply no address to notice"
       reason: "web_mail_client sent nothing, so the administrator may retry it"
-      authorizes: {operation: fail_notice, on_reply: web_mail_client::DBSC_NOTICE, outcome: no_address}
     - requirement: WC-105
       checked: execution
       evidence: observational
       title: "fail notice on web_mail_client's reply refused to notice"
       reason: "web_mail_client refused the request, so nothing was sent"
-      authorizes: {operation: fail_notice, on_reply: web_mail_client::DBSC_NOTICE, outcome: refused}
     - requirement: WC-106
       checked: execution
       evidence: observational
       title: "mark notice uncertain on web_mail_client's reply notice uncertain to notice"
       reason: "the person may have the email, so nobody sends it again on their own"
-      authorizes: {operation: mark_notice_uncertain, on_reply: web_mail_client::DBSC_NOTICE, outcome: notice_uncertain}
     - requirement: WC-107
       checked: execution
       evidence: observational
       title: "give pseudonym on web_wallet's request for pseudonym"
       reason: "a person signs in once, and web_wallet sees them only under its own reference"
-      authorizes: {operation: give_pseudonym, from: web_wallet, on_request: pseudonym}
     - requirement: WC-108
       checked: execution
       evidence: observational
       title: "request wallet notice on web_wallet's reply user enrolled to enroll"
       reason: "the person's wallets are open, so web_contacts tells them"
-      authorizes: {operation: request_wallet_notice, on_reply: web_wallet::DBSC_ENROLL, outcome: user_enrolled}
     - requirement: WC-109
       checked: execution
       evidence: observational
       title: "complete wallet notice on web_mail_client's reply notice sent to wallet notice"
       reason: the person knows their wallets are open once the notice reaches them
-      authorizes:
-        operation: complete_wallet_notice
-        on_reply: web_mail_client::DBSC_WALLET_NOTICE
-        outcome: notice_sent
     - requirement: WC-110
       checked: execution
       evidence: observational
       title: "vouch for shopper on web_shop's request for shopper"
       reason: "a person signs in once, and web_shop sees them only under its own reference"
-      authorizes: {operation: vouch_for_shopper, from: web_shop, on_request: shopper}
     - requirement: WC-201
       checked: execution
       evidence: observational
       title: fail notice on contact awaiting notice too long
       reason: a person should not wait without end for their registration to complete
-      authorizes:
-        operation: fail_notice
-        on_deadline: {record: contact, state: awaiting_notice}
     - requirement: WC-301
       checked: execution
       evidence: observational
@@ -144,7 +128,7 @@ declaration:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-2, digest: 113726ded97ca3d08dacebf069075ca2d39ac054baeb2dd981f911796206a696}
-      - {question: O-2, digest: fa38a84426ee3de519b8d37e27b49cb9279b3e09bc719c4501e90d8ad69e324f}
+      - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
       - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}
       - {question: O-2, digest: 7be201a5d8e8ed9e31d59483dfa3f68482a3946ec972647928c1af49b4bbbfa1}
       - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}

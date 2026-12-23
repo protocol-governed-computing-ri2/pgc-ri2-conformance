@@ -1,0 +1,285 @@
+record.contact:
+  kind: record
+  title: The contact
+  from:
+    - record.contact.phone
+    - policy.migration
+    - scope.change
+    - purpose.same_as_before
+  feeds:
+    - C-1
+  label: decision
+  since: CR_0
+  value:
+    state: contact
+    subdomain: contacts
+    identity: an identifier the service assigns at registration; it never changes
+    key: registration email
+    reserves:
+      - current email
+      - registration email
+    fields:
+      first name:
+        type: text
+        role: attribute
+        required: true
+      middle name:
+        type: text
+        role: attribute
+        required: false
+      last name:
+        type: text
+        role: attribute
+        required: false
+      current email:
+        type: text
+        role: attribute
+        required: false
+        unique_within: the service
+        refuses_with: This email address is already registered.
+        normalize: lower case trimmed
+      registration email:
+        type: text
+        role: attribute
+        required: false
+        unique_within: the service
+        refuses_with: This email address is already registered.
+        normalize: lower case trimmed
+      web wallet:
+        type: yes_no
+        role: attribute
+        required: true
+      KYC grounds:
+        type: text
+        role: attribute
+        required: false
+      wallet address:
+        type: text
+        role: attribute
+        required: false
+      stage:
+        type: text
+        role: lifecycle
+        required: true
+      phone:
+        type: text
+        role: attribute
+        required: false
+    written_by:
+      - register contact
+      - change contact email
+      - forget contact
+profile.privacy:
+  kind: privacy
+  title: Which details are personal, and where must they never appear?
+  from:
+    - privacy.phone
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    personal_details:
+      - first name
+      - middle name
+      - last name
+      - current email
+      - registration email
+      - phone
+    never_in:
+      - the contact id
+      - the wallet address
+      - an announcement
+      - the activity trail
+      - a log
+    other_people_see: none of them
+    other_members_see: whether a caller is registered, and nothing else
+    staff_see: the contacts administrator sees every contact
+    wallet_address: only web_contacts links a contact to its wallet address; web_wallet never reads web_contacts
+    forgetting_a_person: deletes the contact; its addresses are free again, and its contact id is never given again
+record.note:
+  kind: record
+  title: A note
+  from:
+    - record.note.text
+    - record.note.stage
+  feeds:
+    - C-1
+  label: decision
+  since: CR_1
+  value:
+    state: note
+    subdomain: contacts
+    identity: an identifier the service assigns when the note is added; it never changes
+    fields:
+      text:
+        type: text
+        role: attribute
+        required: true
+      stage:
+        type: text
+        role: lifecycle
+        required: true
+    written_by:
+      - add note
+lifecycle.note:
+  kind: lifecycle
+  title: A note's stages
+  from:
+    - transition.add_note
+  feeds:
+    - C-1
+  label: decision
+  since: CR_1
+  value:
+    state: note
+    lifecycle:
+      states:
+        - kept
+      initial:
+        - kept
+      final:
+        - kept
+      transitions:
+        - to: kept
+          by: add note
+term.text:
+  kind: term
+  title: Text
+  from:
+    - term.text
+  feeds:
+    - T-1
+  label: decision
+  since: CR_1
+  value:
+    term: text
+    means: The words a note holds
+workflow.add_note:
+  kind: workflow
+  title: Add a note
+  from:
+    - workflow.add_note
+    - add_note/input.start
+    - add_note/text
+    - add_note/rule.permission
+    - add_note/step.keep
+    - add_note/end.added
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_1
+  value:
+    operation: add note
+    subdomain: contacts
+    does: create
+    thing: note
+    creates: a note at kept, with the identifier the platform assigns
+    inputs:
+      text:
+        type: text
+        required: true
+        means: the note's text
+    outcomes:
+      - note added
+      - refused
+    affects:
+      note:
+        change: created
+        to: kept
+    authorization:
+      actors:
+        - contacts administrator
+      when: actor.name == 'contacts administrator'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the administrator keeps notes
+    public:
+      public_name: contacts.add_note
+      result_classes:
+        note added: accepted
+        refused: refused
+      says:
+        note added: The note is kept.
+    interface:
+      through: a web page
+      enters:
+        text: the note's text
+      sees: one status
+      updates: adds a note
+    type: simple
+    trigger:
+      intent: add note
+    announces:
+      - event.note_added
+    statuses:
+      S0: the authorization
+      S1: note added
+    saved_together:
+      - note
+      - the activity trail entry
+    sisters: []
+event.note_added:
+  kind: event
+  title: A note added
+  from:
+    - event.note_added
+  feeds:
+    - O-4
+  label: decision
+  since: CR_1
+  value:
+    operation: add note
+    event: note added
+    carries:
+      - note
+    fields:
+      note: []
+    heard_by: []
+add_note/case.administrator_adds:
+  kind: case
+  title: The administrator adds a note
+  from:
+    - add_note/case.administrator_adds
+    - testing.empty
+    - add_note/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: add note
+    caller: contacts administrator
+    given: no contacts
+    request:
+      text: Call back on Monday.
+    then: note added
+    shows:
+      message: The note is kept.
+    keeps: a note at kept, and a trail entry
+    because: the administrator may keep notes
+add_note/case.person_may_not:
+  kind: case
+  title: A person may not add a note
+  from:
+    - add_note/case.person_may_not
+    - testing.empty
+    - add_note/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: add note
+    caller: person
+    given: no contacts
+    request:
+      text: Hello.
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: no note, and a trail entry
+    because: only the administrator may add a note

@@ -1,14 +1,14 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
-name: web_contacts.6@local_unsigned.0
-baseline: e3dd8b32cdc32ce4efed5c8b799bd0963f96d0e1373809ea2a4ac46027df57ca
+name: web_contacts.3@local_unsigned.0
+baseline: d44a0006c19af154ba6b5245305b8f2b28866834b402e4be27eed3f9a8b9fdf5
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 056a1c42991b7396305f9cacb6b908872586c2f004f0f1ba6957def298e18d56}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 0ed02f78b6b8b54b744ae404069461bbb14423a98b7b3c6d3148741bd835f2a5}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 56e19a796f2f310df1ebab900641c36c3b25cde7649ab68b7c09965631dcc35d}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 1bd75f85ca9a777a6d8808a5e37a94a69972908e16a13a4e947eabefee0493d2}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_MEMBER_DOMAIN
@@ -87,3 +87,20 @@ removes:
   - web_contacts::DBWF_RETRY_NOTICE
   - web_contacts::DBWF_VERIFY_PERSON
   - web_contacts::DBWF_VIEW_CONTACT
+  - web_contacts::DESB_ACCEPT_KYC
+  - web_contacts::DESB_CHANGE_CONTACT_EMAIL
+  - web_contacts::DESB_COMPLETE_REGISTRATION
+  - web_contacts::DESB_COMPLETE_WALLET_NOTICE
+  - web_contacts::DESB_CONFIRM_NON_DELIVERY
+  - web_contacts::DESB_FAIL_NOTICE
+  - web_contacts::DESB_FORGET_CONTACT
+  - web_contacts::DESB_GIVE_ADDRESS
+  - web_contacts::DESB_GIVE_PSEUDONYM
+  - web_contacts::DESB_LIST_CONTACTS
+  - web_contacts::DESB_MARK_NOTICE_UNCERTAIN
+  - web_contacts::DESB_REGISTER_CONTACT
+  - web_contacts::DESB_REJECT_KYC
+  - web_contacts::DESB_REQUEST_WALLET_NOTICE
+  - web_contacts::DESB_RETRY_NOTICE
+  - web_contacts::DESB_VERIFY_PERSON
+  - web_contacts::DESB_VIEW_CONTACT

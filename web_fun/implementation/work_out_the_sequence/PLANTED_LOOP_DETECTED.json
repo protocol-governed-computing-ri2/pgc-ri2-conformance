@@ -1,0 +1,6 @@
+{
+  "case": 9,
+  "component": "web_fun::DBCT_WORK_OUT_THE_SEQUENCE",
+  "feature": "planted_loop",
+  "request": {"start": "7", "step_budget": ""}
+}

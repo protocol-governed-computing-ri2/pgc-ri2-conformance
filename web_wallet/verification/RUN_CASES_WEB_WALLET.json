@@ -3,19 +3,19 @@
  "from": {
   "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
   "question": "O-5",
-  "requests": "757b9ab355847439701d0c2d5d26dafecf8bdbb555325d461560012120b9df1b",
+  "requests": "14dda172470dc05f81705fa9e5c836157c49007be9d490d278fdac8110323680",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
   {
-   "in": "web_wallet::DBTI_ENROLL_USER#authorization",
+   "in": "web_wallet::DESB_ENROLL_USER#command",
    "killed_by": [
     3
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBTI_OPEN_WALLET#authorization",
+   "in": "web_wallet::DESB_OPEN_WALLET#command",
    "killed_by": [
     5
    ],
@@ -29,14 +29,14 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBTI_LIST_WALLETS#authorization",
+   "in": "web_wallet::DESB_LIST_WALLETS#command",
    "killed_by": [
     7
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBTI_OPEN_ETH_WALLET#authorization",
+   "in": "web_wallet::DESB_OPEN_ETH_WALLET#command",
    "killed_by": [
     12
    ],
@@ -50,7 +50,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBTI_OPEN_BTC_WALLET#authorization",
+   "in": "web_wallet::DESB_OPEN_BTC_WALLET#command",
    "killed_by": [
     13
    ],
@@ -64,7 +64,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBTI_OPEN_USD_WALLET#authorization",
+   "in": "web_wallet::DESB_OPEN_USD_WALLET#command",
    "killed_by": [
     14
    ],
@@ -78,7 +78,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBTI_FORGET_USER#authorization",
+   "in": "web_wallet::DESB_FORGET_USER#command",
    "killed_by": [
     24
    ],
@@ -104,7 +104,7 @@
    "refuses_in": [
     3
    ],
-   "rule": "web_wallet::DBTI_ENROLL_USER#authorization"
+   "rule": "web_wallet::DESB_ENROLL_USER#command"
   },
   {
    "holds_in": [
@@ -115,7 +115,7 @@
    "refuses_in": [
     5
    ],
-   "rule": "web_wallet::DBTI_OPEN_WALLET#authorization"
+   "rule": "web_wallet::DESB_OPEN_WALLET#command"
   },
   {
    "holds_in": [
@@ -135,7 +135,7 @@
    "refuses_in": [
     7
    ],
-   "rule": "web_wallet::DBTI_LIST_WALLETS#authorization"
+   "rule": "web_wallet::DESB_LIST_WALLETS#command"
   },
   {
    "holds_in": [
@@ -146,7 +146,7 @@
    "refuses_in": [
     12
    ],
-   "rule": "web_wallet::DBTI_OPEN_ETH_WALLET#authorization"
+   "rule": "web_wallet::DESB_OPEN_ETH_WALLET#command"
   },
   {
    "holds_in": [
@@ -168,7 +168,7 @@
    "refuses_in": [
     13
    ],
-   "rule": "web_wallet::DBTI_OPEN_BTC_WALLET#authorization"
+   "rule": "web_wallet::DESB_OPEN_BTC_WALLET#command"
   },
   {
    "holds_in": [
@@ -190,7 +190,7 @@
    "refuses_in": [
     14
    ],
-   "rule": "web_wallet::DBTI_OPEN_USD_WALLET#authorization"
+   "rule": "web_wallet::DESB_OPEN_USD_WALLET#command"
   },
   {
    "holds_in": [
@@ -211,7 +211,7 @@
    "refuses_in": [
     24
    ],
-   "rule": "web_wallet::DBTI_FORGET_USER#authorization"
+   "rule": "web_wallet::DESB_FORGET_USER#command"
   },
   {
    "holds_in": [
@@ -293,7 +293,7 @@
   },
   {
    "answer": {
-    "digest": "fd105c1a132fe21863d620c442686b46ae904d352fd5c9199dbeb94cf82a32b2",
+    "digest": "9d3a2fcc969784310cd7a8f6c4f66b04e9d62fd57714cb806ec1886bf9f0ba4c",
     "item": 2,
     "question": "O-5"
    },
@@ -353,12 +353,12 @@
     "contact_reference": "a1f4e09c"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_ENROLL_USER#authorization",
+   "stops_at": "web_wallet::DESB_ENROLL_USER#command",
    "workflow": "web_wallet::DBWF_ENROLL_USER"
   },
   {
    "answer": {
-    "digest": "a14cc274213f9541c6cd04e319a39c32814b1ce41069b2f6ce2a4a2815fe77fc",
+    "digest": "664b6f123630d35341df14a04713d389a40877dd0d8bb073f1e8f0f22c5780dd",
     "item": 4,
     "question": "O-5"
    },
@@ -387,7 +387,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -399,7 +399,7 @@
    "public_name": "wallet.open",
    "request": {
     "kind": "ETH",
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -407,7 +407,7 @@
   },
   {
    "answer": {
-    "digest": "d9712b4c2ec34f08f48fd88442ebd8aa7fbf5e789e23b3e0f34a1a4f1c3ec44e",
+    "digest": "9cf26fa81abd354ee80c45c832148a33b94bb58e70791f4611ce983eb74f4f14",
     "item": 5,
     "question": "O-5"
    },
@@ -426,7 +426,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -438,15 +438,15 @@
    "public_name": "wallet.open",
    "request": {
     "kind": "ETH",
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_OPEN_WALLET#authorization",
+   "stops_at": "web_wallet::DESB_OPEN_WALLET#command",
    "workflow": "web_wallet::DBWF_OPEN_WALLET"
   },
   {
    "answer": {
-    "digest": "40bd19ee2a45c32a0f6f0a003b0431db75270291ffb9b5e08c8c3bf9eb49b24a",
+    "digest": "39d052b1841242418c8c20b252735f19d6da8dd3c84fd45cebca13da1a88411a",
     "item": 6,
     "question": "O-5"
    },
@@ -481,7 +481,7 @@
   },
   {
    "answer": {
-    "digest": "d80d16d5c89f47676e9a92d1a29668e8ecc7db3a1e258903ec3341abaf05fb01",
+    "digest": "8f7dcec4a6e23c21a41ad60f286144e036951493d47a75a8f341327f8d5ce48a",
     "item": 7,
     "question": "O-5"
    },
@@ -511,12 +511,12 @@
    "public_name": "wallet.list",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_LIST_WALLETS#authorization",
+   "stops_at": "web_wallet::DESB_LIST_WALLETS#command",
    "workflow": "web_wallet::DBWF_LIST_WALLETS"
   },
   {
    "answer": {
-    "digest": "b74daf69427201de81428031c7e36519f25c4cadd0a233a19769380e6095dc61",
+    "digest": "edc2a8af1421f4dd6d05a6b18623e644f06ab5b1af973c79ad3cbc34c8886d8b",
     "item": 8,
     "question": "O-5"
    },
@@ -535,7 +535,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -547,7 +547,7 @@
    "public_name": "wallet.open",
    "request": {
     "kind": "EUR",
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
    "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-1",
@@ -555,7 +555,7 @@
   },
   {
    "answer": {
-    "digest": "d02aa9fd62900db2e8ae745820504b87eeb062ab419e3a3dcecba12cde3ce925",
+    "digest": "da381e14307dab12c6df7def5eb9a40c75f43df7ff5221a13c857c30cae78779",
     "item": 9,
     "question": "O-5"
    },
@@ -584,7 +584,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -595,7 +595,7 @@
    ],
    "public_name": "wallet.open_eth",
    "request": {
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -603,7 +603,7 @@
   },
   {
    "answer": {
-    "digest": "e2e0b1980a9bb363f3e4312e3ab2ab59588ed78f941a124ccca8bcb87cadf7e5",
+    "digest": "1dfbc57f6456a2224f3431b4cb0af5e6bda7c76f2740d4794272489e7c549d5f",
     "item": 10,
     "question": "O-5"
    },
@@ -632,7 +632,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -643,7 +643,7 @@
    ],
    "public_name": "wallet.open_btc",
    "request": {
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -651,7 +651,7 @@
   },
   {
    "answer": {
-    "digest": "84f3a9f04f770d0bee330a05d8d47804bf33cec56b7c63e134630f6df6d3dd01",
+    "digest": "fae443b8bb5c0d1e9fc147a5f04f2712a6dbf867c83f9394b7bd112d21942cab",
     "item": 11,
     "question": "O-5"
    },
@@ -680,7 +680,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -691,7 +691,7 @@
    ],
    "public_name": "wallet.open_usd",
    "request": {
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -699,7 +699,7 @@
   },
   {
    "answer": {
-    "digest": "beb1fdf343f9558aca9150c1e9904b146e71fdb8c2390e2b7abb71dcb3867b2a",
+    "digest": "a3c07fe73dc63bb66030a0eec1b25ed3d96d627ce8656ae9432b551696a39984",
     "item": 12,
     "question": "O-5"
    },
@@ -718,7 +718,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -729,15 +729,15 @@
    ],
    "public_name": "wallet.open_eth",
    "request": {
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_OPEN_ETH_WALLET#authorization",
+   "stops_at": "web_wallet::DESB_OPEN_ETH_WALLET#command",
    "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
   },
   {
    "answer": {
-    "digest": "093d4baf5639053736dfe2861924b297537506e95f2f72dc5da1f422868be8c6",
+    "digest": "ae4140394d2eeb0babf945b073dca5a0bbf8c0c1f2a2c076815389e6fd48b105",
     "item": 13,
     "question": "O-5"
    },
@@ -756,7 +756,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -767,15 +767,15 @@
    ],
    "public_name": "wallet.open_btc",
    "request": {
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_OPEN_BTC_WALLET#authorization",
+   "stops_at": "web_wallet::DESB_OPEN_BTC_WALLET#command",
    "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
   },
   {
    "answer": {
-    "digest": "960ce9f5b0e1932926cafc2a0533f69f21fa0b61d307729fcadb6abe4c14955c",
+    "digest": "826f6142dd5c1e9f7ccba4e3d3e077b2d80c6c1069aeb1ce92ee0f598306ac4a",
     "item": 14,
     "question": "O-5"
    },
@@ -794,7 +794,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -805,15 +805,15 @@
    ],
    "public_name": "wallet.open_usd",
    "request": {
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_OPEN_USD_WALLET#authorization",
+   "stops_at": "web_wallet::DESB_OPEN_USD_WALLET#command",
    "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
   },
   {
    "answer": {
-    "digest": "724b013f8d3a4145884377a28d85175f4ec7287d1b1b75833a0e8d0e35df7218",
+    "digest": "8b839d4c3138c95347bbe2541009a540d8bb83da5610798a59621eb27273d3f1",
     "item": 15,
     "question": "O-5"
    },
@@ -832,7 +832,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -844,7 +844,7 @@
    "public_name": "wallet.open_eth",
    "request": {
     "kind": "BTC",
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
    "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-2",
@@ -852,7 +852,7 @@
   },
   {
    "answer": {
-    "digest": "2eacc32eee14f5aaf93fd6a888d0c6d13ec1f412492280c4043a10648c582241",
+    "digest": "c08db0151415492c8ee8c11a7a7c33f068dfec730cd46f6c2ec6afd4a3a4bfb3",
     "item": 16,
     "question": "O-5"
    },
@@ -871,7 +871,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -883,7 +883,7 @@
    "public_name": "wallet.open_btc",
    "request": {
     "kind": "USD",
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
    "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-3",
@@ -891,7 +891,7 @@
   },
   {
    "answer": {
-    "digest": "ca3cb8397c589116462c4800a8f079fe23a25ac254506bf47614ebf3f08f57bf",
+    "digest": "a1c0ca0dd7746acb227a16ad59bcab20f5cd21f0239b24dd1b587e62f422fd59",
     "item": 17,
     "question": "O-5"
    },
@@ -910,7 +910,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -922,7 +922,7 @@
    "public_name": "wallet.open_usd",
    "request": {
     "kind": "BTC",
-    "user": "@rn_1"
+    "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
    "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-4",
@@ -930,7 +930,7 @@
   },
   {
    "answer": {
-    "digest": "2475f20a9678cd78432ea9a9c57238ddaef40daf7971f0a947b16253ac444888",
+    "digest": "dd8b9e7f3bc9f10561fdbe9285b756af86d547eb8860cd85e411519acdcf148b",
     "item": 18,
     "question": "O-5"
    },
@@ -965,7 +965,7 @@
   },
   {
    "answer": {
-    "digest": "f016817ff4d3f63c9f42f01f6a41f1ce64572149e9659ad0d483cc97ac580ab2",
+    "digest": "1af79744431684c9a3ea47e32ec85f30c1d65417c90bb1196140b87778bce14d",
     "item": 19,
     "question": "O-5"
    },
@@ -995,12 +995,12 @@
    "public_name": "wallet.my_wallets",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_LIST_MY_WALLETS#account",
+   "stops_at": "web_wallet::DESB_LIST_MY_WALLETS#account",
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   },
   {
    "answer": {
-    "digest": "a92cdd3b59a674c256fe225fa60a2f5b21095d026110b8c9d65ef9884a359fb7",
+    "digest": "31be67a280f0336e76d1088d4a804c07e436bd15c4ff907e1b0e72ee2eb759bb",
     "item": 20,
     "question": "O-5"
    },
@@ -1030,12 +1030,12 @@
    "public_name": "wallet.my_wallets",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_LIST_MY_WALLETS#authorization",
+   "stops_at": "web_wallet::DESB_LIST_MY_WALLETS#command",
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   },
   {
    "answer": {
-    "digest": "b8ccc95b493b4e77ac58133b1d7ac34747efbe24ee766910f40afa5efb8e611a",
+    "digest": "d193e3bafea2afec9bd364518174ac35407643dcbd82fd1b141f14de0f6cea1d",
     "item": 21,
     "question": "O-5"
    },
@@ -1059,7 +1059,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -1078,7 +1078,7 @@
   },
   {
    "answer": {
-    "digest": "de631a4925c6655b073d23ce63003a9dbbd3c3ec5fac505885b3082ecc5c4490",
+    "digest": "df61df6c376e7f5a2f5a3265b2a02278b87716febbe502c16b8358e2433d94a3",
     "item": 22,
     "question": "O-5"
    },
@@ -1116,12 +1116,12 @@
    "public_name": "wallet.my_wallets",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_LIST_MY_WALLETS#account",
+   "stops_at": "web_wallet::DESB_LIST_MY_WALLETS#account",
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   },
   {
    "answer": {
-    "digest": "b630079639538b1e676ab931d96921b3a1c6e9f37311cdc7df0595941c3bbce5",
+    "digest": "24d34c3560949a9477e05e852bfe0259b49546018ab493a187f0c1712088172b",
     "item": 23,
     "question": "O-5"
    },
@@ -1158,7 +1158,7 @@
   },
   {
    "answer": {
-    "digest": "f5eafca6eea1c5543fe532b4ce3d2b247a61e256328dc6a51fde9ce49dc32a4e",
+    "digest": "0e2875649a3e9a167150db330236cb416d733dc34af16240353b0af9b8e5c613",
     "item": 24,
     "question": "O-5"
    },
@@ -1177,7 +1177,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
      "expect": "user_enrolled",
      "public_name": "wallet.enroll",
@@ -1191,7 +1191,7 @@
     "user": "a1f4e09c"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBTI_FORGET_USER#authorization",
+   "stops_at": "web_wallet::DESB_FORGET_USER#command",
    "workflow": "web_wallet::DBWF_FORGET_USER"
   },
   {

@@ -11,7 +11,7 @@ declaration:
   who: web_wallet
   constituted_by: platform::PPAU_DOMAINS
   jurisdiction:
-    subjects: [domain_profile, domain_constitution, actor, workflow, capability_contract, domain_capability_transform, domain_capability_side_effect, domain_event, domain_execution_runtime_binding, transport_ingress, transport_egress, subdomain, object_type, link_type]
+    subjects: [domain_profile, domain_constitution, actor, workflow, capability_contract, domain_capability_transform, domain_capability_side_effect, domain_event, domain_execution_runtime_binding, domain_security_binding, transport_ingress, transport_egress, subdomain, object_type, link_type]
     decisions: [accept_domain_policy_change, accept_domain_behavior_change, accept_federation]
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET

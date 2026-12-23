@@ -11,16 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: shop.pay_order
-        authorization:
-          when: "actor.name != '' && actor.name != 'shopkeeper' && actor.name != 'warehouse'"
-          refuses_with: Only a customer may do this. Join the shop first.
-          checked: before_the_entries
-          account: {object_type: web_shop::DPOT_CUSTOMER, field: contact_reference, if_none: refuse}
         normalization:
           - {input: order, from: "the order's id"}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: c440d6e9fe21add0dfab944249a72260e7806400b45374ffb7bbed9c35e14ec6}
       - {question: B-6, digest: 084b72b97f7fb43d57d10eccab5498e34f80b1ac8ec23fa4e525021e5ff94a3d}
       - {question: O-1, digest: 53b5de5b29a16cf3ad3640454e58c800bf24bac00a42582e484930ea3c456545}

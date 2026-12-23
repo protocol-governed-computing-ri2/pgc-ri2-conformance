@@ -1,20 +1,20 @@
 # CR_1_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `b43263827a62061333e8375255e443ef268031c45964288d808ef6f2b2c252b2` · baseline `1964eed4482ecc950223c6a5fdf36b964526275c5bbfba102da185e41fc0441d`
+predecessor: `eea4f96401842dd6444d4ab876cd7f1c7d8f255a98ab9264caf07b94702b621a` · baseline `88ea935dfe84596b1ae2105622103b270a2ae4bcb58a80188db2330669d54768`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
+statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
 leaves_out:
-  - KYC review, which CR_2 adds.
+  - KYC review, which CR_3 adds.
   - Login and its link, which a later slice adds.
   - Opening a wallet, which web_wallet does after KYC.
   - The other members' check of each caller, which each member adds.
-  - Forgetting a person whose notice is not settled (Q9.5).
-  - A person's view of their own contact (Q9.6).
+  - A forget request to another member, which CR_3 adds with web_wallet's enrollment.
+  - A person's view of their own contact, which comes with login.
   - Real sign-in security.
 ```
 
@@ -151,7 +151,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Registration is not available.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (Q3.2, Q3.3)
+  reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (actor.contacts_administrator, actor.member_domain)
 - operation: view contact
   actors:
     - person
@@ -178,7 +178,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the person changes their own current email; staff and member roles never do (Q3.2, Q3.3)
+  reason: only the person changes their own current email; staff and member roles never do (actor.contacts_administrator, actor.member_domain)
 - operation: forget contact
   actors:
     - person
@@ -204,7 +204,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the notice's reply completes a registration (Q4.3)
+  reason: only the notice's reply completes a registration (workflow.complete_registration)
 - operation: fail notice
   actors:
     - web_mail_client
@@ -212,7 +212,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the notice's reply or its deadline fails a notice (Q4.4)
+  reason: only the notice's reply or its deadline fails a notice (workflow.fail_notice)
 - operation: mark notice uncertain
   actors:
     - web_mail_client
@@ -220,7 +220,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the notice's reply says the mail server's answer was lost (Q4.5)
+  reason: only the notice's reply says the mail server's answer was lost (workflow.mark_notice_uncertain)
 - operation: retry notice
   actors:
     - contacts administrator
@@ -228,7 +228,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: the administrator retries only a notice that failed for certain (Q4.6)
+  reason: the administrator retries only a notice that failed for certain (workflow.retry_notice)
 - operation: confirm non-delivery
   actors:
     - contacts administrator
@@ -236,7 +236,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the administrator, who checked with the person, confirms that no email arrived (Q4.7)
+  reason: only the administrator, who checked with the person, confirms that no email arrived (workflow.confirm_non_delivery)
 - operation: give address
   actors:
     - web_mail_client
@@ -244,7 +244,7 @@ fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform 
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads the contact
-  reason: web_mail_client needs the address only to send a pending notice (Q4.2)
+  reason: web_mail_client needs the address only to send a pending notice (workflow.give_address)
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -335,8 +335,8 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-- federation: conformance
-  reason: The conformance federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
+- federation: web
+  reason: The web federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ### O-1 · operation · What does the domain do when asked?
@@ -501,7 +501,11 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   affects:
     contact:
       change: deleted
-      from: registered
+      from:
+        - registered
+        - awaiting notice
+        - notice failed
+        - notice uncertain
       to: deleted
       erases:
         - middle name
@@ -791,7 +795,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the first name is required
 - when: register contact
   caller: person
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
     first name: Bachi
     current email: " FakePeachy@Gmail.com "
@@ -862,17 +866,17 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name (S0)
 - when: view contact
   caller: person
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: contact viewed
   keeps: a trail entry
   because: the contact's current email is the caller's
 - when: view contact
   caller: fakepeachy@gmail.com
-  given: the contacts of RN-1 and RN-2
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
   request:
-    contact: @RN-2
+    contact: @register_contact/case.wallet_left_out
   then: refused
   shows:
     message: Not authorized.
@@ -880,9 +884,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the guard refuses a contact whose current email is not the caller's
 - when: view contact
   caller: ""
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -890,14 +894,14 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name
 - when: list contacts
   caller: contacts administrator
-  given: the contacts of RN-1 and RN-2
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
   request: {}
   then: contacts listed
   keeps: a trail entry
   because: with no stage given, the list holds every contact
 - when: list contacts
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request: {}
   then: refused
   shows:
@@ -906,18 +910,18 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the administrator lists contacts
 - when: change contact email
   caller: person
-  given: the contact of RN-1, registered as in RN-28
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
     current email: fakepeachy+new@gmail.com
   then: contact email changed
   keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
   because: no contact uses the new address
 - when: change contact email
   caller: person
-  given: the contacts of RN-1 and RN-2, with RN-1 registered as in RN-28
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
     current email: gomer.adams@omnibachi.org
   then: refused, email already registered
   shows:
@@ -926,9 +930,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: Gomer's contact uses the address
 - when: change contact email
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1, registered as in RN-28
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
     current email: fakepeachy@gmail
   then: refused
   shows:
@@ -937,9 +941,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the domain holds no dot
 - when: change contact email
   caller: ""
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
     current email: fakepeachy+new@gmail.com
   then: refused
   shows:
@@ -948,7 +952,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name
 - when: register contact
   caller: person
-  given: the contact of RN-1, registered as in RN-28, whose current email changed as in RN-15
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose current email changed as in change_contact_email/case.changes_email
   request:
     first name: Isha
     last name: Adams
@@ -960,9 +964,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the address is Bachi Peachy's registration email, the contact's key
 - when: forget contact
   caller: person
-  given: the contact of RN-1, registered as in RN-28
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -970,9 +974,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a person may ask to be forgotten
 - when: forget contact
   caller: ""
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -980,7 +984,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the authorization refuses a request with no name
 - when: register contact
   caller: person
-  given: the contact of RN-1, registered as in RN-28 and forgotten as in RN-20
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent and forgotten as in forget_contact/case.person_forgets
   request:
     first name: Bachi
     last name: Peachy
@@ -993,9 +997,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: forgetting deleted the old contact, so its addresses are free
 - when: forget contact
   caller: contacts administrator
-  given: the contact of RN-2, registered as in RN-29
+  given: the contact of register_contact/case.wallet_left_out, registered as in complete_registration/case.gomer_notice_sent
   request:
-    contact: @RN-2
+    contact: @register_contact/case.wallet_left_out
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -1003,7 +1007,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the administrator may forget any contact
 - when: verify person
   caller: member domain
-  given: the contact of RN-1, registered as in RN-28
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
     current email: fakepeachy@gmail.com
   then: person verified
@@ -1019,7 +1023,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the answer is not registered, and the member refuses Liam
 - when: verify person
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
     current email: fakepeachy@gmail.com
   then: refused
@@ -1029,7 +1033,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only a member domain verifies a person
 - when: verify person
   caller: member domain
-  given: the contact of RN-1
+  given: the contact of register_contact/case.wants_wallet
   request:
     current email: "   "
   then: person verified
@@ -1037,25 +1041,25 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the answer is not registered; an empty address matches nobody
 - when: complete registration
   caller: web_mail_client
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: registration completed
   keeps: the contact at registered, and a trail entry
   because: the notice reached the person
 - when: complete registration
   caller: web_mail_client
-  given: the contact of RN-2, awaiting notice
+  given: the contact of register_contact/case.wallet_left_out, awaiting notice
   request:
-    contact: @RN-2
+    contact: @register_contact/case.wallet_left_out
   then: registration completed
   keeps: the contact at registered, and a trail entry
   because: the notice reached the person
 - when: complete registration
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -1063,17 +1067,17 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only web_mail_client's reply completes a registration
 - when: fail notice
   caller: web_mail_client
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: notice failed
   keeps: the contact at notice failed, and a trail entry
   because: the mail server refused the notice
 - when: fail notice
   caller: contacts administrator
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -1081,17 +1085,17 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the administrator never fails a notice by hand
 - when: mark notice uncertain
   caller: web_mail_client
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: notice uncertain
   keeps: the contact at notice uncertain, and a trail entry
   because: the person may have the email
 - when: retry notice
   caller: contacts administrator
-  given: the contact of RN-1, whose notice failed as in RN-31
+  given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: notice retried
   shows:
     message: The notice is on its way again.
@@ -1099,9 +1103,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a failed notice may be sent again
 - when: retry notice
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1, whose notice failed as in RN-31
+  given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -1109,9 +1113,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the administrator retries a notice
 - when: retry notice
   caller: contacts administrator
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused, notice not failed
   shows:
     message: Only a failed notice is retried.
@@ -1119,17 +1123,17 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only a failed notice is retried
 - when: confirm non-delivery
   caller: contacts administrator
-  given: the contact of RN-1, whose notice is uncertain as in RN-33
+  given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: non-delivery confirmed
   keeps: the contact at notice failed, and a trail entry
   because: the administrator checked with the person
 - when: confirm non-delivery
   caller: fakepeachy@gmail.com
-  given: the contact of RN-1, whose notice is uncertain as in RN-33
+  given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -1137,25 +1141,25 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the administrator confirms non-delivery
 - when: give address
   caller: web_mail_client
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: address given
   keeps: a trail entry that holds no address
   because: the contact awaits its notice
 - when: give address
   caller: web_mail_client
-  given: the contact of RN-1, registered as in RN-28
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused, notice not pending
   keeps: only a trail entry
   because: web_contacts gives the address only for a pending notice
 - when: give address
   caller: contacts administrator
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
@@ -1163,7 +1167,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only web_mail_client asks for an address
 - when: verify person
   caller: member domain
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
     current email: fakepeachy@gmail.com
   then: person verified
@@ -1171,14 +1175,73 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the answer is not registered while the notice waits
 - when: mark notice uncertain
   caller: contacts administrator
-  given: the contact of RN-1, awaiting notice
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @RN-1
+    contact: @register_contact/case.wants_wallet
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
   because: the administrator never marks a notice uncertain by hand
+- when: forget contact
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a person may be forgotten at every stage
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, at notice failed as in fail_notice/case.notice_not_sent
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a failed notice holds no person back from being forgotten
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, at notice uncertain as in mark_notice_uncertain/case.answer_lost
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: an uncertain notice holds no person back from being forgotten
+- when: give address
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.notice_waits while the notice waited
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused, notice not pending
+  keeps: only a trail entry
+  because: the contact is deleted, so no notice is pending for it
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email fakepeachy+new@gmail.com as in change_contact_email/case.changes_email
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: the administrator may forget any contact
+- when: register contact
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, which changed its email as in change_contact_email/case.changes_email and was forgotten as in forget_contact/case.changed_email
+  request:
+    first name: Liam
+    current email: fakepeachy@gmail.com
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
+  because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
 ```
 
 ### O-6 · listens · Which operation does an event start?
@@ -1300,6 +1363,15 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       - from: registered
         to: deleted
         by: forget contact
+      - from: awaiting notice
+        to: deleted
+        by: forget contact
+      - from: notice failed
+        to: deleted
+        by: forget contact
+      - from: notice uncertain
+        to: deleted
+        by: forget contact
   subdomain: contacts
   identity: an identifier the service assigns at registration; it never changes
   key: registration email
@@ -1361,7 +1433,7 @@ fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_wi
 ```yaml
 - record: the activity trail
   holds: every request, admitted or refused. Each entry holds who asked, the operation, its position and time, the request identity, the contact id when there is one, and the outcome.
-  leaves_out: every personal detail of DN-8. A person appears only by their contact id.
+  leaves_out: every personal detail of profile.privacy. A person appears only by their contact id.
   reviewed_by: the contacts administrator
   removed_by: nobody; the trail keeps every entry
   atomic_with:

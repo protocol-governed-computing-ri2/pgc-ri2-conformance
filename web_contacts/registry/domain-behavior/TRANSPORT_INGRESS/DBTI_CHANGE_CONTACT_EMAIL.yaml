@@ -11,16 +11,11 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.change_email
-        authorization:
-          when: "actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: contact, from: the contact id}
           - {input: current_email, from: the new current email address}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: df87ecdbd099f4e3d2ebb315ac7ea85d7531229bd807fba99f62e14566f144ca}
       - {question: B-6, digest: e12232742ed3e615db4b05230a3023f16323434f96fd864e13c08ff4c02f8056}
       - {question: O-1, digest: 02ea7bd82f6835ce4a13c3773c2f9f6093c3b6a713f48b5b0bb5a58e0eee786c}

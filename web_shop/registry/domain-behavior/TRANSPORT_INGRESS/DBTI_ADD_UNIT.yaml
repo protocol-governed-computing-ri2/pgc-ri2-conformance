@@ -11,13 +11,11 @@ declaration:
   paths:
     - command:
         operation_identity: shop.add_unit
-        authorization: {when: "actor.name == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: item, from: "the item's id"}
           - {input: barcode, from: "the unit's barcode"}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 0abbdef3f4e768272b48991a8310651eb82ca8188ef46befa6330b6dd4561567}
       - {question: B-6, digest: 5b13336810600a83c3229884c50fa95ad0d45f4035087b27ee56155966498d89}
       - {question: O-1, digest: d97f20adc624364078767d6205697d7ec6bef9a96bc7161a7bed03c1a41dbfdb}

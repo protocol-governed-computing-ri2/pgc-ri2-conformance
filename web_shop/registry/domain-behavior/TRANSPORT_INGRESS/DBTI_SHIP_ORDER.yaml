@@ -11,25 +11,21 @@ declaration:
   paths:
     - command:
         operation_identity: shop.ship_order
-        authorization: {when: "actor.name == 'warehouse'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: order, from: "the order's id"}
     - event:
         event: web_shop::DBEV_ORDER_PAID
-        authorized_by: {constitution: web_shop::DPCN_WEB_SHOP, requirement: WS-101}
         inputs:
           - {input: order, carried: order}
         when: {carried: order, in: [picked]}
     - event:
         event: web_shop::DBEV_ORDER_PICKED
-        authorized_by: {constitution: web_shop::DPCN_WEB_SHOP, requirement: WS-102}
         inputs:
           - {input: order, carried: order}
         when: {carried: order, in: [picked]}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: b26bfafb2a438bddeaffc6357752d84d664f889f2cff90e03749053466b9226f}
       - {question: B-6, digest: 01abde975e0da38c429c5ce02bbf32855542913ca5de44592e44e10b283136d1}
       - {question: O-1, digest: d15cfa236811127ab5a3ccc6d99e724aa3e62e8db65f8bf56dfa150753758a1b}
       - {question: O-6, digest: f0bd8d64f3e66aefe48bb4be69afb4211fccfa67f8b96ac81a522692c287f590}

@@ -1,0 +1,12 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_FUN_BINDING
+name: web_fun.0@local_unsigned.0
+baseline: e9477d6308eaeb890eeb4a74619a175bfee016a326065280084326c01873fab5
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  policy:
+candidates:
+  - {identity: web_fun::DERB_APPEND_THE_RUN, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_APPEND_THE_RUN.yaml, sha256: f6bfb94223cd9842669c966e1863c19358167fc2e99def71cae5941681f9a0c9}
+  - {identity: web_fun::DERB_WORK_OUT_THE_SEQUENCE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_WORK_OUT_THE_SEQUENCE.yaml, sha256: e8f23d9f523706a0ed51226553fb7e8f4ee5ca8e7bf313dc07ac995b49765e10}
+  - {identity: web_fun::DESB_COMPUTE_SEQUENCE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_COMPUTE_SEQUENCE.yaml, sha256: c639b6b0ff26a7fa25c61be799340eb55c285697501539988912058314b0a35c}

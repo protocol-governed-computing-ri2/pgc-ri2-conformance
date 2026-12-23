@@ -3,12 +3,12 @@
  "from": {
   "ledger": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
   "question": "O-5",
-  "requests": "3ff2cfeeef5700383a51ca56392121d14790f87c06386bf7ad9cda0472a24bff",
+  "requests": "75035c185cff0284a1f4b0d34ebe17cd6c7a20b1633de6240c9f14f5269cf0b2",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
   {
-   "in": "web_shop::DBTI_ADD_ITEM#authorization",
+   "in": "web_shop::DESB_ADD_ITEM#command",
    "killed_by": [
     21
    ],
@@ -29,7 +29,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBTI_ADD_UNIT#authorization",
+   "in": "web_shop::DESB_ADD_UNIT#command",
    "killed_by": [
     23
    ],
@@ -43,35 +43,35 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBTI_PICK_ORDER#authorization",
+   "in": "web_shop::DESB_PICK_ORDER#command",
    "killed_by": [
     22
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBTI_SHIP_ORDER#authorization",
+   "in": "web_shop::DESB_SHIP_ORDER#command",
+   "killed_by": [
+    25
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_shop::DESB_VIEW_UNIT#command",
    "killed_by": [
     26
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBTI_VIEW_UNIT#authorization",
-   "killed_by": [
-    28
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_shop::DBTI_EXPIRE_ORDER#authorization",
+   "in": "web_shop::DESB_EXPIRE_ORDER#command",
    "killed_by": [
     39
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBTI_LIST_ORDERS#authorization",
+   "in": "web_shop::DESB_LIST_ORDERS#command",
    "killed_by": [
     41
    ],
@@ -80,7 +80,7 @@
   {
    "in": "web_shop: the caller's account",
    "killed_by": [
-    33,
+    32,
     36,
     37,
     43
@@ -101,7 +101,7 @@
    "refuses_in": [
     21
    ],
-   "rule": "web_shop::DBTI_ADD_ITEM#authorization"
+   "rule": "web_shop::DESB_ADD_ITEM#command"
   },
   {
    "holds_in": [
@@ -137,7 +137,7 @@
    "refuses_in": [
     23
    ],
-   "rule": "web_shop::DBTI_ADD_UNIT#authorization"
+   "rule": "web_shop::DESB_ADD_UNIT#command"
   },
   {
    "holds_in": [
@@ -159,16 +159,16 @@
    "refuses_in": [
     22
    ],
-   "rule": "web_shop::DBTI_PICK_ORDER#authorization"
+   "rule": "web_shop::DESB_PICK_ORDER#command"
   },
   {
    "holds_in": [
     16
    ],
    "refuses_in": [
-    26
+    25
    ],
-   "rule": "web_shop::DBTI_SHIP_ORDER#authorization"
+   "rule": "web_shop::DESB_SHIP_ORDER#command"
   },
   {
    "holds_in": [
@@ -176,9 +176,9 @@
     20
    ],
    "refuses_in": [
-    28
+    26
    ],
-   "rule": "web_shop::DBTI_VIEW_UNIT#authorization"
+   "rule": "web_shop::DESB_VIEW_UNIT#command"
   },
   {
    "holds_in": [
@@ -187,7 +187,7 @@
    "refuses_in": [
     39
    ],
-   "rule": "web_shop::DBTI_EXPIRE_ORDER#authorization"
+   "rule": "web_shop::DESB_EXPIRE_ORDER#command"
   },
   {
    "holds_in": [
@@ -196,7 +196,7 @@
    "refuses_in": [
     41
    ],
-   "rule": "web_shop::DBTI_LIST_ORDERS#authorization"
+   "rule": "web_shop::DESB_LIST_ORDERS#command"
   },
   {
    "holds_in": [
@@ -231,7 +231,7 @@
     29,
     30,
     31,
-    32,
+    33,
     34,
     35,
     38,
@@ -241,7 +241,7 @@
     42
    ],
    "refuses_in": [
-    33,
+    32,
     36,
     37,
     43
@@ -349,7 +349,7 @@
   },
   {
    "answer": {
-    "digest": "916f013e52509fde43f2f2e202a9532800081f60ad068dd6a971563f7c8c182e",
+    "digest": "75f97f65a1f09769b58ce3b70f4ddfaa14d8d945fbe93952818686dc97216407",
     "item": 4,
     "question": "O-5"
    },
@@ -388,7 +388,7 @@
   },
   {
    "answer": {
-    "digest": "79663fd69a9504cfc03a532cf984c13a78e948140c31aeda3e4f8785ad41fe0f",
+    "digest": "cafd358dc5884698e41fd9935e25b8111a826ffc6439389b46674f5e1f8bbfe8",
     "item": 5,
     "question": "O-5"
    },
@@ -417,7 +417,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -430,7 +430,7 @@
    "public_name": "shop.add_unit",
    "request": {
     "barcode": "T-001",
-    "item": "@rn_1"
+    "item": "@add_item_case_lists"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -467,7 +467,7 @@
   },
   {
    "answer": {
-    "digest": "581ba5ed6a5b5c938630e3a9f945d009cab5e5e51196d05213fca1b5d211b0cd",
+    "digest": "f097904e98dd3be656a2e96e8601394cbb01eaec1bfb669a1e037c1280ac702c",
     "item": 7,
     "question": "O-5"
    },
@@ -486,7 +486,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -501,14 +501,14 @@
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     }
    ],
    "public_name": "shop.add_unit",
    "request": {
     "barcode": "T-001",
-    "item": "@rn_1"
+    "item": "@add_item_case_lists"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -516,7 +516,7 @@
   },
   {
    "answer": {
-    "digest": "2f47896836601b1c2080b03f4f2ac5252a99d292d84ba3a77a7c41ea013eaa49",
+    "digest": "f094c9343c2f961efd771c35c6b42e85900def90fb6d5c0743828cc3c9ad31ba",
     "item": 8,
     "question": "O-5"
    },
@@ -535,7 +535,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -548,7 +548,7 @@
    "public_name": "shop.add_unit",
    "request": {
     "barcode": "",
-    "item": "@rn_1"
+    "item": "@add_item_case_lists"
    },
    "runs_against": "the component",
    "stops_at": "web_shop::DPCN_WEB_SHOP#WS-3",
@@ -556,7 +556,7 @@
   },
   {
    "answer": {
-    "digest": "02e664e3305c34411bb75cc9aef166e180f3eaa4b31fecad918ea543d3395cc7",
+    "digest": "8c4c75f4a224f4905fab627ccb127fe84f1e546e692b959a3c92ca9bc8f94c50",
     "item": 9,
     "question": "O-5"
    },
@@ -585,7 +585,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -595,13 +595,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -613,7 +613,7 @@
    ],
    "public_name": "shop.place_order",
    "request": {
-    "unit": "@rn_5"
+    "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -621,7 +621,7 @@
   },
   {
    "answer": {
-    "digest": "3b1cd77c39e12c83c92689c242ac11862eb5c7f769e1feeb7efd27e2fb3461a0",
+    "digest": "809987dc852e254bc7cc1c27e4f389f8c5c31d83bdc93c3504fd8e136ce85777",
     "item": 10,
     "question": "O-5"
    },
@@ -640,7 +640,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -650,13 +650,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -670,7 +670,7 @@
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     },
     {
@@ -682,7 +682,7 @@
    ],
    "public_name": "shop.place_order",
    "request": {
-    "unit": "@rn_5"
+    "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -690,7 +690,7 @@
   },
   {
    "answer": {
-    "digest": "98a2da9aff293bc05c62a8fc9263c52ed93d2b5d9169d5f9b93906a769ede0aa",
+    "digest": "2459569a1cde0d8c2345d25b86ac7054396cf7abde058287c14ffa7e68877dc3",
     "item": 11,
     "question": "O-5"
    },
@@ -725,7 +725,7 @@
   },
   {
    "answer": {
-    "digest": "312664cd3a217fd1017e1595456ae9ae2d945aba6978a0e776c389d2d40e2920",
+    "digest": "70113f67fd95e488e2be278b160704773aa96af3cf3736f8ea072f982b396117",
     "item": 12,
     "question": "O-5"
    },
@@ -755,7 +755,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -765,13 +765,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -781,18 +781,18 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
    "public_name": "shop.pay_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -800,7 +800,7 @@
   },
   {
    "answer": {
-    "digest": "46acc790ae2673a97ab8287ebf3e10040c7f06d8ea588968ea79e86daa2d3fce",
+    "digest": "722a45a7c2b85b07d0a01f4ec8a03f7d6523318f39ae2c1f4d8dbb510b0bc39b",
     "item": 13,
     "question": "O-5"
    },
@@ -819,7 +819,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -829,13 +829,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -845,12 +845,12 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     },
     {
@@ -858,13 +858,13 @@
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "order": "@rn_9"
+      "order": "@place_order_case_orders"
      }
     }
    ],
    "public_name": "shop.pay_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -872,7 +872,7 @@
   },
   {
    "answer": {
-    "digest": "73412d013a78d109b97e3cc9a7e0ab71b27ec45e0e8b4511b9b1921cf6e50837",
+    "digest": "58dfd0b21c0c55e7829af2c27ee9ac6fbc92293b14a602a1792a909fb5cd71ca",
     "item": 14,
     "question": "O-5"
    },
@@ -904,7 +904,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -914,13 +914,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -930,12 +930,12 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     },
     {
@@ -943,13 +943,13 @@
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "order": "@rn_9"
+      "order": "@place_order_case_orders"
      }
     }
    ],
    "public_name": "shop.pick_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -957,7 +957,7 @@
   },
   {
    "answer": {
-    "digest": "3895de0c1d37ce8347ab97cab6d68270e0977062c2914cc6c1b088aa52505394",
+    "digest": "b59968ff0e9a713e55aa8377def2f190ec0e8de8209f032afd209f1d627ba814",
     "item": 15,
     "question": "O-5"
    },
@@ -976,7 +976,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -986,13 +986,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -1002,18 +1002,18 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
    "public_name": "shop.pick_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1021,7 +1021,7 @@
   },
   {
    "answer": {
-    "digest": "c26324267bde8e021462fb72ba84df90d4374b4b6b77e14ea029598ae084b7f0",
+    "digest": "e32f5d247b09b78ca8f0495dc6e6ffbc00ba5f757e99e80fa5c9811cc5ef3fd5",
     "item": 16,
     "question": "O-5"
    },
@@ -1040,7 +1040,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1050,13 +1050,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -1066,12 +1066,12 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     },
     {
@@ -1079,7 +1079,7 @@
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "order": "@rn_9"
+      "order": "@place_order_case_orders"
      }
     },
     {
@@ -1087,13 +1087,13 @@
      "expect": "order_picked",
      "public_name": "shop.pick_order",
      "request": {
-      "order": "@rn_9"
+      "order": "@place_order_case_orders"
      }
     }
    ],
    "public_name": "shop.ship_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1101,7 +1101,7 @@
   },
   {
    "answer": {
-    "digest": "6209f1fe6ec80276b68391a0bb64b79aabf10dc0825d870bef56a7f0e7d77c18",
+    "digest": "8030cc35b66ae39e23538028d62628c5414975846a90aaf9ea6bf1093e8e964b",
     "item": 17,
     "question": "O-5"
    },
@@ -1127,7 +1127,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1137,13 +1137,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -1153,18 +1153,18 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
    "public_name": "shop.cancel_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1172,7 +1172,7 @@
   },
   {
    "answer": {
-    "digest": "3e85d077c2676da732aaed4481aedce45de54d840623e8e08d7cee054e421fc7",
+    "digest": "409ab280ab3269b7bca4b590f7c364af0cbd279c02199e7dd795b9db2bc97991",
     "item": 18,
     "question": "O-5"
    },
@@ -1191,7 +1191,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1201,13 +1201,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -1217,12 +1217,12 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     },
     {
@@ -1230,13 +1230,13 @@
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "order": "@rn_9"
+      "order": "@place_order_case_orders"
      }
     }
    ],
    "public_name": "shop.cancel_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1244,7 +1244,7 @@
   },
   {
    "answer": {
-    "digest": "36393e9b9c1078568040d6d4cac7c31bc4e856f2c28529d768af063983fea6a4",
+    "digest": "0ae3902b8c715d3c4a2394209854831c141879d18cf337c67a5ea02935b50424",
     "item": 19,
     "question": "O-5"
    },
@@ -1263,7 +1263,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1273,19 +1273,19 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     }
    ],
    "public_name": "shop.view_unit",
    "request": {
-    "unit": "@rn_5"
+    "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1345,12 +1345,12 @@
     "title": "Teapot"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_ADD_ITEM#authorization",
+   "stops_at": "web_shop::DESB_ADD_ITEM#command",
    "workflow": "web_shop::DBWF_ADD_ITEM"
   },
   {
    "answer": {
-    "digest": "7e8afed018a6258bb24b738bee19ce765033054bac464feec4802a908ec97fbc",
+    "digest": "bb71dfdec840d6c7a1ffb1fa555711c10438c729df25010ab3865508adc41dfb",
     "item": 22,
     "question": "O-5"
    },
@@ -1369,7 +1369,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1379,13 +1379,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -1395,12 +1395,12 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     },
     {
@@ -1408,21 +1408,21 @@
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "order": "@rn_9"
+      "order": "@place_order_case_orders"
      }
     }
    ],
    "public_name": "shop.pick_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_PICK_ORDER#authorization",
+   "stops_at": "web_shop::DESB_PICK_ORDER#command",
    "workflow": "web_shop::DBWF_PICK_ORDER"
   },
   {
    "answer": {
-    "digest": "d05b9ff1447a5adccb9879cb88a262b24721b72eb89f785180b51c38ecefcacd",
+    "digest": "cf12c1ad220dda9a6402a38786afee31b541b9f461d42d7c6ca8995f9fb53ab1",
     "item": 23,
     "question": "O-5"
    },
@@ -1441,7 +1441,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1454,15 +1454,15 @@
    "public_name": "shop.add_unit",
    "request": {
     "barcode": "T-002",
-    "item": "@rn_1"
+    "item": "@add_item_case_lists"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_ADD_UNIT#authorization",
+   "stops_at": "web_shop::DESB_ADD_UNIT#command",
    "workflow": "web_shop::DBWF_ADD_UNIT"
   },
   {
    "answer": {
-    "digest": "ee5c79e413314f90f2c11802f05a02ec2c662a9a7d95a50b41d3a7b85f87305c",
+    "digest": "73b6fcf9dd5b6b2c85f9f11d719ccb048b6230210fb53693de606e4b9ccdbe14",
     "item": 24,
     "question": "O-5"
    },
@@ -1481,7 +1481,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1491,46 +1491,46 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     }
    ],
    "public_name": "shop.place_order",
    "request": {
-    "unit": "@rn_5"
+    "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_PLACE_ORDER#authorization",
+   "stops_at": "web_shop::DESB_PLACE_ORDER#command",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   },
   {
    "answer": {
-    "digest": "1197b9dd721028701a57176a1e314fa9c43c73369c7be6e8ab1a936a2bb47644",
+    "digest": "9fcbead6b138e9785d282d774a57955a700c03746dd510bdaea3bf26f8139f1a",
     "item": 25,
     "question": "O-5"
    },
-   "caller": "7a90c2ee",
+   "caller": "d4b81f37",
    "case": 25,
    "expect": {
     "announces": [],
     "changes": [],
     "gives": null,
     "keeps": "only a trail entry",
-    "outcome": "refused_order_unknown",
+    "outcome": "refused",
     "result_class": "refused",
     "shows": {
-     "message": "You have no such order."
+     "message": "Not authorized."
     }
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1540,13 +1540,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -1556,36 +1556,46 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     },
     {
-     "caller": "7a90c2ee",
-     "expect": "shop_joined",
-     "public_name": "shop.join_shop",
-     "request": {}
+     "caller": "d4b81f37",
+     "expect": "order_paid",
+     "public_name": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     }
+    },
+    {
+     "caller": "warehouse",
+     "expect": "order_picked",
+     "public_name": "shop.pick_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     }
     }
    ],
-   "public_name": "shop.pay_order",
+   "public_name": "shop.ship_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_shop::DBWF_PAY_ORDER"
+   "stops_at": "web_shop::DESB_SHIP_ORDER#command",
+   "workflow": "web_shop::DBWF_SHIP_ORDER"
   },
   {
    "answer": {
-    "digest": "18f3cddcd5cb1cefa0d97318803e7966d16eaa78c929ed2f6fb81f2a1c927ab9",
+    "digest": "715f3c410eb9c150045942e1bd5ef05179fd844101cdce8ad20d504784e3e8d8",
     "item": 26,
     "question": "O-5"
    },
-   "caller": "d4b81f37",
+   "caller": "",
    "case": 26,
    "expect": {
     "announces": [],
@@ -1600,7 +1610,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1610,182 +1620,114 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
-     }
-    },
-    {
-     "caller": "d4b81f37",
-     "expect": "shop_joined",
-     "public_name": "shop.join_shop",
-     "request": {}
-    },
-    {
-     "as": "rn_9",
-     "caller": "d4b81f37",
-     "expect": "order_placed",
-     "public_name": "shop.place_order",
-     "request": {
-      "unit": "@rn_5"
-     }
-    },
-    {
-     "caller": "d4b81f37",
-     "expect": "order_paid",
-     "public_name": "shop.pay_order",
-     "request": {
-      "order": "@rn_9"
-     }
-    },
-    {
-     "caller": "warehouse",
-     "expect": "order_picked",
-     "public_name": "shop.pick_order",
-     "request": {
-      "order": "@rn_9"
-     }
-    }
-   ],
-   "public_name": "shop.ship_order",
-   "request": {
-    "order": "@rn_9"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_SHIP_ORDER#authorization",
-   "workflow": "web_shop::DBWF_SHIP_ORDER"
-  },
-  {
-   "answer": {
-    "digest": "6a185f5db0652f11353ad297ac682c5668e039a5e2d6d9b593851e6557d070e5",
-    "item": 27,
-    "question": "O-5"
-   },
-   "caller": "7a90c2ee",
-   "case": 27,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused_order_unknown",
-    "result_class": "refused",
-    "shows": {
-     "message": "You have no such order."
-    }
-   },
-   "given": [
-    {
-     "as": "rn_1",
-     "caller": "shopkeeper",
-     "expect": "item_added",
-     "public_name": "shop.add_item",
-     "request": {
-      "price": "2400",
-      "title": "Teapot"
-     }
-    },
-    {
-     "as": "rn_5",
-     "caller": "shopkeeper",
-     "expect": "unit_added",
-     "public_name": "shop.add_unit",
-     "request": {
-      "barcode": "T-001",
-      "item": "@rn_1"
-     }
-    },
-    {
-     "caller": "d4b81f37",
-     "expect": "shop_joined",
-     "public_name": "shop.join_shop",
-     "request": {}
-    },
-    {
-     "as": "rn_9",
-     "caller": "d4b81f37",
-     "expect": "order_placed",
-     "public_name": "shop.place_order",
-     "request": {
-      "unit": "@rn_5"
-     }
-    },
-    {
-     "caller": "7a90c2ee",
-     "expect": "shop_joined",
-     "public_name": "shop.join_shop",
-     "request": {}
-    }
-   ],
-   "public_name": "shop.cancel_order",
-   "request": {
-    "order": "@rn_9"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_shop::DBWF_CANCEL_ORDER"
-  },
-  {
-   "answer": {
-    "digest": "7fdaaaa1d8c2bd2cc49ccb097690b957523607299f88b11fb65daf9dba7c2b2c",
-    "item": 28,
-    "question": "O-5"
-   },
-   "caller": "",
-   "case": 28,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "as": "rn_1",
-     "caller": "shopkeeper",
-     "expect": "item_added",
-     "public_name": "shop.add_item",
-     "request": {
-      "price": "2400",
-      "title": "Teapot"
-     }
-    },
-    {
-     "as": "rn_5",
-     "caller": "shopkeeper",
-     "expect": "unit_added",
-     "public_name": "shop.add_unit",
-     "request": {
-      "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     }
    ],
    "public_name": "shop.view_unit",
    "request": {
-    "unit": "@rn_5"
+    "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_VIEW_UNIT#authorization",
+   "stops_at": "web_shop::DESB_VIEW_UNIT#command",
    "workflow": "web_shop::DBWF_VIEW_UNIT"
   },
   {
    "answer": {
-    "digest": "4954591a6c8641497a57e69cc5085e5942ab9a3a04491d40491fc4e97ea2d7b4",
-    "item": 29,
+    "digest": "bda276b541474ddb161eb8aaa38a2a76d6a9ead8b0159a10f24d78a6c0871fa1",
+    "item": 27,
     "question": "O-5"
    },
    "caller": "d4b81f37",
-   "case": 29,
+   "case": 27,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_ORDER_PLACED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "ordered"
+      },
+      "type": "order"
+     }
+    ],
+    "gives": null,
+    "keeps": "a new order, and a trail entry",
+    "outcome": "order_placed",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The unit is ordered for you."
+    }
+   },
+   "given": [
+    {
+     "as": "add_item_case_lists",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "add_unit_case_on_shelf",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@add_item_case_lists"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "place_order_case_orders",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "order_cancelled",
+     "public_name": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     }
+    }
+   ],
+   "public_name": "shop.place_order",
+   "request": {
+    "unit": "@add_unit_case_on_shelf"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PLACE_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "4954591a6c8641497a57e69cc5085e5942ab9a3a04491d40491fc4e97ea2d7b4",
+    "item": 28,
+    "question": "O-5"
+   },
+   "caller": "d4b81f37",
+   "case": 28,
    "expect": {
     "announces": [
      "web_shop::DBEV_SHOP_JOINED"
@@ -1816,12 +1758,12 @@
   },
   {
    "answer": {
-    "digest": "942119756ca174cd5ac224877d416c9eab61a60128e9274a59f2f4250aad2e47",
-    "item": 30,
+    "digest": "27c27ccb903e37673961ec58fec44c261b41d060390b97e3ca9c355391eddc40",
+    "item": 29,
     "question": "O-5"
    },
    "caller": "d4b81f37",
-   "case": 30,
+   "case": 29,
    "expect": {
     "announces": [],
     "changes": [],
@@ -1850,10 +1792,36 @@
   {
    "answer": {
     "digest": "ec4aa18eac85f463c7c1d6b139308ce7807d00195324ae2f31c4fa6f2dec7656",
-    "item": 31,
+    "item": 30,
     "question": "O-5"
    },
    "caller": "",
+   "case": 30,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Only a person who holds a wallet may join."
+    }
+   },
+   "given": [],
+   "public_name": "shop.join_shop",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_shop::DESB_JOIN_SHOP#command",
+   "workflow": "web_shop::DBWF_JOIN_SHOP"
+  },
+  {
+   "answer": {
+    "digest": "0997baedd06487e86f8871ee0e03fbe7a7cde0d143a479c55746bc573c24c631",
+    "item": 31,
+    "question": "O-5"
+   },
+   "caller": "shopkeeper",
    "case": 31,
    "expect": {
     "announces": [],
@@ -1870,43 +1838,17 @@
    "public_name": "shop.join_shop",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_JOIN_SHOP#authorization",
+   "stops_at": "web_shop::DESB_JOIN_SHOP#command",
    "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
    "answer": {
-    "digest": "0997baedd06487e86f8871ee0e03fbe7a7cde0d143a479c55746bc573c24c631",
+    "digest": "c3534d52b4bbf4516826688b46a4facaa178efe8bedfc8765833f71bf3d83e2e",
     "item": 32,
     "question": "O-5"
    },
-   "caller": "shopkeeper",
-   "case": 32,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Only a person who holds a wallet may join."
-    }
-   },
-   "given": [],
-   "public_name": "shop.join_shop",
-   "request": {},
-   "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_JOIN_SHOP#authorization",
-   "workflow": "web_shop::DBWF_JOIN_SHOP"
-  },
-  {
-   "answer": {
-    "digest": "936eba55035d24a717ec0c190351203cbb30c116fea408977c6b3d3953703a85",
-    "item": 33,
-    "question": "O-5"
-   },
    "caller": "d4b81f37",
-   "case": 33,
+   "case": 32,
    "expect": {
     "announces": [],
     "changes": [],
@@ -1920,7 +1862,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -1930,114 +1872,32 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     }
    ],
    "public_name": "shop.place_order",
    "request": {
-    "unit": "@rn_5"
+    "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_PLACE_ORDER#account",
-   "workflow": "web_shop::DBWF_PLACE_ORDER"
-  },
-  {
-   "answer": {
-    "digest": "0158b8632d4b3201a7339f265dec8bf7247f10963b4d6cc31a98bb0bf753a90d",
-    "item": 34,
-    "question": "O-5"
-   },
-   "caller": "d4b81f37",
-   "case": 34,
-   "expect": {
-    "announces": [
-     "web_shop::DBEV_ORDER_PLACED"
-    ],
-    "changes": [
-     {
-      "change": "created",
-      "record": {
-       "stage": "ordered"
-      },
-      "type": "order"
-     }
-    ],
-    "gives": null,
-    "keeps": "a new order, and a trail entry",
-    "outcome": "order_placed",
-    "result_class": "accepted",
-    "shows": {
-     "message": "The unit is ordered for you."
-    }
-   },
-   "given": [
-    {
-     "as": "rn_1",
-     "caller": "shopkeeper",
-     "expect": "item_added",
-     "public_name": "shop.add_item",
-     "request": {
-      "price": "2400",
-      "title": "Teapot"
-     }
-    },
-    {
-     "as": "rn_5",
-     "caller": "shopkeeper",
-     "expect": "unit_added",
-     "public_name": "shop.add_unit",
-     "request": {
-      "barcode": "T-001",
-      "item": "@rn_1"
-     }
-    },
-    {
-     "caller": "d4b81f37",
-     "expect": "shop_joined",
-     "public_name": "shop.join_shop",
-     "request": {}
-    },
-    {
-     "as": "rn_9",
-     "caller": "d4b81f37",
-     "expect": "order_placed",
-     "public_name": "shop.place_order",
-     "request": {
-      "unit": "@rn_5"
-     }
-    },
-    {
-     "caller": "d4b81f37",
-     "expect": "order_cancelled",
-     "public_name": "shop.cancel_order",
-     "request": {
-      "order": "@rn_9"
-     }
-    }
-   ],
-   "public_name": "shop.place_order",
-   "request": {
-    "unit": "@rn_5"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
+   "stops_at": "web_shop::DESB_PLACE_ORDER#account",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   },
   {
    "answer": {
     "digest": "ccda327c6eca798f16ebccc07d55d81111d2a1d10e466610e937d252529e3074",
-    "item": 35,
+    "item": 33,
     "question": "O-5"
    },
    "caller": "7a90c2ee",
-   "case": 35,
+   "case": 33,
    "expect": {
     "announces": [
      "web_shop::DBEV_SHOP_JOINED"
@@ -2068,7 +1928,147 @@
   },
   {
    "answer": {
-    "digest": "4c63f6675ac476c0180156a0429ecf5e9f61ba05fb4e7e0e00a33df0cca78319",
+    "digest": "3d5b29e27aa8a6838044eec299858e0554606ff4ffff17e11c6f45d8e6062289",
+    "item": 34,
+    "question": "O-5"
+   },
+   "caller": "7a90c2ee",
+   "case": 34,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_order_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "You have no such order."
+    }
+   },
+   "given": [
+    {
+     "as": "add_item_case_lists",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "add_unit_case_on_shelf",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@add_item_case_lists"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "place_order_case_orders",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     }
+    },
+    {
+     "caller": "7a90c2ee",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    }
+   ],
+   "public_name": "shop.pay_order",
+   "request": {
+    "order": "@place_order_case_orders"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_PAY_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "714d7319a7ce50c55f7a6ab2b21545549e8cfb2a0843fb3c3647392465c5d91c",
+    "item": 35,
+    "question": "O-5"
+   },
+   "caller": "7a90c2ee",
+   "case": 35,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_order_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "You have no such order."
+    }
+   },
+   "given": [
+    {
+     "as": "add_item_case_lists",
+     "caller": "shopkeeper",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "as": "add_unit_case_on_shelf",
+     "caller": "shopkeeper",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@add_item_case_lists"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "as": "place_order_case_orders",
+     "caller": "d4b81f37",
+     "expect": "order_placed",
+     "public_name": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     }
+    },
+    {
+     "caller": "7a90c2ee",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    }
+   ],
+   "public_name": "shop.cancel_order",
+   "request": {
+    "order": "@place_order_case_orders"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_CANCEL_ORDER"
+  },
+  {
+   "answer": {
+    "digest": "fca66bf95e17c299b73a05c60574cef7aa7ff18c5f3dfa311500e0229b76a564",
     "item": 36,
     "question": "O-5"
    },
@@ -2087,7 +2087,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -2097,13 +2097,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -2113,26 +2113,26 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
    "public_name": "shop.cancel_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_CANCEL_ORDER#account",
+   "stops_at": "web_shop::DESB_CANCEL_ORDER#account",
    "workflow": "web_shop::DBWF_CANCEL_ORDER"
   },
   {
    "answer": {
-    "digest": "ce26e5321e076240b1b3266b4a7182af58fca4a564ffd7ba9243f453a6805576",
+    "digest": "cd4e3864f0d417914ebb9c5200cdc21d250d71e7bd9f4898e06f5b29275e8108",
     "item": 37,
     "question": "O-5"
    },
@@ -2151,7 +2151,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -2161,13 +2161,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -2177,26 +2177,26 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
    "public_name": "shop.pay_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_PAY_ORDER#account",
+   "stops_at": "web_shop::DESB_PAY_ORDER#account",
    "workflow": "web_shop::DBWF_PAY_ORDER"
   },
   {
    "answer": {
-    "digest": "cb94e5963116e4b8daf4dfb7acd49e75fadcf2a01faad276d029733c4f538d01",
+    "digest": "d40af7e51976b3aada6d76b3ff2b9a4016689e4a7d4c80cc9352dbf25bb428cc",
     "item": 38,
     "question": "O-5"
    },
@@ -2222,7 +2222,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -2232,13 +2232,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -2248,18 +2248,18 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
    "public_name": "shop.expire_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -2267,7 +2267,7 @@
   },
   {
    "answer": {
-    "digest": "bccf195671600df628beebc94b748524e41fcaa32b67e27b052e59d9123ec957",
+    "digest": "eb263dd5be6926da7027f01ef55956181a3958126386321153d1e9594740e245",
     "item": 39,
     "question": "O-5"
    },
@@ -2286,7 +2286,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -2296,13 +2296,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -2312,26 +2312,26 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
    "public_name": "shop.expire_order",
    "request": {
-    "order": "@rn_9"
+    "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_EXPIRE_ORDER#authorization",
+   "stops_at": "web_shop::DESB_EXPIRE_ORDER#command",
    "workflow": "web_shop::DBWF_EXPIRE_ORDER"
   },
   {
    "answer": {
-    "digest": "3ab0a3cb5532c2215443d5ca593d5b9297340ebeadfa6a664cf57ed7077b6f1e",
+    "digest": "910fc37d558d7ace570ead19dfb288bd0778457fea265a5ed407a22285924453",
     "item": 40,
     "question": "O-5"
    },
@@ -2350,7 +2350,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -2360,13 +2360,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -2376,12 +2376,12 @@
      "request": {}
     },
     {
-     "as": "rn_9",
+     "as": "place_order_case_orders",
      "caller": "d4b81f37",
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     },
     {
@@ -2389,7 +2389,7 @@
      "expect": "order_paid",
      "public_name": "shop.pay_order",
      "request": {
-      "order": "@rn_9"
+      "order": "@place_order_case_orders"
      }
     }
    ],
@@ -2403,7 +2403,7 @@
   },
   {
    "answer": {
-    "digest": "1731e5d4e9d64d56bb87759badd7b6593af3cf440ca448f9d57dfbb5ef02a136",
+    "digest": "4de59adb3dac2c43825397eaecb028ca2a223133d1b7acdb283bd10daeb37f72",
     "item": 41,
     "question": "O-5"
    },
@@ -2422,7 +2422,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -2432,13 +2432,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -2452,7 +2452,7 @@
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
@@ -2461,12 +2461,12 @@
     "stage": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_LIST_ORDERS#authorization",
+   "stops_at": "web_shop::DESB_LIST_ORDERS#command",
    "workflow": "web_shop::DBWF_LIST_ORDERS"
   },
   {
    "answer": {
-    "digest": "7646aef9826efa017a9bf1f360b287fba0e1ee05451dd0613f1fad5392cf8e80",
+    "digest": "324ff795051a1d82a21e80c14792c79ee1a0883cee9abde9e8e142564ba22079",
     "item": 42,
     "question": "O-5"
    },
@@ -2485,7 +2485,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -2495,13 +2495,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -2515,7 +2515,7 @@
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
@@ -2529,7 +2529,7 @@
   },
   {
    "answer": {
-    "digest": "b26753049854e1026af1b4132c230dfe7bf0acf6987432921d39e8acca418b4f",
+    "digest": "3b6dec6a6b9a0be86794a30f9ca1dfe7788aacba646a8ddac276c6c93df77e6c",
     "item": 43,
     "question": "O-5"
    },
@@ -2548,7 +2548,7 @@
    },
    "given": [
     {
-     "as": "rn_1",
+     "as": "add_item_case_lists",
      "caller": "shopkeeper",
      "expect": "item_added",
      "public_name": "shop.add_item",
@@ -2558,13 +2558,13 @@
      }
     },
     {
-     "as": "rn_5",
+     "as": "add_unit_case_on_shelf",
      "caller": "shopkeeper",
      "expect": "unit_added",
      "public_name": "shop.add_unit",
      "request": {
       "barcode": "T-001",
-      "item": "@rn_1"
+      "item": "@add_item_case_lists"
      }
     },
     {
@@ -2578,7 +2578,7 @@
      "expect": "order_placed",
      "public_name": "shop.place_order",
      "request": {
-      "unit": "@rn_5"
+      "unit": "@add_unit_case_on_shelf"
      }
     }
    ],
@@ -2587,7 +2587,7 @@
     "stage": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBTI_LIST_MY_ORDERS#account",
+   "stops_at": "web_shop::DESB_LIST_MY_ORDERS#account",
    "workflow": "web_shop::DBWF_LIST_MY_ORDERS"
   }
  ],
@@ -2618,9 +2618,9 @@
     25,
     26,
     27,
-    28,
-    33,
+    32,
     34,
+    35,
     36,
     37,
     38,
@@ -2654,9 +2654,9 @@
     25,
     26,
     27,
-    28,
-    33,
+    32,
     34,
+    35,
     36,
     37,
     38,
@@ -2685,10 +2685,10 @@
     18,
     22,
     25,
-    26,
     27,
+    28,
     29,
-    30,
+    33,
     34,
     35,
     36,
@@ -2718,9 +2718,9 @@
     18,
     22,
     25,
-    26,
     27,
     34,
+    35,
     36,
     37,
     38,
@@ -2743,7 +2743,7 @@
     16,
     18,
     22,
-    26,
+    25,
     40
    ],
    "to": "paid"
@@ -2755,7 +2755,7 @@
    "taken_in": [
     14,
     16,
-    26
+    25
    ],
    "to": "picked"
   },
@@ -2774,7 +2774,7 @@
    "object": "order",
    "taken_in": [
     17,
-    34
+    27
    ],
    "to": "cancelled"
   },

@@ -11,21 +11,15 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.give_address
-        authorization:
-          when: "actor.name == 'web_mail_client'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: contact, from: "the contact web_mail_client names by web_contacts' reference"}
     - service:
         contract: web_contacts::DBSC_ADDRESS
-        authorized_by: {constitution: web_contacts::DPCN_WEB_CONTACTS, requirement: WC-101}
         inputs:
           - {input: contact, field: reference}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 3d2ba48c7d1f5bb64586a6fdd578769179590a41009326645e0b3114ace402d3}
       - {question: B-6, digest: 749f181ba3ba15c3fab98c06508f18939ad9d5ef2daf95edc09ecb9f32ea5def}
       - {question: O-1, digest: ff087cf48bee8e9f499d8b4e2cfa3f1b24c7dd584a8b469708c85d7450af2fcf}
       - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}

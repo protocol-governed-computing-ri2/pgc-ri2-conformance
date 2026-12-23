@@ -1,14 +1,14 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_POLICY
 name: web_shop.1@local_unsigned.0
-baseline: d86381829fe3b95885266b3d9dca454d99b65f7181daa51deaec0e520d4820c6
+baseline: b81a9aa4ecc81ac82e467db572a33be4d66f9e99b89dbdb11da177b740f1f5de
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: 0a15e563d3169083610920776662dc5d7860657850f9e3258d3f183c70f5ac7b}
-  - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: b9033c6f7924d09d80f43e4a1bf11fb3b9005d2a3a62cca7324e9d8829a924a7}
+  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: a97477510de7a3e913ab098648f0ce12153ba29b9cfd3ea38d306d4fe1ed3d5a}
+  - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: 811128621b3cf3d7dc41ebf33df9000dcba5e86bbe4bbdd9d1ec8c1f4bdae5b0}
   - {identity: web_shop::DPOT_CUSTOMER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CUSTOMER.yaml, sha256: 6f815f341b98577118fa160744115b660708a97ceff8525859a3b7b64afcf4aa}
   - {identity: web_shop::DPOT_ORDER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_ORDER.yaml, sha256: 4b81e26308a453187c9a9799404a39d16410c4cc7e87a64bc59e99d9b4d104f7}
   - {identity: web_shop::DPOT_UNIT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_UNIT.yaml, sha256: 5a0c06f690d862bdcaf597200153542aec91813811fe3707c0f3049050e01c86}
@@ -55,3 +55,12 @@ removes:
   - web_shop::DBWF_RECORD_CUSTOMER
   - web_shop::DBWF_SHIP_ORDER
   - web_shop::DBWF_VIEW_UNIT
+  - web_shop::DESB_ADD_ITEM
+  - web_shop::DESB_ADD_UNIT
+  - web_shop::DESB_CANCEL_ORDER
+  - web_shop::DESB_PAY_ORDER
+  - web_shop::DESB_PICK_ORDER
+  - web_shop::DESB_PLACE_ORDER
+  - web_shop::DESB_RECORD_CUSTOMER
+  - web_shop::DESB_SHIP_ORDER
+  - web_shop::DESB_VIEW_UNIT

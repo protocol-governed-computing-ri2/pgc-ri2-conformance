@@ -11,16 +11,10 @@ declaration:
   paths:
     - command:
         operation_identity: shop.my_orders
-        authorization:
-          when: "actor.name != '' && actor.name != 'shopkeeper' && actor.name != 'warehouse'"
-          refuses_with: Only a customer may do this. Join the shop first.
-          checked: before_the_entries
-          account: {object_type: web_shop::DPOT_CUSTOMER, field: contact_reference, if_none: refuse}
         normalization:
           - {input: stage, from: "the stage to list, or nothing for every order"}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: cfefddc79843cc97914cf650d54b0e3d67ae854b74a214b965c17ebb034727b5}
       - {question: B-6, digest: 7e4fd79ee36d6ed08b3813b78c8769dc60c5279cd29a0863949c699f6cb193fc}
       - {question: O-1, digest: caa5006f6b7dd4c0ca9b666cba5ebb87711ec39cd2a718d3f7c45b5a38fcb527}

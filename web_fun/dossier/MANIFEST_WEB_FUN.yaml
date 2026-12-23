@@ -1,0 +1,10 @@
+system: web_fun
+decisions: DOMAIN_DECISIONS_WEB_FUN.md
+also: []
+changes:
+  - cr: 0
+    request: change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
+    ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_FUN.md
+    approval:
+      by: the web_fun domain owner
+      package: e0a441748258328a00574cd97bc1562458c28722de21f9b9db89653c2523159e

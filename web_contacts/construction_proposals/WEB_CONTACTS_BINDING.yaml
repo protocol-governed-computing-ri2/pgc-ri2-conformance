@@ -1,0 +1,27 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_CONTACTS_BINDING
+name: web_contacts.3@local_unsigned.0
+baseline: c122db1fcd8f698bbdc1c0cecf8130d5d1bd8f793375883e118d7c7dd3139751
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  policy:
+candidates:
+  - {identity: web_contacts::DESB_ACCEPT_KYC, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ACCEPT_KYC.yaml, sha256: 5d3a08310256a548c0c9dbac9119876ef9ce879e1c765aeaae4f0ef860c75c7b}
+  - {identity: web_contacts::DESB_CHANGE_CONTACT_EMAIL, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CHANGE_CONTACT_EMAIL.yaml, sha256: 98f647ac9ca26d74aa8319b24e100a6496fc2cd3025ecd546d476f068065c3be}
+  - {identity: web_contacts::DESB_COMPLETE_REGISTRATION, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_COMPLETE_REGISTRATION.yaml, sha256: baa3f954c68d95bb10d975890eaa68e85ebda6508b38969e36fb38341680397f}
+  - {identity: web_contacts::DESB_COMPLETE_WALLET_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_COMPLETE_WALLET_NOTICE.yaml, sha256: 53093d5ff76a77c4c9a948aa64a6afa982d0b80414ffa1fe5541e8e395a3a485}
+  - {identity: web_contacts::DESB_CONFIRM_NON_DELIVERY, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CONFIRM_NON_DELIVERY.yaml, sha256: 272db62248e3f53fcd4e1877871b2b3358a582d3ce714ccf865fb9641d77456d}
+  - {identity: web_contacts::DESB_FAIL_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_FAIL_NOTICE.yaml, sha256: ff423ddd1a03d0333770cd36da0dc2190ed1e2024a7b48e34837343812067a3d}
+  - {identity: web_contacts::DESB_FORGET_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_FORGET_CONTACT.yaml, sha256: ee9ae3ec3e9c76ab2d317c9d2fbb0d5f3c433d8264be76c197716846e316631a}
+  - {identity: web_contacts::DESB_GIVE_ADDRESS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_GIVE_ADDRESS.yaml, sha256: 9b7096c74eb5980928bcf6ed4bc2ce0bbbd0a659c9ee62b7679a28f6ab7b8462}
+  - {identity: web_contacts::DESB_GIVE_PSEUDONYM, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_GIVE_PSEUDONYM.yaml, sha256: 909c4c571b3e4e8c5cf953317087b47870f79360d4fe0a19290889dbc7899f2a}
+  - {identity: web_contacts::DESB_LIST_CONTACTS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_CONTACTS.yaml, sha256: 7b91a9d3535737baa88bdfc753b206f4c60e5e6c3769fbc606fe71c59095004f}
+  - {identity: web_contacts::DESB_MARK_NOTICE_UNCERTAIN, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_MARK_NOTICE_UNCERTAIN.yaml, sha256: 8f9efdf170eeb9273c288a4bb6201da201cc9735c3c988fb70f612835481150a}
+  - {identity: web_contacts::DESB_REGISTER_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_REGISTER_CONTACT.yaml, sha256: fcfdadf98f0094ff727b38c5ab25e44b59d84d358ac2441ce2a1bfe84e76ef9a}
+  - {identity: web_contacts::DESB_REJECT_KYC, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_REJECT_KYC.yaml, sha256: bca689d53e7c4c9f936fa2156e441932740819ad6be5e8b5ca4de845b04218ee}
+  - {identity: web_contacts::DESB_REQUEST_WALLET_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_REQUEST_WALLET_NOTICE.yaml, sha256: 0bfe13277a88cced740b07d42328742501bf21d911cd58379141329a5be41bae}
+  - {identity: web_contacts::DESB_RETRY_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_RETRY_NOTICE.yaml, sha256: 540c5437e4e52162eda03146d424d7458ddf10808db1d7b0be8bb258f9bd6093}
+  - {identity: web_contacts::DESB_VERIFY_PERSON, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VERIFY_PERSON.yaml, sha256: bd03044abfa3c163aa17747182db05b1d94a97390a4897b5b601b61da3a774df}
+  - {identity: web_contacts::DESB_VIEW_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VIEW_CONTACT.yaml, sha256: 2f57a2b1c72b67ff43bd89301d90f97e5a578e9af4323a334e21beafc61a00ce}
+  - {identity: web_contacts::DESB_VOUCH_FOR_SHOPPER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VOUCH_FOR_SHOPPER.yaml, sha256: 23adbe814f225bf72b3267bc009acbacbaeea7976daa8a9098f77480905f7b5c}

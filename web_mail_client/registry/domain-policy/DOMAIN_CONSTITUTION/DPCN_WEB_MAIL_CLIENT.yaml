@@ -43,13 +43,11 @@ declaration:
       evidence: observational
       title: "send notice on web_contacts's request for notice"
       reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
-      authorizes: {operation: send_notice, from: web_contacts, on_request: notice}
     - requirement: WMC-102
       checked: execution
       evidence: observational
       title: "send notice on web_contacts's request for wallet notice"
       reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
-      authorizes: {operation: send_notice, from: web_contacts, on_request: wallet_notice}
     - requirement: WMC-301
       checked: execution
       evidence: observational

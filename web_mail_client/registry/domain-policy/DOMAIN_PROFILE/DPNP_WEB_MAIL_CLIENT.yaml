@@ -15,7 +15,7 @@ declaration:
     authority: claimed
     basis: "web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules."
   depends_on: []
-  federations: [conformance]
+  federations: [web]
   kinds_proposed: []
   request_log:
     reviewed_by: support_staff
@@ -28,5 +28,5 @@ declaration:
       - {question: B-1, digest: c9ec73aed8827baadb243c6f75aace624e0d17a8af1f5234be03a18e6d5ce9a8}
       - {question: B-2, digest: 557be5bb27f84d03ac910faf6577730d0410cc6c920023ff0698bbc1adc0d45f}
       - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
-      - {question: B-8, digest: b1c88c7b3f39b49b7e72e1d7384bc22fa7fc3b02cc0059e62cc80731d7b8868d}
+      - {question: B-8, digest: 202509074bb10dde61f790efccde4410f18ac31a2b987dcd42f61006d4cd9188}
       - {question: C-5, digest: dec61d23d73834622ebdd118131c494c1472e7b598caebdedf12feba1b9a90d5}

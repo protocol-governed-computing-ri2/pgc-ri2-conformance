@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_SHOP
 
 identity: `web_shop::DOMAIN_LEDGER_WEB_SHOP` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `4935fe676acc9868a182046c6d7dc6ed7ee7d5f932f5b53732c0b26e405494cd` · `961ae5bfd1ee0844a4bf996f92b53a00a0a9db661f411239f7e57f62f4319900`
+merges: `8f8e5030d7ff91fb4caad3b193d5d39822da80f1595bb86d8f69b49b4cf17220` · `6cb56a494611ec76625e5c2c6c9aa5f9b419617ac0d8b79c538dc7a204ee9480`
 
 ## P. Problem
 
@@ -450,8 +450,8 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-- federation: conformance
-  reason: The conformance federation lets web_shop ask web_contacts whether a signed-in person holds a wallet.
+- federation: web
+  reason: The web federation lets web_shop ask web_contacts whether a signed-in person holds a wallet.
 ```
 
 ## O. Operations
@@ -888,7 +888,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a price is a whole number of pence
 - when: add item
   caller: shopkeeper
-  given: the Teapot of RN-1
+  given: the Teapot of add_item/case.lists
   request:
     title: Teapot
     price: "3000"
@@ -899,9 +899,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: no two items share a title
 - when: add unit
   caller: shopkeeper
-  given: the Teapot of RN-1
+  given: the Teapot of add_item/case.lists
   request:
-    item: @RN-1
+    item: @add_item/case.lists
     barcode: T-001
   then: unit added
   shows:
@@ -921,9 +921,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a unit is a unit of a listed item
 - when: add unit
   caller: shopkeeper
-  given: the unit of RN-5
+  given: the unit of add_unit/case.on_shelf
   request:
-    item: @RN-1
+    item: @add_item/case.lists
     barcode: T-001
   then: refused, barcode in use
   shows:
@@ -932,9 +932,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: no two units share a barcode
 - when: add unit
   caller: shopkeeper
-  given: the Teapot of RN-1
+  given: the Teapot of add_item/case.lists
   request:
-    item: @RN-1
+    item: @add_item/case.lists
     barcode: ""
   then: refused
   shows:
@@ -943,9 +943,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the barcode is checked before the catalog
 - when: place order
   caller: shopper
-  given: the unit of RN-5, and the customer of RN-29
+  given: the unit of add_unit/case.on_shelf, and the customer of join_shop/case.joins
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: order placed
   shows:
     message: The unit is ordered for you.
@@ -953,9 +953,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: nobody has ordered the unit
 - when: place order
   caller: 7a90c2ee
-  given: the order of RN-9, and a second customer
+  given: the order of place_order/case.orders, and a second customer
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused, unit already ordered
   shows:
     message: This unit is already ordered.
@@ -963,7 +963,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: an order for the unit exists
 - when: place order
   caller: shopper
-  given: the customer of RN-29, and no units
+  given: the customer of join_shop/case.joins, and no units
   request:
     unit: "99"
   then: refused, unit not stocked
@@ -973,9 +973,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the shop holds no such unit
 - when: pay order
   caller: shopper
-  given: the order of RN-9, ordered
+  given: the order of place_order/case.orders, ordered
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: order paid
   shows:
     message: The order is paid.
@@ -984,9 +984,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the order awaits payment, and a paid order waits for the warehouse
 - when: pay order
   caller: shopper
-  given: the order of RN-12, paid
+  given: the order of pay_order/case.pays, paid
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: refused, not awaiting payment
   shows:
     message: The order is not awaiting payment.
@@ -994,9 +994,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the order is already paid
 - when: pick order
   caller: warehouse
-  given: the order of RN-12, paid
+  given: the order of pay_order/case.pays, paid
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: order picked
   shows:
     message: The order is picked.
@@ -1006,9 +1006,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a picked order that is paid for ships at once
 - when: pick order
   caller: warehouse
-  given: the order of RN-9, ordered and unpaid
+  given: the order of place_order/case.orders, ordered and unpaid
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: refused, not paid
   shows:
     message: The order is not paid.
@@ -1016,9 +1016,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the warehouse picks only a paid order
 - when: ship order
   caller: warehouse
-  given: the order of RN-14, which the shop shipped
+  given: the order of pick_order/case.picks, which the shop shipped
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: refused, not picked
   shows:
     message: The order is not picked.
@@ -1026,9 +1026,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the pick shipped the order at once
 - when: cancel order
   caller: shopper
-  given: the order of RN-9, ordered
+  given: the order of place_order/case.orders, ordered
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: order cancelled
   shows:
     message: The order is cancelled.
@@ -1036,9 +1036,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the order awaits payment
 - when: cancel order
   caller: shopper
-  given: the order of RN-12, paid
+  given: the order of pay_order/case.pays, paid
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: refused, not awaiting payment
   shows:
     message: The order is not awaiting payment.
@@ -1046,9 +1046,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only an unpaid order cancels
 - when: view unit
   caller: shopper
-  given: the unit of RN-5
+  given: the unit of add_unit/case.on_shelf
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: unit viewed
   keeps: only a trail entry
   because: anyone who gives a name may see a unit
@@ -1075,9 +1075,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the shopkeeper changes the catalog, and the name is checked first
 - when: pick order
   caller: shopper
-  given: the order of RN-12, paid
+  given: the order of pay_order/case.pays, paid
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: refused
   shows:
     message: Not authorized.
@@ -1085,9 +1085,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the warehouse picks
 - when: add unit
   caller: shopper
-  given: the Teapot of RN-1
+  given: the Teapot of add_item/case.lists
   request:
-    item: @RN-1
+    item: @add_item/case.lists
     barcode: T-002
   then: refused
   shows:
@@ -1096,54 +1096,44 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the shopkeeper stocks the shelf, and the name is checked first
 - when: place order
   caller: warehouse
-  given: the unit of RN-5
+  given: the unit of add_unit/case.on_shelf
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused
   shows:
     message: Only a customer may do this. Join the shop first.
   keeps: only a trail entry
   because: only a customer orders
-- when: pay order
-  caller: 7a90c2ee
-  given: the order of RN-9, and a second customer
-  request:
-    order: @RN-9
-  then: refused, order unknown
-  shows:
-    message: You have no such order.
-  keeps: only a trail entry
-  because: a customer reaches only their own orders
 - when: ship order
   caller: shopper
-  given: the order of RN-14, which the shop shipped
+  given: the order of pick_order/case.picks, which the shop shipped
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
   because: only the warehouse ships by hand
-- when: cancel order
-  caller: 7a90c2ee
-  given: the order of RN-9, and a second customer
-  request:
-    order: @RN-9
-  then: refused, order unknown
-  shows:
-    message: You have no such order.
-  keeps: only a trail entry
-  because: a customer reaches only their own orders
 - when: view unit
   caller: ""
-  given: the unit of RN-5
+  given: the unit of add_unit/case.on_shelf
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
   because: a person must give a name, and the name is checked first
+- when: place order
+  caller: shopper
+  given: the unit of cancel_order/case.cancels, whose order was cancelled
+  request:
+    unit: @add_unit/case.on_shelf
+  then: order placed
+  shows:
+    message: The unit is ordered for you.
+  keeps: a new order, and a trail entry
+  because: the cancel deleted the first order
 - when: join shop
   caller: shopper
   given: an empty shop
@@ -1155,7 +1145,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: web_contacts vouches for the person
 - when: join shop
   caller: shopper
-  given: the customer of RN-29
+  given: the customer of join_shop/case.joins
   request: {}
   then: refused, already joined
   shows:
@@ -1182,24 +1172,14 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the shopkeeper runs the shop
 - when: place order
   caller: shopper
-  given: the unit of RN-5, and no customers
+  given: the unit of add_unit/case.on_shelf, and no customers
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused
   shows:
     message: Only a customer may do this. Join the shop first.
   keeps: only a trail entry
   because: the person has not joined the shop
-- when: place order
-  caller: shopper
-  given: the unit of RN-17, whose order was cancelled
-  request:
-    unit: @RN-5
-  then: order placed
-  shows:
-    message: The unit is ordered for you.
-  keeps: a new order, and a trail entry
-  because: the cancel deleted the first order
 - when: join shop
   caller: 7a90c2ee
   given: an empty shop
@@ -1209,11 +1189,31 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
     message: Welcome to the shop. You may now order.
   keeps: a customer with web_contacts' reference, and a trail entry
   because: web_contacts vouches for the person
+- when: pay order
+  caller: 7a90c2ee
+  given: the order of place_order/case.orders, and a second customer
+  request:
+    order: @place_order/case.orders
+  then: refused, order unknown
+  shows:
+    message: You have no such order.
+  keeps: only a trail entry
+  because: a customer reaches only their own orders
 - when: cancel order
   caller: 7a90c2ee
-  given: the order of RN-9
+  given: the order of place_order/case.orders, and a second customer
   request:
-    order: @RN-9
+    order: @place_order/case.orders
+  then: refused, order unknown
+  shows:
+    message: You have no such order.
+  keeps: only a trail entry
+  because: a customer reaches only their own orders
+- when: cancel order
+  caller: 7a90c2ee
+  given: the order of place_order/case.orders
+  request:
+    order: @place_order/case.orders
   then: refused
   shows:
     message: Only a customer may do this. Join the shop first.
@@ -1221,9 +1221,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the person has not joined the shop
 - when: pay order
   caller: 7a90c2ee
-  given: the order of RN-9
+  given: the order of place_order/case.orders
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: refused
   shows:
     message: Only a customer may do this. Join the shop first.
@@ -1231,9 +1231,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the person has not joined the shop
 - when: expire order
   caller: shopkeeper
-  given: the order of RN-9, ordered
+  given: the order of place_order/case.orders, ordered
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: order expired
   shows:
     message: The order is expired.
@@ -1241,9 +1241,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the order awaits payment
 - when: expire order
   caller: shopper
-  given: the order of RN-9, ordered
+  given: the order of place_order/case.orders, ordered
   request:
-    order: @RN-9
+    order: @place_order/case.orders
   then: refused
   shows:
     message: Not authorized.
@@ -1251,7 +1251,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: time or the shopkeeper expires an order
 - when: list orders
   caller: warehouse
-  given: the order of RN-12, paid
+  given: the order of pay_order/case.pays, paid
   request:
     stage: paid
   then: orders listed
@@ -1259,7 +1259,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the warehouse finds what to pick
 - when: list orders
   caller: shopper
-  given: the order of RN-9
+  given: the order of place_order/case.orders
   request:
     stage: ""
   then: refused
@@ -1269,7 +1269,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a customer sees only their own orders
 - when: list my orders
   caller: shopper
-  given: the order of RN-9
+  given: the order of place_order/case.orders
   request:
     stage: ""
   then: my orders listed
@@ -1277,7 +1277,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the customer owns the order
 - when: list my orders
   caller: 7a90c2ee
-  given: the order of RN-9
+  given: the order of place_order/case.orders
   request:
     stage: ""
   then: refused

@@ -11,30 +11,23 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.fail_notice
-        authorization:
-          when: "actor.name == 'web_mail_client'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: contact, from: the contact id}
     - reply:
         contract: web_mail_client::DBSC_NOTICE
         outcome: notice_not_sent
-        authorized_by: {constitution: web_contacts::DPCN_WEB_CONTACTS, requirement: WC-103}
         inputs:
           - {input: contact, from: about}
         when: {in: [awaiting_notice]}
     - reply:
         contract: web_mail_client::DBSC_NOTICE
         outcome: no_address
-        authorized_by: {constitution: web_contacts::DPCN_WEB_CONTACTS, requirement: WC-104}
         inputs:
           - {input: contact, from: about}
         when: {in: [awaiting_notice]}
     - reply:
         contract: web_mail_client::DBSC_NOTICE
         outcome: refused
-        authorized_by: {constitution: web_contacts::DPCN_WEB_CONTACTS, requirement: WC-105}
         inputs:
           - {input: contact, from: about}
         when: {in: [awaiting_notice]}
@@ -42,13 +35,11 @@ declaration:
         record: web_contacts::DPOT_CONTACT
         state: awaiting_notice
         after: 900
-        authorized_by: {constitution: web_contacts::DPCN_WEB_CONTACTS, requirement: WC-201}
         inputs:
           - {input: contact, from: record}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: a2db4f5f383b1a971d68a85ad5d34e260646219f49dfa7f4dba0945be0767136}
       - {question: B-6, digest: 9d9739d8b87d2a546601bcad47b67a7a52396f61b1fad9f46a2562369eb77153}
       - {question: O-1, digest: ab45a05ba7da135f07114485b4960e0cda7a1e8044da48ec4afa8333dcdf2d71}
       - {question: O-6, digest: 6366e15c5890c7a30c418dfff64824f95e9ffc294c1680824f3f18cf4e139c95}

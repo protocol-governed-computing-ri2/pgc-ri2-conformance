@@ -11,18 +11,15 @@ declaration:
   paths:
     - command:
         operation_identity: contacts.give_pseudonym
-        authorization: {when: "actor.name == 'web_wallet'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: current_email, from: the name the person signed in with}
     - service:
         contract: web_contacts::DBSC_PSEUDONYM
-        authorized_by: {constitution: web_contacts::DPCN_WEB_CONTACTS, requirement: WC-107}
         inputs:
           - {input: current_email, field: name}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 13b9848bc4c4825d1f11a406ec9569c46874d5f5c2ef4fd7e4cac274c0696537}
       - {question: B-6, digest: 82bcc02a989c3dcd7e0635035e83675a9044ee9a4f6e3569f7105015d93eaf24}
       - {question: O-1, digest: e33dd0a3611e29ab05523ce612cd66a285f68988ecb42164db53da7e611a7f37}
       - {question: O-6, digest: 885a216bc3e24bef5ec51dc49e9af1e804114ba59d5360ee085637f848a81e50}

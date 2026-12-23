@@ -11,22 +11,16 @@ declaration:
   paths:
     - command:
         operation_identity: wallet.open_eth
-        authorization:
-          when: "actor.name == 'wallet operator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
         normalization:
           - {input: user, from: the User_ID the wallet opens under}
           - {input: kind, from: "the wallet's kind, ETH when the entry is empty"}
     - event:
         event: web_wallet::DBEV_USER_ENROLLED
-        authorized_by: {constitution: web_wallet::DPCN_WEB_WALLET, requirement: WW-103}
         inputs:
           - {input: user, carried: user}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: df873f26ef068cfa77616dc4edc2cb390a81237ef068c3ed7356e3e81eeace69}
       - {question: B-6, digest: d56c4317c6598733379ed84f5b22b45c2c5a44a90b0a3f2c483d20276911aa6e}
       - {question: O-1, digest: 1f13102521680d23705440fcfb40b20557de0347a07c728c2a9033a08d22fa93}
       - {question: O-6, digest: d1d07d5e3dc68d060f5662a129a4ce103b8400a956eb18a23bdcb8a1bf0d8304}
