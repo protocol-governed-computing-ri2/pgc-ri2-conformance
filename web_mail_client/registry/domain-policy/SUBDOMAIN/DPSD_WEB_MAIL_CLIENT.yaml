@@ -3,15 +3,15 @@ envelope:
   identity: web_mail_client::DPSD_WEB_MAIL_CLIENT
   kind: subdomain
   governance:
-    authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
+    authority: platform::PPAU_DOMAINS
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]
 declaration:
   subdomain: web_mail_client
-  purpose: "One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, or a wallet notice once their wallets open, at the address web_contacts gives at send time, and keeps that address nowhere."
+  purpose: "One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server. The service governs every request it serves, and records its decision and the mail server's answer. It records no message content and no credentials."
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
       - {question: P-1, digest: 20e25280ea20c91b9ce02286276b338a26481d141f5620c242ed4e4725a5914b}
-      - {question: P-2, digest: 2b1eafb07acdba3bd6fba0be2993b3783975e074e01b2e05d5dc1179e68d8f5a}
+      - {question: P-2, digest: dad5561c135623147e543e9f22bc472a34e979f7be8cbf2b0127bdd1c980485b}

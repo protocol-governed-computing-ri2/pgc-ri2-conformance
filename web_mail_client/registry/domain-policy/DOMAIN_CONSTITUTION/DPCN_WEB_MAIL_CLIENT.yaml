@@ -3,7 +3,7 @@ envelope:
   identity: web_mail_client::DPCN_WEB_MAIL_CLIENT
   kind: domain_constitution
   governance:
-    authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
+    authority: platform::PPAU_DOMAINS
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]
@@ -38,28 +38,6 @@ declaration:
       refuses_when: send_message_rule_5
       evidence: observational
       title: "send message, rule 5"
-    - requirement: WMC-101
-      checked: execution
-      evidence: observational
-      title: "send notice on web_contacts's request for notice"
-      reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
-      authorizes: {operation: send_notice, from: web_contacts, on_request: notice}
-    - requirement: WMC-102
-      checked: execution
-      evidence: observational
-      title: "send notice on web_contacts's request for wallet notice"
-      reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
-      authorizes: {operation: send_notice, from: web_contacts, on_request: wallet_notice}
-    - requirement: WMC-301
-      checked: execution
-      evidence: observational
-      title: "notice: queued delivery"
-      reason: "web_mail_client acts once on each notice request, and its reply gives only the outcome"
-    - requirement: WMC-302
-      checked: execution
-      evidence: observational
-      title: "wallet notice: queued delivery"
-      reason: "web_mail_client acts once on each wallet notice request, and its reply gives only the outcome"
   conditions:
     - condition: list_inbox_rule_1
       over: request
@@ -94,7 +72,3 @@ declaration:
       - {question: O-2, digest: c1ef1145f13c0be7f50a1fce1936ec65524576df92cb89d73c24475118866c04}
       - {question: O-2, digest: acced4fabdc7854189fdcc1a53be2515ee9ceafaaff04091c3befb1f9ab5ee38}
       - {question: O-2, digest: 09e059c6f4adb13b5b757a37fc99e952fa8584b650374344f6eaa9b531a0a690}
-      - {question: O-6, digest: c6be0341e720fdade1d9e029acc8fa1115816760ab51be344c2fb3526ea748f8}
-      - {question: O-6, digest: fa71ecec07e80d39b69fd9ffe6cd68fa6457649df846780fdf4e6caeb8e0fb14}
-      - {question: C-7, digest: 60863d52f6b24398c75f856d5c609b6fad40ee0be739ea08970b0cfe8d715501}
-      - {question: C-7, digest: fd8b668d578a5faa4efcc26ce8faa0759c7e7cd6c8301e636bafdf1fdbfe1fe7}

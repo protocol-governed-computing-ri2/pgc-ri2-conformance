@@ -3,7 +3,7 @@ envelope:
   identity: web_mail_client::DERB_SEND_MESSAGE
   kind: domain_execution_runtime_binding
   governance:
-    authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
+    authority: platform::PPAU_DOMAINS
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]
@@ -12,7 +12,7 @@ declaration:
   component:
     digest: 206ed56fd2987c7d33aac69e4207e95ffc5f12a5d514f938cc87413933d6507f
   check:
-    record: 926ed17eac97b4fa82fb9d6826f49b836ed91c759a74b0f7c975ff81f91dd5a2
+    record: c66cd89955101c9017f3d03451c870e655f8652982f43f678e65c5acd1986a92
   place: mailbox
   base: 54982
   per_record: 0

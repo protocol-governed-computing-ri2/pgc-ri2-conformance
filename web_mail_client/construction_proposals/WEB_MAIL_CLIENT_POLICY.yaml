@@ -1,55 +1,12 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_POLICY
-name: web_mail_client.3@local_unsigned.0
-baseline: c39d3d2006b79ef457cc2cec33536e92305d559a0704bd24c029731b5991b194
+name: web_mail_client.0@local_unsigned.0
+baseline: 58727f686cf242084637861870c3bd6238acb05f99d2bbcedfc0177d4daf256e
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: 8c29e88f0ee30502c10691b689529c0decbedcd7840b40902106bcdc764a4c19}
-  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: 9bd425ca8a928ed5acd4b77366f129c9f06c1d7d9511adb9512bdc564b77cb49}
-  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 92f48435e918e02ec4c11e0f49ee0051c2cf58fb8ef052d49cef07ba8a48b316}
-removes:
-  - web_mail_client::DBAC_MAILBOX_OWNER
-  - web_mail_client::DBAC_WEB_CONTACTS
-  - web_mail_client::DBCC_CHECK_LIST_INBOX
-  - web_mail_client::DBCC_CHECK_MARK_MESSAGE
-  - web_mail_client::DBCC_CHECK_OPEN_MESSAGE
-  - web_mail_client::DBCC_CHECK_SEND_MESSAGE
-  - web_mail_client::DBCC_LIST_INBOX
-  - web_mail_client::DBCC_MARK_MESSAGE
-  - web_mail_client::DBCC_OPEN_MESSAGE
-  - web_mail_client::DBCC_SEND_MESSAGE
-  - web_mail_client::DBCC_SEND_NOTICE
-  - web_mail_client::DBCS_LIST_INBOX
-  - web_mail_client::DBCS_MARK_MESSAGE
-  - web_mail_client::DBCS_OPEN_MESSAGE
-  - web_mail_client::DBCS_SEND_MESSAGE
-  - web_mail_client::DBCS_SEND_NOTICE
-  - web_mail_client::DBEV_INBOX_LISTED
-  - web_mail_client::DBEV_MESSAGE_MARKED
-  - web_mail_client::DBEV_MESSAGE_OPENED
-  - web_mail_client::DBEV_MESSAGE_SENT
-  - web_mail_client::DBEV_NOTICE_SENT
-  - web_mail_client::DBSC_NOTICE
-  - web_mail_client::DBTE_LIST_INBOX
-  - web_mail_client::DBTE_MARK_MESSAGE
-  - web_mail_client::DBTE_OPEN_MESSAGE
-  - web_mail_client::DBTE_SEND_MESSAGE
-  - web_mail_client::DBTE_SEND_NOTICE
-  - web_mail_client::DBTI_LIST_INBOX
-  - web_mail_client::DBTI_MARK_MESSAGE
-  - web_mail_client::DBTI_OPEN_MESSAGE
-  - web_mail_client::DBTI_SEND_MESSAGE
-  - web_mail_client::DBTI_SEND_NOTICE
-  - web_mail_client::DBWF_LIST_INBOX
-  - web_mail_client::DBWF_MARK_MESSAGE
-  - web_mail_client::DBWF_OPEN_MESSAGE
-  - web_mail_client::DBWF_SEND_MESSAGE
-  - web_mail_client::DBWF_SEND_NOTICE
-  - web_mail_client::DERB_LIST_INBOX
-  - web_mail_client::DERB_MARK_MESSAGE
-  - web_mail_client::DERB_OPEN_MESSAGE
-  - web_mail_client::DERB_SEND_MESSAGE
-  - web_mail_client::DERB_SEND_NOTICE
+  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: feaeeb39a1f547d7f3cd2e11bb6cc91d1bf3e1f9d65a59fe65ee3c616460a66c}
+  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: 04bbdc25cd9850e4eb3d3d9382705935ed69e86be2ed4e4b20eea77d98c3e436}
+  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 8245a765cd79eccbfddbb608fe45f94af0f776c7a089ad1d649448eacbdb1f2b}

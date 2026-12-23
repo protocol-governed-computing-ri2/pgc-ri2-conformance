@@ -5,8 +5,8 @@ from the change requests its owner approved: a parent contract, one child contra
 their translation (`pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md`). Every case runs
 against the sealed platform, and each planted defect must be refused.
 
-The suite covers one domain at a time, in dependency order. It now builds standalone `web_contacts`
-at `CR_0`. The other folders wait for their change requests in the same form, and the suite leaves
+The suite covers one domain at a time, in dependency order. It now builds `web_contacts` and
+`web_mail_client`, each standalone at `CR_0`. The other folders wait for their change requests in the same form, and the suite leaves
 them out until then.
 
 ## What it holds
@@ -43,7 +43,8 @@ bash pgc-ri2-conformance/conform.sh --clean   # build snapshots/, evidence/ and 
 The suite builds the machines and both platforms. It checks `web_contacts`' contracts, and proves
 that every permanent name survives a new note, heading, message and refusal. It builds release 0,
 runs its run cases, state cases and scenario, and refuses each planted build defect, a stale
-projection, and a missing, wrong or outdated approval.
+projection, and a missing, wrong or outdated approval. It checks and builds `web_mail_client`'s release 0 the
+same way, and runs its run cases against the stand-in mail server.
 
 ## Read the results
 

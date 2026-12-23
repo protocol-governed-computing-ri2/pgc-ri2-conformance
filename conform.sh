@@ -7,15 +7,17 @@
 #   add --verbose to either                       print a line for every check, not one for each section
 #
 # The suite covers the domains its CRs have reached, one at a time, in dependency order. It now
-# holds standalone web_contacts at CR_0: six workflows, specified by a parent contract, six child
-# contracts and their translation (pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md).
+# holds web_contacts and web_mail_client, each standalone at CR_0. Each change is a parent contract,
+# one child contract per workflow and their translation
+# (pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md).
 #
 # The script builds and tests the three machine workspaces and seals both platforms' genesis. Then
 # it checks web_contacts' contracts: they read clean, every name survives edits to them, and the
 # check report finds no problem. It builds release 0 (pgc-ri2-transformation/tools/build.py), which
 # regenerates every generated file in place, seals each proposal and runs the run cases. Then it runs
 # the checks the build leaves out: the planted build defects, the refusals of a stale projection and
-# of a missing, wrong or outdated approval, the state cases (SW) and the scenario.
+# of a missing, wrong or outdated approval, the state cases (SW) and the scenario. web_mail_client
+# then checks and builds the same way, and its run cases run against the stand-in mail server.
 #
 # - The default mode writes snapshots, records and data to a scratch folder.
 # - --clean moves the workspace's snapshots/, evidence/ and data/ into the scratch folder, and builds
@@ -185,6 +187,18 @@ SNAP=$INTO/snapshots/local_unsigned.0/web_contacts/releases/0/behavior
 check "the state cases pass on release 0 (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation of release 0" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
+section "web_mail_client"
+MD=$C/web_mail_client
+CRM=$MD/dossier/change_requests/cr_0/CR_0_CONTRACT_WEB_MAIL_CLIENT.md
+check "web_mail_client's CR_0 contracts read clean: every clause carries a permanent name" "clauses in 5 contracts" \
+  python3 -I "$T/change_request/contract.py" "$CRM"
+check "every web_mail_client name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
+  python3 -I "$T/tests/contract_cases.py" "$MD" mark_message rule.valid_mark
+check "web_mail_client's CR_0 checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
+check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server" "^release [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
+
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
 python3 -I -c 'import json,sys; print("\n".join(f"{n["name"]} {n["identity"]}" for n in sorted(json.load(open(sys.argv[1])), key=lambda n: n["name"])))' \
@@ -203,7 +217,7 @@ check "every regenerated file equals its committed bytes, or the run started on 
 section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
-  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" \
+  --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" \
   --defects "$D/verification/defects/BUILD_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 

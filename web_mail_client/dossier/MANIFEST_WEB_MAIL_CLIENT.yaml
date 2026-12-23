@@ -3,29 +3,8 @@ decisions: DOMAIN_DECISIONS_WEB_MAIL_CLIENT.md
 also: []
 changes:
   - cr: 0
-    request: change_requests/cr_0/CR_0_REQUEST_WEB_MAIL_CLIENT.md
+    request: change_requests/cr_0/CR_0_CONTRACT_WEB_MAIL_CLIENT.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
     approval:
       by: the web_mail_client owner
-      package: 0f35608960815b190bfc4d5036b690d3cd944271076836abfe8bf6309a22c414
-  - cr: 1
-    request: change_requests/cr_1/CR_1_REQUEST_WEB_MAIL_CLIENT.md
-    diff: CR_1_DIFF_WEB_MAIL_CLIENT.md
-    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
-    approval:
-      by: the web_mail_client owner
-      package: 88b1170550553f4a96a4c22a306ac4bee8a83ac811ce11b28b47cb0a5eb821bd
-  - cr: 2
-    request: change_requests/cr_2/CR_2_REQUEST_WEB_MAIL_CLIENT.md
-    diff: CR_2_DIFF_WEB_MAIL_CLIENT.md
-    ledger: CR_2_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
-    approval:
-      by: the web_mail_client owner
-      package: 8ed1846e3a15ac1b7e146b0e52ed66574ec965d99c96dbc419816698d2214755
-  - cr: 3
-    request: change_requests/cr_3/CR_3_REQUEST_WEB_MAIL_CLIENT.md
-    diff: CR_3_DIFF_WEB_MAIL_CLIENT.md
-    ledger: CR_3_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
-    approval:
-      by: the web_mail_client owner
-      package: da9c89c596ddb91d83add1a5ed7a07526ff5aec627c51de123c7fab488ff2857
+      package: dcc16a9ea2c6c2658ee4f44c3f8f8838b866920a357dffeeb9d2e143a09b62eb
