@@ -1,23 +1,271 @@
 {
  "federation": "web",
- "about": "Bachi Peachy registers with web_contacts. web_contacts asks web_mail_client for the notice under its own reference for Bachi. web_mail_client asks web_contacts for the address at send time, as the federation's manifest permits, sends the notice from the owner's mailbox, and replies that it sent it. The reply completes the registration, and a member domain then verifies Bachi by the address.",
+ "about": "Every person in the cast registers with web_contacts, and web_mail_client sends each one the notice that completes their registration. The contacts administrator then accepts KYC for each person who asked for a wallet. web_wallet enrolls each one under web_contacts' reference alone, and opens one ETH, one BTC and one USD wallet for them. The wallet notice makes each of them a wallet holder. Last, a member domain verifies Bachi Peachy by the address. After the run, web_wallet's views list three users and nine wallets, under User_IDs and references, never under a name.",
  "steps": [
   {
    "caller": "fakepeachy@gmail.com",
    "domain": "web_contacts",
    "operation": "contacts.register",
-   "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": false},
+   "request": {
+    "current_email": "fakepeachy@gmail.com",
+    "first_name": "Bachi",
+    "last_name": "Peachy",
+    "web_wallet": true
+   },
    "expect": "contact_registered",
+   "as": "peachy",
    "then": [
-    {"operation": "web_mail_client.send_notice", "outcome": "notice_sent"},
-    {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "bachipeachy@gmail.com",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "bachipeachy@gmail.com",
+    "first_name": "Bhash",
+    "last_name": "Ganti",
+    "web_wallet": true
+   },
+   "expect": "contact_registered",
+   "as": "bhash",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "centristuprising@gmail.com",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "centristuprising@gmail.com",
+    "first_name": "Bachi",
+    "web_wallet": true
+   },
+   "expect": "contact_registered",
+   "as": "bachi",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "gomer.adams@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "gomer.adams@omnibachi.org",
+    "first_name": "Gomer",
+    "last_name": "Adams",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "gomer",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "isha.adams@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "isha.adams@omnibachi.org",
+    "first_name": "Isha",
+    "last_name": "Adams",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "isha",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "liam.adams@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "liam.adams@omnibachi.org",
+    "first_name": "Liam",
+    "last_name": "Adams",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "liam",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "contacts administrator",
+   "domain": "web_contacts",
+   "operation": "contacts.accept_kyc",
+   "request": {
+    "contact": "@peachy",
+    "kyc_grounds": "passport checked"
+   },
+   "expect": "kyc_accepted",
+   "then": [
+    {
+     "operation": "web_wallet.enroll_user",
+     "outcome": "user_enrolled"
+    },
+    {
+     "operation": "web_wallet.open_eth_wallet",
+     "outcome": "eth_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_btc_wallet",
+     "outcome": "btc_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_usd_wallet",
+     "outcome": "usd_wallet_opened"
+    },
+    {
+     "operation": "web_contacts.request_wallet_notice",
+     "outcome": "wallet_notice_requested"
+    },
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_wallet_notice",
+     "outcome": "wallet_notice_sent"
+    }
+   ]
+  },
+  {
+   "caller": "contacts administrator",
+   "domain": "web_contacts",
+   "operation": "contacts.accept_kyc",
+   "request": {
+    "contact": "@bhash",
+    "kyc_grounds": "passport checked"
+   },
+   "expect": "kyc_accepted",
+   "then": [
+    {
+     "operation": "web_wallet.enroll_user",
+     "outcome": "user_enrolled"
+    },
+    {
+     "operation": "web_wallet.open_eth_wallet",
+     "outcome": "eth_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_btc_wallet",
+     "outcome": "btc_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_usd_wallet",
+     "outcome": "usd_wallet_opened"
+    },
+    {
+     "operation": "web_contacts.request_wallet_notice",
+     "outcome": "wallet_notice_requested"
+    },
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_wallet_notice",
+     "outcome": "wallet_notice_sent"
+    }
+   ]
+  },
+  {
+   "caller": "contacts administrator",
+   "domain": "web_contacts",
+   "operation": "contacts.accept_kyc",
+   "request": {
+    "contact": "@bachi",
+    "kyc_grounds": "passport checked"
+   },
+   "expect": "kyc_accepted",
+   "then": [
+    {
+     "operation": "web_wallet.enroll_user",
+     "outcome": "user_enrolled"
+    },
+    {
+     "operation": "web_wallet.open_eth_wallet",
+     "outcome": "eth_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_btc_wallet",
+     "outcome": "btc_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_usd_wallet",
+     "outcome": "usd_wallet_opened"
+    },
+    {
+     "operation": "web_contacts.request_wallet_notice",
+     "outcome": "wallet_notice_requested"
+    },
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_wallet_notice",
+     "outcome": "wallet_notice_sent"
+    }
    ]
   },
   {
    "caller": "member domain",
    "domain": "web_contacts",
    "operation": "contacts.verify",
-   "request": {"current_email": "fakepeachy@gmail.com"},
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
    "expect": "person_verified",
    "then": []
   }

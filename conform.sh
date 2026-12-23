@@ -344,21 +344,24 @@ check "run refuses a release the manifest does not pin" "pins no member whose se
 # one registration across the pair: the request, the ask for the address, the send on the stand-in
 # mail server, and the reply that completes the registration. Then serve takes both members and the manifest
 federation_probe() {
-  local d=$TMP/federation pid spid port=7994 code
-  mkdir -p "$d/data/platform/secrets"
-  cp "$INTO"/data/platform/secrets/web_contacts.secret "$d/data/platform/secrets/"
-  [ -f "$INTO/data/platform/secrets/web_mail_client.secret" ] && cp "$INTO/data/platform/secrets/web_mail_client.secret" "$d/data/platform/secrets/"
-  [ -f "$INTO/data/platform/secrets/web_wallet.secret" ] && cp "$INTO/data/platform/secrets/web_wallet.secret" "$d/data/platform/secrets/"
+  local d=$TMP/federation fd=$INTO/data/federations/web pid spid port=7994 code
+  # the scenario writes each member's store and views where people read them, beside the other domains
+  rm -rf "$fd"
+  mkdir -p "$d"
+  mkdir -p "$fd/platform/secrets"
+  cp "$INTO"/data/platform/secrets/web_contacts.secret "$fd/platform/secrets/"
+  [ -f "$INTO/data/platform/secrets/web_mail_client.secret" ] && cp "$INTO/data/platform/secrets/web_mail_client.secret" "$fd/platform/secrets/"
+  [ -f "$INTO/data/platform/secrets/web_wallet.secret" ] && cp "$INTO/data/platform/secrets/web_wallet.secret" "$fd/platform/secrets/"
   printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
-  "$X/stand-in" "$d/mailbox.json" --secrets "$d/data/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
+  "$X/stand-in" "$d/mailbox.json" --secrets "$fd/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
   pid=$!
-  for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
+  for _ in $(seq 1 50); do [ -s "$fd/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
   python3 -I "$T/evidence/run_federation_scenario.py" "$FM" "$F/verification/SCENARIO_WEB.json" --store "$INTO/snapshots" \
-    --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" 2>&1
+    --data "$fd" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" 2>&1
   code=$?
   kill $pid
   [ $code -eq 0 ] || return $code
-  "$X/serve" "$WC1" "$MC1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
+  "$X/serve" "$WC1" "$MC1" --data "$fd" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
   spid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$port/" && break; sleep 0.1; done
   local n=0
