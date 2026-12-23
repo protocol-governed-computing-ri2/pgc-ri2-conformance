@@ -11,8 +11,7 @@ declaration:
   actor: shopper
   identified_by: declared_name
   declared_as: shopper
-  signs_in_through: web_contacts::DBSC_SHOPPER
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-4, digest: 61768e64075334c1a2ae87993d0af424ffb6371e5c35a96be4592eea77caf686}
+      - {question: B-4, digest: 8a66b4d812ed8cc24a2ab7db3e84770ec0696e819158f0249e891bdb17a2ca23}

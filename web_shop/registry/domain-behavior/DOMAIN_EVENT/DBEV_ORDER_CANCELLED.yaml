@@ -9,11 +9,11 @@ envelope:
     accepted_by: [web_shop_domain_owner]
 declaration:
   event: order_cancelled
-  meaning: "A customer ended their unpaid order, and its unit may be ordered again."
-  subject: order
+  meaning: "An unpaid order ended, and its unit went back on the shelf."
+  subject: unit
   carries:
-    order: {holds: reference, of: web_shop::DPOT_ORDER, required: true}
+    unit: {holds: reference, of: web_shop::DPOT_UNIT, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-4, digest: a0bab7f667a94f84b8511985da505b82310a4bfa277d47257e0970ce7bb85665}
+      - {question: O-4, digest: 4c54a56f00dc581776e6425f7e9f1b34d6c095a7f0001530007097b89fe0797e}

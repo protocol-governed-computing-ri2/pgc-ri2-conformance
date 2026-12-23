@@ -1,0 +1,2556 @@
+actor.shopkeeper:
+  kind: actor
+  title: The shopkeeper
+  from:
+    - actor.shopkeeper
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: shopkeeper
+    sample_name: shopkeeper
+    identified_by: the name a person signs in with, taken on trust until login arrives
+actor.shopper:
+  kind: actor
+  title: The shopper
+  from:
+    - actor.shopper
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: shopper
+    sample_name: shopper
+    identified_by: the name a person signs in with, taken on trust until login arrives
+actor.warehouse:
+  kind: actor
+  title: The warehouse
+  from:
+    - actor.warehouse
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: warehouse
+    sample_name: warehouse
+    identified_by: the name a person signs in with, taken on trust until login arrives
+deadline.unpaid_order:
+  kind: deadline
+  title: An unpaid order cancels itself after an hour
+  from:
+    - policy.unpaid_waits
+    - setting.payment_wait
+    - cancel_order/input.start
+  feeds:
+    - O-7
+  label: decision
+  since: CR_0
+  value:
+    operation: cancel order
+    record: unit
+    state: ordered
+    after: 3600
+    reason: a unit no shopper pays for goes back on the shelf for the next customer
+profile.domain:
+  kind: domain
+  title: What is the domain, and is it new?
+  from:
+    - scope.owner
+  feeds:
+    - P-1
+  label: decision
+  since: CR_0
+  value:
+    change: new
+    name: web_shop
+profile.problem:
+  kind: problem
+  title: What does the domain do, and what does it leave out?
+  from:
+    - purpose.shop
+    - purpose.wait_for_payment
+    - purpose.one_unit
+    - purpose.wallet_customers
+    - scope.later
+    - scope.more_orders
+    - scope.pick_first
+    - scope.owner
+  feeds:
+    - P-2
+  label: decision
+  since: CR_0
+  value:
+    statement: A small online shop on one machine, made to test how a process waits. The shopkeeper lists items and puts units of them on the shelf. A shopper orders one unit and pays for it, the warehouse picks it, and the shop ships it as soon as it is picked. An order left unpaid for an hour cancels itself, and its unit goes back on the shelf. Each unit sells once, so its stage is its order's stage. Every customer holds a wallet: the shopkeeper records each customer by a wallet address, and the shop refuses an order from anyone it has not recorded.
+    leaves_out:
+      - Real payment, which a later change takes from the customer's wallet.
+      - Asking another member whether a wallet address is real, which a later change adds.
+      - Accounts and carts.
+      - An order of several units, refunds and returns.
+      - Picking before payment.
+profile.owner:
+  kind: owner
+  title: Who decides this domain?
+  from:
+    - scope.owner
+  feeds:
+    - B-1
+  label: decision
+  since: CR_0
+  value:
+    owner: the web_shop domain owner
+profile.authority:
+  kind: authority_claim
+  title: Is the domain an authority, or a concern of one?
+  from:
+    - scope.authority
+  feeds:
+    - B-2
+  label: decision
+  since: CR_0
+  value:
+    authority:
+      basis: The shop takes customers' orders, so its owner decides every change to its rules.
+profile.depends_on:
+  kind: depends_on
+  title: Which other domains does it read?
+  from:
+    - scope.authority
+  feeds:
+    - B-3
+  label: decision
+  since: CR_0
+  value: []
+profile.privacy:
+  kind: privacy
+  title: Which details are personal, and where must they never appear?
+  from:
+    - privacy.no_names
+    - record.customer.wallet_address
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    personal_details: none; web_shop keeps no name and no email address
+    pseudonymous:
+      - wallet address
+    never_in:
+      - an announcement
+      - the activity trail
+      - the view of a unit
+    staff_see: the shopkeeper sees the wallet address a person gives them
+profile.federations:
+  kind: federations
+  title: Which federations may compose the domain?
+  from:
+    - scope.federation
+  feeds:
+    - B-8
+  label: decision
+  since: CR_0
+  value: []
+profile.platform_support:
+  kind: platform_support
+  title: What do support staff need from the platform?
+  from:
+    - privacy.debug_log
+  feeds:
+    - P-4
+  label: decision
+  since: CR_0
+  value:
+    - need: the platform's debug log: a line with a timestamp when each run starts, naming the public operation, and one when it ends, with its outcome and result class. The log holds no inputs, results or caller names
+      for: troubleshooting
+      kept: as long as the platform's debug log keeps it
+profile.application_support:
+  kind: application_support
+  title: What does the domain keep for support staff?
+  from:
+    - privacy.activity_trail
+  feeds:
+    - P-5
+  label: decision
+  since: CR_0
+  value:
+    - need: the activity trail
+      keeps: every request, answered or refused, with no wallet address
+      reviewed_by: support staff
+      removed_by: nobody; the trail keeps every entry
+profile.workflows:
+  kind: workflows
+  title: Which workflows does the business intend?
+  from:
+    - scope.later
+    - scope.pick_first
+    - scope.more_orders
+    - scope.sign_in
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    - change: CR_0
+      workflow:
+        - add item
+        - add unit
+        - record customer
+        - place order
+        - pay order
+        - pick order
+        - ship order
+        - cancel order
+        - view unit
+      plan: the shop, its customers, its orders and the wait for payment
+    - change: later
+      workflow:
+        - sign a customer in through web_contacts
+        - pay from a wallet
+        - pick before payment
+        - order several units
+        - refund an order
+      plan: the link to the other members first, and the rest as a slice needs it
+event.item_added:
+  kind: event
+  title: An item is listed
+  from:
+    - policy.order_events
+    - event.item_added
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: add item
+    event: item added
+    meaning: The shopkeeper listed an item in the catalog.
+    carries:
+      - item
+    heard_by: []
+event.unit_added:
+  kind: event
+  title: A unit is on the shelf
+  from:
+    - policy.order_events
+    - event.unit_added
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: add unit
+    event: unit added
+    meaning: The shopkeeper put a unit of an item on the shelf.
+    carries:
+      - unit
+    heard_by: []
+event.order_placed:
+  kind: event
+  title: An order is placed
+  from:
+    - policy.order_events
+    - event.order_placed
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: place order
+    event: order placed
+    meaning: A shopper ordered a unit from the shelf, which now waits for payment.
+    carries:
+      - unit
+    heard_by: []
+event.order_paid:
+  kind: event
+  title: An order is paid
+  from:
+    - policy.order_events
+    - event.order_paid
+    - policy.ship_waits_for_pick
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: pay order
+    event: order paid
+    meaning: A shopper paid for an ordered unit, which now waits for the warehouse.
+    carries:
+      - unit
+    heard_by:
+      - workflow.ship_order
+event.order_picked:
+  kind: event
+  title: An order is picked
+  from:
+    - policy.order_events
+    - event.order_picked
+    - policy.ship_waits_for_pick
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: pick order
+    event: order picked
+    meaning: The warehouse picked a paid unit, which is ready to ship.
+    carries:
+      - unit
+    heard_by:
+      - workflow.ship_order
+event.order_shipped:
+  kind: event
+  title: An order is shipped
+  from:
+    - policy.order_events
+    - event.order_shipped
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: ship order
+    event: order shipped
+    meaning: A picked unit left the shop.
+    carries:
+      - unit
+    heard_by: []
+event.order_cancelled:
+  kind: event
+  title: An order is cancelled
+  from:
+    - policy.order_events
+    - event.order_cancelled
+    - policy.unpaid_waits
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: cancel order
+    event: order cancelled
+    meaning: An unpaid order ended, and its unit went back on the shelf.
+    carries:
+      - unit
+    heard_by: []
+event.unit_viewed:
+  kind: event
+  title: A unit is viewed
+  from:
+    - policy.order_events
+    - event.unit_viewed
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: view unit
+    event: unit viewed
+    meaning: Someone looked at a unit, and nothing changed.
+    carries: []
+    heard_by: []
+event.customer_recorded:
+  kind: event
+  title: A customer is recorded
+  from:
+    - policy.order_events
+    - event.customer_recorded
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: record customer
+    event: customer recorded
+    meaning: The shopkeeper recorded a person who holds a wallet, so they may order.
+    carries:
+      - customer
+    heard_by: []
+lifecycle.item:
+  kind: lifecycle
+  title: An item's stages
+  from:
+    - record.item.title
+    - record.item.price
+    - transition.add_item
+    - record.item.stage
+  feeds:
+    - C-1
+  label: decision
+  since: CR_0
+  value:
+    state: item
+    lifecycle:
+      states:
+        - listed
+      initial:
+        - listed
+      final:
+        - listed
+      transitions:
+        - to: listed
+          by: add item
+lifecycle.unit:
+  kind: lifecycle
+  title: A unit's stages, which are its order's
+  from:
+    - record.unit.barcode
+    - record.unit.item
+    - record.unit.stage
+    - record.unit.customer
+    - policy.unit_stages
+    - transition.add_unit
+    - transition.order
+    - transition.pay
+    - transition.pick
+    - transition.ship
+    - transition.cancel
+  feeds:
+    - C-1
+  label: decision
+  since: CR_0
+  value:
+    state: unit
+    lifecycle:
+      states:
+        - on shelf
+        - ordered
+        - paid
+        - picked
+        - shipped
+      initial:
+        - on shelf
+      final:
+        - shipped
+      transitions:
+        - to: on shelf
+          by: add unit
+        - from: on shelf
+          to: ordered
+          by: place order
+        - from: ordered
+          to: paid
+          by: pay order
+        - from: paid
+          to: picked
+          by: pick order
+        - from: picked
+          to: shipped
+          by: ship order
+        - from: ordered
+          to: on shelf
+          by: cancel order
+lifecycle.customer:
+  kind: lifecycle
+  title: A customer's stages
+  from:
+    - record.customer.wallet_address
+    - transition.record_customer
+    - record.customer.stage
+  feeds:
+    - C-1
+  label: decision
+  since: CR_0
+  value:
+    state: customer
+    lifecycle:
+      states:
+        - recorded
+      initial:
+        - recorded
+      final:
+        - recorded
+      transitions:
+        - to: recorded
+          by: record customer
+listener.ship_when_paid:
+  kind: listener
+  title: A payment ships the unit only once it is picked
+  from:
+    - policy.order_events
+    - policy.ship_waits_for_pick
+    - event.order_paid
+    - ship_order/input.start
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: ship order
+    event: order paid
+    inputs:
+      - input: unit
+        carried: unit
+    when:
+      carried: unit
+      in:
+        - picked
+    reason: a picked unit that is paid for needs nothing more to ship
+listener.ship_when_picked:
+  kind: listener
+  title: A pick ships the unit
+  from:
+    - policy.order_events
+    - policy.ship_waits_for_pick
+    - event.order_picked
+    - ship_order/input.start
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: ship order
+    event: order picked
+    inputs:
+      - input: unit
+        carried: unit
+    when:
+      carried: unit
+      in:
+        - picked
+    reason: a picked unit that is paid for needs nothing more to ship
+record.item:
+  kind: record
+  title: An item of the catalog
+  from:
+    - record.item.title
+    - record.item.price
+    - policy.same_record
+  feeds:
+    - C-1
+  label: decision
+  since: CR_0
+  value:
+    state: item
+    subdomain: shop
+    identity: an identifier the service assigns when the item is listed; it never changes
+    fields:
+      title:
+        type: text
+        role: attribute
+        required: true
+        unique_within: the service
+        refuses_with: This item is already in the catalog.
+      price:
+        type: text
+        role: attribute
+        required: true
+      stage:
+        type: text
+        role: lifecycle
+        required: true
+    written_by:
+      - add item
+record.unit:
+  kind: record
+  title: A unit on the shelf
+  from:
+    - record.unit.barcode
+    - record.unit.item
+    - record.unit.stage
+    - record.unit.customer
+    - policy.unit_stages
+    - policy.same_record
+  feeds:
+    - C-1
+  label: decision
+  since: CR_0
+  value:
+    state: unit
+    subdomain: shop
+    identity: an identifier the service assigns when the unit goes on the shelf; it never changes
+    fields:
+      barcode:
+        type: text
+        role: attribute
+        required: true
+        unique_within: the service
+        refuses_with: A unit already has this barcode.
+      item:
+        type: reference
+        of: item
+        role: attribute
+        required: true
+      customer:
+        type: reference
+        of: customer
+        role: attribute
+        required: false
+      stage:
+        type: text
+        role: lifecycle
+        required: true
+    written_by:
+      - add unit
+      - place order
+      - pay order
+      - pick order
+      - ship order
+      - cancel order
+record.customer:
+  kind: record
+  title: A customer
+  from:
+    - record.customer.wallet_address
+    - policy.same_record
+  feeds:
+    - C-1
+  label: decision
+  since: CR_0
+  value:
+    state: customer
+    subdomain: shop
+    identity: an identifier the service assigns when the shopkeeper records the customer; it never changes
+    fields:
+      wallet address:
+        type: text
+        role: attribute
+        required: true
+        unique_within: the service
+        refuses_with: This customer is already recorded.
+      stage:
+        type: text
+        role: lifecycle
+        required: true
+    written_by:
+      - record customer
+add_item/case.lists:
+  kind: case
+  title: The shopkeeper lists an item
+  from:
+    - testing.shop
+    - add_item/case.lists
+    - add_item/testing.defaults
+    - add_item/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add item
+    caller: shopkeeper
+    given: an empty shop
+    request:
+      title: Teapot
+      price: "2400"
+    then: item added
+    shows:
+      message: The item is listed.
+    keeps: the Teapot at 2400 pence, and a trail entry
+    because: no item has the title, and the price is a whole number of pence
+add_item/case.needs_title:
+  kind: case
+  title: An item needs a title
+  from:
+    - add_item/case.needs_title
+    - testing.shop
+    - add_item/testing.defaults
+    - add_item/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add item
+    caller: shopkeeper
+    given: an empty shop
+    request:
+      title: ""
+      price: "2400"
+    then: refused
+    shows:
+      message: An item needs a title.
+    keeps: only a trail entry
+    because: the title is checked before the catalog
+add_item/case.price_in_pence:
+  kind: case
+  title: A price is a whole number of pence
+  from:
+    - add_item/case.price_in_pence
+    - testing.shop
+    - add_item/testing.defaults
+    - add_item/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add item
+    caller: shopkeeper
+    given: an empty shop
+    request:
+      title: Teapot
+      price: cheap
+    then: refused
+    shows:
+      message: A price is a whole number of pence, such as 2400.
+    keeps: only a trail entry
+    because: a price is a whole number of pence
+add_item/case.title_in_use:
+  kind: case
+  title: A title the catalog holds
+  from:
+    - add_item/case.title_in_use
+    - testing.shop
+    - add_item/testing.defaults
+    - add_item/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add item
+    caller: shopkeeper
+    after:
+      - add_item/case.lists
+    given: the Teapot of add_item/case.lists
+    request:
+      title: Teapot
+      price: "3000"
+    then: refused, title in use
+    shows:
+      message: This item is already in the catalog.
+    keeps: only a trail entry
+    because: no two items share a title
+add_unit/case.on_shelf:
+  kind: case
+  title: The shopkeeper puts a unit on the shelf
+  from:
+    - add_unit/case.on_shelf
+    - testing.shop
+    - add_unit/testing.defaults
+    - add_unit/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add unit
+    caller: shopkeeper
+    after:
+      - add_item/case.lists
+    given: the Teapot of add_item/case.lists
+    request:
+      item: @add_item/case.lists
+      barcode: T-001
+    then: unit added
+    shows:
+      message: The unit is on the shelf.
+    keeps: unit T-001 on the shelf, a unit of the Teapot, and a trail entry
+    because: the item is listed, and no unit has the barcode
+add_unit/case.item_not_listed:
+  kind: case
+  title: A unit of an item the catalog lacks
+  from:
+    - add_unit/case.item_not_listed
+    - testing.shop
+    - add_unit/testing.defaults
+    - add_unit/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add unit
+    caller: shopkeeper
+    given: an empty shop
+    request:
+      item: "99"
+      barcode: T-009
+    then: refused, item not listed
+    shows:
+      message: No item of the catalog has this id.
+    keeps: only a trail entry
+    because: a unit is a unit of a listed item
+add_unit/case.barcode_in_use:
+  kind: case
+  title: A barcode a unit has
+  from:
+    - add_unit/case.barcode_in_use
+    - testing.shop
+    - add_unit/testing.defaults
+    - add_unit/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add unit
+    caller: shopkeeper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+    given: the unit of add_unit/case.on_shelf
+    request:
+      item: @add_item/case.lists
+      barcode: T-001
+    then: refused, barcode in use
+    shows:
+      message: A unit already has this barcode.
+    keeps: only a trail entry
+    because: no two units share a barcode
+add_unit/case.needs_barcode:
+  kind: case
+  title: A unit needs a barcode
+  from:
+    - add_unit/case.needs_barcode
+    - testing.shop
+    - add_unit/testing.defaults
+    - add_unit/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add unit
+    caller: shopkeeper
+    after:
+      - add_item/case.lists
+    given: the Teapot of add_item/case.lists
+    request:
+      item: @add_item/case.lists
+      barcode: ""
+    then: refused
+    shows:
+      message: A unit needs a barcode.
+    keeps: only a trail entry
+    because: the barcode is checked before the catalog
+place_order/case.orders:
+  kind: case
+  title: A shopper orders a unit
+  from:
+    - place_order/case.orders
+    - testing.shop
+    - place_order/testing.defaults
+    - place_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: place order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+    given: the unit of add_unit/case.on_shelf, on the shelf, and the customer of record_customer/case.records
+    request:
+      unit: @add_unit/case.on_shelf
+      customer: 7be2c41d
+    then: order placed
+    shows:
+      message: The unit is ordered for you.
+    keeps: the unit, now ordered, and a trail entry
+    because: the unit is on the shelf, and the shop knows the customer
+place_order/case.already_ordered:
+  kind: case
+  title: A unit already ordered
+  from:
+    - place_order/case.already_ordered
+    - testing.shop
+    - place_order/testing.defaults
+    - place_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: place order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+    given: the unit of place_order/case.orders, ordered
+    request:
+      unit: @add_unit/case.on_shelf
+      customer: 7be2c41d
+    then: refused, unit not on the shelf
+    shows:
+      message: The unit is not on the shelf.
+    keeps: only a trail entry
+    because: each unit sells once
+place_order/case.unit_unknown:
+  kind: case
+  title: A unit the shop lacks
+  from:
+    - place_order/case.unit_unknown
+    - testing.shop
+    - place_order/testing.defaults
+    - place_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: place order
+    caller: shopper
+    after:
+      - record_customer/case.records
+    given: the customer of record_customer/case.records, and no units
+    request:
+      unit: "99"
+      customer: 7be2c41d
+    then: refused, unit not stocked
+    shows:
+      message: No unit has this id.
+    keeps: only a trail entry
+    because: the shop holds no such unit
+pay_order/case.pays:
+  kind: case
+  title: A shopper pays
+  from:
+    - pay_order/case.pays
+    - testing.shop
+    - pay_order/testing.defaults
+    - pay_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: pay order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+    given: the unit of place_order/case.orders, ordered
+    request:
+      unit: @add_unit/case.on_shelf
+    then: order paid
+    shows:
+      message: The order is paid.
+    keeps: the unit, now paid, and a trail entry
+    delivers: []
+    because: the order awaits payment, and a paid unit waits for the warehouse before it ships
+pay_order/case.not_awaiting_payment:
+  kind: case
+  title: A payment for a unit on the shelf
+  from:
+    - pay_order/case.not_awaiting_payment
+    - testing.shop
+    - pay_order/testing.defaults
+    - pay_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: pay order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+    given: the unit of add_unit/case.on_shelf, on the shelf
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused, not awaiting payment
+    shows:
+      message: The order is not awaiting payment.
+    keeps: only a trail entry
+    because: nobody ordered the unit
+pick_order/case.picks:
+  kind: case
+  title: The warehouse picks a paid order
+  from:
+    - pick_order/case.picks
+    - testing.shop
+    - pick_order/testing.defaults
+    - pick_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: pick order
+    caller: warehouse
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+      - pay_order/case.pays
+    given: the unit of pay_order/case.pays, paid
+    request:
+      unit: @add_unit/case.on_shelf
+    then: order picked
+    shows:
+      message: The unit is picked.
+    keeps: the unit, now picked, and a trail entry. The shop then ships it
+    delivers:
+      - order shipped
+    because: the order is paid, and a picked unit that is paid for ships at once
+pick_order/case.unpaid_not_picked:
+  kind: case
+  title: An unpaid order is not picked
+  from:
+    - pick_order/case.unpaid_not_picked
+    - testing.shop
+    - pick_order/testing.defaults
+    - pick_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: pick order
+    caller: warehouse
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+    given: the unit of place_order/case.orders, ordered and unpaid
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused, not paid
+    shows:
+      message: The order is not paid.
+    keeps: only a trail entry
+    because: the warehouse picks only a paid order
+ship_order/case.already_shipped:
+  kind: case
+  title: The shop has already shipped a picked unit
+  from:
+    - ship_order/case.already_shipped
+    - testing.shop
+    - ship_order/testing.defaults
+    - ship_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: ship order
+    caller: warehouse
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+      - pay_order/case.pays
+      - pick_order/case.picks
+    given: the unit of pick_order/case.picks, which the shop shipped when it was picked
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused, not picked
+    shows:
+      message: The order is not picked.
+    keeps: only a trail entry
+    because: the pick shipped the unit at once, so it is no longer picked
+cancel_order/case.cancels:
+  kind: case
+  title: A shopper cancels an unpaid order
+  from:
+    - cancel_order/case.cancels
+    - testing.shop
+    - cancel_order/testing.defaults
+    - cancel_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: cancel order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+    given: the unit of place_order/case.orders, ordered
+    request:
+      unit: @add_unit/case.on_shelf
+    then: order cancelled
+    shows:
+      message: The order is cancelled.
+    keeps: the unit, back on the shelf, and a trail entry
+    because: the order awaits payment
+cancel_order/case.paid_not_cancelled:
+  kind: case
+  title: A paid order does not cancel
+  from:
+    - cancel_order/case.paid_not_cancelled
+    - testing.shop
+    - cancel_order/testing.defaults
+    - cancel_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: cancel order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+      - pay_order/case.pays
+    given: the unit of pay_order/case.pays, paid
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused, not awaiting payment
+    shows:
+      message: The order is not awaiting payment.
+    keeps: only a trail entry
+    because: only an unpaid order cancels
+view_unit/case.views:
+  kind: case
+  title: A shopper views a unit
+  from:
+    - view_unit/case.views
+    - testing.shop
+    - view_unit/testing.defaults
+    - view_unit/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: view unit
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+    given: the unit of add_unit/case.on_shelf, on the shelf
+    request:
+      unit: @add_unit/case.on_shelf
+    then: unit viewed
+    keeps: only a trail entry
+    because: anyone who gives a name may see a unit
+view_unit/case.unit_unknown:
+  kind: case
+  title: A unit the shop lacks is not shown
+  from:
+    - view_unit/case.unit_unknown
+    - testing.shop
+    - view_unit/testing.defaults
+    - view_unit/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: view unit
+    caller: shopper
+    given: an empty shop
+    request:
+      unit: "99"
+    then: refused, unit not stocked
+    shows:
+      message: No unit has this id.
+    keeps: only a trail entry
+    because: the shop holds no such unit
+add_item/case.shopper_may_not:
+  kind: case
+  title: A shopper does not change the catalog
+  from:
+    - add_item/case.shopper_may_not
+    - testing.shop
+    - add_item/testing.defaults
+    - add_item/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add item
+    caller: shopper
+    given: an empty shop
+    request:
+      title: Teapot
+      price: "2400"
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the shopkeeper changes the catalog, and the name is checked first
+pick_order/case.shopper_may_not:
+  kind: case
+  title: A shopper does not pick
+  from:
+    - pick_order/case.shopper_may_not
+    - testing.shop
+    - pick_order/testing.defaults
+    - pick_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: pick order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+      - pay_order/case.pays
+    given: the unit of pay_order/case.pays, paid
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the warehouse picks, and the name is checked first
+add_unit/case.shopper_may_not:
+  kind: case
+  title: A shopper does not stock the shelf
+  from:
+    - add_unit/case.shopper_may_not
+    - testing.shop
+    - add_unit/testing.defaults
+    - add_unit/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: add unit
+    caller: shopper
+    after:
+      - add_item/case.lists
+    given: the Teapot of add_item/case.lists
+    request:
+      item: @add_item/case.lists
+      barcode: T-002
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the shopkeeper stocks the shelf, and the name is checked first
+place_order/case.warehouse_may_not:
+  kind: case
+  title: The warehouse does not order
+  from:
+    - place_order/case.warehouse_may_not
+    - testing.shop
+    - place_order/testing.defaults
+    - place_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: place order
+    caller: warehouse
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+    given: the unit of add_unit/case.on_shelf, on the shelf
+    request:
+      unit: @add_unit/case.on_shelf
+      customer: 7be2c41d
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only a shopper orders, and the name is checked first
+pay_order/case.shopkeeper_may_not:
+  kind: case
+  title: The shopkeeper does not pay
+  from:
+    - pay_order/case.shopkeeper_may_not
+    - testing.shop
+    - pay_order/testing.defaults
+    - pay_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: pay order
+    caller: shopkeeper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+    given: the unit of place_order/case.orders, ordered
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only a shopper pays, and the name is checked first
+ship_order/case.shopper_may_not:
+  kind: case
+  title: A shopper does not ship
+  from:
+    - ship_order/case.shopper_may_not
+    - testing.shop
+    - ship_order/testing.defaults
+    - ship_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: ship order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+      - pay_order/case.pays
+      - pick_order/case.picks
+    given: the unit of pick_order/case.picks, which the shop shipped
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the warehouse ships by hand, and the name is checked first
+cancel_order/case.warehouse_may_not:
+  kind: case
+  title: The warehouse does not cancel
+  from:
+    - cancel_order/case.warehouse_may_not
+    - testing.shop
+    - cancel_order/testing.defaults
+    - cancel_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: cancel order
+    caller: warehouse
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+    given: the unit of place_order/case.orders, ordered
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only a shopper cancels, and the name is checked first
+view_unit/case.no_name:
+  kind: case
+  title: A person with no name sees nothing
+  from:
+    - view_unit/case.no_name
+    - testing.shop
+    - view_unit/testing.defaults
+    - view_unit/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: view unit
+    caller: ""
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+    given: the unit of add_unit/case.on_shelf
+    request:
+      unit: @add_unit/case.on_shelf
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: a person must give a name, and the name is checked first
+record_customer/case.records:
+  kind: case
+  title: The shopkeeper records a customer
+  from:
+    - record_customer/case.records
+    - testing.shop
+    - record_customer/testing.defaults
+    - record_customer/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: record customer
+    caller: shopkeeper
+    given: an empty shop
+    request:
+      wallet address: 7be2c41d
+    then: customer recorded
+    shows:
+      message: The customer is recorded.
+    keeps: the customer with the wallet address 7be2c41d, and a trail entry
+    because: no customer has the wallet address
+record_customer/case.already_recorded:
+  kind: case
+  title: A customer the shop knows
+  from:
+    - record_customer/case.already_recorded
+    - testing.shop
+    - record_customer/testing.defaults
+    - record_customer/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: record customer
+    caller: shopkeeper
+    after:
+      - record_customer/case.records
+    given: the customer of record_customer/case.records
+    request:
+      wallet address: 7be2c41d
+    then: refused, customer known
+    shows:
+      message: This customer is already recorded.
+    keeps: only a trail entry
+    because: the shop keeps each wallet address once
+record_customer/case.needs_wallet_address:
+  kind: case
+  title: A customer needs a wallet address
+  from:
+    - record_customer/case.needs_wallet_address
+    - testing.shop
+    - record_customer/testing.defaults
+    - record_customer/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: record customer
+    caller: shopkeeper
+    given: an empty shop
+    request:
+      wallet address: ""
+    then: refused
+    shows:
+      message: A customer needs a wallet address.
+    keeps: only a trail entry
+    because: every customer holds a wallet
+record_customer/case.shopper_may_not:
+  kind: case
+  title: A shopper does not record themselves
+  from:
+    - record_customer/case.shopper_may_not
+    - testing.shop
+    - record_customer/testing.defaults
+    - record_customer/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: record customer
+    caller: shopper
+    given: an empty shop
+    request:
+      wallet address: 7be2c41d
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: the shopkeeper vouches for each wallet address
+place_order/case.no_wallet:
+  kind: case
+  title: No order without a wallet
+  from:
+    - place_order/case.no_wallet
+    - testing.shop
+    - place_order/testing.defaults
+    - place_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: place order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+    given: the unit of add_unit/case.on_shelf, on the shelf, and no customers
+    request:
+      unit: @add_unit/case.on_shelf
+      customer: 0c93aa5f
+    then: refused, no wallet
+    shows:
+      message: An order needs a recorded customer, who holds a wallet.
+    keeps: the unit on the shelf, and a trail entry
+    because: no customer has the wallet address
+place_order/case.sells_again:
+  kind: case
+  title: A cancelled unit sells again
+  from:
+    - place_order/case.sells_again
+    - testing.shop
+    - place_order/testing.defaults
+    - place_order/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: place order
+    caller: shopper
+    after:
+      - add_item/case.lists
+      - add_unit/case.on_shelf
+      - record_customer/case.records
+      - place_order/case.orders
+      - cancel_order/case.cancels
+    given: the unit of cancel_order/case.cancels, back on the shelf
+    request:
+      unit: @add_unit/case.on_shelf
+      customer: 7be2c41d
+    then: order placed
+    shows:
+      message: The unit is ordered for you.
+    keeps: the unit, now ordered, and a trail entry
+    because: the cancel put the unit back on the shelf
+request.activity_trail:
+  kind: request_record
+  title: The activity trail
+  from:
+    - privacy.activity_trail
+    - privacy.no_names
+  feeds:
+    - C-5
+  label: decision
+  since: CR_0
+  value:
+    - record: the activity trail
+      holds: every request, admitted or refused. Each entry holds who asked, the operation, its position and time, the request identity, the ids of the records it changed, and the outcome.
+      leaves_out: every wallet address
+      reviewed_by: support staff
+      removed_by: nobody; the trail keeps every entry
+      atomic_with:
+        - add item
+        - add unit
+        - record customer
+        - place order
+        - pay order
+        - pick order
+        - ship order
+        - cancel order
+        - view unit
+      platform_records: the requests that the platform refuses before web_shop runs. The platform keeps them under its own evidence rules.
+add_item/rule.has_title:
+  kind: rule
+  title: An item has a title
+  from:
+    - add_item/title
+    - add_item/rule.has_title
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: add item
+    holds: title.matches('[^ ]')
+    refuses_with: An item needs a title.
+add_item/rule.price_in_pence:
+  kind: rule
+  title: A price is a whole number of pence
+  from:
+    - add_item/price
+    - add_item/rule.price_in_pence
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: add item
+    holds: price.matches('^[1-9][0-9]*$')
+    refuses_with: A price is a whole number of pence, such as 2400.
+add_unit/rule.has_barcode:
+  kind: rule
+  title: A unit has a barcode
+  from:
+    - add_unit/barcode
+    - add_unit/rule.has_barcode
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: add unit
+    holds: barcode.matches('[^ ]')
+    refuses_with: A unit needs a barcode.
+record_customer/rule.has_wallet_address:
+  kind: rule
+  title: A customer has a wallet address
+  from:
+    - record_customer/wallet_address
+    - record_customer/rule.has_wallet_address
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: record customer
+    holds: wallet_address.matches('[^ ]')
+    refuses_with: A customer needs a wallet address.
+subdomain.shop:
+  kind: subdomain
+  title: Shop
+  from:
+    - record.item.title
+    - record.item.price
+    - record.unit.barcode
+    - record.unit.item
+    - record.unit.stage
+    - record.unit.customer
+    - policy.unit_stages
+    - record.customer.wallet_address
+    - scope.subdomain
+  feeds:
+    - B-7
+  label: decision
+  since: CR_0
+  value:
+    subdomain: shop
+    purpose: the catalog, the units on the shelf with their orders, and the customers
+term.catalog:
+  kind: term
+  title: Catalog
+  from:
+    - term.catalog
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: catalog
+    means: every item the shop lists
+term.item:
+  kind: term
+  title: Item
+  from:
+    - term.item
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: item
+    means: a thing the shop sells, listed in the catalog with its title and price
+term.title:
+  kind: term
+  title: Title
+  from:
+    - term.title
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: title
+    means: the name of an item, as the catalog shows it. No two items share one
+term.price:
+  kind: term
+  title: Price
+  from:
+    - term.price
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: price
+    means: what an item costs, as a whole number of pence, such as 2400 for £24
+term.unit:
+  kind: term
+  title: Unit
+  from:
+    - term.unit
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: unit
+    means: one physical piece of an item, which sells once
+term.barcode:
+  kind: term
+  title: Barcode
+  from:
+    - term.barcode
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: barcode
+    means: the label that names one unit. No two units share one
+term.shelf:
+  kind: term
+  title: Shelf
+  from:
+    - term.shelf
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: shelf
+    means: the units on shelf, which a shopper may order
+term.order:
+  kind: term
+  title: Order
+  from:
+    - term.order
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: order
+    means: a customer's claim on one unit, from ordering it until it ships or is cancelled. Its stage is the unit's stage
+term.stage:
+  kind: term
+  title: Stage
+  from:
+    - term.stage
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: stage
+    means: where a unit stands: on shelf, ordered, paid, picked or shipped
+term.shopkeeper:
+  kind: term
+  title: Shopkeeper
+  from:
+    - term.shopkeeper
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: shopkeeper
+    means: the person who lists items and adds units: one who signs in as shopkeeper
+term.customer:
+  kind: term
+  title: Customer
+  from:
+    - term.customer
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: customer
+    means: a shopper the shopkeeper recorded, who holds a wallet. As an input, their wallet address
+term.warehouse:
+  kind: term
+  title: Warehouse
+  from:
+    - term.warehouse
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: warehouse
+    means: the person who picks and ships: one who signs in as warehouse
+term.activity_trail:
+  kind: term
+  title: Activity trail
+  from:
+    - term.activity_trail
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: activity trail
+    means: the list of every request, admitted or refused, in order
+term.debug_log:
+  kind: term
+  title: Debug log
+  from:
+    - term.debug_log
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: debug log
+    means: the platform's timestamped log of each run's start and end
+term.wallet_address:
+  kind: term
+  title: Wallet address
+  from:
+    - term.wallet_address
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: wallet address
+    means: the address of a wallet, which web_wallet shows the person who holds it
+term.shopper:
+  kind: term
+  title: Shopper
+  from:
+    - term.shopper
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: shopper
+    means: the person who orders, pays and cancels: one who signs in as shopper
+table.settings:
+  kind: values
+  title: Settings
+  from:
+    - setting.payment_wait
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    how long an order waits for payment: 3600 seconds
+workflow.add_item:
+  kind: workflow
+  title: Add an item
+  from:
+    - policy.check_order
+    - add_item/input.start
+    - add_item/title
+    - add_item/price
+    - add_item/rule.permission
+    - add_item/rule.has_title
+    - add_item/rule.price_in_pence
+    - add_item/rule.title_in_use
+    - add_item/end.listed
+    - workflow.add_item
+    - add_item/step.list
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: add item
+    subdomain: shop
+    does: create
+    thing: item
+    creates: an item of the catalog, with its title and price
+    inputs:
+      title:
+        type: text
+        required: true
+        means: the item's title, as the catalog shows it
+      price:
+        type: text
+        required: true
+        means: the item's price, in pence, such as 2400 for £24
+    outcomes:
+      - item added
+      - refused, title in use
+      - refused
+    refuses:
+      refused, title in use: title
+    affects:
+      item:
+        change: created
+        to: listed
+    authorization:
+      actors:
+        - shopkeeper
+      when: actor.name == 'shopkeeper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: only the shopkeeper changes the catalog
+    public:
+      public_name: shop.add_item
+      result_classes:
+        item added: accepted
+        refused, title in use: refused
+        refused: refused
+      says:
+        item added: The item is listed.
+        refused, title in use: This item is already in the catalog.
+    interface:
+      through: a web page
+      enters:
+        title: the item's title
+        price: the item's price
+      sees: one status
+      updates: lists an item
+    type: simple
+    trigger:
+      intent: add item
+    announces:
+      - event.item_added
+    saved_together:
+      - item
+      - the activity trail entry
+    sisters: []
+workflow.add_unit:
+  kind: workflow
+  title: Add a unit
+  from:
+    - policy.check_order
+    - add_unit/input.start
+    - add_unit/item
+    - add_unit/barcode
+    - add_unit/rule.permission
+    - add_unit/rule.has_barcode
+    - add_unit/rule.item_not_listed
+    - add_unit/rule.barcode_in_use
+    - add_unit/end.on_shelf
+    - workflow.add_unit
+    - add_unit/step.shelve
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: add unit
+    subdomain: shop
+    does: create
+    thing: unit
+    creates: a unit of a listed item, on the shelf, with its barcode
+    inputs:
+      item:
+        type: text
+        required: true
+        means: the item's id
+      barcode:
+        type: text
+        required: true
+        means: the unit's barcode
+    outcomes:
+      - unit added
+      - refused, item not listed
+      - refused, barcode in use
+      - refused
+    finds:
+      item:
+        missing: refused, item not listed
+    refuses:
+      refused, barcode in use: barcode
+    affects:
+      unit:
+        change: created
+        to: on shelf
+    authorization:
+      actors:
+        - shopkeeper
+      when: actor.name == 'shopkeeper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: only the shopkeeper stocks the shelf
+    public:
+      public_name: shop.add_unit
+      result_classes:
+        unit added: accepted
+        refused, item not listed: refused
+        refused, barcode in use: refused
+        refused: refused
+      says:
+        unit added: The unit is on the shelf.
+        refused, item not listed: No item of the catalog has this id.
+        refused, barcode in use: A unit already has this barcode.
+    interface:
+      through: a web page
+      enters:
+        item: the item's id
+        barcode: the unit's barcode
+      sees: one status
+      updates: puts a unit on the shelf
+    type: simple
+    trigger:
+      intent: add unit
+    announces:
+      - event.unit_added
+    saved_together:
+      - unit
+      - the activity trail entry
+    sisters: []
+workflow.place_order:
+  kind: workflow
+  title: Place an order
+  from:
+    - policy.check_order
+    - policy.unit_stages
+    - place_order/unit
+    - place_order/customer
+    - place_order/rule.no_wallet
+    - place_order/rule.permission
+    - place_order/rule.unit_unknown
+    - place_order/rule.not_on_shelf
+    - place_order/end.ordered
+    - workflow.place_order
+    - place_order/input.start
+    - place_order/step.order
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: place order
+    subdomain: shop
+    does: change
+    thing: unit
+    may_change: the unit's stage, from on shelf to ordered, and its customer
+    keeps: the unit's barcode and its item
+    inputs:
+      unit:
+        type: text
+        required: true
+        means: the unit's id
+      customer:
+        type: text
+        required: true
+        by: wallet address
+        means: the customer's wallet address
+    outcomes:
+      - order placed
+      - refused, no wallet
+      - refused, unit not stocked
+      - refused, unit not on the shelf
+      - refused
+    finds:
+      customer:
+        missing: refused, no wallet
+      unit:
+        missing: refused, unit not stocked
+        out_of_state: refused, unit not on the shelf
+    affects:
+      unit:
+        change: ordered
+        from: on shelf
+        to: ordered
+    authorization:
+      actors:
+        - shopper
+      when: actor.name == 'shopper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: a shopper orders, as the customer their wallet address names
+    public:
+      public_name: shop.place_order
+      result_classes:
+        order placed: accepted
+        refused, no wallet: refused
+        refused, unit not stocked: refused
+        refused, unit not on the shelf: refused
+        refused: refused
+      says:
+        order placed: The unit is ordered for you.
+        refused, no wallet: An order needs a recorded customer, who holds a wallet.
+        refused, unit not stocked: No unit has this id.
+        refused, unit not on the shelf: The unit is not on the shelf.
+    interface:
+      through: a web page
+      enters:
+        unit: the unit's id
+        customer: the customer's wallet address
+      sees: one status
+      updates: orders the unit
+    type: simple
+    trigger:
+      intent: place order
+    announces:
+      - event.order_placed
+    saved_together:
+      - unit
+      - the activity trail entry
+    sisters: []
+workflow.pay_order:
+  kind: workflow
+  title: Pay for an order
+  from:
+    - policy.check_order
+    - policy.unit_stages
+    - pay_order/unit
+    - pay_order/rule.permission
+    - pay_order/rule.unit_unknown
+    - pay_order/rule.not_awaiting_payment
+    - pay_order/end.paid
+    - workflow.pay_order
+    - pay_order/input.start
+    - pay_order/step.pay
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: pay order
+    subdomain: shop
+    does: change
+    thing: unit
+    may_change: the unit's stage, from ordered to paid
+    keeps: the unit's barcode and its item
+    inputs:
+      unit:
+        type: text
+        required: true
+        means: the unit's id
+    outcomes:
+      - order paid
+      - refused, unit not stocked
+      - refused, not awaiting payment
+      - refused
+    finds:
+      unit:
+        missing: refused, unit not stocked
+        out_of_state: refused, not awaiting payment
+    affects:
+      unit:
+        change: paid
+        from: ordered
+        to: paid
+    authorization:
+      actors:
+        - shopper
+      when: actor.name == 'shopper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: a shopper pays for their order
+    public:
+      public_name: shop.pay_order
+      result_classes:
+        order paid: accepted
+        refused, unit not stocked: refused
+        refused, not awaiting payment: refused
+        refused: refused
+      says:
+        order paid: The order is paid.
+        refused, unit not stocked: No unit has this id.
+        refused, not awaiting payment: The order is not awaiting payment.
+    interface:
+      through: a web page
+      enters:
+        unit: the unit's id
+      sees: one status
+      updates: pays for the order
+    type: simple
+    trigger:
+      intent: pay order
+    announces:
+      - event.order_paid
+    saved_together:
+      - unit
+      - the activity trail entry
+    sisters: []
+workflow.pick_order:
+  kind: workflow
+  title: Pick an order
+  from:
+    - policy.check_order
+    - policy.unit_stages
+    - pick_order/unit
+    - pick_order/rule.permission
+    - pick_order/rule.unit_unknown
+    - pick_order/rule.not_paid
+    - pick_order/end.picked
+    - workflow.pick_order
+    - pick_order/input.start
+    - pick_order/step.pick
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: pick order
+    subdomain: shop
+    does: change
+    thing: unit
+    may_change: the unit's stage, from paid to picked
+    keeps: the unit's barcode and its item
+    inputs:
+      unit:
+        type: text
+        required: true
+        means: the unit's id
+    outcomes:
+      - order picked
+      - refused, unit not stocked
+      - refused, not paid
+      - refused
+    finds:
+      unit:
+        missing: refused, unit not stocked
+        out_of_state: refused, not paid
+    affects:
+      unit:
+        change: picked
+        from: paid
+        to: picked
+    authorization:
+      actors:
+        - warehouse
+      when: actor.name == 'warehouse'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: the warehouse picks
+    public:
+      public_name: shop.pick_order
+      result_classes:
+        order picked: accepted
+        refused, unit not stocked: refused
+        refused, not paid: refused
+        refused: refused
+      says:
+        order picked: The unit is picked.
+        refused, unit not stocked: No unit has this id.
+        refused, not paid: The order is not paid.
+    interface:
+      through: a web page
+      enters:
+        unit: the unit's id
+      sees: one status
+      updates: picks the unit
+    type: simple
+    trigger:
+      intent: pick order
+    announces:
+      - event.order_picked
+    saved_together:
+      - unit
+      - the activity trail entry
+    sisters: []
+workflow.ship_order:
+  kind: workflow
+  title: Ship an order
+  from:
+    - policy.check_order
+    - policy.unit_stages
+    - ship_order/unit
+    - ship_order/rule.permission
+    - ship_order/rule.unit_unknown
+    - ship_order/rule.not_picked
+    - ship_order/end.shipped
+    - policy.ship_waits_for_pick
+    - workflow.ship_order
+    - ship_order/input.start
+    - ship_order/step.ship
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: ship order
+    subdomain: shop
+    does: change
+    thing: unit
+    may_change: the unit's stage, from picked to shipped
+    keeps: the unit's barcode and its item
+    inputs:
+      unit:
+        type: text
+        required: true
+        means: the unit's id
+    outcomes:
+      - order shipped
+      - refused, unit not stocked
+      - refused, not picked
+      - refused
+    finds:
+      unit:
+        missing: refused, unit not stocked
+        out_of_state: refused, not picked
+    affects:
+      unit:
+        change: shipped
+        from: picked
+        to: shipped
+    authorization:
+      actors:
+        - warehouse
+      when: actor.name == 'warehouse'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: the warehouse ships by hand, when the shop has not already shipped the unit
+    public:
+      public_name: shop.ship_order
+      result_classes:
+        order shipped: accepted
+        refused, unit not stocked: refused
+        refused, not picked: refused
+        refused: refused
+      says:
+        order shipped: The order is shipped.
+        refused, unit not stocked: No unit has this id.
+        refused, not picked: The order is not picked.
+    interface:
+      through: a web page
+      enters:
+        unit: the unit's id
+      sees: one status
+      updates: ships the unit
+    type: simple
+    trigger:
+      intent: ship order
+    announces:
+      - event.order_shipped
+    saved_together:
+      - unit
+      - the activity trail entry
+    sisters: []
+workflow.cancel_order:
+  kind: workflow
+  title: Cancel an order
+  from:
+    - policy.check_order
+    - policy.unit_stages
+    - cancel_order/unit
+    - cancel_order/rule.permission
+    - cancel_order/rule.unit_unknown
+    - cancel_order/rule.not_awaiting_payment
+    - cancel_order/end.cancelled
+    - policy.unpaid_waits
+    - workflow.cancel_order
+    - cancel_order/input.start
+    - cancel_order/step.cancel
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: cancel order
+    subdomain: shop
+    does: change
+    thing: unit
+    may_change: the unit's stage, from ordered back to on shelf, and its customer, which the cancel erases
+    keeps: the unit's barcode and its item
+    inputs:
+      unit:
+        type: text
+        required: true
+        means: the unit's id
+    outcomes:
+      - order cancelled
+      - refused, unit not stocked
+      - refused, not awaiting payment
+      - refused
+    finds:
+      unit:
+        missing: refused, unit not stocked
+        out_of_state: refused, not awaiting payment
+    affects:
+      unit:
+        change: back on the shelf
+        from: ordered
+        to: on shelf
+        erases:
+          - customer
+    authorization:
+      actors:
+        - shopper
+      when: actor.name == 'shopper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: a shopper may cancel an order not yet paid
+    public:
+      public_name: shop.cancel_order
+      result_classes:
+        order cancelled: accepted
+        refused, unit not stocked: refused
+        refused, not awaiting payment: refused
+        refused: refused
+      says:
+        order cancelled: The order is cancelled.
+        refused, unit not stocked: No unit has this id.
+        refused, not awaiting payment: The order is not awaiting payment.
+    interface:
+      through: a web page
+      enters:
+        unit: the unit's id
+      sees: one status
+      updates: puts the unit back on the shelf
+    type: simple
+    trigger:
+      intent: cancel order
+    announces:
+      - event.order_cancelled
+    saved_together:
+      - unit
+      - the activity trail entry
+    sisters: []
+workflow.view_unit:
+  kind: workflow
+  title: View a unit
+  from:
+    - policy.check_order
+    - view_unit/input.start
+    - view_unit/unit
+    - view_unit/rule.permission
+    - view_unit/rule.unit_unknown
+    - view_unit/end.viewed
+    - workflow.view_unit
+    - view_unit/step.show
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: view unit
+    subdomain: shop
+    does: read
+    thing: unit
+    inputs:
+      unit:
+        type: text
+        required: true
+        means: the unit's id
+    outcomes:
+      - unit viewed
+      - refused, unit not stocked
+      - refused
+    finds:
+      unit:
+        missing: refused, unit not stocked
+    visible:
+      - barcode
+      - stage
+    authorization:
+      actors:
+        - shopkeeper
+        - shopper
+        - warehouse
+      when: actor.name != ''
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop reads anything
+      reason: anyone who gives a name may see where a unit stands
+    public:
+      public_name: shop.view_unit
+      result_classes:
+        unit viewed: accepted
+        refused, unit not stocked: refused
+        refused: refused
+      says:
+        refused, unit not stocked: No unit has this id.
+    interface:
+      through: a web page
+      enters:
+        unit: the unit's id
+      sees: the unit's barcode and stage
+      updates: nothing
+    type: simple
+    trigger:
+      intent: view unit
+    announces:
+      - event.unit_viewed
+    saved_together:
+      - the activity trail entry
+    sisters: []
+workflow.record_customer:
+  kind: workflow
+  title: Record a customer
+  from:
+    - policy.check_order
+    - record_customer/input.start
+    - record_customer/wallet_address
+    - record_customer/rule.permission
+    - record_customer/rule.has_wallet_address
+    - record_customer/rule.already_recorded
+    - record_customer/end.recorded
+    - workflow.record_customer
+    - record_customer/step.record
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: record customer
+    subdomain: shop
+    does: create
+    thing: customer
+    creates: a customer who may order, known by a wallet address
+    inputs:
+      wallet address:
+        type: text
+        required: true
+        means: the wallet address web_wallet shows the person
+    outcomes:
+      - customer recorded
+      - refused, customer known
+      - refused
+    refuses:
+      refused, customer known: wallet address
+    affects:
+      customer:
+        change: created
+        to: recorded
+    authorization:
+      actors:
+        - shopkeeper
+      when: actor.name == 'shopkeeper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: the shopkeeper decides who may order, until web_contacts does
+    public:
+      public_name: shop.record_customer
+      result_classes:
+        customer recorded: accepted
+        refused, customer known: refused
+        refused: refused
+      says:
+        customer recorded: The customer is recorded.
+        refused, customer known: This customer is already recorded.
+    interface:
+      through: a web page
+      enters:
+        wallet address: the person's wallet address
+      sees: one status
+      updates: records a customer
+    type: simple
+    trigger:
+      intent: record customer
+    announces:
+      - event.customer_recorded
+    saved_together:
+      - customer
+      - the activity trail entry
+    sisters: []

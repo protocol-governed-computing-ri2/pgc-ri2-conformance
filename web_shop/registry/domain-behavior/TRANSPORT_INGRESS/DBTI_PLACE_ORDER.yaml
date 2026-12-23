@@ -11,16 +11,13 @@ declaration:
   paths:
     - command:
         operation_identity: shop.place_order
-        authorization:
-          when: "actor.name != '' && actor.name != 'shopkeeper' && actor.name != 'warehouse'"
-          refuses_with: Only a customer may do this. Join the shop first.
-          checked: before_the_entries
-          account: {object_type: web_shop::DPOT_CUSTOMER, field: contact_reference, if_none: refuse}
+        authorization: {when: "actor.name == 'shopper'", refuses_with: Not authorized., checked: before_the_entries}
         normalization:
           - {input: unit, from: "the unit's id"}
+          - {input: customer, from: "the customer's wallet address"}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 8769dccae1ec9c2a4fe398df4ced26ffb7265ff160488d988ad4cb19fb005ef0}
-      - {question: B-6, digest: 8ad4a468c0e952fc62358db60482d30d77a117c6b19c0cfaf816d4e836a8b519}
-      - {question: O-1, digest: 651d26f7b8fd72be98ed35b39eff3d24724e4eea27d5131866913f3e194dd600}
+      - {question: B-5, digest: 7b08a8196f0ac6e3965c7872b9d2ec398ffc05adc45afd78d212ac82f8f774c1}
+      - {question: B-6, digest: 9c49a04a0c8c74aacdcf964abec944e2da3426b74a47c4c68b49a50d35ddedd3}
+      - {question: O-1, digest: be1d3e59fcb3b91164bc7e39e9ee897e4a215de6350e44d74ef832b025b374da}

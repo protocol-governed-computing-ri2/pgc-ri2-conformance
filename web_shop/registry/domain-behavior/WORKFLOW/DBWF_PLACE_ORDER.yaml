@@ -12,36 +12,41 @@ declaration:
   intent:
     operation: place_order
     inputs:
+      customer: {by: wallet_address, holds: reference, of: web_shop::DPOT_CUSTOMER, required: true}
       unit: {holds: reference, of: web_shop::DPOT_UNIT, required: true}
-    reads: [web_shop::DPOT_UNIT]
+    key: unit
+    reads: [web_shop::DPOT_CUSTOMER]
     affects:
-      - {target: web_shop::DPOT_ORDER, change: created, to: ordered}
+      - {target: web_shop::DPOT_UNIT, change: ordered, from: on_shelf, to: ordered}
   ingress: web_shop::DBTI_PLACE_ORDER
   egress: web_shop::DBTE_PLACE_ORDER
-  outcomes: [order_placed, refused_unit_not_stocked, refused_unit_already_ordered, refused]
+  outcomes: [order_placed, refused_no_wallet, refused_unit_not_stocked, refused_unit_not_on_the_shelf, refused]
   steps:
-    - step: read_unit
+    - step: read_customer
       inputs: []
       on:
-        - {outcome: found, next: create_order}
+        - {outcome: found, next: update_unit}
         - {outcome: listed, next: {end: refused}}
-        - {outcome: not_found, next: {end: refused_unit_not_stocked}}
+        - {outcome: not_found, next: {end: refused_no_wallet}}
         - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
-      record_type: web_shop::DPOT_UNIT
+      record_type: web_shop::DPOT_CUSTOMER
       visible: []
-    - step: create_order
+    - step: update_unit
       inputs:
-        - {input: unit, from: request, field: unit}
+        - {input: customer, from: request, field: customer}
       on:
-        - {outcome: created, next: {end: order_placed}}
-        - {outcome: duplicate, next: {end: refused_unit_already_ordered}}
+        - {outcome: updated, next: {end: order_placed}}
+        - {outcome: not_found, next: {end: refused_unit_not_stocked}}
+        - {outcome: out_of_state, next: {end: refused_unit_not_on_the_shelf}}
+        - {outcome: duplicate, next: {end: refused}}
+        - {outcome: conflict, next: {end: refused}}
         - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_shop::DPOT_ORDER
+      state: platform::PBSW_UPDATE_RECORD
+      record_type: web_shop::DPOT_UNIT
   announces: [web_shop::DBEV_ORDER_PLACED]
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-1, digest: 651d26f7b8fd72be98ed35b39eff3d24724e4eea27d5131866913f3e194dd600}
+      - {question: O-1, digest: be1d3e59fcb3b91164bc7e39e9ee897e4a215de6350e44d74ef832b025b374da}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}

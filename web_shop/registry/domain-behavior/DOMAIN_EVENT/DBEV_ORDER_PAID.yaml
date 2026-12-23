@@ -9,11 +9,11 @@ envelope:
     accepted_by: [web_shop_domain_owner]
 declaration:
   event: order_paid
-  meaning: "A customer paid for their order, which now waits for the warehouse."
-  subject: order
+  meaning: "A shopper paid for an ordered unit, which now waits for the warehouse."
+  subject: unit
   carries:
-    order: {holds: reference, of: web_shop::DPOT_ORDER, required: true}
+    unit: {holds: reference, of: web_shop::DPOT_UNIT, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-4, digest: 60205b93a3497c6ce8e55746c9ffd3c7512b57bcc92fb7be49efef6256322618}
+      - {question: O-4, digest: 0a304c904597415689e0fc0a06b94382b6ea30ce487922a37ef03cc7487ac06c}

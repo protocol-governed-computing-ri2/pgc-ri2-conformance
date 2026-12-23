@@ -1,59 +1,59 @@
 # Workflow map
 
-> Drawn by `draw_diagrams.py` from the package's blocks. Do not edit: `check_cr.py` draws it again and compares.
+> Drawn by `draw_diagrams.py` from the package's elements. Do not edit: `check_cr.py` draws it again and compares.
 
 Who starts each workflow, what it announces, and who hears it.
 
 ```mermaid
 flowchart LR
-    wf_1["add item"]
-    ac_1(["shopkeeper"]) -->|"add item"| wf_1
-    wf_1 --> ev_1>"item added"]
-    ev_1 -.-> ev_1_none["no listener yet"]
-    wf_2["add unit"]
-    ac_1(["shopkeeper"]) -->|"add unit"| wf_2
-    wf_2 --> ev_2>"unit added"]
-    ev_2 -.-> ev_2_none["no listener yet"]
-    wf_3["place order"]
-    ac_2(["shopper"]) -->|"place order"| wf_3
-    wf_3 --> ev_3>"order placed"]
-    ev_3 -.-> ev_3_none["no listener yet"]
-    wf_4["pay order"]
-    ac_2(["shopper"]) -->|"pay order"| wf_4
-    wf_4 --> ev_4>"order paid"]
-    ev_4 -.-> wf_6["WF-6"]
-    wf_5["pick order"]
-    ac_3(["warehouse"]) -->|"pick order"| wf_5
-    wf_5 --> ev_5>"order picked"]
-    ev_5 -.-> wf_6["WF-6"]
-    wf_6["ship order"]
-    ac_3(["warehouse"]) -->|"ship order"| wf_6
-    wf_6 --> ev_6>"order shipped"]
-    ev_6 -.-> ev_6_none["no listener yet"]
-    wf_7["cancel order"]
-    ac_2(["shopper"]) -->|"cancel order"| wf_7
-    wf_7 --> ev_7>"order cancelled"]
-    ev_7 -.-> ev_7_none["no listener yet"]
-    wf_8["view unit"]
-    ac_1(["shopkeeper"]) -->|"view unit"| wf_8
-    ac_2(["shopper"]) -->|"view unit"| wf_8
-    ac_3(["warehouse"]) -->|"view unit"| wf_8
-    wf_8 --> ev_8>"unit viewed"]
-    ev_8 -.-> ev_8_none["no listener yet"]
-    wf_9["record customer"]
-    ac_1(["shopkeeper"]) -->|"record customer"| wf_9
-    wf_9 --> ev_9>"customer recorded"]
-    ev_9 -.-> ev_9_none["no listener yet"]
+    workflow_add_item["add item"]
+    actor_shopkeeper(["shopkeeper"]) -->|"add item"| workflow_add_item
+    workflow_add_item --> event_item_added>"item added"]
+    event_item_added -.-> event_item_added_none["no listener yet"]
+    workflow_add_unit["add unit"]
+    actor_shopkeeper(["shopkeeper"]) -->|"add unit"| workflow_add_unit
+    workflow_add_unit --> event_unit_added>"unit added"]
+    event_unit_added -.-> event_unit_added_none["no listener yet"]
+    workflow_place_order["place order"]
+    actor_shopper(["shopper"]) -->|"place order"| workflow_place_order
+    workflow_place_order --> event_order_placed>"order placed"]
+    event_order_placed -.-> event_order_placed_none["no listener yet"]
+    workflow_pay_order["pay order"]
+    actor_shopper(["shopper"]) -->|"pay order"| workflow_pay_order
+    workflow_pay_order --> event_order_paid>"order paid"]
+    event_order_paid -.-> workflow_ship_order["workflow.ship_order"]
+    workflow_pick_order["pick order"]
+    actor_warehouse(["warehouse"]) -->|"pick order"| workflow_pick_order
+    workflow_pick_order --> event_order_picked>"order picked"]
+    event_order_picked -.-> workflow_ship_order["workflow.ship_order"]
+    workflow_ship_order["ship order"]
+    actor_warehouse(["warehouse"]) -->|"ship order"| workflow_ship_order
+    workflow_ship_order --> event_order_shipped>"order shipped"]
+    event_order_shipped -.-> event_order_shipped_none["no listener yet"]
+    workflow_cancel_order["cancel order"]
+    actor_shopper(["shopper"]) -->|"cancel order"| workflow_cancel_order
+    workflow_cancel_order --> event_order_cancelled>"order cancelled"]
+    event_order_cancelled -.-> event_order_cancelled_none["no listener yet"]
+    workflow_view_unit["view unit"]
+    actor_shopkeeper(["shopkeeper"]) -->|"view unit"| workflow_view_unit
+    actor_shopper(["shopper"]) -->|"view unit"| workflow_view_unit
+    actor_warehouse(["warehouse"]) -->|"view unit"| workflow_view_unit
+    workflow_view_unit --> event_unit_viewed>"unit viewed"]
+    event_unit_viewed -.-> event_unit_viewed_none["no listener yet"]
+    workflow_record_customer["record customer"]
+    actor_shopkeeper(["shopkeeper"]) -->|"record customer"| workflow_record_customer
+    workflow_record_customer --> event_customer_recorded>"customer recorded"]
+    event_customer_recorded -.-> event_customer_recorded_none["no listener yet"]
 ```
 
 | Workflow | Trigger | Announces | Heard by |
 | --- | --- | --- | --- |
-| add item (WF-1) | intent: add item | item added (EV-1) | nobody yet |
-| add unit (WF-2) | intent: add unit | unit added (EV-2) | nobody yet |
-| place order (WF-3) | intent: place order | order placed (EV-3) | nobody yet |
-| pay order (WF-4) | intent: pay order | order paid (EV-4) | WF-6 |
-| pick order (WF-5) | intent: pick order | order picked (EV-5) | WF-6 |
-| ship order (WF-6) | intent: ship order | order shipped (EV-6) | nobody yet |
-| cancel order (WF-7) | intent: cancel order | order cancelled (EV-7) | nobody yet |
-| view unit (WF-8) | intent: view unit | unit viewed (EV-8) | nobody yet |
-| record customer (WF-9) | intent: record customer | customer recorded (EV-9) | nobody yet |
+| add item (workflow.add_item) | intent: add item | item added (event.item_added) | nobody yet |
+| add unit (workflow.add_unit) | intent: add unit | unit added (event.unit_added) | nobody yet |
+| place order (workflow.place_order) | intent: place order | order placed (event.order_placed) | nobody yet |
+| pay order (workflow.pay_order) | intent: pay order | order paid (event.order_paid) | workflow.ship_order |
+| pick order (workflow.pick_order) | intent: pick order | order picked (event.order_picked) | workflow.ship_order |
+| ship order (workflow.ship_order) | intent: ship order | order shipped (event.order_shipped) | nobody yet |
+| cancel order (workflow.cancel_order) | intent: cancel order | order cancelled (event.order_cancelled) | nobody yet |
+| view unit (workflow.view_unit) | intent: view unit | unit viewed (event.unit_viewed) | nobody yet |
+| record customer (workflow.record_customer) | intent: record customer | customer recorded (event.customer_recorded) | nobody yet |

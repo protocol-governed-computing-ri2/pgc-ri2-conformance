@@ -6,7 +6,7 @@ their translation (`pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md`)
 against the sealed platform, and each planted defect must be refused.
 
 The suite covers one domain at a time, in dependency order. It now builds `web_contacts`,
-`web_mail_client` and `web_wallet`, each standalone at `CR_0`. The other folders wait for their change requests in the same form, and the suite leaves
+`web_mail_client`, `web_wallet` and `web_shop`, each standalone at `CR_0`. The other folders wait for their change requests in the same form, and the suite leaves
 them out until then.
 
 ## What it holds
@@ -45,7 +45,8 @@ that every permanent name survives a new note, heading, message and refusal. It 
 runs its run cases, state cases and scenario, and refuses each planted build defect, a stale
 projection, and a missing, wrong or outdated approval. It checks and builds `web_mail_client`'s release 0 the
 same way, and runs its run cases against the stand-in mail server. `web_wallet`'s release 0 follows, and its
-enrollment opens one wallet of each kind.
+enrollment opens one wallet of each kind. `web_shop`'s release 0 follows, and only a recorded
+customer, who holds a wallet, may order.
 
 ## Read the results
 

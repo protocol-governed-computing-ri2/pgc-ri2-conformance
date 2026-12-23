@@ -9,11 +9,11 @@ envelope:
     accepted_by: [web_shop_domain_owner]
 declaration:
   event: order_placed
-  meaning: "A customer ordered a unit, and the order waits for payment."
-  subject: order
+  meaning: "A shopper ordered a unit from the shelf, which now waits for payment."
+  subject: unit
   carries:
-    order: {holds: reference, of: web_shop::DPOT_ORDER, required: true}
+    unit: {holds: reference, of: web_shop::DPOT_UNIT, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-4, digest: d40356629248fe4b9c411c2e7e476e9ef108a7d0cf88358c6859c937cd0d7949}
+      - {question: O-4, digest: 6d05ecf8b6054344f5f9625c3d548585caef9784c916b88bdf76eaf42380f182}

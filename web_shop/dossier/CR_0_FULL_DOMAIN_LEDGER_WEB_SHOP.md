@@ -736,7 +736,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a price is a whole number of pence
 - when: add item
   caller: shopkeeper
-  given: the Teapot of RN-1
+  given: the Teapot of add_item/case.lists
   request:
     title: Teapot
     price: "3000"
@@ -747,9 +747,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: no two items share a title
 - when: add unit
   caller: shopkeeper
-  given: the Teapot of RN-1
+  given: the Teapot of add_item/case.lists
   request:
-    item: @RN-1
+    item: @add_item/case.lists
     barcode: T-001
   then: unit added
   shows:
@@ -769,9 +769,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: a unit is a unit of a listed item
 - when: add unit
   caller: shopkeeper
-  given: the unit of RN-5
+  given: the unit of add_unit/case.on_shelf
   request:
-    item: @RN-1
+    item: @add_item/case.lists
     barcode: T-001
   then: refused, barcode in use
   shows:
@@ -780,9 +780,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: no two units share a barcode
 - when: add unit
   caller: shopkeeper
-  given: the Teapot of RN-1
+  given: the Teapot of add_item/case.lists
   request:
-    item: @RN-1
+    item: @add_item/case.lists
     barcode: ""
   then: refused
   shows:
@@ -791,9 +791,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the barcode is checked before the catalog
 - when: place order
   caller: shopper
-  given: the unit of RN-5, on the shelf, and the customer of RN-29
+  given: the unit of add_unit/case.on_shelf, on the shelf, and the customer of record_customer/case.records
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
     customer: 7be2c41d
   then: order placed
   shows:
@@ -802,9 +802,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the unit is on the shelf, and the shop knows the customer
 - when: place order
   caller: shopper
-  given: the unit of RN-9, ordered
+  given: the unit of place_order/case.orders, ordered
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
     customer: 7be2c41d
   then: refused, unit not on the shelf
   shows:
@@ -813,7 +813,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: each unit sells once
 - when: place order
   caller: shopper
-  given: the customer of RN-29, and no units
+  given: the customer of record_customer/case.records, and no units
   request:
     unit: "99"
     customer: 7be2c41d
@@ -824,9 +824,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the shop holds no such unit
 - when: pay order
   caller: shopper
-  given: the unit of RN-9, ordered
+  given: the unit of place_order/case.orders, ordered
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: order paid
   shows:
     message: The order is paid.
@@ -835,9 +835,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the order awaits payment, and a paid unit waits for the warehouse before it ships
 - when: pay order
   caller: shopper
-  given: the unit of RN-5, on the shelf
+  given: the unit of add_unit/case.on_shelf, on the shelf
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused, not awaiting payment
   shows:
     message: The order is not awaiting payment.
@@ -845,9 +845,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: nobody ordered the unit
 - when: pick order
   caller: warehouse
-  given: the unit of RN-12, paid
+  given: the unit of pay_order/case.pays, paid
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: order picked
   shows:
     message: The unit is picked.
@@ -857,9 +857,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the order is paid, and a picked unit that is paid for ships at once
 - when: pick order
   caller: warehouse
-  given: the unit of RN-9, ordered and unpaid
+  given: the unit of place_order/case.orders, ordered and unpaid
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused, not paid
   shows:
     message: The order is not paid.
@@ -867,9 +867,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the warehouse picks only a paid order
 - when: ship order
   caller: warehouse
-  given: the unit of RN-14, which the shop shipped when it was picked
+  given: the unit of pick_order/case.picks, which the shop shipped when it was picked
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused, not picked
   shows:
     message: The order is not picked.
@@ -877,9 +877,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the pick shipped the unit at once, so it is no longer picked
 - when: cancel order
   caller: shopper
-  given: the unit of RN-9, ordered
+  given: the unit of place_order/case.orders, ordered
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: order cancelled
   shows:
     message: The order is cancelled.
@@ -887,9 +887,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the order awaits payment
 - when: cancel order
   caller: shopper
-  given: the unit of RN-12, paid
+  given: the unit of pay_order/case.pays, paid
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused, not awaiting payment
   shows:
     message: The order is not awaiting payment.
@@ -897,9 +897,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only an unpaid order cancels
 - when: view unit
   caller: shopper
-  given: the unit of RN-5, on the shelf
+  given: the unit of add_unit/case.on_shelf, on the shelf
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: unit viewed
   keeps: only a trail entry
   because: anyone who gives a name may see a unit
@@ -926,9 +926,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the shopkeeper changes the catalog, and the name is checked first
 - when: pick order
   caller: shopper
-  given: the unit of RN-12, paid
+  given: the unit of pay_order/case.pays, paid
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused
   shows:
     message: Not authorized.
@@ -936,9 +936,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the warehouse picks, and the name is checked first
 - when: add unit
   caller: shopper
-  given: the Teapot of RN-1
+  given: the Teapot of add_item/case.lists
   request:
-    item: @RN-1
+    item: @add_item/case.lists
     barcode: T-002
   then: refused
   shows:
@@ -947,9 +947,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the shopkeeper stocks the shelf, and the name is checked first
 - when: place order
   caller: warehouse
-  given: the unit of RN-5, on the shelf
+  given: the unit of add_unit/case.on_shelf, on the shelf
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
     customer: 7be2c41d
   then: refused
   shows:
@@ -958,9 +958,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only a shopper orders, and the name is checked first
 - when: pay order
   caller: shopkeeper
-  given: the unit of RN-9, ordered
+  given: the unit of place_order/case.orders, ordered
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused
   shows:
     message: Not authorized.
@@ -968,9 +968,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only a shopper pays, and the name is checked first
 - when: ship order
   caller: shopper
-  given: the unit of RN-14, which the shop shipped
+  given: the unit of pick_order/case.picks, which the shop shipped
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused
   shows:
     message: Not authorized.
@@ -978,9 +978,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only the warehouse ships by hand, and the name is checked first
 - when: cancel order
   caller: warehouse
-  given: the unit of RN-9, ordered
+  given: the unit of place_order/case.orders, ordered
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused
   shows:
     message: Not authorized.
@@ -988,9 +988,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: only a shopper cancels, and the name is checked first
 - when: view unit
   caller: ""
-  given: the unit of RN-5
+  given: the unit of add_unit/case.on_shelf
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
   then: refused
   shows:
     message: Not authorized.
@@ -1008,7 +1008,7 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: no customer has the wallet address
 - when: record customer
   caller: shopkeeper
-  given: the customer of RN-29
+  given: the customer of record_customer/case.records
   request:
     wallet address: 7be2c41d
   then: refused, customer known
@@ -1038,9 +1038,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: the shopkeeper vouches for each wallet address
 - when: place order
   caller: shopper
-  given: the unit of RN-5, on the shelf, and no customers
+  given: the unit of add_unit/case.on_shelf, on the shelf, and no customers
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
     customer: 0c93aa5f
   then: refused, no wallet
   shows:
@@ -1049,9 +1049,9 @@ fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `show
   because: no customer has the wallet address
 - when: place order
   caller: shopper
-  given: the unit of RN-17, back on the shelf
+  given: the unit of cancel_order/case.cancels, back on the shelf
   request:
-    unit: @RN-5
+    unit: @add_unit/case.on_shelf
     customer: 7be2c41d
   then: order placed
   shows:

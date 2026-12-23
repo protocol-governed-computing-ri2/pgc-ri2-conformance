@@ -9,11 +9,11 @@ envelope:
     accepted_by: [web_shop_domain_owner]
 declaration:
   event: order_shipped
-  meaning: A picked order left the shop.
-  subject: order
+  meaning: A picked unit left the shop.
+  subject: unit
   carries:
-    order: {holds: reference, of: web_shop::DPOT_ORDER, required: true}
+    unit: {holds: reference, of: web_shop::DPOT_UNIT, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-4, digest: 913fb36d947bf11d2bbf04e277afb466891b1a3b297fd320e6811a8be91ba9ac}
+      - {question: O-4, digest: 7bbfa9d15787e7f1157bc1132600f0c58ce97d9a44e61cd704119571c2f2ecad}

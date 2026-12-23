@@ -17,6 +17,6 @@ declaration:
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: f6fc7e0a8168624c20efd234bd300012b4871743ae3b7d0c0c376bf9e89b2fa0}
+      - {question: B-5, digest: ead1fe406b47bbbfc298f9534a861f0efec81b569b085d4fa40702a9d98493a9}
       - {question: B-6, digest: 1555999dfe432d0e8b09eb645ad675ab7e5d149e98d146acb2db713411799384}
-      - {question: O-1, digest: ead9c8892f3065fd9258939e803f00f2586bc47e635a9db72b29de66c8e8c06b}
+      - {question: O-1, digest: 89cbd05dea9da26b96df759d3009abaf757ee7222e147b11d7d43d2c091773ff}

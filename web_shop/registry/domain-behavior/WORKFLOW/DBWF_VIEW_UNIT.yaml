@@ -27,10 +27,10 @@ declaration:
         - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPOT_UNIT
-      visible: [item, barcode]
+      visible: [barcode, stage]
   announces: [web_shop::DBEV_UNIT_VIEWED]
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: O-1, digest: ead9c8892f3065fd9258939e803f00f2586bc47e635a9db72b29de66c8e8c06b}
+      - {question: O-1, digest: 89cbd05dea9da26b96df759d3009abaf757ee7222e147b11d7d43d2c091773ff}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
