@@ -124,7 +124,17 @@ else
   [ -s "$MAILBOX_SECRETS" ] || { echo "testdrive.sh: mail failed to start; see $DATA/stand-in.log" >&2; stop 1; }
   MAIL_NOTE="Mail reaches a stand-in mailbox, owner@example.org. Every message it sends goes to $DATA/mail_sent.json."
 fi
-"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" --guide "$GUIDE" > "$DATA/serve.log" 2>&1 &
+# the sign-in door: a stand-in that carries each sign-in link, and writes every letter it sent where
+# the server's outbox page shows it, so a cast address with no real mailbox still gets its link
+[ -f "$DATA/signin_mailbox.json" ] || printf '%s\n' '{"inbox": []}' > "$DATA/signin_mailbox.json"
+SIGNIN_SECRETS=$DATA/platform/signin.secrets
+rm -f "$SIGNIN_SECRETS"
+"$X/stand-in" "$DATA/signin_mailbox.json" --secrets "$SIGNIN_SECRETS" --sent "$DATA/signin_sent.json" > "$DATA/signin.log" 2>&1 &
+PIDS+=($!)
+for _ in $(seq 1 50); do [ -s "$SIGNIN_SECRETS" ] && break; sleep 0.1; done
+[ -s "$SIGNIN_SECRETS" ] || { echo "testdrive.sh: the sign-in door failed to start; see $DATA/signin.log" >&2; stop 1; }
+"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" --guide "$GUIDE" \
+  --signin-mail "$SIGNIN_SECRETS" --outbox "$DATA/signin_sent.json" > "$DATA/serve.log" 2>&1 &
 PIDS+=($!)
 server=$!
 started=no
@@ -140,7 +150,8 @@ fi
 
 cat <<EOF
 
-The web federation is up at http://127.0.0.1:$PORT/. Sign in by email address. Each person acts
+The web federation is up at http://127.0.0.1:$PORT/. Sign in with an email address: the server mails
+a one-time link, and on this drive the link waits in the outbox, http://127.0.0.1:$PORT/outbox. Each person acts
 in every role the owner gave them, as the cast lists them: bachipeachy@gmail.com holds every role
 but the warehouse, which web_shop keeps apart from the shopkeeper and liam.adams@omnibachi.org holds.
 

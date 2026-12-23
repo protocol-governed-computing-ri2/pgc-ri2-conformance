@@ -81,6 +81,32 @@ STREAM=main
 NCHK=0
 . "$HOME/.cargo/env"
 
+# a stand-in mail server that carries sign-in links, and writes each letter it sent to <dir>/signin_sent.json
+signin_door() {
+  local dir=$1
+  mkdir -p "$dir"
+  printf '%s\n' '{"inbox": []}' > "$dir/signin.json"
+  "$X/stand-in" "$dir/signin.json" --secrets "$dir/signin.secrets" --sent "$dir/signin_sent.json" > "$dir/signin.log" 2>&1 &
+  DOOR=$!
+  for _ in $(seq 1 50); do [ -s "$dir/signin.secrets" ] && [ -f "$dir/signin_sent.json" ] && break; sleep 0.1; done
+}
+# sign a person in by link, as a browser does: ask the server at <url> for a link, take the newest
+# link the door sent to <address>, open it, and give back the cookie of the session it starts
+signin() {
+  local u=$1 sent=$2 who=$3 before link='' cookie
+  before=$(python3 -I -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$sent")
+  curl -s -X POST "$u/signin" --data-urlencode "name=$who" --data-urlencode next=/ > /dev/null
+  for _ in $(seq 1 50); do
+    link=$(python3 -I -c 'import json,sys
+l = json.load(open(sys.argv[1]))
+new = [x for x in l[int(sys.argv[3]):] if sys.argv[2] in x["to"] and x["subject"] == "Your sign-in link"]
+print(next((w for w in new[-1]["text"].split() if w.startswith("http://")), "") if new else "")' "$sent" "$who" "$before" 2>/dev/null)
+    [ -n "$link" ] && break
+    sleep 0.1
+  done
+  cookie=$(curl -s -D - -o /dev/null "$link" | tr -d '\r' | sed -n 's/^Set-Cookie: \(session=[0-9a-f]*\).*/\1/p')
+  printf 'Cookie: %s' "$cookie"
+}
 check() {
   local name=$1 want=$2
   shift 2
@@ -533,9 +559,10 @@ federation_probe() {
   grep -q "asking under the federation manifest" "$d/serve.log" && n=$((n + 1))
   # a person who claims a domain's name gains no member's permission (SF-11)
   curl -s -X POST "http://127.0.0.1:$port/signin" --data-urlencode name=web_contacts | grep -q "names a domain" && n=$((n + 1))
-  curl -s -H "Cookie: who=web_mail_client" "http://127.0.0.1:$port/domain?ns=web_mail_client" | grep -q "names a domain" && n=$((n + 1))
+  # a browser that names itself in a cookie names no one: only a session a sign-in link started does
+  curl -s -H "Cookie: who=web_mail_client" "http://127.0.0.1:$port/domain?ns=web_mail_client" | grep -q "Email address" && n=$((n + 1))
   kill $spid
-  [ $n = 3 ] && echo "serve takes both members, asks under the manifest, and refuses a person who claims a domain's name"
+  [ $n = 3 ] && echo "serve takes both members, asks under the manifest, refuses a person who claims a domain's name, and ignores a cookie that names one"
 }
 check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
   "^serve takes both members" federation_probe
@@ -559,8 +586,7 @@ check "the pair runs as two serve processes over the link: SF-01 to SF-04 hold a
 # join web_shop and reach their own orders, and nobody else's (D147)
 front_door() {
   local d=$TMP/front_door port=7995 n=0 pid sp
-  # staff sign in as themselves, and act in the roles the owner gave them
-  local U=http://127.0.0.1:$port P="Cookie: who=fakepeachy%40gmail.com" Q="Cookie: who=centristuprising%40gmail.com" A="Cookie: who=bachipeachy%40gmail.com" O="Cookie: who=gomer.adams%40omnibachi.org" K="Cookie: who=isha.adams%40omnibachi.org" H="Cookie: who=liam.adams%40omnibachi.org"
+  local U=http://127.0.0.1:$port P Q A O K H
   mkdir -p "$d/data/platform/secrets"
   cp "$INTO"/data/platform/secrets/*.secret "$d/data/platform/secrets/"
   printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
@@ -573,9 +599,18 @@ front_door() {
   give "$WW1" gomer.adams@omnibachi.org "wallet operator"
   give "$WS1" isha.adams@omnibachi.org shopkeeper
   give "$WS1" liam.adams@omnibachi.org warehouse
-  "$X/serve" "$WC1" "$MC1" "$WW1" "$WS1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
+  signin_door "$d/door"
+  "$X/serve" "$WC1" "$MC1" "$WW1" "$WS1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" \
+    --signin-mail "$d/door/signin.secrets" > "$d/serve.log" 2>&1 &
   pid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
+  # each person signs in by a link the door mails them; staff then act in the roles the owner gave them
+  P=$(signin "$U" "$d/door/signin_sent.json" fakepeachy@gmail.com)
+  Q=$(signin "$U" "$d/door/signin_sent.json" centristuprising@gmail.com)
+  A=$(signin "$U" "$d/door/signin_sent.json" bachipeachy@gmail.com)
+  O=$(signin "$U" "$d/door/signin_sent.json" gomer.adams@omnibachi.org)
+  K=$(signin "$U" "$d/door/signin_sent.json" isha.adams@omnibachi.org)
+  H=$(signin "$U" "$d/door/signin_sent.json" liam.adams@omnibachi.org)
   txt() { sed 's/<[^>]*>/ /g' | tr -s ' \n' ' '; }
   curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
     --data-urlencode in.current_email=fakepeachy@gmail.com --data-urlencode in.web_wallet=true | txt | grep -q "Thank you for registering" && n=$((n + 1)) && echo "a person registers through the one server"
@@ -608,7 +643,7 @@ front_door() {
   grep -rq fakepeachy "$d/data/web_shop" || { n=$((n + 1)); echo "web_shop's store holds no email address"; }
   # each holding sits under the member's own reference for the person, never their sign-in name
   grep -Eq "bachipeachy|gomer|isha|liam" "$d"/data/*/records.json || { n=$((n + 1)); echo "no store keeps a staff member's sign-in name"; }
-  kill $pid $sp
+  kill $pid $sp $DOOR
   echo "front door: $n of 16"
 }
 check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 16 of 16$" front_door
@@ -619,15 +654,20 @@ stream_web() {
 section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store
 web_probe() {
-  local d=$TMP/web port=7993 n=0 pid
-  local U=http://127.0.0.1:$port P="Cookie: who=centristuprising%40gmail.com" A="Cookie: who=contacts%20administrator" C="domain?ns=web_contacts"
-  mkdir -p "$d"
+  local d=$TMP/web port=7993 n=0 pid P A
+  local U=http://127.0.0.1:$port C="domain?ns=web_contacts" R=$INTO/snapshots/local_unsigned.0/web_contacts/releases/4/binding
+  mkdir -p "$d/data/platform/secrets"
+  cp "$INTO/data/platform/secrets/web_contacts.secret" "$d/data/platform/secrets/"
   # the server changes no store, so it refuses one that activation has not brought in line (decision 7)
-  "$X/serve" "$SNAP" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port 2>&1 | grep -q "is not ready" && n=$((n + 1)) && echo "the server refuses a store no activation readied"
-  "$X/activate" "$SNAP" --data "$d/data" > "$d/activate.log" 2>&1
-  "$X/serve" "$SNAP" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port > "$d/serve.log" 2>&1 &
+  "$X/serve" "$R" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port 2>&1 | grep -q "is not ready" && n=$((n + 1)) && echo "the server refuses a store no activation readied"
+  "$X/activate" "$R" --data "$d/data" > "$d/activate.log" 2>&1
+  "$X/roles" assign "$R" --data "$d/data" --evidence "$d/evidence" --by bachipeachy@gmail.com bachipeachy@gmail.com "contacts administrator" > /dev/null
+  signin_door "$d/door"
+  "$X/serve" "$R" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port --signin-mail "$d/door/signin.secrets" > "$d/serve.log" 2>&1 &
   pid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
+  P=$(signin "$U" "$d/door/signin_sent.json" centristuprising@gmail.com)
+  A=$(signin "$U" "$d/door/signin_sent.json" bachipeachy@gmail.com)
   curl -s "$U/" | grep -q 'href="/domain?ns=web_contacts">Web contacts<' && n=$((n + 1)) && echo "the splash page lists each domain the server serves"
   curl -s "$U/$C" | grep -q "Sign in" && n=$((n + 1)) && echo "a stranger is asked to sign in"
   curl -s -H "$P" "$U/$C" | grep -q ">Register<" && n=$((n + 1)) && echo "a person's page offers Register"
@@ -638,12 +678,14 @@ web_probe() {
     --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true \
     | grep -q "Thank you for registering. We will send another email after a wallet is set up." && n=$((n + 1)) && echo "the form registers Bachi, with the wallet message"
   curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" | grep -q "centristuprising@gmail.com" && n=$((n + 1)) && echo "the administrator's view holds Bachi"
-  curl -s -H "$A" "$U/$C" | grep -q ">Register<" || { n=$((n + 1)); echo "the administrator's page offers no Register"; }
+  curl -s -H "$A" "$U/$C" | grep -q ">List<" && n=$((n + 1)) && echo "the administrator's page offers List, in the role the owner gave them"
   curl -s -H "$P" "$U/view?domain=web_contacts&file=contacts" | grep -q "may not read this view" && n=$((n + 1)) && echo "a person may not read the view"
-  kill $pid
-  echo "web: $n of 10"
+  # a link works once, and a forged one signs no one in
+  curl -s "$U/signin?token=forged" | grep -q "expired or was used" && n=$((n + 1)) && echo "a forged link signs no one in"
+  kill $pid $DOOR
+  echo "web: $n of 11"
 }
-check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 10 of 10$" web_probe
+check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 11 of 11$" web_probe
 
 }
 

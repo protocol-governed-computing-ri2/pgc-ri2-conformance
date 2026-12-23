@@ -1,9 +1,9 @@
-Sign in as bachipeachy@gmail.com. That person owns every domain and holds every role but the warehouse, which the shop keeps apart from the shopkeeper. Each page shows every action they may take, and a result says which role it acted in.
+Sign in with bachipeachy@gmail.com: the server mails a link, and on this drive it waits in the outbox. Open it. That person owns every domain and holds every role but the warehouse, which the shop keeps apart from the shopkeeper. Each page shows every action they may take, and a result says which role it acted in.
 In Contacts, choose Register, use your address and set Web wallet to Yes. Wait a few seconds for the registration notice to complete.
 In Web contacts, choose List and leave Stage blank. Find your contact's numeric ID, then choose Accept kyc and enter the ID and the review grounds. It acts as contacts administrator.
 In Wallet, choose My wallets. The three wallets are ETH, BTC and USD. Allow a few seconds for delivery. List shows every wallet, as wallet operator.
 In Shop, add an item, then add a unit using the item ID. On a fresh drive, the first item and unit each have ID 1. Both act as shopkeeper.
 In Shop, join the shop, place an order for the unit and pay for the order. The first order on a fresh drive has ID 1.
-Sign in as liam.adams@omnibachi.org, who holds the warehouse role, and in Shop pick that order. Sign in as bachipeachy@gmail.com again, and choose My orders to see it ship.
+Sign out, sign in with liam.adams@omnibachi.org, who holds the warehouse role, and in Shop pick that order. Sign in with bachipeachy@gmail.com again, and choose My orders to see it ship.
 In Mail, list the inbox, open a letter and mark it read, as mailbox owner. Send a message to the mailbox's own address and list the inbox again to see it arrive. On the stand-in, data/drive/mail_sent.json shows every message sent, with each registration notice and wallet announcement.
-Sign in as another cast person, such as centristuprising@gmail.com, who holds no role. A service with nothing for them names the roles it serves.
+Sign in with another cast address, such as centristuprising@gmail.com, who holds no role. A service with nothing for them names the roles it serves.
