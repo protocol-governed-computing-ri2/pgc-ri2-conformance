@@ -7,3 +7,4 @@ In Shop, join the shop, place an order for the unit and pay for the order. The f
 Sign out, sign in with liam.adams@omnibachi.org, who holds the warehouse role, and in Shop pick that order. Sign in with bachipeachy@gmail.com again, and choose My orders to see it ship.
 In Mail, list the inbox, open a letter and mark it read, as mailbox owner. Send a message to the mailbox's own address and list the inbox again to see it arrive. On the stand-in, data/drive/mail_sent.json shows every message sent, with each registration notice and wallet announcement.
 Sign in with another cast address, such as centristuprising@gmail.com, who holds no role. A service with nothing for them names the roles it serves.
+As the owner, open People and roles. Add a cast address, revoke one of their roles or assign one, and see their next request follow it. Assigning Isha the warehouse role is refused, since the shop keeps it apart from the shopkeeper.

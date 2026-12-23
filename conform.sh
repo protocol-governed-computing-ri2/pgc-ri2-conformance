@@ -643,10 +643,20 @@ front_door() {
   grep -rq fakepeachy "$d/data/web_shop" || { n=$((n + 1)); echo "web_shop's store holds no email address"; }
   # each holding sits under the member's own reference for the person, never their sign-in name
   grep -Eq "bachipeachy|gomer|isha|liam" "$d"/data/*/records.json || { n=$((n + 1)); echo "no store keeps a staff member's sign-in name"; }
+  # the owner manages every holding on one page, and the platform still checks each change (D154)
+  people() { local who=$1; shift; curl -s -H "$who" -X POST "$U/people" "$@" | txt; }
+  curl -s -H "$A" "$U/" | grep -q 'href="/people">People and roles<' && n=$((n + 1)) && echo "the owner's pages link to People and roles"
+  people "$A" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=warehouse --data-urlencode do=assign \
+    | grep -q "keeps apart from warehouse" && n=$((n + 1)) && echo "the page refuses Isha the warehouse role, which web_shop keeps apart from the shopkeeper"
+  people "$K" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=warehouse --data-urlencode do=assign \
+    | grep -q "You own no domain web_shop" && n=$((n + 1)) && echo "a person who owns no domain changes no holding"
+  people "$A" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=shopkeeper --data-urlencode do=revoke \
+    | grep -q "shopkeeper is revoked" && ask "$K" shop.add_item --data-urlencode in.title=Kettle --data-urlencode in.price=1800 | grep -q "Not authorized" \
+    && n=$((n + 1)) && echo "once the owner revokes Isha's shopkeeper role on the page, her next request is refused"
   kill $pid $sp $DOOR
-  echo "front door: $n of 16"
+  echo "front door: $n of 20"
 }
-check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 16 of 16$" front_door
+check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 20 of 20$" front_door
 
 }
 
