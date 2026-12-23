@@ -6,20 +6,22 @@
 #                                                 then build them fresh in the workspace
 #   add --verbose to either                       print a line for every check, not one for each section
 #
-# The suite covers the domains its CRs have reached, one at a time, in dependency order. It now
-# holds web_contacts, web_mail_client, web_wallet, web_shop and web_fun, each standalone. Each change is a parent contract,
-# one child contract per workflow and their translation
+# The suite covers every member of the web federation, and web_fun on its own. Each change is a
+# parent, one child contract per workflow and their translation
 # (pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md).
 #
 # The script builds and tests the three machine workspaces and seals both platforms' genesis. Then
 # it checks web_contacts' contracts: they read clean, every name survives edits to them, and the
-# check report finds no problem. It builds release 0 (pgc-ri2-transformation/tools/build.py), which
-# regenerates every generated file in place, seals each proposal and runs the run cases. Then it runs
-# the checks the build leaves out: the planted build defects, the refusals of a stale projection and
-# of a missing, wrong or outdated approval, the state cases (SW) and the scenario. web_mail_client
-# then checks and builds the same way, and its run cases run against the stand-in mail server.
-# web_wallet checks and builds the same way, and its enrollment opens three wallets. web_shop
-# follows, and only a recorded customer, who holds a wallet, may order.
+# check report finds no problem. It builds release 0 from a copy of the dossier that holds CR_0
+# alone (pgc-ri2-transformation/tools/build.py), then each later release on the one before it, one
+# per federation path: mail, wallet and shop. Each later release must equal a build from scratch.
+# Then it runs the checks the build leaves out: the planted build defects, the refusals of a stale
+# projection and of a missing, wrong or outdated approval, the state cases (SW) and the scenario.
+# web_mail_client, web_wallet, web_shop and web_fun check and build the same way.
+#
+# The web federation then seals its three manifest versions on those releases, and runs its planted
+# defects, its recovery, privacy and enrollment cases (SF), the same cases over the link, and one
+# server that runs the four members.
 #
 # - The default mode writes snapshots, records and data to a scratch folder.
 # - --clean moves the workspace's snapshots/, evidence/ and data/ into the scratch folder, and builds
@@ -314,6 +316,124 @@ check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases,
 check "the game's failed append, second request and request identity cases pass on the sealed binding" "^OK" \
   python3 -I "$FD/verification/check_game.py" "$X" "$INTO/snapshots/local_unsigned.0/web_fun/releases/0/binding"
 
+section "the web federation"
+# the members compose under one manifest in three versions: version 0 is the mail path, web_contacts'
+# release 1 and web_mail_client's release 0; version 1 adds the wallet path, web_contacts' release 2,
+# web_mail_client's release 1 and web_wallet's release 0; version 2 adds the shop path, web_contacts'
+# release 3 and web_shop's release 1. The manifest feeds run, deliver and serve an asker
+F=$C/web
+FM=$INTO/snapshots/federations/web/releases/2/manifest
+FM0=$INTO/snapshots/federations/web/releases/0/manifest
+WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/3/binding
+MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/1/binding
+WW1=$INTO/snapshots/local_unsigned.0/web_wallet/releases/0/binding
+WS1=$INTO/snapshots/local_unsigned.0/web_shop/releases/1/binding
+check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
+  python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
+  "$F/dossier/CR_2_FULL_FEDERATION_LEDGER_WEB.md" "$F/dossier/FEDERATION_DECISIONS_WEB.md"
+check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, and version 2 the shop path, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
+  python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
+GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
+check "construction refuses each planted federation defect (F1, F5 to F8)" "cases, 0 failed" \
+  python3 -I "$T/tests/change_cases.py" "$W/pgc-ri2-construction/target/release/construct" "$F/registry" "$INTO/snapshots" "$GEN" "$F/verification/defects/FEDERATION_DEFECTS.json"
+check "run refuses a release the manifest does not pin" "pins no member whose seal is" \
+  bash -c "$X/run $SNAP contacts.verify --caller 'member domain' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM current_email=x 2>&1; true"
+# one registration across the pair: the request, the ask for the address, the send on the stand-in
+# mail server, and the reply that completes the registration. Then serve takes both members and the manifest
+federation_probe() {
+  local d=$TMP/federation pid spid port=7994 code
+  mkdir -p "$d/data/platform/secrets"
+  cp "$INTO"/data/platform/secrets/web_contacts.secret "$d/data/platform/secrets/"
+  [ -f "$INTO/data/platform/secrets/web_mail_client.secret" ] && cp "$INTO/data/platform/secrets/web_mail_client.secret" "$d/data/platform/secrets/"
+  [ -f "$INTO/data/platform/secrets/web_wallet.secret" ] && cp "$INTO/data/platform/secrets/web_wallet.secret" "$d/data/platform/secrets/"
+  printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
+  "$X/stand-in" "$d/mailbox.json" --secrets "$d/data/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
+  pid=$!
+  for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
+  python3 -I "$T/evidence/run_federation_scenario.py" "$FM" "$F/verification/SCENARIO_WEB.json" --store "$INTO/snapshots" \
+    --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" 2>&1
+  code=$?
+  kill $pid
+  [ $code -eq 0 ] || return $code
+  "$X/serve" "$WC1" "$MC1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
+  spid=$!
+  for _ in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$port/" && break; sleep 0.1; done
+  local n=0
+  grep -q "asking under the federation manifest" "$d/serve.log" && n=$((n + 1))
+  # a person who claims a domain's name gains no member's permission (SF-11)
+  curl -s -X POST "http://127.0.0.1:$port/signin" --data-urlencode name=web_contacts | grep -q "names a domain" && n=$((n + 1))
+  curl -s -H "Cookie: who=web_mail_client" "http://127.0.0.1:$port/domain?ns=web_mail_client" | grep -q "names a domain" && n=$((n + 1))
+  kill $spid
+  [ $n = 3 ] && echo "serve takes both members, asks under the manifest, and refuses a person who claims a domain's name"
+}
+check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
+  "^serve takes both members" federation_probe
+# the recovery and privacy cases, each on a store of its own; SF-10 starts from release 0's scenario store
+# SF-08 and SF-09 start on manifest version 0 and upgrade to the head manifest. SF-20 accepts KYC, and
+# web_wallet enrolls the person, opens their three wallets, and the wallet notice makes them a wallet
+# holder. SF-21 rejects KYC, and nothing opens. SF-22 forgets a wallet holder at both members
+check "the members' recovery, privacy and enrollment cases hold, and each open case says why (SF-01 to SF-22)" "cases, 0 failed" \
+  python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_WEB.json" --store "$INTO/snapshots" \
+  --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
+  --secrets "$INTO/data/platform/secrets" --seed "$INTO/data" --earlier "$FM0"
+# the link: each member in a serve process of its own, with its own store and link key, over HTTP.
+# SF-01 to SF-04 hold as on one platform, and each member refuses a forged post (SF-13, SF-18)
+check "the pair runs as two serve processes over the link: SF-01 to SF-04 hold as on one platform, and each member refuses a forged post (SF-13, SF-18)" "cases, 0 failed" \
+  python3 -I "$T/evidence/run_federation_link.py" "$FM" "$F/verification/CASES_WEB.json" --store "$INTO/snapshots" \
+  --work "$TMP/federation_link" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
+  --secrets "$INTO/data/platform/secrets" --port 7980
+# one serve process runs all four members under the manifest: it relays and delivers between
+# requests (D139), and a person who signed in once sees their own wallets under web_contacts'
+# reference for them, which is all web_wallet learns (D138). The same sign-in lets a wallet holder
+# join web_shop and reach their own orders, and nobody else's (D147)
+front_door() {
+  local d=$TMP/front_door port=7995 n=0 pid sp
+  local U=http://127.0.0.1:$port P="Cookie: who=fakepeachy%40gmail.com" Q="Cookie: who=centristuprising%40gmail.com" A="Cookie: who=contacts%20administrator" O="Cookie: who=wallet%20operator" K="Cookie: who=shopkeeper" H="Cookie: who=warehouse"
+  mkdir -p "$d/data/platform/secrets"
+  cp "$INTO"/data/platform/secrets/*.secret "$d/data/platform/secrets/"
+  printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
+  "$X/stand-in" "$d/mailbox.json" --secrets "$d/data/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
+  sp=$!
+  for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
+  for r in "$WC1" "$MC1" "$WW1" "$WS1"; do "$X/activate" "$r" --data "$d/data" > /dev/null 2>&1; done
+  "$X/serve" "$WC1" "$MC1" "$WW1" "$WS1" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --port $port --federation "$FM" > "$d/serve.log" 2>&1 &
+  pid=$!
+  for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
+  txt() { sed 's/<[^>]*>/ /g' | tr -s ' \n' ' '; }
+  curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
+    --data-urlencode in.current_email=fakepeachy@gmail.com --data-urlencode in.web_wallet=true | txt | grep -q "Thank you for registering" && n=$((n + 1)) && echo "a person registers through the one server"
+  curl -s -H "$Q" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
+    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true > /dev/null
+  for _ in $(seq 1 100); do [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && break; sleep 0.2; done
+  [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && n=$((n + 1)) && echo "the one server relays the notices and completes both registrations"
+  curl -s -H "$A" -X POST "$U/op" --data-urlencode operation=contacts.accept_kyc --data-urlencode in.contact=1 \
+    --data-urlencode "in.kyc_grounds=passport checked" | txt | grep -q "KYC is accepted" && n=$((n + 1)) && echo "the administrator accepts KYC for the first person"
+  for _ in $(seq 1 100); do grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && break; sleep 0.2; done
+  grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && n=$((n + 1)) && echo "web_wallet enrolls the person and opens three wallets"
+  local mine
+  mine=$(curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=wallet.my_wallets | txt)
+  echo "$mine" | grep -q "Records 3" && echo "$mine" | grep -q ETH && echo "$mine" | grep -q BTC && echo "$mine" | grep -q USD && n=$((n + 1)) && echo "the person sees their own three wallets"
+  curl -s -H "$Q" -X POST "$U/op" --data-urlencode operation=wallet.my_wallets | txt | grep -q "Not authorized" && n=$((n + 1)) && echo "a person with no wallet is refused"
+  curl -s -H "$P" "$U/domain?ns=web_wallet" | txt | grep -q "My wallets" && n=$((n + 1)) && echo "web_wallet's page offers the person My wallets"
+  curl -s -H "$O" -X POST "$U/op" --data-urlencode operation=wallet.list | txt | grep -q "Records 3" && n=$((n + 1)) && echo "the wallet operator sees every wallet"
+  grep -rq fakepeachy "$d/data/web_wallet" || { n=$((n + 1)); echo "web_wallet's store holds no email address"; }
+  ask() { local who=$1 op=$2; shift 2; curl -s -H "$who" -X POST "$U/op" --data-urlencode "operation=$op" "$@" | txt; }
+  for _ in $(seq 1 100); do grep -q 'DBWF_COMPLETE_WALLET_NOTICE: wallet_notice_sent' "$d/serve.log" && break; sleep 0.2; done
+  ask "$K" shop.add_item --data-urlencode in.title=Teapot --data-urlencode in.price=2400 | grep -q "The item is listed" &&
+    ask "$K" shop.add_unit --data-urlencode in.item=1 --data-urlencode in.barcode=T-001 | grep -q "The unit is on the shelf" && n=$((n + 1)) && echo "the shopkeeper lists an item and shelves a unit"
+  ask "$P" shop.join_shop | grep -q "Welcome to the shop" && n=$((n + 1)) && echo "a wallet holder joins the shop"
+  ask "$Q" shop.join_shop | grep -q "Only a person who holds a wallet may join" && n=$((n + 1)) && echo "a person with no wallet cannot join the shop"
+  ask "$P" shop.place_order --data-urlencode in.unit=1 | grep -q "The unit is ordered for you" &&
+    ask "$P" shop.pay_order --data-urlencode in.order=1 | grep -q "The order is paid" &&
+    ask "$H" shop.pick_order --data-urlencode in.order=1 | grep -q "The order is picked" && n=$((n + 1)) && echo "the person orders and pays, and the warehouse picks"
+  for _ in $(seq 1 50); do ask "$P" shop.my_orders | grep -q shipped && break; sleep 0.2; done
+  ask "$P" shop.my_orders | grep -q shipped && n=$((n + 1)) && echo "the shop ships the order, and the person sees it in My orders"
+  grep -rq fakepeachy "$d/data/web_shop" || { n=$((n + 1)); echo "web_shop's store holds no email address"; }
+  kill $pid $sp
+  echo "front door: $n of 15"
+}
+check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 15 of 15$" front_door
+
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
 python3 -I -c 'import json,sys; print("\n".join(f"{n["name"]} {n["identity"]}" for n in sorted(json.load(open(sys.argv[1])), key=lambda n: n["name"])))' \
@@ -333,7 +453,7 @@ section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
   --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" "$C/web_fun/verification/RUN_CASES_WEB_FUN.json" \
-  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json"
+  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
 section_end

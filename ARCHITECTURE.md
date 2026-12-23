@@ -9,7 +9,7 @@ on running domains and their data.
 |---|---|
 | Each member domain's requirements | The domain's signed change requests, in this repository |
 | The people the cases use | `cast/CAST.json` |
-| The conformance federation: its manifest, scenario and planted defects | `conformance/`, in this repository |
+| The web federation: its manifest, scenario and planted defects | `web/`, in this repository |
 | The eight state workflows that change records | The shared platform registry, in `pgc-ri2-platforms` |
 | Admitting and sealing a release | Construction, in `pgc-ri2-construction` |
 | Running a request | The runtime, in `pgc-ri2-execution` |
@@ -39,16 +39,17 @@ on running domains and their data.
 - **Each guarantee of a state workflow has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
   SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the
   named test or planted defect instead.
-- **Each member answers to its own authority.** The first manifest combines
-  Contacts and Mail Client at R1. Manifest R6 pins Contacts R6, Mail Client
-  R3, Wallet R3 and Shop R1. Construction checks the service requests and
-  permissions in both directions (F7, F8).
+- **Each member answers to its own authority.** Manifest version 0 combines
+  Contacts R1 and Mail Client R0, the mail path. Version 1 adds the wallet
+  path: Contacts R2, Mail Client R1 and Wallet R0. Version 2 adds the shop
+  path: Contacts R3 and Shop R1. Construction checks the service requests
+  and permissions in both directions (F7, F8).
 - **The federation checks seven planted defects and one control.**
-  `conformance/verification/defects/FEDERATION_DEFECTS.json` covers F1,
+  `web/verification/defects/FEDERATION_DEFECTS.json` covers F1,
   F5, F6 and two cases each for F7 and F8. Construction must admit the
   unchanged manifest. Only explicit catalog law IDs on observed expected
   refusals earn law coverage.
 - **Each transport runs its own cases.** The runners read
-  `conformance/verification/CASES_CONFORMANCE.json` and give each case
+  `web/verification/CASES_WEB.json` and give each case
   its own store and stand-in mail server. A declared open case that misses
   its expectation counts as blocked. See [the report guide](README.md#read-the-results).

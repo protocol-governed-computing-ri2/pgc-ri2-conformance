@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the conformance federation for people to use through their browser.
+# Run the web federation for people to use through their browser.
 #
 #   pgc-ri2-conformance/testdrive.sh           start on the store the last drive left
 #   pgc-ri2-conformance/testdrive.sh --fresh   start on empty stores
@@ -24,12 +24,12 @@ DATA=${DATA:-$W/data/drive}
 SECRETS=${SECRETS:-$W/data/platform/secrets}
 GUIDE=$W/pgc-ri2-conformance/testdrive.txt
 PORT=7879
-FM=$STORE/federations/conformance/releases/6/manifest
+FM=$STORE/federations/web/releases/2/manifest
 RELEASES=(
-  "$STORE/local_unsigned.0/web_contacts/releases/6/behavior"
-  "$STORE/local_unsigned.0/web_mail_client/releases/3/binding"
-  "$STORE/local_unsigned.0/web_wallet/releases/3/behavior"
-  "$STORE/local_unsigned.0/web_shop/releases/1/behavior"
+  "$STORE/local_unsigned.0/web_contacts/releases/3/binding"
+  "$STORE/local_unsigned.0/web_mail_client/releases/1/binding"
+  "$STORE/local_unsigned.0/web_wallet/releases/0/binding"
+  "$STORE/local_unsigned.0/web_shop/releases/1/binding"
 )
 
 case "${1:-}" in
@@ -86,7 +86,7 @@ fi
 
 cat <<EOF
 
-The conformance federation is up at http://127.0.0.1:$PORT/. Sign in by name:
+The web federation is up at http://127.0.0.1:$PORT/. Sign in by name:
 a person by email address, "contacts administrator", "mailbox owner", "wallet operator", "shopkeeper" or "warehouse".
 
 Open Guide on any page to follow these steps.

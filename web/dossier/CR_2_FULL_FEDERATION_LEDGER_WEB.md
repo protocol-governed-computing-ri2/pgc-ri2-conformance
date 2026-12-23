@@ -1,7 +1,7 @@
-# CR_1_FULL_FEDERATION_LEDGER_CONFORMANCE
+# CR_2_FULL_FEDERATION_LEDGER_WEB
 
-identity: `conformance::FEDERATION_LEDGER_CONFORMANCE` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-merges: `c0b3cdf982a03072c2e8a90eed8965a7f1e54a47a1f8cd6ff7f6fd3ab78506dc` · `99aaa40edc4681ce588582520fdff1d42423f9a6b5dbeb65ea967c172cb65c2c`
+identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 2
+merges: `0dc06ccaf1dc54e8a8d2d84442c925abaaf4415755d937fce029b8344da897f9` · `53f0b9da461791c4b29caa2c6764e237ce80dab00b54150f18c8573711052299`
 
 ## F. Federation
 
@@ -9,8 +9,8 @@ merges: `c0b3cdf982a03072c2e8a90eed8965a7f1e54a47a1f8cd6ff7f6fd3ab78506dc` · `9
 `value` · seeds `FPNP` · traces design 2a §2.3
 fields: `name`; `purpose`; `steward`, the role that proposes each manifest version; `platform`, the platform profile whose policy judges the manifest
 ```yaml
-name: conformance
-purpose: RI-2's conformance domains, composed under their own authorities, so service requests between members run on real releases and their stores.
+name: web
+purpose: RI-2's web domains, composed under their own authorities, so service requests between members run on real releases and their stores.
 steward: federation_steward
 platform: platform::PPNP_LOCAL_UNSIGNED
 ```
@@ -19,8 +19,10 @@ platform: platform::PPNP_LOCAL_UNSIGNED
 `many` · seeds `FPMF` · traces design 2a §7.1
 fields: `domain`; `release`, the release name, as `<domain>.<m>@<platform>.<n>`. The machine looks up the identity of its executable seal in the store: its binding, or its behavior when the release binds no component
 ```yaml
-- {domain: web_contacts, release: web_contacts.2@local_unsigned.0}
+- {domain: web_contacts, release: web_contacts.3@local_unsigned.0}
 - {domain: web_mail_client, release: web_mail_client.1@local_unsigned.0}
+- {domain: web_wallet, release: web_wallet.0@local_unsigned.0}
+- {domain: web_shop, release: web_shop.1@local_unsigned.0}
 ```
 
 ### F-3 · subscriptions · Which published events does one member take from another?
@@ -36,4 +38,9 @@ fields: `caller`, a member whose workflow requests or asks the service; `provide
 ```yaml
 - {caller: web_contacts, provider: web_mail_client, service: notice}
 - {caller: web_mail_client, provider: web_contacts, service: address}
+- {caller: web_contacts, provider: web_wallet, service: enroll}
+- {caller: web_wallet, provider: web_contacts, service: pseudonym}
+- {caller: web_contacts, provider: web_mail_client, service: wallet notice}
+- {caller: web_contacts, provider: web_wallet, service: forget}
+- {caller: web_shop, provider: web_contacts, service: shopper}
 ```

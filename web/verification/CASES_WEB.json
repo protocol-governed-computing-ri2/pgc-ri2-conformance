@@ -1,5 +1,5 @@
 {
- "federation": "conformance",
+ "federation": "web",
  "about": "The pair's recovery and privacy cases on one platform. Each case starts from an empty store and a stand-in mail server, and states what it expects before it runs.",
  "cases": [
   {
@@ -86,7 +86,7 @@
    ]
   },
   {
-   "name": "SF-08: web_mail_client upgrades to release 2 while a notice waits; the pending request completes under the new release, with one send",
+   "name": "SF-08: web_mail_client upgrades to release 1 while a notice waits; the pending request completes under the new release, with one send",
    "starts_on": "earlier",
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
@@ -103,7 +103,7 @@
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
     {"upgrade": true},
-    {"activate": "web_mail_client", "release": "web_mail_client.1@local_unsigned.0", "refused": "does not succeed"},
+    {"activate": "web_mail_client", "release": "web_mail_client.0@local_unsigned.0", "refused": "does not succeed"},
     {"activate": "web_contacts", "release": "web_contacts.1@local_unsigned.0", "refused": "does not succeed"},
     {"run": "contacts.register", "domain": "web_contacts", "caller": "liam@omnibachi.org", "request": {"current_email": "liam@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
@@ -111,7 +111,7 @@
    ]
   },
   {
-   "name": "SF-10: release 2 activates on release 0's store; each contact stays registered, and none waits for a notice",
+   "name": "SF-10: the head release activates on release 0's store; each contact stays registered, and none waits for a notice",
    "seeded": true,
    "steps": [
     {"activate": "web_contacts"},

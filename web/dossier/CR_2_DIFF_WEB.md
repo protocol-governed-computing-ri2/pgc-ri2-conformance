@@ -1,15 +1,16 @@
-# CR_3_DIFF_CONFORMANCE
+# CR_2_DIFF_WEB
 
-identity: `conformance::FEDERATION_LEDGER_CONFORMANCE` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 3
-predecessor: `cd7eaafe451a7cd6557bff3fc7c3721904c6e8df756084a0661d37b61438acdf` · baseline `a0379aebabe1a2f3331fe1472a5f88e717412596ff5a3bd16f7bea8ee2dd50f4`
+identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 2
+predecessor: `0dc06ccaf1dc54e8a8d2d84442c925abaaf4415755d937fce029b8344da897f9` · baseline `a9f277e18ea0facab59f55803610af107c096fa86551c987e8867d1e2651b41a`
 
 ### F-2 · members · Which domain releases does the federation compose?
 `many` · seeds `FPMF` · traces design 2a §7.1
 fields: `domain`; `release`, the release name, as `<domain>.<m>@<platform>.<n>`. The machine looks up the identity of its executable seal in the store: its binding, or its behavior when the release binds no component
 ```yaml
 - {domain: web_contacts, release: web_contacts.3@local_unsigned.0}
-- {domain: web_mail_client, release: web_mail_client.2@local_unsigned.0}
+- {domain: web_mail_client, release: web_mail_client.1@local_unsigned.0}
 - {domain: web_wallet, release: web_wallet.0@local_unsigned.0}
+- {domain: web_shop, release: web_shop.1@local_unsigned.0}
 ```
 
 ### F-4 · requests · Which services may one member ask of another?
@@ -19,4 +20,8 @@ fields: `caller`, a member whose workflow requests or asks the service; `provide
 - {caller: web_contacts, provider: web_mail_client, service: notice}
 - {caller: web_mail_client, provider: web_contacts, service: address}
 - {caller: web_contacts, provider: web_wallet, service: enroll}
+- {caller: web_wallet, provider: web_contacts, service: pseudonym}
+- {caller: web_contacts, provider: web_mail_client, service: wallet notice}
+- {caller: web_contacts, provider: web_wallet, service: forget}
+- {caller: web_shop, provider: web_contacts, service: shopper}
 ```

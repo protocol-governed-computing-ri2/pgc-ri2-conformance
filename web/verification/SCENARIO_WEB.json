@@ -1,5 +1,5 @@
 {
- "federation": "conformance",
+ "federation": "web",
  "about": "Bachi Peachy registers with web_contacts. web_contacts asks web_mail_client for the notice under its own reference for Bachi. web_mail_client asks web_contacts for the address at send time, as the federation's manifest permits, sends the notice from the owner's mailbox, and replies that it sent it. The reply completes the registration, and a member domain then verifies Bachi by the address.",
  "steps": [
   {

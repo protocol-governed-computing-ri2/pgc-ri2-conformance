@@ -19,7 +19,7 @@ them out until then.
 | `web_mail_client/` | The mail client domain: reads the inbox and sends the notice | Its owner, through a worker |
 | `web_wallet/` | Enrollment and wallets | Its owner, through a worker |
 | `web_shop/` | Inventory and orders for wallet holders | Its owner, through a worker |
-| `conformance/` | The four-member federation, its dossier, scenarios, cases and planted defects | The federation steward, through a worker |
+| `web/` | The four-member web federation, its dossier, scenarios, cases and planted defects | The federation steward, through a worker |
 
 Each domain folder has the five folders that every RI-2 domain has:
 
