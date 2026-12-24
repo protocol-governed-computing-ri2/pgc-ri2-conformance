@@ -436,7 +436,7 @@ check "web_wallet's release 1 builds on release 0 from CR_1: a person acts as th
   python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases" \
   --change "$WD/dossier/CR_1_DIFF_WEB_WALLET.md" --predecessor "$WR0"
 # the owner assigns and revokes the role in a store of its own; only the owner may, and only a role
-# the domain declares (doc/PRINCIPALS_AND_ROLES.md §8)
+# the domain declares (design 2c §9.3)
 WW2=$INTO/snapshots/local_unsigned.0/web_wallet/releases/1/binding
 RD=$TMP/wallet_roles
 mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW2" --data "$RD" > /dev/null 2>&1
@@ -492,7 +492,7 @@ check "web_shop's release 2 builds on release 1 from CR_2: a person acts in a sh
   python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases2" \
   --change "$SD/dossier/CR_2_DIFF_WEB_SHOP.md" --predecessor "$SR1"
 # the owner gives Isha the shopkeeper role; the warehouse role is kept apart from it, so the owner
-# cannot give her that too, and gives it to Liam (doc/PRINCIPALS_AND_ROLES.md §8)
+# cannot give her that too, and gives it to Liam (design 2c §9.3)
 SH2=$INTO/snapshots/local_unsigned.0/web_shop/releases/2/binding
 SRD=$TMP/shop_roles
 mkdir -p "$SRD/platform/secrets" && cp "$INTO/data/platform/secrets/web_shop.secret" "$SRD/platform/secrets/" && "$X/activate" "$SH2" --data "$SRD" > /dev/null 2>&1
