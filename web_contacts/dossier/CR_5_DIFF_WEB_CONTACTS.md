@@ -1,7 +1,7 @@
 # CR_5_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 5
-predecessor: `c34dc0e9acfaa9f5b9b0ec4b44e879b29ce1431701e5cdc81da9635000a41606` · baseline `aa7aedddca1b41007f813b9b7bc58b6754dda63e337314c4a873a1fa46b56b51`
+predecessor: `6978ce5bc3ccd81dcf1988af8c37d58051252df4f36967883d50d681a65c85c5` · baseline `26c68edfecb903a235f6de9db9b1eb8463d3521b74ac4a6fca2a18b0f5bb26a5`
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`

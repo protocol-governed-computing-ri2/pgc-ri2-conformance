@@ -1,12 +1,12 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_BINDING
 name: web_fun.1@local_unsigned.0
-baseline: 38174c2ac0b63ce0f01953cde965d17e17f3d857531e0b1ee5cd6e3d4e633e66
+baseline: 3b078bf6d2211af7b6903190dc2d10297c0076e9c632abc5beeb15978c4a57db
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_fun::DERB_APPEND_THE_RUN, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_APPEND_THE_RUN.yaml, sha256: dc8d310086e9355945989105b2e1a288790b796627066c49254ed8a8c9b08354}
-  - {identity: web_fun::DERB_WORK_OUT_THE_SEQUENCE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_WORK_OUT_THE_SEQUENCE.yaml, sha256: 95745eb65f5885029250a1bd0de81cd46138bc685ed775ce7263d06928461c12}
+  - {identity: web_fun::DERB_APPEND_THE_RUN, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_APPEND_THE_RUN.yaml, sha256: 30c9efce162ff2329c112eb50870611bf7d356ed6bb0f0c2247fbc4f063486d2}
+  - {identity: web_fun::DERB_WORK_OUT_THE_SEQUENCE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_WORK_OUT_THE_SEQUENCE.yaml, sha256: 9bbef5a6a198d9d3d0f42c0fb3c866cb0b9c4fbacbcab565a864dfeb6b232d49}
   - {identity: web_fun::DESB_COMPUTE_SEQUENCE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_COMPUTE_SEQUENCE.yaml, sha256: a1b22829abb8e073f3f62c5833fa540afe8573dbb69d19d81f958b6045486196}

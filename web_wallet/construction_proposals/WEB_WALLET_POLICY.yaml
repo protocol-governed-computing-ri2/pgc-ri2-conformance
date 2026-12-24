@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_POLICY
 name: web_wallet.1@local_unsigned.0
-baseline: 007b3787c088003184ee58e1057047ea5e2d92374ebf38f301281682d6105b9a
+baseline: 9e38a246d28631601912edc098c8b1cff056788cbd62e149b207c1fe40bba9a7
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED

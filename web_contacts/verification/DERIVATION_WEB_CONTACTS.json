@@ -2041,7 +2041,7 @@
  ],
  "inspector_reads": [
   {
-   "answer_sha256": "419cc620537a7b91c4134a9ff8d9d1c2400355246ca13cb443b283ac86aca5a4",
+   "answer_sha256": "f3a0ae6164591e8d949e198e2c7b0c8dc2f910a7864479d65489976fe62e1f7d",
    "inputs": {
     "identity": "platform::PPKV"
    },
@@ -2069,7 +2069,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "75f91f0aec01f27439a7c116509f97b6e312b0a329d0ea01aaa192a865e05ec9",
+   "answer_sha256": "3b23d05a5222815f642e5f1cb1ef296c4e540fd96e5851cff646c9d4e9b3f8d3",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -2095,16 +2095,16 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "0b73d0ab2e49738c3fb2dd2d80a21f940d5e31a7580d60c6991ac22bc1e79e51",
+   "answer_sha256": "fec510b9cacd10c8d53d164cfbaa48fb4b82be210f1e8d875ef3097a95037039",
    "inputs": {
     "kind": "interaction_binding"
    },
    "read": "platform::PBRO_ARTIFACTS_BY_KIND"
   },
   {
-   "answer_sha256": "24806730bd46afd19cffd0a0f230c63766d69cdf51d0e8d1972fbb6268d28e25",
+   "answer_sha256": "e2daa0d6f55776ebacb70a5ce5883782544bbce4ebb231ac8726a01d86e8b016",
    "inputs": {
-    "identity": "platform::PBBD_LOCAL_UNSIGNED"
+    "identity": "platform::PEIB_LOCAL_UNSIGNED"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
@@ -2168,7 +2168,7 @@
  "ledger": {
   "file": "CR_5_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "aec3811a97491a870f320329628365fb001f4036a07aff02c47c315f10509ca2"
+  "sha256": "1bd3f30afbb29941a6ccf4ba709fd60d9a60cd8bf6e4381a994465fbe9f8d878"
  },
  "measures": {
   "declaration": {
@@ -2199,8 +2199,8 @@
   {
    "cases_held": 68,
    "counts": true,
-   "record": "1e5e9d5d34c0f1311470c4cef446a5bd1b984ce0cbc80804925a3cb4016ed53e",
-   "snapshot": "47ad421da50d5e09f8082b4c345eb04a8efce1c67ac59f5d891cf22e33e0a3c8",
+   "record": "6c936d9cf47a03d18b24231f8d39ab2fed1e2e3e345d87b1bd6a48d613f43b70",
+   "snapshot": "fc6ab6368aa662681768fca7f74d4943e5dc8b45a26d53f27035f176e4991f03",
    "why": ""
   }
  ],

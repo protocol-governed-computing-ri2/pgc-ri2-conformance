@@ -27,8 +27,8 @@
     }
    ],
    "module": "6933b76d4f278ec4b15a34ca07b071d94a581d5c1b0880545652d0d6fbd813fd",
-   "record": "5bd2ba793220792f01d7b7c46f161a9894e0625a169ceb9f0830a5e83521a910",
-   "snapshot": "38174c2ac0b63ce0f01953cde965d17e17f3d857531e0b1ee5cd6e3d4e633e66",
+   "record": "51d645405bcf2484cbbec1c3c62579c20da7a7dce5866b2feeec2d6097076e9d",
+   "snapshot": "3b078bf6d2211af7b6903190dc2d10297c0076e9c632abc5beeb15978c4a57db",
    "why": ""
   },
   {
@@ -56,8 +56,8 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "77c70dd841621cb03d179b43fa13d848a0eb55a85bcf192c4739678d135f9c04",
-   "snapshot": "38174c2ac0b63ce0f01953cde965d17e17f3d857531e0b1ee5cd6e3d4e633e66",
+   "record": "7c89fe9da2c2a809fa7fd83c15b393f11a8dbe696176a47418d0ca089fd34179",
+   "snapshot": "3b078bf6d2211af7b6903190dc2d10297c0076e9c632abc5beeb15978c4a57db",
    "why": ""
   }
  ],
@@ -270,7 +270,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "dc8d310086e9355945989105b2e1a288790b796627066c49254ed8a8c9b08354"
+   "sha256": "30c9efce162ff2329c112eb50870611bf7d356ed6bb0f0c2247fbc4f063486d2"
   },
   {
    "answers": [
@@ -285,7 +285,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "95745eb65f5885029250a1bd0de81cd46138bc685ed775ce7263d06928461c12"
+   "sha256": "9bbef5a6a198d9d3d0f42c0fb3c866cb0b9c4fbacbcab565a864dfeb6b232d49"
   },
   {
    "answers": [
@@ -411,7 +411,7 @@
  ],
  "inspector_reads": [
   {
-   "answer_sha256": "419cc620537a7b91c4134a9ff8d9d1c2400355246ca13cb443b283ac86aca5a4",
+   "answer_sha256": "f3a0ae6164591e8d949e198e2c7b0c8dc2f910a7864479d65489976fe62e1f7d",
    "inputs": {
     "identity": "platform::PPKV"
    },
@@ -432,7 +432,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "75f91f0aec01f27439a7c116509f97b6e312b0a329d0ea01aaa192a865e05ec9",
+   "answer_sha256": "3b23d05a5222815f642e5f1cb1ef296c4e540fd96e5851cff646c9d4e9b3f8d3",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -458,16 +458,16 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "0b73d0ab2e49738c3fb2dd2d80a21f940d5e31a7580d60c6991ac22bc1e79e51",
+   "answer_sha256": "fec510b9cacd10c8d53d164cfbaa48fb4b82be210f1e8d875ef3097a95037039",
    "inputs": {
     "kind": "interaction_binding"
    },
    "read": "platform::PBRO_ARTIFACTS_BY_KIND"
   },
   {
-   "answer_sha256": "24806730bd46afd19cffd0a0f230c63766d69cdf51d0e8d1972fbb6268d28e25",
+   "answer_sha256": "e2daa0d6f55776ebacb70a5ce5883782544bbce4ebb231ac8726a01d86e8b016",
    "inputs": {
-    "identity": "platform::PBBD_LOCAL_UNSIGNED"
+    "identity": "platform::PEIB_LOCAL_UNSIGNED"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
@@ -545,7 +545,7 @@
  "ledger": {
   "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_FUN.md",
   "identity": "web_fun::DOMAIN_LEDGER_WEB_FUN",
-  "sha256": "fecb6f41ec92735dd5b14aec1c83ad6a85912b74233b5ce12e697d7fa46eecb6"
+  "sha256": "c65caa08bb4c20764e1614bbf0fa96c917eb14a4d2d2e9166a7148285ec5558a"
  },
  "measures": {
   "declaration": {
@@ -576,8 +576,8 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "24f27570ba2fabf67babe95d9eb161cf35d7a50c8f5eae613dfb9c730ae96680",
-   "snapshot": "03b1d906957ab5c0f735b86c96bcf9477da6646ec506163af2c46079659237b9",
+   "record": "a20ad2b02912058f510fe717fb94f3849f0ce09a00eff5f89b3cac4bfc84b0d1",
+   "snapshot": "da5d75cb40edf7d5a40efb22c9342ee6ccaa7aab5066f0f05692909a494920ab",
    "why": ""
   }
  ],

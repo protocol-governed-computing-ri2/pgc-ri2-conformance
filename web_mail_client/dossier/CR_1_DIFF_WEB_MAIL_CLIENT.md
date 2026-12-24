@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `1af0bd6261790479ad4aedf5358c50c97a7736be01d5b93ed26c809d5b7d227f` · baseline `ed99db4e658beee934954e1c84d234e5e959c36a4738110bfcc210a491c9ecec`
+predecessor: `1af0bd6261790479ad4aedf5358c50c97a7736be01d5b93ed26c809d5b7d227f` · baseline `4c202a87e0424392f04b8d4e733fb67ba0dac97adf9ab44554989b99617d7716`
 
 ### O-1 · operation · What does the domain do when asked?
 `many` · seeds `DBWF`, `DBCC` · traces `6c` §5 (its workflows), `3a`

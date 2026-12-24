@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_FUN
 
 identity: `web_fun::DOMAIN_LEDGER_WEB_FUN` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `5d4d0dbb603bccd643a133312dcb3ba57a3084ca61d88c68573a3b5a14dd0ef0` · baseline `4a4a82a039ffd1f02349b9115d80d86e927d2c2c8cc73f31eb9033c40c27d056`
+predecessor: `5d4d0dbb603bccd643a133312dcb3ba57a3084ca61d88c68573a3b5a14dd0ef0` · baseline `535b6dfdee86a9afe68c41ed75c39e16fe0306300d6b39a0ee2e02c1ce64f366`
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4

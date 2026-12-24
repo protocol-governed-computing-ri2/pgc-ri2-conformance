@@ -1,7 +1,7 @@
 # CR_4_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 4
-predecessor: `bac0833743dd870fd69cd64259995329cad8b815ebc15558fcec27f09e75abdc` · baseline `da647fc24d252f4a564bdcecaa699d8f756ba372b951ee94f83c6a12484437af`
+predecessor: `8b87710283189e92564fc8da75fdf2508b58415ac7b7160efeed66d9ff95f379` · baseline `9dc408f632747d4dcb37e4b7e3d29f4b5ae8ca274cfba99dc21f8e94173f779d`
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4

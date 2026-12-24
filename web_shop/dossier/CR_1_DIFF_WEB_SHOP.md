@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_SHOP
 
 identity: `web_shop::DOMAIN_LEDGER_WEB_SHOP` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `6f2ebd1733f1b70b2298b25bf5f0038039f93df47860d40bedba2fde85dcb9bf` · baseline `143b6b39e75007d99ad43d682fa6b312efaadce4bef637c3f21d57073ecfd989`
+predecessor: `6f2ebd1733f1b70b2298b25bf5f0038039f93df47860d40bedba2fde85dcb9bf` · baseline `dabbedefb1d920746b8874ee02a5eb8f42771290dfe5cb5d3e75d41ab0ae293c`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)

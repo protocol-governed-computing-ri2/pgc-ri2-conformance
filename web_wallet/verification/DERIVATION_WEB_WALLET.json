@@ -1091,7 +1091,7 @@
  ],
  "inspector_reads": [
   {
-   "answer_sha256": "419cc620537a7b91c4134a9ff8d9d1c2400355246ca13cb443b283ac86aca5a4",
+   "answer_sha256": "f3a0ae6164591e8d949e198e2c7b0c8dc2f910a7864479d65489976fe62e1f7d",
    "inputs": {
     "identity": "platform::PPKV"
    },
@@ -1119,7 +1119,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "75f91f0aec01f27439a7c116509f97b6e312b0a329d0ea01aaa192a865e05ec9",
+   "answer_sha256": "3b23d05a5222815f642e5f1cb1ef296c4e540fd96e5851cff646c9d4e9b3f8d3",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1145,16 +1145,16 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "0b73d0ab2e49738c3fb2dd2d80a21f940d5e31a7580d60c6991ac22bc1e79e51",
+   "answer_sha256": "fec510b9cacd10c8d53d164cfbaa48fb4b82be210f1e8d875ef3097a95037039",
    "inputs": {
     "kind": "interaction_binding"
    },
    "read": "platform::PBRO_ARTIFACTS_BY_KIND"
   },
   {
-   "answer_sha256": "24806730bd46afd19cffd0a0f230c63766d69cdf51d0e8d1972fbb6268d28e25",
+   "answer_sha256": "e2daa0d6f55776ebacb70a5ce5883782544bbce4ebb231ac8726a01d86e8b016",
    "inputs": {
-    "identity": "platform::PBBD_LOCAL_UNSIGNED"
+    "identity": "platform::PEIB_LOCAL_UNSIGNED"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
@@ -1232,7 +1232,7 @@
  "ledger": {
   "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
   "identity": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
-  "sha256": "27f91f27bf7cf3f2f2099bf37832fd6c32972a30e295e24e81623a595300142b"
+  "sha256": "14e9ce1f317ca45cc4e2aeb36967ce95507a33ca4db46a93dc24bc9a074ab246"
  },
  "measures": {
   "declaration": {
@@ -1263,8 +1263,8 @@
   {
    "cases_held": 30,
    "counts": true,
-   "record": "28de3db8d6f4d7cc3b1e1fcdb5c3430397fc40a31291fedda360ef998e881c6d",
-   "snapshot": "0ebf5ad066712cafa13db1e98beba45a7a51efb3ad7a36196bc15756bbc24405",
+   "record": "0d62068e11384ae53dc7f332940ebb5f2a328dbb8dbb39d407455f6aadc35144",
+   "snapshot": "23432539f0aa4e6b71e962ea0110a3e5f2a0f089914b947dd9e16a2984db0f33",
    "why": ""
   }
  ],
