@@ -950,6 +950,78 @@
       }
     },
     {
+      "case": "SW-23",
+      "about": "Two changes of email address on different contacts race, and both commit: the first commits on top of the second without running again (design 3b §7.1)",
+      "steps": [
+        {
+          "ready": "created"
+        },
+        {
+          "caller": "liam.adams@omnibachi.org",
+          "operation": "contacts.register",
+          "request": {
+            "current_email": "liam.adams@omnibachi.org",
+            "first_name": "Liam",
+            "web_wallet": false
+          },
+          "expect": "contact_registered",
+          "as": "liam"
+        },
+        {
+          "caller": "isha.adams@omnibachi.org",
+          "operation": "contacts.register",
+          "request": {
+            "current_email": "isha.adams@omnibachi.org",
+            "first_name": "Isha",
+            "web_wallet": false
+          },
+          "expect": "contact_registered",
+          "as": "isha"
+        },
+        {
+          "race": [
+            {
+              "caller": "liam.adams@omnibachi.org",
+              "operation": "contacts.change_email",
+              "request": {
+                "contact": "@liam",
+                "current_email": "liam.one@omnibachi.org"
+              },
+              "expect": "contact_email_changed",
+              "attempts": 1
+            },
+            {
+              "caller": "isha.adams@omnibachi.org",
+              "operation": "contacts.change_email",
+              "request": {
+                "contact": "@isha",
+                "current_email": "isha.one@omnibachi.org"
+              },
+              "expect": "contact_email_changed"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "fields": {
+          "contact": {
+            "@liam": {
+              "current_email": "liam.one@omnibachi.org"
+            },
+            "@isha": {
+              "current_email": "isha.one@omnibachi.org"
+            }
+          }
+        },
+        "revision": {
+          "contact": {
+            "@liam": 2,
+            "@isha": 2
+          }
+        }
+      }
+    },
+    {
       "case": "SW-22",
       "about": "Replaying the same history from empty gives the same run and event identities (F10)",
       "deterministic": true,
