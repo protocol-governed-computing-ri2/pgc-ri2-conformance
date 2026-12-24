@@ -1,7 +1,11 @@
-Sign in with a test Gmail address. In Contacts, choose Register, use that address and set Web wallet to Yes. Wait for the registration notice to complete. Sign out to change roles.
-Enter contacts administrator as the sign-in name, even if your email has that role in the test cast. In Web contacts, choose List and leave Stage blank. Find the registered contact's numeric ID, then choose Accept kyc and enter the ID and review grounds.
-Sign back in with the original address. In Wallet, choose My wallets. The three wallets are ETH, BTC and USD. Allow a few seconds for delivery.
-Try My wallets with a different, unregistered address. Access is refused. Sign in as wallet operator and choose List to see all wallets.
-As shopkeeper, open Shop. Add an item, then add a unit using the item ID. On a fresh drive, the first item and unit each have ID 1.
-Return as the wallet holder. In Shop, join the shop, place an order for the unit and pay for the order. The first order on a fresh drive has ID 1.
-As warehouse, pick that order. Return as the buyer and choose My orders to see it ship.
+Sign in with bachipeachy@gmail.com: the server mails a link, and on this drive it waits in the outbox. Open it. That person owns every domain and holds every role but the warehouse, which the shop keeps apart from the shopkeeper. Each page shows every action they may take, and a result says which role it acted in.
+The drive starts on the seed: the people of the cast are registered, three have wallets, Maya changed her email, Daniel's KYC was rejected and Ravi was forgotten. The shop holds three items, five units and three orders, one shipped, one paid and one placed. Every change you make stays until testdrive.sh --fresh restores the seed, or --empty starts with nothing.
+In Web contacts, choose List and leave Stage blank to see everyone. Register a new contact with an address of your choosing and set Web wallet to Yes. Wait a few seconds for the registration notice to complete.
+Choose Accept kyc, enter the new contact's email address and the review grounds. It acts as contacts administrator. Every action on an existing contact takes the contact's current email address.
+In Wallet, choose My wallets. The three wallets are ETH, BTC and USD. List shows every wallet, as wallet operator. Allow a few seconds for a new person's wallets to open.
+In Shop, add an item, then add a unit using the item ID. The seed holds items 1 to 3 and units 1 to 5, so the next item is 4 and its first unit 6. Both act as shopkeeper.
+In Shop, join the shop, place an order for the new unit and pay for it. The seed holds orders 1 to 3, so yours is 4.
+Sign out, sign in with liam.adams@omnibachi.org, who holds the warehouse role, and in Shop pick that order: the shop ships it on its own. Sign in with bachipeachy@gmail.com again, and choose My orders to see it shipped.
+In Mail, list the inbox, open a letter and mark it read, as mailbox owner. Send a message to the mailbox's own address and list the inbox again to see it arrive. On the stand-in, data/drive/mail_sent.json shows every message sent, with each registration notice and wallet announcement.
+Sign in with another cast address, such as centristuprising@gmail.com, who holds no role. A service with nothing for them names the roles it serves.
+As the owner, open People and roles. Add a cast address, revoke one of their roles or assign one, and see their next request follow it. Assigning Isha the warehouse role is refused, since the shop keeps it apart from the shopkeeper.

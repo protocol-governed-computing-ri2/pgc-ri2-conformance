@@ -1,23 +1,637 @@
 {
  "federation": "web",
- "about": "Bachi Peachy registers with web_contacts. web_contacts asks web_mail_client for the notice under its own reference for Bachi. web_mail_client asks web_contacts for the address at send time, as the federation's manifest permits, sends the notice from the owner's mailbox, and replies that it sent it. The reply completes the registration, and a member domain then verifies Bachi by the address.",
+ "about": "Bhash Ganti, who owns every member, first gives each cast person the roles the cast lists. All ten people of the cast then register with web_contacts, and web_mail_client sends each one the notice that completes their registration. Bhash, acting as the contacts administrator, accepts KYC for each person who asked for a wallet, naming each by their email address. web_wallet enrolls each one under web_contacts' reference alone, and opens one ETH, one BTC and one USD wallet for them, and the wallet notice makes each of them a wallet holder. Maya changes her email. Bhash rejects Daniel's KYC and forgets Ravi, and web_wallet, which never enrolled Ravi, has nothing to forget. Bhash and Isha, as shopkeepers, add three items and five units. Bachi Peachy joins the shop, orders a teapot and pays, and orders a mug she leaves unpaid. Bachi joins, orders a kettle and pays. Liam, as the warehouse, picks the teapot's order, and the shop ships it. Last, a member domain verifies Bachi Peachy by the address. The stores this run leaves are the seed every new test drive starts on.",
  "steps": [
+  {
+   "assign": "contacts administrator",
+   "domain": "web_contacts",
+   "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "mailbox owner",
+   "domain": "web_mail_client",
+   "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "mailbox owner",
+   "domain": "web_mail_client",
+   "principal": "fakepeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "wallet operator",
+   "domain": "web_wallet",
+   "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "wallet operator",
+   "domain": "web_wallet",
+   "principal": "gomer.adams@omnibachi.org",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "shopkeeper",
+   "domain": "web_shop",
+   "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "shopkeeper",
+   "domain": "web_shop",
+   "principal": "isha.adams@omnibachi.org",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "warehouse",
+   "domain": "web_shop",
+   "principal": "liam.adams@omnibachi.org",
+   "by": "bachipeachy@gmail.com"
+  },
   {
    "caller": "fakepeachy@gmail.com",
    "domain": "web_contacts",
    "operation": "contacts.register",
-   "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": false},
+   "request": {
+    "current_email": "fakepeachy@gmail.com",
+    "first_name": "Bachi",
+    "last_name": "Peachy",
+    "web_wallet": true
+   },
    "expect": "contact_registered",
+   "as": "peachy",
    "then": [
-    {"operation": "web_mail_client.send_notice", "outcome": "notice_sent"},
-    {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
    ]
+  },
+  {
+   "caller": "bachipeachy@gmail.com",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "bachipeachy@gmail.com",
+    "first_name": "Bhash",
+    "last_name": "Ganti",
+    "web_wallet": true
+   },
+   "expect": "contact_registered",
+   "as": "bhash",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "centristuprising@gmail.com",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "centristuprising@gmail.com",
+    "first_name": "Bachi",
+    "web_wallet": true
+   },
+   "expect": "contact_registered",
+   "as": "bachi",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "gomer.adams@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "gomer.adams@omnibachi.org",
+    "first_name": "Gomer",
+    "last_name": "Adams",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "gomer",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "isha.adams@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "isha.adams@omnibachi.org",
+    "first_name": "Isha",
+    "last_name": "Adams",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "isha",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "liam.adams@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "liam.adams@omnibachi.org",
+    "first_name": "Liam",
+    "last_name": "Adams",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "liam",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "maya.chen@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "maya.chen@omnibachi.org",
+    "first_name": "Maya",
+    "last_name": "Chen",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "maya",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "ravi.kumar@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "ravi.kumar@omnibachi.org",
+    "first_name": "Ravi",
+    "last_name": "Kumar",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "ravi",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "sofia.garcia@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "sofia.garcia@omnibachi.org",
+    "first_name": "Sofia",
+    "last_name": "Garcia",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "sofia",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "daniel.okafor@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.register",
+   "request": {
+    "current_email": "daniel.okafor@omnibachi.org",
+    "first_name": "Daniel",
+    "last_name": "Okafor",
+    "web_wallet": false
+   },
+   "expect": "contact_registered",
+   "as": "daniel",
+   "then": [
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_registration",
+     "outcome": "registration_completed"
+    }
+   ]
+  },
+  {
+   "caller": "bachipeachy@gmail.com",
+   "domain": "web_contacts",
+   "operation": "contacts.accept_kyc",
+   "request": {
+    "contact": "fakepeachy@gmail.com",
+    "kyc_grounds": "passport checked"
+   },
+   "expect": "kyc_accepted",
+   "then": [
+    {
+     "operation": "web_wallet.enroll_user",
+     "outcome": "user_enrolled"
+    },
+    {
+     "operation": "web_wallet.open_eth_wallet",
+     "outcome": "eth_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_btc_wallet",
+     "outcome": "btc_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_usd_wallet",
+     "outcome": "usd_wallet_opened"
+    },
+    {
+     "operation": "web_contacts.request_wallet_notice",
+     "outcome": "wallet_notice_requested"
+    },
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_wallet_notice",
+     "outcome": "wallet_notice_sent"
+    }
+   ],
+   "role": "contacts administrator"
+  },
+  {
+   "caller": "bachipeachy@gmail.com",
+   "domain": "web_contacts",
+   "operation": "contacts.accept_kyc",
+   "request": {
+    "contact": "bachipeachy@gmail.com",
+    "kyc_grounds": "passport checked"
+   },
+   "expect": "kyc_accepted",
+   "then": [
+    {
+     "operation": "web_wallet.enroll_user",
+     "outcome": "user_enrolled"
+    },
+    {
+     "operation": "web_wallet.open_eth_wallet",
+     "outcome": "eth_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_btc_wallet",
+     "outcome": "btc_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_usd_wallet",
+     "outcome": "usd_wallet_opened"
+    },
+    {
+     "operation": "web_contacts.request_wallet_notice",
+     "outcome": "wallet_notice_requested"
+    },
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_wallet_notice",
+     "outcome": "wallet_notice_sent"
+    }
+   ],
+   "role": "contacts administrator"
+  },
+  {
+   "caller": "bachipeachy@gmail.com",
+   "domain": "web_contacts",
+   "operation": "contacts.accept_kyc",
+   "request": {
+    "contact": "centristuprising@gmail.com",
+    "kyc_grounds": "passport checked"
+   },
+   "expect": "kyc_accepted",
+   "then": [
+    {
+     "operation": "web_wallet.enroll_user",
+     "outcome": "user_enrolled"
+    },
+    {
+     "operation": "web_wallet.open_eth_wallet",
+     "outcome": "eth_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_btc_wallet",
+     "outcome": "btc_wallet_opened"
+    },
+    {
+     "operation": "web_wallet.open_usd_wallet",
+     "outcome": "usd_wallet_opened"
+    },
+    {
+     "operation": "web_contacts.request_wallet_notice",
+     "outcome": "wallet_notice_requested"
+    },
+    {
+     "operation": "web_mail_client.send_notice",
+     "outcome": "notice_sent"
+    },
+    {
+     "operation": "web_contacts.complete_wallet_notice",
+     "outcome": "wallet_notice_sent"
+    }
+   ],
+   "role": "contacts administrator"
+  },
+  {
+   "caller": "maya.chen@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.change_email",
+   "request": {
+    "contact": "maya.chen@omnibachi.org",
+    "current_email": "maya.lin@omnibachi.org"
+   },
+   "expect": "contact_email_changed",
+   "then": []
+  },
+  {
+   "caller": "bachipeachy@gmail.com",
+   "role": "contacts administrator",
+   "domain": "web_contacts",
+   "operation": "contacts.reject_kyc",
+   "request": {
+    "contact": "daniel.okafor@omnibachi.org",
+    "kyc_grounds": "document expired"
+   },
+   "expect": "kyc_rejected",
+   "then": []
+  },
+  {
+   "caller": "bachipeachy@gmail.com",
+   "role": "contacts administrator",
+   "domain": "web_contacts",
+   "operation": "contacts.forget",
+   "request": {
+    "contact": "ravi.kumar@omnibachi.org"
+   },
+   "expect": "contact_forgotten",
+   "then": [
+    {
+     "operation": "web_wallet.forget_user",
+     "outcome": "refused_not_enrolled"
+    }
+   ]
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.add_item",
+   "request": {
+    "title": "Teapot",
+    "price": "2400"
+   },
+   "expect": "item_added",
+   "then": [],
+   "caller": "bachipeachy@gmail.com",
+   "role": "shopkeeper",
+   "as": "teapot"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.add_item",
+   "request": {
+    "title": "Kettle",
+    "price": "1800"
+   },
+   "expect": "item_added",
+   "then": [],
+   "caller": "isha.adams@omnibachi.org",
+   "role": "shopkeeper",
+   "as": "kettle"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.add_item",
+   "request": {
+    "title": "Mug",
+    "price": "600"
+   },
+   "expect": "item_added",
+   "then": [],
+   "caller": "isha.adams@omnibachi.org",
+   "role": "shopkeeper",
+   "as": "mug"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.add_unit",
+   "request": {
+    "item": "@teapot",
+    "barcode": "T-001"
+   },
+   "expect": "unit_added",
+   "then": [],
+   "caller": "isha.adams@omnibachi.org",
+   "role": "shopkeeper",
+   "as": "t1"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.add_unit",
+   "request": {
+    "item": "@teapot",
+    "barcode": "T-002"
+   },
+   "expect": "unit_added",
+   "then": [],
+   "caller": "isha.adams@omnibachi.org",
+   "role": "shopkeeper",
+   "as": "t2"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.add_unit",
+   "request": {
+    "item": "@kettle",
+    "barcode": "K-001"
+   },
+   "expect": "unit_added",
+   "then": [],
+   "caller": "isha.adams@omnibachi.org",
+   "role": "shopkeeper",
+   "as": "k1"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.add_unit",
+   "request": {
+    "item": "@mug",
+    "barcode": "M-001"
+   },
+   "expect": "unit_added",
+   "then": [],
+   "caller": "isha.adams@omnibachi.org",
+   "role": "shopkeeper",
+   "as": "m1"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.add_unit",
+   "request": {
+    "item": "@mug",
+    "barcode": "M-002"
+   },
+   "expect": "unit_added",
+   "then": [],
+   "caller": "isha.adams@omnibachi.org",
+   "role": "shopkeeper",
+   "as": "m2"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.join_shop",
+   "request": {},
+   "expect": "shop_joined",
+   "then": [],
+   "signed_in": "fakepeachy@gmail.com"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.place_order",
+   "request": {
+    "unit": "@t1"
+   },
+   "expect": "order_placed",
+   "then": [],
+   "signed_in": "fakepeachy@gmail.com",
+   "as": "order1"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.pay_order",
+   "request": {
+    "order": "@order1"
+   },
+   "expect": "order_paid",
+   "then": [],
+   "signed_in": "fakepeachy@gmail.com"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.place_order",
+   "request": {
+    "unit": "@m1"
+   },
+   "expect": "order_placed",
+   "then": [],
+   "signed_in": "fakepeachy@gmail.com",
+   "as": "order2"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.join_shop",
+   "request": {},
+   "expect": "shop_joined",
+   "then": [],
+   "signed_in": "centristuprising@gmail.com"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.place_order",
+   "request": {
+    "unit": "@k1"
+   },
+   "expect": "order_placed",
+   "then": [],
+   "signed_in": "centristuprising@gmail.com",
+   "as": "order3"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.pick_order",
+   "request": {
+    "order": "@order1"
+   },
+   "expect": "order_picked",
+   "then": [],
+   "caller": "liam.adams@omnibachi.org",
+   "role": "warehouse"
+  },
+  {
+   "domain": "web_shop",
+   "operation": "shop.pay_order",
+   "request": {
+    "order": "@order3"
+   },
+   "expect": "order_paid",
+   "then": [],
+   "signed_in": "centristuprising@gmail.com"
   },
   {
    "caller": "member domain",
    "domain": "web_contacts",
    "operation": "contacts.verify",
-   "request": {"current_email": "fakepeachy@gmail.com"},
+   "request": {
+    "current_email": "fakepeachy@gmail.com"
+   },
    "expect": "person_verified",
    "then": []
   }

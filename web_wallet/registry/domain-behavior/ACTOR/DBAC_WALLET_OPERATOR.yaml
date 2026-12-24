@@ -11,7 +11,8 @@ declaration:
   actor: wallet_operator
   identified_by: declared_name
   declared_as: wallet operator
+  kind: role
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-4, digest: 2bf72acc6728bf42747c8c65a2a5d6bde71629579ed20859cf5f7ba015b7b20d}
+      - {question: B-4, digest: 93a62434f8a096015d587f4486b7562b3056cd99e8fc56afe5aff476d7ef9ed6}

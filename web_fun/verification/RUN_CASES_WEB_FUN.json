@@ -156,12 +156,13 @@
  ],
  "run_cases": [
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "402356ff5152fbe9279d58ce668c2571d091c18b9f59ea1a1767cd150bbf8fbb",
     "item": 1,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 1,
    "expect": {
     "announces": [
@@ -194,6 +195,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "7",
@@ -204,12 +211,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "0f63362fb0e1f74d52286da8d36c42f0402074296f0dbc63bdce96d1bb41dec7",
     "item": 2,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 2,
    "expect": {
     "announces": [],
@@ -222,6 +230,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "0",
@@ -232,12 +246,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "688859590973278d0b5466171859d00c79c22e4be39910fff68f84ef21283134",
     "item": 3,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 3,
    "expect": {
     "announces": [],
@@ -250,6 +265,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "27",
@@ -260,12 +281,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "964c0bbdda9b7e9b524c99bb5da5adb818bac9ca508e80b19e63abc222c30658",
     "item": 4,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 4,
    "expect": {
     "announces": [
@@ -282,6 +304,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "1",
@@ -292,12 +320,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "64e5c3260f89f974bf9dc61768ea37f315c7b0c1f67aec5907b68785f48d5b6d",
     "item": 5,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 5,
    "expect": {
     "announces": [],
@@ -310,6 +339,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "-3",
@@ -320,12 +355,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "31eb813e43f43567c3458c4d465bd8ec5996e971f670e147cd2cd7b935f98e51",
     "item": 6,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 6,
    "expect": {
     "announces": [],
@@ -338,6 +374,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "7.5",
@@ -348,12 +390,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "75fc269a0e353ab568f7d2bbf64beeafc6d02456ce8704ad12e19d1c5d3bf907",
     "item": 7,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 7,
    "expect": {
     "announces": [],
@@ -366,6 +409,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "abc",
@@ -376,12 +425,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "31e434a5bcc13ef884bb797b3a3988b099a5c69cc56011824299281dd0a67cfe",
     "item": 8,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 8,
    "expect": {
     "announces": [],
@@ -394,6 +444,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "",
@@ -404,12 +460,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "5066ac0f599b2892cf825e07abf70961fc256541d9608f6c59ae329c8b02fd0d",
     "item": 9,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 9,
    "expect": {
     "announces": [],
@@ -422,6 +479,12 @@
     }
    },
    "given": "the first step returns to the start",
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": null,
@@ -432,12 +495,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "dac4d66e0f42ce1220a25c9ed3c4e5d2619b42c8c0037a021a8779c04c8853f9",
     "item": 10,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 10,
    "expect": {
     "announces": [],
@@ -450,6 +514,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "7",
@@ -460,12 +530,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "3b9802a0a323f38f619d0f545c5e0cd9b76fd1a265f2f8d61665b9a69efc4334",
     "item": 11,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 11,
    "expect": {
     "announces": [],
@@ -478,6 +549,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "7",
@@ -488,12 +565,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "9f25d7a974a7e791c4ccb2b1650cbdb99c236c0ccce7fa4013bfd2996d61766f",
     "item": 12,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 12,
    "expect": {
     "announces": [],
@@ -506,6 +584,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "7",
@@ -516,12 +600,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "692db58f9a6ce181f656af3a14160c2e072ed66640651b71479b60977cf97357",
     "item": 13,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 13,
    "expect": {
     "announces": [],
@@ -534,6 +619,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "7",
@@ -544,12 +635,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "b8b497c6faa41ac661398682b5e284107961893e066e6cfe8bb5610f729c29e3",
     "item": 14,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 14,
    "expect": {
     "announces": [
@@ -582,6 +674,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": " 7 ",
@@ -592,12 +690,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "8b6ac81801a0c74160714594a976b0516b875d5f701526233dfc63e4b4f3aa7a",
     "item": 15,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 15,
    "expect": {
     "announces": [],
@@ -610,6 +709,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "007",
@@ -620,12 +725,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "7cdf5f04146e952390cd9cbadb2d4a83e469007f6c57184f20ea043dbcb08e90",
     "item": 16,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 16,
    "expect": {
     "announces": [],
@@ -638,6 +744,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "+7",
@@ -648,12 +760,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "4760c65fb1405a9c104b22007f2da1e6d4ba7f0d597bf74dab7e6c7607e67d32",
     "item": 17,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 17,
    "expect": {
     "announces": [],
@@ -666,6 +779,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "7,000",
@@ -676,12 +795,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "2a05d1f7144cd6433a3b8d9424071fc7428b68c261915574b9992eab1a4bdb63",
     "item": 18,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 18,
    "expect": {
     "announces": [],
@@ -694,6 +814,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "1e3",
@@ -704,12 +830,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "0219b77a4c11cb1381273f6b4134d27b16e4953a8932aecb933c540f37549c9f",
     "item": 19,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 19,
    "expect": {
     "announces": [],
@@ -722,6 +849,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "9007199254740991",
@@ -732,12 +865,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "e0ce9ae27afa5cabe8dde18b6a7902334c75323812904e08d1d36d3354b89192",
     "item": 20,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 20,
    "expect": {
     "announces": [],
@@ -750,6 +884,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "100000000000000000000",
@@ -784,7 +924,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#command",
+   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -812,7 +952,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#command",
+   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -840,7 +980,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#command",
+   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -868,16 +1008,17 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#command",
+   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "12cd208be01b2e0f3d760f154333ea7f3c6fe0bb305863ecd78d915e18767fb3",
     "item": 25,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 25,
    "expect": {
     "announces": [
@@ -895,6 +1036,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "2",
@@ -905,12 +1052,13 @@
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "9e081858beac77deb52f3b01698373c859589a0a8959f548fe00f62709d06bd4",
     "item": 26,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 26,
    "expect": {
     "announces": [
@@ -925,6 +1073,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "27",
@@ -959,16 +1113,17 @@
     "step_budget": "0"
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#command",
+   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
+   "acting_as": "collatz user",
    "answer": {
     "digest": "b97bd890b124bd60fdfa83309d66229066555f4e8e8f7df71a1815a66d4636c2",
     "item": 28,
     "question": "O-5"
    },
-   "caller": "collatz user",
+   "caller": "liam.adams@omnibachi.org",
    "case": 28,
    "expect": {
     "announces": [],
@@ -981,6 +1136,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "liam.adams@omnibachi.org",
+     "role": "collatz user"
+    }
+   ],
    "public_name": "collatz.sequence",
    "request": {
     "start": "0",

@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [web_mail_client]
         authorization:
-          when: "actor.name == 'web_mail_client'"
+          when: "actor.role == 'web_mail_client'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "only the notice's reply completes a registration (workflow.complete_registration)"
@@ -24,5 +24,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: c25865fb1145b520dc0cf5dc8c236c1c39d662776e33558080ab0406d5d937a4}
+      - {question: B-5, digest: c5b69926812baf59a1544f5f9116157697b7bcc477ecf7b53ff15f627df847f8}
       - {question: O-6, digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8}

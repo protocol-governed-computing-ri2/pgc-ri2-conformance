@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: reject_kyc
     inputs:
-      contact: {holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
+      contact: {by: current_email, holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
       kyc_grounds: {holds: text, required: true}
     key: contact
     affects:
@@ -37,5 +37,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 11aecb4586e6427aa0a7dca74d314a5cd5625ed0473aaf719611ae36f0baa2f4}
+      - {question: O-1, digest: 7f6f77cd96988aabcb6d77f6ff563cfc57396d1f073b9393f04e952d88c26fcc}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

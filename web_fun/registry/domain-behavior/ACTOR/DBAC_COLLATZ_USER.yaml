@@ -3,7 +3,7 @@ envelope:
   identity: web_fun::DBAC_COLLATZ_USER
   kind: actor
   governance:
-    authority: platform::PPAU_DOMAINS
+    authority: web_fun::DPAU_WEB_FUN
     governed_by: [web_fun::DPNP_WEB_FUN]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_fun_domain_owner]
@@ -11,7 +11,8 @@ declaration:
   actor: collatz_user
   identified_by: declared_name
   declared_as: collatz user
+  kind: role
   provenance:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:
-      - {question: B-4, digest: 160f241e60e29b65966532faf792c68fc797dc6343cd329695cfa236b649a008}
+      - {question: B-4, digest: 86004e12b2622ec462df7c4aea5eebaf2e971f9c8d7a24cfc2c1be912006e9c4}

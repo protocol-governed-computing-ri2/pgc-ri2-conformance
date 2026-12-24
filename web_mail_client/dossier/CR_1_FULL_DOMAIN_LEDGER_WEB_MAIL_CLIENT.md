@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `f543f8d0fbcd9cc297590f74e0f1a89ad5d86ec5eb0828b5182f24c136d98ba9` · `85c1de3811d1bfbc0d5c695912069c076d20f66e06fc665a877d1987214d9976`
+merges: `1af0bd6261790479ad4aedf5358c50c97a7736be01d5b93ed26c809d5b7d227f` · `3afa44c355bda5c4f27a8b9d2fb0e831b8b032fc1b764e4e35d220675c99b40e`
 
 ## P. Problem
 
@@ -128,7 +128,7 @@ owner: the web_mail_client owner
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
-answers: `authority`, with its `basis`; or `concern`, with the authority it is a concern `of`
+answers: `authority`, with its `basis` and optionally its `owner`, the principal who owns the domain, holds the role `domain owner` without a holding record and assigns every other role; or `concern`, with the authority it is a concern `of`
 ```yaml
 authority:
   basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
@@ -143,7 +143,7 @@ fields: `domain`, `surface`
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
 `many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
+fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: mailbox owner
   identified_by: the name a person declares in the page's name field, taken on trust. The service runs on this machine only
@@ -153,7 +153,7 @@ fields: `actor`, `identified_by`; `signs_in_through`, for a person another membe
 
 ### B-5 · authorization · Which actors may call each operation, and when?
 `many` · seeds `DBAC`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`, `actors`, `when` in CEL; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the actors declare a kind, `actor.role`, the actor the caller acts as; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: list inbox
   actors:
@@ -462,7 +462,7 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
 
 ### O-5 · case · Given a state, which outcome does a request give, and why?
 `many` · seeds the run cases and planted defects · traces `industry`
-fields: `when`, `caller`, `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
+fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
 ```yaml
 - when: list inbox
   caller: mailbox owner

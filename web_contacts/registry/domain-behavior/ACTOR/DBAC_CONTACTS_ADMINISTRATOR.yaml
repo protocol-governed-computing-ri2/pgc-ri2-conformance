@@ -11,7 +11,8 @@ declaration:
   actor: contacts_administrator
   identified_by: declared_name
   declared_as: contacts administrator
+  kind: role
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: 81cae1c53dca8daca2d5c319ee64a06d1193d003a4a7754d150599f468cdc177}
+      - {question: B-4, digest: 7bcafdd3fc09ea4df62e922e82e01800da640638e4fcdaf59c342d3dfbac321e}

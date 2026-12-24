@@ -2343,4 +2343,148 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
+- question: B-2
+  cr: 2
+  answer_digest: 254f68f87b157c8e8697fe7be9e60f98e177dd9e5043d05cd203f3860317a4d0
+  designer_said: profile.authority: confirmed in the package, from the CR CR_2:scope.owner_principal
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 2
+  answer_digest: ea5f4e02ce202d709eb8d670494c5afc0b84b86bc0622415fa9b2baf552f80bf
+  designer_said: actor.shopkeeper: confirmed in the package, from the CR CR_2:actor.shopkeeper, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 2
+  answer_digest: 5a8cb94581512401c9cc7aaafd972a6e879b59aa0b33a2434c8684c36f4de229
+  designer_said: actor.shopper: confirmed in the package, from the CR CR_2:actor.shopper, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 2
+  answer_digest: 38f9be6d5e7a7b35bd7aabe802953e3cbb097a8f8ee9f7fdfee655c60cdec61c
+  designer_said: actor.warehouse: confirmed in the package, from the CR CR_2:actor.warehouse, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 2
+  answer_digest: 1c152fe4354383fc88a01e431b6175aacb325287a3f0cc3bb8f4ae4585a9d30e
+  designer_said: actor.shopkeeper (decision), actor.shopper (decision), actor.warehouse (decision): confirmed in the package, from the CR CR_2:actor.shopkeeper, CR_2:scope.change; CR_2:actor.shopper, CR_2:scope.change; CR_2:actor.warehouse, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 3a10360523fdfdeb2c3cf0f931d555dfaf8aa0fdde1f91920e5cf023fae97fb4
+  designer_said: workflow.add_item: confirmed in the package, from the CR CR_2:workflow.add_item, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 921631faa3f0cb092435afbf16d7fce8017a2875ae0a42de2bf55fbc9f9f6f59
+  designer_said: workflow.add_unit: confirmed in the package, from the CR CR_2:workflow.add_unit, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 0e76abbd1d6cbbf3eb21706d4628cb731dc1e6c62a5920ffff8eeb9369a32455
+  designer_said: workflow.place_order: confirmed in the package, from the CR CR_2:workflow.place_order, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: f23195484ff91f688c08e4ad958bd8275d5e40735bafa0572270c34667a62b15
+  designer_said: workflow.pay_order: confirmed in the package, from the CR CR_2:workflow.pay_order, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 12357f49fb38d93ace0ba5600717b05f698c4a42bcdd81ff68f8809f7943cf9f
+  designer_said: workflow.pick_order: confirmed in the package, from the CR CR_2:workflow.pick_order, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: bc2054d2b61bd0d2c1439ff3b5649caf95462c4a298d855f477d202f60332f3a
+  designer_said: workflow.ship_order: confirmed in the package, from the CR CR_2:workflow.ship_order, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 2765b3c87f9bb75483f78b36be6a73d13be2cae90ebc26eab2923e32dd630345
+  designer_said: workflow.cancel_order: confirmed in the package, from the CR CR_2:workflow.cancel_order, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 788f1743782f96aeda35603b7446c985176ea0fc7f32f1581df7dd69d4e25c2a
+  designer_said: workflow.view_unit: confirmed in the package, from the CR CR_2:workflow.view_unit, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 5660fffb949618c247414a1a8223b30b18ff9f26b19059fe3f31e60199a75948
+  designer_said: workflow.join_shop: confirmed in the package, from the CR CR_2:workflow.join_shop, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 198a826024c0ae1e012a045e81f0c8fd0b8d4cc8ca15d729ce7216acaabb7116
+  designer_said: workflow.expire_order: confirmed in the package, from the CR CR_2:workflow.expire_order, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 2de50b7715cf85839da868df726cf8f4f716450e0d041165398c56ce3646cfea
+  designer_said: workflow.list_orders: confirmed in the package, from the CR CR_2:workflow.list_orders, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: 97d43baffd5f9289b94d64c1a4bae6abd29ec90db93888465720001355b8f030
+  designer_said: workflow.list_my_orders: confirmed in the package, from the CR CR_2:workflow.list_my_orders, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 2
+  answer_digest: eb739f4a0d9d04bb0c177c29fe7459c95a02202d2bc1ddd349ace37cfcc2c547
+  designer_said: workflow.add_item (decision), workflow.add_unit (decision), workflow.place_order (decision), workflow.pay_order (decision), workflow.pick_order (decision), workflow.ship_order (decision), workflow.cancel_order (decision), workflow.view_unit (decision), workflow.join_shop (decision), workflow.expire_order (decision), workflow.list_orders (decision), workflow.list_my_orders (decision): confirmed in the package, from the CR CR_2:workflow.add_item, CR_2:scope.change; CR_2:workflow.add_unit, CR_2:scope.change; CR_2:workflow.cancel_order, CR_2:scope.change; CR_2:workflow.expire_order, CR_2:scope.change; CR_2:workflow.join_shop, CR_2:scope.change; CR_2:workflow.list_my_orders, CR_2:scope.change; CR_2:workflow.list_orders, CR_2:scope.change; CR_2:workflow.pay_order, CR_2:scope.change; CR_2:workflow.pick_order, CR_2:scope.change; CR_2:workflow.place_order, CR_2:scope.change; CR_2:workflow.ship_order, CR_2:scope.change; CR_2:workflow.view_unit, CR_2:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
 ```

@@ -12,7 +12,8 @@ declaration:
   identified_by: declared_name
   declared_as: person
   signs_in_through: web_contacts::DBSC_PSEUDONYM
+  kind: person
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-4, digest: 3cf406f49fefdedeb5428e1d4cda788f66cd1ad85142eb329fef5b20df69397f}
+      - {question: B-4, digest: 35956bdeca1751cda9fcfba816ec5dca32db75ec60e606a225edb4feb5c186b4}

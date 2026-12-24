@@ -1,21 +1,21 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BINDING
-name: web_shop.1@local_unsigned.0
-baseline: 7c7eb5fa341953fd5ddb734c2b110da3509b03a40e4e121dc2e41edd5efeeb2f
+name: web_shop.2@local_unsigned.0
+baseline: e232fd6c015a5a6147c7bc217b70e545fdab64c5caaa429dcf8b9271f6e19c87
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_shop::DESB_ADD_ITEM, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ADD_ITEM.yaml, sha256: 6d6473a5ce8d62807dbca0724e0cea94343bb7a912da4ad9c2ab2f4a6edb73bd}
-  - {identity: web_shop::DESB_ADD_UNIT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ADD_UNIT.yaml, sha256: 2df9c9e92c749f4134c87fcd2f000e2a71de93a4d830835787d5a225b5b6cea3}
-  - {identity: web_shop::DESB_CANCEL_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CANCEL_ORDER.yaml, sha256: 4c47d1b9e806e638d3ef86e35a2210b63e7bb0bd1275d38b231b8da47feaa011}
-  - {identity: web_shop::DESB_EXPIRE_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_EXPIRE_ORDER.yaml, sha256: 3e884315ef5145093583050ff748c0911dd9f804da9175a3a27ae1dee814f179}
-  - {identity: web_shop::DESB_JOIN_SHOP, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_JOIN_SHOP.yaml, sha256: dd3b3df43f5e140f9bb3e6df84d877a2431168adb7ca748e1de3997f208b1cb2}
-  - {identity: web_shop::DESB_LIST_MY_ORDERS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_MY_ORDERS.yaml, sha256: 983695763af10fc57bc17fe5a569fe26ac68dea772e08c938b0414007ae17ccb}
-  - {identity: web_shop::DESB_LIST_ORDERS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_ORDERS.yaml, sha256: e6117d8218502d617960f7b213310a0f7aba7d73104e830566544a483a34a21d}
-  - {identity: web_shop::DESB_PAY_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PAY_ORDER.yaml, sha256: c412564c6f926e36193d87bd1a31501e6118906e3c4e434b72abf8d91a67edf8}
-  - {identity: web_shop::DESB_PICK_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PICK_ORDER.yaml, sha256: 3486a130c4b706c6fea215cc5bbe9bd2a6effbfd62327ce2698ca50796885d1b}
-  - {identity: web_shop::DESB_PLACE_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PLACE_ORDER.yaml, sha256: 7c57f44559ef65b20136d4d7f28f95148e372d88cc5e7b32ffac904defef5f7b}
-  - {identity: web_shop::DESB_SHIP_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_SHIP_ORDER.yaml, sha256: a0abdd451f026f64675afdabeec851e20a8549011e392093ea743d18d09456eb}
-  - {identity: web_shop::DESB_VIEW_UNIT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VIEW_UNIT.yaml, sha256: 31b1857e5a618bac6c1ce038aa38ac10b486c4f4b595d3b07a44e26a0dcd2478}
+  - {identity: web_shop::DESB_ADD_ITEM, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ADD_ITEM.yaml, sha256: ef91c55762f6125eca3c8d737f48683b407e0a6faf053a9beadb4304be6a248c}
+  - {identity: web_shop::DESB_ADD_UNIT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ADD_UNIT.yaml, sha256: db181d048e83468466824bda15406883b994a05b177cc47d74975ffbe6592453}
+  - {identity: web_shop::DESB_CANCEL_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CANCEL_ORDER.yaml, sha256: 32d133866c383496a135487315fd2ef4c01bdc5470435d4d8d82a311ecdceea3}
+  - {identity: web_shop::DESB_EXPIRE_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_EXPIRE_ORDER.yaml, sha256: 414a09e447771c3b35cc3bff0c4566f2f49bd5fc4a4f08eb458375e6a8992e95}
+  - {identity: web_shop::DESB_JOIN_SHOP, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_JOIN_SHOP.yaml, sha256: 3ba2dee82713ecf6315ece64444c9c27720149a8fd9dd24c6f71a0c2b7140b9b}
+  - {identity: web_shop::DESB_LIST_MY_ORDERS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_MY_ORDERS.yaml, sha256: 24975732e347c5b0635abe474756e64d861de42b1a9bc0c5908918b4711256c8}
+  - {identity: web_shop::DESB_LIST_ORDERS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_ORDERS.yaml, sha256: 516fd55d4e01d3a132ed7a336a3beaf50f89d0ea00a961d14b63168a1f405374}
+  - {identity: web_shop::DESB_PAY_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PAY_ORDER.yaml, sha256: 2deb0548645cd3f136e9b15867029292fa4c568df023847523d90154a64b1cc5}
+  - {identity: web_shop::DESB_PICK_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PICK_ORDER.yaml, sha256: 6711706fa953fe1389bdae69fe6298c657ce875172a24240d3a9d070f3588ef5}
+  - {identity: web_shop::DESB_PLACE_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_PLACE_ORDER.yaml, sha256: c9364348b115e772833d8949f8a021b685305d90968e8617c28b4d6017322daa}
+  - {identity: web_shop::DESB_SHIP_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_SHIP_ORDER.yaml, sha256: 2eb5d91c4739d2e45fe1ea3649f4235e52aff9ed57e2085a57e97929bbb76027}
+  - {identity: web_shop::DESB_VIEW_UNIT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VIEW_UNIT.yaml, sha256: e76ed919bfd7292575c8771552927d7d00e8806bde3d0b59dd1526600f5083ef}

@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [web_contacts]
         authorization:
-          when: "actor.name == 'web_contacts'"
+          when: "actor.role == 'web_contacts'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "only web_contacts forgets a person, when it forgets the contact (purpose.three_kinds)"
@@ -24,5 +24,5 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: 42b47c9b98cb274ce6d9c322c6afca3bea140f8b0069501946d27e32389bf069}
+      - {question: B-5, digest: 7c4946e0fc0b58bc6e49031fec6a73dfef818f4bc2fa0e5ad78c8119314a269d}
       - {question: O-6, digest: 4a0f2d766b64c7fefdfc7d74fa932c1a1ccac1908ff6679cbd0d7494cae48651}

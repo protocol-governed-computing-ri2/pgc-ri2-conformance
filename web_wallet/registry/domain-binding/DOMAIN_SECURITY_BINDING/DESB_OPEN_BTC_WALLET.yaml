@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [wallet_operator]
         authorization:
-          when: "actor.name == 'wallet operator'"
+          when: "actor.role == 'wallet operator'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "enrollment opens a user's bitcoin wallet (purpose.three_kinds); the wallet operator may open one again"
@@ -24,5 +24,5 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: 973edbbd94d8abb1c8fd4a629b92353865883a0797287f221b4fb524c954ee58}
+      - {question: B-5, digest: 9a5198704cfac68d9ff7c1b5d80e5ec7f1ded85a9126d2eb2e99534a75887021}
       - {question: O-6, digest: 5edfb8a6172f84aa680f0dfca49bf513d0723cb0faec33a074e71f702c9e663c}

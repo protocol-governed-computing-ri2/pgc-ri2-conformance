@@ -26,7 +26,7 @@ declaration:
       - {question: P-1, digest: 784755e69bf0333d7917c638fce57d7130f35482162727304e9b5c2a4c711c64}
       - {question: P-2, digest: 688aeba56bcf7db7f65538882a70441a631ec1331a024c75171744f8fe7e81f1}
       - {question: B-1, digest: 18f4239b09843954106d4e2aeb7a0390d3850e26f9bb49e48bfcdd865009e41b}
-      - {question: B-2, digest: bb62682aa3f7d16e2f5e7b2b1f5f4f39d085fc996efd9c2b175ad53323057225}
+      - {question: B-2, digest: 98eec7b13e1099c73b0846ad6d96601ae7eb58bf967323e5cb4d843d9db49aee}
       - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
       - {question: B-8, digest: dc9f2f6352bac88a09c7070171e3ff82dc20c61dc6fa5f6269dc4210e5b369c9}
       - {question: C-5, digest: 6812c7b779543ca1333a8b1d64b5891926a7e14dd27c90ff638d6b5c6fe87815}

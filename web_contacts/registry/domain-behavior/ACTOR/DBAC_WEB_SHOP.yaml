@@ -11,7 +11,8 @@ declaration:
   actor: web_shop
   identified_by: declared_name
   declared_as: web_shop
+  kind: member
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: b4b1ad2338e037b7e905b83313f40fd1016c641535c70a84c3779b954aaeb95b}
+      - {question: B-4, digest: 4388fa01f356796f6b13d08694311281db7c83e68e6520bbcb9426f9ce8193af}

@@ -1,15 +1,15 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BEHAVIOR
-name: web_shop.1@local_unsigned.0
-baseline: 5c06578dedc5ee5abd83eee8a7b591be1a9b97d2a580c7d516b3fafd38cc8f1f
+name: web_shop.2@local_unsigned.0
+baseline: 2d1eebb81d1ad47e282ad1b5b3509cfca77fa9aa00021eb15d1f537a3130782c
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_shop::DBAC_SHOPKEEPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPKEEPER.yaml, sha256: 1b7620c1a9a501e4065c285af622b88af4a8806e0c33e273a24e925f8867929d}
-  - {identity: web_shop::DBAC_SHOPPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPPER.yaml, sha256: 8360ecc5449d8489265cf73d6c824ba72750a6b929f2812b72c297562cf05cfa}
-  - {identity: web_shop::DBAC_WAREHOUSE, file: ../registry/domain-behavior/ACTOR/DBAC_WAREHOUSE.yaml, sha256: 7b789dbae05a4bcfcf322576b967842f37f75ad64f399665186308f9f75aeed5}
+  - {identity: web_shop::DBAC_SHOPKEEPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPKEEPER.yaml, sha256: 201c54cf168e0f6abcbd91f2975f4374ff268125f7e6ce9786618f2fa058c4b5}
+  - {identity: web_shop::DBAC_SHOPPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPPER.yaml, sha256: c75673b61eed1a8a9e53ef70c1ccc285fd799435785386cf3781bf311331c798}
+  - {identity: web_shop::DBAC_WAREHOUSE, file: ../registry/domain-behavior/ACTOR/DBAC_WAREHOUSE.yaml, sha256: 567b7abd3a07b9a3ecc73194470890d0b3d4b3202becad703128c33e18d83db3}
   - {identity: web_shop::DBCC_CHECK_ADD_ITEM, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_ADD_ITEM.yaml, sha256: f241c1786d287886e0a93f437d9349b7fea8cfe283773ba43a71fa260b06ef79}
   - {identity: web_shop::DBCC_CHECK_ADD_UNIT, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_ADD_UNIT.yaml, sha256: ad8c660f8f8ead295b75756a71786260f551d3d225518e07b0335e122b25cb84}
   - {identity: web_shop::DBEV_ITEM_ADDED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_ITEM_ADDED.yaml, sha256: 4f4c1017128f46f4767d34627fd9d76a1aa0d909265713e96e336f9a82a18b55}

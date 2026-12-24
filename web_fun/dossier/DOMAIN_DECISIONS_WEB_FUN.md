@@ -623,4 +623,44 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
+- question: B-2
+  cr: 1
+  answer_digest: c4f9389889273405cf57d95b4ca9e443eb5e3b580b4f98c6970cef074156ae7f
+  designer_said: profile.authority: confirmed in the package, from the CR CR_1:scope.owner_principal
+  origin: pgc_constraint
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 1
+  answer_digest: 86004e12b2622ec462df7c4aea5eebaf2e971f9c8d7a24cfc2c1be912006e9c4
+  designer_said: actor.collatz_user: confirmed in the package, from the CR CR_1:actor.collatz_user, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 1
+  answer_digest: 2424335d3e2c86a95d0d5d81c5cc4f6da0a1ca7f234b0ce22d9893e4b4fe00e3
+  designer_said: actor.collatz_user: confirmed in the package, from the CR CR_1:actor.collatz_user, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: 7d7f1b8351a500c9e4a94233c8f0800a4b1c127ed0df35bb6db01ebf0bc0ef90
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR CR_1:workflow.compute_sequence, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: 11b909a24bb435181cf7354eda7d38e3f382f008487cc97f0312e3a25473885b
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR CR_1:workflow.compute_sequence, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
 ```

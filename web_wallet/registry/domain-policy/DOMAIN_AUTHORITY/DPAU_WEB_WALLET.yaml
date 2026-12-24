@@ -13,7 +13,8 @@ declaration:
   jurisdiction:
     subjects: [domain_profile, domain_constitution, actor, workflow, capability_contract, domain_capability_transform, domain_capability_side_effect, domain_event, domain_execution_runtime_binding, domain_security_binding, transport_ingress, transport_egress, subdomain, object_type, link_type]
     decisions: [accept_domain_policy_change, accept_domain_behavior_change, accept_federation]
+  owner: bachipeachy@gmail.com
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-2, digest: bb62682aa3f7d16e2f5e7b2b1f5f4f39d085fc996efd9c2b175ad53323057225}
+      - {question: B-2, digest: 98eec7b13e1099c73b0846ad6d96601ae7eb58bf967323e5cb4d843d9db49aee}

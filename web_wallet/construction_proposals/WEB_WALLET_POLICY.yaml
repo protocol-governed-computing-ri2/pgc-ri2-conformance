@@ -1,16 +1,61 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_POLICY
-name: web_wallet.0@local_unsigned.0
-baseline: f1002f8df71a511cd068452e5a72e6ebe9f3b63186d65c648a5fd028509d4973
+name: web_wallet.1@local_unsigned.0
+baseline: 9e38a246d28631601912edc098c8b1cff056788cbd62e149b207c1fe40bba9a7
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: f44762d962232644c2574bd2ba58931f628e7e23bbacd23c2d4216401022d4d3}
-  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 52204ec57bbedba14731555f2152cb057a85d3c0997cb4085c857be0c2d22c08}
-  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: 8c78825bc40465739311f461ed130f0e8ffc0184ca9210274997f2d548ecfbed}
-  - {identity: web_wallet::DPOT_USER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_USER.yaml, sha256: 57b0c9b29e567ba37f0aaf8076169e8ab5e99069bd56d8f1eec52d2ec7d37b13}
-  - {identity: web_wallet::DPOT_WALLET, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_WALLET.yaml, sha256: d706853662c4f03677d610bac5b301e1364ebfa8e918cd7c4662a0b53c47d873}
-  - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: f28f75520a84a6944010037859aa9169e05e038f2c7fb87a62e8bcee0274e206}
-  - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: 4e2a478525ba0ce5cb782324a11c44d0bcd267987a3d7c391f10ce911cef03db}
+  - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: f0f9982daade346131c5876fd65fcba8db8b2449cebb8c4f82db13a01794598a}
+  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: 48601b110700ff95ef64a32f6106591be8aa370a0ced9663e386325674832b2b}
+removes:
+  - web_wallet::DBAC_PERSON
+  - web_wallet::DBAC_WALLET_OPERATOR
+  - web_wallet::DBAC_WEB_CONTACTS
+  - web_wallet::DBCC_CHECK_OPEN_BTC_WALLET
+  - web_wallet::DBCC_CHECK_OPEN_ETH_WALLET
+  - web_wallet::DBCC_CHECK_OPEN_USD_WALLET
+  - web_wallet::DBCC_CHECK_OPEN_WALLET
+  - web_wallet::DBEV_BTC_WALLET_OPENED
+  - web_wallet::DBEV_ETH_WALLET_OPENED
+  - web_wallet::DBEV_MY_WALLETS_LISTED
+  - web_wallet::DBEV_USD_WALLET_OPENED
+  - web_wallet::DBEV_USER_ENROLLED
+  - web_wallet::DBEV_USER_FORGOTTEN
+  - web_wallet::DBEV_WALLETS_LISTED
+  - web_wallet::DBEV_WALLET_OPENED
+  - web_wallet::DBSC_ENROLL
+  - web_wallet::DBSC_FORGET
+  - web_wallet::DBTE_ENROLL_USER
+  - web_wallet::DBTE_FORGET_USER
+  - web_wallet::DBTE_LIST_MY_WALLETS
+  - web_wallet::DBTE_LIST_WALLETS
+  - web_wallet::DBTE_OPEN_BTC_WALLET
+  - web_wallet::DBTE_OPEN_ETH_WALLET
+  - web_wallet::DBTE_OPEN_USD_WALLET
+  - web_wallet::DBTE_OPEN_WALLET
+  - web_wallet::DBTI_ENROLL_USER
+  - web_wallet::DBTI_FORGET_USER
+  - web_wallet::DBTI_LIST_MY_WALLETS
+  - web_wallet::DBTI_LIST_WALLETS
+  - web_wallet::DBTI_OPEN_BTC_WALLET
+  - web_wallet::DBTI_OPEN_ETH_WALLET
+  - web_wallet::DBTI_OPEN_USD_WALLET
+  - web_wallet::DBTI_OPEN_WALLET
+  - web_wallet::DBWF_ENROLL_USER
+  - web_wallet::DBWF_FORGET_USER
+  - web_wallet::DBWF_LIST_MY_WALLETS
+  - web_wallet::DBWF_LIST_WALLETS
+  - web_wallet::DBWF_OPEN_BTC_WALLET
+  - web_wallet::DBWF_OPEN_ETH_WALLET
+  - web_wallet::DBWF_OPEN_USD_WALLET
+  - web_wallet::DBWF_OPEN_WALLET
+  - web_wallet::DESB_ENROLL_USER
+  - web_wallet::DESB_FORGET_USER
+  - web_wallet::DESB_LIST_MY_WALLETS
+  - web_wallet::DESB_LIST_WALLETS
+  - web_wallet::DESB_OPEN_BTC_WALLET
+  - web_wallet::DESB_OPEN_ETH_WALLET
+  - web_wallet::DESB_OPEN_USD_WALLET
+  - web_wallet::DESB_OPEN_WALLET

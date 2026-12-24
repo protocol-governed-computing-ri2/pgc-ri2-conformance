@@ -11,7 +11,8 @@ declaration:
   actor: member_domain
   identified_by: declared_name
   declared_as: member domain
+  kind: member
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: 8cf94f18e710653fb8e4f1b133f3be2ea1e73a876602883321c9be7cc47ffa89}
+      - {question: B-4, digest: 0343758e4be75721d4564b18d9a943e7ef828510c284bb0d45508c0319e0a4bd}

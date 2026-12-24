@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
   "question": "O-5",
-  "requests": "14dda172470dc05f81705fa9e5c836157c49007be9d490d278fdac8110323680",
+  "requests": "8632ba46cba239530a257e084864938a2700a4c25d351399a5a3e95263e6b949",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -17,7 +17,9 @@
   {
    "in": "web_wallet::DESB_OPEN_WALLET#command",
    "killed_by": [
-    5
+    5,
+    29,
+    30
    ],
    "kind": "rule_removed"
   },
@@ -113,7 +115,9 @@
     25
    ],
    "refuses_in": [
-    5
+    5,
+    29,
+    30
    ],
    "rule": "web_wallet::DESB_OPEN_WALLET#command"
   },
@@ -121,7 +125,9 @@
    "holds_in": [
     4,
     5,
-    25
+    25,
+    29,
+    30
    ],
    "refuses_in": [
     8
@@ -240,7 +246,9 @@
     25,
     26,
     27,
-    28
+    28,
+    29,
+    30
    ],
    "refuses_in": [
     19,
@@ -329,12 +337,13 @@
    "workflow": "web_wallet::DBWF_ENROLL_USER"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "a7f4c34f784f43016b5e56f6d740e93cdf8800c8aacbc8840d257d9e5f97754a",
     "item": 3,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 3,
    "expect": {
     "announces": [],
@@ -348,21 +357,28 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.enroll",
    "request": {
     "contact_reference": "a1f4e09c"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DESB_ENROLL_USER#command",
+   "stops_at": "web_wallet::DESB_ENROLL_USER#role",
    "workflow": "web_wallet::DBWF_ENROLL_USER"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "664b6f123630d35341df14a04713d389a40877dd0d8bb073f1e8f0f22c5780dd",
     "item": 4,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 4,
    "expect": {
     "announces": [
@@ -394,6 +410,12 @@
      "request": {
       "contact_reference": "a1f4e09c"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
     }
    ],
    "public_name": "wallet.open",
@@ -441,16 +463,17 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DESB_OPEN_WALLET#command",
+   "stops_at": "web_wallet::DESB_OPEN_WALLET#role",
    "workflow": "web_wallet::DBWF_OPEN_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "39d052b1841242418c8c20b252735f19d6da8dd3c84fd45cebca13da1a88411a",
     "item": 6,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 6,
    "expect": {
     "announces": [
@@ -471,6 +494,12 @@
      "request": {
       "contact_reference": "a1f4e09c"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
     }
    ],
    "public_name": "wallet.list",
@@ -511,16 +540,17 @@
    "public_name": "wallet.list",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DESB_LIST_WALLETS#command",
+   "stops_at": "web_wallet::DESB_LIST_WALLETS#role",
    "workflow": "web_wallet::DBWF_LIST_WALLETS"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "edc2a8af1421f4dd6d05a6b18623e644f06ab5b1af973c79ad3cbc34c8886d8b",
     "item": 8,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 8,
    "expect": {
     "announces": [],
@@ -544,6 +574,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open",
    "request": {
     "kind": "EUR",
@@ -554,12 +590,13 @@
    "workflow": "web_wallet::DBWF_OPEN_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "da381e14307dab12c6df7def5eb9a40c75f43df7ff5221a13c857c30cae78779",
     "item": 9,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 9,
    "expect": {
     "announces": [
@@ -593,6 +630,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open_eth",
    "request": {
     "user": "@enroll_user_case_enrolls"
@@ -602,12 +645,13 @@
    "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "1dfbc57f6456a2224f3431b4cb0af5e6bda7c76f2740d4794272489e7c549d5f",
     "item": 10,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 10,
    "expect": {
     "announces": [
@@ -641,6 +685,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open_btc",
    "request": {
     "user": "@enroll_user_case_enrolls"
@@ -650,12 +700,13 @@
    "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "fae443b8bb5c0d1e9fc147a5f04f2712a6dbf867c83f9394b7bd112d21942cab",
     "item": 11,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 11,
    "expect": {
     "announces": [
@@ -687,6 +738,12 @@
      "request": {
       "contact_reference": "a1f4e09c"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
     }
    ],
    "public_name": "wallet.open_usd",
@@ -732,7 +789,7 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DESB_OPEN_ETH_WALLET#command",
+   "stops_at": "web_wallet::DESB_OPEN_ETH_WALLET#role",
    "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
   },
   {
@@ -770,7 +827,7 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DESB_OPEN_BTC_WALLET#command",
+   "stops_at": "web_wallet::DESB_OPEN_BTC_WALLET#role",
    "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
   },
   {
@@ -808,16 +865,17 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DESB_OPEN_USD_WALLET#command",
+   "stops_at": "web_wallet::DESB_OPEN_USD_WALLET#role",
    "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "8b839d4c3138c95347bbe2541009a540d8bb83da5610798a59621eb27273d3f1",
     "item": 15,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 15,
    "expect": {
     "announces": [],
@@ -841,6 +899,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open_eth",
    "request": {
     "kind": "BTC",
@@ -851,12 +915,13 @@
    "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "c08db0151415492c8ee8c11a7a7c33f068dfec730cd46f6c2ec6afd4a3a4bfb3",
     "item": 16,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 16,
    "expect": {
     "announces": [],
@@ -880,6 +945,12 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open_btc",
    "request": {
     "kind": "USD",
@@ -890,12 +961,13 @@
    "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "a1c0ca0dd7746acb227a16ad59bcab20f5cd21f0239b24dd1b587e62f422fd59",
     "item": 17,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 17,
    "expect": {
     "announces": [],
@@ -917,6 +989,12 @@
      "request": {
       "contact_reference": "a1f4e09c"
      }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
     }
    ],
    "public_name": "wallet.open_usd",
@@ -999,12 +1077,13 @@
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "31be67a280f0336e76d1088d4a804c07e436bd15c4ff907e1b0e72ee2eb759bb",
     "item": 20,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 20,
    "expect": {
     "announces": [],
@@ -1027,10 +1106,16 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.my_wallets",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DESB_LIST_MY_WALLETS#command",
+   "stops_at": "web_wallet::DESB_LIST_MY_WALLETS#role",
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   },
   {
@@ -1157,12 +1242,13 @@
    "workflow": "web_wallet::DBWF_FORGET_USER"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "0e2875649a3e9a167150db330236cb416d733dc34af16240353b0af9b8e5c613",
     "item": 24,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 24,
    "expect": {
     "announces": [],
@@ -1186,21 +1272,28 @@
      }
     }
    ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.forget",
    "request": {
     "user": "a1f4e09c"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DESB_FORGET_USER#command",
+   "stops_at": "web_wallet::DESB_FORGET_USER#role",
    "workflow": "web_wallet::DBWF_FORGET_USER"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "64671f568f23796cab19b850b79a2b754a023c413ee0cd903aee3ee36ab2ee5b",
     "item": 25,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 25,
    "expect": {
     "announces": [],
@@ -1214,6 +1307,12 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open",
    "request": {
     "kind": "ETH",
@@ -1224,12 +1323,13 @@
    "workflow": "web_wallet::DBWF_OPEN_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "d86c1c2b581fe78b0499cf29239bfedc0bea42e03f032c423944c4d10aa95fec",
     "item": 26,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 26,
    "expect": {
     "announces": [],
@@ -1243,6 +1343,12 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open_eth",
    "request": {
     "kind": "ETH",
@@ -1253,12 +1359,13 @@
    "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "d7312306bdce88bc60b2894562032e4e514788078675860ab77eed28ea5e69af",
     "item": 27,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 27,
    "expect": {
     "announces": [],
@@ -1272,6 +1379,12 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open_btc",
    "request": {
     "kind": "BTC",
@@ -1282,12 +1395,13 @@
    "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
   },
   {
+   "acting_as": "wallet operator",
    "answer": {
     "digest": "98f577c15096c819eb055373e650ef8f1b1e13acaab54735bd9968eff8150fae",
     "item": 28,
     "question": "O-5"
    },
-   "caller": "wallet operator",
+   "caller": "gomer.adams@omnibachi.org",
    "case": 28,
    "expect": {
     "announces": [],
@@ -1301,6 +1415,12 @@
     }
    },
    "given": [],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "public_name": "wallet.open_usd",
    "request": {
     "kind": "USD",
@@ -1309,6 +1429,92 @@
    "runs_against": "the component",
    "stops_at": null,
    "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
+  },
+  {
+   "acting_as": "wallet operator",
+   "answer": {
+    "digest": "a569980794b764d60188a3ee245b577238cf1ce309e5a21660230bb27f579d15",
+    "item": 29,
+    "question": "O-5"
+   },
+   "caller": "gomer.adams@omnibachi.org",
+   "case": 29,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "You do not hold the role wallet operator."
+    }
+   },
+   "given": [
+    {
+     "as": "enroll_user_case_enrolls",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open",
+   "request": {
+    "kind": "ETH",
+    "user": "@enroll_user_case_enrolls"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DESB_OPEN_WALLET#role",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET"
+  },
+  {
+   "acting_as": "wallet operator",
+   "answer": {
+    "digest": "cfd063030d612181a2d4d5e0ee4a68b94b3e1298a2c0f25b2fa186c7a6198498",
+    "item": 30,
+    "question": "O-5"
+   },
+   "caller": "gomer.adams@omnibachi.org",
+   "case": 30,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "You do not hold the role wallet operator."
+    }
+   },
+   "given": [
+    {
+     "as": "enroll_user_case_enrolls",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.open",
+   "request": {
+    "kind": "ETH",
+    "user": "@enroll_user_case_enrolls"
+   },
+   "revoked": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DESB_OPEN_WALLET#role",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET"
   }
  ],
  "transition_coverage": [
@@ -1339,7 +1545,9 @@
     21,
     22,
     23,
-    24
+    24,
+    29,
+    30
    ],
    "to": "active"
   },

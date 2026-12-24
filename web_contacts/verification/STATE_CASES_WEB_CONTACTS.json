@@ -883,27 +883,10 @@
     },
     {
       "case": "SW-21",
-      "about": "A commit that cannot write shows nothing it staged; a view that cannot write leaves the commit, and the next run writes it (F6)",
+      "about": "A view that cannot write leaves the commit, and the next run writes it; a commit that cannot write its subdomain's database shows nothing it staged (F6)",
       "steps": [
         {
           "ready": "created"
-        },
-        {
-          "block": "records.next"
-        },
-        {
-          "caller": "fakepeachy@gmail.com",
-          "operation": "contacts.register",
-          "request": {
-            "current_email": "fakepeachy@gmail.com",
-            "first_name": "Bachi",
-            "web_wallet": true
-          },
-          "expect": "stopped",
-          "response": {}
-        },
-        {
-          "unblock": "records.next"
         },
         {
           "block": "contacts.json"
@@ -923,6 +906,23 @@
         },
         {
           "unblock": "contacts.json"
+        },
+        {
+          "block": "contacts.db"
+        },
+        {
+          "caller": "fakepeachy@gmail.com",
+          "operation": "contacts.register",
+          "request": {
+            "current_email": "fakepeachy@gmail.com",
+            "first_name": "Bachi",
+            "web_wallet": true
+          },
+          "expect": "stopped",
+          "response": {}
+        },
+        {
+          "unblock": "contacts.db"
         },
         {
           "caller": "member domain",
@@ -945,6 +945,78 @@
             "contact": [
               "liam.adams@omnibachi.org"
             ]
+          }
+        }
+      }
+    },
+    {
+      "case": "SW-23",
+      "about": "Two changes of email address on different contacts race, and both commit: the first commits on top of the second without running again (design 3b §7.1)",
+      "steps": [
+        {
+          "ready": "created"
+        },
+        {
+          "caller": "liam.adams@omnibachi.org",
+          "operation": "contacts.register",
+          "request": {
+            "current_email": "liam.adams@omnibachi.org",
+            "first_name": "Liam",
+            "web_wallet": false
+          },
+          "expect": "contact_registered",
+          "as": "liam"
+        },
+        {
+          "caller": "isha.adams@omnibachi.org",
+          "operation": "contacts.register",
+          "request": {
+            "current_email": "isha.adams@omnibachi.org",
+            "first_name": "Isha",
+            "web_wallet": false
+          },
+          "expect": "contact_registered",
+          "as": "isha"
+        },
+        {
+          "race": [
+            {
+              "caller": "liam.adams@omnibachi.org",
+              "operation": "contacts.change_email",
+              "request": {
+                "contact": "@liam",
+                "current_email": "liam.one@omnibachi.org"
+              },
+              "expect": "contact_email_changed",
+              "attempts": 1
+            },
+            {
+              "caller": "isha.adams@omnibachi.org",
+              "operation": "contacts.change_email",
+              "request": {
+                "contact": "@isha",
+                "current_email": "isha.one@omnibachi.org"
+              },
+              "expect": "contact_email_changed"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "fields": {
+          "contact": {
+            "@liam": {
+              "current_email": "liam.one@omnibachi.org"
+            },
+            "@isha": {
+              "current_email": "isha.one@omnibachi.org"
+            }
+          }
+        },
+        "revision": {
+          "contact": {
+            "@liam": 2,
+            "@isha": 2
           }
         }
       }

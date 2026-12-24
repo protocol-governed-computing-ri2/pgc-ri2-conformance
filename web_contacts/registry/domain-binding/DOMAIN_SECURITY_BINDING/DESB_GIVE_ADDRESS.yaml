@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [web_mail_client]
         authorization:
-          when: "actor.name == 'web_mail_client'"
+          when: "actor.role == 'web_mail_client'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: web_mail_client needs the address only to send a pending notice (workflow.give_address)
@@ -24,5 +24,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 14776f27a7e9e630fb9f6713e76524e3aa8401ab1374adbe9b35e23918733745}
+      - {question: B-5, digest: 9fe92176926ae81d836f4a1ba36f78484105af850911a27ca581d237a7680f4e}
       - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}

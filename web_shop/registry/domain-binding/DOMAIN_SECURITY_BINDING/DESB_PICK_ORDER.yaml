@@ -13,9 +13,9 @@ declaration:
     - grant: command
       command:
         actors: [warehouse]
-        authorization: {when: "actor.name == 'warehouse'", refuses_with: Not authorized., checked: before_the_entries}
+        authorization: {when: "actor.role == 'warehouse'", refuses_with: Not authorized., checked: before_the_entries}
       reason: the warehouse picks
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: fa5827e8964de5e78949890096a3f9ac22db7b12c85927c38c95279f083aa213}
+      - {question: B-5, digest: 12357f49fb38d93ace0ba5600717b05f698c4a42bcdd81ff68f8809f7943cf9f}

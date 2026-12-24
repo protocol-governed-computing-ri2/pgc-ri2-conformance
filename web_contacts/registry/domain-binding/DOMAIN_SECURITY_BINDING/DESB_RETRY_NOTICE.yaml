@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [contacts_administrator]
         authorization:
-          when: "actor.name == 'contacts administrator'"
+          when: "actor.role == 'contacts administrator'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: the administrator retries only a notice that failed for certain (workflow.retry_notice)
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: a37d7700667bc6127370a7501e97e0a503a798eb7b3a1a62569c8ddf69d0d727}
+      - {question: B-5, digest: efeec8d41a17f625af282c1166db1bbce8ada9ebb820147814c5accf95200834}

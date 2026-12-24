@@ -11,7 +11,9 @@ declaration:
   actor: warehouse
   identified_by: declared_name
   declared_as: warehouse
+  kind: role
+  apart_from: [shopkeeper]
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-4, digest: a1c94fc9db79f78179e826fc97c3dc2d00f0d3625c167264ba2e6520653d354f}
+      - {question: B-4, digest: 38f9be6d5e7a7b35bd7aabe802953e3cbb097a8f8ee9f7fdfee655c60cdec61c}

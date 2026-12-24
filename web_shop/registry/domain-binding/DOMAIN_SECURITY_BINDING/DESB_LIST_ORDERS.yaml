@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [shopkeeper, warehouse]
         authorization:
-          when: "actor.name == 'shopkeeper' || actor.name == 'warehouse'"
+          when: "actor.role == 'shopkeeper' || actor.role == 'warehouse'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "the warehouse finds what to pick, and the shopkeeper sees what sold"
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 6951a78cc1f3fff5bf9299db4fb1b6311716db7e5d9db3b64d26d202b13c4f03}
+      - {question: B-5, digest: 2de50b7715cf85839da868df726cf8f4f716450e0d041165398c56ce3646cfea}

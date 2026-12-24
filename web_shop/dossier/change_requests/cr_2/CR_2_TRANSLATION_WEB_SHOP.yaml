@@ -1,0 +1,916 @@
+actor.shopkeeper:
+  kind: actor
+  title: The shopkeeper
+  from:
+    - actor.shopkeeper
+    - scope.change
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: shopkeeper
+    kind: role
+    sample_name: isha.adams@omnibachi.org
+    identified_by: the sign-in name of a person who holds the role shopkeeper, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+actor.shopper:
+  kind: actor
+  title: The shopper
+  from:
+    - actor.shopper
+    - scope.change
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: shopper
+    kind: person
+    sample_name: d4b81f37
+    signs_in_through:
+      from: web_contacts
+      service: shopper
+    identified_by: web_contacts' reference for them, which the platform gives in place of their sign-in name. The service reads that reference and never grants it.
+actor.warehouse:
+  kind: actor
+  title: The warehouse
+  from:
+    - actor.warehouse
+    - scope.change
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: warehouse
+    kind: role
+    apart_from:
+      - shopkeeper
+    sample_name: liam.adams@omnibachi.org
+    identified_by: the sign-in name of a person who holds the role warehouse, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+profile.authority:
+  kind: authority_claim
+  title: Is the domain an authority, or a concern of one?
+  from:
+    - scope.owner_principal
+  feeds:
+    - B-2
+  label: decision
+  since: CR_0
+  value:
+    authority:
+      basis: The shop takes customers' orders, so its owner decides every change to its rules.
+      owner: bachipeachy@gmail.com
+workflow.add_item:
+  kind: workflow
+  title: Add an item
+  from:
+    - workflow.add_item
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: add item
+    subdomain: shop
+    does: create
+    thing: item
+    creates: an item of the catalog, with its title and price
+    inputs:
+      title:
+        type: text
+        required: true
+        means: the item's title, as the catalog shows it
+      price:
+        type: text
+        required: true
+        means: the item's price, in pence, such as 2400 for £24
+    outcomes:
+      - item added
+      - refused, title in use
+      - refused
+    refuses:
+      refused, title in use: title
+    affects:
+      item:
+        change: created
+        to: listed
+    authorization:
+      actors:
+        - shopkeeper
+      when: actor.role == 'shopkeeper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: only the shopkeeper changes the catalog
+    public:
+      public_name: shop.add_item
+      result_classes:
+        item added: accepted
+        refused, title in use: refused
+        refused: refused
+      says:
+        item added: The item is listed.
+        refused, title in use: This item is already in the catalog.
+    interface:
+      through: a web page
+      enters:
+        title: the item's title
+        price: the item's price
+      sees: one status
+      updates: lists an item
+    type: simple
+    trigger:
+      intent: add item
+    announces:
+      - event.item_added
+    saved_together:
+      - item
+      - the activity trail entry
+    sisters: []
+workflow.add_unit:
+  kind: workflow
+  title: Add a unit
+  from:
+    - workflow.add_unit
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: add unit
+    subdomain: shop
+    does: create
+    thing: unit
+    creates: a unit of a listed item, on the shelf, with its barcode
+    inputs:
+      item:
+        type: text
+        required: true
+        means: the item's id
+      barcode:
+        type: text
+        required: true
+        means: the unit's barcode
+    outcomes:
+      - unit added
+      - refused, item not listed
+      - refused, barcode in use
+      - refused
+    finds:
+      item:
+        missing: refused, item not listed
+    refuses:
+      refused, barcode in use: barcode
+    affects:
+      unit:
+        change: created
+        to: on shelf
+    authorization:
+      actors:
+        - shopkeeper
+      when: actor.role == 'shopkeeper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: only the shopkeeper stocks the shelf
+    public:
+      public_name: shop.add_unit
+      result_classes:
+        unit added: accepted
+        refused, item not listed: refused
+        refused, barcode in use: refused
+        refused: refused
+      says:
+        unit added: The unit is on the shelf.
+        refused, item not listed: No item of the catalog has this id.
+        refused, barcode in use: A unit already has this barcode.
+    interface:
+      through: a web page
+      enters:
+        item: the item's id
+        barcode: the unit's barcode
+      sees: one status
+      updates: puts a unit on the shelf
+    type: simple
+    trigger:
+      intent: add unit
+    announces:
+      - event.unit_added
+    saved_together:
+      - unit
+      - the activity trail entry
+    sisters: []
+workflow.place_order:
+  kind: workflow
+  title: Place an order
+  from:
+    - workflow.place_order
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: place order
+    subdomain: shop
+    does: create
+    thing: order
+    creates: an order at ordered, for one unit, owned by the customer who places it
+    inputs:
+      unit:
+        type: text
+        required: true
+        means: the unit's id
+    outcomes:
+      - order placed
+      - refused, unit not stocked
+      - refused, unit already ordered
+      - refused
+    finds:
+      unit:
+        missing: refused, unit not stocked
+    refuses:
+      refused, unit already ordered: unit
+    affects:
+      order:
+        change: created
+        to: ordered
+    authorization:
+      actors:
+        - shopper
+      account: true
+      when: actor.role == 'shopper'
+      refuses_with: Only a customer may do this. Join the shop first.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: only a customer orders, and the order is theirs alone
+    public:
+      public_name: shop.place_order
+      result_classes:
+        order placed: accepted
+        refused, unit not stocked: refused
+        refused, unit already ordered: refused
+        refused: refused
+      says:
+        order placed: The unit is ordered for you.
+        refused, unit not stocked: No unit has this id.
+        refused, unit already ordered: This unit is already ordered.
+    interface:
+      through: a web page
+      enters:
+        unit: the unit's id
+      sees: one status
+      updates: orders the unit
+    type: simple
+    trigger:
+      intent: place order
+    announces:
+      - event.order_placed
+    saved_together:
+      - order
+      - the activity trail entry
+    sisters: []
+workflow.pay_order:
+  kind: workflow
+  title: Pay for an order
+  from:
+    - workflow.pay_order
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: pay order
+    subdomain: shop
+    does: change
+    thing: order
+    may_change: the order's stage, from ordered to paid
+    keeps: the order's unit and its customer
+    inputs:
+      order:
+        type: text
+        required: true
+        means: the order's id
+    outcomes:
+      - order paid
+      - refused, order unknown
+      - refused, not awaiting payment
+      - refused
+    finds:
+      order:
+        missing: refused, order unknown
+        out_of_state: refused, not awaiting payment
+    affects:
+      order:
+        change: paid
+        from: ordered
+        to: paid
+    authorization:
+      actors:
+        - shopper
+      account: true
+      when: actor.role == 'shopper'
+      refuses_with: Only a customer may do this. Join the shop first.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: a customer pays for their own order
+    public:
+      public_name: shop.pay_order
+      result_classes:
+        order paid: accepted
+        refused, order unknown: refused
+        refused, not awaiting payment: refused
+        refused: refused
+      says:
+        order paid: The order is paid.
+        refused, order unknown: You have no such order.
+        refused, not awaiting payment: The order is not awaiting payment.
+    interface:
+      through: a web page
+      enters:
+        order: the order's id
+      sees: one status
+      updates: pays for the order
+    type: simple
+    trigger:
+      intent: pay order
+    announces:
+      - event.order_paid
+    saved_together:
+      - order
+      - the activity trail entry
+    sisters: []
+workflow.pick_order:
+  kind: workflow
+  title: Pick an order
+  from:
+    - workflow.pick_order
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: pick order
+    subdomain: shop
+    does: change
+    thing: order
+    may_change: the order's stage, from paid to picked
+    keeps: the order's unit and its customer
+    inputs:
+      order:
+        type: text
+        required: true
+        means: the order's id
+    outcomes:
+      - order picked
+      - refused, order unknown
+      - refused, not paid
+      - refused
+    finds:
+      order:
+        missing: refused, order unknown
+        out_of_state: refused, not paid
+    affects:
+      order:
+        change: picked
+        from: paid
+        to: picked
+    authorization:
+      actors:
+        - warehouse
+      when: actor.role == 'warehouse'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: the warehouse picks
+    public:
+      public_name: shop.pick_order
+      result_classes:
+        order picked: accepted
+        refused, order unknown: refused
+        refused, not paid: refused
+        refused: refused
+      says:
+        order picked: The order is picked.
+        refused, order unknown: No order has this id.
+        refused, not paid: The order is not paid.
+    interface:
+      through: a web page
+      enters:
+        order: the order's id
+      sees: one status
+      updates: picks the order
+    type: simple
+    trigger:
+      intent: pick order
+    announces:
+      - event.order_picked
+    saved_together:
+      - order
+      - the activity trail entry
+    sisters: []
+workflow.ship_order:
+  kind: workflow
+  title: Ship an order
+  from:
+    - workflow.ship_order
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: ship order
+    subdomain: shop
+    does: change
+    thing: order
+    may_change: the order's stage, from picked to shipped
+    keeps: the order's unit and its customer
+    inputs:
+      order:
+        type: text
+        required: true
+        means: the order's id
+    outcomes:
+      - order shipped
+      - refused, order unknown
+      - refused, not picked
+      - refused
+    finds:
+      order:
+        missing: refused, order unknown
+        out_of_state: refused, not picked
+    affects:
+      order:
+        change: shipped
+        from: picked
+        to: shipped
+    authorization:
+      actors:
+        - warehouse
+      when: actor.role == 'warehouse'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: the warehouse ships by hand, when the shop has not already shipped the order
+    public:
+      public_name: shop.ship_order
+      result_classes:
+        order shipped: accepted
+        refused, order unknown: refused
+        refused, not picked: refused
+        refused: refused
+      says:
+        order shipped: The order is shipped.
+        refused, order unknown: No order has this id.
+        refused, not picked: The order is not picked.
+    interface:
+      through: a web page
+      enters:
+        order: the order's id
+      sees: one status
+      updates: ships the order
+    type: simple
+    trigger:
+      intent: ship order
+    announces:
+      - event.order_shipped
+    saved_together:
+      - order
+      - the activity trail entry
+    sisters: []
+workflow.cancel_order:
+  kind: workflow
+  title: Cancel an order
+  from:
+    - workflow.cancel_order
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: cancel order
+    subdomain: shop
+    does: change
+    thing: order
+    may_change: everything; the order is deleted
+    keeps: nothing; the unit may be ordered again
+    inputs:
+      order:
+        type: text
+        required: true
+        means: the order's id
+    outcomes:
+      - order cancelled
+      - refused, order unknown
+      - refused, not awaiting payment
+      - refused
+    finds:
+      order:
+        missing: refused, order unknown
+        out_of_state: refused, not awaiting payment
+    affects:
+      order:
+        change: deleted
+        from: ordered
+        to: cancelled
+    authorization:
+      actors:
+        - shopper
+      account: true
+      when: actor.role == 'shopper'
+      refuses_with: Only a customer may do this. Join the shop first.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: a customer may cancel their own order until they pay
+    public:
+      public_name: shop.cancel_order
+      result_classes:
+        order cancelled: accepted
+        refused, order unknown: refused
+        refused, not awaiting payment: refused
+        refused: refused
+      says:
+        order cancelled: The order is cancelled.
+        refused, order unknown: You have no such order.
+        refused, not awaiting payment: The order is not awaiting payment.
+    interface:
+      through: a web page
+      enters:
+        order: the order's id
+      sees: one status
+      updates: deletes the order, so the unit may be ordered again
+    type: simple
+    trigger:
+      intent: cancel order
+    announces:
+      - event.order_cancelled
+    saved_together:
+      - order
+      - the activity trail entry
+    sisters: []
+workflow.view_unit:
+  kind: workflow
+  title: View a unit
+  from:
+    - workflow.view_unit
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: view unit
+    subdomain: shop
+    does: read
+    thing: unit
+    inputs:
+      unit:
+        type: text
+        required: true
+        means: the unit's id
+    outcomes:
+      - unit viewed
+      - refused, unit not stocked
+      - refused
+    finds:
+      unit:
+        missing: refused, unit not stocked
+    visible:
+      - item
+      - barcode
+    authorization:
+      actors:
+        - shopkeeper
+        - shopper
+        - warehouse
+      when: actor.role == 'shopkeeper' || actor.role == 'shopper' || actor.role == 'warehouse'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop reads anything
+      reason: anyone who gives a name may see a unit
+    public:
+      public_name: shop.view_unit
+      result_classes:
+        unit viewed: accepted
+        refused, unit not stocked: refused
+        refused: refused
+      says:
+        refused, unit not stocked: No unit has this id.
+    interface:
+      through: a web page
+      enters:
+        unit: the unit's id
+      sees: the unit's item and barcode
+      updates: nothing
+    type: simple
+    trigger:
+      intent: view unit
+    announces:
+      - event.unit_viewed
+    saved_together:
+      - the activity trail entry
+    sisters: []
+workflow.join_shop:
+  kind: workflow
+  title: Join the shop
+  from:
+    - workflow.join_shop
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_1
+  value:
+    operation: join shop
+    subdomain: shop
+    does: create
+    thing: customer
+    creates: a customer, known only by web_contacts' reference for the person
+    inputs: {}
+    outcomes:
+      - shop joined
+      - refused, already joined
+      - refused
+    refuses:
+      refused, already joined: contact reference
+    affects:
+      customer:
+        change: created
+        to: joined
+    authorization:
+      actors:
+        - shopper
+      account: true
+      when: actor.role == 'shopper'
+      refuses_with: Only a person who holds a wallet may join.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: web_contacts vouches for a wallet holder, and the shop trusts that
+    public:
+      public_name: shop.join_shop
+      result_classes:
+        shop joined: accepted
+        refused, already joined: refused
+        refused: refused
+      says:
+        shop joined: Welcome to the shop. You may now order.
+        refused, already joined: You have already joined the shop.
+    interface:
+      through: a web page
+      enters: {}
+      sees: one status
+      updates: makes the person a customer
+    type: simple
+    trigger:
+      intent: join shop
+    announces:
+      - event.shop_joined
+    saved_together:
+      - customer
+      - the activity trail entry
+    sisters: []
+workflow.expire_order:
+  kind: workflow
+  title: Expire an unpaid order
+  from:
+    - workflow.expire_order
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_1
+  value:
+    operation: expire order
+    subdomain: shop
+    does: change
+    thing: order
+    may_change: everything; the order is deleted
+    keeps: nothing; the unit may be ordered again
+    inputs:
+      order:
+        type: text
+        required: true
+        means: the order's id
+    outcomes:
+      - order expired
+      - refused, order unknown
+      - refused, not awaiting payment
+      - refused
+    finds:
+      order:
+        missing: refused, order unknown
+        out_of_state: refused, not awaiting payment
+    affects:
+      order:
+        change: deleted
+        from: ordered
+        to: cancelled
+    authorization:
+      actors:
+        - shopkeeper
+      when: actor.role == 'shopkeeper'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop changes anything
+      reason: the shopkeeper may free a unit by hand before the hour does
+    public:
+      public_name: shop.expire_order
+      result_classes:
+        order expired: accepted
+        refused, order unknown: refused
+        refused, not awaiting payment: refused
+        refused: refused
+      says:
+        order expired: The order is expired.
+        refused, order unknown: No order has this id.
+        refused, not awaiting payment: The order is not awaiting payment.
+    interface:
+      through: a web page
+      enters:
+        order: the order's id
+      sees: one status
+      updates: deletes the order, so the unit may be ordered again
+    type: simple
+    trigger:
+      intent: expire order
+    announces:
+      - event.order_expired
+    saved_together:
+      - order
+      - the activity trail entry
+    sisters: []
+workflow.list_orders:
+  kind: workflow
+  title: List the orders
+  from:
+    - workflow.list_orders
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_1
+  value:
+    operation: list orders
+    subdomain: shop
+    does: query
+    thing: order
+    inputs:
+      stage:
+        type: text
+        required: false
+        when_empty: ""
+        means: the stage to list, or nothing for every order
+    outcomes:
+      - orders listed
+      - refused
+    filters:
+      match:
+        stage: stage
+      same_when: exactly
+      states:
+        - ordered
+        - paid
+        - picked
+        - shipped
+      when_none_given: lists every record
+    visible:
+      - unit
+      - stage
+    at_most: 100
+    authorization:
+      actors:
+        - shopkeeper
+        - warehouse
+      when: actor.role == 'shopkeeper' || actor.role == 'warehouse'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop reads anything
+      reason: the warehouse finds what to pick, and the shopkeeper sees what sold
+    public:
+      public_name: shop.list_orders
+      result_classes:
+        orders listed: accepted
+        refused: refused
+    interface:
+      through: a web page
+      enters:
+        stage: a stage, or nothing for every order
+      sees: each order with its id, unit and stage, and never its customer
+      updates: nothing
+    type: simple
+    trigger:
+      intent: list orders
+    announces:
+      - event.orders_listed
+    saved_together:
+      - the activity trail entry
+    sisters: []
+workflow.list_my_orders:
+  kind: workflow
+  title: List my orders
+  from:
+    - workflow.list_my_orders
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_1
+  value:
+    operation: list my orders
+    subdomain: shop
+    does: query
+    thing: order
+    inputs:
+      stage:
+        type: text
+        required: false
+        when_empty: ""
+        means: the stage to list, or nothing for every order
+    outcomes:
+      - my orders listed
+      - refused
+    filters:
+      match:
+        stage: stage
+      same_when: exactly
+      states:
+        - ordered
+        - paid
+        - picked
+        - shipped
+      when_none_given: lists every record
+    visible:
+      - unit
+      - stage
+    at_most: 100
+    authorization:
+      actors:
+        - shopper
+      account: true
+      when: actor.role == 'shopper'
+      refuses_with: Only a customer may do this. Join the shop first.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_shop reads anything
+      reason: a customer sees only their own orders
+    public:
+      public_name: shop.my_orders
+      result_classes:
+        my orders listed: accepted
+        refused: refused
+    interface:
+      through: a web page
+      enters:
+        stage: a stage, or nothing for every order
+      sees: their own orders, each with its id, unit and stage
+      updates: nothing
+    type: simple
+    trigger:
+      intent: list my orders
+    announces:
+      - event.my_orders_listed
+    saved_together:
+      - the activity trail entry
+    sisters: []

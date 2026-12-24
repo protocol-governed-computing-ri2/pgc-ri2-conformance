@@ -12,7 +12,8 @@ declaration:
   identified_by: declared_name
   declared_as: shopper
   signs_in_through: web_contacts::DBSC_SHOPPER
+  kind: person
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-4, digest: 61768e64075334c1a2ae87993d0af424ffb6371e5c35a96be4592eea77caf686}
+      - {question: B-4, digest: 5a8cb94581512401c9cc7aaafd972a6e879b59aa0b33a2434c8684c36f4de229}

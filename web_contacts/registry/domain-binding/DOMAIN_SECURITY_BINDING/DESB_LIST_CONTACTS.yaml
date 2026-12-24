@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [contacts_administrator]
         authorization:
-          when: "actor.name == 'contacts administrator'"
+          when: "actor.role == 'contacts administrator'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: only the administrator sees every contact
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: ebe585fdcb37db771ab10c15650892962053be30996867ff0f26890512fef591}
+      - {question: B-5, digest: 5885645151528506b42ec5872f77e554fb688363f685212cb3dd61470c87b241}

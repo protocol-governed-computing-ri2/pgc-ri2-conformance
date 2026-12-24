@@ -22,5 +22,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 02ea7bd82f6835ce4a13c3773c2f9f6093c3b6a713f48b5b0bb5a58e0eee786c}
+      - {question: O-1, digest: 752a2da497ac429c93557d201ee8901555ec77ed1aa3fae18faebdc3affbfb1e}
       - {question: O-2, digest: 7be201a5d8e8ed9e31d59483dfa3f68482a3946ec972647928c1af49b4bbbfa1}

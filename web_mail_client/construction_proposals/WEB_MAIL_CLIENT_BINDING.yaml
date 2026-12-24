@@ -1,14 +1,19 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_BINDING
-name: web_mail_client.1@local_unsigned.0
-baseline: 8675c590d7abf5d6f5f07de229f98883b566e8a8bb659c506a7183dee45ae1b8
+name: web_mail_client.2@local_unsigned.0
+baseline: 4cf1b8438e32c2857387fef0193f8f44b34435aee4f2437116b2ad9bceec6f0f
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_mail_client::DERB_LIST_INBOX, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_LIST_INBOX.yaml, sha256: 22cc743fc862ff3c56d60fac0412ab9d1e832f9abbca2be82828aaf0a7322928}
-  - {identity: web_mail_client::DERB_MARK_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_MARK_MESSAGE.yaml, sha256: 8651f2abbdf9dee6465d1783fe991a820911c803573c09fec2ae75bdce8295b5}
-  - {identity: web_mail_client::DERB_OPEN_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_OPEN_MESSAGE.yaml, sha256: 1dee83d2832e9488abfee1114babd28db228d512d6a1d440d3694ad2889790fe}
-  - {identity: web_mail_client::DERB_SEND_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_SEND_MESSAGE.yaml, sha256: e78ed383324796ac81a000c6956043f95fe7838c4589af15ca47904035ef7b8f}
-  - {identity: web_mail_client::DERB_SEND_NOTICE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_SEND_NOTICE.yaml, sha256: e1f9b877d0b580c11f9bddb47ad1034418564683210a055a0ff177f6d606a80e}
+  - {identity: web_mail_client::DERB_LIST_INBOX, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_LIST_INBOX.yaml, sha256: 3241c47266712fc2f568627365138507ca3e0e6756667a6e49d6707ed2ca6d9b}
+  - {identity: web_mail_client::DERB_MARK_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_MARK_MESSAGE.yaml, sha256: 76cc1c0f084b0983a48abaec1bff6224205a1d0791469fc5f72f6880985a749a}
+  - {identity: web_mail_client::DERB_OPEN_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_OPEN_MESSAGE.yaml, sha256: 6aff8817e493208fd9ac17129764ee03a013034d8144a9cb22df8f240b14d315}
+  - {identity: web_mail_client::DERB_SEND_MESSAGE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_SEND_MESSAGE.yaml, sha256: 5eb1fccad2a15b2965a009421f7ae40669f82711753fb88149dad9f69ac7f787}
+  - {identity: web_mail_client::DERB_SEND_NOTICE, file: ../registry/domain-binding/DOMAIN_EXECUTION_RUNTIME_BINDING/DERB_SEND_NOTICE.yaml, sha256: 771e6f1fb41db6c7d00af99d92741a6d738ad1fd37c1ac63530dff564efa1188}
+  - {identity: web_mail_client::DESB_LIST_INBOX, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_INBOX.yaml, sha256: 1b7aa3e577f8002d2aac9e1b55c54d151245f649269cae5fb623cca169ce0903}
+  - {identity: web_mail_client::DESB_MARK_MESSAGE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_MARK_MESSAGE.yaml, sha256: a4b06596998d0f80a839c75b6c4b6576137dc22efb43e2e89d5b0cc004f4f728}
+  - {identity: web_mail_client::DESB_OPEN_MESSAGE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_OPEN_MESSAGE.yaml, sha256: f7330000545ec37c7c859a1e50144ef2e9c873dd3aae309d6dad0bbd5a81987d}
+  - {identity: web_mail_client::DESB_SEND_MESSAGE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_SEND_MESSAGE.yaml, sha256: 8013dfe878abc2414094f548fbb9be2634a8e4bbb5a595e8e45bad49904a93f6}
+  - {identity: web_mail_client::DESB_SEND_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_SEND_NOTICE.yaml, sha256: 1536f239c796d075e2268b9c994fde42939d276dac0824b3fe6f919d2cab882d}

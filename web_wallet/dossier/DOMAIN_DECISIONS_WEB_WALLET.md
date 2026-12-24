@@ -1023,4 +1023,364 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
+- question: B-2
+  cr: 1
+  answer_digest: 98eec7b13e1099c73b0846ad6d96601ae7eb58bf967323e5cb4d843d9db49aee
+  designer_said: profile.authority: confirmed in the package, from the CR CR_1:scope.owner_principal
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 1
+  answer_digest: d14f13e5c0bd059adad4be8e9f9bb618526e4b0a11f8576ff664293d59548f96
+  designer_said: actor.web_contacts: confirmed in the package, from the CR CR_1:actor.web_contacts, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 1
+  answer_digest: 93a62434f8a096015d587f4486b7562b3056cd99e8fc56afe5aff476d7ef9ed6
+  designer_said: actor.wallet_operator: confirmed in the package, from the CR CR_1:actor.wallet_operator, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 1
+  answer_digest: 35956bdeca1751cda9fcfba816ec5dca32db75ec60e606a225edb4feb5c186b4
+  designer_said: actor.person: confirmed in the package, from the CR CR_1:actor.person, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 1
+  answer_digest: f09d443ea2cade5cc8c32424d68af8a55f3ca0d70ed3f8a37c28ede2ed5d86f4
+  designer_said: actor.web_contacts (decision), actor.wallet_operator (decision), actor.person (decision): confirmed in the package, from the CR CR_1:actor.person, CR_1:scope.change; CR_1:actor.wallet_operator, CR_1:scope.change; CR_1:actor.web_contacts, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: fc61ac2b0525d8d6fca5a1f61dd1289474ab03056f0896f7afe0872732d41726
+  designer_said: workflow.enroll_user: confirmed in the package, from the CR CR_1:workflow.enroll_user, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: a0eb5532c8d46d9aff8b18c5d7031c015682b4203299a42c1a8377a3b5d95030
+  designer_said: workflow.open_wallet: confirmed in the package, from the CR CR_1:workflow.open_wallet, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: b8b8e683dc53729e0d05b80e2e1ea776694847411b0542974d35ea4a57dbf15f
+  designer_said: workflow.list_wallets: confirmed in the package, from the CR CR_1:workflow.list_wallets, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: db9f9501675d83110aeb9681f2f3201d039df49f2573a1d686085a5ec282d6ee
+  designer_said: workflow.open_eth_wallet: confirmed in the package, from the CR CR_1:workflow.open_eth_wallet, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: 9a5198704cfac68d9ff7c1b5d80e5ec7f1ded85a9126d2eb2e99534a75887021
+  designer_said: workflow.open_btc_wallet: confirmed in the package, from the CR CR_1:workflow.open_btc_wallet, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: 131e57a5735d4431f17e0686ef8679df8587665281e06cb6d52eae56ea250190
+  designer_said: workflow.open_usd_wallet: confirmed in the package, from the CR CR_1:workflow.open_usd_wallet, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: 16217dbe8fb69f9c20f0bbcec1198b51f43dbaed8d72988e4122c7e4cd3b6a8e
+  designer_said: workflow.list_my_wallets: confirmed in the package, from the CR CR_1:workflow.list_my_wallets, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: 7c4946e0fc0b58bc6e49031fec6a73dfef818f4bc2fa0e5ad78c8119314a269d
+  designer_said: workflow.forget_user: confirmed in the package, from the CR CR_1:workflow.forget_user, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-5
+  cr: 1
+  answer_digest: af534334a62da61986fe47f29df86cffcca593da4ab8cdfb21acde1ec39be298
+  designer_said: workflow.enroll_user (decision), workflow.open_wallet (decision), workflow.list_wallets (decision), workflow.open_eth_wallet (decision), workflow.open_btc_wallet (decision), workflow.open_usd_wallet (decision), workflow.list_my_wallets (decision), workflow.forget_user (decision): confirmed in the package, from the CR CR_1:workflow.enroll_user, CR_1:scope.change; CR_1:workflow.forget_user, CR_1:scope.change; CR_1:workflow.list_my_wallets, CR_1:scope.change; CR_1:workflow.list_wallets, CR_1:scope.change; CR_1:workflow.open_btc_wallet, CR_1:scope.change; CR_1:workflow.open_eth_wallet, CR_1:scope.change; CR_1:workflow.open_usd_wallet, CR_1:scope.change; CR_1:workflow.open_wallet, CR_1:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 8fb3ccea8f413c0c3226ed283516a13b8f03b378fd25f64df6faa636397ef23d
+  designer_said: enroll_user/case.enrolls: confirmed in the package, from the CR enroll_user/case.enrolls, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 9d3a2fcc969784310cd7a8f6c4f66b04e9d62fd57714cb806ec1886bf9f0ba4c
+  designer_said: enroll_user/case.enrolled_once: confirmed in the package, from the CR enroll_user/case.enrolled_once, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: a7f4c34f784f43016b5e56f6d740e93cdf8800c8aacbc8840d257d9e5f97754a
+  designer_said: enroll_user/case.only_web_contacts: confirmed in the package, from the CR enroll_user/case.only_web_contacts, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 664b6f123630d35341df14a04713d389a40877dd0d8bb073f1e8f0f22c5780dd
+  designer_said: open_wallet/case.another_wallet: confirmed in the package, from the CR open_wallet/case.another_wallet, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 9cf26fa81abd354ee80c45c832148a33b94bb58e70791f4611ce983eb74f4f14
+  designer_said: open_wallet/case.only_operator: confirmed in the package, from the CR open_wallet/case.only_operator, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 39d052b1841242418c8c20b252735f19d6da8dd3c84fd45cebca13da1a88411a
+  designer_said: list_wallets/case.operator_lists: confirmed in the package, from the CR list_wallets/case.operator_lists, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 8f7dcec4a6e23c21a41ad60f286144e036951493d47a75a8f341327f8d5ce48a
+  designer_said: list_wallets/case.only_operator: confirmed in the package, from the CR list_wallets/case.only_operator, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: edc2a8af1421f4dd6d05a6b18623e644f06ab5b1af973c79ad3cbc34c8886d8b
+  designer_said: open_wallet/case.unknown_kind: confirmed in the package, from the CR open_wallet/case.unknown_kind, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: da381e14307dab12c6df7def5eb9a40c75f43df7ff5221a13c857c30cae78779
+  designer_said: open_eth_wallet/case.opens: confirmed in the package, from the CR open_eth_wallet/case.opens, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 1dfbc57f6456a2224f3431b4cb0af5e6bda7c76f2740d4794272489e7c549d5f
+  designer_said: open_btc_wallet/case.opens: confirmed in the package, from the CR open_btc_wallet/case.opens, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: fae443b8bb5c0d1e9fc147a5f04f2712a6dbf867c83f9394b7bd112d21942cab
+  designer_said: open_usd_wallet/case.opens: confirmed in the package, from the CR open_usd_wallet/case.opens, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: a3c07fe73dc63bb66030a0eec1b25ed3d96d627ce8656ae9432b551696a39984
+  designer_said: open_eth_wallet/case.only_operator: confirmed in the package, from the CR open_eth_wallet/case.only_operator, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: ae4140394d2eeb0babf945b073dca5a0bbf8c0c1f2a2c076815389e6fd48b105
+  designer_said: open_btc_wallet/case.only_operator: confirmed in the package, from the CR open_btc_wallet/case.only_operator, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 826f6142dd5c1e9f7ccba4e3d3e077b2d80c6c1069aeb1ce92ee0f598306ac4a
+  designer_said: open_usd_wallet/case.only_operator: confirmed in the package, from the CR open_usd_wallet/case.only_operator, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 8b839d4c3138c95347bbe2541009a540d8bb83da5610798a59621eb27273d3f1
+  designer_said: open_eth_wallet/case.other_kind: confirmed in the package, from the CR open_eth_wallet/case.other_kind, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: c08db0151415492c8ee8c11a7a7c33f068dfec730cd46f6c2ec6afd4a3a4bfb3
+  designer_said: open_btc_wallet/case.other_kind: confirmed in the package, from the CR open_btc_wallet/case.other_kind, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: a1c0ca0dd7746acb227a16ad59bcab20f5cd21f0239b24dd1b587e62f422fd59
+  designer_said: open_usd_wallet/case.other_kind: confirmed in the package, from the CR open_usd_wallet/case.other_kind, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: dd8b9e7f3bc9f10561fdbe9285b756af86d547eb8860cd85e411519acdcf148b
+  designer_said: list_my_wallets/case.own_wallets: confirmed in the package, from the CR list_my_wallets/case.own_wallets, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 1af79744431684c9a3ea47e32ec85f30c1d65417c90bb1196140b87778bce14d
+  designer_said: list_my_wallets/case.no_wallet: confirmed in the package, from the CR list_my_wallets/case.no_wallet, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 31be67a280f0336e76d1088d4a804c07e436bd15c4ff907e1b0e72ee2eb759bb
+  designer_said: list_my_wallets/case.operator_refused: confirmed in the package, from the CR list_my_wallets/case.operator_refused, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: d193e3bafea2afec9bd364518174ac35407643dcbd82fd1b141f14de0f6cea1d
+  designer_said: forget_user/case.forgets: confirmed in the package, from the CR forget_user/case.forgets, testing.references, forget_user/testing.defaults, forget_user/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: df61df6c376e7f5a2f5a3265b2a02278b87716febbe502c16b8358e2433d94a3
+  designer_said: list_my_wallets/case.forgotten: confirmed in the package, from the CR list_my_wallets/case.forgotten, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 24d34c3560949a9477e05e852bfe0259b49546018ab493a187f0c1712088172b
+  designer_said: forget_user/case.not_enrolled: confirmed in the package, from the CR forget_user/case.not_enrolled, testing.references, forget_user/testing.defaults, forget_user/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 0e2875649a3e9a167150db330236cb416d733dc34af16240353b0af9b8e5c613
+  designer_said: forget_user/case.only_web_contacts: confirmed in the package, from the CR forget_user/case.only_web_contacts, testing.references, forget_user/testing.defaults, forget_user/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 64671f568f23796cab19b850b79a2b754a023c413ee0cd903aee3ee36ab2ee5b
+  designer_said: open_wallet/case.unknown_user: confirmed in the package, from the CR open_wallet/case.unknown_user, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: d86c1c2b581fe78b0499cf29239bfedc0bea42e03f032c423944c4d10aa95fec
+  designer_said: open_eth_wallet/case.unknown_user: confirmed in the package, from the CR open_eth_wallet/case.unknown_user, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: d7312306bdce88bc60b2894562032e4e514788078675860ab77eed28ea5e69af
+  designer_said: open_btc_wallet/case.unknown_user: confirmed in the package, from the CR open_btc_wallet/case.unknown_user, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 98f577c15096c819eb055373e650ef8f1b1e13acaab54735bd9968eff8150fae
+  designer_said: open_usd_wallet/case.unknown_user: confirmed in the package, from the CR open_usd_wallet/case.unknown_user, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: a569980794b764d60188a3ee245b577238cf1ce309e5a21660230bb27f579d15
+  designer_said: open_wallet/case.unheld: confirmed in the package, from the CR CR_1:open_wallet/case.unheld, CR_1:actor.wallet_operator
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: cfd063030d612181a2d4d5e0ee4a68b94b3e1298a2c0f25b2fa186c7a6198498
+  designer_said: open_wallet/case.revoked: confirmed in the package, from the CR CR_1:open_wallet/case.revoked, CR_1:actor.wallet_operator
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 3df1cd4be81bcf74be2014f153a9ffa8b4bc87bd2dd0adf0b5dd7fab7a6be0b5
+  designer_said: enroll_user/case.enrolls (decision), enroll_user/case.enrolled_once (decision), enroll_user/case.only_web_contacts (decision), open_wallet/case.another_wallet (decision), open_wallet/case.only_operator (decision), list_wallets/case.operator_lists (decision), list_wallets/case.only_operator (decision), open_wallet/case.unknown_kind (decision), open_eth_wallet/case.opens (decision), open_btc_wallet/case.opens (decision), open_usd_wallet/case.opens (decision), open_eth_wallet/case.only_operator (decision), open_btc_wallet/case.only_operator (decision), open_usd_wallet/case.only_operator (decision), open_eth_wallet/case.other_kind (decision), open_btc_wallet/case.other_kind (decision), open_usd_wallet/case.other_kind (decision), list_my_wallets/case.own_wallets (decision), list_my_wallets/case.no_wallet (decision), list_my_wallets/case.operator_refused (decision), forget_user/case.forgets (decision), list_my_wallets/case.forgotten (decision), forget_user/case.not_enrolled (decision), forget_user/case.only_web_contacts (decision), open_wallet/case.unknown_user (decision), open_eth_wallet/case.unknown_user (decision), open_btc_wallet/case.unknown_user (decision), open_usd_wallet/case.unknown_user (decision), open_wallet/case.unheld (decision), open_wallet/case.revoked (decision): confirmed in the package, from the CR CR_1:open_wallet/case.revoked, CR_1:actor.wallet_operator; CR_1:open_wallet/case.unheld, CR_1:actor.wallet_operator; enroll_user/case.enrolled_once, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; enroll_user/case.enrolls, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; enroll_user/case.only_web_contacts, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; forget_user/case.forgets, testing.references, forget_user/testing.defaults, forget_user/testing.notation; forget_user/case.not_enrolled, testing.references, forget_user/testing.defaults, forget_user/testing.notation; forget_user/case.only_web_contacts, testing.references, forget_user/testing.defaults, forget_user/testing.notation; list_my_wallets/case.forgotten, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.no_wallet, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.operator_refused, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.own_wallets, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_wallets/case.only_operator, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation; list_wallets/case.operator_lists, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation; open_btc_wallet/case.only_operator, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.opens, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.other_kind, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.unknown_user, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_eth_wallet/case.only_operator, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.opens, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.other_kind, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.unknown_user, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_usd_wallet/case.only_operator, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.opens, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.other_kind, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.unknown_user, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_wallet/case.another_wallet, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.only_operator, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.unknown_kind, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.unknown_user, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
 ```

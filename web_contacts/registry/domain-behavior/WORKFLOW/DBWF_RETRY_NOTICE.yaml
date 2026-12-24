@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: retry_notice
     inputs:
-      contact: {holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
+      contact: {by: current_email, holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
     key: contact
     affects:
       - {target: web_contacts::DPOT_CONTACT, change: awaiting notice, from: notice_failed, to: awaiting_notice}
@@ -41,5 +41,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 925333f7a406d46e34c86b3727f4509eed1a04e61a127b2e7dfc59cbaf320ef7}
+      - {question: O-1, digest: da4120d355f63a7f63be78e1aa7bae522d31d4c375b249cf52a570f6c535ef8a}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

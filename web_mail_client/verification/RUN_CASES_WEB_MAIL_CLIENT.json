@@ -234,12 +234,13 @@
  ],
  "run_cases": [
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "6483786485dbc4e1975c45c49ad0eab4bfee765a16787578fb987275abb1616e",
     "item": 1,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 1,
    "expect": {
     "announces": [
@@ -252,6 +253,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -299,12 +306,13 @@
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "379518102c9e4f1e2c4a8dd3e0badae0b1531151637e5e483fb761fd00a33cbf",
     "item": 2,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 2,
    "expect": {
     "announces": [
@@ -317,6 +325,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -336,12 +350,13 @@
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "5d05e40d6f9cdc013921e7724dd97a661b47405c5992a62b1f7ac165ad4d67fa",
     "item": 3,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 3,
    "expect": {
     "announces": [],
@@ -354,6 +369,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -401,12 +422,13 @@
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "a99d6fe0ebb25a50c2d9ee7378f05619d861c7cdaa1cc3c89dfcb01487709ae3",
     "item": 4,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 4,
    "expect": {
     "announces": [],
@@ -419,6 +441,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -438,12 +466,13 @@
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "0d3b2a772a35c7cc729949e4c966f6e9fb287545a79b88fb197e8d156c326f7d",
     "item": 5,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 5,
    "expect": {
     "announces": [],
@@ -456,6 +485,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -475,12 +510,13 @@
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "e5944df17fc9f37cd76880d42ba79c73c85e389573662787c6cabc08e63743ab",
     "item": 6,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 6,
    "expect": {
     "announces": [
@@ -493,6 +529,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -540,12 +582,13 @@
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "9f0302352740453aed86a5b65daa5c51ce3e121167aad69d3d8c96d7931cbace",
     "item": 7,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 7,
    "expect": {
     "announces": [],
@@ -558,6 +601,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -578,12 +627,13 @@
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "5e8c5e52d4811cab1624fb6e104ffda8ab14132dcceaeca69ef808b3132e94c3",
     "item": 8,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 8,
    "expect": {
     "announces": [],
@@ -596,6 +646,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -677,16 +733,17 @@
     "page": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_LIST_INBOX#command",
+   "stops_at": "web_mail_client::DESB_LIST_INBOX#role",
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "4551618dc5b72c08e12922ead5b3858afdebfcc9ba8b3de6428416df4d84d8a0",
     "item": 10,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 10,
    "expect": {
     "announces": [
@@ -699,6 +756,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -746,12 +809,13 @@
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "e95718f6ad49908cde581ae5dde4dac90146c4aebb94b8c6a121ca707c442d87",
     "item": 11,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 11,
    "expect": {
     "announces": [],
@@ -764,6 +828,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -811,12 +881,13 @@
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "0715acd02b56affb92aece7ba992280096556c216ef7517901321445d669871e",
     "item": 12,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 12,
    "expect": {
     "announces": [],
@@ -829,6 +900,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -876,12 +953,13 @@
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "04dc8d09a4a4e3e94bc11d9b71c1506bca12c91dfb521a83abfe043721f389f1",
     "item": 13,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 13,
    "expect": {
     "announces": [],
@@ -894,6 +972,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -941,12 +1025,13 @@
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "ca67f73327d15b21df368e745a87b0323af319e682c189981d78f8b1cec314e3",
     "item": 14,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 14,
    "expect": {
     "announces": [],
@@ -959,6 +1044,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -979,12 +1070,13 @@
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "0bb993e9da3c7b2833d0c20ce3c5e98010f712c9f985bc018e4c269d21a29763",
     "item": 15,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 15,
    "expect": {
     "announces": [],
@@ -997,6 +1089,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1078,16 +1176,17 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_OPEN_MESSAGE#command",
+   "stops_at": "web_mail_client::DESB_OPEN_MESSAGE#role",
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "37db1c93a5795f32079ff0de061bbdb1729cd32a24ed015dd2413d927178fc7e",
     "item": 17,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 17,
    "expect": {
     "announces": [
@@ -1100,6 +1199,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -1148,12 +1253,13 @@
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "efb64586ec508f6ee470f47eae11d7cb72a0d184ee19c0c60fa6483ba61712b8",
     "item": 18,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 18,
    "expect": {
     "announces": [],
@@ -1166,6 +1272,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -1214,12 +1326,13 @@
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "140d30c3f913481dc54dfa0ac751af8c21ec7becaf7dede911b146608a612fe2",
     "item": 19,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 19,
    "expect": {
     "announces": [
@@ -1232,6 +1345,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -1280,12 +1399,13 @@
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "49307613ec0d4fde4f356e8065b5cc09b937c4528c581edea6aabf2bac0381f1",
     "item": 20,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 20,
    "expect": {
     "announces": [
@@ -1298,6 +1418,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -1346,12 +1472,13 @@
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "a5e6a53067b789b73448d3c179920c006f649c8238f5e19cda595be3e0fe6f40",
     "item": 21,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 21,
    "expect": {
     "announces": [],
@@ -1364,6 +1491,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -1412,12 +1545,13 @@
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "c8d95a8b9fa68baaa390d75f57f67ad2dac9abf24ed5117854f5f46d43d3d6de",
     "item": 22,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 22,
    "expect": {
     "announces": [],
@@ -1430,6 +1564,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -1478,12 +1618,13 @@
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "9f4246526d06a86e89f79b21f51e154e891348b6180812153854c199ee473b48",
     "item": 23,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 23,
    "expect": {
     "announces": [],
@@ -1496,6 +1637,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [
@@ -1544,12 +1691,13 @@
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "f77a1d2f718699d9bfe2081a2f7469f825f631c3b03bbec2b3b7c5ac7aa0a775",
     "item": 24,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 24,
    "expect": {
     "announces": [],
@@ -1562,6 +1710,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1583,12 +1737,13 @@
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "71ac8de6462f3b11633fd4f972c3a31fa36f350219376aca7ca6aeffee44ef70",
     "item": 25,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 25,
    "expect": {
     "announces": [],
@@ -1601,6 +1756,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1684,16 +1845,17 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_MARK_MESSAGE#command",
+   "stops_at": "web_mail_client::DESB_MARK_MESSAGE#role",
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "198763844eb60872870cdf798b17e0b1adf6f8620ea4029f5914c44752f3d69b",
     "item": 27,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 27,
    "expect": {
     "announces": [
@@ -1706,6 +1868,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1727,12 +1895,13 @@
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "00364f424a463951d751276f7cc763f1ffe6cbbcecbdf952fedcd3f2057fb055",
     "item": 28,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 28,
    "expect": {
     "announces": [
@@ -1745,6 +1914,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1766,12 +1941,13 @@
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "c5fb7f5ef1617e9b91e78b1b713b381d2c21ee30fa0f2a201bae85cb0616e40b",
     "item": 29,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 29,
    "expect": {
     "announces": [
@@ -1784,6 +1960,12 @@
     "shows": null
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1805,12 +1987,13 @@
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "32e82e709260189756c3f560790641a07b813dc447eac5fba2e0bee2e0d273d1",
     "item": 30,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 30,
    "expect": {
     "announces": [],
@@ -1823,6 +2006,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1844,12 +2033,13 @@
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "668289029b8c18b2048f104062bff3019ad3e6b0f50d87c3bf0c4354bd2b61f9",
     "item": 31,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 31,
    "expect": {
     "announces": [],
@@ -1862,6 +2052,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1883,12 +2079,13 @@
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "11ef8ee285928a6f8f25b583bbdeab92c0bd631d46f80ef3aa4ec91f7b81bf7f",
     "item": 32,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 32,
    "expect": {
     "announces": [],
@@ -1901,6 +2098,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1923,12 +2126,13 @@
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "e5e11104a1595a2359ce043ef51865d894d91b9501fad9ca3b69a1dfcafd6d40",
     "item": 33,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 33,
    "expect": {
     "announces": [],
@@ -1941,6 +2145,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -1998,7 +2208,7 @@
     "to": "friend@example.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_SEND_MESSAGE#command",
+   "stops_at": "web_mail_client::DESB_SEND_MESSAGE#role",
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
@@ -2041,12 +2251,13 @@
    "workflow": "web_mail_client::DBWF_SEND_NOTICE"
   },
   {
+   "acting_as": "mailbox owner",
    "answer": {
     "digest": "f976bd4397820790ce47478584b8525c59c377630f73204c58ea48833419dd9a",
     "item": 36,
     "question": "O-5"
    },
-   "caller": "mailbox owner",
+   "caller": "fakepeachy@gmail.com",
    "case": 36,
    "expect": {
     "announces": [],
@@ -2059,6 +2270,12 @@
     }
    },
    "given": null,
+   "holds": [
+    {
+     "principal": "fakepeachy@gmail.com",
+     "role": "mailbox owner"
+    }
+   ],
    "mailbox": {
     "after": {
      "inbox": [],
@@ -2076,7 +2293,7 @@
     "text": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_SEND_NOTICE#command",
+   "stops_at": "web_mail_client::DESB_SEND_NOTICE#role",
    "workflow": "web_mail_client::DBWF_SEND_NOTICE"
   }
  ]

@@ -6,6 +6,9 @@ empty store. The requests under `given` are the requests of the cases the run ca
 `after`, and each must end as its operation says it ends. Then the case's own request runs.
 
 - **A caller is a person,** named by the `sample_name` of the actor the run case names.
+  When that actor is a role, the person acts in it (`acting_as`) and holds it when the case
+  starts. A case lists under `unheld` a role its caller never held, and under `revoked` a
+  role the owner revoked before its request runs.
 - **`changes` lists every record the case's request changes,** from the workflow card's
   `affects`, when the case ends in the operation's success outcome. A created record holds at
   least the fields shown. An empty list means the store stays as it was.
@@ -26,12 +29,14 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact reference: "a1f4e09c"}
   changes: []
 - case: 3
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given: []
   request: {contact reference: "a1f4e09c"}
   changes: []
 - case: 4
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls", kind: "ETH"}
@@ -44,7 +49,8 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {user: "@enroll_user_case_enrolls", kind: "ETH"}
   changes: []
 - case: 6
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
   request: {}
@@ -56,27 +62,31 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {}
   changes: []
 - case: 8
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls", kind: "EUR"}
   changes: []
 - case: 9
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls"}
   changes:
     - {type: wallet, change: created, record: {stage: open}}
 - case: 10
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls"}
   changes:
     - {type: wallet, change: created, record: {stage: open}}
 - case: 11
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls"}
@@ -101,19 +111,22 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {user: "@enroll_user_case_enrolls"}
   changes: []
 - case: 15
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls", kind: "BTC"}
   changes: []
 - case: 16
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls", kind: "USD"}
   changes: []
 - case: 17
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "@enroll_user_case_enrolls", kind: "BTC"}
@@ -131,7 +144,8 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {}
   changes: []
 - case: 20
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}}
   request: {}
@@ -157,29 +171,52 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {user: "5c7d2e81"}
   changes: []
 - case: 24
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "a1f4e09c"}
   changes: []
 - case: 25
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given: []
   request: {user: "nobody", kind: "ETH"}
   changes: []
 - case: 26
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given: []
   request: {user: "nobody", kind: "ETH"}
   changes: []
 - case: 27
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given: []
   request: {user: "nobody", kind: "BTC"}
   changes: []
 - case: 28
-  caller: "wallet operator"
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
   given: []
   request: {user: "nobody", kind: "USD"}
+  changes: []
+- case: 29
+  cr: 1
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
+  unheld: ["wallet operator"]
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+  request: {user: "@enroll_user_case_enrolls", kind: "ETH"}
+  changes: []
+- case: 30
+  cr: 1
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
+  revoked: ["wallet operator"]
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+  request: {user: "@enroll_user_case_enrolls", kind: "ETH"}
   changes: []
 ```

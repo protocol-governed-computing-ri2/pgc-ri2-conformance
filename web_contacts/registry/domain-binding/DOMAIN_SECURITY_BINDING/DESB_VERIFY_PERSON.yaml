@@ -14,11 +14,11 @@ declaration:
       command:
         actors: [member_domain]
         authorization:
-          when: "actor.name == 'member domain'"
+          when: "actor.role == 'member domain'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: web_contacts is the single source of people. Every other member serves only a registered person
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 4423a6fd98e56c1bea00dc700c7ecc792a75f7764f12f7e217ea720b494da2a8}
+      - {question: B-5, digest: 1b56173e6f55124d12a5a7b06d38c555ef4105c2a418fde11c7460382c925f79}

@@ -1,12 +1,27 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_POLICY
-name: web_fun.0@local_unsigned.0
-baseline: f1002f8df71a511cd068452e5a72e6ebe9f3b63186d65c648a5fd028509d4973
+name: web_fun.1@local_unsigned.0
+baseline: 535b6dfdee86a9afe68c41ed75c39e16fe0306300d6b39a0ee2e02c1ce64f366
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_fun::DPCN_WEB_FUN, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_FUN.yaml, sha256: 1da45e0d5e01657652a37df4b10d2c9c5f2270ecd77e34b585c3ff5ebb4c1c6d}
-  - {identity: web_fun::DPNP_WEB_FUN, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_FUN.yaml, sha256: 97176774127b6aa0fdadf9362842bc96200d9819b68ee14dd37dcb8b74ce75c8}
-  - {identity: web_fun::DPSD_COLLATZ_CONJECTURE, file: ../registry/domain-policy/SUBDOMAIN/DPSD_COLLATZ_CONJECTURE.yaml, sha256: 9a05961be91ff4c596122275208a45cfce24097e7bfce54b18ede7faf615d6bb}
+  - {identity: web_fun::DPAU_WEB_FUN, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_FUN.yaml, sha256: 8903f0e1827bf74ff1758c1e2c7375659aa02574c1aeacf4c5e28a0ba51321c9}
+  - {identity: web_fun::DPCN_WEB_FUN, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_FUN.yaml, sha256: f7683875a1fccca45148ff832d8b5d62ba115b90bc4706f602092870cbd93c8f}
+  - {identity: web_fun::DPNP_WEB_FUN, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_FUN.yaml, sha256: 140757f581de0490f60dee1023b307c7997a697b7fbd2fa36b44c70764db4d6f}
+  - {identity: web_fun::DPSD_COLLATZ_CONJECTURE, file: ../registry/domain-policy/SUBDOMAIN/DPSD_COLLATZ_CONJECTURE.yaml, sha256: a5622c9bd6f55e3fa81873d12e4b0723dcd42b87362e97674ba8716242d24bdb}
+removes:
+  - web_fun::DBAC_COLLATZ_USER
+  - web_fun::DBCC_APPEND_THE_RUN
+  - web_fun::DBCC_CHECK_COMPUTE_SEQUENCE
+  - web_fun::DBCC_WORK_OUT_THE_SEQUENCE
+  - web_fun::DBCS_APPEND_THE_RUN
+  - web_fun::DBCT_WORK_OUT_THE_SEQUENCE
+  - web_fun::DBEV_SEQUENCE_COMPUTED
+  - web_fun::DBTE_COMPUTE_SEQUENCE
+  - web_fun::DBTI_COMPUTE_SEQUENCE
+  - web_fun::DBWF_COMPUTE_SEQUENCE
+  - web_fun::DERB_APPEND_THE_RUN
+  - web_fun::DERB_WORK_OUT_THE_SEQUENCE
+  - web_fun::DESB_COMPUTE_SEQUENCE

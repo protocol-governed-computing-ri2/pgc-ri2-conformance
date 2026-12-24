@@ -13,7 +13,7 @@ declaration:
     - grant: command
       command:
         actors: [web_shop]
-        authorization: {when: "actor.name == 'web_shop'", refuses_with: Not authorized., checked: before_the_entries}
+        authorization: {when: "actor.role == 'web_shop'", refuses_with: Not authorized., checked: before_the_entries}
       reason: "web_shop serves only a person who holds a wallet, under its own reference for them"
     - grant: request_shopper
       service: {contract: web_contacts::DBSC_SHOPPER, from: web_shop}
@@ -21,5 +21,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: c8395753f7a3fe47f98642b346b3525652f28a3c872ce5e8a18e45c25ab6982d}
+      - {question: B-5, digest: b69976ab5c1b8a4d8972be69e73b303b993a48118d412de2eab12006fafe5d9c}
       - {question: O-6, digest: c2e7ac53362a9140ddc75e5109c8f9d29d3659b5afd97dca7f0f576d0068df1a}

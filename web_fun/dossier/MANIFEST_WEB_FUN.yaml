@@ -8,3 +8,10 @@ changes:
     approval:
       by: the web_fun domain owner
       package: e0a441748258328a00574cd97bc1562458c28722de21f9b9db89653c2523159e
+  - cr: 1
+    request: change_requests/cr_1/CR_1_PARENT_WEB_FUN.md
+    diff: CR_1_DIFF_WEB_FUN.md
+    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_FUN.md
+    approval:
+      by: the web_fun domain owner
+      package: d82fec7c09be6ed4632c3aa3db95b0b2abec20c935429c7b47dd3b0238af8056

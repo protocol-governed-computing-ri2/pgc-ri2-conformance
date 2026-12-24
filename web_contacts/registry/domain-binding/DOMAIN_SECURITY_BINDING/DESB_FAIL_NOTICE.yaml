@@ -14,7 +14,7 @@ declaration:
       command:
         actors: [web_mail_client]
         authorization:
-          when: "actor.name == 'web_mail_client'"
+          when: "actor.role == 'web_mail_client'"
           refuses_with: Not authorized.
           checked: before_the_entries
       reason: "only the notice's reply or its deadline fails a notice (workflow.fail_notice)"
@@ -33,7 +33,7 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 154fa65f572927c7791237ad1cfdc7b4867a71d59b1fc4d84c4163fe7c5be8bf}
+      - {question: B-5, digest: 6966083d8cd6f84d39686b3ed7a7044d85451c514fa20544a6c0c2bc8d2c21a4}
       - {question: O-6, digest: 6366e15c5890c7a30c418dfff64824f95e9ffc294c1680824f3f18cf4e139c95}
       - {question: O-6, digest: 511b9e39e88c49bc3429eec8676d5cad21511599a4c0983828bc4ab1e69987f6}
       - {question: O-6, digest: 4c7a91bed2414bb98ad023067cbbb26d1cecda4e98d9007f1cd4472ec6edc9aa}

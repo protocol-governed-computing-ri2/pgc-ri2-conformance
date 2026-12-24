@@ -13,12 +13,9 @@ declaration:
     - grant: command
       command:
         actors: [person]
-        authorization:
-          when: "actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+        authorization: {when: "actor.role == 'person'", refuses_with: Not authorized., checked: before_the_entries}
       reason: "only the person changes their own current email; staff and member roles never do (actor.contacts_administrator, actor.member_domain)"
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: e85fd24802a88032f0dde5bcd7442e992a7e80ca705745f1db910386c04f5259}
+      - {question: B-5, digest: 1dd633c5fe8210e99e8a689794e561a3f660af342515bf506bd28f06d5ed798e}

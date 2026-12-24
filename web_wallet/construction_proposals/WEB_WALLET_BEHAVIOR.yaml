@@ -1,15 +1,15 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_BEHAVIOR
-name: web_wallet.0@local_unsigned.0
-baseline: 4f0fe5314b6618a74a63ad899a11a7d5a9e6d4747e60241d17753d9c34fd3685
+name: web_wallet.1@local_unsigned.0
+baseline: 572a2c30aad88343efd5a446c7529ddcdc3b6b4ef44a58c3d43fb29893316c69
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_wallet::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: e02c16a8783cd8d9ecc141a208c0b10753b8694c7833dca7479090aa31417020}
-  - {identity: web_wallet::DBAC_WALLET_OPERATOR, file: ../registry/domain-behavior/ACTOR/DBAC_WALLET_OPERATOR.yaml, sha256: a6f6f2eabe803b8a7862197f1abf021f0dfa6dfbdbb71e0dce6508db765c8554}
-  - {identity: web_wallet::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 3564fb8dc219ec238f2ed6b945f172cf997dcde9d9dce0eddcf13e20c6a215b8}
+  - {identity: web_wallet::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 7dc47648c84612c32b091054e20c5083b05b3bffdda9f21406b5862ccdb33d1c}
+  - {identity: web_wallet::DBAC_WALLET_OPERATOR, file: ../registry/domain-behavior/ACTOR/DBAC_WALLET_OPERATOR.yaml, sha256: 86502dfce03fbc2f56b78747b128e99ad11a4e904979567fa0a1465b61987022}
+  - {identity: web_wallet::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 56c7aa60adb9a02ee61db865c5af56eca4b1dd31b9e94f900706c696fbe11e38}
   - {identity: web_wallet::DBCC_CHECK_OPEN_BTC_WALLET, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_BTC_WALLET.yaml, sha256: 10af4e428980f7f7e7da3057e2853b7fa11255d30a68ea57d10f9316e49bf186}
   - {identity: web_wallet::DBCC_CHECK_OPEN_ETH_WALLET, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_ETH_WALLET.yaml, sha256: e5f00267699e7212a17dbb4ca8c629e648d8e97900842601f28fad597fb39bd2}
   - {identity: web_wallet::DBCC_CHECK_OPEN_USD_WALLET, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_OPEN_USD_WALLET.yaml, sha256: 8ef09113c4c2f17d1012605bcb0a783f358829c73ec9dfe8b55216afcb24f512}
