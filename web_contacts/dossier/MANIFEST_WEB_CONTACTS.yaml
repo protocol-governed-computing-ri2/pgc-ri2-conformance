@@ -36,3 +36,10 @@ changes:
     approval:
       by: the web_contacts domain owner
       package: 27f974255630df7937c8f05a837ed5a1c6b5a930a0522703d9c50949fefa0edb
+  - cr: 5
+    request: change_requests/cr_5/CR_5_PARENT_WEB_CONTACTS.md
+    diff: CR_5_DIFF_WEB_CONTACTS.md
+    ledger: CR_5_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
+    approval:
+      by: the web_contacts domain owner
+      package: e08390e2ae0871630d48287f5158cab0abe8bfa010f02c8b00240c15185e8b12

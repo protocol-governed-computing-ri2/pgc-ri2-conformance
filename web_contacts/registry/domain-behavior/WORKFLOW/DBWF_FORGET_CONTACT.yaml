@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: forget_contact
     inputs:
-      contact: {holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
+      contact: {by: current_email, holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
     key: contact
     affects:
       - target: web_contacts::DPOT_CONTACT
@@ -47,5 +47,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 522b8f2cbd1b2519ca039d23e5387a7a7c53c163d189e25ad5d09301a8f7799a}
+      - {question: O-1, digest: 5f45263c0138916f9bf8bcfe857ddbe32e46f80e8cd5a39cc61f6487f3d3ddda}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

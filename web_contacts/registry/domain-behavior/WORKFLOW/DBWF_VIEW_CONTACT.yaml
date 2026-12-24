@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: view_contact
     inputs:
-      contact: {holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
+      contact: {by: current_email, holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
     reads: [web_contacts::DPOT_CONTACT]
   ingress: web_contacts::DBTI_VIEW_CONTACT
   egress: web_contacts::DBTE_VIEW_CONTACT
@@ -35,5 +35,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: dded442490691b98f6b8d0fdf4335622789aaaaa27dd116b280d725eb1571686}
+      - {question: O-1, digest: 0b634c90adef2129b0b56c4da6a27f50a761c6004f9ef7f9570479b13ddd5105}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

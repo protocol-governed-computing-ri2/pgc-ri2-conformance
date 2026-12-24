@@ -5,19 +5,19 @@
   "against_a_planted_defect": 0,
   "file": "RUN_CASES_WEB_CONTACTS.json",
   "run_cases": 68,
-  "sha256": "d3a6074f3330ac14f15feefe28f19086ebb7c04524d6e07d69fa5823527dd7ae"
+  "sha256": "29663bbf2d9efcf8b4ba3ed8961dc3f119a1b72b3152f7da2a4bce603db5dce9"
  },
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_CONTACTS.md",
-  "sha256": "f6942e80daab337613f5874aa0c296be13f42883bf35de93dae66d9cf3f62026"
+  "sha256": "826b5ac3697ce3a6544cf9c811de8c5dc0f8c1b66c06c01bcb85da216a77defe"
  },
  "domain": "web_contacts",
  "elements": [
   {
    "answers": [
     {
-     "digest": "b974506010641c372d68a4df9c66d7cd760bb6ce6eecfef4eabf5ec7bdf7975e",
+     "digest": "7bcafdd3fc09ea4df62e922e82e01800da640638e4fcdaf59c342d3dfbac321e",
      "question": "B-4"
     }
    ],
@@ -27,7 +27,7 @@
    ],
    "identity": "web_contacts::DBAC_CONTACTS_ADMINISTRATOR",
    "kind": "actor",
-   "sha256": "f7878a4a26b427e54a66e5a7a2c5156486c6a39be2d6d5221bbd2d458d1e5680"
+   "sha256": "38c9418df977b02a9ba4da96d1e025621cff00fff7d7c43d8420a70cf08ec988"
   },
   {
    "answers": [
@@ -107,7 +107,7 @@
   {
    "answers": [
     {
-     "digest": "02ea7bd82f6835ce4a13c3773c2f9f6093c3b6a713f48b5b0bb5a58e0eee786c",
+     "digest": "752a2da497ac429c93557d201ee8901555ec77ed1aa3fae18faebdc3affbfb1e",
      "question": "O-1"
     },
     {
@@ -121,7 +121,7 @@
    ],
    "identity": "web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL",
    "kind": "capability_contract",
-   "sha256": "dde03c2eeeabcdd03ea67d7989b6b4e1b3f45e522988797e77da0298bb226210"
+   "sha256": "a0a4f8395e5629b613f03f9d058d37ba9af0a6798623836b66ff85e1e3f7abc6"
   },
   {
    "answers": [
@@ -472,7 +472,7 @@
      "question": "B-6"
     },
     {
-     "digest": "de7eacfaefc70696a858c8fb449f068aa1123e481aaf459052dc6c73a0853bd8",
+     "digest": "a0e2dd6acae58e8e66b416df046d99b1ec0e31c86adce0f2902e3cfb09bab29e",
      "question": "O-1"
     }
    ],
@@ -482,7 +482,7 @@
    ],
    "identity": "web_contacts::DBTE_ACCEPT_KYC",
    "kind": "transport_egress",
-   "sha256": "9c3f5d2a5e05c80e2a41b345d215013513b08e40f4de43b34b2bd50777acba83"
+   "sha256": "695ed1b2d4a28cd670988049d9ca4c7d22f45432a7ae37b5ae0bcb4d1637370e"
   },
   {
    "answers": [
@@ -491,7 +491,7 @@
      "question": "B-6"
     },
     {
-     "digest": "02ea7bd82f6835ce4a13c3773c2f9f6093c3b6a713f48b5b0bb5a58e0eee786c",
+     "digest": "752a2da497ac429c93557d201ee8901555ec77ed1aa3fae18faebdc3affbfb1e",
      "question": "O-1"
     }
    ],
@@ -501,7 +501,7 @@
    ],
    "identity": "web_contacts::DBTE_CHANGE_CONTACT_EMAIL",
    "kind": "transport_egress",
-   "sha256": "55d13b07401f82e30078d01a068f8cdc9e9912aa261b78b0cb5596db98a8837b"
+   "sha256": "4d887895198d196dfd3a411c54cbe5632c854ae1aae2ca09f63cc5f2802723af"
   },
   {
    "answers": [
@@ -548,7 +548,7 @@
      "question": "B-6"
     },
     {
-     "digest": "cdd972290b929f96da944470cf6171de11fbf65335ce8ca255f9cb7052e8c48b",
+     "digest": "9a275bd0afe03e663cb1ad1457356996656bfd1090ca994afa79291f428af222",
      "question": "O-1"
     }
    ],
@@ -558,7 +558,7 @@
    ],
    "identity": "web_contacts::DBTE_CONFIRM_NON_DELIVERY",
    "kind": "transport_egress",
-   "sha256": "a715ad913dcb2be5d799dbcb9befc008941800ca839eebd4f83add1b336de2ca"
+   "sha256": "43f5dc9d6a7062eb18f3f14f36d8dfb7d6681b1a1f755070fb10d1d05b7dbaf1"
   },
   {
    "answers": [
@@ -586,7 +586,7 @@
      "question": "B-6"
     },
     {
-     "digest": "522b8f2cbd1b2519ca039d23e5387a7a7c53c163d189e25ad5d09301a8f7799a",
+     "digest": "5f45263c0138916f9bf8bcfe857ddbe32e46f80e8cd5a39cc61f6487f3d3ddda",
      "question": "O-1"
     }
    ],
@@ -596,7 +596,7 @@
    ],
    "identity": "web_contacts::DBTE_FORGET_CONTACT",
    "kind": "transport_egress",
-   "sha256": "b38e8e1c697d1986d31c9106567321b331623ed85a8ed0dd9df0bae48e81aaad"
+   "sha256": "25c04eb2915a2349dacbef40dfb80c97f19455cc226761922dc91f9b2aea8c2a"
   },
   {
    "answers": [
@@ -700,7 +700,7 @@
      "question": "B-6"
     },
     {
-     "digest": "11aecb4586e6427aa0a7dca74d314a5cd5625ed0473aaf719611ae36f0baa2f4",
+     "digest": "7f6f77cd96988aabcb6d77f6ff563cfc57396d1f073b9393f04e952d88c26fcc",
      "question": "O-1"
     }
    ],
@@ -710,7 +710,7 @@
    ],
    "identity": "web_contacts::DBTE_REJECT_KYC",
    "kind": "transport_egress",
-   "sha256": "8cdac0388ddfb68caf0c05ffad62883f21770310b9e2f47d08932c11b6af1bc6"
+   "sha256": "3b528aa2ed558a820fdc8843eefd22bea49e770f5be44188464e4b17e18c34ba"
   },
   {
    "answers": [
@@ -738,7 +738,7 @@
      "question": "B-6"
     },
     {
-     "digest": "925333f7a406d46e34c86b3727f4509eed1a04e61a127b2e7dfc59cbaf320ef7",
+     "digest": "da4120d355f63a7f63be78e1aa7bae522d31d4c375b249cf52a570f6c535ef8a",
      "question": "O-1"
     }
    ],
@@ -748,7 +748,7 @@
    ],
    "identity": "web_contacts::DBTE_RETRY_NOTICE",
    "kind": "transport_egress",
-   "sha256": "2f6ee77fe43004299c11ac5f98c79d9ee114d6b2cf607d0cc07dfa397ba82e26"
+   "sha256": "0bc69f516d94403a5713662bf1fc25fc5effb503ec0f6946ec41dee81a79c419"
   },
   {
    "answers": [
@@ -776,7 +776,7 @@
      "question": "B-6"
     },
     {
-     "digest": "dded442490691b98f6b8d0fdf4335622789aaaaa27dd116b280d725eb1571686",
+     "digest": "0b634c90adef2129b0b56c4da6a27f50a761c6004f9ef7f9570479b13ddd5105",
      "question": "O-1"
     }
    ],
@@ -786,7 +786,7 @@
    ],
    "identity": "web_contacts::DBTE_VIEW_CONTACT",
    "kind": "transport_egress",
-   "sha256": "8a3d2c0b9bd95b72e9c9f2d4986e36db34eb67fe3ebd1e202db16e356ae1c09d"
+   "sha256": "7c55158eccad5dcaefc0fdcc9ea14e8a472f22e6fb7848b028a1b532e2f52823"
   },
   {
    "answers": [
@@ -814,7 +814,7 @@
      "question": "B-6"
     },
     {
-     "digest": "de7eacfaefc70696a858c8fb449f068aa1123e481aaf459052dc6c73a0853bd8",
+     "digest": "a0e2dd6acae58e8e66b416df046d99b1ec0e31c86adce0f2902e3cfb09bab29e",
      "question": "O-1"
     }
    ],
@@ -824,7 +824,7 @@
    ],
    "identity": "web_contacts::DBTI_ACCEPT_KYC",
    "kind": "transport_ingress",
-   "sha256": "671741880cd9661285b96b9debf074dd24b4ac2d6daf404d79dbab95cc034ab0"
+   "sha256": "dc002d5c70ea0111b791a2c9032df52f99ac38bb1ec5edd1cba3a736aa981ab6"
   },
   {
    "answers": [
@@ -833,7 +833,7 @@
      "question": "B-6"
     },
     {
-     "digest": "02ea7bd82f6835ce4a13c3773c2f9f6093c3b6a713f48b5b0bb5a58e0eee786c",
+     "digest": "752a2da497ac429c93557d201ee8901555ec77ed1aa3fae18faebdc3affbfb1e",
      "question": "O-1"
     }
    ],
@@ -843,7 +843,7 @@
    ],
    "identity": "web_contacts::DBTI_CHANGE_CONTACT_EMAIL",
    "kind": "transport_ingress",
-   "sha256": "a2da1218a625edd617be4b9704478fc7c87565bbf9e40f434ce2779d8613f725"
+   "sha256": "d3739fa5cd3869c1de86632aff98ea4dd2877996f82f79f45ab5cb66f4507d85"
   },
   {
    "answers": [
@@ -898,7 +898,7 @@
      "question": "B-6"
     },
     {
-     "digest": "cdd972290b929f96da944470cf6171de11fbf65335ce8ca255f9cb7052e8c48b",
+     "digest": "9a275bd0afe03e663cb1ad1457356996656bfd1090ca994afa79291f428af222",
      "question": "O-1"
     }
    ],
@@ -908,7 +908,7 @@
    ],
    "identity": "web_contacts::DBTI_CONFIRM_NON_DELIVERY",
    "kind": "transport_ingress",
-   "sha256": "11723e5013465d57ede618be958b033d2726a3ba013e9117b809abdf2a60d1af"
+   "sha256": "e7c943f2043060f5ed39a09b17ee47c4db1ff0d6d6ec048cc11bbe672bf3f28d"
   },
   {
    "answers": [
@@ -952,7 +952,7 @@
      "question": "B-6"
     },
     {
-     "digest": "522b8f2cbd1b2519ca039d23e5387a7a7c53c163d189e25ad5d09301a8f7799a",
+     "digest": "5f45263c0138916f9bf8bcfe857ddbe32e46f80e8cd5a39cc61f6487f3d3ddda",
      "question": "O-1"
     }
    ],
@@ -962,7 +962,7 @@
    ],
    "identity": "web_contacts::DBTI_FORGET_CONTACT",
    "kind": "transport_ingress",
-   "sha256": "130c0a8f4f272b5c439a711ae0590badd4917ba35393c1b8b6ff5d113c14ac28"
+   "sha256": "927b2bfd7b4b85937b6b9c856e1837bc5572c3129899a723a625b8bf3b11be81"
   },
   {
    "answers": [
@@ -1078,7 +1078,7 @@
      "question": "B-6"
     },
     {
-     "digest": "11aecb4586e6427aa0a7dca74d314a5cd5625ed0473aaf719611ae36f0baa2f4",
+     "digest": "7f6f77cd96988aabcb6d77f6ff563cfc57396d1f073b9393f04e952d88c26fcc",
      "question": "O-1"
     }
    ],
@@ -1088,7 +1088,7 @@
    ],
    "identity": "web_contacts::DBTI_REJECT_KYC",
    "kind": "transport_ingress",
-   "sha256": "54c5b00775cf05ceecdda57076ce3c7ec0b18144d64323f5124cf6b154834479"
+   "sha256": "2c14ccbf198fce9f8c8b840ba0101d6c6817da5c4de09f57731b2d27a0695fe5"
   },
   {
    "answers": [
@@ -1120,7 +1120,7 @@
      "question": "B-6"
     },
     {
-     "digest": "925333f7a406d46e34c86b3727f4509eed1a04e61a127b2e7dfc59cbaf320ef7",
+     "digest": "da4120d355f63a7f63be78e1aa7bae522d31d4c375b249cf52a570f6c535ef8a",
      "question": "O-1"
     }
    ],
@@ -1130,7 +1130,7 @@
    ],
    "identity": "web_contacts::DBTI_RETRY_NOTICE",
    "kind": "transport_ingress",
-   "sha256": "96646e8deae974566f507a51965f895319d5373f09a8a757d8cf2116319a95e5"
+   "sha256": "514f547d11696d46b5b812e6a7277e5a251df6bf05ede3452024fe373eb55e29"
   },
   {
    "answers": [
@@ -1158,7 +1158,7 @@
      "question": "B-6"
     },
     {
-     "digest": "dded442490691b98f6b8d0fdf4335622789aaaaa27dd116b280d725eb1571686",
+     "digest": "0b634c90adef2129b0b56c4da6a27f50a761c6004f9ef7f9570479b13ddd5105",
      "question": "O-1"
     }
    ],
@@ -1168,7 +1168,7 @@
    ],
    "identity": "web_contacts::DBTI_VIEW_CONTACT",
    "kind": "transport_ingress",
-   "sha256": "02ee0d270d9ef0aeb081422d4102092b31cd557592d37874bc6772f1ab7cea8a"
+   "sha256": "115f42f21c0e1b2e1c4509c8f4d0bd9a92d96a0563131dda98017538f9d3b08e"
   },
   {
    "answers": [
@@ -1196,7 +1196,7 @@
   {
    "answers": [
     {
-     "digest": "de7eacfaefc70696a858c8fb449f068aa1123e481aaf459052dc6c73a0853bd8",
+     "digest": "a0e2dd6acae58e8e66b416df046d99b1ec0e31c86adce0f2902e3cfb09bab29e",
      "question": "O-1"
     },
     {
@@ -1210,12 +1210,12 @@
    ],
    "identity": "web_contacts::DBWF_ACCEPT_KYC",
    "kind": "workflow",
-   "sha256": "05e78084af2829cd189a487add74a4bb9d451f773df994f193f604bfd827b2be"
+   "sha256": "1fc11fcb6250ea6856b6c8845f18add0aa3ff6de41d7053cdc00425bd38f88e8"
   },
   {
    "answers": [
     {
-     "digest": "02ea7bd82f6835ce4a13c3773c2f9f6093c3b6a713f48b5b0bb5a58e0eee786c",
+     "digest": "752a2da497ac429c93557d201ee8901555ec77ed1aa3fae18faebdc3affbfb1e",
      "question": "O-1"
     },
     {
@@ -1229,7 +1229,7 @@
    ],
    "identity": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL",
    "kind": "workflow",
-   "sha256": "6bb677619e62b9ba9f8ba1cdda20b3a118e76b430fef26e8a7b3e3b22dcba5fc"
+   "sha256": "4c987c151a103713a24ae900aaff3eeab9d2ab43ef128bce016c6bcb12ae3efa"
   },
   {
    "answers": [
@@ -1272,7 +1272,7 @@
   {
    "answers": [
     {
-     "digest": "cdd972290b929f96da944470cf6171de11fbf65335ce8ca255f9cb7052e8c48b",
+     "digest": "9a275bd0afe03e663cb1ad1457356996656bfd1090ca994afa79291f428af222",
      "question": "O-1"
     },
     {
@@ -1286,7 +1286,7 @@
    ],
    "identity": "web_contacts::DBWF_CONFIRM_NON_DELIVERY",
    "kind": "workflow",
-   "sha256": "2b69dfac73c3a625130d13dedb14606b58806082f1c46c485dacc912dce7d7ab"
+   "sha256": "7569b85a39ef1fb827bb874a67df653c9a7396d4596052b62d44ee1b0e4a22b9"
   },
   {
    "answers": [
@@ -1310,7 +1310,7 @@
   {
    "answers": [
     {
-     "digest": "522b8f2cbd1b2519ca039d23e5387a7a7c53c163d189e25ad5d09301a8f7799a",
+     "digest": "5f45263c0138916f9bf8bcfe857ddbe32e46f80e8cd5a39cc61f6487f3d3ddda",
      "question": "O-1"
     },
     {
@@ -1324,7 +1324,7 @@
    ],
    "identity": "web_contacts::DBWF_FORGET_CONTACT",
    "kind": "workflow",
-   "sha256": "0159425d4164c4f7e7ce29a40460fae34baa62ff7365acc86dead506de5490a9"
+   "sha256": "c145e10585fd2788f8edb5b6d4c73b3d45feba58d99e6c093cea1329c5030d3c"
   },
   {
    "answers": [
@@ -1424,7 +1424,7 @@
   {
    "answers": [
     {
-     "digest": "11aecb4586e6427aa0a7dca74d314a5cd5625ed0473aaf719611ae36f0baa2f4",
+     "digest": "7f6f77cd96988aabcb6d77f6ff563cfc57396d1f073b9393f04e952d88c26fcc",
      "question": "O-1"
     },
     {
@@ -1438,7 +1438,7 @@
    ],
    "identity": "web_contacts::DBWF_REJECT_KYC",
    "kind": "workflow",
-   "sha256": "2bb819f826a436354c3c278d90f8403bddc95d73bb2316e4440c5e2e8845fdca"
+   "sha256": "5a45ae60a487979ac64bb7e94569de576d79de1ee636d8d015763326c58cc0ec"
   },
   {
    "answers": [
@@ -1462,7 +1462,7 @@
   {
    "answers": [
     {
-     "digest": "925333f7a406d46e34c86b3727f4509eed1a04e61a127b2e7dfc59cbaf320ef7",
+     "digest": "da4120d355f63a7f63be78e1aa7bae522d31d4c375b249cf52a570f6c535ef8a",
      "question": "O-1"
     },
     {
@@ -1476,7 +1476,7 @@
    ],
    "identity": "web_contacts::DBWF_RETRY_NOTICE",
    "kind": "workflow",
-   "sha256": "fe04e48e849c516af2ff5b75fc222ceae187ba0118c0805a3434d9e1c00dbd1d"
+   "sha256": "22332efc7219f0be0271659417a3072f38e06e6dc12d95bc7f785f81f3be379d"
   },
   {
    "answers": [
@@ -1500,7 +1500,7 @@
   {
    "answers": [
     {
-     "digest": "dded442490691b98f6b8d0fdf4335622789aaaaa27dd116b280d725eb1571686",
+     "digest": "0b634c90adef2129b0b56c4da6a27f50a761c6004f9ef7f9570479b13ddd5105",
      "question": "O-1"
     },
     {
@@ -1514,7 +1514,7 @@
    ],
    "identity": "web_contacts::DBWF_VIEW_CONTACT",
    "kind": "workflow",
-   "sha256": "bc4d286d5ff6e95fb12971212baaf7e09416348fd5d20cfd02e35efcfe8c4296"
+   "sha256": "8b3e44d091e40a764916a17fcd72b4b22b4429643d0b9d65b7d8c0e473b59414"
   },
   {
    "answers": [
@@ -1993,7 +1993,7 @@
      "question": "C-1"
     },
     {
-     "digest": "522b8f2cbd1b2519ca039d23e5387a7a7c53c163d189e25ad5d09301a8f7799a",
+     "digest": "5f45263c0138916f9bf8bcfe857ddbe32e46f80e8cd5a39cc61f6487f3d3ddda",
      "question": "O-1"
     }
    ],
@@ -2003,7 +2003,7 @@
    ],
    "identity": "web_contacts::DPOT_CONTACT",
    "kind": "object_type",
-   "sha256": "417e12a7825921514acf2559f0e1427d0463185fd70b557dacc723f3a454b305"
+   "sha256": "086537aa849e37a7863554d35213ed48b084d459ec00e3ae27f98afef1fac0c0"
   },
   {
    "answers": [
@@ -2035,7 +2035,7 @@
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
-   "sha256": "8666949509b0494e915b203b82cd6b0f6245a68e06ed25f45de1f25d808c9058",
+   "sha256": "ca40e1cb80067647ab73aa208cb595f992f799b8242dcc65d92d9473935528ad",
    "tool": "tools/lanes/ledger_to_run_cases.py"
   }
  ],
@@ -2166,9 +2166,9 @@
   }
  ],
  "ledger": {
-  "file": "CR_4_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
+  "file": "CR_5_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "c34dc0e9acfaa9f5b9b0ec4b44e879b29ce1431701e5cdc81da9635000a41606"
+  "sha256": "aec3811a97491a870f320329628365fb001f4036a07aff02c47c315f10509ca2"
  },
  "measures": {
   "declaration": {
@@ -2199,8 +2199,8 @@
   {
    "cases_held": 68,
    "counts": true,
-   "record": "5918a84f3f24a9ecd4068e4aaf7e09ebc94e163af949c01b7dd60e60996a946a",
-   "snapshot": "aa7aedddca1b41007f813b9b7bc58b6754dda63e337314c4a873a1fa46b56b51",
+   "record": "1e5e9d5d34c0f1311470c4cef446a5bd1b984ce0cbc80804925a3cb4016ed53e",
+   "snapshot": "47ad421da50d5e09f8082b4c345eb04a8efce1c67ac59f5d891cf22e33e0a3c8",
    "why": ""
   }
  ],

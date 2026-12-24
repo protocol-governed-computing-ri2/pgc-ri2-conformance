@@ -12,9 +12,9 @@ declaration:
     - command:
         operation_identity: contacts.confirm_non_delivery
         normalization:
-          - {input: contact, from: the contact id}
+          - {input: contact, from: "the contact's current email address"}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: B-6, digest: 47dc31ca0ed85a70b7e4135f6dcf6775ccacd4188c00d1f06a56faddb9b8cde5}
-      - {question: O-1, digest: cdd972290b929f96da944470cf6171de11fbf65335ce8ca255f9cb7052e8c48b}
+      - {question: O-1, digest: 9a275bd0afe03e663cb1ad1457356996656bfd1090ca994afa79291f428af222}

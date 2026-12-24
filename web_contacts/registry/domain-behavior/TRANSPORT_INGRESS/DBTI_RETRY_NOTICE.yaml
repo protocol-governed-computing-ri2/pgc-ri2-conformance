@@ -12,9 +12,9 @@ declaration:
     - command:
         operation_identity: contacts.retry_notice
         normalization:
-          - {input: contact, from: the contact id}
+          - {input: contact, from: "the contact's current email address"}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: B-6, digest: bd7f205495ce8ed40b6eb0ebe9ed21c1fd18842ebecdcceb6c82f6750722079c}
-      - {question: O-1, digest: 925333f7a406d46e34c86b3727f4509eed1a04e61a127b2e7dfc59cbaf320ef7}
+      - {question: O-1, digest: da4120d355f63a7f63be78e1aa7bae522d31d4c375b249cf52a570f6c535ef8a}

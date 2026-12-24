@@ -316,9 +316,20 @@ R3=$TMP/releases3/$(ls "$TMP/releases3" | head -1)
 CR4=$D/dossier/change_requests/cr_4/CR_4_PARENT_WEB_CONTACTS.md
 check "CR_4, the contacts administrator as a role, checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CR4" "$W" "$TMP/carry4"
+cr_copy "$TMP/contacts_release4" web_contacts 4
+DC4=$TMP/contacts_release4/web_contacts
+check "CR_4 projects in a copy of the dossier that holds CR_0 to CR_4 alone" "change request 4" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$DC4/dossier/change_requests/cr_4/CR_4_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
 check "release 4 builds on release 3 from CR_4: a person acts as the contacts administrator only while they hold the role" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases4" \
-  --change "$D/dossier/CR_4_DIFF_WEB_CONTACTS.md" --predecessor "$R3"
+  python3 -I "$T/build.py" domain "$DC4" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases4" \
+  --change "$DC4/dossier/CR_4_DIFF_WEB_CONTACTS.md" --predecessor "$R3"
+R4=$TMP/releases4/$(ls "$TMP/releases4" | head -1)
+CR5=$D/dossier/change_requests/cr_5/CR_5_PARENT_WEB_CONTACTS.md
+check "CR_5, contacts found by email, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR5" "$W" "$TMP/carry5"
+check "release 5 builds on release 4 from CR_5: a workflow finds its contact by the current email" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases5" \
+  --change "$D/dossier/CR_5_DIFF_WEB_CONTACTS.md" --predecessor "$R4"
 check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $DC0 $PL $W $D/verification/defects/BUILD_DEFECTS.json"
 # a copy of the domain, with one edit, built into its own scratch store
@@ -510,23 +521,24 @@ check "the game's failed append, second request and request identity cases pass 
 
 stream_federation() {
 section "the web federation"
-# the members compose under one manifest in four versions: version 0 is the mail path, web_contacts'
+# the members compose under one manifest in five versions: version 0 is the mail path, web_contacts'
 # release 1 and web_mail_client's release 0; version 1 adds the wallet path, web_contacts' release 2,
 # web_mail_client's release 1 and web_wallet's release 0; version 2 adds the shop path, web_contacts'
 # release 3 and web_shop's release 1; version 3 pins each member's roles release: web_contacts' release
-# 4, web_mail_client's release 2, web_wallet's release 1 and web_shop's release 2. The manifest feeds
-# run, deliver and serve an asker
+# 4, web_mail_client's release 2, web_wallet's release 1 and web_shop's release 2; version 4 pins
+# web_contacts' release 5, which finds a contact by its email. The manifest feeds run, deliver and
+# serve an asker
 F=$C/web
-FM=$INTO/snapshots/federations/web/releases/3/manifest
+FM=$INTO/snapshots/federations/web/releases/4/manifest
 FM0=$INTO/snapshots/federations/web/releases/0/manifest
-WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/4/binding
+WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/5/binding
 MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/2/binding
 WW1=$INTO/snapshots/local_unsigned.0/web_wallet/releases/1/binding
 WS1=$INTO/snapshots/local_unsigned.0/web_shop/releases/2/binding
 check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
   python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
-  "$F/dossier/CR_3_FULL_FEDERATION_LEDGER_WEB.md" "$F/dossier/FEDERATION_DECISIONS_WEB.md"
-check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, version 2 the shop path, and version 3 each member's roles, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
+  "$F/dossier/CR_4_FULL_FEDERATION_LEDGER_WEB.md" "$F/dossier/FEDERATION_DECISIONS_WEB.md"
+check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, version 2 the shop path, version 3 each member's roles, and version 4 contacts by email, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
 check "construction refuses each planted federation defect (F1, F3, F5 to F8)" "cases, 0 failed" \
@@ -618,7 +630,7 @@ front_door() {
     --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true > /dev/null
   for _ in $(seq 1 100); do [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && break; sleep 0.2; done
   [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && n=$((n + 1)) && echo "the one server relays the notices and completes both registrations"
-  curl -s -H "$A" -X POST "$U/op" --data-urlencode operation=contacts.accept_kyc --data-urlencode in.contact=1 \
+  curl -s -H "$A" -X POST "$U/op" --data-urlencode operation=contacts.accept_kyc --data-urlencode in.contact=fakepeachy@gmail.com \
     --data-urlencode "in.kyc_grounds=passport checked" | txt | grep -q "Acting as contacts administrator.*KYC is accepted" && n=$((n + 1)) && echo "Bhash, acting as the contacts administrator, accepts KYC for the first person"
   for _ in $(seq 1 100); do grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && break; sleep 0.2; done
   grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && n=$((n + 1)) && echo "web_wallet enrolls the person and opens three wallets"
@@ -665,7 +677,7 @@ section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store
 web_probe() {
   local d=$TMP/web port=7993 n=0 pid P A
-  local U=http://127.0.0.1:$port C="domain?ns=web_contacts" R=$INTO/snapshots/local_unsigned.0/web_contacts/releases/4/binding
+  local U=http://127.0.0.1:$port C="domain?ns=web_contacts" R=$INTO/snapshots/local_unsigned.0/web_contacts/releases/5/binding
   mkdir -p "$d/data/platform/secrets"
   cp "$INTO/data/platform/secrets/web_contacts.secret" "$d/data/platform/secrets/"
   # the server changes no store, so it refuses one that activation has not brought in line (decision 7)

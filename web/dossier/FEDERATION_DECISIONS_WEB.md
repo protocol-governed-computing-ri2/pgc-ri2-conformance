@@ -157,4 +157,36 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: the session that built the web federation
+- question: F-2
+  cr: 4
+  answer_digest: 284e70b97818b9b8922058c2ea5eaff9baf1f712fc6d429e7f603fd08d261e0f
+  designer_said: '"go ahead with the seeded store and contact by email"; version 4 pins web_contacts release 5, which finds a contact by its current email'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built the web federation
+- question: F-2
+  cr: 4
+  answer_digest: 2ed24b7d67bddfd2024a2998f66109e50210446ec4debd6338e54b8d9a69ea84
+  designer_said: '"go ahead with the seeded store and contact by email"; version 4 pins web_contacts release 5, which finds a contact by its current email'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built the web federation
+- question: F-2
+  cr: 4
+  answer_digest: f859e6b8fb2d2e403053eb9d37c8dace6011a30623e5618fd6972520dd60c5d9
+  designer_said: '"go ahead with the seeded store and contact by email"; version 4 pins web_contacts release 5, which finds a contact by its current email'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built the web federation
+- question: F-2
+  cr: 4
+  answer_digest: c47412c9334680aa7245becc629bed8bed8ff80d2ee8e632d9bbbeca6754bc23
+  designer_said: '"go ahead with the seeded store and contact by email"; version 4 pins web_contacts release 5, which finds a contact by its current email'
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: the session that built the web federation
 ```

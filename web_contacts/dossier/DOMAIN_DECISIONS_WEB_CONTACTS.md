@@ -5479,4 +5479,764 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 5
+  answer_digest: 9ed3acde1b8f84123078e99044cb2a530442144033ce7310c759e0bb55535201
+  designer_said: actor.person: confirmed in the package, from the CR CR_4:actor.person, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 5
+  answer_digest: 7bcafdd3fc09ea4df62e922e82e01800da640638e4fcdaf59c342d3dfbac321e
+  designer_said: actor.contacts_administrator: confirmed in the package, from the CR CR_5:actor.contacts_administrator, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 5
+  answer_digest: 0343758e4be75721d4564b18d9a943e7ef828510c284bb0d45508c0319e0a4bd
+  designer_said: actor.member_domain: confirmed in the package, from the CR CR_4:actor.member_domain, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 5
+  answer_digest: e5f58037f64e9b978bf6cc6a67c73c1001128835fea73e9673d0fcd469372749
+  designer_said: actor.web_mail_client: confirmed in the package, from the CR CR_4:actor.web_mail_client, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 5
+  answer_digest: 2b8c12d6d6a6bd36f19068725c120b31132b2225ae4b41de3500de14d44c35a3
+  designer_said: actor.web_wallet: confirmed in the package, from the CR CR_4:actor.web_wallet, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 5
+  answer_digest: 4388fa01f356796f6b13d08694311281db7c83e68e6520bbcb9426f9ce8193af
+  designer_said: actor.web_shop: confirmed in the package, from the CR CR_4:actor.web_shop, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-4
+  cr: 5
+  answer_digest: bd99d239658fb9f9de7dbb52ff0a42b42c7c29b1d85cca46b405ee050ba39840
+  designer_said: actor.person (decision), actor.contacts_administrator (decision), actor.member_domain (decision), actor.web_mail_client (decision), actor.web_wallet (decision), actor.web_shop (decision): confirmed in the package, from the CR CR_4:actor.member_domain, CR_4:scope.change; CR_4:actor.person, CR_4:scope.change; CR_4:actor.web_mail_client, CR_4:scope.change; CR_4:actor.web_shop, CR_4:scope.change; CR_4:actor.web_wallet, CR_4:scope.change; CR_5:actor.contacts_administrator, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 9b385c84be55c2a49fdb3d3c2fc8f3260ced92eedebd57eecde08788553eece6
+  designer_said: workflow.register_contact: confirmed in the package, from the CR CR_4:workflow.register_contact, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 0b634c90adef2129b0b56c4da6a27f50a761c6004f9ef7f9570479b13ddd5105
+  designer_said: workflow.view_contact: confirmed in the package, from the CR CR_5:workflow.view_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 250dcc01731260cc82bff87ddf408cb7119ddf6cdb70ad8bc76aff50c1de40b6
+  designer_said: workflow.list_contacts: confirmed in the package, from the CR CR_4:workflow.list_contacts, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 752a2da497ac429c93557d201ee8901555ec77ed1aa3fae18faebdc3affbfb1e
+  designer_said: workflow.change_contact_email: confirmed in the package, from the CR CR_5:workflow.change_contact_email, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 5f45263c0138916f9bf8bcfe857ddbe32e46f80e8cd5a39cc61f6487f3d3ddda
+  designer_said: workflow.forget_contact: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 35bd3c853e3753442e9087fb6d160217e7bc33f7bb2c3d7959888cc9f46b9edd
+  designer_said: workflow.verify_person: confirmed in the package, from the CR CR_4:workflow.verify_person, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: b143996574f65c6332483e5220600cde0e29a8ea0a47012e7ea5f4fbfdaec573
+  designer_said: workflow.complete_registration: confirmed in the package, from the CR CR_4:workflow.complete_registration, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: ab45a05ba7da135f07114485b4960e0cda7a1e8044da48ec4afa8333dcdf2d71
+  designer_said: workflow.fail_notice: confirmed in the package, from the CR CR_4:workflow.fail_notice, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 89245c76f94a57d791238cb3967838b364c687fc671bf50760435694a7c386c1
+  designer_said: workflow.mark_notice_uncertain: confirmed in the package, from the CR CR_4:workflow.mark_notice_uncertain, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: da4120d355f63a7f63be78e1aa7bae522d31d4c375b249cf52a570f6c535ef8a
+  designer_said: workflow.retry_notice: confirmed in the package, from the CR CR_5:workflow.retry_notice, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 9a275bd0afe03e663cb1ad1457356996656bfd1090ca994afa79291f428af222
+  designer_said: workflow.confirm_non_delivery: confirmed in the package, from the CR CR_5:workflow.confirm_non_delivery, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: ff087cf48bee8e9f499d8b4e2cfa3f1b24c7dd584a8b469708c85d7450af2fcf
+  designer_said: workflow.give_address: confirmed in the package, from the CR CR_4:workflow.give_address, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: a0e2dd6acae58e8e66b416df046d99b1ec0e31c86adce0f2902e3cfb09bab29e
+  designer_said: workflow.accept_kyc: confirmed in the package, from the CR CR_5:workflow.accept_kyc, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 7f6f77cd96988aabcb6d77f6ff563cfc57396d1f073b9393f04e952d88c26fcc
+  designer_said: workflow.reject_kyc: confirmed in the package, from the CR CR_5:workflow.reject_kyc, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: e33dd0a3611e29ab05523ce612cd66a285f68988ecb42164db53da7e611a7f37
+  designer_said: workflow.give_pseudonym: confirmed in the package, from the CR CR_4:workflow.give_pseudonym, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: f79ec0cf69396f56686f9dc7482b1d749b674139f8570816987685d0e678f6ba
+  designer_said: workflow.request_wallet_notice: confirmed in the package, from the CR CR_4:workflow.request_wallet_notice, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: b14bd66ea43285f10dedea5e0d685062464ed20624a4e2d4247921418634be16
+  designer_said: workflow.complete_wallet_notice: confirmed in the package, from the CR CR_4:workflow.complete_wallet_notice, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: c68062c2e49fbd1d6851aece355d28c19cc4bcaf074596c1c4f0edd356ed98c4
+  designer_said: workflow.vouch_for_shopper: confirmed in the package, from the CR CR_4:workflow.vouch_for_shopper, CR_4:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-1
+  cr: 5
+  answer_digest: 7f2ca6452653a765e6358e3c705ac07af4c2e217d73831aa40fbe7e9f8ab27df
+  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision), workflow.accept_kyc (decision), workflow.reject_kyc (decision), workflow.give_pseudonym (decision), workflow.request_wallet_notice (decision), workflow.complete_wallet_notice (decision), workflow.vouch_for_shopper (decision): confirmed in the package, from the CR CR_4:workflow.complete_registration, CR_4:scope.change; CR_4:workflow.complete_wallet_notice, CR_4:scope.change; CR_4:workflow.fail_notice, CR_4:scope.change; CR_4:workflow.give_address, CR_4:scope.change; CR_4:workflow.give_pseudonym, CR_4:scope.change; CR_4:workflow.list_contacts, CR_4:scope.change; CR_4:workflow.mark_notice_uncertain, CR_4:scope.change; CR_4:workflow.register_contact, CR_4:scope.change; CR_4:workflow.request_wallet_notice, CR_4:scope.change; CR_4:workflow.verify_person, CR_4:scope.change; CR_4:workflow.vouch_for_shopper, CR_4:scope.change; CR_5:workflow.accept_kyc, CR_5:scope.change; CR_5:workflow.change_contact_email, CR_5:scope.change; CR_5:workflow.confirm_non_delivery, CR_5:scope.change; CR_5:workflow.forget_contact, CR_5:scope.change; CR_5:workflow.reject_kyc, CR_5:scope.change; CR_5:workflow.retry_notice, CR_5:scope.change; CR_5:workflow.view_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 339c58f5bf24ebc4a517f44e5ee9fa844adf1dea528a108289b4e75f50d4efe6
+  designer_said: register_contact/case.wants_wallet: confirmed in the package, from the CR register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 5f61802a3a0a6a97c2b105b50058169177e92182b14666cdf1d390af66f2e337
+  designer_said: register_contact/case.wallet_left_out: confirmed in the package, from the CR register_contact/case.wallet_left_out, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 0bcb62c896bff1a39fa7c14b26362cf980b3396ca3e7b46b4163db2856ec47ff
+  designer_said: register_contact/case.one_name: confirmed in the package, from the CR register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: ee67bb3deb1e67eb66fd53b96257fd86b420311c0b045f2052a7915bdcbaf8c6
+  designer_said: register_contact/case.already_registered: confirmed in the package, from the CR register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 802f5c7f837cb23d3a645d28d61ee5bbd78e69ea4721439d2aaeb2d26eb8f76e
+  designer_said: register_contact/case.first_name_required: confirmed in the package, from the CR register_contact/case.first_name_required, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 2d7d846cd0b70ef73c6a8437b8e0f76bcd0664b2b6c2f5416b5e48a190ff9570
+  designer_said: register_contact/case.invalid_email: confirmed in the package, from the CR register_contact/case.invalid_email, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 38bbd8b611e30064c3c2e754211c946f4d6f3e3d9db2e137d42fdd75ffb49057
+  designer_said: register_contact/case.name_symbols: confirmed in the package, from the CR register_contact/case.name_symbols, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 23dfb4f8646d90ca97dd874f9b1aec4857a6ac4fe6504e74bf8c146a2651e23b
+  designer_said: register_contact/case.wants_no_wallet: confirmed in the package, from the CR register_contact/case.wants_no_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: f348785396c5c5ff158b8bae4d7a76679f296376244cb95ba2035f210e290b08
+  designer_said: register_contact/case.unnamed_caller: confirmed in the package, from the CR register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: da85d2d16030e4a99298ddbaa89a1ffd5a6cea6ece74a9517ecd54c9d7b656fa
+  designer_said: view_contact/case.own_contact: confirmed in the package, from the CR CR_5:workflow.view_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 16c1545ccc2675958ec13e4af43970724855f099514e7c87a9a46777a2754a67
+  designer_said: view_contact/case.another_contact: confirmed in the package, from the CR CR_5:workflow.view_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 1daf25f28ee77a35ec7c34325da0d487bea216b9982ed6515daf141b33062cc4
+  designer_said: view_contact/case.unnamed_caller: confirmed in the package, from the CR CR_5:workflow.view_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: e45d54196609fae8f7b0b62baa2fa9d84e5cac593e7608b705519df2c6421f4c
+  designer_said: list_contacts/case.administrator_lists: confirmed in the package, from the CR list_contacts/case.administrator_lists, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 5eb9fdac43e66165330df821248cafe744903049241162b7b04abc8222e16cbb
+  designer_said: list_contacts/case.person_may_not_list: confirmed in the package, from the CR list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 44829eb5adeb7fe86080d96b2d932c9fffbf387d6f6701764e67c1fa9fbb82f2
+  designer_said: change_contact_email/case.changes_email: confirmed in the package, from the CR CR_5:workflow.change_contact_email, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: b00b64b8581557f6d6f9227c5bd4023038a72e82cdea8c4fd8bfa8ae9ebe4968
+  designer_said: change_contact_email/case.email_taken: confirmed in the package, from the CR CR_5:workflow.change_contact_email, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: c379e861ec6d7f6f493ac5125d5d4bd1f0389768721f6751ee051cdb2674e066
+  designer_said: change_contact_email/case.invalid_email: confirmed in the package, from the CR CR_5:workflow.change_contact_email, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 28c36fa85ee35cfcc66b9c51d3e4953e93fd5175e464337d129e16407683056f
+  designer_said: change_contact_email/case.unnamed_caller: confirmed in the package, from the CR CR_5:workflow.change_contact_email, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 15210cfbaa97fa165bfe448c629f8245bab3a97494c3c2c9de4d973cce5619be
+  designer_said: register_contact/case.registration_email_stays_taken: confirmed in the package, from the CR CR_1:register_contact/case.registration_email_stays_taken, CR_1:testing.after_notice, CR_1:register_contact/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 1a7c1e77cadecea02f33f682ec71ba3ef2bfcf8c314d36e86a9d55f251a9303a
+  designer_said: forget_contact/case.person_forgets: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: cd13681ed0465ab53780ef716df5f5501df9250e71daa6629a9ceaf3a2011f0a
+  designer_said: forget_contact/case.unnamed_caller: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 4b04ee3cfd3c96bdaf10cfa1d2fc2074432c175aca5314f5511f10169b1bc9eb
+  designer_said: register_contact/case.address_free_after_forget: confirmed in the package, from the CR CR_1:register_contact/case.address_free_after_forget, CR_1:testing.after_notice, CR_1:register_contact/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: fcee6d26cca435d39460d70246830021c1203a0b419d37d0c0b1fb42ae05a931
+  designer_said: forget_contact/case.administrator_forgets: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: b04e4379f32bf1fd58d60f5afcb3c53fc3e199d34cc17be2a060c4d4c0bdf215
+  designer_said: verify_person/case.registered: confirmed in the package, from the CR CR_1:verify_person/case.registered, CR_1:testing.after_notice, CR_1:verify_person/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 1ad42921d2d37a16310becf46b8f3a9e4546d2d154d21cb9ca926db9842e096b
+  designer_said: verify_person/case.not_registered: confirmed in the package, from the CR verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 70d494528d735caff69d95238dd347bfbf48da60ad5217722d6b92d0fead2543
+  designer_said: verify_person/case.only_member_domain: confirmed in the package, from the CR verify_person/case.only_member_domain, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: a2ae18200fbb0304182eb7fa7dad5c1a4febeffc05e7aea19d5847526b6ee5b4
+  designer_said: verify_person/case.blank_address: confirmed in the package, from the CR verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: afdd6a65449ebbeac46596e2fc8dc0f008a2ab92bbe51d48d7c3d014cbf9cbc0
+  designer_said: complete_registration/case.notice_sent: confirmed in the package, from the CR CR_1:complete_registration/case.notice_sent, CR_1:testing.after_notice, CR_1:complete_registration/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: b7df7b4f88289ee45798d0d14f24a1203af16d319cb830985c4b5102ab4b846d
+  designer_said: complete_registration/case.gomer_notice_sent: confirmed in the package, from the CR CR_1:complete_registration/case.gomer_notice_sent, CR_1:testing.after_notice, CR_1:complete_registration/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: c5964292577afa2ab5bd002e3e44fcf022962b047324d314017bec6b0905c1c4
+  designer_said: complete_registration/case.person_may_not_complete: confirmed in the package, from the CR CR_1:complete_registration/case.person_may_not_complete, CR_1:testing.after_notice, CR_1:complete_registration/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 4fc803e7af5c026385ea5e64ce7fe77a78a959e98620ffc0209816085fea18f2
+  designer_said: fail_notice/case.notice_not_sent: confirmed in the package, from the CR CR_1:fail_notice/case.notice_not_sent, CR_1:testing.after_notice, CR_1:fail_notice/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 5b3ad3669f4fe1e013c21fd1328a360294b127b06f648682a39b7c15e82cdc0a
+  designer_said: fail_notice/case.administrator_may_not_fail: confirmed in the package, from the CR CR_1:fail_notice/case.administrator_may_not_fail, CR_1:testing.after_notice, CR_1:fail_notice/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 3c98550295a43061062e29c70b4b487c3af65a0ef59186ad4782d05fefd9c5cb
+  designer_said: mark_notice_uncertain/case.answer_lost: confirmed in the package, from the CR CR_1:mark_notice_uncertain/case.answer_lost, CR_1:testing.after_notice, CR_1:mark_notice_uncertain/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: a9af801375c01c0fc17b003379b831652cce872d8fc1f1d438917ea0eec8d124
+  designer_said: retry_notice/case.administrator_retries: confirmed in the package, from the CR CR_5:workflow.retry_notice, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 0a8b7a4b90d21caebf79ebc5fc29dddf0b6ba4e6eb168dbd9b97d4a2ea7e6539
+  designer_said: retry_notice/case.person_may_not_retry: confirmed in the package, from the CR CR_5:workflow.retry_notice, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 78be18222c7d6018d7d7c09c9b9ca5d670c0ec050d66c485d7ec60eeb7174e60
+  designer_said: retry_notice/case.pending_not_retried: confirmed in the package, from the CR CR_5:workflow.retry_notice, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 13d4c5d9445237c6b25f8abc0386228d726670694092cc44fb71194001bdcc0f
+  designer_said: confirm_non_delivery/case.administrator_confirms: confirmed in the package, from the CR CR_5:workflow.confirm_non_delivery, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 0d75ec15efdd7639815f53455d506bfac227db1bcec82b00f0817299f71c5dc7
+  designer_said: confirm_non_delivery/case.person_may_not_confirm: confirmed in the package, from the CR CR_5:workflow.confirm_non_delivery, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: fcda1a0ebe4d2a6c9a250b3e0033da3a954c076517a1d072c5eb6e7ae07247d1
+  designer_said: give_address/case.pending_notice: confirmed in the package, from the CR CR_1:give_address/case.pending_notice, CR_1:testing.after_notice, CR_1:give_address/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 8e07c926a910a166c021e334aff642dae2e3a4cdff2e39361c6021159cb3c521
+  designer_said: give_address/case.notice_settled: confirmed in the package, from the CR CR_1:give_address/case.notice_settled, CR_1:testing.after_notice, CR_1:give_address/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 95606ad73d6006ee65ea66759a288530e9093a7827e22bbbfac724006b4105ff
+  designer_said: give_address/case.administrator_may_not_ask: confirmed in the package, from the CR CR_1:give_address/case.administrator_may_not_ask, CR_1:testing.after_notice, CR_1:give_address/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 37638bcd92147195e0fe4306a7d4669f0cc867b8b9e49ecb492db24738441cfb
+  designer_said: verify_person/case.notice_waits: confirmed in the package, from the CR CR_1:verify_person/case.notice_waits, CR_1:testing.after_notice, CR_1:verify_person/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 766cb068591c0e11333675fd470723377b1821a92fad8d78e3dcad2a13e3c07c
+  designer_said: mark_notice_uncertain/case.administrator_may_not_mark: confirmed in the package, from the CR CR_1:mark_notice_uncertain/case.administrator_may_not_mark, CR_1:testing.after_notice, CR_1:mark_notice_uncertain/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: f6136315afca062f68e2d2974e93c9852e676825b6dd9bd50eb5e581d514887b
+  designer_said: forget_contact/case.notice_waits: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 50b74a106b5af9013413a44f145bc8c44eba237a37cefeeb32e189cdbb1b0114
+  designer_said: forget_contact/case.notice_failed: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 48464708581ecdda62e9bb525b96765d5c70b31ac802a4d7c57b8586061c802d
+  designer_said: forget_contact/case.notice_uncertain: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: f85d8ed1ed57c5ed4d461061b2ff7b492da39aa3a93fe5b4d8fcbedd5e35f57c
+  designer_said: give_address/case.forgotten_person: confirmed in the package, from the CR CR_1:give_address/case.forgotten_person, CR_1:testing.after_notice, CR_1:give_address/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 1f7f974aee5775e8e0c5b2649801fa3f3015840d16372cfd95a0e9cb3782554c
+  designer_said: forget_contact/case.changed_email: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: fb38376fa054d38aee2d91fa1d3f437737c3369618c8f2a74df196b1cbb2db60
+  designer_said: register_contact/case.inherits_nothing: confirmed in the package, from the CR CR_1:register_contact/case.inherits_nothing, CR_1:testing.after_notice, CR_1:register_contact/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 116c40cfc4d25abb2c71ffee7b3e45c575e97928248484242a85ee39a72ed281
+  designer_said: accept_kyc/case.administrator_accepts: confirmed in the package, from the CR CR_5:workflow.accept_kyc, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: ff19439723b107debdd2a9592f9eeb5f565269faafd9c5aa99b12416e92ed8dc
+  designer_said: accept_kyc/case.person_may_not_accept: confirmed in the package, from the CR CR_5:workflow.accept_kyc, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 7af660c827cb949425ca21741c6e69e4966465962733d73f83c86e680f657809
+  designer_said: forget_contact/case.kyc_accepted: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: e3cc24727d0fe368214ac6a69f6568518d716ff263f61dc12656fe2273c140ef
+  designer_said: verify_person/case.kyc_accepted: confirmed in the package, from the CR CR_2:verify_person/case.kyc_accepted, CR_2:testing.after_kyc, CR_2:verify_person/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 5d933f13fabd97fcd02f805184681ecbb66d5c9c4845f6e807932b77e184eeae
+  designer_said: reject_kyc/case.administrator_rejects: confirmed in the package, from the CR CR_5:workflow.reject_kyc, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: dbf91e409db1239af48f119a2a3f8d5e2e5e999544b20e5a4ee01ece1bfb3799
+  designer_said: reject_kyc/case.person_may_not_reject: confirmed in the package, from the CR CR_5:workflow.reject_kyc, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: a14d23d86c88d6a1c5fe6b1c91b675e511436c9d90c7cdb8bf7be2f7195764b1
+  designer_said: verify_person/case.kyc_rejected: confirmed in the package, from the CR CR_2:verify_person/case.kyc_rejected, CR_2:testing.after_kyc, CR_2:verify_person/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 6bea7d7d48be191f615411714c9dfcae6db36ce0704399186116de427da50ee1
+  designer_said: forget_contact/case.kyc_rejected: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 6a83be058bdfc39b8b1ca6149be95dcaf0928e85e57e1e33d63f73fe02c53309
+  designer_said: give_pseudonym/case.kyc_accepted: confirmed in the package, from the CR CR_2:give_pseudonym/case.kyc_accepted, CR_2:testing.after_kyc, CR_2:give_pseudonym/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 75e23b393d633562cbc873b27eaa0cf773133a86e1516d713aaa6e0af27dbe43
+  designer_said: give_pseudonym/case.person_may_not_ask: confirmed in the package, from the CR CR_2:give_pseudonym/case.person_may_not_ask, CR_2:testing.after_kyc, CR_2:give_pseudonym/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 58f20512072287b7568b5283dfc5c2efafeb1717da02c1bef57cefa0a5790b88
+  designer_said: request_wallet_notice/case.user_enrolled: confirmed in the package, from the CR CR_2:request_wallet_notice/case.user_enrolled, CR_2:testing.after_kyc, CR_2:request_wallet_notice/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 4f295ee5ac0fc65dde9a5e6df363274b56cbaec56d26a13fdd6e4ad467ed4f54
+  designer_said: request_wallet_notice/case.person_may_not_request: confirmed in the package, from the CR CR_2:request_wallet_notice/case.person_may_not_request, CR_2:testing.after_kyc, CR_2:request_wallet_notice/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: b8ffae5124bc3c659b1b37597d7df5682c531718662fb3d45aa9734ff299b0b6
+  designer_said: complete_wallet_notice/case.notice_sent: confirmed in the package, from the CR CR_2:complete_wallet_notice/case.notice_sent, CR_2:testing.after_kyc, CR_2:complete_wallet_notice/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: ae341a14b54b56b22ded245791f2f8e79dd7bf028f766d93f9373c2f4d140759
+  designer_said: complete_wallet_notice/case.person_may_not_complete: confirmed in the package, from the CR CR_2:complete_wallet_notice/case.person_may_not_complete, CR_2:testing.after_kyc, CR_2:complete_wallet_notice/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 53706bc4c1a0d24e9c729242c9ad1dc4c621af43fe55aa798f1ebaf20d647b61
+  designer_said: give_address/case.wallet_notice_pending: confirmed in the package, from the CR CR_2:give_address/case.wallet_notice_pending, CR_2:testing.after_kyc, CR_2:give_address/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 91b809abd2d994442bca516f0612e628dd5d38893a36cfe5c153aa7985203837
+  designer_said: give_pseudonym/case.wallet_holder: confirmed in the package, from the CR CR_2:give_pseudonym/case.wallet_holder, CR_2:testing.after_kyc, CR_2:give_pseudonym/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 4a9304e368e1c2febb0c5e0b5db9b24f56a1f309e9b9f25bff7cfda45a2d452a
+  designer_said: forget_contact/case.wallet_holder: confirmed in the package, from the CR CR_5:workflow.forget_contact, CR_5:scope.change
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 862dd20f8f8471f8eab87da54f8b8b61c7e10009b38d1af790633476573ebd95
+  designer_said: vouch_for_shopper/case.wallet_holder: confirmed in the package, from the CR CR_3:vouch_for_shopper/case.wallet_holder, CR_3:testing.wallet_holder, CR_3:vouch_for_shopper/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: d1efe0c5256546ab110e7e946a7fc78f0741e34d2e2d32d8f824ea0a2c651bfe
+  designer_said: vouch_for_shopper/case.only_web_shop: confirmed in the package, from the CR CR_3:vouch_for_shopper/case.only_web_shop, CR_3:testing.wallet_holder, CR_3:vouch_for_shopper/testing.defaults
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 5
+  answer_digest: 728fce7778e0fe4d35e682438fef3a394cc87aec87d664b5a956b87017bc9613
+  designer_said: register_contact/case.wants_wallet (decision), register_contact/case.wallet_left_out (decision), register_contact/case.one_name (decision), register_contact/case.already_registered (decision), register_contact/case.first_name_required (decision), register_contact/case.invalid_email (decision), register_contact/case.name_symbols (decision), register_contact/case.wants_no_wallet (decision), register_contact/case.unnamed_caller (decision), view_contact/case.own_contact (decision), view_contact/case.another_contact (decision), view_contact/case.unnamed_caller (decision), list_contacts/case.administrator_lists (decision), list_contacts/case.person_may_not_list (decision), change_contact_email/case.changes_email (decision), change_contact_email/case.email_taken (decision), change_contact_email/case.invalid_email (decision), change_contact_email/case.unnamed_caller (decision), register_contact/case.registration_email_stays_taken (decision), forget_contact/case.person_forgets (decision), forget_contact/case.unnamed_caller (decision), register_contact/case.address_free_after_forget (decision), forget_contact/case.administrator_forgets (decision), verify_person/case.registered (decision), verify_person/case.not_registered (decision), verify_person/case.only_member_domain (decision), verify_person/case.blank_address (decision), complete_registration/case.notice_sent (decision), complete_registration/case.gomer_notice_sent (decision), complete_registration/case.person_may_not_complete (decision), fail_notice/case.notice_not_sent (decision), fail_notice/case.administrator_may_not_fail (decision), mark_notice_uncertain/case.answer_lost (decision), retry_notice/case.administrator_retries (decision), retry_notice/case.person_may_not_retry (decision), retry_notice/case.pending_not_retried (decision), confirm_non_delivery/case.administrator_confirms (decision), confirm_non_delivery/case.person_may_not_confirm (decision), give_address/case.pending_notice (decision), give_address/case.notice_settled (decision), give_address/case.administrator_may_not_ask (decision), verify_person/case.notice_waits (decision), mark_notice_uncertain/case.administrator_may_not_mark (decision), forget_contact/case.notice_waits (decision), forget_contact/case.notice_failed (decision), forget_contact/case.notice_uncertain (decision), give_address/case.forgotten_person (decision), forget_contact/case.changed_email (decision), register_contact/case.inherits_nothing (decision), accept_kyc/case.administrator_accepts (decision), accept_kyc/case.person_may_not_accept (decision), forget_contact/case.kyc_accepted (decision), verify_person/case.kyc_accepted (decision), reject_kyc/case.administrator_rejects (decision), reject_kyc/case.person_may_not_reject (decision), verify_person/case.kyc_rejected (decision), forget_contact/case.kyc_rejected (decision), give_pseudonym/case.kyc_accepted (decision), give_pseudonym/case.person_may_not_ask (decision), request_wallet_notice/case.user_enrolled (decision), request_wallet_notice/case.person_may_not_request (decision), complete_wallet_notice/case.notice_sent (decision), complete_wallet_notice/case.person_may_not_complete (decision), give_address/case.wallet_notice_pending (decision), give_pseudonym/case.wallet_holder (decision), forget_contact/case.wallet_holder (decision), vouch_for_shopper/case.wallet_holder (decision), vouch_for_shopper/case.only_web_shop (decision): confirmed in the package, from the CR CR_1:complete_registration/case.gomer_notice_sent, CR_1:testing.after_notice, CR_1:complete_registration/testing.defaults; CR_1:complete_registration/case.notice_sent, CR_1:testing.after_notice, CR_1:complete_registration/testing.defaults; CR_1:complete_registration/case.person_may_not_complete, CR_1:testing.after_notice, CR_1:complete_registration/testing.defaults; CR_1:fail_notice/case.administrator_may_not_fail, CR_1:testing.after_notice, CR_1:fail_notice/testing.defaults; CR_1:fail_notice/case.notice_not_sent, CR_1:testing.after_notice, CR_1:fail_notice/testing.defaults; CR_1:give_address/case.administrator_may_not_ask, CR_1:testing.after_notice, CR_1:give_address/testing.defaults; CR_1:give_address/case.forgotten_person, CR_1:testing.after_notice, CR_1:give_address/testing.defaults; CR_1:give_address/case.notice_settled, CR_1:testing.after_notice, CR_1:give_address/testing.defaults; CR_1:give_address/case.pending_notice, CR_1:testing.after_notice, CR_1:give_address/testing.defaults; CR_1:mark_notice_uncertain/case.administrator_may_not_mark, CR_1:testing.after_notice, CR_1:mark_notice_uncertain/testing.defaults; CR_1:mark_notice_uncertain/case.answer_lost, CR_1:testing.after_notice, CR_1:mark_notice_uncertain/testing.defaults; CR_1:register_contact/case.address_free_after_forget, CR_1:testing.after_notice, CR_1:register_contact/testing.defaults; CR_1:register_contact/case.inherits_nothing, CR_1:testing.after_notice, CR_1:register_contact/testing.defaults; CR_1:register_contact/case.registration_email_stays_taken, CR_1:testing.after_notice, CR_1:register_contact/testing.defaults; CR_1:verify_person/case.notice_waits, CR_1:testing.after_notice, CR_1:verify_person/testing.defaults; CR_1:verify_person/case.registered, CR_1:testing.after_notice, CR_1:verify_person/testing.defaults; CR_2:complete_wallet_notice/case.notice_sent, CR_2:testing.after_kyc, CR_2:complete_wallet_notice/testing.defaults; CR_2:complete_wallet_notice/case.person_may_not_complete, CR_2:testing.after_kyc, CR_2:complete_wallet_notice/testing.defaults; CR_2:give_address/case.wallet_notice_pending, CR_2:testing.after_kyc, CR_2:give_address/testing.defaults; CR_2:give_pseudonym/case.kyc_accepted, CR_2:testing.after_kyc, CR_2:give_pseudonym/testing.defaults; CR_2:give_pseudonym/case.person_may_not_ask, CR_2:testing.after_kyc, CR_2:give_pseudonym/testing.defaults; CR_2:give_pseudonym/case.wallet_holder, CR_2:testing.after_kyc, CR_2:give_pseudonym/testing.defaults; CR_2:request_wallet_notice/case.person_may_not_request, CR_2:testing.after_kyc, CR_2:request_wallet_notice/testing.defaults; CR_2:request_wallet_notice/case.user_enrolled, CR_2:testing.after_kyc, CR_2:request_wallet_notice/testing.defaults; CR_2:verify_person/case.kyc_accepted, CR_2:testing.after_kyc, CR_2:verify_person/testing.defaults; CR_2:verify_person/case.kyc_rejected, CR_2:testing.after_kyc, CR_2:verify_person/testing.defaults; CR_3:vouch_for_shopper/case.only_web_shop, CR_3:testing.wallet_holder, CR_3:vouch_for_shopper/testing.defaults; CR_3:vouch_for_shopper/case.wallet_holder, CR_3:testing.wallet_holder, CR_3:vouch_for_shopper/testing.defaults; CR_5:workflow.accept_kyc, CR_5:scope.change; CR_5:workflow.change_contact_email, CR_5:scope.change; CR_5:workflow.confirm_non_delivery, CR_5:scope.change; CR_5:workflow.forget_contact, CR_5:scope.change; CR_5:workflow.reject_kyc, CR_5:scope.change; CR_5:workflow.retry_notice, CR_5:scope.change; CR_5:workflow.view_contact, CR_5:scope.change; list_contacts/case.administrator_lists, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.first_name_required, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.invalid_email, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.name_symbols, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wallet_left_out, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_no_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.only_member_domain, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
 ```

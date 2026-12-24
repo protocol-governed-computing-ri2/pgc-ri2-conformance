@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: confirm_non_delivery
     inputs:
-      contact: {holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
+      contact: {by: current_email, holds: reference, of: web_contacts::DPOT_CONTACT, required: true}
     key: contact
     affects:
       - {target: web_contacts::DPOT_CONTACT, change: notice failed, from: notice_uncertain, to: notice_failed}
@@ -35,5 +35,5 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: cdd972290b929f96da944470cf6171de11fbf65335ce8ca255f9cb7052e8c48b}
+      - {question: O-1, digest: 9a275bd0afe03e663cb1ad1457356996656bfd1090ca994afa79291f428af222}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}

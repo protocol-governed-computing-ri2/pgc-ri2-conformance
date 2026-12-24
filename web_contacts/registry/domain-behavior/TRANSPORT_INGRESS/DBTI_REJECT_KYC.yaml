@@ -12,10 +12,10 @@ declaration:
     - command:
         operation_identity: contacts.reject_kyc
         normalization:
-          - {input: contact, from: the contact id}
+          - {input: contact, from: "the contact's current email address"}
           - {input: kyc_grounds, from: a short note of what the KYC review found}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: B-6, digest: d43e045d49502ce2a99d274ededb475f7015bfa7da14ed6e0f58a7b9306c3d69}
-      - {question: O-1, digest: 11aecb4586e6427aa0a7dca74d314a5cd5625ed0473aaf719611ae36f0baa2f4}
+      - {question: O-1, digest: 7f6f77cd96988aabcb6d77f6ff563cfc57396d1f073b9393f04e952d88c26fcc}

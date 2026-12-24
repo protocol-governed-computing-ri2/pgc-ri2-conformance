@@ -11,8 +11,8 @@ declaration:
   federation: web::FPNP_WEB
   members:
     - domain: web_contacts
-      release: web_contacts.4@local_unsigned.0
-      seal: aa7aedddca1b41007f813b9b7bc58b6754dda63e337314c4a873a1fa46b56b51
+      release: web_contacts.5@local_unsigned.0
+      seal: 47ad421da50d5e09f8082b4c345eb04a8efce1c67ac59f5d891cf22e33e0a3c8
     - domain: web_mail_client
       release: web_mail_client.2@local_unsigned.0
       seal: 908b333befcc2f8f14b02d75b4dc8aceb41e1f677cd873f2794bb34e22dccf6a
@@ -33,7 +33,7 @@ declaration:
   provenance:
     ledger: web::FEDERATION_LEDGER_WEB
     answers:
-      - {question: F-2, digest: 3b20651be8ac1a44764371ceead2496d2c0e9f292afb2cd53e1e50b24a675a4a}
+      - {question: F-2, digest: 284e70b97818b9b8922058c2ea5eaff9baf1f712fc6d429e7f603fd08d261e0f}
       - {question: F-2, digest: 2ed24b7d67bddfd2024a2998f66109e50210446ec4debd6338e54b8d9a69ea84}
       - {question: F-2, digest: f859e6b8fb2d2e403053eb9d37c8dace6011a30623e5618fd6972520dd60c5d9}
       - {question: F-2, digest: c47412c9334680aa7245becc629bed8bed8ff80d2ee8e632d9bbbeca6754bc23}

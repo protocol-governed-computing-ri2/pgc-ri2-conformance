@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 # Run the web federation for people to use through their browser.
 #
-#   pgc-ri2-conformance/testdrive.sh                   start on the store the last drive left
-#   pgc-ri2-conformance/testdrive.sh --fresh           start on empty stores
+#   pgc-ri2-conformance/testdrive.sh                   start on the stores the last drive left
+#   pgc-ri2-conformance/testdrive.sh --fresh           start again on the seed
+#   pgc-ri2-conformance/testdrive.sh --empty           start on empty stores
 #   pgc-ri2-conformance/testdrive.sh --gmail [--fresh] use a real Gmail mailbox in place of the stand-in
 #
-# One serve process runs the four members manifest version 2 pins, at http://127.0.0.1:7879/
+# The first drive starts on the seed: the stores the federation's scenario left in
+# data/federations/web/, with the ten people of the cast registered, their KYC decided, wallets
+# opened, shop stock and orders. A drive keeps every change people make, until --fresh or --empty.
+#
+# One serve process runs the four members manifest version 4 pins, at http://127.0.0.1:7879/
 # (D139). Between requests it relays and delivers, so a registration completes and KYC opens the
 # wallets on their own. The stores live in data/drive/. Ctrl-C stops everything.
 #
@@ -32,20 +37,22 @@ DATA=${DATA:-$W/data/drive}
 SECRETS=${SECRETS:-$W/data/platform/secrets}
 GUIDE=$W/pgc-ri2-conformance/testdrive.txt
 PORT=7879
-FM=$STORE/federations/web/releases/3/manifest
+FM=$STORE/federations/web/releases/4/manifest
 RELEASES=(
-  "$STORE/local_unsigned.0/web_contacts/releases/4/binding"
+  "$STORE/local_unsigned.0/web_contacts/releases/5/binding"
   "$STORE/local_unsigned.0/web_mail_client/releases/2/binding"
   "$STORE/local_unsigned.0/web_wallet/releases/1/binding"
   "$STORE/local_unsigned.0/web_shop/releases/2/binding"
 )
 
-GMAIL=no
+SEED=$W/data/federations/web
+GMAIL=no SEEDED=yes
 for a in "$@"; do
   case "$a" in
     --fresh) rm -rf "$DATA" ;;
+    --empty) rm -rf "$DATA"; SEEDED=no ;;
     --gmail) GMAIL=yes ;;
-    *) echo "usage: testdrive.sh [--gmail] [--fresh]"; exit 2 ;;
+    *) echo "usage: testdrive.sh [--gmail] [--fresh | --empty]"; exit 2 ;;
   esac
 done
 GMAIL_SECRETS=$W/data/platform/gmail.secrets
@@ -54,6 +61,13 @@ for r in "$FM" "${RELEASES[@]}"; do
 done
 if [ ! -d "$DATA" ]; then
   mkdir -p "$DATA/platform/secrets"
+  # the seed: the stores the federation's scenario left, ten people with their contacts, KYC
+  # decisions, wallets, shop stock and orders, and the roles the scenario assigned
+  if [ $SEEDED = yes ]; then
+    [ -f "$SEED/SCENARIO_REPORT.md" ] || { echo "testdrive.sh: $SEED holds no scenario's stores; run conform.sh --clean first"; exit 1; }
+    for m in platform web_contacts web_mail_client web_wallet web_shop; do cp -R "$SEED/$m" "$DATA/"; done
+    for m in web_contacts web_mail_client web_wallet web_shop; do touch "$DATA/$m/roles.given"; done
+  fi
   cat > "$DATA/mailbox.json" <<'MAIL'
 {"inbox": [
  {"from": "Gomer Adams <gomer.adams@omnibachi.org>", "to": "owner@example.org", "date": "Mon, 21 Dec 2026 09:00:00 +0000", "subject": "KYC review this week", "text": "Three wallet requests wait for review. Can you look at them before Friday?"},

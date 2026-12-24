@@ -12,10 +12,10 @@ declaration:
     - command:
         operation_identity: contacts.change_email
         normalization:
-          - {input: contact, from: the contact id}
+          - {input: contact, from: "the contact's current email address"}
           - {input: current_email, from: the new current email address}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: B-6, digest: e12232742ed3e615db4b05230a3023f16323434f96fd864e13c08ff4c02f8056}
-      - {question: O-1, digest: 02ea7bd82f6835ce4a13c3773c2f9f6093c3b6a713f48b5b0bb5a58e0eee786c}
+      - {question: O-1, digest: 752a2da497ac429c93557d201ee8901555ec77ed1aa3fae18faebdc3affbfb1e}

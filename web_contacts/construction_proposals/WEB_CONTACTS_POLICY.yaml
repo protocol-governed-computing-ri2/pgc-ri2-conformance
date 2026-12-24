@@ -1,14 +1,13 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
-name: web_contacts.4@local_unsigned.0
-baseline: da647fc24d252f4a564bdcecaa699d8f756ba372b951ee94f83c6a12484437af
+name: web_contacts.5@local_unsigned.0
+baseline: aa7aedddca1b41007f813b9b7bc58b6754dda63e337314c4a873a1fa46b56b51
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPAU_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_CONTACTS.yaml, sha256: 16695634a56cecb8b5d1f5e1b750b7fbd97d6984f9fa09cad18f5e43e9523a9b}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 4797aa0710790d45154545dbe4948e2f2acd35a8324ef77bbec8395997f9ca2f}
+  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 086537aa849e37a7863554d35213ed48b084d459ec00e3ae27f98afef1fac0c0}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_MEMBER_DOMAIN

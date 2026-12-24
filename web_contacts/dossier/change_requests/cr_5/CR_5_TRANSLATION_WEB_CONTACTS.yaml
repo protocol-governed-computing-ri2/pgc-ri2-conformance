@@ -1,0 +1,1176 @@
+actor.contacts_administrator:
+  kind: actor
+  title: The contacts administrator
+  from:
+    - actor.contacts_administrator
+    - scope.change
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: contacts administrator
+    kind: role
+    sample_name: bachipeachy@gmail.com
+    identified_by: the email address of a person who holds the role contacts administrator, which the domain owner assigns and revokes. The person proves the address by opening the sign-in link the platform mails to it.
+workflow.view_contact:
+  kind: workflow
+  title: View a contact
+  from:
+    - workflow.view_contact
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: view contact
+    subdomain: contacts
+    does: read
+    thing: contact
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+    outcomes:
+      - contact viewed
+      - refused
+    finds:
+      contact:
+        missing: refused
+    visible:
+      - first name
+      - middle name
+      - last name
+      - current email
+      - registration email
+      - web wallet
+      - stage
+    authorization:
+      actors:
+        - person
+        - contacts administrator
+      when: actor.role == 'person' || actor.role == 'contacts administrator'
+      guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts reads the contact
+      reason: a person sees only their own contact; the administrator sees any
+    public:
+      public_name: contacts.view
+      result_classes:
+        contact viewed: accepted
+        refused: refused
+    interface:
+      through: a web page
+      enters:
+        contact: the contact id
+      sees: the contact's names, email addresses, web wallet choice and stage
+      updates: nothing
+    type: simple
+    trigger:
+      intent: view contact
+    announces:
+      - event.contact_viewed
+    saved_together:
+      - the activity trail entry
+    sisters: []
+workflow.change_contact_email:
+  kind: workflow
+  title: Change a contact's current email
+  from:
+    - workflow.change_contact_email
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: change contact email
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the current email
+    keeps: the contact id, the names, the registration email, the web wallet choice and the stage
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+      current email:
+        type: text
+        required: true
+        means: the new current email address
+    outcomes:
+      - contact email changed
+      - refused, email already registered
+      - refused
+    refuses:
+      refused, email already registered: current email
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: current email
+        from: registered
+        to: registered
+    authorization:
+      actors:
+        - person
+      when: actor.role == 'person'
+      guard: contact.current_email == actor.name
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the person changes their own current email; staff and member roles never do (actor.contacts_administrator, actor.member_domain)
+    public:
+      public_name: contacts.change_email
+      result_classes:
+        contact email changed: accepted
+        refused, email already registered: refused
+        refused: refused
+      says:
+        refused, email already registered: This email address is already registered.
+    interface:
+      through: a web page
+      enters:
+        current email: the new current email address
+      sees: one status
+      updates: the current email
+    type: simple
+    trigger:
+      intent: change contact email
+    announces:
+      - event.contact_email_changed
+    saved_together:
+      - contact
+      - the activity trail entry
+    sisters: []
+workflow.forget_contact:
+  kind: workflow
+  title: Forget a contact
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: forget contact
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: everything; forget deletes the contact
+    keeps: nothing; the contact id is never given again
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+    outcomes:
+      - contact forgotten
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: deleted
+        from:
+          - registered
+          - awaiting notice
+          - notice failed
+          - notice uncertain
+          - KYC accepted
+          - KYC rejected
+          - wallet notice pending
+          - wallet holder
+        to: deleted
+        erases:
+          - middle name
+          - last name
+          - current email
+          - registration email
+          - KYC grounds
+          - wallet address
+    requests:
+      - from: web_wallet
+        service: forget
+        on: contact forgotten
+        about: contact
+        takes:
+          reference: reference
+    authorization:
+      actors:
+        - person
+        - contacts administrator
+      when: actor.role == 'person' || actor.role == 'contacts administrator'
+      guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: a person asks to be forgotten; the administrator may forget any contact
+    public:
+      public_name: contacts.forget
+      result_classes:
+        contact forgotten: accepted
+        refused: refused
+      says:
+        contact forgotten: The contact is deleted.
+    interface:
+      through: a web page
+      enters:
+        contact: the contact id
+      sees: one status
+      updates: deletes the contact, and asks web_wallet to forget the person
+    type: simple
+    trigger:
+      intent: forget contact
+    announces:
+      - event.contact_forgotten
+    saved_together:
+      - contact
+      - the forget request
+      - the activity trail entry
+    sisters: []
+workflow.retry_notice:
+  kind: workflow
+  title: Retry a failed notice
+  from:
+    - workflow.retry_notice
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_1
+  value:
+    operation: retry notice
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage
+    keeps: every field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+    outcomes:
+      - notice retried
+      - refused, notice not failed
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused, notice not failed
+    affects:
+      contact:
+        change: awaiting notice
+        from: notice failed
+        to: awaiting notice
+    requests:
+      - from: web_mail_client
+        service: notice
+        on: notice retried
+        about: contact
+        takes:
+          reference: reference
+    authorization:
+      actors:
+        - contacts administrator
+      when: actor.role == 'contacts administrator'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: the administrator retries only a notice that failed for certain (workflow.retry_notice)
+    public:
+      public_name: contacts.retry_notice
+      result_classes:
+        notice retried: accepted
+        refused, notice not failed: refused
+        refused: refused
+      says:
+        notice retried: The notice is on its way again.
+        refused, notice not failed: Only a failed notice is retried.
+    interface:
+      through: a web page
+      enters:
+        contact: the contact id
+      sees: one status
+      updates: moves the contact back to awaiting notice, and asks for a new notice
+    type: simple
+    trigger:
+      intent: retry notice
+    announces:
+      - event.notice_retried
+    saved_together:
+      - contact
+      - the notice request
+      - the activity trail entry
+    sisters: []
+workflow.confirm_non_delivery:
+  kind: workflow
+  title: Confirm that an uncertain notice never arrived
+  from:
+    - workflow.confirm_non_delivery
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_1
+  value:
+    operation: confirm non-delivery
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage
+    keeps: every field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+    outcomes:
+      - non-delivery confirmed
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: notice failed
+        from: notice uncertain
+        to: notice failed
+    authorization:
+      actors:
+        - contacts administrator
+      when: actor.role == 'contacts administrator'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the administrator, who checked with the person, confirms that no email arrived (workflow.confirm_non_delivery)
+    public:
+      public_name: contacts.confirm_non_delivery
+      result_classes:
+        non-delivery confirmed: accepted
+        refused: refused
+    interface:
+      through: a web page
+      enters:
+        contact: the contact id
+      sees: one status
+      updates: moves the contact to notice failed
+    type: simple
+    trigger:
+      intent: confirm non-delivery
+    announces:
+      - event.non_delivery_confirmed
+    saved_together:
+      - contact
+      - the activity trail entry
+    sisters: []
+workflow.accept_kyc:
+  kind: workflow
+  title: Accept KYC
+  from:
+    - workflow.accept_kyc
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_2
+  value:
+    operation: accept KYC
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage and the KYC grounds
+    keeps: every other field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+      KYC grounds:
+        type: text
+        required: true
+        means: a short note of what the KYC review checked
+    outcomes:
+      - KYC accepted
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: KYC accepted
+        from: registered
+        to: KYC accepted
+    requests:
+      - from: web_wallet
+        service: enroll
+        on: KYC accepted
+        about: contact
+        takes:
+          reference: reference
+    authorization:
+      actors:
+        - contacts administrator
+      when: actor.role == 'contacts administrator'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the administrator runs KYC (workflow.accept_kyc)
+    public:
+      public_name: contacts.accept_kyc
+      result_classes:
+        KYC accepted: accepted
+        refused: refused
+      says:
+        KYC accepted: KYC is accepted. web_wallet opens the person's wallets.
+    interface:
+      through: a web page
+      enters:
+        contact: the contact id and the KYC grounds
+      sees: one status
+      updates: moves the contact to KYC accepted, and asks web_wallet to enroll the person
+    type: simple
+    trigger:
+      intent: accept KYC
+    announces:
+      - event.kyc_accepted
+    saved_together:
+      - contact
+      - the enrollment request
+      - the activity trail entry
+    sisters: []
+workflow.reject_kyc:
+  kind: workflow
+  title: Reject KYC
+  from:
+    - workflow.reject_kyc
+    - scope.change
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_2
+  value:
+    operation: reject KYC
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage and the KYC grounds
+    keeps: every other field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+      KYC grounds:
+        type: text
+        required: true
+        means: a short note of what the KYC review found
+    outcomes:
+      - KYC rejected
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: KYC rejected
+        from: registered
+        to: KYC rejected
+    authorization:
+      actors:
+        - contacts administrator
+      when: actor.role == 'contacts administrator'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the administrator runs KYC (workflow.reject_kyc)
+    public:
+      public_name: contacts.reject_kyc
+      result_classes:
+        KYC rejected: accepted
+        refused: refused
+      says:
+        KYC rejected: KYC is rejected. The person gets no wallet.
+    interface:
+      through: a web page
+      enters:
+        contact: the contact id and the KYC grounds
+      sees: one status
+      updates: moves the contact to KYC rejected
+    type: simple
+    trigger:
+      intent: reject KYC
+    announces:
+      - event.kyc_rejected
+    saved_together:
+      - contact
+      - the activity trail entry
+    sisters: []
+view_contact/case.own_contact:
+  kind: case
+  title: A person views their own contact
+  from:
+    - workflow.view_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: view contact
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact viewed
+    keeps: a trail entry
+    because: the contact's current email is the caller's
+view_contact/case.another_contact:
+  kind: case
+  title: A person may not view another's contact
+  from:
+    - workflow.view_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: view contact
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+      - register_contact/case.wallet_left_out
+    given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
+    request:
+      contact: gomer.adams@omnibachi.org
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: the guard refuses a contact whose current email is not the caller's
+view_contact/case.unnamed_caller:
+  kind: case
+  title: A caller the platform cannot name may not view
+  from:
+    - workflow.view_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: view contact
+    caller: ""
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet
+    request:
+      contact: fakepeachy@gmail.com
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: the authorization refuses a request with no name
+change_contact_email/case.changes_email:
+  kind: case
+  title: A person changes their current email
+  from:
+    - workflow.change_contact_email
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: change contact email
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+      current email: fakepeachy+new@gmail.com
+    then: contact email changed
+    keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
+    because: no contact uses the new address
+change_contact_email/case.email_taken:
+  kind: case
+  title: A new current email must be free
+  from:
+    - workflow.change_contact_email
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: change contact email
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+      - register_contact/case.wallet_left_out
+      - complete_registration/case.notice_sent
+    given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+      current email: gomer.adams@omnibachi.org
+    then: refused, email already registered
+    shows:
+      message: This email address is already registered.
+    keeps: only a trail entry
+    because: Gomer's contact uses the address
+change_contact_email/case.invalid_email:
+  kind: case
+  title: A new current email must be valid
+  from:
+    - workflow.change_contact_email
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: change contact email
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+      current email: fakepeachy@gmail
+    then: refused
+    shows:
+      message: Please check your current email.
+    keeps: only a trail entry
+    because: the domain holds no dot
+change_contact_email/case.unnamed_caller:
+  kind: case
+  title: A caller the platform cannot name may not change an email
+  from:
+    - workflow.change_contact_email
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: change contact email
+    caller: ""
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet
+    request:
+      contact: fakepeachy@gmail.com
+      current email: fakepeachy+new@gmail.com
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: the authorization refuses a request with no name
+forget_contact/case.person_forgets:
+  kind: case
+  title: A person asks to be forgotten
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget contact
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: a person may ask to be forgotten
+forget_contact/case.unnamed_caller:
+  kind: case
+  title: A caller the platform cannot name may not forget a contact
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget contact
+    caller: ""
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet
+    request:
+      contact: fakepeachy@gmail.com
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: the authorization refuses a request with no name
+forget_contact/case.administrator_forgets:
+  kind: case
+  title: The administrator forgets a contact
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget contact
+    caller: contacts administrator
+    after:
+      - register_contact/case.wallet_left_out
+      - complete_registration/case.gomer_notice_sent
+    given: the contact of register_contact/case.wallet_left_out, registered as in complete_registration/case.gomer_notice_sent
+    request:
+      contact: gomer.adams@omnibachi.org
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: the administrator may forget any contact
+retry_notice/case.administrator_retries:
+  kind: case
+  title: The administrator retries a failed notice
+  from:
+    - workflow.retry_notice
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: retry notice
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - fail_notice/case.notice_not_sent
+    given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
+    request:
+      contact: fakepeachy@gmail.com
+    then: notice retried
+    shows:
+      message: The notice is on its way again.
+    keeps: the contact at awaiting notice, a new notice request, and a trail entry
+    because: a failed notice may be sent again
+retry_notice/case.person_may_not_retry:
+  kind: case
+  title: Only the administrator retries a notice
+  from:
+    - workflow.retry_notice
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: retry notice
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+      - fail_notice/case.notice_not_sent
+    given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
+    request:
+      contact: fakepeachy@gmail.com
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the administrator retries a notice
+retry_notice/case.pending_not_retried:
+  kind: case
+  title: A pending notice is not retried
+  from:
+    - workflow.retry_notice
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: retry notice
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: fakepeachy@gmail.com
+    then: refused, notice not failed
+    shows:
+      message: Only a failed notice is retried.
+    keeps: only a trail entry
+    because: only a failed notice is retried
+confirm_non_delivery/case.administrator_confirms:
+  kind: case
+  title: The administrator confirms an uncertain notice never arrived
+  from:
+    - workflow.confirm_non_delivery
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: confirm non-delivery
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - mark_notice_uncertain/case.answer_lost
+    given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
+    request:
+      contact: fakepeachy@gmail.com
+    then: non-delivery confirmed
+    keeps: the contact at notice failed, and a trail entry
+    because: the administrator checked with the person
+confirm_non_delivery/case.person_may_not_confirm:
+  kind: case
+  title: Only the administrator confirms non-delivery
+  from:
+    - workflow.confirm_non_delivery
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: confirm non-delivery
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+      - mark_notice_uncertain/case.answer_lost
+    given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
+    request:
+      contact: fakepeachy@gmail.com
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the administrator confirms non-delivery
+forget_contact/case.notice_waits:
+  kind: case
+  title: A person is forgotten while the notice waits
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: forget contact
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: a person may be forgotten at every stage
+forget_contact/case.notice_failed:
+  kind: case
+  title: The administrator forgets a contact whose notice failed
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: forget contact
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - fail_notice/case.notice_not_sent
+    given: the contact of register_contact/case.wants_wallet, at notice failed as in fail_notice/case.notice_not_sent
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: a failed notice holds no person back from being forgotten
+forget_contact/case.notice_uncertain:
+  kind: case
+  title: The administrator forgets a contact whose notice is uncertain
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: forget contact
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - mark_notice_uncertain/case.answer_lost
+    given: the contact of register_contact/case.wants_wallet, at notice uncertain as in mark_notice_uncertain/case.answer_lost
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: an uncertain notice holds no person back from being forgotten
+forget_contact/case.changed_email:
+  kind: case
+  title: The administrator forgets a person who changed their email
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: forget contact
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.changes_email
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email fakepeachy+new@gmail.com as in change_contact_email/case.changes_email
+    request:
+      contact: fakepeachy+new@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: the administrator may forget any contact
+accept_kyc/case.administrator_accepts:
+  kind: case
+  title: The administrator accepts KYC
+  from:
+    - workflow.accept_kyc
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_2
+  value:
+    when: accept KYC
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+      KYC grounds: passport checked
+    then: KYC accepted
+    shows:
+      message: KYC is accepted. web_wallet opens the person's wallets.
+    keeps: the contact at KYC accepted with its KYC grounds, an enrollment request to web_wallet, and a trail entry
+    because: the person is registered, and the administrator runs KYC
+accept_kyc/case.person_may_not_accept:
+  kind: case
+  title: Only the administrator accepts KYC
+  from:
+    - workflow.accept_kyc
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_2
+  value:
+    when: accept KYC
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+      KYC grounds: passport checked
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the administrator runs KYC
+forget_contact/case.kyc_accepted:
+  kind: case
+  title: A person at KYC accepted is forgotten
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_2
+  value:
+    when: forget contact
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - accept_kyc/case.administrator_accepts
+    given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: a person may be forgotten at every stage
+reject_kyc/case.administrator_rejects:
+  kind: case
+  title: The administrator rejects KYC
+  from:
+    - workflow.reject_kyc
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_2
+  value:
+    when: reject KYC
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+      KYC grounds: document expired
+    then: KYC rejected
+    shows:
+      message: KYC is rejected. The person gets no wallet.
+    keeps: the contact at KYC rejected with its KYC grounds, and a trail entry
+    because: the person is registered, and the administrator runs KYC
+reject_kyc/case.person_may_not_reject:
+  kind: case
+  title: Only the administrator rejects KYC
+  from:
+    - workflow.reject_kyc
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_2
+  value:
+    when: reject KYC
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+      KYC grounds: document expired
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the administrator runs KYC
+forget_contact/case.kyc_rejected:
+  kind: case
+  title: A person at KYC rejected is forgotten
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_2
+  value:
+    when: forget contact
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - reject_kyc/case.administrator_rejects
+    given: the contact of register_contact/case.wants_wallet, at KYC rejected as in reject_kyc/case.administrator_rejects
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: a person may be forgotten at every stage
+forget_contact/case.wallet_holder:
+  kind: case
+  title: A wallet holder is forgotten, and web_wallet is asked to forget them
+  from:
+    - workflow.forget_contact
+    - scope.change
+  feeds:
+    - O-5
+  label: decision
+  since: CR_2
+  value:
+    when: forget contact
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - accept_kyc/case.administrator_accepts
+      - request_wallet_notice/case.user_enrolled
+      - complete_wallet_notice/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, a forget request to web_wallet, and a trail entry
+    because: a person may be forgotten at every stage
