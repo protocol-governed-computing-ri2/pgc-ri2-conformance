@@ -8,8 +8,9 @@
 #   add --serial to either                        run the streams one after another, to read a failure in order
 #
 # After the platforms, the five members build at once, each in a stream of its own. Then the
-# federation, the web interface and the release test run at once. Last come the regenerated files
-# and the measures. Each stream prints its lines whole, in a fixed order.
+# federation, web_contacts' planted build defects, the web interface and the release test run at
+# once. Last come the regenerated files and the measures. Each stream prints its lines whole, in a
+# fixed order. One run holds the workspace at a time: a second run refuses to start.
 #
 # The suite covers every member of the web federation, and web_fun on its own. Each change is a
 # parent, one child contract per workflow and their translation
@@ -58,6 +59,21 @@ for a in "$@"; do
 done
 
 W=$(cd "$(dirname "$0")/.." && pwd)
+# one run at a time: every run rebuilds the machines, and a run with --clean rewrites the
+# workspace's snapshots/, evidence/ and data/, so a second run would break the first. The run holds
+# a lock folder that names its process, and a lock whose process has ended is taken over
+RUN_LOCK=${TMPDIR:-/tmp}/pgc-ri2-conform.lock
+if ! mkdir "$RUN_LOCK" 2>/dev/null; then
+  held=$(cat "$RUN_LOCK/pid" 2>/dev/null)
+  if [ -n "$held" ] && kill -0 "$held" 2>/dev/null; then
+    echo "another conform.sh runs as process $held; wait for it to end, or stop it" >&2
+    exit 2
+  fi
+  rm -rf "$RUN_LOCK"
+  mkdir "$RUN_LOCK" || { echo "cannot take the run lock $RUN_LOCK" >&2; exit 2; }
+fi
+echo $$ > "$RUN_LOCK/pid"
+trap 'rm -rf "$RUN_LOCK"' EXIT
 C=$W/pgc-ri2-conformance
 T=$W/pgc-ri2-transformation/tools
 X=$W/pgc-ri2-execution/target/release
@@ -177,6 +193,8 @@ section "the machines"
 for r in pgc-ri2-snapshot pgc-ri2-construction pgc-ri2-execution; do
   check "$r builds, and its tests pass" "test result: ok" bash -c "cd $W/$r && cargo build --release -q && cargo test --release -q"
 done
+# the machines are built, so no build the streams start rebuilds them while another stream runs one
+export PGC_MACHINES_BUILT=1
 
 section "the two readers"
 check "the checker reads the shared YAML fixtures as construction does" "fixtures read alike, 0 failed" python3 -I "$T/tests/yaml_cases.py"
@@ -330,8 +348,6 @@ check "CR_5, contacts found by email, checks clean" " 0 problems" \
 check "release 5 builds on release 4 from CR_5: a workflow finds its contact by the current email" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases5" \
   --change "$D/dossier/CR_5_DIFF_WEB_CONTACTS.md" --predecessor "$R4"
-check "construction refuses each planted build defect" "cases, 0 failed" \
-  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $DC0 $PL $W $D/verification/defects/BUILD_DEFECTS.json"
 # a copy of the domain, with one edit, built into its own scratch store
 copy_build() {
   local c=$TMP/copies/$1; mkdir -p "$c"; cp -R "$DC0" "$c/"
@@ -519,6 +535,14 @@ check "the game's failed append, second request and request identity cases pass 
 
 }
 
+# web_contacts' planted build defects run beside the federation: they read only release 0's copy
+# of the dossier, which the web_contacts stream leaves as it was
+stream_defects() {
+section "web_contacts' planted build defects"
+check "construction refuses each planted build defect" "cases, 0 failed" \
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $TMP/contacts_release0/web_contacts $PL $W $D/verification/defects/BUILD_DEFECTS.json"
+}
+
 stream_federation() {
 section "the web federation"
 # the members compose under one manifest in five versions: version 0 is the mail path, web_contacts'
@@ -559,8 +583,7 @@ federation_probe() {
   "$X/stand-in" "$d/mailbox.json" --secrets "$fd/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
   pid=$!
   for _ in $(seq 1 50); do [ -s "$fd/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
-  python3 -I "$T/evidence/run_federation_scenario.py" "$FM" "$F/verification/SCENARIO_WEB.json" --store "$INTO/snapshots" \
-    --data "$fd" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" 2>&1
+  "$X/run-federation-scenario" "$FM" "$F/verification/SCENARIO_WEB.json" --data "$fd" --evidence "$INTO/evidence" --fuel $FUEL 2>&1
   code=$?
   kill $pid
   [ $code -eq 0 ] || return $code
@@ -785,9 +808,10 @@ spawn shop stream_shop
 spawn fun stream_fun
 join_streams contacts mail wallet shop fun
 spawn federation stream_federation
+spawn defects stream_defects
 spawn web stream_web
 spawn release stream_release
-join_streams federation web release
+join_streams federation defects web release
 
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
