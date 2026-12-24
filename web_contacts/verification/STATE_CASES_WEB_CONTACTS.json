@@ -883,27 +883,10 @@
     },
     {
       "case": "SW-21",
-      "about": "A commit that cannot write shows nothing it staged; a view that cannot write leaves the commit, and the next run writes it (F6)",
+      "about": "A view that cannot write leaves the commit, and the next run writes it; a commit that cannot write its subdomain's database shows nothing it staged (F6)",
       "steps": [
         {
           "ready": "created"
-        },
-        {
-          "block": "domain.db"
-        },
-        {
-          "caller": "fakepeachy@gmail.com",
-          "operation": "contacts.register",
-          "request": {
-            "current_email": "fakepeachy@gmail.com",
-            "first_name": "Bachi",
-            "web_wallet": true
-          },
-          "expect": "stopped",
-          "response": {}
-        },
-        {
-          "unblock": "domain.db"
         },
         {
           "block": "contacts.json"
@@ -923,6 +906,23 @@
         },
         {
           "unblock": "contacts.json"
+        },
+        {
+          "block": "contacts.db"
+        },
+        {
+          "caller": "fakepeachy@gmail.com",
+          "operation": "contacts.register",
+          "request": {
+            "current_email": "fakepeachy@gmail.com",
+            "first_name": "Bachi",
+            "web_wallet": true
+          },
+          "expect": "stopped",
+          "response": {}
+        },
+        {
+          "unblock": "contacts.db"
         },
         {
           "caller": "member domain",
