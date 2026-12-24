@@ -1,0 +1,32 @@
+[
+ {
+  "name": "K5: a change has no capability bound behind it",
+  "law": "K5",
+  "project": "the web_fun domain owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_FUN.yaml",
+    "old": "binding.append_the_run:\n  kind: binding\n  title: append the run\n  from:\n    - policy.result_log\n    - compute_sequence/input.start\n  feeds:\n    - M-1\n  label: platform constraint\n  since: CR_0\n  value:\n    capability: append the run\n    place: result_log\n",
+    "new": ""
+   }
+  ],
+  "expect": "refused at stage 1, declare: the cause is the designer's ledger",
+  "names": "M-1  K5: append the run changes what the domain keeps, and M-1 binds no capability for it"
+ },
+ {
+  "name": "K7: a binding places a record-keeping operation outside the domain's records",
+  "law": "K7",
+  "project": "the web_fun domain owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_FUN.yaml",
+    "old": "binding.append_the_run:\n",
+    "new": "binding.compute_sequence:\n  kind: binding\n  title: compute sequence\n  from:\n    - policy.result_log\n    - compute_sequence/input.start\n  feeds:\n    - M-1\n  label: platform constraint\n  since: CR_0\n  value:\n    capability: compute sequence\n    place: local\nbinding.append_the_run:\n"
+   }
+  ],
+  "expect": "refused at stage 1, declare: the cause is the designer's ledger",
+  "names": "M-1  K7: compute sequence keeps its state in the domain records, and M-1 places it in local"
+ }
+]

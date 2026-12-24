@@ -1,0 +1,58 @@
+[
+ {
+  "name": "T2: an event path takes a record its event does not carry",
+  "law": "T2",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"inputs\": [{\"input\": plain(word(m[\"input\"])), \"carried\": plain(word(m[\"carried\"])),",
+    "new": "\"inputs\": [{\"input\": plain(word(m[\"input\"])), \"carried\": \"nothing\","
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.paths: T2: web_shop::DBTI_SHIP_ORDER takes an input from web_shop::DBEV_ORDER_PAID that the event does not carry"
+ },
+ {
+  "name": "C1: an event path fills its workflow's key from no carried record",
+  "law": "C1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"inputs\": [{\"input\": plain(word(m[\"input\"])), \"carried\"",
+    "new": "\"inputs\": [{\"input\": \"unit_ref\", \"carried\""
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.ingress: C1: web_shop::DBWF_SHIP_ORDER starts on web_shop::DBEV_ORDER_PAID and fills its key from no record the event carries of the type the key takes"
+ },
+ {
+  "name": "W1: a join waits on a record its event does not carry",
+  "law": "W1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"carried\": plain(word(pol[\"when\"][\"carried\"]))",
+    "new": "\"carried\": \"nothing\""
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.ingress: W1: web_shop::DBWF_SHIP_ORDER joins on a record its event does not carry, a state its lifecycle lacks, or a record type it neither reads nor changes"
+ },
+ {
+  "name": "D1: a deadline waits for no time",
+  "law": "D1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"after\": pol[\"after\"],",
+    "new": "\"after\": 0,"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.ingress: D1: web_shop::DBWF_CANCEL_ORDER waits in a state its record type lacks or cannot leave, for no time, or without its key taking the record"
+ }
+]

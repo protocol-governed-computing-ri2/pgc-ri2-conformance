@@ -431,6 +431,8 @@ check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BT
   python3 -I "$T/build.py" domain "$WC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
 check "construction refuses a request or event path with no grant, and a grant whose condition its constitution lacks" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WC0 $PL $W $WC0/verification/defects/BUILD_DEFECTS.json"
+check "the build refuses each planted breach of a ledger law in web_wallet's CR_0: subdomains and links" "cases, 0 failed" \
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WC0 $PL $W $WD/verification/defects/CR_DEFECTS.json"
 WR0=$TMP/wallet_releases/$(ls "$TMP/wallet_releases" | head -1)
 check "web_wallet's release 1 builds on release 0 from CR_1: a person acts as the wallet operator only while they hold the role" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases" \
@@ -476,6 +478,8 @@ check "web_shop's CR_0 projects in a copy of the dossier that holds it alone" "c
   python3 -I "$T/change_request/package_to_ledger.py" "$SC0/dossier/change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md" "$W/pgc-ri2-transformation"
 check "web_shop's release 0 builds from CR_0: only a recorded customer, who holds a wallet, may order, and its run cases pass" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$SC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases"
+check "construction refuses each planted breach of an event path, a join or a deadline" "cases, 0 failed" \
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $SC0 $PL $W $SD/verification/defects/BUILD_DEFECTS.json"
 SR0=$TMP/shop_releases/$(ls "$TMP/shop_releases" | head -1)
 cr_copy "$TMP/shop_release1" web_shop 1
 SC1=$TMP/shop_release1/web_shop
@@ -523,6 +527,10 @@ check "web_fun's CR_0 projects in a copy of the dossier that holds it alone" "ch
   python3 -I "$T/change_request/package_to_ledger.py" "$FC0/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md" "$W/pgc-ri2-transformation"
 check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases, the planted loop included" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$FC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/fun_releases"
+check "the build refuses each planted breach of a ledger law in web_fun's CR_0: capability bindings" "cases, 0 failed" \
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $FC0 $PL $W $FD/verification/defects/CR_DEFECTS.json"
+check "construction refuses a runtime binding that gives its component no base fuel" "cases, 0 failed" \
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $FC0 $PL $W $FD/verification/defects/BUILD_DEFECTS.json"
 FR0=$TMP/fun_releases/$(ls "$TMP/fun_releases" | head -1)
 CR1F=$FD/dossier/change_requests/cr_1/CR_1_PARENT_WEB_FUN.md
 check "web_fun's CR_1, an authority of its own with the collatz user as a role, checks clean" " 0 problems" \
@@ -535,12 +543,14 @@ check "the game's failed append, second request and request identity cases pass 
 
 }
 
-# web_contacts' planted build defects run beside the federation: they read only release 0's copy
+# web_contacts' planted build defects and ledger breaches run beside the federation: they read only release 0's copy
 # of the dossier, which the web_contacts stream leaves as it was
 stream_defects() {
 section "web_contacts' planted build defects"
 check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $TMP/contacts_release0/web_contacts $PL $W $D/verification/defects/BUILD_DEFECTS.json"
+check "the build refuses each planted breach of a ledger law in web_contacts' CR_0" "cases, 0 failed" \
+  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $TMP/contacts_release0/web_contacts $PL $W $D/verification/defects/CR_DEFECTS.json"
 }
 
 stream_federation() {
@@ -565,7 +575,7 @@ check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered"
 check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, version 2 the shop path, version 3 each member's roles, and version 4 contacts by email, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
-check "construction refuses each planted federation defect (F1, F3, F5 to F8)" "cases, 0 failed" \
+check "construction refuses each planted federation defect (F1 to F3, F5 to F8)" "cases, 0 failed" \
   python3 -I "$T/tests/change_cases.py" "$W/pgc-ri2-construction/target/release/construct" "$F/registry" "$INTO/snapshots" "$GEN" "$F/verification/defects/FEDERATION_DEFECTS.json"
 check "run refuses a release the manifest does not pin" "pins no member whose seal is" \
   bash -c "$X/run $SNAP contacts.verify --caller 'member domain' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM current_email=x 2>&1; true"
@@ -832,7 +842,7 @@ section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
   --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" "$C/web_fun/verification/RUN_CASES_WEB_FUN.json" \
-  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json"
+  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json" "$SD/verification/defects/BUILD_DEFECTS.json" "$FD/verification/defects/BUILD_DEFECTS.json" "$D/verification/defects/CR_DEFECTS.json" "$WD/verification/defects/CR_DEFECTS.json" "$FD/verification/defects/CR_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
 section_end

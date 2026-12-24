@@ -1,0 +1,16 @@
+[
+ {
+  "name": "B1: a binding gives its component no base fuel",
+  "law": "B1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    return {\"base\": max([1] + [r[\"fuel\"] for r in runs] + beyond),",
+    "new": "    return {\"base\": 0,"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.base: B1: web_fun::DERB_APPEND_THE_RUN gives its component a base of 0 fuel and rates of 0 and 29, and a run needs a base of at least one and rates of at least zero"
+ }
+]

@@ -24,6 +24,19 @@
    "expect": "F1: member web_mail_client: the store holds no seal named web_mail_client.7@local_unsigned.0:binding or web_mail_client.7@local_unsigned.0:behavior"
   },
   {
+   "name": "F2: the manifest lists one domain twice",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "old": "    - domain: web_mail_client\n",
+     "new": "    - domain: web_contacts\n      release: web_contacts.5@local_unsigned.0\n      seal: fc6ab6368aa662681768fca7f74d4943e5dc8b45a26d53f27035f176e4991f03\n    - domain: web_mail_client\n"
+    }
+   ],
+   "law": "F2",
+   "expect": "declaration.members: domain 'web_contacts' appears more than once"
+  },
+  {
    "name": "F5: a later manifest version seals on the genesis, not on the version before it",
    "release": "web.1@local_unsigned.0",
    "steps": [],

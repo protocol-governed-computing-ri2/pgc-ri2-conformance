@@ -221,5 +221,173 @@
   ],
   "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
   "names": "declaration.grants: T3: web_contacts::DESB_REGISTER_CONTACT#deadline_contact_kept grants a trigger the ingress of web_contacts::DBWF_REGISTER_CONTACT does not take"
+ },
+ {
+  "name": "G2: the domain owner holds a platform role",
+  "law": "G2",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "\"accepted_by\": [plain(owner)]}}",
+    "new": "\"accepted_by\": [plain(\"platform_architect\")]}}"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "envelope.governance.accepted_by: G2: the domain owner platform_architect holds a platform role"
+ },
+ {
+  "name": "M6: a subdomain lists one term twice",
+  "law": "M6",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "dec = {\"subdomain\": decl[\"subdomain\"], \"purpose\": text(decl[\"purpose\"]), \"provenance\": prov}",
+    "new": "dec = {\"subdomain\": decl[\"subdomain\"], \"purpose\": text(decl[\"purpose\"]), \"terms\": [{\"term\": \"contact\", \"means\": \"a person\"}, {\"term\": \"contact\", \"means\": \"a record\"}], \"provenance\": prov}"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.terms: term 'contact' appears more than once"
+ },
+ {
+  "name": "A1: two workflows share one check contract",
+  "law": "A1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "check = ident(\"DBCC\", f\"check {name}\")",
+    "new": "check = ident(\"DBCC\", \"check \" + sorted(rules)[0])"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: A1: a workflow owns its members: web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL serves web_contacts::DBWF_REGISTER_CONTACT and another workflow"
+ },
+ {
+  "name": "N1: a security binding's name differs from its workflow's",
+  "law": "N1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "files.append((\"DOMAIN_SECURITY_BINDING\", ident(\"DESB\", name)",
+    "new": "files.append((\"DOMAIN_SECURITY_BINDING\", ident(\"DESB\", name + \" grant\")"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "envelope.identity: N1: web_contacts::DESB_REGISTER_CONTACT_GRANT grants workflow web_contacts::DBWF_REGISTER_CONTACT, so its name ends in REGISTER_CONTACT"
+ },
+ {
+  "name": "K9: a check step with no request rule behind it",
+  "law": "K9",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        if name in rules:\n",
+    "new": "        if name in rules or name == \"view contact\":\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: K9: web_contacts::DBWF_VIEW_CONTACT checks its request with web_contacts::DBCC_CHECK_VIEW_CONTACT, and its domain constitution states no request rule for view_contact"
+ },
+ {
+  "name": "K10: a change names no key",
+  "law": "K10",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    if model_view.key(op, states) is not None:\n",
+    "new": "    if False:\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.intent.key: K10: web_contacts::DBWF_FORGET_CONTACT changes an existing web_contacts::DPOT_CONTACT, and its key names no input that references it"
+ },
+ {
+  "name": "I1: a reference input names no object type",
+  "law": "I1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        inputs[word(k)] = given(k, v, states, ns)\n",
+    "new": "        inputs[word(k)] = given(k, v, states, ns)\n        inputs[word(k)].pop(\"of\", None)\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.intent.inputs: I1: web_contacts::DBWF_VIEW_CONTACT takes contact, which references no object type in `of`"
+ },
+ {
+  "name": "V1: an event names no subject",
+  "law": "V1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    if ev.get(\"subject\") or len(carried) == 1:\n",
+    "new": "    if False:\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.subject: V1: web_contacts::DBEV_CONTACT_REGISTERED carries contact, and names no subject"
+ },
+ {
+  "name": "V2: an event carries a reference to no object type",
+  "law": "V2",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "field(\"reference\", of=plain(ident(\"DPOT\", c)))",
+    "new": "field(\"reference\")"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.carries: V2: web_contacts::DBEV_CONTACT_REGISTERED carries contact, which references no object type in `of`"
+ },
+ {
+  "name": "V3: an event carries a field its record type lacks",
+  "law": "V3",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "[plain(word(f)) for f in with_[c]]",
+    "new": "[plain(word(f)) for f in with_[c]] + [\"shoe_size\"]"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.carries: V3: web_contacts::DBEV_CONTACT_REGISTERED carries fields of contact that its object type does not declare"
+ },
+ {
+  "name": "T1: a command path fills an input its intent lacks",
+  "law": "T1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "for k, v in op[\"inputs\"].items()]}}]",
+    "new": "for k, v in op[\"inputs\"].items()] + [{\"input\": \"shoe_size\", \"from\": \"a shoe size\"}]}}]"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.ingress: T1: web_contacts::DBWF_REGISTER_CONTACT has an ingress path that leaves a required input of its intent unfilled, or fills an input its intent lacks"
+ },
+ {
+  "name": "O1: a kind contract gives two fields one position",
+  "law": "O1",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platforms/registry/platform-policy/KIND_CONTRACT/PPKC_ACTOR.md",
+    "old": "identified_by: {position: 2,",
+    "new": "identified_by: {position: 1,"
+   }
+  ],
+  "expect": "refused at stage 5, genesis seal: the cause is construction or a check",
+  "names": "PPKC_ACTOR.md · platform::PPCN_ARCHITECTURAL_INVARIANTS#AI-5 (Resolution completes before what depends on it), platform::PPCN_DOMAIN_PROFILES#DP-4 (every domain profile says authority or concern), platform::PPCN_ENFORCEMENT_AND_REFUSAL#EN-2 (every assertion names the obligation it enforces) · declaration_value_misfits_contract declaration.fields: O1: the positions here are 1, 6, 3, 1, 5, 7, 4, and 7 fields take each number from 1 to 7 once"
  }
 ]
