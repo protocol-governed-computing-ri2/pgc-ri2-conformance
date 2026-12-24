@@ -11,6 +11,9 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "pgc-ri2-transformation" / "tools" / "lib"))
+import stores  # noqa: E402
+
 
 class Launcher(unittest.TestCase):
     def test_launch_and_restart_with_saved_result(self):
@@ -41,7 +44,7 @@ class Launcher(unittest.TestCase):
                             "--data", root / "data", "--evidence", root / "evidence",
                             "--fuel", "1000000", "start=7"], check=True, stdout=subprocess.PIPE)
             store = root / "data/web_fun"
-            files = [store / "records.json", store / "result_log"]
+            files = sorted(store.glob("*.db")) + [store / "result_log"]
             before = [p.read_bytes() for p in files]
             launch()
             self.assertEqual([p.read_bytes() for p in files], before)
@@ -81,7 +84,7 @@ class Game(unittest.TestCase):
         return [json.loads(line)["entry"] for line in self.results.read_text().splitlines()]
 
     def trail(self, *outcomes):
-        log = json.loads((self.game / "records.json").read_text())["log"]
+        log = stores.trail(self.game)
         self.assertEqual([row["outcome"] for row in log], list(outcomes))
         events = []
         for row in log:

@@ -654,7 +654,7 @@ front_door() {
   ask "$P" shop.my_orders | grep -q shipped && n=$((n + 1)) && echo "the shop ships the order, and the person sees it in My orders"
   grep -rq fakepeachy "$d/data/web_shop" || { n=$((n + 1)); echo "web_shop's store holds no email address"; }
   # each holding sits under the member's own reference for the person, never their sign-in name
-  grep -Eq "bachipeachy|gomer|isha|liam" "$d"/data/*/records.json || { n=$((n + 1)); echo "no store keeps a staff member's sign-in name"; }
+  python3 -I "$T/evidence/show_store.py" "$d"/data/*/ | grep -Eq "bachipeachy|gomer|isha|liam" || { n=$((n + 1)); echo "no store keeps a staff member's sign-in name"; }
   # the owner manages every holding on one page, and the platform still checks each change (D154)
   people() { local who=$1; shift; curl -s -H "$who" -X POST "$U/people" "$@" | txt; }
   curl -s -H "$A" "$U/" | grep -q 'href="/people">People and roles<' && n=$((n + 1)) && echo "the owner's pages link to People and roles"
@@ -738,14 +738,14 @@ for l in binding behavior policy; do if [ -d "$RS/1/$l" ]; then R1S=$RS/1/$l; br
 VERIFY=(contacts.verify --caller "member domain" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL current_email=liam@omnibachi.org)
 check "the scenario fills release 0's store" "every operation exercised" "$X/run-scenario" "$RS/0/binding" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL
 check "release 1 refuses the store until activation migrates it" "runs UPDATE_RECORD_TYPE first" "$X/run" "$R1S" "${VERIFY[@]}"
-STORE=$RT/data/web_contacts/records.json
+STORE=$RT/data/web_contacts
 check "readiness at release 1 reports UPDATE_RECORD_TYPE on the contact, and changes nothing (SW-12)" "^unchanged: .*contact: activation gives updated" bash -c \
-  "b=\$(shasum -a 256 < $STORE); r=\$($X/ready $R1S --data $RT/data); a=\$(shasum -a 256 < $STORE); [ \"\$b\" = \"\$a\" ] && echo \"unchanged: \$(echo \$r)\""
+  "b=\$(cat $STORE/*.db | shasum -a 256); r=\$($X/ready $R1S --data $RT/data); a=\$(cat $STORE/*.db | shasum -a 256); [ \"\$b\" = \"\$a\" ] && echo \"unchanged: \$(echo \$r)\""
 EXPECT=$("$X/ready" "$R1S" --data "$RT/data" | sed -n 's/^activate with //p')
 check "activation refuses a revision the operator did not approve" "the operator approved revision 0" bash -c "$X/activate $R1S --data $RT/data --expect web_contacts=0 2>&1; true"
 check "activation at the approved revision calls UPDATE_RECORD_TYPE on the contact" "PBSW_UPDATE_RECORD_TYPE web_contacts contact: updated" "$X/activate" "$R1S" --data "$RT/data" $EXPECT
 check "every contact holds the new phone field, and the type is at revision 2" "^migrated 5 of 5, type revision 2$" \
-  python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); r=d["records"]["contact"]; n=sum(1 for v in r.values() if v.get("phone")==""); print("migrated %d of %d, type revision %d" % (n, len(r), d["types"]["contact"]["revision"]))' "$RT/data/web_contacts/records.json"
+  bash -c "python3 -I $T/evidence/show_store.py $RT/data/web_contacts | python3 -I -c 'import json,sys; d=json.load(sys.stdin); r=d[\"records\"][\"contact\"]; n=sum(1 for v in r.values() if v.get(\"phone\")==\"\"); print(\"migrated %d of %d, type revision %d\" % (n, len(r), d[\"types\"][\"contact\"][\"revision\"]))'"
 check "READ_RECORD_TYPE answers the contact's definition at revision 2" "PBSW_READ_RECORD_TYPE web_contacts contact: found" "$X/ready" "$R1S" --data "$RT/data" --type web_contacts.contact --revision 2
 check "READ_RECORD_TYPE finds no revision 1, which the store no longer holds" "PBSW_READ_RECORD_TYPE web_contacts contact: not_found" "$X/ready" "$R1S" --data "$RT/data" --type web_contacts.contact --revision 1
 check "release 1 serves the migrated store" "person_verified" "$X/run" "$R1S" "${VERIFY[@]}"
