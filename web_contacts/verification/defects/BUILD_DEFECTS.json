@@ -389,5 +389,19 @@
   ],
   "expect": "refused at stage 5, genesis seal: the cause is construction or a check",
   "names": "PPKC_ACTOR.md · platform::PPCN_ARCHITECTURAL_INVARIANTS#AI-5 (Resolution completes before what depends on it), platform::PPCN_DOMAIN_PROFILES#DP-4 (every domain profile says authority or concern), platform::PPCN_ENFORCEMENT_AND_REFUSAL#EN-2 (every assertion names the obligation it enforces) · declaration_value_misfits_contract declaration.fields: O1: the positions here are 1, 6, 3, 1, 5, 7, 4, and 7 fields take each number from 1 to 7 once"
+ },
+ {
+  "name": "M5: a workflow leaves out a record type it reads",
+  "law": "M5",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    if read:\n        intent[\"reads\"]",
+    "new": "    if read and op[\"operation\"] != \"view contact\":\n        intent[\"reads\"]"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S3: web_contacts::DBWF_VIEW_CONTACT reads web_contacts::DPOT_CONTACT, which its intent neither affects nor reads"
  }
 ]

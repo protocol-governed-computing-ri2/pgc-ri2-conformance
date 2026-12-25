@@ -20,6 +20,7 @@ declaration:
       required: true
       unique_within: service
       refuses_with: This unit is already ordered.
+      held_in: [ordered, paid, picked, shipped]
     - {name: stage, type: text, role: lifecycle, required: true}
   object_owner: customer
   lifecycle:
@@ -36,4 +37,4 @@ declaration:
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: C-1, digest: 006d7b479162f611042dfeb34ad2800bea43459bb7972280bbda6105375cfdca}
+      - {question: C-1, digest: 0285a34a007cea87d9d381862eb4aca0e3dd1c01b02ce1ff4dc68313f6d2633b}

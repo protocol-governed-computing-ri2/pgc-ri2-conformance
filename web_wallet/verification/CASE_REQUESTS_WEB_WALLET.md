@@ -156,7 +156,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
   request: {user: "a1f4e09c"}
   changes:
-    - {type: user, change: removed}
+    - {type: user, change: updated, record: {stage: forgotten}}
 - case: 22
   caller: "a1f4e09c"
   given:
@@ -217,6 +217,40 @@ empty store. The requests under `given` are the requests of the cases the run ca
   revoked: ["wallet operator"]
   given:
     - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+  request: {user: "@enroll_user_case_enrolls", kind: "ETH"}
+  changes: []
+- case: 31
+  cr: 2
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+    - {caller: "web_contacts", operation: forget user, inputs: {user: "a1f4e09c"}}
+  request: {user: "@enroll_user_case_enrolls"}
+  changes: []
+- case: 32
+  cr: 2
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+  request: {user: "@enroll_user_case_enrolls"}
+  changes: []
+- case: 33
+  cr: 2
+  caller: "web_contacts"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+    - {caller: "web_contacts", operation: forget user, inputs: {user: "a1f4e09c"}}
+  request: {user: "@enroll_user_case_enrolls"}
+  changes: []
+- case: 34
+  cr: 2
+  caller: "gomer.adams@omnibachi.org"
+  acting_as: "wallet operator"
+  given:
+    - {caller: "web_contacts", operation: enroll user, inputs: {contact reference: "a1f4e09c"}, as: enroll_user_case_enrolls}
+    - {caller: "web_contacts", operation: forget user, inputs: {user: "a1f4e09c"}}
   request: {user: "@enroll_user_case_enrolls", kind: "ETH"}
   changes: []
 ```

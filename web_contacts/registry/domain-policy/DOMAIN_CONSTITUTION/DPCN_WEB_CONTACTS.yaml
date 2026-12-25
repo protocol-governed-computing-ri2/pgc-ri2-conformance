@@ -10,7 +10,7 @@ envelope:
 declaration:
   restates:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
-    digest: 2e4ac92550470100c55c6fb6407736e0a1d375cde2c19f4e6847e3cdfab4d9a2
+    digest: 53860564f831cffa9e04a81b226fe95b7649fc3aa1592e9bebf1b12d7393849c
   applies_to: [domain_behavior]
   enforcement:
     - requirement: WC-1
@@ -33,6 +33,16 @@ declaration:
       refuses_when: change_contact_email_rule_4
       evidence: observational
       title: "change contact email, rule 4"
+    - requirement: WC-5
+      checked: execution
+      refuses_when: ask_web_wallet_to_forget_rule_5
+      evidence: observational
+      title: "ask web_wallet to forget, rule 5"
+    - requirement: WC-6
+      checked: execution
+      refuses_when: ask_web_shop_to_forget_rule_6
+      evidence: observational
+      title: "ask web_shop to forget, rule 6"
     - requirement: WC-101
       checked: execution
       evidence: observational
@@ -83,11 +93,41 @@ declaration:
       evidence: observational
       title: "vouch for shopper on web_shop's request for shopper"
       reason: "a person signs in once, and web_shop sees them only under its own reference"
+    - requirement: WC-111
+      checked: execution
+      evidence: observational
+      title: ask web_wallet to forget on contact forgotten
+      reason: "web_wallet keeps a record under web_contacts' reference for the person, so it must forget them too"
+    - requirement: WC-112
+      checked: execution
+      evidence: observational
+      title: "ask web_wallet to forget on web_wallet's reply user enrolled to enroll"
+      reason: "web_wallet enrolled a person web_contacts had already forgotten, so it must forget them again"
+    - requirement: WC-113
+      checked: execution
+      evidence: observational
+      title: "settle forget request on web_wallet's reply settled to forget"
+      reason: "web_wallet holds nothing that names the person any more, and a late answer still counts"
+    - requirement: WC-114
+      checked: execution
+      evidence: observational
+      title: ask web_shop to forget on contact forgotten
+      reason: "web_shop keeps a record under web_contacts' reference for the person, so it must forget them too"
+    - requirement: WC-115
+      checked: execution
+      evidence: observational
+      title: "settle forget request on web_shop's reply settled to forget"
+      reason: "web_shop holds nothing that names the person any more, and a late answer still counts"
     - requirement: WC-201
       checked: execution
       evidence: observational
       title: fail notice on contact awaiting notice too long
       reason: a person should not wait without end for their registration to complete
+    - requirement: WC-202
+      checked: execution
+      evidence: observational
+      title: mark forget request overdue on forget request asked too long
+      reason: "a missing answer must show, so the contacts administrator follows it up"
     - requirement: WC-301
       checked: execution
       evidence: observational
@@ -124,6 +164,16 @@ declaration:
       operation: change_contact_email
       check: "current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')"
       says: "'Please check your current email.'"
+    - condition: ask_web_wallet_to_forget_rule_5
+      over: request
+      operation: ask_web_wallet_to_forget
+      check: "member == 'web_wallet'"
+      says: "'This operation asks only web_wallet.'"
+    - condition: ask_web_shop_to_forget_rule_6
+      over: request
+      operation: ask_web_shop_to_forget
+      check: "member == 'web_shop'"
+      says: "'This operation asks only web_shop.'"
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
@@ -131,6 +181,8 @@ declaration:
       - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
       - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}
       - {question: O-2, digest: 7be201a5d8e8ed9e31d59483dfa3f68482a3946ec972647928c1af49b4bbbfa1}
+      - {question: O-2, digest: 972f1faf32d87c6de152524597cdb197b19634d788f2e3a6d42ac53ecba15dbb}
+      - {question: O-2, digest: cd69023520cf7a02a409f3b9fe5649fe7114a052b48f085eaec2cb2ebd0e25c1}
       - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}
       - {question: O-6, digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8}
       - {question: O-6, digest: 6366e15c5890c7a30c418dfff64824f95e9ffc294c1680824f3f18cf4e139c95}
@@ -141,7 +193,13 @@ declaration:
       - {question: O-6, digest: 0e50789cbbf5c8bf1c2cca7eccc6ca4451d751c2fcabbfba2e4fe86929c72c30}
       - {question: O-6, digest: 9bebe41938438b7b2d8e406986199813ec4d401167f6b4496859c7b85d745ebd}
       - {question: O-6, digest: c2e7ac53362a9140ddc75e5109c8f9d29d3659b5afd97dca7f0f576d0068df1a}
+      - {question: O-6, digest: b62d15f09b670565ec394359dbf24f88b0848983d7bfb1d0509f0ea996caa8a2}
+      - {question: O-6, digest: b547c92ce796970ff981937e3a90a80a61eed5ab034925dfed0ab74dd581dd95}
+      - {question: O-6, digest: 166fb38633626dcfcb9b987764f54a1bc9fbea78efcd3915b56d28c0cde4d58e}
+      - {question: O-6, digest: 29f07fc75dcc0ab4eafd37abff63788ba44bcedcdaf8811c01f37cc849bfc932}
+      - {question: O-6, digest: eb6883874a28c54540b451380e507168c735572bd89fd8d1333ef160cd582b74}
       - {question: O-7, digest: 43c2a5ca2e03cc415d8be76c68f2f7243b8b4108d2a08679a48240ac3733325d}
+      - {question: O-7, digest: 77a853fb633c959c9dbf90ae4677da81cd4aa087411ce87c47d991edc5ea5225}
       - {question: C-7, digest: 1c287cce0f7764b023dd279e36732daa806e411a99b966c3aa8fa16afa8b8cb5}
       - {question: C-7, digest: c64bd8ccf52870bc76c5f00673bd319ca05d03f3908e49c914c63468fe692695}
       - {question: C-7, digest: fb910b257fdadab8ca01d50dec5e06029b3d2c57f10d68edc50a6b8167398372}

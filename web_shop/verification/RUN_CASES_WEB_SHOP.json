@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
   "question": "O-5",
-  "requests": "cac4a484a78231a93d340254a5ab529c2d629ca6e204c28d10e8130d205f7ea0",
+  "requests": "67fc3fb9d1bd8ee522e1f8c1fd0ba14cc2b0c310b7552390db6e708d59f293eb",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -78,12 +78,20 @@
    "kind": "rule_removed"
   },
   {
+   "in": "web_shop::DESB_FORGET_CUSTOMER#command",
+   "killed_by": [
+    46
+   ],
+   "kind": "rule_removed"
+  },
+  {
    "in": "web_shop: the caller's account",
    "killed_by": [
     32,
     36,
     37,
-    43
+    43,
+    47
    ],
    "kind": "rule_removed",
    "makes": "the run skips the check that the caller has an account (G1)"
@@ -200,6 +208,16 @@
   },
   {
    "holds_in": [
+    44,
+    45
+   ],
+   "refuses_in": [
+    46
+   ],
+   "rule": "web_shop::DESB_FORGET_CUSTOMER#command"
+  },
+  {
+   "holds_in": [
     1,
     2,
     3,
@@ -238,13 +256,17 @@
     39,
     40,
     41,
-    42
+    42,
+    44,
+    45,
+    46
    ],
    "refuses_in": [
     32,
     36,
     37,
-    43
+    43,
+    47
    ],
    "rule": "web_shop: the caller's account"
   }
@@ -1234,7 +1256,7 @@
   },
   {
    "answer": {
-    "digest": "8030cc35b66ae39e23538028d62628c5414975846a90aaf9ea6bf1093e8e964b",
+    "digest": "6cd4d4555eeb078bc29bb0b3383d7b41531ec4a5c36bd2fc697bc8ac7905692d",
     "item": 17,
     "question": "O-5"
    },
@@ -1246,12 +1268,15 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "cancelled"
+      },
       "type": "order"
      }
     ],
     "gives": null,
-    "keeps": "no order, and a trail entry",
+    "keeps": "the order at cancelled, and a trail entry",
     "outcome": "order_cancelled",
     "result_class": "accepted",
     "shows": {
@@ -1846,7 +1871,7 @@
   },
   {
    "answer": {
-    "digest": "bda276b541474ddb161eb8aaa38a2a76d6a9ead8b0159a10f24d78a6c0871fa1",
+    "digest": "49c53c5c03e9dc0de992ed7c9fd48fb314f6b77e125c09363d8325bb0f87e8e4",
     "item": 27,
     "question": "O-5"
    },
@@ -2458,7 +2483,7 @@
   {
    "acting_as": "shopkeeper",
    "answer": {
-    "digest": "d40af7e51976b3aada6d76b3ff2b9a4016689e4a7d4c80cc9352dbf25bb428cc",
+    "digest": "5f0dac7a7801e80c7630934595877f2211758cc8cd6d7af13f22104c1893c798",
     "item": 38,
     "question": "O-5"
    },
@@ -2470,12 +2495,15 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "cancelled"
+      },
       "type": "order"
      }
     ],
     "gives": null,
-    "keeps": "no order, and a trail entry",
+    "keeps": "the order at cancelled, and a trail entry",
     "outcome": "order_expired",
     "result_class": "accepted",
     "shows": {
@@ -2904,6 +2932,192 @@
    "runs_against": "the component",
    "stops_at": "web_shop::DESB_LIST_MY_ORDERS#account",
    "workflow": "web_shop::DBWF_LIST_MY_ORDERS"
+  },
+  {
+   "answer": {
+    "digest": "b712f3dc2ca374bcb95e783f8ad36bbfa8119703d81407a2337def26c5c73f70",
+    "item": 44,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 44,
+   "expect": {
+    "announces": [
+     "web_shop::DBEV_SETTLED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
+      "type": "customer"
+     }
+    ],
+    "gives": null,
+    "keeps": "the customer at forgotten, without its reference, and a trail entry",
+    "outcome": "settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The shop holds nothing that names this person."
+    }
+   },
+   "given": [
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    }
+   ],
+   "public_name": "shop.forget",
+   "request": {
+    "customer": "d4b81f37"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_FORGET_CUSTOMER"
+  },
+  {
+   "answer": {
+    "digest": "46dbb6676a810524dd5a4cb55a46e34a62b56b039cf4fecb90d4f7eb365fcb1c",
+    "item": 45,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 45,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The shop holds nothing that names this person."
+    }
+   },
+   "given": [],
+   "public_name": "shop.forget",
+   "request": {
+    "customer": "7a90c2ee"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_shop::DBWF_FORGET_CUSTOMER"
+  },
+  {
+   "acting_as": "shopkeeper",
+   "answer": {
+    "digest": "f8ea2fe4aa59de4251922d9e4be17f37c7fe4d5cc4b7113158487131edddcc7f",
+    "item": 46,
+    "question": "O-5"
+   },
+   "caller": "isha.adams@omnibachi.org",
+   "case": 46,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
+   "public_name": "shop.forget",
+   "request": {
+    "customer": "d4b81f37"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DESB_FORGET_CUSTOMER#role",
+   "workflow": "web_shop::DBWF_FORGET_CUSTOMER"
+  },
+  {
+   "answer": {
+    "digest": "c8c3cb6dbd2274a8ee105dd4450e716059094ab09639dfb32a3e017b98487c34",
+    "item": 47,
+    "question": "O-5"
+   },
+   "caller": "d4b81f37",
+   "case": 47,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Only a customer may do this. Join the shop first."
+    }
+   },
+   "given": [
+    {
+     "acting_as": "shopkeeper",
+     "as": "add_item_case_lists",
+     "caller": "isha.adams@omnibachi.org",
+     "expect": "item_added",
+     "public_name": "shop.add_item",
+     "request": {
+      "price": "2400",
+      "title": "Teapot"
+     }
+    },
+    {
+     "acting_as": "shopkeeper",
+     "as": "add_unit_case_on_shelf",
+     "caller": "isha.adams@omnibachi.org",
+     "expect": "unit_added",
+     "public_name": "shop.add_unit",
+     "request": {
+      "barcode": "T-001",
+      "item": "@add_item_case_lists"
+     }
+    },
+    {
+     "caller": "d4b81f37",
+     "expect": "shop_joined",
+     "public_name": "shop.join_shop",
+     "request": {}
+    },
+    {
+     "caller": "web_contacts",
+     "expect": "settled",
+     "public_name": "shop.forget",
+     "request": {
+      "customer": "d4b81f37"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "isha.adams@omnibachi.org",
+     "role": "shopkeeper"
+    }
+   ],
+   "public_name": "shop.place_order",
+   "request": {
+    "unit": "@add_unit_case_on_shelf"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_shop::DESB_PLACE_ORDER#account",
+   "workflow": "web_shop::DBWF_PLACE_ORDER"
   }
  ],
  "transition_coverage": [
@@ -2943,7 +3157,8 @@
     40,
     41,
     42,
-    43
+    43,
+    47
    ],
    "to": "listed"
   },
@@ -2979,7 +3194,8 @@
     40,
     41,
     42,
-    43
+    43,
+    47
    ],
    "to": "on shelf"
   },
@@ -3013,9 +3229,22 @@
     40,
     41,
     42,
-    43
+    43,
+    44,
+    46,
+    47
    ],
    "to": "joined"
+  },
+  {
+   "by": "forget customer",
+   "from": "joined",
+   "object": "customer",
+   "taken_in": [
+    44,
+    47
+   ],
+   "to": "forgotten"
   },
   {
    "by": "place order",

@@ -16,3 +16,6 @@ changes:
   - cr: 4
     diff: CR_4_DIFF_WEB.md
     ledger: CR_4_FULL_FEDERATION_LEDGER_WEB.md
+  - cr: 5
+    diff: CR_5_DIFF_WEB.md
+    ledger: CR_5_FULL_FEDERATION_LEDGER_WEB.md

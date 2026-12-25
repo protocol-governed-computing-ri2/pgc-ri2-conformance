@@ -189,4 +189,44 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: the session that built the web federation
+- question: F-2
+  cr: 5
+  answer_digest: d2c954000a3962f78f53931992b88743b98ac116d424bfa5d1098038798de57d
+  designer_said: '"consider approved"; version 5 pins the releases that forget a person everywhere'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-2
+  cr: 5
+  answer_digest: 1060810c429fb19280021b2dae5b0ac1ec6c57a15ba636c111bf0f33ccf9b0f9
+  designer_said: '"consider approved"; version 5 pins the releases that forget a person everywhere'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-2
+  cr: 5
+  answer_digest: 7728b44748004686794c1fa562e1a54ff30620c158cbbfcb86f513733272018e
+  designer_said: '"consider approved"; version 5 pins the releases that forget a person everywhere'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-4
+  cr: 5
+  answer_digest: a52d6064367293c78f70ec62f5fa54edab3d26242566cc989bae06d5791b905a
+  designer_said: '"consider approved"; web_contacts may ask web_shop to forget a person'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-5
+  cr: 5
+  answer_digest: 4aaff481a5be1d09d439f3b41b5de5273f7b6a2b0fc55dd068dd8454f36ac90f
+  designer_said: '"consider approved"; the members owe the duty to forget a person together'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

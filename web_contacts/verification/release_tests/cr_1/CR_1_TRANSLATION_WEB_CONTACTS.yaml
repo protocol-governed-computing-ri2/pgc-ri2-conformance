@@ -239,6 +239,23 @@ event.note_added:
     fields:
       note: []
     heard_by: []
+listener.wallet_opened:
+  kind: listener
+  title: A wallet opened at web_wallet adds a note
+  from:
+    - policy.wallet_note
+  feeds:
+    - O-6
+  label: decision
+  since: CR_1
+  value:
+    operation: add note
+    event: wallet opened
+    from: web_wallet
+    inputs:
+      - input: text
+        value: A wallet opened.
+    reason: the administrator learns that web_wallet opened a wallet
 add_note/case.administrator_adds:
   kind: case
   title: The administrator adds a note

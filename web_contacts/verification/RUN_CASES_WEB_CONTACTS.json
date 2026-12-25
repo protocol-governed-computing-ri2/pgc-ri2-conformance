@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "0d9961c454bfe55337e02d113ebd41aee93cfdf603ab601b5723bb1c7e63ba40",
+  "requests": "900bccd13ce88bd368b7d28690157a6d0b0ff30bd6a78a2bc2c24ada490344d8",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -159,6 +159,55 @@
    "in": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command",
    "killed_by": [
     68
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_ASK_WEB_WALLET_TO_FORGET#command",
+   "killed_by": [
+    72
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DPCN_WEB_CONTACTS#WC-5",
+   "killed_by": [
+    71
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_ASK_WEB_SHOP_TO_FORGET#command",
+   "killed_by": [
+    76
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DPCN_WEB_CONTACTS#WC-6",
+   "killed_by": [
+    75
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_SETTLE_FORGET_REQUEST#command",
+   "killed_by": [
+    80
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_MARK_FORGET_REQUEST_OVERDUE#command",
+   "killed_by": [
+    83
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DESB_LIST_FORGET_REQUESTS#command",
+   "killed_by": [
+    85
    ],
    "kind": "rule_removed"
   }
@@ -426,6 +475,80 @@
     68
    ],
    "rule": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command"
+  },
+  {
+   "holds_in": [
+    69,
+    70,
+    71
+   ],
+   "refuses_in": [
+    72
+   ],
+   "rule": "web_contacts::DESB_ASK_WEB_WALLET_TO_FORGET#command"
+  },
+  {
+   "holds_in": [
+    69,
+    70,
+    72
+   ],
+   "refuses_in": [
+    71
+   ],
+   "rule": "web_contacts::DPCN_WEB_CONTACTS#WC-5"
+  },
+  {
+   "holds_in": [
+    73,
+    74,
+    75
+   ],
+   "refuses_in": [
+    76
+   ],
+   "rule": "web_contacts::DESB_ASK_WEB_SHOP_TO_FORGET#command"
+  },
+  {
+   "holds_in": [
+    73,
+    74,
+    76
+   ],
+   "refuses_in": [
+    75
+   ],
+   "rule": "web_contacts::DPCN_WEB_CONTACTS#WC-6"
+  },
+  {
+   "holds_in": [
+    77,
+    78,
+    79
+   ],
+   "refuses_in": [
+    80
+   ],
+   "rule": "web_contacts::DESB_SETTLE_FORGET_REQUEST#command"
+  },
+  {
+   "holds_in": [
+    81,
+    82
+   ],
+   "refuses_in": [
+    83
+   ],
+   "rule": "web_contacts::DESB_MARK_FORGET_REQUEST_OVERDUE#command"
+  },
+  {
+   "holds_in": [
+    84
+   ],
+   "refuses_in": [
+    85
+   ],
+   "rule": "web_contacts::DESB_LIST_FORGET_REQUESTS#command"
   }
  ],
  "run_cases": [
@@ -1249,7 +1372,7 @@
   },
   {
    "answer": {
-    "digest": "1a7c1e77cadecea02f33f682ec71ba3ef2bfcf8c314d36e86a9d55f251a9303a",
+    "digest": "f28e2de6ea61d2973a20ec0fe40383ee293961f700531299d39a7abf99a92875",
     "item": 20,
     "question": "O-5"
    },
@@ -1261,16 +1384,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -1417,7 +1547,7 @@
   {
    "acting_as": "contacts administrator",
    "answer": {
-    "digest": "fcee6d26cca435d39460d70246830021c1203a0b419d37d0c0b1fb42ae05a931",
+    "digest": "5e817b984d9217dca173aaf56e9054496a3d436714aaaeb7652ae033bfe2fe26",
     "item": 23,
     "question": "O-5"
    },
@@ -1429,16 +1559,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -2419,7 +2556,7 @@
   },
   {
    "answer": {
-    "digest": "f6136315afca062f68e2d2974e93c9852e676825b6dd9bd50eb5e581d514887b",
+    "digest": "af27e4ea58a80fef9f501dc5c07341a63ab9bffbce2306135d759907e16e6037",
     "item": 44,
     "question": "O-5"
    },
@@ -2431,16 +2568,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -2468,7 +2612,7 @@
   {
    "acting_as": "contacts administrator",
    "answer": {
-    "digest": "50b74a106b5af9013413a44f145bc8c44eba237a37cefeeb32e189cdbb1b0114",
+    "digest": "eafaec891c11df2c1e382fb4b0ba27b7846ecb8bfaa316c2fa01bb373d39df64",
     "item": 45,
     "question": "O-5"
    },
@@ -2480,16 +2624,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -2531,7 +2682,7 @@
   {
    "acting_as": "contacts administrator",
    "answer": {
-    "digest": "48464708581ecdda62e9bb525b96765d5c70b31ac802a4d7c57b8586061c802d",
+    "digest": "dd5ed28cbea494dc7f3bd557829187d7fdff6b8fca6b8add6e3dd3cb17750108",
     "item": 46,
     "question": "O-5"
    },
@@ -2543,16 +2694,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -2593,7 +2751,7 @@
   },
   {
    "answer": {
-    "digest": "f85d8ed1ed57c5ed4d461061b2ff7b492da39aa3a93fe5b4d8fcbedd5e35f57c",
+    "digest": "bd12f1b7a016ec95e0b729bb5d00929ea3a208446ad16c8dcfb51c5cce971283",
     "item": 47,
     "question": "O-5"
    },
@@ -2641,7 +2799,7 @@
   {
    "acting_as": "contacts administrator",
    "answer": {
-    "digest": "1f7f974aee5775e8e0c5b2649801fa3f3015840d16372cfd95a0e9cb3782554c",
+    "digest": "c580254207ab8b3f37abf8c7fae2ad72669ed758a1bc6613c9b3d9180a57c8fe",
     "item": 48,
     "question": "O-5"
    },
@@ -2653,16 +2811,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -2914,7 +3079,7 @@
   },
   {
    "answer": {
-    "digest": "7af660c827cb949425ca21741c6e69e4966465962733d73f83c86e680f657809",
+    "digest": "63273af3c52868f876f88a23e73a9835fc04094c5f56d44db7a2af9d820e7264",
     "item": 52,
     "question": "O-5"
    },
@@ -2926,16 +3091,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -3234,7 +3406,7 @@
   },
   {
    "answer": {
-    "digest": "6bea7d7d48be191f615411714c9dfcae6db36ce0704399186116de427da50ee1",
+    "digest": "9148ad9b3df32b3a85f23e5f35859ab2a7a7044b47f8ebb7d449b5916b9aba12",
     "item": 57,
     "question": "O-5"
    },
@@ -3246,16 +3418,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -3882,7 +4061,7 @@
   },
   {
    "answer": {
-    "digest": "4a9304e368e1c2febb0c5e0b5db9b24f56a1f309e9b9f25bff7cfda45a2d452a",
+    "digest": "3a49082738456690693e0b8d44c1a036f675ea82e9f37aa2de9fa52a26d7cbe2",
     "item": 66,
     "question": "O-5"
    },
@@ -3894,16 +4073,23 @@
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "contact"
      }
     ],
+    "delivers": [
+     "web_shop_asked",
+     "web_wallet_asked"
+    ],
     "gives": null,
-    "keeps": "no contact, a forget request to web_wallet, and a trail entry",
+    "keeps": "the contact at forgotten without any personal detail, and a trail entry",
     "outcome": "contact_forgotten",
     "result_class": "accepted",
     "shows": {
-     "message": "The contact is deleted."
+     "message": "The contact is forgotten."
     }
    },
    "given": [
@@ -4129,6 +4315,1200 @@
    "runs_against": "the component",
    "stops_at": "web_contacts::DESB_VOUCH_FOR_SHOPPER#role",
    "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "c4b038e023d2d5b59c41d70f9943e221aa3a23896f7efd4d4829cca07d8a753b",
+    "item": 69,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 69,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_WEB_WALLET_ASKED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "asked"
+      },
+      "type": "forget_request"
+     }
+    ],
+    "gives": null,
+    "keeps": "a forget request at asked, a request to web_wallet, and a trail entry",
+    "outcome": "web_wallet_asked",
+    "result_class": "accepted",
+    "shows": {
+     "message": "web_wallet is asked to forget this person."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.ask_web_wallet_to_forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "4d51a58d681ec05c8844828176369f5899eecdf99a04a6413f476df02138c997",
+    "item": 70,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 70,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_forgotten",
+    "result_class": "refused",
+    "shows": {
+     "message": "No forgotten contact has this id."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.ask_web_wallet_to_forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "4a402b7ffcebf3564658a181f751b3557a7d02283a422f46bb39f63c66837feb",
+    "item": 71,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 71,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "This operation asks only web_wallet."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.ask_web_wallet_to_forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet",
+    "member": "web_shop"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#WC-5",
+   "workflow": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET"
+  },
+  {
+   "answer": {
+    "digest": "516377776987049dd6324c0017a327d338bcd4866924d0993da971780dde3286",
+    "item": 72,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 72,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    }
+   ],
+   "public_name": "contacts.ask_web_wallet_to_forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_ASK_WEB_WALLET_TO_FORGET#role",
+   "workflow": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "f4cc6ad27d0d7cf24945ee99c920a40a1538c60c3429fd29da14d50ea4e86145",
+    "item": 73,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 73,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_WEB_SHOP_ASKED"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "asked"
+      },
+      "type": "forget_request"
+     }
+    ],
+    "gives": null,
+    "keeps": "a forget request at asked, a request to web_shop, and a trail entry",
+    "outcome": "web_shop_asked",
+    "result_class": "accepted",
+    "shows": {
+     "message": "web_shop is asked to forget this person."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.ask_web_shop_to_forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "32e91eb911cff3a8fc6f9e95c553db77400154e15fe0c67726a171e7d3c1fda6",
+    "item": 74,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 74,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_forgotten",
+    "result_class": "refused",
+    "shows": {
+     "message": "No forgotten contact has this id."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.ask_web_shop_to_forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "31d41bc6433b58c79462d1e26a8a91f84928af415dbc6a7a85e3235e6490cd80",
+    "item": 75,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 75,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "This operation asks only web_shop."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.ask_web_shop_to_forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet",
+    "member": "web_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#WC-6",
+   "workflow": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET"
+  },
+  {
+   "answer": {
+    "digest": "957771381eeae08c3a04b824660bdb293fc81ee4efb732dab71d04a185d8db5b",
+    "item": 76,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 76,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    }
+   ],
+   "public_name": "contacts.ask_web_shop_to_forget",
+   "request": {
+    "contact": "@register_contact_case_wants_wallet"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_ASK_WEB_SHOP_TO_FORGET#role",
+   "workflow": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "3c9542379e25909d6a4c3c250b2b2daf1d350d831f735eca659c57df3ee43dac",
+    "item": 77,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 77,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_FORGET_REQUEST_SETTLED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "settled"
+      },
+      "type": "forget_request"
+     }
+    ],
+    "gives": null,
+    "keeps": "the request at settled, and a trail entry",
+    "outcome": "forget_request_settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The forget request is settled."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "web_wallet_asked",
+     "public_name": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.settle_forget_request",
+   "request": {
+    "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_SETTLE_FORGET_REQUEST"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "74e9213d47d9fde70abe82b1d57086e25de27697de1b8ce64589c0b4991af7e8",
+    "item": 78,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 78,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_FORGET_REQUEST_SETTLED"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "settled"
+      },
+      "type": "forget_request"
+     }
+    ],
+    "gives": null,
+    "keeps": "the request at settled, and a trail entry",
+    "outcome": "forget_request_settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The forget request is settled."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "web_wallet_asked",
+     "public_name": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "forget_request_overdue",
+     "public_name": "contacts.mark_forget_request_overdue",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.settle_forget_request",
+   "request": {
+    "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_SETTLE_FORGET_REQUEST"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "31e6e4312c32ba38c313d3225f675922c18155f8d8df8b614d1d011764b84d03",
+    "item": 79,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 79,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_waiting",
+    "result_class": "refused",
+    "shows": {
+     "message": "This forget request waits for no answer."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "web_wallet_asked",
+     "public_name": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "forget_request_settled",
+     "public_name": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.settle_forget_request",
+   "request": {
+    "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_SETTLE_FORGET_REQUEST"
+  },
+  {
+   "answer": {
+    "digest": "68074d13c0d93c8d3c0a8d0b9f251545f4b30dfb74cde2e7ebbe9438bb20a995",
+    "item": 80,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 80,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "web_wallet_asked",
+     "public_name": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.settle_forget_request",
+   "request": {
+    "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_SETTLE_FORGET_REQUEST#role",
+   "workflow": "web_contacts::DBWF_SETTLE_FORGET_REQUEST"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "cf2f32b0820b04732b733e3cf1c934b8cdabef1f80f5f98602dfe2844ae04dd9",
+    "item": 81,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 81,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_FORGET_REQUEST_OVERDUE"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "overdue"
+      },
+      "type": "forget_request"
+     }
+    ],
+    "gives": null,
+    "keeps": "the request at overdue, and a trail entry",
+    "outcome": "forget_request_overdue",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The forget request is overdue."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "web_wallet_asked",
+     "public_name": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.mark_forget_request_overdue",
+   "request": {
+    "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "fe2dc88fba5f39d5fdba846741fc2176712b9c4c942d051cccb5490eaca34bfe",
+    "item": 82,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 82,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_not_waiting",
+    "result_class": "refused",
+    "shows": {
+     "message": "This forget request waits for no answer."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "web_wallet_asked",
+     "public_name": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "forget_request_settled",
+     "public_name": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.mark_forget_request_overdue",
+   "request": {
+    "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE"
+  },
+  {
+   "answer": {
+    "digest": "14c0f2664b28a6a11474f58d4bc11a496c83c3f88dbd588f68145d4247a5e053",
+    "item": 83,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 83,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again",
+     "caller": "bachipeachy@gmail.com",
+     "expect": "web_wallet_asked",
+     "public_name": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.mark_forget_request_overdue",
+   "request": {
+    "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_MARK_FORGET_REQUEST_OVERDUE#role",
+   "workflow": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "4a0212132fe1c87e729d085ef4c8cc2a2394a654ca7c6a0c9a2339ad4f2b2c41",
+    "item": 84,
+    "question": "O-5"
+   },
+   "caller": "bachipeachy@gmail.com",
+   "case": 84,
+   "expect": {
+    "announces": [
+     "web_contacts::DBEV_FORGET_REQUESTS_LISTED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "a trail entry",
+    "outcome": "forget_requests_listed",
+    "result_class": "accepted",
+    "shows": null
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "bachipeachy@gmail.com",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.list_forget_requests",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_LIST_FORGET_REQUESTS"
+  },
+  {
+   "answer": {
+    "digest": "ef341d73e3e7cf32fd2f7af7c1bd31016ad6af858282fe78f7165bf5d7263542",
+    "item": 85,
+    "question": "O-5"
+   },
+   "caller": "fakepeachy@gmail.com",
+   "case": 85,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "fakepeachy@gmail.com"
+     }
+    }
+   ],
+   "public_name": "contacts.list_forget_requests",
+   "request": {},
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DESB_LIST_FORGET_REQUESTS#role",
+   "workflow": "web_contacts::DBWF_LIST_FORGET_REQUESTS"
   }
  ],
  "transition_coverage": [
@@ -4199,7 +5579,24 @@
     65,
     66,
     67,
-    68
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
    "to": "awaiting notice"
   },
@@ -4239,7 +5636,24 @@
     65,
     66,
     67,
-    68
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
    "to": "registered"
   },
@@ -4375,9 +5789,24 @@
     49,
     52,
     57,
-    66
+    66,
+    69,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
-   "to": "deleted"
+   "to": "forgotten"
   },
   {
    "by": "forget contact",
@@ -4395,9 +5824,24 @@
     49,
     52,
     57,
-    66
+    66,
+    69,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
-   "to": "deleted"
+   "to": "forgotten"
   },
   {
    "by": "forget contact",
@@ -4415,9 +5859,24 @@
     49,
     52,
     57,
-    66
+    66,
+    69,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
-   "to": "deleted"
+   "to": "forgotten"
   },
   {
    "by": "forget contact",
@@ -4435,9 +5894,24 @@
     49,
     52,
     57,
-    66
+    66,
+    69,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
-   "to": "deleted"
+   "to": "forgotten"
   },
   {
    "by": "forget contact",
@@ -4455,9 +5929,24 @@
     49,
     52,
     57,
-    66
+    66,
+    69,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
-   "to": "deleted"
+   "to": "forgotten"
   },
   {
    "by": "forget contact",
@@ -4475,9 +5964,24 @@
     49,
     52,
     57,
-    66
+    66,
+    69,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
-   "to": "deleted"
+   "to": "forgotten"
   },
   {
    "by": "forget contact",
@@ -4495,9 +5999,24 @@
     49,
     52,
     57,
-    66
+    66,
+    69,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
-   "to": "deleted"
+   "to": "forgotten"
   },
   {
    "by": "forget contact",
@@ -4515,9 +6034,101 @@
     49,
     52,
     57,
-    66
+    66,
+    69,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
    ],
-   "to": "deleted"
+   "to": "forgotten"
+  },
+  {
+   "by": "ask web_wallet to forget",
+   "from": null,
+   "object": "forget request",
+   "taken_in": [
+    20,
+    23,
+    44,
+    45,
+    46,
+    48,
+    52,
+    57,
+    66,
+    69,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+   ],
+   "to": "asked"
+  },
+  {
+   "by": "ask web_shop to forget",
+   "from": null,
+   "object": "forget request",
+   "taken_in": [
+    20,
+    23,
+    44,
+    45,
+    46,
+    48,
+    52,
+    57,
+    66,
+    73
+   ],
+   "to": "asked"
+  },
+  {
+   "by": "settle forget request",
+   "from": "asked",
+   "object": "forget request",
+   "taken_in": [
+    77,
+    78,
+    79,
+    82
+   ],
+   "to": "settled"
+  },
+  {
+   "by": "settle forget request",
+   "from": "overdue",
+   "object": "forget request",
+   "taken_in": [
+    77,
+    78,
+    79,
+    82
+   ],
+   "to": "settled"
+  },
+  {
+   "by": "mark forget request overdue",
+   "from": "asked",
+   "object": "forget request",
+   "taken_in": [
+    78,
+    81
+   ],
+   "to": "overdue"
   }
  ]
 }

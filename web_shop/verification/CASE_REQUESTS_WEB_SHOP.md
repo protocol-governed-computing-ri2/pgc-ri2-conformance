@@ -159,7 +159,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
   request: {order: "@place_order_case_orders"}
   changes:
-    - {type: order, change: removed}
+    - {type: order, change: updated, record: {stage: cancelled}}
 - case: 18
   caller: "d4b81f37"
   given:
@@ -335,7 +335,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}, as: place_order_case_orders}
   request: {order: "@place_order_case_orders"}
   changes:
-    - {type: order, change: removed}
+    - {type: order, change: updated, record: {stage: cancelled}}
 - case: 39
   cr: 1
   caller: "d4b81f37"
@@ -387,5 +387,37 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "d4b81f37", operation: join shop, inputs: {}}
     - {caller: "d4b81f37", operation: place order, inputs: {unit: "@add_unit_case_on_shelf"}}
   request: {stage: ""}
+  changes: []
+- case: 44
+  cr: 3
+  caller: "web_contacts"
+  given:
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+  request: {customer: "d4b81f37"}
+  changes:
+    - {type: customer, change: updated, record: {stage: forgotten}}
+- case: 45
+  cr: 3
+  caller: "web_contacts"
+  given: []
+  request: {customer: "7a90c2ee"}
+  changes: []
+- case: 46
+  cr: 3
+  caller: "isha.adams@omnibachi.org"
+  acting_as: "shopkeeper"
+  given:
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+  request: {customer: "d4b81f37"}
+  changes: []
+- case: 47
+  cr: 3
+  caller: "d4b81f37"
+  given:
+    - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
+    - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add unit, inputs: {item: "@add_item_case_lists", barcode: "T-001"}, as: add_unit_case_on_shelf}
+    - {caller: "d4b81f37", operation: join shop, inputs: {}}
+    - {caller: "web_contacts", operation: forget customer, inputs: {customer: "d4b81f37"}}
+  request: {unit: "@add_unit_case_on_shelf"}
   changes: []
 ```

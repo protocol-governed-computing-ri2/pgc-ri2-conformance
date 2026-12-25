@@ -10,11 +10,11 @@ envelope:
 declaration:
   operation_identity: contacts.forget
   result_classes:
-    - {outcome: contact_forgotten, result_class: accepted, says: The contact is deleted.}
+    - {outcome: contact_forgotten, result_class: accepted, says: The contact is forgotten.}
     - {outcome: refused, result_class: refused}
   normalization: []
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-6, digest: e43477ff04d164b076c00ecac09568fb90b703444e71309bf60e4a81f284b75b}
-      - {question: O-1, digest: 5f45263c0138916f9bf8bcfe857ddbe32e46f80e8cd5a39cc61f6487f3d3ddda}
+      - {question: B-6, digest: bc902481d6a2cf4b88dd9a92d4a37b097c60a7ee30abbd68cee96232f601f306}
+      - {question: O-1, digest: 0d8c5482af68d60f62fb4f0b8599b2584b9339d47ddf6c5687e1e308fac3e14d}

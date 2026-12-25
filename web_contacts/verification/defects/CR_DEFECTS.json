@@ -15,6 +15,21 @@
   "names": "O-1, C-1  S1: change contact email writes current email, which keys or identifies contact and never changes"
  },
  {
+  "name": "S1: a change that keeps its record live erases the field that keys the record people read",
+  "law": "S1",
+  "project": "the web_contacts domain owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
+    "old": "        change: current email\n        from: registered\n        to: registered\n",
+    "new": "        change: current email\n        from: registered\n        to: registered\n        erases:\n          - registration email\n"
+   }
+  ],
+  "expect": "refused at stage 1, declare: the cause is the designer's ledger",
+  "names": "O-1, C-1  S1: change contact email writes registration email, which keys or identifies contact and never changes"
+ },
+ {
   "name": "S2: a field's type is none of the closed list",
   "law": "S2",
   "project": "the web_contacts domain owner",

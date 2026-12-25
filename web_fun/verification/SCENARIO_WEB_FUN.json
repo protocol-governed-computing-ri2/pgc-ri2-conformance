@@ -1,0 +1,39 @@
+{
+ "domain": "web_fun",
+ "about": "The collatz user plays three games. Two reach 1, so the result log keeps them, and one runs out of its step budget. A stranger may not play.",
+ "steps": [
+  {
+   "caller": "collatz user",
+   "operation": "collatz.sequence",
+   "request": {
+    "start": "7"
+   },
+   "expect": "sequence_computed"
+  },
+  {
+   "caller": "collatz user",
+   "operation": "collatz.sequence",
+   "request": {
+    "start": "27",
+    "step_budget": "50"
+   },
+   "expect": "stopped_by_the_step_budget"
+  },
+  {
+   "caller": "collatz user",
+   "operation": "collatz.sequence",
+   "request": {
+    "start": "27"
+   },
+   "expect": "sequence_computed"
+  },
+  {
+   "caller": "stranger",
+   "operation": "collatz.sequence",
+   "request": {
+    "start": "7"
+   },
+   "expect": "refused"
+  }
+ ]
+}

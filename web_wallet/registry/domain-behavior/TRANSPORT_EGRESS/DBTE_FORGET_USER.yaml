@@ -10,14 +10,11 @@ envelope:
 declaration:
   operation_identity: wallet.forget
   result_classes:
-    - outcome: user_forgotten
-      result_class: accepted
-      says: The user is deleted. Their wallets stay under the User_ID.
-    - {outcome: refused_not_enrolled, result_class: refused, says: No user holds this reference.}
+    - {outcome: settled, result_class: accepted, says: web_wallet holds nothing that names this person.}
     - {outcome: refused, result_class: refused}
   normalization: []
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-6, digest: 1a9064b74955a8e7b757ff170628e5730ee05a72f6c3c1ce81794719f5a1937b}
-      - {question: O-1, digest: 75cc3b3ec7b81ae6ba7b47149665479b5aa095983afabf3ac0f1d30f4b598b40}
+      - {question: B-6, digest: 104e77f2b0ebc0d032ad87dcfd706133e433a0b5babe1d20b2cecf7516a577fb}
+      - {question: O-1, digest: 9d5bd159d30284017c697aa736b534fadaafbe1b1e0131dec2b445846f560a14}

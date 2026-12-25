@@ -22,3 +22,10 @@ changes:
     approval:
       by: the web_shop domain owner
       package: 278338f35d8dcd0887fec94f46c4d652922048c9b710ed0bf858c2cf15bffeda
+  - cr: 3
+    request: change_requests/cr_3/CR_3_PARENT_WEB_SHOP.md
+    diff: CR_3_DIFF_WEB_SHOP.md
+    ledger: CR_3_FULL_DOMAIN_LEDGER_WEB_SHOP.md
+    approval:
+      by: the web_shop domain owner
+      package: d2f260afa0039a9c8aaac47c70d45a6e8e1bc6aacbf180f1da7b90cf3cec86ce

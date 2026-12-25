@@ -4,7 +4,7 @@
 
 > The conformance suite keeps this test change request beside its copy of web_contacts. It is no
 > part of the domain's own history. It proves that a release migrates every record when a record
-> type changes, and adds a new record type. This change holds only what it changes: the tools
+> type changes, adds a new record type, and listens to another member's event. This change holds only what it changes: the tools
 > compose it with CR_0 into the full package.
 >
 > Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
@@ -41,6 +41,7 @@
 | `record.note` | `stage` | Kept | One of the stages | Nobody |
 
 1. `policy.migration` · Every contact registered before this change gains an empty phone number when the release takes effect. Nothing else about the contact changes.
+2. `policy.wallet_note` · When web_wallet announces that a wallet opened, the service adds a note that says “A wallet opened.”
 
 ### Lifecycle and privacy
 

@@ -15,3 +15,10 @@ changes:
     approval:
       by: the web_wallet domain owner
       package: a54f3982e897587088cd3a604f13f3fdcda1da292dbfd41fa82002864f8ec951
+  - cr: 2
+    request: change_requests/cr_2/CR_2_PARENT_WEB_WALLET.md
+    diff: CR_2_DIFF_WEB_WALLET.md
+    ledger: CR_2_FULL_DOMAIN_LEDGER_WEB_WALLET.md
+    approval:
+      by: the web_wallet domain owner
+      package: 45b558274cbe9df633ec0f70554830bd5647541bd06e5e8ed8fc56dffac4ed75

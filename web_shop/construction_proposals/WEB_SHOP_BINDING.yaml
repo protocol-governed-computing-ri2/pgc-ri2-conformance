@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BINDING
-name: web_shop.2@local_unsigned.0
-baseline: e232fd6c015a5a6147c7bc217b70e545fdab64c5caaa429dcf8b9271f6e19c87
+name: web_shop.3@local_unsigned.0
+baseline: 43973aeca0ac0536625185cbc74b1e62c67c4e964279b66c1436a466b7f84370
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -11,6 +11,7 @@ candidates:
   - {identity: web_shop::DESB_ADD_UNIT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ADD_UNIT.yaml, sha256: db181d048e83468466824bda15406883b994a05b177cc47d74975ffbe6592453}
   - {identity: web_shop::DESB_CANCEL_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CANCEL_ORDER.yaml, sha256: 32d133866c383496a135487315fd2ef4c01bdc5470435d4d8d82a311ecdceea3}
   - {identity: web_shop::DESB_EXPIRE_ORDER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_EXPIRE_ORDER.yaml, sha256: 414a09e447771c3b35cc3bff0c4566f2f49bd5fc4a4f08eb458375e6a8992e95}
+  - {identity: web_shop::DESB_FORGET_CUSTOMER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_FORGET_CUSTOMER.yaml, sha256: 5c255172aaa8b2a4d9dc141542dcc37051778964e5c30a008c88420a1264bbac}
   - {identity: web_shop::DESB_JOIN_SHOP, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_JOIN_SHOP.yaml, sha256: 3ba2dee82713ecf6315ece64444c9c27720149a8fd9dd24c6f71a0c2b7140b9b}
   - {identity: web_shop::DESB_LIST_MY_ORDERS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_MY_ORDERS.yaml, sha256: 24975732e347c5b0635abe474756e64d861de42b1a9bc0c5908918b4711256c8}
   - {identity: web_shop::DESB_LIST_ORDERS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_ORDERS.yaml, sha256: 516fd55d4e01d3a132ed7a336a3beaf50f89d0ea00a961d14b63168a1f405374}

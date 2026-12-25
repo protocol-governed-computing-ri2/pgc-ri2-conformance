@@ -20,14 +20,14 @@
 # it checks web_contacts' contracts: they read clean, every name survives edits to them, and the
 # check report finds no problem. It builds release 0 from a copy of the dossier that holds CR_0
 # alone (pgc-ri2-transformation/tools/build.py), then each later release on the one before it, one
-# per federation path: mail, wallet and shop. Each later release must equal a build from scratch.
+# per change request. Each later release must equal a build from scratch.
 # Then it runs the checks the build leaves out: the planted build defects, the refusals of a stale
 # projection and of a missing, wrong or outdated approval, the state cases (SW) and the scenario.
 # web_mail_client, web_wallet, web_shop and web_fun check and build the same way.
 #
-# The web federation then seals its three manifest versions on those releases, and runs its planted
-# defects, its recovery, privacy and enrollment cases (SF), the same cases over the link, and one
-# server that runs the four members.
+# The web federation then seals its manifest versions on those releases, and runs its planted
+# defects, its recovery, privacy, enrollment and forgetting cases (SF), the same cases over the
+# link, and one server that runs the four members.
 #
 # - The default mode writes snapshots, records and data to a scratch folder.
 # - --clean moves the workspace's snapshots/, evidence/ and data/ into the scratch folder, and builds
@@ -345,9 +345,20 @@ R4=$TMP/releases4/$(ls "$TMP/releases4" | head -1)
 CR5=$D/dossier/change_requests/cr_5/CR_5_PARENT_WEB_CONTACTS.md
 check "CR_5, contacts found by email, checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CR5" "$W" "$TMP/carry5"
+cr_copy "$TMP/contacts_release5" web_contacts 5
+DC5=$TMP/contacts_release5/web_contacts
+check "CR_5 projects in a copy of the dossier that holds CR_0 to CR_5 alone" "change request 5" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$DC5/dossier/change_requests/cr_5/CR_5_PARENT_WEB_CONTACTS.md" "$W/pgc-ri2-transformation"
 check "release 5 builds on release 4 from CR_5: a workflow finds its contact by the current email" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases5" \
-  --change "$D/dossier/CR_5_DIFF_WEB_CONTACTS.md" --predecessor "$R4"
+  python3 -I "$T/build.py" domain "$DC5" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases5" \
+  --change "$DC5/dossier/CR_5_DIFF_WEB_CONTACTS.md" --predecessor "$R4"
+R5=$TMP/releases5/$(ls "$TMP/releases5" | head -1)
+CR6=$D/dossier/change_requests/cr_6/CR_6_PARENT_WEB_CONTACTS.md
+check "CR_6, forgetting a person at every member, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR6" "$W" "$TMP/carry6"
+check "release 6 builds on release 5 from CR_6: web_contacts asks each bound member to forget the person, and waits for every answer" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases6" \
+  --change "$D/dossier/CR_6_DIFF_WEB_CONTACTS.md" --predecessor "$R5"
 # a copy of the domain, with one edit, built into its own scratch store
 copy_build() {
   local c=$TMP/copies/$1; mkdir -p "$c"; cp -R "$DC0" "$c/"
@@ -434,12 +445,23 @@ check "construction refuses a request or event path with no grant, and a grant w
 check "the build refuses each planted breach of a ledger law in web_wallet's CR_0: subdomains and links" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WC0 $PL $W $WD/verification/defects/CR_DEFECTS.json"
 WR0=$TMP/wallet_releases/$(ls "$TMP/wallet_releases" | head -1)
+cr_copy "$TMP/wallet_release1" web_wallet 1
+WC1C=$TMP/wallet_release1/web_wallet
+check "web_wallet's CR_1 projects in a copy of the dossier that holds CR_0 and CR_1 alone" "change request 1" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$WC1C/dossier/change_requests/cr_1/CR_1_PARENT_WEB_WALLET.md" "$W/pgc-ri2-transformation"
 check "web_wallet's release 1 builds on release 0 from CR_1: a person acts as the wallet operator only while they hold the role" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases" \
-  --change "$WD/dossier/CR_1_DIFF_WEB_WALLET.md" --predecessor "$WR0"
+  python3 -I "$T/build.py" domain "$WC1C" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases1" \
+  --change "$WC1C/dossier/CR_1_DIFF_WEB_WALLET.md" --predecessor "$WR0"
+WR1=$TMP/wallet_releases1/$(ls "$TMP/wallet_releases1" | head -1)
+CR2W=$WD/dossier/change_requests/cr_2/CR_2_PARENT_WEB_WALLET.md
+check "web_wallet's CR_2, forgetting a user and closing their wallets, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR2W" "$W" "$TMP/carry_wallet2"
+check "web_wallet's release 2 builds on release 1 from CR_2: a forgotten user keeps no link to the person, and one run closes their wallets" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases2" \
+  --change "$WD/dossier/CR_2_DIFF_WEB_WALLET.md" --predecessor "$WR1"
 # the owner assigns and revokes the role in a store of its own; only the owner may, and only a role
 # the domain declares (design 2c §9.3)
-WW2=$INTO/snapshots/local_unsigned.0/web_wallet/releases/1/binding
+WW2=$INTO/snapshots/local_unsigned.0/web_wallet/releases/2/binding
 RD=$TMP/wallet_roles
 mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW2" --data "$RD" > /dev/null 2>&1
 OWNER=bachipeachy@gmail.com
@@ -492,12 +514,23 @@ SR1=$TMP/shop_releases1/$(ls "$TMP/shop_releases1" | head -1)
 CR2S=$SD/dossier/change_requests/cr_2/CR_2_PARENT_WEB_SHOP.md
 check "web_shop's CR_2, the shopkeeper and the warehouse as roles kept apart, checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CR2S" "$W" "$TMP/carry_shop2"
+cr_copy "$TMP/shop_release2" web_shop 2
+SC2=$TMP/shop_release2/web_shop
+check "web_shop's CR_2 projects in a copy of the dossier that holds CR_0 to CR_2 alone" "change request 2" \
+  python3 -I "$T/change_request/package_to_ledger.py" "$SC2/dossier/change_requests/cr_2/CR_2_PARENT_WEB_SHOP.md" "$W/pgc-ri2-transformation"
 check "web_shop's release 2 builds on release 1 from CR_2: a person acts in a shop role only while they hold it" "from scratch: the same executable snapshot" \
-  python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases2" \
-  --change "$SD/dossier/CR_2_DIFF_WEB_SHOP.md" --predecessor "$SR1"
+  python3 -I "$T/build.py" domain "$SC2" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases2" \
+  --change "$SC2/dossier/CR_2_DIFF_WEB_SHOP.md" --predecessor "$SR1"
+SR2=$TMP/shop_releases2/$(ls "$TMP/shop_releases2" | head -1)
+CR3S=$SD/dossier/change_requests/cr_3/CR_3_PARENT_WEB_SHOP.md
+check "web_shop's CR_3, keeping cancelled orders and forgetting a customer, checks clean" " 0 problems" \
+  python3 -I "$T/change_request/check_cr.py" "$CR3S" "$W" "$TMP/carry_shop3"
+check "web_shop's release 3 builds on release 2 from CR_3: a cancelled order stays and frees its unit, and a forgotten customer's orders stay" "from scratch: the same executable snapshot" \
+  python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases3" \
+  --change "$SD/dossier/CR_3_DIFF_WEB_SHOP.md" --predecessor "$SR2"
 # the owner gives Isha the shopkeeper role; the warehouse role is kept apart from it, so the owner
 # cannot give her that too, and gives it to Liam (design 2c §9.3)
-SH2=$INTO/snapshots/local_unsigned.0/web_shop/releases/2/binding
+SH2=$INTO/snapshots/local_unsigned.0/web_shop/releases/3/binding
 SRD=$TMP/shop_roles
 mkdir -p "$SRD/platform/secrets" && cp "$INTO/data/platform/secrets/web_shop.secret" "$SRD/platform/secrets/" && "$X/activate" "$SH2" --data "$SRD" > /dev/null 2>&1
 shop_role() { "$X/roles" "$1" "$SH2" --data "$SRD" --evidence "$INTO/evidence" --by bachipeachy@gmail.com "$2" "$3"; }
@@ -540,6 +573,9 @@ check "web_fun's release 1 builds on release 0 from CR_1: a person asks for a se
   --change "$FD/dossier/CR_1_DIFF_WEB_FUN.md" --predecessor "$FR0"
 check "the game's failed append, second request and request identity cases pass on the sealed binding" "^OK" \
   python3 -I "$FD/verification/check_game.py" "$X" "$INTO/snapshots/local_unsigned.0/web_fun/releases/0/binding"
+check "the game's scenario leaves its trail and its result log in data/web_fun" "every operation exercised" \
+  "$X/run-scenario" "$INTO/snapshots/local_unsigned.0/web_fun/releases/0/binding" "$FD/verification/SCENARIO_WEB_FUN.json" \
+  --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 
 }
 
@@ -551,31 +587,34 @@ check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $TMP/contacts_release0/web_contacts $PL $W $D/verification/defects/BUILD_DEFECTS.json"
 check "the build refuses each planted breach of a ledger law in web_contacts' CR_0" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $TMP/contacts_release0/web_contacts $PL $W $D/verification/defects/CR_DEFECTS.json"
+check "the runtime refuses a caller who names another person's record (G3), and a run that stops halfway leaves nothing (K6)" "cases, 0 failed" \
+  python3 -I "$T/tests/runtime_cases.py" "$X/run-state-cases" "$SNAP" "$D/verification/defects/RUNTIME_DEFECTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 }
 
 stream_federation() {
 section "the web federation"
-# the members compose under one manifest in five versions: version 0 is the mail path, web_contacts'
+# the members compose under one manifest in six versions: version 0 is the mail path, web_contacts'
 # release 1 and web_mail_client's release 0; version 1 adds the wallet path, web_contacts' release 2,
 # web_mail_client's release 1 and web_wallet's release 0; version 2 adds the shop path, web_contacts'
 # release 3 and web_shop's release 1; version 3 pins each member's roles release: web_contacts' release
 # 4, web_mail_client's release 2, web_wallet's release 1 and web_shop's release 2; version 4 pins
-# web_contacts' release 5, which finds a contact by its email. The manifest feeds run, deliver and
-# serve an asker
+# web_contacts' release 5, which finds a contact by its email; version 5 pins the releases that forget
+# a person, web_contacts' release 6, web_wallet's release 2 and web_shop's release 3, and states the
+# duty to forget in the federation's constitution. The manifest feeds run, deliver and serve an asker
 F=$C/web
-FM=$INTO/snapshots/federations/web/releases/4/manifest
+FM=$INTO/snapshots/federations/web/releases/5/manifest
 FM0=$INTO/snapshots/federations/web/releases/0/manifest
-WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/5/binding
+WC1=$INTO/snapshots/local_unsigned.0/web_contacts/releases/6/binding
 MC1=$INTO/snapshots/local_unsigned.0/web_mail_client/releases/2/binding
-WW1=$INTO/snapshots/local_unsigned.0/web_wallet/releases/1/binding
-WS1=$INTO/snapshots/local_unsigned.0/web_shop/releases/2/binding
-check "the federation's ledger checks clean" "ledger: 4 of 4 questions answered" \
+WW1=$INTO/snapshots/local_unsigned.0/web_wallet/releases/2/binding
+WS1=$INTO/snapshots/local_unsigned.0/web_shop/releases/3/binding
+check "the federation's ledger checks clean" "ledger: 5 of 5 questions answered" \
   python3 -I "$T/ledger/check_ledger.py" check "$W/pgc-ri2-transformation/catalogs/FEDERATION_LEDGER_TEMPLATE.md" \
-  "$F/dossier/CR_4_FULL_FEDERATION_LEDGER_WEB.md" "$F/dossier/FEDERATION_DECISIONS_WEB.md"
-check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, version 2 the shop path, version 3 each member's roles, and version 4 contacts by email, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
+  "$F/dossier/CR_5_FULL_FEDERATION_LEDGER_WEB.md" "$F/dossier/FEDERATION_DECISIONS_WEB.md"
+check "manifest version 0 seals on the mail path, version 1 adds the wallet path and web_mail_client's successor, version 2 the shop path, version 3 each member's roles, version 4 contacts by email, and version 5 the duty to forget, under four authorities, so it is a federation (SF-14)" "under 4 authorities, so it is a federation" \
   python3 -I "$T/build.py" federation "$F" --workspace "$W" --into "$INTO"
 GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$INTO/snapshots/names.json")
-check "construction refuses each planted federation defect (F1 to F3, F5 to F8)" "cases, 0 failed" \
+check "construction refuses each planted federation defect (F1 to F3, F5 to F10)" "cases, 0 failed" \
   python3 -I "$T/tests/change_cases.py" "$W/pgc-ri2-construction/target/release/construct" "$F/registry" "$INTO/snapshots" "$GEN" "$F/verification/defects/FEDERATION_DEFECTS.json"
 check "run refuses a release the manifest does not pin" "pins no member whose seal is" \
   bash -c "$X/run $SNAP contacts.verify --caller 'member domain' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM current_email=x 2>&1; true"
@@ -614,8 +653,9 @@ check "web_mail_client asks web_contacts for the address under the manifest, and
 # the recovery and privacy cases, each on a store of its own; SF-10 starts from release 0's scenario store
 # SF-08 and SF-09 start on manifest version 0 and upgrade to the head manifest. SF-20 accepts KYC, and
 # web_wallet enrolls the person, opens their three wallets, and the wallet notice makes them a wallet
-# holder. SF-21 rejects KYC, and nothing opens. SF-22 forgets a wallet holder at both members
-check "the members' recovery, privacy, enrollment and role cases hold, and each open case says why (SF-01 to SF-23)" "cases, 0 failed" \
+# holder. SF-21 rejects KYC, and nothing opens. SF-22 forgets a wallet holder at every member the
+# constitution binds
+check "the members' recovery, privacy, enrollment and role cases hold, and each open case says why (SF)" "cases, 0 failed" \
   python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_WEB.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
   --secrets "$INTO/data/platform/secrets" --seed "$INTO/data" --earlier "$FM0"
@@ -710,7 +750,7 @@ section "the web interface"
 # a person and the administrator use the system as people do: through its pages, on a fresh store
 web_probe() {
   local d=$TMP/web port=7993 n=0 pid P A
-  local U=http://127.0.0.1:$port C="domain?ns=web_contacts" R=$INTO/snapshots/local_unsigned.0/web_contacts/releases/5/binding
+  local U=http://127.0.0.1:$port C="domain?ns=web_contacts" R=$INTO/snapshots/local_unsigned.0/web_contacts/releases/6/binding
   mkdir -p "$d/data/platform/secrets"
   cp "$INTO/data/platform/secrets/web_contacts.secret" "$d/data/platform/secrets/"
   # the server changes no store, so it refuses one that activation has not brought in line (decision 7)
@@ -806,6 +846,10 @@ EXPECT2=$("$X/ready" "$R2S" --data "$RT/data" | sed -n 's/^activate with //p')
 check "activation at release 2 retires the note" "PBSW_DELETE_RECORD_TYPE web_contacts note: retired" "$X/activate" "$R2S" --data "$RT/data" $EXPECT2
 check "READ_RECORD_TYPE refuses the note, which release 2 does not seal" "seals no such record type" bash -c "$X/ready $R2S --data $RT/data --type web_contacts.note 2>&1; true"
 check "release 2 serves the store" "person_verified" "$X/run" "$R2S" "${VERIFY[@]}"
+# release 1 listens to web_wallet's event, and release 2 drops the listener
+RGEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$RT/into/snapshots/names.json")
+check "construction refuses a manifest that lists release 1 and no subscription for the event it takes (F4)" "cases, 0 failed" \
+  python3 -I "$T/tests/change_cases.py" "$W/pgc-ri2-construction/target/release/construct" "$C/web/registry" "$RT/into/snapshots" "$RGEN" "$C/web/verification/defects/MEMBER_EVENT_DEFECTS.json"
 
 }
 
@@ -842,7 +886,7 @@ section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
   --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" "$C/web_fun/verification/RUN_CASES_WEB_FUN.json" \
-  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json" "$SD/verification/defects/BUILD_DEFECTS.json" "$FD/verification/defects/BUILD_DEFECTS.json" "$D/verification/defects/CR_DEFECTS.json" "$WD/verification/defects/CR_DEFECTS.json" "$FD/verification/defects/CR_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json"
+  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json" "$SD/verification/defects/BUILD_DEFECTS.json" "$FD/verification/defects/BUILD_DEFECTS.json" "$D/verification/defects/CR_DEFECTS.json" "$WD/verification/defects/CR_DEFECTS.json" "$FD/verification/defects/CR_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json" "$F/verification/defects/MEMBER_EVENT_DEFECTS.json" "$D/verification/defects/RUNTIME_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
 section_end

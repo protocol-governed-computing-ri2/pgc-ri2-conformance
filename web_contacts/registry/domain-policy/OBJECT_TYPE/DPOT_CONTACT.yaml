@@ -14,7 +14,7 @@ declaration:
   key: registration_email
   reserves: [current_email, registration_email]
   fields:
-    - {name: first_name, type: text, role: attribute, required: true}
+    - {name: first_name, type: text, role: attribute, required: false, erased_by: forget_contact}
     - {name: middle_name, type: text, role: attribute, required: false, erased_by: forget_contact}
     - {name: last_name, type: text, role: attribute, required: false, erased_by: forget_contact}
     - name: current_email
@@ -38,9 +38,9 @@ declaration:
     - {name: wallet_address, type: text, role: attribute, required: false, erased_by: forget_contact}
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
-    states: [awaiting_notice, registered, notice_failed, notice_uncertain, kyc_accepted, kyc_rejected, wallet_notice_pending, wallet_holder, deleted]
+    states: [awaiting_notice, registered, notice_failed, notice_uncertain, kyc_accepted, kyc_rejected, wallet_notice_pending, wallet_holder, forgotten]
     initial: [awaiting_notice]
-    final: [deleted]
+    final: [forgotten]
     transitions:
       - {to: awaiting_notice, by: register_contact}
       - {from: awaiting_notice, to: registered, by: complete_registration}
@@ -53,16 +53,16 @@ declaration:
       - {from: registered, to: kyc_rejected, by: reject_kyc}
       - {from: kyc_accepted, to: wallet_notice_pending, by: request_wallet_notice}
       - {from: wallet_notice_pending, to: wallet_holder, by: complete_wallet_notice}
-      - {from: registered, to: deleted, by: forget_contact}
-      - {from: awaiting_notice, to: deleted, by: forget_contact}
-      - {from: notice_failed, to: deleted, by: forget_contact}
-      - {from: notice_uncertain, to: deleted, by: forget_contact}
-      - {from: kyc_accepted, to: deleted, by: forget_contact}
-      - {from: kyc_rejected, to: deleted, by: forget_contact}
-      - {from: wallet_notice_pending, to: deleted, by: forget_contact}
-      - {from: wallet_holder, to: deleted, by: forget_contact}
+      - {from: registered, to: forgotten, by: forget_contact}
+      - {from: awaiting_notice, to: forgotten, by: forget_contact}
+      - {from: notice_failed, to: forgotten, by: forget_contact}
+      - {from: notice_uncertain, to: forgotten, by: forget_contact}
+      - {from: kyc_accepted, to: forgotten, by: forget_contact}
+      - {from: kyc_rejected, to: forgotten, by: forget_contact}
+      - {from: wallet_notice_pending, to: forgotten, by: forget_contact}
+      - {from: wallet_holder, to: forgotten, by: forget_contact}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: 6393f8f4577ac934edd7c6405e59f9eb7f7065d64cecbf27d55fc82a12790b51}
-      - {question: O-1, digest: 5f45263c0138916f9bf8bcfe857ddbe32e46f80e8cd5a39cc61f6487f3d3ddda}
+      - {question: C-1, digest: 481f36b21484187cc3acbd3e08b88e1299b5f251b98909414d56d207d06018dc}
+      - {question: O-1, digest: 0d8c5482af68d60f62fb4f0b8599b2584b9339d47ddf6c5687e1e308fac3e14d}

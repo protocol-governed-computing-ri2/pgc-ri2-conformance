@@ -10,7 +10,7 @@ envelope:
 declaration:
   domain: web_contacts
   change: new
-  subjects: "A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. The contacts administrator accepts or rejects KYC for a registered person who wants a wallet. On acceptance web_contacts asks web_wallet to enroll them. Once web_wallet opens their wallets, web_contacts asks web_mail_client to tell them, and the sent notice makes them a wallet holder. When they sign in, web_contacts gives web_wallet its own reference for them, so web_wallet shows them their own wallets. For web_shop it does the same for a wallet holder alone, so only a person with a wallet shops. A person may be forgotten at every stage, and the forget reaches web_wallet. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered."
+  subjects: "A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. The contacts administrator accepts or rejects KYC for a registered person who wants a wallet. On acceptance web_contacts asks web_wallet to enroll them. Once web_wallet opens their wallets, web_contacts asks web_mail_client to tell them, and the sent notice makes them a wallet holder. When they sign in, web_contacts gives web_wallet its own reference for them, so web_wallet shows them their own wallets. For web_shop it does the same for a wallet holder alone, so only a person with a wallet shops. A person may be forgotten at every stage. web_contacts then erases the contact, asks web_wallet and web_shop to forget the person, and keeps each request on record until the member settles it. The contacts administrator answers for a missing reply. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered."
   authority_claim:
     authority: claimed
     basis: "web_contacts holds people's names and email addresses, so its owner decides every change to its rules."
@@ -24,9 +24,9 @@ declaration:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: P-1, digest: 39226a0466312451b35bb0bab8f55908dc352b67ab034fd1b0f950df5eb64cdb}
-      - {question: P-2, digest: de646194b24f1fb9ec7ba98f9fe919b038790839c03a361183d9c9f460030dfb}
+      - {question: P-2, digest: 1065b2a082b2f26cc83cdcdecbc9a7507dff1dced58c53b960bdc3f68c38ac59}
       - {question: B-1, digest: a2d5568851ae4d0ec412c985340970034843feace50f8d3c921b4ae2740d493a}
       - {question: B-2, digest: 446f8e467e4699b4e0011f74383b994b8d9664aeb06d3dc4bc8b936920faf898}
       - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
-      - {question: B-8, digest: 98e0bae1e548ae77e13d92d092ed4ec2f01b6ee9d6a9f0fac58ef72b8db1d7dd}
-      - {question: C-5, digest: c57d59f0c92a55bcf9072efca536c9dafebb5393edccb188842cd8658a595f5e}
+      - {question: B-8, digest: a0ed5b9ac17158bd622adbab3fd2442edb6534e9e565936c2f3d15462a3aff8f}
+      - {question: C-5, digest: 438771b86eac54e6ee1fb7add67b358654020c5f0ec1faa28631e4e020fb0ebc}

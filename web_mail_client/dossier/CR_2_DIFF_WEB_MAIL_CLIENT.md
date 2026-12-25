@@ -1,7 +1,7 @@
 # CR_2_DIFF_WEB_MAIL_CLIENT
 
 identity: `web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 2
-predecessor: `862a3f0e8ff616fede3dfa9d20b02c9a6feb7e9a8ffc4ea965a4d3f38f66b561` · baseline `d9b0646146a38dfaeec6cf13aed7ac83e9bc98ff2497aebc2cd6d60f6d67dfaf`
+predecessor: `aafb3155adaccbb52bc3a393f39e92940ecaf0447e1f406e7c46765c96d9e420` · baseline `97331be1aee2ac227bc1acc6b6dc23ef63a680128fa8ae394101a846d5f68905`
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4

@@ -1,7 +1,7 @@
 # CR_3_FULL_FEDERATION_LEDGER_WEB
 
 identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 3
-merges: `5c16f59e6cd8f4eab2385bffab9812af0c06fb3feed4ed2d7294815a2cd05d30` · `f96303f1a6ac4a56ddf8cd301c8f62944a93c5444f865773f46c38d6be094bd1`
+merges: `e1bf7e127d748747b87f2944083c0228e2ba1cab3edd69407d696e3c025c89aa` · `fbd377a5aa69be4852d16dcbf7b504eb824749c81305c170f860c1b7cffdb602`
 
 ## F. Federation
 
@@ -43,4 +43,11 @@ fields: `caller`, a member whose workflow requests or asks the service; `provide
 - {caller: web_contacts, provider: web_mail_client, service: wallet notice}
 - {caller: web_contacts, provider: web_wallet, service: forget}
 - {caller: web_shop, provider: web_contacts, service: shopper}
+```
+
+### F-5 · duties · Which duties do the members owe together?
+`many` · seeds `FPCN` · traces design 2a §7.5
+fields: `duty`, its name; `rule`, one sentence: what each bound member must do; `concerns`, the class of data, kind of record or operation it is about; `covers`, one sentence: what that class covers; `action`, one of erase, keep, disclose, notify, withhold, perform or refrain; `recipient`, who learns something, for a duty to disclose, notify or withhold; `starts`, the `member` and its O-4 `event` that start the duty; `binds`, each member the duty binds, with the `service` of that member that takes the request and the reply outcome it `owes`; `within`, a whole number of seconds the bound members have; `exceptions`, the other duties that come before this one; `answers`, the actor of the starting member who answers for a missing reply; `reason`, why the members owe the duty. The starting member asks each bound member and joins the answers
+```yaml
+[]
 ```

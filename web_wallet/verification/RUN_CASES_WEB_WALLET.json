@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
   "question": "O-5",
-  "requests": "8632ba46cba239530a257e084864938a2700a4c25d351399a5a3e95263e6b949",
+  "requests": "a8ad397df2213d39e3cffebb635998938b992fb148282e7433a3599ccdf3d0ce",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -87,6 +87,13 @@
    "kind": "rule_removed"
   },
   {
+   "in": "web_wallet::DESB_CLOSE_WALLETS#command",
+   "killed_by": [
+    33
+   ],
+   "kind": "rule_removed"
+  },
+  {
    "in": "web_wallet: the caller's account",
    "killed_by": [
     19,
@@ -112,7 +119,8 @@
    "holds_in": [
     4,
     8,
-    25
+    25,
+    34
    ],
    "refuses_in": [
     5,
@@ -127,7 +135,8 @@
     5,
     25,
     29,
-    30
+    30,
+    34
    ],
    "refuses_in": [
     8
@@ -221,6 +230,16 @@
   },
   {
    "holds_in": [
+    31,
+    32
+   ],
+   "refuses_in": [
+    33
+   ],
+   "rule": "web_wallet::DESB_CLOSE_WALLETS#command"
+  },
+  {
+   "holds_in": [
     1,
     2,
     3,
@@ -248,7 +267,11 @@
     27,
     28,
     29,
-    30
+    30,
+    31,
+    32,
+    33,
+    34
    ],
    "refuses_in": [
     19,
@@ -1120,7 +1143,7 @@
   },
   {
    "answer": {
-    "digest": "d193e3bafea2afec9bd364518174ac35407643dcbd82fd1b141f14de0f6cea1d",
+    "digest": "76d5acd2e6240ca978d4b8cea806bb7af7ba1d560cbb301189510e51fe7d3c29",
     "item": 21,
     "question": "O-5"
    },
@@ -1128,19 +1151,27 @@
    "case": 21,
    "expect": {
     "announces": [
-     "web_wallet::DBEV_USER_FORGOTTEN"
+     "web_wallet::DBEV_SETTLED"
     ],
     "changes": [
      {
-      "change": "removed",
+      "change": "updated",
+      "record": {
+       "stage": "forgotten"
+      },
       "type": "user"
      }
     ],
+    "delivers": [
+     "wallets_closed"
+    ],
     "gives": null,
-    "keeps": "the three wallets and a trail entry; the user is gone",
-    "outcome": "user_forgotten",
+    "keeps": "the user at forgotten without its reference, the three wallets, which close in the run the event starts, and a trail entry",
+    "outcome": "settled",
     "result_class": "accepted",
-    "shows": null
+    "shows": {
+     "message": "web_wallet holds nothing that names this person."
+    }
    },
    "given": [
     {
@@ -1191,7 +1222,7 @@
     },
     {
      "caller": "web_contacts",
-     "expect": "user_forgotten",
+     "expect": "settled",
      "public_name": "wallet.forget",
      "request": {
       "user": "a1f4e09c"
@@ -1206,7 +1237,7 @@
   },
   {
    "answer": {
-    "digest": "24d34c3560949a9477e05e852bfe0259b49546018ab493a187f0c1712088172b",
+    "digest": "babfff2440ab1de157c3c5bff678d0c8c48dc4724c88f6e78f75936a9bab9c2c",
     "item": 23,
     "question": "O-5"
    },
@@ -1217,10 +1248,10 @@
     "changes": [],
     "gives": null,
     "keeps": "only a trail entry",
-    "outcome": "refused_not_enrolled",
-    "result_class": "refused",
+    "outcome": "settled",
+    "result_class": "accepted",
     "shows": {
-     "message": "No user holds this reference."
+     "message": "web_wallet holds nothing that names this person."
     }
    },
    "given": [
@@ -1515,6 +1546,206 @@
    "runs_against": "the component",
    "stops_at": "web_wallet::DESB_OPEN_WALLET#role",
    "workflow": "web_wallet::DBWF_OPEN_WALLET"
+  },
+  {
+   "acting_as": "wallet operator",
+   "answer": {
+    "digest": "1ad4856657d72a745f9624848274f06dff879521d505d66a6d4258fc400ac68b",
+    "item": 31,
+    "question": "O-5"
+   },
+   "caller": "gomer.adams@omnibachi.org",
+   "case": 31,
+   "expect": {
+    "announces": [
+     "web_wallet::DBEV_WALLETS_CLOSED"
+    ],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "wallets_closed",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Every wallet of this user is closed."
+    }
+   },
+   "given": [
+    {
+     "as": "enroll_user_case_enrolls",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    },
+    {
+     "caller": "web_contacts",
+     "expect": "settled",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "public_name": "wallet.close_wallets",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_CLOSE_WALLETS"
+  },
+  {
+   "acting_as": "wallet operator",
+   "answer": {
+    "digest": "5e7ee02c32c8ef7145b69ac799f3ba5737a66e1e146f98734f8ed0738b84f2bf",
+    "item": 32,
+    "question": "O-5"
+   },
+   "caller": "gomer.adams@omnibachi.org",
+   "case": 32,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_no_forgotten_user",
+    "result_class": "refused",
+    "shows": {
+     "message": "No forgotten user has this User_ID."
+    }
+   },
+   "given": [
+    {
+     "as": "enroll_user_case_enrolls",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "public_name": "wallet.close_wallets",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_CLOSE_WALLETS"
+  },
+  {
+   "answer": {
+    "digest": "d9b50656f9f7960d0b723916bb87ab47513326806a518042944c0f5eed980a9b",
+    "item": 33,
+    "question": "O-5"
+   },
+   "caller": "web_contacts",
+   "case": 33,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "enroll_user_case_enrolls",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    },
+    {
+     "caller": "web_contacts",
+     "expect": "settled",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     }
+    }
+   ],
+   "public_name": "wallet.close_wallets",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_wallet::DESB_CLOSE_WALLETS#role",
+   "workflow": "web_wallet::DBWF_CLOSE_WALLETS"
+  },
+  {
+   "acting_as": "wallet operator",
+   "answer": {
+    "digest": "403f8f3b411dfd2130d1024abe30ece3c57f8eb814ccfb1b4b5d648195cab22d",
+    "item": 34,
+    "question": "O-5"
+   },
+   "caller": "gomer.adams@omnibachi.org",
+   "case": 34,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_user_unknown",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    }
+   },
+   "given": [
+    {
+     "as": "enroll_user_case_enrolls",
+     "caller": "web_contacts",
+     "expect": "user_enrolled",
+     "public_name": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     }
+    },
+    {
+     "caller": "web_contacts",
+     "expect": "settled",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "public_name": "wallet.open",
+   "request": {
+    "kind": "ETH",
+    "user": "@enroll_user_case_enrolls"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_wallet::DBWF_OPEN_WALLET"
   }
  ],
  "transition_coverage": [
@@ -1547,7 +1778,11 @@
     23,
     24,
     29,
-    30
+    30,
+    31,
+    32,
+    33,
+    34
    ],
    "to": "active"
   },
@@ -1557,9 +1792,12 @@
    "object": "user",
    "taken_in": [
     21,
-    22
+    22,
+    31,
+    33,
+    34
    ],
-   "to": "deleted"
+   "to": "forgotten"
   },
   {
    "by": "open wallet",
@@ -1599,6 +1837,16 @@
     11
    ],
    "to": "open"
+  },
+  {
+   "by": "close wallets",
+   "from": "open",
+   "object": "wallet",
+   "taken_in": [
+    21,
+    31
+   ],
+   "to": "closed"
   }
  ]
 }

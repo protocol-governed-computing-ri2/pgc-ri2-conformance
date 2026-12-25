@@ -1,7 +1,7 @@
 # CR_2_DIFF_WEB_SHOP
 
 identity: `web_shop::DOMAIN_LEDGER_WEB_SHOP` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 2
-predecessor: `c33bbfb240a8252c997ad195f39a436b4732a7c595a5965aa43a0176ac3ab13d` · baseline `45725b77432ff4ea35652653158e1c942ddf0271f7c3f230c8e16b13d38a1e08`
+predecessor: `6349dc2fc6f9d39a7ac8e129eb9ef89509f73941260819b03a2065e39ac10746` · baseline `94cdd9b4b065de7410c09d900102eee2c1ad0a079bbabae29707629ee9bd6267`
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4

@@ -19,4 +19,4 @@ declaration:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: B-6, digest: 4a08f27fd3bc22973c04982c7a526fdd7220585dbfdebe3f344ec5403d9ae1ec}
-      - {question: O-1, digest: 5e46e6dbcd7076b4e9b06ef4684d90341796823c40e55dd45922c6038399ba1f}
+      - {question: O-1, digest: 582dd796937b6fc77b6d6b409d47ab38e35851138cbceb5cf5e1a339941244f7}

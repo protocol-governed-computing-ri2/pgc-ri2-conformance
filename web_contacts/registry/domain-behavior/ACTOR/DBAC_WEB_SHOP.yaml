@@ -15,4 +15,4 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: 4388fa01f356796f6b13d08694311281db7c83e68e6520bbcb9426f9ce8193af}
+      - {question: B-4, digest: 07d936efcf62a9f6b2265e45194eb92c363729c8decc8f0f414163d6a4c51417}

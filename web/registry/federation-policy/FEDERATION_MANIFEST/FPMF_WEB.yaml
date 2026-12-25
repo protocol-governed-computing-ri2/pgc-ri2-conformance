@@ -11,17 +11,17 @@ declaration:
   federation: web::FPNP_WEB
   members:
     - domain: web_contacts
-      release: web_contacts.5@local_unsigned.0
-      seal: fc6ab6368aa662681768fca7f74d4943e5dc8b45a26d53f27035f176e4991f03
+      release: web_contacts.6@local_unsigned.0
+      seal: 1b2678c1f7c62534cb3b808dd41caa87e9828bc949795d245ebd378661b56b58
     - domain: web_mail_client
       release: web_mail_client.2@local_unsigned.0
-      seal: f027e199d8eff3e081efa527a882c4099ae517863dbb5eb4aa09e51051823ba7
+      seal: 3ad3d3c75ff1394aa5740f674ba337be827a30b02c454f5fbf953488bc65b6ea
     - domain: web_wallet
-      release: web_wallet.1@local_unsigned.0
-      seal: 23432539f0aa4e6b71e962ea0110a3e5f2a0f089914b947dd9e16a2984db0f33
+      release: web_wallet.2@local_unsigned.0
+      seal: e01ee0e4e8960bd0c61e798bc3fee7730f54d15c499a70b78c25141509b643d0
     - domain: web_shop
-      release: web_shop.2@local_unsigned.0
-      seal: 8aff00f9abc9fb721dadfbdec5d21c82e334af09fbc2fa21bead5925738e9184
+      release: web_shop.3@local_unsigned.0
+      seal: 379ae8c017cec92295516471f6d1f300d06f990ba29c16838ef85b8937387f6b
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}
@@ -30,13 +30,14 @@ declaration:
     - {caller: web_contacts, contract: web_mail_client::DBSC_WALLET_NOTICE}
     - {caller: web_contacts, contract: web_wallet::DBSC_FORGET}
     - {caller: web_shop, contract: web_contacts::DBSC_SHOPPER}
+    - {caller: web_contacts, contract: web_shop::DBSC_FORGET}
   provenance:
     ledger: web::FEDERATION_LEDGER_WEB
     answers:
-      - {question: F-2, digest: 284e70b97818b9b8922058c2ea5eaff9baf1f712fc6d429e7f603fd08d261e0f}
+      - {question: F-2, digest: d2c954000a3962f78f53931992b88743b98ac116d424bfa5d1098038798de57d}
       - {question: F-2, digest: 2ed24b7d67bddfd2024a2998f66109e50210446ec4debd6338e54b8d9a69ea84}
-      - {question: F-2, digest: f859e6b8fb2d2e403053eb9d37c8dace6011a30623e5618fd6972520dd60c5d9}
-      - {question: F-2, digest: c47412c9334680aa7245becc629bed8bed8ff80d2ee8e632d9bbbeca6754bc23}
+      - {question: F-2, digest: 1060810c429fb19280021b2dae5b0ac1ec6c57a15ba636c111bf0f33ccf9b0f9}
+      - {question: F-2, digest: 7728b44748004686794c1fa562e1a54ff30620c158cbbfcb86f513733272018e}
       - {question: F-4, digest: f8b5f539a74f745660e13821a3624a9c173c18dd566249713ee605bbc7f67c14}
       - {question: F-4, digest: fc65d760e9131d195686637d7f37096494369ac78d96d98b724846d336e62e23}
       - {question: F-4, digest: 2d978439d2a969fe926dc232909e09c50bef8492c8386c1120a1f8e375bee0ab}
@@ -44,3 +45,4 @@ declaration:
       - {question: F-4, digest: e2e89c45ee86754db75dd5e34f9722b06d7e87be28c264aa371504c11229c79d}
       - {question: F-4, digest: ddb2b721693d3bba5dffb7ea22bd7aa40ed1977a78520a2adefc4c9263de84c0}
       - {question: F-4, digest: ec6d5550a2563ff0dfa295d4300a804e3bb7a8216fdef745ff3041dd2c82f571}
+      - {question: F-4, digest: a52d6064367293c78f70ec62f5fa54edab3d26242566cc989bae06d5791b905a}

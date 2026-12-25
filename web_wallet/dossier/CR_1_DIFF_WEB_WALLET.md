@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_WALLET
 
 identity: `web_wallet::DOMAIN_LEDGER_WEB_WALLET` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `4fd571722a9ffa5abb5bbe71efc1bc19f3f90ead835ee69bd3c30e1fbe60105c` · baseline `9e38a246d28631601912edc098c8b1cff056788cbd62e149b207c1fe40bba9a7`
+predecessor: `71e133b373725a1d38fde6bad63efc50147e9cf4d7719d9be3a2af292eab019a` · baseline `695096efd1956070cd186b57b8d4fbaa9adbbad0d47966f5708bfb168fb2e2d8`
 
 ### B-2 · authority_claim · Is the domain an authority, or a concern of one?
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
@@ -103,7 +103,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 
 ### O-5 · case · Given a state, which outcome does a request give, and why?
 `many` · seeds the run cases and planted defects · traces `industry`
-fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
+fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `finds_nothing`, `yes` when the request names a record the domain does not hold and still ends in the operation's success outcome, so the run changes nothing, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
 ```yaml
 - when: enroll user
   caller: web_contacts

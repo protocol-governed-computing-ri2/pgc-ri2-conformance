@@ -34,6 +34,9 @@ A completed run appends one entry to `data/web_fun/result_log`: the start, the s
 sequence and its largest value. The step budget travels as decimal text, so it can exceed RI-2's
 number range without losing digits.
 
+`conform.sh --clean` plays the game's scenario, `verification/SCENARIO_WEB_FUN.json`, into
+`data/web_fun/`, so the result log and the trail stay there for people to read.
+
 ## Build and check this domain
 
 `bash pgc-ri2-conformance/conform.sh` builds and checks web_fun with every other domain. To rebuild

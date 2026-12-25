@@ -38,11 +38,21 @@ declaration:
       evidence: observational
       title: ship order on order picked
       reason: a picked order that is paid for needs nothing more to ship
+    - requirement: WS-103
+      checked: execution
+      evidence: observational
+      title: "forget customer on web_contacts's request for forget"
+      reason: "web_contacts forgot the person, and web_shop trusts that decision"
     - requirement: WS-201
       checked: execution
       evidence: observational
       title: expire order on order ordered too long
       reason: a unit no shopper pays for goes back on the shelf for the next customer
+    - requirement: WS-301
+      checked: execution
+      evidence: observational
+      title: "forget: queued delivery"
+      reason: "web_shop acts once on each forget request, and its reply never tells whether the person was a customer"
   conditions:
     - condition: add_item_rule_1
       over: request
@@ -67,4 +77,6 @@ declaration:
       - {question: O-2, digest: 532ecb655cc77376030df4bcb17d10f3410bb4c43fe4910e80e0839db74936e4}
       - {question: O-6, digest: f0bd8d64f3e66aefe48bb4be69afb4211fccfa67f8b96ac81a522692c287f590}
       - {question: O-6, digest: fcd5a9bbaa0c6cbfb73c4b6873cf6d3c58fad50544170d7e51f19625b4af17f8}
+      - {question: O-6, digest: c80815b27a1d0dc505b3074ffe621c6451be7fab525f9dfdf510927f3c870f3f}
       - {question: O-7, digest: 9e3d0134328502081038a05ae6099a3729f2ff539f6c364ef710e616daf84fb4}
+      - {question: C-7, digest: 87c30efaea0a7966fe6b575456d513a66386c39c037f82662ec00a64408f66af}

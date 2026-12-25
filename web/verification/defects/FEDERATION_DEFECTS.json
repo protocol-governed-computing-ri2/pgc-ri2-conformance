@@ -63,6 +63,18 @@
      "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
      "old": "federation: web::FPNP_WEB",
      "new": "federation: other_suite::FPNP_OTHER_SUITE"
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "governed_by: [web::FPNP_WEB]",
+     "new": "governed_by: [other_suite::FPNP_OTHER_SUITE]"
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "federation: web::FPNP_WEB",
+     "new": "federation: other_suite::FPNP_OTHER_SUITE"
     }
    ],
    "law": "F6",
@@ -141,6 +153,96 @@
    ],
    "law": "F3",
    "expect": "F3: the subscription to registration_completed names web_contacts and web_stranger, and the manifest lists no such member"
+  },
+  {
+   "name": "F9: a duty starts on an event its member does not announce",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "event: contact_forgotten}",
+     "new": "event: contact_erased}"
+    }
+   ],
+   "law": "F9",
+   "expect": "F9: forget_a_person: it starts on web_contacts::DBEV_CONTACT_ERASED, which the seal of web_contacts does not hold"
+  },
+  {
+   "name": "F9: a duty binds a member through a reply its service never gives",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "        - {member: web_wallet, contract: web_wallet::DBSC_FORGET, owes: settled}\n",
+     "new": "        - {member: web_wallet, contract: web_wallet::DBSC_FORGET, owes: erased}\n"
+    }
+   ],
+   "law": "F9",
+   "expect": "F9: forget_a_person: web_wallet owes the reply erased, and web_wallet::DBSC_FORGET is no queued service of its seal that gives it"
+  },
+  {
+   "name": "F9: a duty binds a member that no workflow asks",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n",
+     "new": "        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n        - {member: web_mail_client, contract: web_mail_client::DBSC_NOTICE, owes: sent}\n"
+    }
+   ],
+   "law": "F9",
+   "expect": "F9: forget_a_person: no workflow of web_contacts hears web_contacts::DBEV_CONTACT_FORGOTTEN and requests web_mail_client::DBSC_NOTICE"
+  },
+  {
+   "name": "F9: the member that joins the answers waits longer than the duty allows",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "within: 86400",
+     "new": "within: 3600"
+    }
+   ],
+   "law": "F9",
+   "expect": "F9: forget_a_person: web_contacts sets no deadline within 3600 seconds for the answer of web_shop"
+  },
+  {
+   "name": "F9: a duty names an actor its member does not declare to answer for a missing reply",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "answers: contacts_administrator",
+     "new": "answers: shopkeeper"
+    }
+   ],
+   "law": "F9",
+   "expect": "F9: forget_a_person: web_contacts::DBAC_SHOPKEEPER answers for a missing reply, and the seal of web_contacts declares no such actor"
+  },
+  {
+   "name": "F10: two duties order one member to erase and to keep the same thing",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "  provenance:\n",
+     "new": "    - duty: keep_a_person\n      rule: \"When web_contacts forgets a person, web_shop keeps the link on the orders it still owes.\"\n      concerns: link_to_a_person\n      covers: \"each field that ties a member's record to the person it is about\"\n      action: keep\n      starts: {member: web_contacts, event: contact_forgotten}\n      binds:\n        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n      within: 86400\n      exceptions: []\n      answers: contacts_administrator\n      reason: \"A planted duty that opposes the first.\"\n  provenance:\n"
+    }
+   ],
+   "law": "F10",
+   "expect": "binds one member to forget_a_person and to its opposite over link_to_a_person, and neither duty names the other as an exception"
+  },
+  {
+   "name": "a duty that opposes another names it as an exception",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "  provenance:\n",
+     "new": "    - duty: keep_a_person\n      rule: \"When web_contacts forgets a person, web_shop keeps the link on the orders it still owes.\"\n      concerns: link_to_a_person\n      covers: \"each field that ties a member's record to the person it is about\"\n      action: keep\n      starts: {member: web_contacts, event: contact_forgotten}\n      binds:\n        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n      within: 86400\n      exceptions: [forget_a_person]\n      answers: contacts_administrator\n      reason: \"A planted duty that opposes the first.\"\n  provenance:\n"
+    }
+   ],
+   "expect": null
   }
  ]
 }

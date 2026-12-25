@@ -53,6 +53,16 @@ term.text:
   label: decision
   since: CR_1
   value: removed
+listener.wallet_opened:
+  kind: listener
+  title: A wallet opened at web_wallet adds a note
+  from:
+    - scope.no_notes
+  feeds:
+    - O-6
+  label: decision
+  since: CR_1
+  value: removed
 add_note/case.administrator_adds:
   kind: case
   title: The administrator adds a note

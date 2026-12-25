@@ -17,15 +17,16 @@ declaration:
     - {name: stage, type: text, role: lifecycle, required: true}
   object_owner: user
   lifecycle:
-    states: [open]
+    states: [open, closed]
     initial: [open]
-    final: [open]
+    final: [closed]
     transitions:
       - {to: open, by: open_wallet}
       - {to: open, by: open_eth_wallet}
       - {to: open, by: open_btc_wallet}
       - {to: open, by: open_usd_wallet}
+      - {from: open, to: closed, by: close_wallets}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: C-1, digest: efa4c2d8df3d8835b3a6ef49f19f8b41603ec2af297e1cbb090bd314b487e8d8}
+      - {question: C-1, digest: a89f44ea02bfdd9251380da41f1033a55e00aade2a5902972ea4cac0bdfeea3c}

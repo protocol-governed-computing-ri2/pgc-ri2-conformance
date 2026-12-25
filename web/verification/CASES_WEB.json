@@ -83,7 +83,7 @@
     {"run": "contacts.change_email", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com", "current_email": "fakepeachy+new@gmail.com"}, "expect": "contact_email_changed"},
     {"run": "contacts.forget", "domain": "web_contacts", "caller": "bachipeachy@gmail.com", "role": "contacts administrator", "request": {"contact": "fakepeachy+new@gmail.com"}, "expect": "contact_forgotten"},
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
-    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}, {"operation": "web_wallet.forget_user", "outcome": "refused_not_enrolled"}]},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}, {"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}]},
     {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@liam", "sends": 2}}
    ]
   },
@@ -113,13 +113,13 @@
    ]
   },
   {
-   "name": "SF-10: the head release activates on release 0's store; each contact stays registered, and none waits for a notice",
+   "name": "SF-10: the head release activates on release 0's store; each contact stays registered, none waits for a notice, and a forget from before the upgrade finds no contact to ask about",
    "seeded": true,
    "steps": [
     {"activate": "web_contacts"},
     {"activate": "web_mail_client"},
     {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "requests": {"domain": "web_contacts", "count": 0}}},
-    {"settle": true, "expect": []},
+    {"settle": true, "expect": [{"operation": "web_contacts.ask_web_shop_to_forget", "outcome": "refused_not_forgotten"}, {"operation": "web_contacts.ask_web_wallet_to_forget", "outcome": "refused_not_forgotten"}]},
     {"check": {"sends": 0}}
    ]
   },
@@ -168,7 +168,7 @@
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
     {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com"}, "expect": "contact_forgotten"},
-    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "no_address"}, {"operation": "web_wallet.forget_user", "outcome": "refused_not_enrolled"}]},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "no_address"}, {"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}]},
     {"check": {"sends": 0, "log_holds_no": ["fakepeachy@gmail.com", "Bachi"]}}
    ]
   },
@@ -231,7 +231,7 @@
    ]
   },
   {
-   "name": "SF-22: a wallet holder is forgotten; web_contacts asks web_wallet to forget them, web_wallet deletes the user, and the three wallets stay under the User_ID alone",
+   "name": "SF-22: a wallet holder is forgotten; web_contacts erases the contact and asks web_wallet and web_shop to forget them, web_wallet erases its reference and closes the three wallets, and both answers settle",
    "steps": [
     {"assign": "contacts administrator", "domain": "web_contacts", "principal": "bachipeachy@gmail.com", "by": "bachipeachy@gmail.com"},
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
@@ -239,9 +239,13 @@
     {"run": "contacts.accept_kyc", "domain": "web_contacts", "caller": "bachipeachy@gmail.com", "role": "contacts administrator", "request": {"contact": "fakepeachy@gmail.com", "kyc_grounds": "passport checked"}, "expect": "kyc_accepted"},
     {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}, {"operation": "web_contacts.request_wallet_notice", "outcome": "wallet_notice_requested"}, {"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_wallet_notice", "outcome": "wallet_notice_sent"}]},
     {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com"}, "expect": "contact_forgotten"},
-    {"settle": true, "expect": [{"operation": "web_wallet.forget_user", "outcome": "user_forgotten"}]},
-    {"check": {"count": {"domain": "web_wallet", "type": "user", "count": 0}}},
-    {"check": {"count": {"domain": "web_wallet", "type": "wallet", "count": 3}, "store_holds_no": {"domain": "web_wallet", "values": ["fakepeachy", "Bachi", "Peachy", "passport"]}}}
+    {"settle": true, "expect": [{"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_wallet.close_wallets", "outcome": "wallets_closed"}]},
+    {"check": {"count": {"domain": "web_contacts", "type": "contact", "stage": "forgotten", "count": 1}}},
+    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "settled", "count": 2}}},
+    {"check": {"count": {"domain": "web_wallet", "type": "user", "stage": "forgotten", "count": 1}}},
+    {"check": {"count": {"domain": "web_wallet", "type": "wallet", "stage": "closed", "count": 3}}},
+    {"check": {"store_holds_no": {"domain": "web_contacts", "values": ["fakepeachy", "Bachi", "Peachy", "passport"]}}},
+    {"check": {"store_holds_no": {"domain": "web_wallet", "values": ["fakepeachy", "Bachi", "Peachy", "passport"]}}}
    ]
   },
   {
@@ -255,6 +259,92 @@
     {"run": "contacts.accept_kyc", "domain": "web_contacts", "caller": "bachipeachy@gmail.com", "role": "contacts administrator", "request": {"contact": "fakepeachy@gmail.com", "kyc_grounds": "passport checked"}, "expect": "refused"},
     {"settle": true, "expect": []},
     {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@bachi", "requests": {"domain": "web_contacts", "count": 1}}}
+   ]
+  },
+  {
+   "name": "SF-24: a person is forgotten while their enrollment stands parked; once the operator releases it, web_contacts asks web_wallet to forget them again, and no active user or open wallet remains",
+   "steps": [
+    {"assign": "contacts administrator", "domain": "web_contacts", "principal": "bachipeachy@gmail.com", "by": "bachipeachy@gmail.com"},
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"run": "contacts.accept_kyc", "domain": "web_contacts", "caller": "bachipeachy@gmail.com", "role": "contacts administrator", "request": {"contact": "fakepeachy@gmail.com", "kyc_grounds": "passport checked"}, "expect": "kyc_accepted"},
+    {"loses_secret": "web_wallet"},
+    {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "stopped"}]},
+    {"regains_secret": "web_wallet"},
+    {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com"}, "expect": "contact_forgotten"},
+    {"settle": true, "expect": [{"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}]},
+    {"unpark": "web_wallet", "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}]},
+    {"check": {"count": {"domain": "web_wallet", "type": "user", "stage": "active", "count": 1}}},
+    {"settle": true, "expect": [{"operation": "web_contacts.ask_web_wallet_to_forget", "outcome": "web_wallet_asked"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_wallet.close_wallets", "outcome": "wallets_closed"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}]},
+    {"check": {"count": {"domain": "web_wallet", "type": "user", "stage": "active", "count": 0}}},
+    {"check": {"count": {"domain": "web_wallet", "type": "user", "stage": "forgotten", "count": 1}}},
+    {"check": {"count": {"domain": "web_wallet", "type": "wallet", "stage": "closed", "count": 3}}},
+    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "settled", "count": 3}}}
+   ]
+  },
+  {
+   "name": "SF-25: a customer of the shop is forgotten; the shop erases its reference for them and keeps their order, and the person joins and orders nothing more",
+   "steps": [
+    {"assign": "contacts administrator", "domain": "web_contacts", "principal": "bachipeachy@gmail.com", "by": "bachipeachy@gmail.com"},
+    {"assign": "shopkeeper", "domain": "web_shop", "principal": "isha.adams@omnibachi.org", "by": "bachipeachy@gmail.com"},
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"run": "contacts.accept_kyc", "domain": "web_contacts", "caller": "bachipeachy@gmail.com", "role": "contacts administrator", "request": {"contact": "fakepeachy@gmail.com", "kyc_grounds": "passport checked"}, "expect": "kyc_accepted"},
+    {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}, {"operation": "web_contacts.request_wallet_notice", "outcome": "wallet_notice_requested"}, {"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_wallet_notice", "outcome": "wallet_notice_sent"}]},
+    {"run": "shop.add_item", "domain": "web_shop", "caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "request": {"title": "Teapot", "price": "2400"}, "expect": "item_added", "as": "teapot"},
+    {"run": "shop.add_unit", "domain": "web_shop", "caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "request": {"item": "@teapot", "barcode": "T-001"}, "expect": "unit_added", "as": "t1"},
+    {"run": "shop.join_shop", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {}, "expect": "shop_joined"},
+    {"run": "shop.place_order", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {"unit": "@t1"}, "expect": "order_placed", "as": "order"},
+    {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com"}, "expect": "contact_forgotten"},
+    {"settle": true, "expect": [{"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_wallet.close_wallets", "outcome": "wallets_closed"}]},
+    {"check": {"count": {"domain": "web_shop", "type": "customer", "stage": "forgotten", "count": 1}}},
+    {"check": {"count": {"domain": "web_shop", "type": "order", "stage": "ordered", "count": 1}}},
+    {"run": "shop.place_order", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {"unit": "@t1"}, "expect": "refused"},
+    {"run": "shop.join_shop", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {}, "expect": "refused"},
+    {"check": {"store_holds_no": {"domain": "web_shop", "values": ["fakepeachy", "Bachi", "Peachy", "passport"]}}}
+   ]
+  },
+  {
+   "name": "SF-26: no member answers a forget request within a day; web_contacts marks both overdue for the administrator, and each late answer still settles its request",
+   "steps": [
+    {"assign": "contacts administrator", "domain": "web_contacts", "principal": "bachipeachy@gmail.com", "by": "bachipeachy@gmail.com"},
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com"}, "expect": "contact_forgotten"},
+    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "asked", "count": 2}}},
+    {"deliver": "web_contacts", "now": "+86401", "expect": [{"operation": "web_contacts.mark_forget_request_overdue", "outcome": "forget_request_overdue"}, {"operation": "web_contacts.mark_forget_request_overdue", "outcome": "forget_request_overdue"}]},
+    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "overdue", "count": 2}}},
+    {"run": "contacts.list_forget_requests", "domain": "web_contacts", "caller": "bachipeachy@gmail.com", "role": "contacts administrator", "request": {}, "expect": "forget_requests_listed"},
+    {"settle": true, "expect": [{"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}]},
+    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "settled", "count": 2}}}
+   ]
+  },
+  {
+   "name": "SF-27: stores that ran under manifest version 4 move to the head; a cancelled order now stays and frees its unit, and a person who enrolled and joined before the move is forgotten everywhere. web_contacts reads their old enrollment after the forget, so it asks web_wallet twice, and every request settles",
+   "starts_on": "web.4@local_unsigned.0",
+   "steps": [
+    {"assign": "contacts administrator", "domain": "web_contacts", "principal": "bachipeachy@gmail.com", "by": "bachipeachy@gmail.com"},
+    {"assign": "shopkeeper", "domain": "web_shop", "principal": "isha.adams@omnibachi.org", "by": "bachipeachy@gmail.com"},
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"run": "contacts.accept_kyc", "domain": "web_contacts", "caller": "bachipeachy@gmail.com", "role": "contacts administrator", "request": {"contact": "fakepeachy@gmail.com", "kyc_grounds": "passport checked"}, "expect": "kyc_accepted"},
+    {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}, {"operation": "web_contacts.request_wallet_notice", "outcome": "wallet_notice_requested"}, {"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_wallet_notice", "outcome": "wallet_notice_sent"}]},
+    {"run": "shop.add_item", "domain": "web_shop", "caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "request": {"title": "Teapot", "price": "2400"}, "expect": "item_added", "as": "teapot"},
+    {"run": "shop.add_unit", "domain": "web_shop", "caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "request": {"item": "@teapot", "barcode": "T-001"}, "expect": "unit_added", "as": "t1"},
+    {"run": "shop.join_shop", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {}, "expect": "shop_joined"},
+    {"run": "shop.place_order", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {"unit": "@t1"}, "expect": "order_placed", "as": "order"},
+    {"upgrade": true},
+    {"run": "shop.cancel_order", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {"order": "@order"}, "expect": "order_cancelled"},
+    {"check": {"count": {"domain": "web_shop", "type": "order", "stage": "cancelled", "count": 1}}},
+    {"run": "shop.place_order", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {"unit": "@t1"}, "expect": "order_placed", "as": "again"},
+    {"check": {"count": {"domain": "web_shop", "type": "order", "stage": "ordered", "count": 1}}},
+    {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com"}, "expect": "contact_forgotten"},
+    {"settle": true, "expect": [{"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_wallet.close_wallets", "outcome": "wallets_closed"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}]},
+    {"check": {"count": {"domain": "web_contacts", "type": "contact", "stage": "forgotten", "count": 1}}},
+    {"check": {"count": {"domain": "web_wallet", "type": "user", "stage": "forgotten", "count": 1}}},
+    {"check": {"count": {"domain": "web_wallet", "type": "wallet", "stage": "closed", "count": 3}}},
+    {"check": {"count": {"domain": "web_shop", "type": "customer", "stage": "forgotten", "count": 1}}},
+    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "settled", "count": 3}}}
    ]
   }
  ]

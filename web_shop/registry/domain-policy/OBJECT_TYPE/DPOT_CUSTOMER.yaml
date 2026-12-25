@@ -15,17 +15,20 @@ declaration:
     - name: contact_reference
       type: text
       role: attribute
-      required: true
+      required: false
       unique_within: service
       refuses_with: You have already joined the shop.
+      erased_by: forget_customer
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
-    states: [joined]
+    states: [joined, forgotten]
     initial: [joined]
-    final: [joined]
+    final: [forgotten]
     transitions:
       - {to: joined, by: join_shop}
+      - {from: joined, to: forgotten, by: forget_customer}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: C-1, digest: f350d94cb04b2906e492aa0879fe0e2497655d9d8e28bbc785b99b97f11e6393}
+      - {question: C-1, digest: 0b7b230056982cc061220f7d1b890763ee301cf5a6b98992e04ca4c3b1d4ca1d}
+      - {question: O-1, digest: 1b290ea01e022174d673b71b3ee36caa5e4a73d8ac083261375fa58f06c34cdf}

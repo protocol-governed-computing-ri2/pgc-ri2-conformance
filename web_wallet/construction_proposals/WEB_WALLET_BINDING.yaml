@@ -1,12 +1,13 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_BINDING
-name: web_wallet.1@local_unsigned.0
-baseline: 404e0a01c0896372f6e2801f269862107c4758d5dbcd54cf0a4f1fc4ddb02872
+name: web_wallet.2@local_unsigned.0
+baseline: 8a50eeafbf3fcfc9ee236d7b52e8fdf2706e29bfa5cd2029a88064adc0e58d15
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
+  - {identity: web_wallet::DESB_CLOSE_WALLETS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CLOSE_WALLETS.yaml, sha256: 624fc114180e8e8928e4d8af840a4773e1cd32647eca6a913a8e106e901237d6}
   - {identity: web_wallet::DESB_ENROLL_USER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ENROLL_USER.yaml, sha256: d50ed638aeea7af0921e352be2f0aaa83fb16002bcfbbd8b15dc7f337d428810}
   - {identity: web_wallet::DESB_FORGET_USER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_FORGET_USER.yaml, sha256: f059e86e975d799425833aaf09a2f98f0200d39ec14ffe5d685e2e9ee3f82d11}
   - {identity: web_wallet::DESB_LIST_MY_WALLETS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_MY_WALLETS.yaml, sha256: e8aedf63a6a4b0e54e5d19cb10262aebd92d40c01023f73d0fe4f0fe04111066}

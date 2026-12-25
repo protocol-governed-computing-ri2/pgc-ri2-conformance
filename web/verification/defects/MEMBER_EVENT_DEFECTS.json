@@ -1,0 +1,25 @@
+{
+ "proposal": "WEB",
+ "profile": "platform::PPNP_LOCAL_UNSIGNED",
+ "proposed_by": "federation_steward",
+ "name": "web.0@local_unsigned.0",
+ "lists": "federation-policy",
+ "cases": [
+  {
+   "name": "F4: a manifest over release 1, which takes web_wallet's event, and no subscription",
+   "law": "F4",
+   "steps": [
+    {
+     "do": "delete",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml"
+    },
+    {
+     "do": "write",
+     "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
+     "text": "# web::FPMF_WEB: the conformance suite plants this manifest over web_contacts' release 1 alone.\nenvelope:\n  identity: web::FPMF_WEB\n  kind: federation_manifest\n  governance:\n    authority: platform::PPAU_FEDERATIONS\n    governed_by: [web::FPNP_WEB]\n    proposed_by: federation_steward\n    accepted_by: [federation_steward]\ndeclaration:\n  federation: web::FPNP_WEB\n  members:\n    - domain: web_contacts\n      release: web_contacts.1@local_unsigned.0\n      seal: ${web_contacts.1@local_unsigned.0:binding}\n  provenance:\n    ledger: web::FEDERATION_LEDGER_WEB\n    answers:\n      - {question: F-2, digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}\n"
+    }
+   ],
+   "expect": "F4: web_contacts takes wallet_opened from web_wallet, and the manifest lists no such subscription"
+  }
+ ]
+}
