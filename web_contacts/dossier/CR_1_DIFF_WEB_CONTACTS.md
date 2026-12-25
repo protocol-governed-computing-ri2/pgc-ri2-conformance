@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `bc9f366dcb222aa24dd54756b99c65110a276202ddb6cf1bf09a5d606f830098` · baseline `208f98f07a4f0672b859b53c0ecb191aabf3a82baa1d2931db850fbcf4380c4d`
+predecessor: `a67f8fd62e1d6d0d1872a3e04acf95ac7968f6c01aabd7be36691bd1b02a85cf` · baseline `6a850aea69c7eb1582f3f40914da0956b28b7d9e30aaf16787944dfadfc874cf`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
@@ -232,8 +232,8 @@ fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in princip
 ```
 
 ### B-5 · authorization · Which actors may call each operation, and when?
-`many` · seeds `DBAC`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the actors declare a kind, `actor.role`, the actor the caller acts as; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state workflow checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+`many` · seeds `DPCN`, `DEGS`, `DBAC`, `DBTI` · traces `2e`, `6c` §5
+fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the actors declare a kind, `actor.role`, the actor the caller acts as; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state operation checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: register contact
   actors:
@@ -2459,7 +2459,7 @@ fields: `operation`, the O-1 operation time starts, which changes an existing re
 ```
 
 ### C-1 · state · What does the domain remember?
-`many` · seeds `DPOT`, `DBCS` · traces `6c` §5 (its stores), DP-7, `3a` §6.2
+`many` · seeds `DPRT`, `DBCS` · traces `6c` §5 (its stores), DP-7, `3a` §6.2
 fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, and `normalize`, `lower case trimmed` for a value the platform stores and compares in that form; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
 ```yaml
 - state: contact

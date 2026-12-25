@@ -42,7 +42,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-1  DPOT_CONTACT: declaration.fields[5].type: 'colour' does not fit one_of"
+  "names": "C-1  DPRT_CONTACT: declaration.fields[5].type: 'colour' does not fit one_of"
  },
  {
   "name": "S4: a lifecycle state no initial state reaches",
@@ -57,7 +57,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-1  DPOT_CONTACT: S4: state archived cannot be reached from an initial state"
+  "names": "C-1  DPRT_CONTACT: S4: state archived cannot be reached from an initial state"
  },
  {
   "name": "K1: an input is neither a field nor a record of what the operation affects",
@@ -87,7 +87,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-1, O-1  DBWF_REGISTER_CONTACT: K2: web_contacts::DPOT_CONTACT declares no transition from None to deleted by register_contact"
+  "names": "C-1, O-1  DBWF_REGISTER_CONTACT: K2: web_contacts::DPRT_CONTACT lists no move from nothing to deleted, which web_contacts::DBWF_REGISTER_CONTACT claims"
  },
  {
   "name": "K3: an outcome has no result class",
@@ -132,10 +132,10 @@
    }
   ],
   "expect": "refused at stage 2, the behavior, without bindings: the cause is the designer's ledger",
-  "names": "refused: B-5 register contact: the authorization names no actors or no reason, and the security binding grants by both"
+  "names": "refused: B-5 register contact: the authorization names no actors or no reason, and the grant set grants by both"
  },
  {
-  "name": "S8: a reference field names no object type",
+  "name": "S8: a reference field names no record type",
   "law": "S8",
   "project": "the web_contacts domain owner",
   "steps": [
@@ -147,7 +147,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-1  DPOT_CONTACT: S8: field referrer is a reference, and names no object type in of"
+  "names": "C-1  DPRT_CONTACT: S8: field referrer is a reference, and names no record type in of"
  },
  {
   "name": "E1: an operation announces two events",

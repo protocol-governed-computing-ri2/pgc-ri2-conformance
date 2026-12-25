@@ -1,19 +1,19 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_BEHAVIOR
 name: web_fun.0@local_unsigned.0
-baseline: 719e33e2a134db50a7c742ec28307cf3c682432e93765f99cdbc4f582353a620
+baseline: d39ab1968270ae913efec0726b4c5b2bcd91a803b8f0e36fc225d7af0ad7e12f
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
   - {identity: web_fun::DBAC_COLLATZ_USER, file: ../registry/domain-behavior/ACTOR/DBAC_COLLATZ_USER.yaml, sha256: 58d03bc4e19fe4be6680089aa48bca128696368b021abe23b6d791d97943f7ed}
-  - {identity: web_fun::DBCC_APPEND_THE_RUN, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_APPEND_THE_RUN.yaml, sha256: df2af0eb6420973c7e1ca3e9b48189b53045ca3f3845b440a17d7ca33de1b5d6}
-  - {identity: web_fun::DBCC_CHECK_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_CHECK_COMPUTE_SEQUENCE.yaml, sha256: 573da81dc900d0fd73973873a7a16692b033af94bd732d0a6d25c021b2562f3f}
-  - {identity: web_fun::DBCC_WORK_OUT_THE_SEQUENCE, file: ../registry/domain-behavior/CAPABILITY_CONTRACT/DBCC_WORK_OUT_THE_SEQUENCE.yaml, sha256: 33b7391c7934dd4d41c6a87545165c9a6b6b91fef56dc429ad1c155b6428f65e}
-  - {identity: web_fun::DBCS_APPEND_THE_RUN, file: ../registry/domain-behavior/DOMAIN_CAPABILITY_SIDE_EFFECT/DBCS_APPEND_THE_RUN.yaml, sha256: cb9ae28e4baed5eff782def4ec1a17c0b530d9ad35b8088781a0df60ca7fa3e5}
-  - {identity: web_fun::DBCT_WORK_OUT_THE_SEQUENCE, file: ../registry/domain-behavior/DOMAIN_CAPABILITY_TRANSFORM/DBCT_WORK_OUT_THE_SEQUENCE.yaml, sha256: f496fe01418fd7fae9bb798de7980a33046c9bbb1f93adf4efff84115fa7575c}
-  - {identity: web_fun::DBEV_SEQUENCE_COMPUTED, file: ../registry/domain-behavior/DOMAIN_EVENT/DBEV_SEQUENCE_COMPUTED.yaml, sha256: feecb8b88d09d7cb4ae1d8ab6bfd51b303f1ea886edcb109b3e61381f0685de1}
-  - {identity: web_fun::DBTE_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/TRANSPORT_EGRESS/DBTE_COMPUTE_SEQUENCE.yaml, sha256: 0bf61f297c37579a8490552361c722d0934a740c12ee294fd6e0fae5b6b7c7a5}
-  - {identity: web_fun::DBTI_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/TRANSPORT_INGRESS/DBTI_COMPUTE_SEQUENCE.yaml, sha256: fe216a07702bc35ebd0cebc717e9d4309e99d6dfde8f58e940f39106144e84b6}
-  - {identity: web_fun::DBWF_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/WORKFLOW/DBWF_COMPUTE_SEQUENCE.yaml, sha256: dcabada46648e02e26b83d0773b1ace7306efd43e24fe840f14bf131ea46ed20}
+  - {identity: web_fun::DBCC_APPEND_THE_RUN, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_APPEND_THE_RUN.yaml, sha256: a34fa24705501f0e0fdaf94bfbe10bedf41687ff0d4760f4585eb77f964907fc}
+  - {identity: web_fun::DBCC_CHECK_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_COMPUTE_SEQUENCE.yaml, sha256: 6299f1e5d14855d770d50697f4f0a8e30c57bf389f35686d8eeafa1a32203d21}
+  - {identity: web_fun::DBCC_WORK_OUT_THE_SEQUENCE, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_WORK_OUT_THE_SEQUENCE.yaml, sha256: d91db6a45c7079e617953aa61bd967d4a7c6184ca1e23951bb5af89aae0142ec}
+  - {identity: web_fun::DBCS_APPEND_THE_RUN, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_APPEND_THE_RUN.yaml, sha256: 64b9234b170ba739f0bbe1e1c4d465deaa1df9d27b024d00b7145939ff8a8519}
+  - {identity: web_fun::DBCT_WORK_OUT_THE_SEQUENCE, file: ../registry/domain-behavior/TRANSFORM/DBCT_WORK_OUT_THE_SEQUENCE.yaml, sha256: 7df6369e8c336dd5bc20f86f414aff2f9636c15630c5ec6e9c9c811f5e0bd9e9}
+  - {identity: web_fun::DBEV_SEQUENCE_COMPUTED, file: ../registry/domain-behavior/EVENT/DBEV_SEQUENCE_COMPUTED.yaml, sha256: 274cccc2f1e3c78b0df8b396cfbdc6e4bded65f8e60acd9440bbbd80850eb4bf}
+  - {identity: web_fun::DBTE_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/EGRESS/DBTE_COMPUTE_SEQUENCE.yaml, sha256: e8f982d2c973696c64444ec7bcdab61960c144f5572994e3c899b9b3cc7d9d85}
+  - {identity: web_fun::DBTI_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/INGRESS/DBTI_COMPUTE_SEQUENCE.yaml, sha256: 802d9ae3fcb4e5580aa2007d87f26863ff2797d37ebf7c3986ee6cc92b0bda1e}
+  - {identity: web_fun::DBWF_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPUTE_SEQUENCE.yaml, sha256: e0f0b0fbf473bf3f9dec6a24f93836b36b45e6070705e9de915c8a7421332dd1}

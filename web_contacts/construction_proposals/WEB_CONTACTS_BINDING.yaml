@@ -1,32 +1,32 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BINDING
 name: web_contacts.1@local_unsigned.0
-baseline: e40a52366c3c7ab4f9391bea3f26ef21d9385b6ec1c25130324e6feecaf26b82
+baseline: 80c74d8ddf133e3ebbf09debf9289973694dc6ccb977bff032e42eee9d054f66
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DESB_ACCEPT_KYC, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ACCEPT_KYC.yaml, sha256: c31e597122a67ec863be7597badc502ab67b4fc2460408298effc055b1e2a4e1}
-  - {identity: web_contacts::DESB_ASK_WEB_SHOP_TO_FORGET, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ASK_WEB_SHOP_TO_FORGET.yaml, sha256: 8b6b9be2b5d04692145adfb14a5f5d21db22b95fdd8bdd5c1805b7b51e648de4}
-  - {identity: web_contacts::DESB_ASK_WEB_WALLET_TO_FORGET, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ASK_WEB_WALLET_TO_FORGET.yaml, sha256: 416c5ad1e2449a5ef8983385caede115577cfb455d9b632adf64c1386eae1828}
-  - {identity: web_contacts::DESB_CHANGE_CONTACT_EMAIL, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CHANGE_CONTACT_EMAIL.yaml, sha256: 96396d9e377ff0640a193d268272c25f6575781cf1055a2f8ffa286ac6442971}
-  - {identity: web_contacts::DESB_COMPLETE_REGISTRATION, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_COMPLETE_REGISTRATION.yaml, sha256: 74805b179d849a372468fd55176dc4778bc68feaa68a6faf4047adc2a55a9564}
-  - {identity: web_contacts::DESB_COMPLETE_WALLET_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_COMPLETE_WALLET_NOTICE.yaml, sha256: 1b4e3b3b4a2f604c84ebc3dd1c40fbdf922599fd9fd38e140d7e6fad21920a5b}
-  - {identity: web_contacts::DESB_CONFIRM_NON_DELIVERY, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CONFIRM_NON_DELIVERY.yaml, sha256: 543220effcd833e41e8d4785ffaed0e58d41c2e608daef1ea77919a9f3815d91}
-  - {identity: web_contacts::DESB_FAIL_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_FAIL_NOTICE.yaml, sha256: a080c52e3d38d941c52c6e90ddea9fbe9711f6f2b52c6da4af8677a9e260cce2}
-  - {identity: web_contacts::DESB_FORGET_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_FORGET_CONTACT.yaml, sha256: 66ebd229353085ee582e1ea8c1ab7fa23331a98ef935044292fdf38000ed476a}
-  - {identity: web_contacts::DESB_GIVE_ADDRESS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_GIVE_ADDRESS.yaml, sha256: 5f8b79d8b59fc4af7067aa23e4ca0cbd7f9ad3523ae067c9433b9b9ccb87d234}
-  - {identity: web_contacts::DESB_GIVE_PSEUDONYM, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_GIVE_PSEUDONYM.yaml, sha256: e8711e410550c5da028c7b9e4a76f65939b589e77facfbe47756a02113e14675}
-  - {identity: web_contacts::DESB_LIST_CONTACTS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_CONTACTS.yaml, sha256: 69bae91aac963e82be046d0f47c057e1515eb287387ffe547c833e9c7be88877}
-  - {identity: web_contacts::DESB_LIST_FORGET_REQUESTS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_FORGET_REQUESTS.yaml, sha256: 77f373d0124b2d6e34b3df02c2b397eff40405dc9658a9b71e237d8b23cb9069}
-  - {identity: web_contacts::DESB_MARK_FORGET_REQUEST_OVERDUE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_MARK_FORGET_REQUEST_OVERDUE.yaml, sha256: 878caa351c8810c21cf1fa69688c119f6b98437154eaa0e10666af60aa28d1eb}
-  - {identity: web_contacts::DESB_MARK_NOTICE_UNCERTAIN, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_MARK_NOTICE_UNCERTAIN.yaml, sha256: c02d255e72d095407813ca6092dc63cd6bb847fcf5bb1cf2f9bf3a65c36bfefe}
-  - {identity: web_contacts::DESB_REGISTER_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_REGISTER_CONTACT.yaml, sha256: 21a12a28255dafb3a5f34b52fc9a1ea19a112c3e61872bf2bac9feb8b2d3ae62}
-  - {identity: web_contacts::DESB_REJECT_KYC, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_REJECT_KYC.yaml, sha256: c495012b8be4eaa8f1191e2f50be36fc18d4618a105be561452c6248f4aea614}
-  - {identity: web_contacts::DESB_REQUEST_WALLET_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_REQUEST_WALLET_NOTICE.yaml, sha256: 62c1a6f7300e57784240870460b31e8916846894cd84c08d2675357c88db1db0}
-  - {identity: web_contacts::DESB_RETRY_NOTICE, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_RETRY_NOTICE.yaml, sha256: 1fca5f94d61a9d8a6d5643efa78a37951c84d638a05be0760f173678bef1c622}
-  - {identity: web_contacts::DESB_SETTLE_FORGET_REQUEST, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_SETTLE_FORGET_REQUEST.yaml, sha256: bcae216fb2c121d9fa605db6a0eed73b24c873df2c34fec54367f03242a0bf35}
-  - {identity: web_contacts::DESB_VERIFY_PERSON, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VERIFY_PERSON.yaml, sha256: 7151a2acb51c1729fff6fbc41c511210360a11d795f9b080e86ed46df4d2eb01}
-  - {identity: web_contacts::DESB_VIEW_CONTACT, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VIEW_CONTACT.yaml, sha256: 27bc48ca968204ca7933f193de30c6aeca85f02e1efd82b374a59b6b5f112416}
-  - {identity: web_contacts::DESB_VOUCH_FOR_SHOPPER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_VOUCH_FOR_SHOPPER.yaml, sha256: 294ed986d446393280898d3a40d017f121eac59483da5f105da187bc08b461cb}
+  - {identity: web_contacts::DEGS_ACCEPT_KYC, file: ../registry/domain-binding/GRANT_SET/DEGS_ACCEPT_KYC.yaml, sha256: f30b138a1f2e8d9877921dbe67f3f7057d1ab15406af15fd1cff61043cd7a058}
+  - {identity: web_contacts::DEGS_ASK_WEB_SHOP_TO_FORGET, file: ../registry/domain-binding/GRANT_SET/DEGS_ASK_WEB_SHOP_TO_FORGET.yaml, sha256: b2c8373008aeef1dc6c0d59934e8191db81fcc80c2babe0eb5e5b6fe87bee5c2}
+  - {identity: web_contacts::DEGS_ASK_WEB_WALLET_TO_FORGET, file: ../registry/domain-binding/GRANT_SET/DEGS_ASK_WEB_WALLET_TO_FORGET.yaml, sha256: acc6f883fa8ffd0ea07ad53ae12c23caafa73040e6b3955650425513fe0febd5}
+  - {identity: web_contacts::DEGS_CHANGE_CONTACT_EMAIL, file: ../registry/domain-binding/GRANT_SET/DEGS_CHANGE_CONTACT_EMAIL.yaml, sha256: 5d5d559c3fbaf138eabf6ddf4e397143d8df5a1dbccc17b3a6d8e0696f2275ec}
+  - {identity: web_contacts::DEGS_COMPLETE_REGISTRATION, file: ../registry/domain-binding/GRANT_SET/DEGS_COMPLETE_REGISTRATION.yaml, sha256: 40ea36e5d507f101b03fca7e0f9d0f577e0b438da31595530f30796985a3617a}
+  - {identity: web_contacts::DEGS_COMPLETE_WALLET_NOTICE, file: ../registry/domain-binding/GRANT_SET/DEGS_COMPLETE_WALLET_NOTICE.yaml, sha256: 03b49497d5a7447a2a3ee652094170a647665d85d5e82549c0bc43c33eed0a09}
+  - {identity: web_contacts::DEGS_CONFIRM_NON_DELIVERY, file: ../registry/domain-binding/GRANT_SET/DEGS_CONFIRM_NON_DELIVERY.yaml, sha256: 55dec98016780150cb914e54d156a83863f3dbb554df570448ab09c46b4b0095}
+  - {identity: web_contacts::DEGS_FAIL_NOTICE, file: ../registry/domain-binding/GRANT_SET/DEGS_FAIL_NOTICE.yaml, sha256: 821b5bf82d5a41d416c5c5706d6ca7c79b87002d157860e3d8da710cad74a275}
+  - {identity: web_contacts::DEGS_FORGET_CONTACT, file: ../registry/domain-binding/GRANT_SET/DEGS_FORGET_CONTACT.yaml, sha256: 6087d03e835680dc14dbeb5d1cce7939d460452c45524e3bccee3b0841767831}
+  - {identity: web_contacts::DEGS_GIVE_ADDRESS, file: ../registry/domain-binding/GRANT_SET/DEGS_GIVE_ADDRESS.yaml, sha256: 683a753f8f17235018ed8c788a53c5771f9347bb46ad6174224698bb902bf5a9}
+  - {identity: web_contacts::DEGS_GIVE_PSEUDONYM, file: ../registry/domain-binding/GRANT_SET/DEGS_GIVE_PSEUDONYM.yaml, sha256: 33cda28ff027619b6b8f0c2bec26bb92581e4b0aabb2b3f285b31c26cd58cbdf}
+  - {identity: web_contacts::DEGS_LIST_CONTACTS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_CONTACTS.yaml, sha256: 98a58dae152e9d4ea9fc9355ff023288ba52eca4df513e6f6265ccf62fa1e46e}
+  - {identity: web_contacts::DEGS_LIST_FORGET_REQUESTS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_FORGET_REQUESTS.yaml, sha256: 7015e338d99d7723bb89dda2ef9c2df207f90ad2f223e5b203e22815dd1fc57e}
+  - {identity: web_contacts::DEGS_MARK_FORGET_REQUEST_OVERDUE, file: ../registry/domain-binding/GRANT_SET/DEGS_MARK_FORGET_REQUEST_OVERDUE.yaml, sha256: a8b56830078c14216346548d4d38311d52e15893e065329e5d91de5cf4a51921}
+  - {identity: web_contacts::DEGS_MARK_NOTICE_UNCERTAIN, file: ../registry/domain-binding/GRANT_SET/DEGS_MARK_NOTICE_UNCERTAIN.yaml, sha256: a186c2b0676bbe6ef1da3db9f0fd36ceb75928bd1f7f517a9c2bf34a83a8c8fa}
+  - {identity: web_contacts::DEGS_REGISTER_CONTACT, file: ../registry/domain-binding/GRANT_SET/DEGS_REGISTER_CONTACT.yaml, sha256: 3e7bb2cc8ca90b51757cc8c89187f85b62f217e649cd02cdb16b36f499c5ff52}
+  - {identity: web_contacts::DEGS_REJECT_KYC, file: ../registry/domain-binding/GRANT_SET/DEGS_REJECT_KYC.yaml, sha256: e13ce84807c7ceca6f400ca47fa7700cf368c11d608a640d22a2aac2fba4897a}
+  - {identity: web_contacts::DEGS_REQUEST_WALLET_NOTICE, file: ../registry/domain-binding/GRANT_SET/DEGS_REQUEST_WALLET_NOTICE.yaml, sha256: 5741fca9a83d7ccd71d815684c6aa1c83aba38eb0b161767bf983aa0323ad1cc}
+  - {identity: web_contacts::DEGS_RETRY_NOTICE, file: ../registry/domain-binding/GRANT_SET/DEGS_RETRY_NOTICE.yaml, sha256: 1bd87892f07c67f99393b1a4708686e0faa6a1de8f8de80c60746ddef4cd08a7}
+  - {identity: web_contacts::DEGS_SETTLE_FORGET_REQUEST, file: ../registry/domain-binding/GRANT_SET/DEGS_SETTLE_FORGET_REQUEST.yaml, sha256: eaea8168a50925b0c7ebf6309c5f78adbc78f23031c024b337adc32325876962}
+  - {identity: web_contacts::DEGS_VERIFY_PERSON, file: ../registry/domain-binding/GRANT_SET/DEGS_VERIFY_PERSON.yaml, sha256: 4b15642bec7afff04d686bcda65303796bd5d2e65523e3b07ec3b83b852969d3}
+  - {identity: web_contacts::DEGS_VIEW_CONTACT, file: ../registry/domain-binding/GRANT_SET/DEGS_VIEW_CONTACT.yaml, sha256: 8d92277aacaa3cdb587c124cbc583a4e5a09a6fd52d7c81da3739fd6b9e7a11e}
+  - {identity: web_contacts::DEGS_VOUCH_FOR_SHOPPER, file: ../registry/domain-binding/GRANT_SET/DEGS_VOUCH_FOR_SHOPPER.yaml, sha256: 739ae1756bc771665d7ea8b0f07b160becee0e9c0c4a535595b99bd5ae92fb61}

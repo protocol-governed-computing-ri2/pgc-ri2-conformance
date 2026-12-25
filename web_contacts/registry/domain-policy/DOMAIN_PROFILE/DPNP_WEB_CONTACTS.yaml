@@ -14,8 +14,7 @@ declaration:
   authority_claim:
     authority: claimed
     basis: "web_contacts holds people's names and email addresses, so its owner decides every change to its rules."
-  depends_on: []
-  federations: [web]
+  federations: [web::FPNP_WEB]
   kinds_proposed: []
   request_log:
     reviewed_by: contacts_administrator
@@ -27,6 +26,5 @@ declaration:
       - {question: P-2, digest: 1065b2a082b2f26cc83cdcdecbc9a7507dff1dced58c53b960bdc3f68c38ac59}
       - {question: B-1, digest: a2d5568851ae4d0ec412c985340970034843feace50f8d3c921b4ae2740d493a}
       - {question: B-2, digest: 446f8e467e4699b4e0011f74383b994b8d9664aeb06d3dc4bc8b936920faf898}
-      - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
       - {question: B-8, digest: a0ed5b9ac17158bd622adbab3fd2442edb6534e9e565936c2f3d15462a3aff8f}
       - {question: C-5, digest: 438771b86eac54e6ee1fb7add67b358654020c5f0ec1faa28631e4e020fb0ebc}

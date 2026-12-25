@@ -27,7 +27,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "O-1  DBWF_OPEN_WALLET: M2: web_wallet::DBWF_OPEN_WALLET changes web_wallet::DPOT_WALLET, which belongs to another subdomain"
+  "names": "O-1  DBWF_OPEN_WALLET: M2: web_wallet::DBWF_OPEN_WALLET changes web_wallet::DPRT_WALLET, which belongs to another subdomain"
  },
  {
   "name": "M3: a link joins record types of two subdomains",
@@ -42,10 +42,10 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-4  DPLT_HOLDS: M3: web_wallet::DPLT_HOLDS joins web_wallet::DPOT_USER, which sits in another subdomain; a relation across subdomains is a reference field"
+  "names": "C-4  DPLT_HOLDS: M3: web_wallet::DPLT_HOLDS joins web_wallet::DPRT_USER, which sits in another subdomain; a relation across subdomains is a reference field"
  },
  {
-  "name": "S3: a link joins an object type the domain does not declare",
+  "name": "S3: a link joins a record type the domain does not declare",
   "law": "S3",
   "project": "the web_wallet domain owner",
   "steps": [
@@ -57,7 +57,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-4  DPLT_HOLDS: declaration.to: web_wallet::DPOT_PURSE matches no identity"
+  "names": "C-4  DPLT_HOLDS: declaration.to: web_wallet::DPRT_PURSE matches no identity"
  },
  {
   "name": "S3: a link states no cardinality",
@@ -75,8 +75,8 @@
   "names": "refused: an element's answer has the wrong shape: link.pairs: `cardinality` is text"
  },
  {
-  "name": "M4: a transition belongs to an operation of another subdomain",
-  "law": "M4",
+  "name": "K11: C-1 names an operation that does not take the transition",
+  "law": "K11",
   "project": "the web_wallet domain owner",
   "steps": [
    {
@@ -87,6 +87,6 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "O-1  DBWF_FORGET_USER: M4: web_wallet::DPOT_WALLET gives a transition to forget_user, and web_wallet::DBWF_FORGET_USER sits in another subdomain"
+  "names": "C-1, O-1  K11: C-1 says forget user takes wallet from open to open, and the affects of that operation says otherwise"
  }
 ]

@@ -1,18 +1,18 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_BINDING
 name: web_wallet.0@local_unsigned.0
-baseline: 8923ba331424d6361db17f5bbd5802046461b29d2da7975d414bb5a7a5d4ae63
+baseline: 6e917e5177ce196268e53789996c0bf26ab47a57290cbe08777a684d8ca1e567
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_wallet::DESB_CLOSE_WALLETS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_CLOSE_WALLETS.yaml, sha256: 624fc114180e8e8928e4d8af840a4773e1cd32647eca6a913a8e106e901237d6}
-  - {identity: web_wallet::DESB_ENROLL_USER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_ENROLL_USER.yaml, sha256: d50ed638aeea7af0921e352be2f0aaa83fb16002bcfbbd8b15dc7f337d428810}
-  - {identity: web_wallet::DESB_FORGET_USER, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_FORGET_USER.yaml, sha256: f059e86e975d799425833aaf09a2f98f0200d39ec14ffe5d685e2e9ee3f82d11}
-  - {identity: web_wallet::DESB_LIST_MY_WALLETS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_MY_WALLETS.yaml, sha256: e8aedf63a6a4b0e54e5d19cb10262aebd92d40c01023f73d0fe4f0fe04111066}
-  - {identity: web_wallet::DESB_LIST_WALLETS, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_LIST_WALLETS.yaml, sha256: a7259d04e0b860a0386d6682be7ead13fb172a58480434a3295315acbab5d009}
-  - {identity: web_wallet::DESB_OPEN_BTC_WALLET, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_OPEN_BTC_WALLET.yaml, sha256: 70348266912795dd63bac895dc31aff438e5a8e0d6732f31fef571d4551249d6}
-  - {identity: web_wallet::DESB_OPEN_ETH_WALLET, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_OPEN_ETH_WALLET.yaml, sha256: d1922746f7d920ebacf01e7a26957e9e151eab5115a737f050c9ffdbea538b8f}
-  - {identity: web_wallet::DESB_OPEN_USD_WALLET, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_OPEN_USD_WALLET.yaml, sha256: 04394c05c4460d8e6f23ab2c31498cf2bf9b3ebd77a10cbe58f70ae3a46671ee}
-  - {identity: web_wallet::DESB_OPEN_WALLET, file: ../registry/domain-binding/DOMAIN_SECURITY_BINDING/DESB_OPEN_WALLET.yaml, sha256: 937be25702afce457ec9d91b11baaae8da0947b2143a6b139a4999368fc07ccb}
+  - {identity: web_wallet::DEGS_CLOSE_WALLETS, file: ../registry/domain-binding/GRANT_SET/DEGS_CLOSE_WALLETS.yaml, sha256: 760a6390835d9f87705ff4da2eb19987034b12003803f85d8052b9a612862a7f}
+  - {identity: web_wallet::DEGS_ENROLL_USER, file: ../registry/domain-binding/GRANT_SET/DEGS_ENROLL_USER.yaml, sha256: bdb757d73c6df32c032ad6d667b85f8755b915a72cfaa5fab76830949a677b03}
+  - {identity: web_wallet::DEGS_FORGET_USER, file: ../registry/domain-binding/GRANT_SET/DEGS_FORGET_USER.yaml, sha256: 1b15ac8f2b0c50dcea06ee0f603950a991fe9b5d2e39b090f47477782d53d3e4}
+  - {identity: web_wallet::DEGS_LIST_MY_WALLETS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_MY_WALLETS.yaml, sha256: 58ad5fb2cf362c5e9cc2d8033103cfd5fa907eba22b3d82d085f43653db2c63a}
+  - {identity: web_wallet::DEGS_LIST_WALLETS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_WALLETS.yaml, sha256: 06425b3a491826d9c3d25b4a357db3c5d93513613654b7788f36af739ce6ab6c}
+  - {identity: web_wallet::DEGS_OPEN_BTC_WALLET, file: ../registry/domain-binding/GRANT_SET/DEGS_OPEN_BTC_WALLET.yaml, sha256: 93e3a6e7d815ccfda20792e48abeab8449e1baf428daa5783e1463c371cefe81}
+  - {identity: web_wallet::DEGS_OPEN_ETH_WALLET, file: ../registry/domain-binding/GRANT_SET/DEGS_OPEN_ETH_WALLET.yaml, sha256: 3f5541806f45bc8a6177e49b771336ce59a26207a765babe1ddd6ac628e3be4f}
+  - {identity: web_wallet::DEGS_OPEN_USD_WALLET, file: ../registry/domain-binding/GRANT_SET/DEGS_OPEN_USD_WALLET.yaml, sha256: d5e3df9d8e24d6031deabf278ed89d15e1af9c92c2c4e7ba91acb63929e30a19}
+  - {identity: web_wallet::DEGS_OPEN_WALLET, file: ../registry/domain-binding/GRANT_SET/DEGS_OPEN_WALLET.yaml, sha256: 5177383390c3884292f9e56bf3cef298ce532f9d50560886c94e44beee8e6ead}

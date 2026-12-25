@@ -14,7 +14,6 @@ declaration:
   authority_claim:
     authority: claimed
     basis: "web_fun keeps the Collatz runs its users ask for, so its owner decides every change to its rules."
-  depends_on: []
   federations: []
   kinds_proposed: []
   request_log:
@@ -27,6 +26,5 @@ declaration:
       - {question: P-2, digest: ea6f56ee5ade0d863b79c56174b40d52dc9f8dcf2c82b55895d6394db3725e93}
       - {question: B-1, digest: 50a2f24b1c47b3316952ac9732afd68e41db95b6e0379ac7b723192355e5bf73}
       - {question: B-2, digest: c4f9389889273405cf57d95b4ca9e443eb5e3b580b4f98c6970cef074156ae7f}
-      - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
       - {question: B-8, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
       - {question: C-5, digest: b16903915e533413a5c3e8e5db9ef8acb317003a5bea4e9040cf87d76af52db4}

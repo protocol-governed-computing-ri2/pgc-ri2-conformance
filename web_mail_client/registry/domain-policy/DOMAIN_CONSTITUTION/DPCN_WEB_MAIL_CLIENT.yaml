@@ -84,9 +84,17 @@ declaration:
       operation: send_message
       check: "to.matches('^ *[^@ ,]+@[^@ ,]+')"
       says: "'Enter at least one email address.'"
+  capabilities:
+    required: [list_inbox, open_message, mark_message, send_message, send_notice]
+    permitted: []
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
+      - {question: B-5, digest: d2e1275e1de405c1aa58b7111a11191125812c3f1a0445fc981d648a33d16d77}
+      - {question: B-5, digest: a94dfb302efa3c573d766e2e2c9ef0a8814381c43faae07bb9036fff4b3fca4e}
+      - {question: B-5, digest: d4b5960a89059829bed04793f0e2fe19a7031b0ce3562f05250afaf05a81b460}
+      - {question: B-5, digest: a0c0117919e869ee2690121a2f0d66009f1d1cb80c474f1f872f08885fa6d0d3}
+      - {question: B-5, digest: e0181333e4b646e7cb373bd4792a889c84b8969eda9cf43f7a2edd29c8c897c5}
       - {question: O-2, digest: 8fa5d4918df0eee8a1dbf4ee3a7b3b93d92ec5ddb5c66a12970cfa84abaaa9df}
       - {question: O-2, digest: e5e30ec4530bfe1ce284ae75bc6318b0d7feca04e7ce21c0a99d680571d6101b}
       - {question: O-2, digest: c1ef1145f13c0be7f50a1fce1936ec65524576df92cb89d73c24475118866c04}

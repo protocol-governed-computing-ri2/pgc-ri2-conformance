@@ -174,9 +174,35 @@ declaration:
       operation: ask_web_shop_to_forget
       check: "member == 'web_shop'"
       says: "'This operation asks only web_shop.'"
+  capabilities:
+    required: [register_contact, view_contact, list_contacts, change_contact_email, forget_contact, verify_person, complete_registration, fail_notice, mark_notice_uncertain, retry_notice, confirm_non_delivery, give_address, accept_kyc, reject_kyc, give_pseudonym, request_wallet_notice, complete_wallet_notice, vouch_for_shopper, ask_web_wallet_to_forget, ask_web_shop_to_forget, settle_forget_request, mark_forget_request_overdue, list_forget_requests]
+    permitted: []
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
+      - {question: B-5, digest: 03e07cdb0a36f4e6edcd1e96a730b01d76d756f6e1b6fd0030e971cf36f8e15f}
+      - {question: B-5, digest: 2ba718dd040ad57f3cd5dd26588df74b13950b7c1260ea740fa7d6590df19165}
+      - {question: B-5, digest: 5885645151528506b42ec5872f77e554fb688363f685212cb3dd61470c87b241}
+      - {question: B-5, digest: 1dd633c5fe8210e99e8a689794e561a3f660af342515bf506bd28f06d5ed798e}
+      - {question: B-5, digest: a2104fed270fb4e8d6758c12adc66634570e9fd43fd96fb31becf2ec08c6d1f3}
+      - {question: B-5, digest: 1b56173e6f55124d12a5a7b06d38c555ef4105c2a418fde11c7460382c925f79}
+      - {question: B-5, digest: c5b69926812baf59a1544f5f9116157697b7bcc477ecf7b53ff15f627df847f8}
+      - {question: B-5, digest: 6966083d8cd6f84d39686b3ed7a7044d85451c514fa20544a6c0c2bc8d2c21a4}
+      - {question: B-5, digest: 0e94fe4be439592bb5885e4f34b2b2d3293e30c90261bdb1d6363fe8f23abc45}
+      - {question: B-5, digest: efeec8d41a17f625af282c1166db1bbce8ada9ebb820147814c5accf95200834}
+      - {question: B-5, digest: acb863f5a78533afbb4a80cec3d6e9015300df8bbfaa8ef79db54981bce04fa0}
+      - {question: B-5, digest: 9fe92176926ae81d836f4a1ba36f78484105af850911a27ca581d237a7680f4e}
+      - {question: B-5, digest: fdd9f877e668e46d5ff328c79b3d04934d2f9b23f388e9aa6b21464b76767b4e}
+      - {question: B-5, digest: 5243c7ea156efdc3d5091b2fa68a1e6c0045c77c448ce93cddd50c89cefda62f}
+      - {question: B-5, digest: f97aba25594beb58420cbe73ea79fc0e12d5d8a18216c52cec5d1b9c5d30ed80}
+      - {question: B-5, digest: 74357ec2555c23eca1d9da40e72bcd13b1b4a615bf7dc01819f79b36a2563708}
+      - {question: B-5, digest: 4a08774196d90edc0c545b28372ba1ae0d063edb773fd6c2e49d19d91fdc38ba}
+      - {question: B-5, digest: b69976ab5c1b8a4d8972be69e73b303b993a48118d412de2eab12006fafe5d9c}
+      - {question: B-5, digest: 9af8a46da383b89c767c832b0e91ca286ad4ffbf55af6ef550581154065c44b6}
+      - {question: B-5, digest: 9da7e516606a0fdc4a424fc630a0cc6764bdb203d19b8ff9046e2d5e863bab00}
+      - {question: B-5, digest: c9dcbb1b45a66b3ff2dbf2facda13524bb92852a011f9d4c6297d212b373979d}
+      - {question: B-5, digest: 318782f2c2dd0104edb7f07589f881f560e3ab9ffc118cbb5618feb12c408026}
+      - {question: B-5, digest: edd162a6f7540deb9c9d0b9002ef33d2055a909b8b7840031232bba2edfeb044}
       - {question: O-2, digest: 113726ded97ca3d08dacebf069075ca2d39ac054baeb2dd981f911796206a696}
       - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
       - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}

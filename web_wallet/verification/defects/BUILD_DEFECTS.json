@@ -7,6 +7,7 @@
  {
   "name": "T3: an ingress path that takes a request or an event has no grant",
   "law": "T3",
+  "rule": "path_has_grant",
   "steps": [
    {
     "do": "replace",
@@ -16,11 +17,12 @@
    }
   ],
   "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
-  "names": "declaration.grants: T3: web_wallet::DESB_OPEN_ETH_WALLET gives no grant to a path of the ingress of web_wallet::DBWF_OPEN_ETH_WALLET"
+  "names": "declaration.grants: T3: web_wallet::DEGS_OPEN_ETH_WALLET gives no grant to the path event_user_enrolled of the ingress of web_wallet::DBWF_OPEN_ETH_WALLET"
  },
  {
   "name": "U3: a grant names a condition its constitution does not state over the event",
   "law": "U3",
+  "rule": "grant_within_policy",
   "steps": [
    {
     "do": "replace",
@@ -30,6 +32,20 @@
    }
   ],
   "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
-  "names": "declaration.grants: U3: web_wallet::DESB_OPEN_ETH_WALLET#event_user_enrolled names a condition its own constitution does not state over the event for its operation"
+  "names": "declaration.grants: U3: web_wallet::DEGS_OPEN_ETH_WALLET#event_user_enrolled names a condition its own constitution does not state over the event for its operation"
+ },
+ {
+  "name": "M2: a workflow changes a record type of another subdomain",
+  "rule": "changes_stay_home",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"subdomain\": plain(model_view.subdomain_for(a, ns, op))",
+    "new": "\"subdomain\": plain(\"web_wallet::DPSD_IDENTITY\")"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.intent.affects: M2: web_wallet::DBWF_OPEN_WALLET changes web_wallet::DPRT_WALLET, which belongs to another subdomain"
  }
 ]

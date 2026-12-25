@@ -7,17 +7,19 @@
 #   add --verbose to either                       print a line for every check, not one for each section
 #   add --serial to either                        run the streams one after another, to read a failure in order
 #
-# After the platforms, the five members build at once, each in a stream of its own. Then the
-# federation, web_contacts' planted build defects, the web interface and the release test run at
-# once. Last come the regenerated files and the measures. Each stream prints its lines whole, in a
-# fixed order. One run holds the workspace at a time: a second run refuses to start.
+# After the platforms seal, the platform's own checks run and the five members build at once, each in
+# a stream of its own. Then the federation, web_contacts' planted build defects, the web interface and
+# the release test run at once. Last come the regenerated files and the measures. Each stream prints
+# its lines whole, in a fixed order. One run holds the workspace at a time: a second run refuses to
+# start.
 #
 # The suite covers every member of the web federation, and web_fun on its own. Each change is a
 # parent, one child contract per workflow and their translation
 # (pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md).
 #
-# The script builds and tests the three machine workspaces and seals both platforms' genesis. Then
-# it checks web_contacts' contracts: they read clean, every name survives edits to them, and the
+# The script builds and tests the three machine workspaces and seals both platforms' genesis. It runs
+# the platform's planted defects through both readers, and checks that each proof a constitution cites
+# is a test that exists. Then it checks web_contacts' contracts: they read clean, every name survives edits to them, and the
 # check report finds no problem. It builds release 0 from a copy of the dossier that holds CR_0
 # alone (pgc-ri2-transformation/tools/build.py), then release 1 on it, from CR_1. Release 1 must
 # equal a build from scratch.
@@ -227,8 +229,8 @@ cr_copy() {
   rm -f "$into/$dom/dossier/MANIFEST_$up.yaml.bak"
 }
 
-# the streams: after the platforms, the five members build at once; then the federation, the web
-# interface and the release test run at once. Each stream keeps its own counts, log and outputs, and
+# the streams: after the platforms, their own checks run and the five members build at once; then the
+# federation, the web interface and the release test run at once. Each stream keeps its own counts, log and outputs, and
 # the script prints each stream's lines whole, in a fixed order. --serial runs them one after another
 run_stream() {
   local name=$1
@@ -284,6 +286,33 @@ SD=$C/web_shop
 FD=$C/web_fun
 F=$C/web
 
+# the platform's own checks read the sealed genesis' proposal, the shared registry and the planted
+# defects beside the platform, and write only to scratch folders
+stream_platform() {
+section "the platform's rules"
+local R=$W/pgc-ri2-platforms/registry B=$W/pgc-ri2-construction/target/release/construct K=$W/pgc-ri2-transformation/catalogs
+local G=construction_proposals/GENESIS_LOCAL_UNSIGNED.yaml Q=verification/defects S=dossier/seeds
+cd "$PL" || return 1
+check "both readers write one report for the genesis and for every planted defect, and each defect is refused under its rule" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/evidence/check_parity.py" "$B" "registry:$R" $G $Q/PARITY_CASES.json
+check "construction admits or refuses each change against a sealed snapshot as the baseline rules say" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/baseline_cases.py" "$B" "registry:$R" $G $Q/BASELINE_CASES.json --components "$W/component_cache"
+check "what holds by construction's own code holds" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/construction_cases.py" "$B" $G --components "$W/component_cache"
+check "acceptance refuses each forged snapshot" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/acceptance_cases.py" "$B" $G $Q/ACCEPTANCE_CASES.json --components "$W/component_cache"
+check "every condition has a planted defect that it refuses" "^([0-9]+) of \\1 conditions have a planted defect" \
+  python3 -I "$T/tests/refusal_coverage.py" "$R/platform-policy/PLATFORM_CONSTITUTION" "$R/platform-policy/KIND_DEFINITION/PPKD_KIND_DEFINITION.md" \
+  --defects $Q/PARITY_CASES.json $Q/BASELINE_CASES.json $Q/LEDGER_DEFECTS.json "$C"/*/verification/defects/*.json
+check "every proof a constitution cites is a test that exists" "^[0-9]+ proofs cited, 0 name no test" \
+  python3 -I "$T/lanes/check_proofs.py" "$W" "$R/platform-policy/PLATFORM_CONSTITUTION"
+check "the platform ledger's checker finds each planted ledger defect" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/ledger_cases.py" "$K/PLATFORM_LEDGER_TEMPLATE.md" dossier/CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md dossier/PLATFORM_DECISIONS_LOCAL_UNSIGNED.md $Q/LEDGER_DEFECTS.json
+check "every artifact the platform's answers can give fits its kind definition" "^0 findings" \
+  python3 -I "$T/lanes/check_lane_map.py" "$K/PLATFORM_LEDGER_TEMPLATE.md" "$K/PLATFORM_LANE_MAP.md" $S/SEED_POLICY_LOCAL_UNSIGNED.yaml $S/SEED_BEHAVIOR_LOCAL_UNSIGNED.yaml \
+  $S/SEED_BINDING_LOCAL_UNSIGNED.yaml "$R"/platform-policy/*/*.md $(find registry -name '*.md' | sort)
+}
+
 stream_contacts() {
 section "web_contacts"
 check "CR_0's contracts read clean: every clause carries a permanent name" "clauses in 13 contracts" \
@@ -302,6 +331,12 @@ check "CR_0 projects in a copy of the dossier that holds it alone" "change reque
 check "release 0 builds from CR_0, the mail path: its run cases pass, and its derivation matches" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$DC0" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases"
 R0=$TMP/releases/$(ls "$TMP/releases" | head -1)
+check "release 0's package verifies, runs from an empty folder and traces every artifact to its ledger, and each altered copy is refused" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/release_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$X/run-cases" "$R0" --fuel $FUEL
+check "the inspector draws each reading view of release 0 as the authoring tool does" "^[0-9]+ views, 0 failed" \
+  python3 -I "$T/tests/view_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$R0"
+check "the inspector answers what release 0 declares, and refuses every other question" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/inspector_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$SNAP"
 check "release 1 builds on release 0 from CR_1, the wallet and shop paths, the same as a build from scratch" "from scratch: the same executable snapshot" \
   python3 -I "$T/build.py" domain "$D" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/releases1" \
   --change "$D/dossier/CR_1_DIFF_WEB_CONTACTS.md" --predecessor "$R0"
@@ -420,7 +455,7 @@ check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases,
   python3 -I "$T/build.py" domain "$FD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/fun_releases"
 check "the build refuses each planted breach of a ledger law in web_fun's CR_0: capability bindings" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $FD $PL $W $FD/verification/defects/CR_DEFECTS.json"
-check "construction refuses a runtime binding that gives its component no base fuel" "cases, 0 failed" \
+check "construction refuses a realization binding that gives its component no base fuel" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $FD $PL $W $FD/verification/defects/BUILD_DEFECTS.json"
 check "the game's failed append, second request and request identity cases pass on the sealed binding" "^OK" \
   python3 -I "$FD/verification/check_game.py" "$X" "$GAME"
@@ -485,7 +520,7 @@ federation_probe() {
   spid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$port/" && break; sleep 0.1; done
   local n=0
-  grep -q "asking under the federation manifest" "$d/serve.log" && n=$((n + 1))
+  grep -q "asking under the manifest" "$d/serve.log" && n=$((n + 1))
   # a person who claims a domain's name gains no member's permission (SF-11)
   curl -s -X POST "http://127.0.0.1:$port/signin" --data-urlencode name=web_contacts | grep -q "names a domain" && n=$((n + 1))
   # a browser that names itself in a cookie names no one: only a session a sign-in link started does
@@ -702,12 +737,13 @@ check "construction refuses a manifest that lists release 1 and no subscription 
 
 section_end
 SECT=""
+spawn platform stream_platform
 spawn contacts stream_contacts
 spawn mail stream_mail
 spawn wallet stream_wallet
 spawn shop stream_shop
 spawn fun stream_fun
-join_streams contacts mail wallet shop fun
+join_streams platform contacts mail wallet shop fun
 spawn federation stream_federation
 spawn defects stream_defects
 spawn web stream_web

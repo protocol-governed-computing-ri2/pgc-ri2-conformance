@@ -21,7 +21,7 @@ lifecycle.note:
   since: CR_1
   value: removed
 workflow.add_note:
-  kind: workflow
+  kind: atomic_workflow
   title: Add a note
   from:
     - scope.no_notes
@@ -54,7 +54,7 @@ term.text:
   since: CR_1
   value: removed
 listener.wallet_opened:
-  kind: listener
+  kind: delivery
   title: A wallet opened at web_wallet adds a note
   from:
     - scope.no_notes

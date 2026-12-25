@@ -155,7 +155,7 @@ term.text:
     term: text
     means: The words a note holds
 workflow.add_note:
-  kind: workflow
+  kind: atomic_workflow
   title: Add a note
   from:
     - workflow.add_note
@@ -240,7 +240,7 @@ event.note_added:
       note: []
     heard_by: []
 listener.wallet_opened:
-  kind: listener
+  kind: delivery
   title: A wallet opened at web_wallet adds a note
   from:
     - policy.wallet_note

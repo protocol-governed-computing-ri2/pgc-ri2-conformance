@@ -14,7 +14,7 @@
    "outcome": "loop_detected"
   },
   {
-   "in": "web_fun::DESB_COMPUTE_SEQUENCE#command",
+   "in": "web_fun::DEGS_COMPUTE_SEQUENCE#command",
    "killed_by": [
     21,
     22,
@@ -83,7 +83,7 @@
     24,
     27
    ],
-   "rule": "web_fun::DESB_COMPUTE_SEQUENCE#command"
+   "rule": "web_fun::DEGS_COMPUTE_SEQUENCE#command"
   },
   {
    "holds_in": [
@@ -924,7 +924,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
+   "stops_at": "web_fun::DEGS_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -952,7 +952,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
+   "stops_at": "web_fun::DEGS_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -980,7 +980,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
+   "stops_at": "web_fun::DEGS_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -1008,7 +1008,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
+   "stops_at": "web_fun::DEGS_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -1113,7 +1113,7 @@
     "step_budget": "0"
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DESB_COMPUTE_SEQUENCE#role",
+   "stops_at": "web_fun::DEGS_COMPUTE_SEQUENCE#role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {

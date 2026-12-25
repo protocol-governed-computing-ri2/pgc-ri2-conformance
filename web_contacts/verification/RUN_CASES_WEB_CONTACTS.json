@@ -8,7 +8,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_contacts::DESB_REGISTER_CONTACT#command",
+   "in": "web_contacts::DEGS_REGISTER_CONTACT#command",
    "killed_by": [
     9
    ],
@@ -36,7 +36,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_VIEW_CONTACT#command",
+   "in": "web_contacts::DEGS_VIEW_CONTACT#command",
    "killed_by": [
     11,
     12
@@ -44,14 +44,14 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_LIST_CONTACTS#command",
+   "in": "web_contacts::DEGS_LIST_CONTACTS#command",
    "killed_by": [
     14
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command",
+   "in": "web_contacts::DEGS_CHANGE_CONTACT_EMAIL#command",
    "killed_by": [
     18
    ],
@@ -65,105 +65,105 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_FORGET_CONTACT#command",
+   "in": "web_contacts::DEGS_FORGET_CONTACT#command",
    "killed_by": [
     21
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_VERIFY_PERSON#command",
+   "in": "web_contacts::DEGS_VERIFY_PERSON#command",
    "killed_by": [
     26
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_COMPLETE_REGISTRATION#command",
+   "in": "web_contacts::DEGS_COMPLETE_REGISTRATION#command",
    "killed_by": [
     30
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_FAIL_NOTICE#command",
+   "in": "web_contacts::DEGS_FAIL_NOTICE#command",
    "killed_by": [
     32
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command",
+   "in": "web_contacts::DEGS_MARK_NOTICE_UNCERTAIN#command",
    "killed_by": [
     43
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_RETRY_NOTICE#command",
+   "in": "web_contacts::DEGS_RETRY_NOTICE#command",
    "killed_by": [
     35
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command",
+   "in": "web_contacts::DEGS_CONFIRM_NON_DELIVERY#command",
    "killed_by": [
     38
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_GIVE_ADDRESS#command",
+   "in": "web_contacts::DEGS_GIVE_ADDRESS#command",
    "killed_by": [
     41
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_ACCEPT_KYC#command",
+   "in": "web_contacts::DEGS_ACCEPT_KYC#command",
    "killed_by": [
     51
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_REJECT_KYC#command",
+   "in": "web_contacts::DEGS_REJECT_KYC#command",
    "killed_by": [
     55
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_GIVE_PSEUDONYM#command",
+   "in": "web_contacts::DEGS_GIVE_PSEUDONYM#command",
    "killed_by": [
     59
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command",
+   "in": "web_contacts::DEGS_REQUEST_WALLET_NOTICE#command",
    "killed_by": [
     61
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command",
+   "in": "web_contacts::DEGS_COMPLETE_WALLET_NOTICE#command",
    "killed_by": [
     63
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command",
+   "in": "web_contacts::DEGS_VOUCH_FOR_SHOPPER#command",
    "killed_by": [
     68
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_ASK_WEB_WALLET_TO_FORGET#command",
+   "in": "web_contacts::DEGS_ASK_WEB_WALLET_TO_FORGET#command",
    "killed_by": [
     72
    ],
@@ -177,7 +177,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_ASK_WEB_SHOP_TO_FORGET#command",
+   "in": "web_contacts::DEGS_ASK_WEB_SHOP_TO_FORGET#command",
    "killed_by": [
     76
    ],
@@ -191,21 +191,21 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_SETTLE_FORGET_REQUEST#command",
+   "in": "web_contacts::DEGS_SETTLE_FORGET_REQUEST#command",
    "killed_by": [
     80
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_MARK_FORGET_REQUEST_OVERDUE#command",
+   "in": "web_contacts::DEGS_MARK_FORGET_REQUEST_OVERDUE#command",
    "killed_by": [
     83
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DESB_LIST_FORGET_REQUESTS#command",
+   "in": "web_contacts::DEGS_LIST_FORGET_REQUESTS#command",
    "killed_by": [
     85
    ],
@@ -231,7 +231,7 @@
    "refuses_in": [
     9
    ],
-   "rule": "web_contacts::DESB_REGISTER_CONTACT#command"
+   "rule": "web_contacts::DEGS_REGISTER_CONTACT#command"
   },
   {
    "holds_in": [
@@ -298,7 +298,7 @@
     11,
     12
    ],
-   "rule": "web_contacts::DESB_VIEW_CONTACT#command"
+   "rule": "web_contacts::DEGS_VIEW_CONTACT#command"
   },
   {
    "holds_in": [
@@ -307,7 +307,7 @@
    "refuses_in": [
     14
    ],
-   "rule": "web_contacts::DESB_LIST_CONTACTS#command"
+   "rule": "web_contacts::DEGS_LIST_CONTACTS#command"
   },
   {
    "holds_in": [
@@ -318,7 +318,7 @@
    "refuses_in": [
     18
    ],
-   "rule": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#command"
+   "rule": "web_contacts::DEGS_CHANGE_CONTACT_EMAIL#command"
   },
   {
    "holds_in": [
@@ -346,7 +346,7 @@
    "refuses_in": [
     21
    ],
-   "rule": "web_contacts::DESB_FORGET_CONTACT#command"
+   "rule": "web_contacts::DEGS_FORGET_CONTACT#command"
   },
   {
    "holds_in": [
@@ -360,7 +360,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_contacts::DESB_VERIFY_PERSON#command"
+   "rule": "web_contacts::DEGS_VERIFY_PERSON#command"
   },
   {
    "holds_in": [
@@ -370,7 +370,7 @@
    "refuses_in": [
     30
    ],
-   "rule": "web_contacts::DESB_COMPLETE_REGISTRATION#command"
+   "rule": "web_contacts::DEGS_COMPLETE_REGISTRATION#command"
   },
   {
    "holds_in": [
@@ -379,7 +379,7 @@
    "refuses_in": [
     32
    ],
-   "rule": "web_contacts::DESB_FAIL_NOTICE#command"
+   "rule": "web_contacts::DEGS_FAIL_NOTICE#command"
   },
   {
    "holds_in": [
@@ -388,7 +388,7 @@
    "refuses_in": [
     43
    ],
-   "rule": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#command"
+   "rule": "web_contacts::DEGS_MARK_NOTICE_UNCERTAIN#command"
   },
   {
    "holds_in": [
@@ -398,7 +398,7 @@
    "refuses_in": [
     35
    ],
-   "rule": "web_contacts::DESB_RETRY_NOTICE#command"
+   "rule": "web_contacts::DEGS_RETRY_NOTICE#command"
   },
   {
    "holds_in": [
@@ -407,7 +407,7 @@
    "refuses_in": [
     38
    ],
-   "rule": "web_contacts::DESB_CONFIRM_NON_DELIVERY#command"
+   "rule": "web_contacts::DEGS_CONFIRM_NON_DELIVERY#command"
   },
   {
    "holds_in": [
@@ -419,7 +419,7 @@
    "refuses_in": [
     41
    ],
-   "rule": "web_contacts::DESB_GIVE_ADDRESS#command"
+   "rule": "web_contacts::DEGS_GIVE_ADDRESS#command"
   },
   {
    "holds_in": [
@@ -428,7 +428,7 @@
    "refuses_in": [
     51
    ],
-   "rule": "web_contacts::DESB_ACCEPT_KYC#command"
+   "rule": "web_contacts::DEGS_ACCEPT_KYC#command"
   },
   {
    "holds_in": [
@@ -437,7 +437,7 @@
    "refuses_in": [
     55
    ],
-   "rule": "web_contacts::DESB_REJECT_KYC#command"
+   "rule": "web_contacts::DEGS_REJECT_KYC#command"
   },
   {
    "holds_in": [
@@ -447,7 +447,7 @@
    "refuses_in": [
     59
    ],
-   "rule": "web_contacts::DESB_GIVE_PSEUDONYM#command"
+   "rule": "web_contacts::DEGS_GIVE_PSEUDONYM#command"
   },
   {
    "holds_in": [
@@ -456,7 +456,7 @@
    "refuses_in": [
     61
    ],
-   "rule": "web_contacts::DESB_REQUEST_WALLET_NOTICE#command"
+   "rule": "web_contacts::DEGS_REQUEST_WALLET_NOTICE#command"
   },
   {
    "holds_in": [
@@ -465,7 +465,7 @@
    "refuses_in": [
     63
    ],
-   "rule": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#command"
+   "rule": "web_contacts::DEGS_COMPLETE_WALLET_NOTICE#command"
   },
   {
    "holds_in": [
@@ -474,7 +474,7 @@
    "refuses_in": [
     68
    ],
-   "rule": "web_contacts::DESB_VOUCH_FOR_SHOPPER#command"
+   "rule": "web_contacts::DEGS_VOUCH_FOR_SHOPPER#command"
   },
   {
    "holds_in": [
@@ -485,7 +485,7 @@
    "refuses_in": [
     72
    ],
-   "rule": "web_contacts::DESB_ASK_WEB_WALLET_TO_FORGET#command"
+   "rule": "web_contacts::DEGS_ASK_WEB_WALLET_TO_FORGET#command"
   },
   {
    "holds_in": [
@@ -507,7 +507,7 @@
    "refuses_in": [
     76
    ],
-   "rule": "web_contacts::DESB_ASK_WEB_SHOP_TO_FORGET#command"
+   "rule": "web_contacts::DEGS_ASK_WEB_SHOP_TO_FORGET#command"
   },
   {
    "holds_in": [
@@ -529,7 +529,7 @@
    "refuses_in": [
     80
    ],
-   "rule": "web_contacts::DESB_SETTLE_FORGET_REQUEST#command"
+   "rule": "web_contacts::DEGS_SETTLE_FORGET_REQUEST#command"
   },
   {
    "holds_in": [
@@ -539,7 +539,7 @@
    "refuses_in": [
     83
    ],
-   "rule": "web_contacts::DESB_MARK_FORGET_REQUEST_OVERDUE#command"
+   "rule": "web_contacts::DEGS_MARK_FORGET_REQUEST_OVERDUE#command"
   },
   {
    "holds_in": [
@@ -548,7 +548,7 @@
    "refuses_in": [
     85
    ],
-   "rule": "web_contacts::DESB_LIST_FORGET_REQUESTS#command"
+   "rule": "web_contacts::DEGS_LIST_FORGET_REQUESTS#command"
   }
  ],
  "run_cases": [
@@ -871,7 +871,7 @@
     "last_name": "Adams"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_REGISTER_CONTACT#role",
+   "stops_at": "web_contacts::DEGS_REGISTER_CONTACT#role",
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
@@ -1004,7 +1004,7 @@
     "contact": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_VIEW_CONTACT#role",
+   "stops_at": "web_contacts::DEGS_VIEW_CONTACT#role",
    "workflow": "web_contacts::DBWF_VIEW_CONTACT"
   },
   {
@@ -1097,7 +1097,7 @@
    "public_name": "contacts.list",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_LIST_CONTACTS#role",
+   "stops_at": "web_contacts::DEGS_LIST_CONTACTS#role",
    "workflow": "web_contacts::DBWF_LIST_CONTACTS"
   },
   {
@@ -1307,7 +1307,7 @@
     "current_email": "fakepeachy+new@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_CHANGE_CONTACT_EMAIL#role",
+   "stops_at": "web_contacts::DEGS_CHANGE_CONTACT_EMAIL#role",
    "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
   },
   {
@@ -1471,7 +1471,7 @@
     "contact": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_FORGET_CONTACT#role",
+   "stops_at": "web_contacts::DEGS_FORGET_CONTACT#role",
    "workflow": "web_contacts::DBWF_FORGET_CONTACT"
   },
   {
@@ -1727,7 +1727,7 @@
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_VERIFY_PERSON#role",
+   "stops_at": "web_contacts::DEGS_VERIFY_PERSON#role",
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
   },
   {
@@ -1905,7 +1905,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_COMPLETE_REGISTRATION#role",
+   "stops_at": "web_contacts::DEGS_COMPLETE_REGISTRATION#role",
    "workflow": "web_contacts::DBWF_COMPLETE_REGISTRATION"
   },
   {
@@ -2002,7 +2002,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_FAIL_NOTICE#role",
+   "stops_at": "web_contacts::DEGS_FAIL_NOTICE#role",
    "workflow": "web_contacts::DBWF_FAIL_NOTICE"
   },
   {
@@ -2166,7 +2166,7 @@
     "contact": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_RETRY_NOTICE#role",
+   "stops_at": "web_contacts::DEGS_RETRY_NOTICE#role",
    "workflow": "web_contacts::DBWF_RETRY_NOTICE"
   },
   {
@@ -2327,7 +2327,7 @@
     "contact": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_CONFIRM_NON_DELIVERY#role",
+   "stops_at": "web_contacts::DEGS_CONFIRM_NON_DELIVERY#role",
    "workflow": "web_contacts::DBWF_CONFIRM_NON_DELIVERY"
   },
   {
@@ -2463,7 +2463,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_GIVE_ADDRESS#role",
+   "stops_at": "web_contacts::DEGS_GIVE_ADDRESS#role",
    "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
   },
   {
@@ -2551,7 +2551,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_MARK_NOTICE_UNCERTAIN#role",
+   "stops_at": "web_contacts::DEGS_MARK_NOTICE_UNCERTAIN#role",
    "workflow": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN"
   },
   {
@@ -3074,7 +3074,7 @@
     "kyc_grounds": "passport checked"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_ACCEPT_KYC#role",
+   "stops_at": "web_contacts::DEGS_ACCEPT_KYC#role",
    "workflow": "web_contacts::DBWF_ACCEPT_KYC"
   },
   {
@@ -3336,7 +3336,7 @@
     "kyc_grounds": "document expired"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_REJECT_KYC#role",
+   "stops_at": "web_contacts::DEGS_REJECT_KYC#role",
    "workflow": "web_contacts::DBWF_REJECT_KYC"
   },
   {
@@ -3610,7 +3610,7 @@
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_GIVE_PSEUDONYM#role",
+   "stops_at": "web_contacts::DEGS_GIVE_PSEUDONYM#role",
    "workflow": "web_contacts::DBWF_GIVE_PSEUDONYM"
   },
   {
@@ -3748,7 +3748,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_REQUEST_WALLET_NOTICE#role",
+   "stops_at": "web_contacts::DEGS_REQUEST_WALLET_NOTICE#role",
    "workflow": "web_contacts::DBWF_REQUEST_WALLET_NOTICE"
   },
   {
@@ -3902,7 +3902,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_COMPLETE_WALLET_NOTICE#role",
+   "stops_at": "web_contacts::DEGS_COMPLETE_WALLET_NOTICE#role",
    "workflow": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE"
   },
   {
@@ -4313,7 +4313,7 @@
     "current_email": "fakepeachy@gmail.com"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_VOUCH_FOR_SHOPPER#role",
+   "stops_at": "web_contacts::DEGS_VOUCH_FOR_SHOPPER#role",
    "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
   },
   {
@@ -4565,7 +4565,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_ASK_WEB_WALLET_TO_FORGET#role",
+   "stops_at": "web_contacts::DEGS_ASK_WEB_WALLET_TO_FORGET#role",
    "workflow": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET"
   },
   {
@@ -4817,7 +4817,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_ASK_WEB_SHOP_TO_FORGET#role",
+   "stops_at": "web_contacts::DEGS_ASK_WEB_SHOP_TO_FORGET#role",
    "workflow": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET"
   },
   {
@@ -5150,7 +5150,7 @@
     "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_SETTLE_FORGET_REQUEST#role",
+   "stops_at": "web_contacts::DEGS_SETTLE_FORGET_REQUEST#role",
    "workflow": "web_contacts::DBWF_SETTLE_FORGET_REQUEST"
   },
   {
@@ -5390,7 +5390,7 @@
     "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_MARK_FORGET_REQUEST_OVERDUE#role",
+   "stops_at": "web_contacts::DEGS_MARK_FORGET_REQUEST_OVERDUE#role",
    "workflow": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE"
   },
   {
@@ -5507,7 +5507,7 @@
    "public_name": "contacts.list_forget_requests",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_contacts::DESB_LIST_FORGET_REQUESTS#role",
+   "stops_at": "web_contacts::DEGS_LIST_FORGET_REQUESTS#role",
    "workflow": "web_contacts::DBWF_LIST_FORGET_REQUESTS"
   }
  ],

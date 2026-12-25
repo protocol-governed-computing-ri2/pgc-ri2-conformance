@@ -1,16 +1,16 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
 name: web_contacts.1@local_unsigned.0
-baseline: 208f98f07a4f0672b859b53c0ecb191aabf3a82baa1d2931db850fbcf4380c4d
+baseline: 6a850aea69c7eb1582f3f40914da0956b28b7d9e30aaf16787944dfadfc874cf
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 65048f8f8bc582b95ee70376e54160aed260e221bf5796a1cb1c7c1cebe922a6}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: ba5422f499f3fdd6b81d8530516c1d80523cc4c88c1b8549cd73a74a9f3c0bb2}
-  - {identity: web_contacts::DPOT_CONTACT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CONTACT.yaml, sha256: 14a251b79476faff9f2ac0e2e8837d2685cb66c4fa3cee91a9e8741c81f77865}
-  - {identity: web_contacts::DPOT_FORGET_REQUEST, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_FORGET_REQUEST.yaml, sha256: a85d73c7d6544c2376241b6952212e47462509c02d79fce8fcab2ba44bfdd473}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 8d9507dded4295d0c7ffe54a5cbf665a1a1ab5fee096459bce8980898274b723}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: a32cb105cc4133fbd653c3f2a07318a19b6d79cd621d4fbb2c00879e3db1ce05}
+  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: 3710589819f6af5aa51198ded8b3bbf7f047820b19b77cef01673573adc6326d}
+  - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: 0f9733ce2d09fb5adef928feec7059030d007371b3aaaecf6e38188a001df54b}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_MEMBER_DOMAIN
@@ -67,15 +67,15 @@ removes:
   - web_contacts::DBWF_RETRY_NOTICE
   - web_contacts::DBWF_VERIFY_PERSON
   - web_contacts::DBWF_VIEW_CONTACT
-  - web_contacts::DESB_CHANGE_CONTACT_EMAIL
-  - web_contacts::DESB_COMPLETE_REGISTRATION
-  - web_contacts::DESB_CONFIRM_NON_DELIVERY
-  - web_contacts::DESB_FAIL_NOTICE
-  - web_contacts::DESB_FORGET_CONTACT
-  - web_contacts::DESB_GIVE_ADDRESS
-  - web_contacts::DESB_LIST_CONTACTS
-  - web_contacts::DESB_MARK_NOTICE_UNCERTAIN
-  - web_contacts::DESB_REGISTER_CONTACT
-  - web_contacts::DESB_RETRY_NOTICE
-  - web_contacts::DESB_VERIFY_PERSON
-  - web_contacts::DESB_VIEW_CONTACT
+  - web_contacts::DEGS_CHANGE_CONTACT_EMAIL
+  - web_contacts::DEGS_COMPLETE_REGISTRATION
+  - web_contacts::DEGS_CONFIRM_NON_DELIVERY
+  - web_contacts::DEGS_FAIL_NOTICE
+  - web_contacts::DEGS_FORGET_CONTACT
+  - web_contacts::DEGS_GIVE_ADDRESS
+  - web_contacts::DEGS_LIST_CONTACTS
+  - web_contacts::DEGS_MARK_NOTICE_UNCERTAIN
+  - web_contacts::DEGS_REGISTER_CONTACT
+  - web_contacts::DEGS_RETRY_NOTICE
+  - web_contacts::DEGS_VERIFY_PERSON
+  - web_contacts::DEGS_VIEW_CONTACT

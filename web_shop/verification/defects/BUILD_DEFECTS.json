@@ -2,12 +2,13 @@
  {
   "name": "T2: an event path takes a record its event does not carry",
   "law": "T2",
+  "rule": "path_fills_inputs",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "\"inputs\": [{\"input\": plain(word(m[\"input\"])), \"carried\": plain(word(m[\"carried\"])),",
-    "new": "\"inputs\": [{\"input\": plain(word(m[\"input\"])), \"carried\": \"nothing\","
+    "old": "\"carried\": plain(word(m[\"carried\"])),",
+    "new": "\"carried\": \"nothing\","
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
@@ -16,12 +17,13 @@
  {
   "name": "C1: an event path fills its workflow's key from no carried record",
   "law": "C1",
+  "rule": "path_fills_inputs",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "\"inputs\": [{\"input\": plain(word(m[\"input\"])), \"carried\"",
-    "new": "\"inputs\": [{\"input\": \"unit_ref\", \"carried\""
+    "old": "            return {\"input\": plain(word(m[\"input\"])), \"carried\"",
+    "new": "            return {\"input\": \"unit_ref\", \"carried\""
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
@@ -30,6 +32,7 @@
  {
   "name": "W1: a join waits on a record its event does not carry",
   "law": "W1",
+  "rule": "coherent_wait",
   "steps": [
    {
     "do": "replace",
@@ -44,6 +47,7 @@
  {
   "name": "K10: a change to every record of one owner names a field that does not hold the owner",
   "law": "K10",
+  "rule": "named_key",
   "steps": [
    {
     "do": "replace",
@@ -53,11 +57,12 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.intent.key: K10: web_shop::DBWF_CANCEL_ORDER changes every web_shop::DPOT_ORDER by unit, which is no required field of it that holds the record its key names"
+  "names": "declaration.intent.key: K10: web_shop::DBWF_CANCEL_ORDER changes every web_shop::DPRT_ORDER by unit, which is no required field of it that holds the record its key names"
  },
  {
   "name": "K10: an event carries one of the records that a change to every record of one owner moves",
   "law": "K10",
+  "rule": "named_key",
   "steps": [
    {
     "do": "replace",
@@ -67,11 +72,12 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.intent.affects: K10: web_shop::DBWF_PAY_ORDER changes every web_shop::DPOT_ORDER of one owner, so no event carries one of them and no request is about one"
+  "names": "declaration.intent.affects: K10: web_shop::DBWF_PAY_ORDER changes every web_shop::DPRT_ORDER of one owner, so no event carries one of them and no request is about one"
  },
  {
   "name": "D1: a deadline waits for no time",
   "law": "D1",
+  "rule": "coherent_wait",
   "steps": [
    {
     "do": "replace",
@@ -98,6 +104,7 @@
  {
   "name": "S11: a new order does not hold its unit",
   "law": "S11",
+  "rule": "invariants_hold",
   "steps": [
    {
     "do": "replace",
@@ -112,6 +119,7 @@
  {
   "name": "S11: a paid order does not hold its unit",
   "law": "S11",
+  "rule": "invariants_hold",
   "steps": [
    {
     "do": "replace",
@@ -126,6 +134,7 @@
  {
   "name": "S11: an order takes its unit back when it is picked",
   "law": "S11",
+  "rule": "invariants_hold",
   "steps": [
    {
     "do": "replace",
@@ -135,11 +144,12 @@
    }
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
-  "names": "declaration.fields: S11: a transition leads from a state that freed unit to one that holds it"
+  "names": "declaration.fields: S11: a move leads from a state that freed unit to one that holds it"
  },
  {
   "name": "S11: a unit is held in a state no order has",
   "law": "S11",
+  "rule": "invariants_hold",
   "steps": [
    {
     "do": "replace",

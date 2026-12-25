@@ -7,7 +7,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_mail_client::DESB_LIST_INBOX#command",
+   "in": "web_mail_client::DEGS_LIST_INBOX#command",
    "killed_by": [
     9
    ],
@@ -22,7 +22,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DESB_OPEN_MESSAGE#command",
+   "in": "web_mail_client::DEGS_OPEN_MESSAGE#command",
    "killed_by": [
     16
    ],
@@ -37,7 +37,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DESB_MARK_MESSAGE#command",
+   "in": "web_mail_client::DEGS_MARK_MESSAGE#command",
    "killed_by": [
     26
    ],
@@ -58,7 +58,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DESB_SEND_MESSAGE#command",
+   "in": "web_mail_client::DEGS_SEND_MESSAGE#command",
    "killed_by": [
     34
    ],
@@ -73,7 +73,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DESB_SEND_NOTICE#command",
+   "in": "web_mail_client::DEGS_SEND_NOTICE#command",
    "killed_by": [
     36
    ],
@@ -95,7 +95,7 @@
    "refuses_in": [
     9
    ],
-   "rule": "web_mail_client::DESB_LIST_INBOX#command"
+   "rule": "web_mail_client::DEGS_LIST_INBOX#command"
   },
   {
    "holds_in": [
@@ -125,7 +125,7 @@
    "refuses_in": [
     16
    ],
-   "rule": "web_mail_client::DESB_OPEN_MESSAGE#command"
+   "rule": "web_mail_client::DEGS_OPEN_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -156,7 +156,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_mail_client::DESB_MARK_MESSAGE#command"
+   "rule": "web_mail_client::DEGS_MARK_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -205,7 +205,7 @@
    "refuses_in": [
     34
    ],
-   "rule": "web_mail_client::DESB_SEND_MESSAGE#command"
+   "rule": "web_mail_client::DEGS_SEND_MESSAGE#command"
   },
   {
    "holds_in": [
@@ -229,7 +229,7 @@
    "refuses_in": [
     36
    ],
-   "rule": "web_mail_client::DESB_SEND_NOTICE#command"
+   "rule": "web_mail_client::DEGS_SEND_NOTICE#command"
   }
  ],
  "run_cases": [
@@ -733,7 +733,7 @@
     "page": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_LIST_INBOX#role",
+   "stops_at": "web_mail_client::DEGS_LIST_INBOX#role",
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
@@ -1176,7 +1176,7 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_OPEN_MESSAGE#role",
+   "stops_at": "web_mail_client::DEGS_OPEN_MESSAGE#role",
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
@@ -1845,7 +1845,7 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_MARK_MESSAGE#role",
+   "stops_at": "web_mail_client::DEGS_MARK_MESSAGE#role",
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
@@ -2208,7 +2208,7 @@
     "to": "friend@example.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_SEND_MESSAGE#role",
+   "stops_at": "web_mail_client::DEGS_SEND_MESSAGE#role",
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
@@ -2293,7 +2293,7 @@
     "text": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DESB_SEND_NOTICE#role",
+   "stops_at": "web_mail_client::DEGS_SEND_NOTICE#role",
    "workflow": "web_mail_client::DBWF_SEND_NOTICE"
   }
  ]

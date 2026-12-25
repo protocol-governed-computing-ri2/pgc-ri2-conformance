@@ -8,7 +8,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_shop::DESB_ADD_ITEM#command",
+   "in": "web_shop::DEGS_ADD_ITEM#command",
    "killed_by": [
     21
    ],
@@ -29,7 +29,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DESB_ADD_UNIT#command",
+   "in": "web_shop::DEGS_ADD_UNIT#command",
    "killed_by": [
     23
    ],
@@ -43,42 +43,42 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DESB_PICK_ORDER#command",
+   "in": "web_shop::DEGS_PICK_ORDER#command",
    "killed_by": [
     22
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DESB_SHIP_ORDER#command",
+   "in": "web_shop::DEGS_SHIP_ORDER#command",
    "killed_by": [
     25
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DESB_VIEW_UNIT#command",
+   "in": "web_shop::DEGS_VIEW_UNIT#command",
    "killed_by": [
     26
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DESB_EXPIRE_ORDER#command",
+   "in": "web_shop::DEGS_EXPIRE_ORDER#command",
    "killed_by": [
     39
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DESB_LIST_ORDERS#command",
+   "in": "web_shop::DEGS_LIST_ORDERS#command",
    "killed_by": [
     41
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DESB_FORGET_CUSTOMER#command",
+   "in": "web_shop::DEGS_FORGET_CUSTOMER#command",
    "killed_by": [
     46
    ],
@@ -109,7 +109,7 @@
    "refuses_in": [
     21
    ],
-   "rule": "web_shop::DESB_ADD_ITEM#command"
+   "rule": "web_shop::DEGS_ADD_ITEM#command"
   },
   {
    "holds_in": [
@@ -145,7 +145,7 @@
    "refuses_in": [
     23
    ],
-   "rule": "web_shop::DESB_ADD_UNIT#command"
+   "rule": "web_shop::DEGS_ADD_UNIT#command"
   },
   {
    "holds_in": [
@@ -167,7 +167,7 @@
    "refuses_in": [
     22
    ],
-   "rule": "web_shop::DESB_PICK_ORDER#command"
+   "rule": "web_shop::DEGS_PICK_ORDER#command"
   },
   {
    "holds_in": [
@@ -176,7 +176,7 @@
    "refuses_in": [
     25
    ],
-   "rule": "web_shop::DESB_SHIP_ORDER#command"
+   "rule": "web_shop::DEGS_SHIP_ORDER#command"
   },
   {
    "holds_in": [
@@ -186,7 +186,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_shop::DESB_VIEW_UNIT#command"
+   "rule": "web_shop::DEGS_VIEW_UNIT#command"
   },
   {
    "holds_in": [
@@ -195,7 +195,7 @@
    "refuses_in": [
     39
    ],
-   "rule": "web_shop::DESB_EXPIRE_ORDER#command"
+   "rule": "web_shop::DEGS_EXPIRE_ORDER#command"
   },
   {
    "holds_in": [
@@ -204,7 +204,7 @@
    "refuses_in": [
     41
    ],
-   "rule": "web_shop::DESB_LIST_ORDERS#command"
+   "rule": "web_shop::DEGS_LIST_ORDERS#command"
   },
   {
    "holds_in": [
@@ -214,7 +214,7 @@
    "refuses_in": [
     46
    ],
-   "rule": "web_shop::DESB_FORGET_CUSTOMER#command"
+   "rule": "web_shop::DEGS_FORGET_CUSTOMER#command"
   },
   {
    "holds_in": [
@@ -1527,7 +1527,7 @@
     "title": "Teapot"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_ADD_ITEM#role",
+   "stops_at": "web_shop::DEGS_ADD_ITEM#role",
    "workflow": "web_shop::DBWF_ADD_ITEM"
   },
   {
@@ -1607,7 +1607,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_PICK_ORDER#role",
+   "stops_at": "web_shop::DEGS_PICK_ORDER#role",
    "workflow": "web_shop::DBWF_PICK_ORDER"
   },
   {
@@ -1654,7 +1654,7 @@
     "item": "@add_item_case_lists"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_ADD_UNIT#role",
+   "stops_at": "web_shop::DEGS_ADD_UNIT#role",
    "workflow": "web_shop::DBWF_ADD_UNIT"
   },
   {
@@ -1716,7 +1716,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_PLACE_ORDER#role",
+   "stops_at": "web_shop::DEGS_PLACE_ORDER#role",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   },
   {
@@ -1809,7 +1809,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_SHIP_ORDER#role",
+   "stops_at": "web_shop::DEGS_SHIP_ORDER#role",
    "workflow": "web_shop::DBWF_SHIP_ORDER"
   },
   {
@@ -1866,7 +1866,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_VIEW_UNIT#role",
+   "stops_at": "web_shop::DEGS_VIEW_UNIT#role",
    "workflow": "web_shop::DBWF_VIEW_UNIT"
   },
   {
@@ -2051,7 +2051,7 @@
    "public_name": "shop.join_shop",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_JOIN_SHOP#role",
+   "stops_at": "web_shop::DEGS_JOIN_SHOP#role",
    "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
@@ -2084,7 +2084,7 @@
    "public_name": "shop.join_shop",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_JOIN_SHOP#role",
+   "stops_at": "web_shop::DEGS_JOIN_SHOP#role",
    "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
@@ -2141,7 +2141,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_PLACE_ORDER#account",
+   "stops_at": "web_shop::DEGS_PLACE_ORDER#account",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   },
   {
@@ -2405,7 +2405,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_CANCEL_ORDER#account",
+   "stops_at": "web_shop::DEGS_CANCEL_ORDER#account",
    "workflow": "web_shop::DBWF_CANCEL_ORDER"
   },
   {
@@ -2477,7 +2477,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_PAY_ORDER#account",
+   "stops_at": "web_shop::DEGS_PAY_ORDER#account",
    "workflow": "web_shop::DBWF_PAY_ORDER"
   },
   {
@@ -2632,7 +2632,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_EXPIRE_ORDER#role",
+   "stops_at": "web_shop::DEGS_EXPIRE_ORDER#role",
    "workflow": "web_shop::DBWF_EXPIRE_ORDER"
   },
   {
@@ -2788,7 +2788,7 @@
     "stage": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_LIST_ORDERS#role",
+   "stops_at": "web_shop::DEGS_LIST_ORDERS#role",
    "workflow": "web_shop::DBWF_LIST_ORDERS"
   },
   {
@@ -2930,7 +2930,7 @@
     "stage": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_LIST_MY_ORDERS#account",
+   "stops_at": "web_shop::DEGS_LIST_MY_ORDERS#account",
    "workflow": "web_shop::DBWF_LIST_MY_ORDERS"
   },
   {
@@ -3045,7 +3045,7 @@
     "customer": "d4b81f37"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_FORGET_CUSTOMER#role",
+   "stops_at": "web_shop::DEGS_FORGET_CUSTOMER#role",
    "workflow": "web_shop::DBWF_FORGET_CUSTOMER"
   },
   {
@@ -3116,7 +3116,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DESB_PLACE_ORDER#account",
+   "stops_at": "web_shop::DEGS_PLACE_ORDER#account",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   }
  ],
