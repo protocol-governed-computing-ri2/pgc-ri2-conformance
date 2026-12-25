@@ -43,3 +43,5 @@
 | `case.only_operator` | – | web_contacts opens a wallet for its User_ID | `rule.permission` |
 | `case.unknown_kind` | – | The wallet operator opens a wallet of kind EUR for its User_ID | `rule.valid_kind` |
 | `case.unknown_user` | No users | The wallet operator opens a wallet of kind ETH for the User_ID `nobody`, which web_wallet never assigns | `end.user_unknown` |
+| `case.unheld` | Gomer Adams never held the role | Gomer Adams, acting as the wallet operator, opens another ETH wallet for its User_ID | Refused with “You do not hold the role wallet operator.” Nothing changes |
+| `case.revoked` | The owner assigned Gomer Adams the role, then revoked it | Gomer Adams, acting as the wallet operator, opens another ETH wallet for its User_ID | Refused with “You do not hold the role wallet operator.” Nothing changes |

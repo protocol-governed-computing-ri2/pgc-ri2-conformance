@@ -84,8 +84,9 @@ owner: the web_fun domain owner
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
 answers: `authority`, with its `basis` and optionally its `owner`, the principal who owns the domain, holds the role `domain owner` without a holding record and assigns every other role; or `concern`, with the authority it is a concern `of`
 ```yaml
-concern:
-  of: platform::PPAU_DOMAINS
+authority:
+  basis: web_fun keeps the Collatz runs its users ask for, so its owner decides every change to its rules.
+  owner: bachipeachy@gmail.com
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -100,7 +101,8 @@ fields: `domain`, `surface`
 fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: collatz user
-  identified_by: The person declares the name collatz user on the local web page. Take it on trust. Match exactly, including case and spaces.
+  kind: role
+  identified_by: the sign-in name of a person who holds the role collatz user, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
 ```
 
 ### B-5 · authorization · Which actors may call each operation, and when?
@@ -110,7 +112,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: compute sequence
   actors:
     - collatz user
-  when: actor.name == 'collatz user'
+  when: actor.role == 'collatz user'
   refuses_with: Not authorized.
   checked: before the entries
   keeps: nothing

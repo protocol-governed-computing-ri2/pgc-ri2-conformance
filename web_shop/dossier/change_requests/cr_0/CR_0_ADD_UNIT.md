@@ -26,7 +26,7 @@
 
 ### What happens after the checks pass
 
-1. `step.shelve` · The shop puts the unit on the shelf with no customer, and announces `event.unit_added`.
+1. `step.shelve` · The shop puts the unit on the shelf, and announces `event.unit_added`.
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |

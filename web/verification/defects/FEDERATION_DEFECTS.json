@@ -16,7 +16,7 @@
     {
      "do": "replace",
      "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
-     "old": "release: web_mail_client.2@local_unsigned.0",
+     "old": "release: web_mail_client.0@local_unsigned.0",
      "new": "release: web_mail_client.7@local_unsigned.0"
     }
    ],
@@ -30,7 +30,7 @@
      "do": "replace",
      "file": "registry/federation-policy/FEDERATION_MANIFEST/FPMF_WEB.yaml",
      "old": "    - domain: web_mail_client\n",
-     "new": "    - domain: web_contacts\n      release: web_contacts.5@local_unsigned.0\n      seal: fc6ab6368aa662681768fca7f74d4943e5dc8b45a26d53f27035f176e4991f03\n    - domain: web_mail_client\n"
+     "new": "    - domain: web_contacts\n      release: web_contacts.0@local_unsigned.0\n      seal: ${web_contacts.0@local_unsigned.0:binding}\n    - domain: web_mail_client\n"
     }
    ],
    "law": "F2",

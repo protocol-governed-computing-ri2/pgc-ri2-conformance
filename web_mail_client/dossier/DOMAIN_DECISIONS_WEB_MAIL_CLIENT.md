@@ -18,7 +18,7 @@ CR answers they trace to.
 - question: P-2
   cr: 0
   answer_digest: 2b1eafb07acdba3bd6fba0be2993b3783975e074e01b2e05d5dc1179e68d8f5a
-  designer_said: profile.problem: confirmed in the package, from the CR scope.later, purpose.summary, purpose.reach_mailbox, purpose.govern_every_request, purpose.same_as_before, send_notice/input.start, send_notice/reference, scope.open
+  designer_said: profile.problem: confirmed in the package, from the CR scope.later, purpose.summary, purpose.reach_mailbox, purpose.govern_every_request, purpose.same_as_before, send_notice/input.start, send_notice/reference, privacy.mail_door
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -26,7 +26,7 @@ CR answers they trace to.
 - question: P-3
   cr: 0
   answer_digest: 01ef66ba7036de889bde81b49f4c86f408062adc351ed38c07e20d260c97d654
-  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare
+  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -34,7 +34,7 @@ CR answers they trace to.
 - question: P-3
   cr: 0
   answer_digest: 94bc737b338c71f26552f229aa41074e4d9cb95710a1d439d4781a0c7e1c1ff1
-  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message
+  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -42,7 +42,7 @@ CR answers they trace to.
 - question: P-3
   cr: 0
   answer_digest: cb0c424efdb01b56b94868cafcb4e6ad44bdd7f2d210341160b01f755b3c76c6
-  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark
+  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -50,7 +50,7 @@ CR answers they trace to.
 - question: P-3
   cr: 0
   answer_digest: 95b08f15c61f9a9416ffaeee6a458527218575a49904723629bfb732116bdb03
-  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -58,7 +58,7 @@ CR answers they trace to.
 - question: P-3
   cr: 0
   answer_digest: bc2aa942d39fc1a9b31463c83875c671cda0b08528be9c8ec4f9d03d0861e4cb
-  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address, privacy.mail_door, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -66,7 +66,7 @@ CR answers they trace to.
 - question: P-3
   cr: 0
   answer_digest: 74ca8d4a6cd3ced5643b6ea9a0172cc1543c4721d3c0d4bcfc8af61b7940f29b
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark, policy.roles; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message, policy.roles; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare, policy.roles; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to, policy.roles; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address, privacy.mail_door, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -113,8 +113,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-2
   cr: 0
-  answer_digest: 557be5bb27f84d03ac910faf6577730d0410cc6c920023ff0698bbc1adc0d45f
-  designer_said: profile.authority: confirmed in the package, from the CR scope.authority
+  answer_digest: d34af7ce52b9dd642ca45b8086732674d8016f1881a19edcef8e14b3b6c24046
+  designer_said: profile.authority: confirmed in the package, from the CR scope.authority, scope.owner_principal
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -129,72 +129,72 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 797649cc2394c9b415dbe45a44acb968dd23ea626a76101ff631e7c217b508f9
-  designer_said: actor.mailbox_owner: confirmed in the package, from the CR actor.mailbox_owner, list_inbox/rule.permission
+  answer_digest: e1369df8375af8d308293fe7dcb699cf34e650bb51a31c0929ac382485c0ce68
+  designer_said: actor.mailbox_owner: confirmed in the package, from the CR actor.mailbox_owner, list_inbox/rule.permission, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: ad1272c258e9897a94ccb8b62de668f3c50a8c48547ef403ebdba15c1159c74a
-  designer_said: actor.web_contacts: confirmed in the package, from the CR actor.web_contacts, policy.notice_service, policy.asks_address
+  answer_digest: d14f13e5c0bd059adad4be8e9f9bb618526e4b0a11f8576ff664293d59548f96
+  designer_said: actor.web_contacts: confirmed in the package, from the CR actor.web_contacts, policy.notice_service, policy.asks_address, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 488ebd616e57d53cd6fdb5fd8cd33d156d86ceeb882a477802819d47788034e4
-  designer_said: actor.mailbox_owner (decision), actor.web_contacts (decision): confirmed in the package, from the CR actor.mailbox_owner, list_inbox/rule.permission; actor.web_contacts, policy.notice_service, policy.asks_address
+  answer_digest: 4573d3f511a9f7cfd0dd808fe1501201b35f01d443e8e3effef22b952ace2b6a
+  designer_said: actor.mailbox_owner (decision), actor.web_contacts (decision): confirmed in the package, from the CR actor.mailbox_owner, list_inbox/rule.permission, policy.roles; actor.web_contacts, policy.notice_service, policy.asks_address, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 63e479d2e52eb8cabbb724ceff43f0b8e5337543a5aa157b0eb6d9a6e9e3e8a4
-  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare
+  answer_digest: d2e1275e1de405c1aa58b7111a11191125812c3f1a0445fc981d648a33d16d77
+  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 97adbd79fca06f6f3c57909ba88a27956986d67645b81b7a08b081e110d31ec2
-  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message
+  answer_digest: a94dfb302efa3c573d766e2e2c9ef0a8814381c43faae07bb9036fff4b3fca4e
+  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 00e48b23b910cbe5c58952de7beb43082905bfefb2ab964650a199f55bf2fa3a
-  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark
+  answer_digest: d4b5960a89059829bed04793f0e2fe19a7031b0ce3562f05250afaf05a81b460
+  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 0a4bbc94511cdba9e7b978b9691c4eb15eb50bbfea520e5edb66b3a5279630ec
-  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  answer_digest: a0c0117919e869ee2690121a2f0d66009f1d1cb80c474f1f872f08885fa6d0d3
+  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 05407d36e5b72ad8d35392135aff4cf0a29f8296e3328c25d51874bcbd6c12cd
-  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  answer_digest: e0181333e4b646e7cb373bd4792a889c84b8969eda9cf43f7a2edd29c8c897c5
+  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address, privacy.mail_door, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 9d80d937a2d0f02d3ccea6f4fd2e756e03a8038e86fcbf7ad284631dd0337dda
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  answer_digest: c82a2bdc64be20894e6eb260582ee119c0106d7637e3dd26952e3ff5254f3f72
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark, policy.roles; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message, policy.roles; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare, policy.roles; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to, policy.roles; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address, privacy.mail_door, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -202,7 +202,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: f2db2110c57724e84f2090c84e184e6a39858b22eaecbee32e9348e1907a9f72
-  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare
+  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -210,7 +210,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 836a64c01d74460d09ebb2f4a91c5d6f44d7b66c2390aba9ccce91c229efebd1
-  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message
+  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -218,7 +218,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 3518b1593461b62f4321c70975945582ce85ba3591bffc28cbbb78552c85dcf7
-  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark
+  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -226,7 +226,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 84282cb8e54f9540ca2cea9ab726e733502ccad7af30eda5700094414f595b9c
-  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -234,7 +234,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 517d75c9ed1c05fef0dfe1f3a9f76897ab4ff5d4dee490500d28e1fbe97ef54a
-  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address, privacy.mail_door, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -242,7 +242,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 967a81cc75ccc68b51fa1dc40f452cc677de06ee34b94d636a9ae7ffbf30501f
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark, policy.roles; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message, policy.roles; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare, policy.roles; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to, policy.roles; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address, privacy.mail_door, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -274,7 +274,7 @@ CR answers they trace to.
 - question: O-1
   cr: 0
   answer_digest: 1b82dd5f0f38ab3fa98df372a113a037b12a94e55f917ab3e175c59f8247c7da
-  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare
+  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -282,7 +282,7 @@ CR answers they trace to.
 - question: O-1
   cr: 0
   answer_digest: acbd038d7ed8e8942c018fa8d3ab49ebc052cfcefd677129d7a049bf59b34e3f
-  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message
+  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -290,7 +290,7 @@ CR answers they trace to.
 - question: O-1
   cr: 0
   answer_digest: 82698e9fab0b4c5c8be975748b957aba2e2039ad814da4fcfbaa78e09dda5c2c
-  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark
+  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -298,23 +298,23 @@ CR answers they trace to.
 - question: O-1
   cr: 0
   answer_digest: d98773e5cfd3ec81f3a1074066ca3bf71e73c1f34087f838473ad1dd95ede9c0
-  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
+  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: b7b31c82f66cf3aad2856daa0f75910ebb9cb5bbea3de8bfef17e14fd3f6e7d6
-  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  answer_digest: 56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487
+  designer_said: workflow.send_notice: confirmed in the package, from the CR send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address, privacy.mail_door, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 27752abec476329705e6d01e3c395fdda14957e7f71f84a90add4f6aef1e69e2
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address
+  answer_digest: 69e4b9304f8f4d411cca993fe3b55fedfdfc0f6239f12b11a86c38267c84e3a8
+  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark, policy.roles; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message, policy.roles; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare, policy.roles; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to, policy.roles; send_notice/input.start, send_notice/reference, send_notice/step.ask_address, send_notice/step.send, send_notice/end.no_address, send_notice/end.notice_sent, send_notice/end.not_sent, send_notice/end.uncertain, send_notice/step.reply, send_notice/rule.permission, setting.notice_subject, send_notice/subject, setting.notice_text, send_notice/text, workflow.send_notice, event.notice_sent, scope.address_service, purpose.summary, policy.check_order, policy.keeps_no_notice, privacy.address, privacy.mail_door, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -1094,133 +1094,5 @@ CR answers they trace to.
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
-  worker: change_request/package_to_ledger.py
-- question: O-1
-  cr: 1
-  answer_digest: 1b82dd5f0f38ab3fa98df372a113a037b12a94e55f917ab3e175c59f8247c7da
-  designer_said: workflow.list_inbox: confirmed in the package, from the CR policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: O-1
-  cr: 1
-  answer_digest: acbd038d7ed8e8942c018fa8d3ab49ebc052cfcefd677129d7a049bf59b34e3f
-  designer_said: workflow.open_message: confirmed in the package, from the CR open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: O-1
-  cr: 1
-  answer_digest: 82698e9fab0b4c5c8be975748b957aba2e2039ad814da4fcfbaa78e09dda5c2c
-  designer_said: workflow.mark_message: confirmed in the package, from the CR mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: O-1
-  cr: 1
-  answer_digest: d98773e5cfd3ec81f3a1074066ca3bf71e73c1f34087f838473ad1dd95ede9c0
-  designer_said: workflow.send_message: confirmed in the package, from the CR send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: O-1
-  cr: 1
-  answer_digest: 56429c7bcd17401225f7f70604e00f7ef075b48cab489e9c6f3d83a54e0f1487
-  designer_said: workflow.send_notice: confirmed in the package, from the CR CR_1:scope.change, CR_1:scope.settled, CR_1:setting.notice_subject, CR_1:setting.notice_text
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: O-1
-  cr: 1
-  answer_digest: 69e4b9304f8f4d411cca993fe3b55fedfdfc0f6239f12b11a86c38267c84e3a8
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR CR_1:scope.change, CR_1:scope.settled, CR_1:setting.notice_subject, CR_1:setting.notice_text; mark_message/input.start, mark_message/step.ask, policy.check_order, mark_message/rule.permission, mark_message/rule.valid_message_id, mark_message/rule.valid_mark, mark_message/end.marked, mark_message/end.no_change, mark_message/end.not_marked, mark_message/end.outcome_unknown, event.message_marked, workflow.mark_message, mark_message/message, mark_message/mark; open_message/input.start, policy.check_order, open_message/step.ask, open_message/rule.permission, open_message/rule.valid_message_id, open_message/end.no_such_message, open_message/end.opened, open_message/end.password_refused, open_message/end.no_answer, event.message_opened, workflow.open_message, open_message/message; policy.secrets_file, list_inbox/input.start, policy.check_order, list_inbox/page, list_inbox/step.ask, list_inbox/rule.permission, list_inbox/rule.valid_page, list_inbox/end.no_such_page, list_inbox/end.listed, list_inbox/end.password_refused, list_inbox/end.no_answer, event.inbox_listed, workflow.list_inbox, list_inbox/input.prepare; send_message/input.start, send_message/subject, send_message/text, send_message/step.send, policy.check_order, send_message/rule.permission, send_message/rule.has_address, send_message/end.sent, send_message/end.not_sent, send_message/end.outcome_unknown, event.message_sent, workflow.send_message, send_message/to
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-2
-  cr: 2
-  answer_digest: d34af7ce52b9dd642ca45b8086732674d8016f1881a19edcef8e14b3b6c24046
-  designer_said: profile.authority: confirmed in the package, from the CR CR_2:scope.owner_principal
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-4
-  cr: 2
-  answer_digest: e1369df8375af8d308293fe7dcb699cf34e650bb51a31c0929ac382485c0ce68
-  designer_said: actor.mailbox_owner: confirmed in the package, from the CR CR_2:actor.mailbox_owner, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-4
-  cr: 2
-  answer_digest: d14f13e5c0bd059adad4be8e9f9bb618526e4b0a11f8576ff664293d59548f96
-  designer_said: actor.web_contacts: confirmed in the package, from the CR CR_2:actor.web_contacts, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-4
-  cr: 2
-  answer_digest: 4573d3f511a9f7cfd0dd808fe1501201b35f01d443e8e3effef22b952ace2b6a
-  designer_said: actor.mailbox_owner (decision), actor.web_contacts (decision): confirmed in the package, from the CR CR_2:actor.mailbox_owner, CR_2:scope.change; CR_2:actor.web_contacts, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-5
-  cr: 2
-  answer_digest: d2e1275e1de405c1aa58b7111a11191125812c3f1a0445fc981d648a33d16d77
-  designer_said: workflow.list_inbox: confirmed in the package, from the CR CR_2:workflow.list_inbox, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-5
-  cr: 2
-  answer_digest: a94dfb302efa3c573d766e2e2c9ef0a8814381c43faae07bb9036fff4b3fca4e
-  designer_said: workflow.open_message: confirmed in the package, from the CR CR_2:workflow.open_message, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-5
-  cr: 2
-  answer_digest: d4b5960a89059829bed04793f0e2fe19a7031b0ce3562f05250afaf05a81b460
-  designer_said: workflow.mark_message: confirmed in the package, from the CR CR_2:workflow.mark_message, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-5
-  cr: 2
-  answer_digest: a0c0117919e869ee2690121a2f0d66009f1d1cb80c474f1f872f08885fa6d0d3
-  designer_said: workflow.send_message: confirmed in the package, from the CR CR_2:workflow.send_message, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-5
-  cr: 2
-  answer_digest: e0181333e4b646e7cb373bd4792a889c84b8969eda9cf43f7a2edd29c8c897c5
-  designer_said: workflow.send_notice: confirmed in the package, from the CR CR_2:workflow.send_notice, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
-  worker: change_request/package_to_ledger.py
-- question: B-5
-  cr: 2
-  answer_digest: c82a2bdc64be20894e6eb260582ee119c0106d7637e3dd26952e3ff5254f3f72
-  designer_said: workflow.list_inbox (decision), workflow.open_message (decision), workflow.mark_message (decision), workflow.send_message (decision), workflow.send_notice (decision): confirmed in the package, from the CR CR_2:workflow.list_inbox, CR_2:scope.change; CR_2:workflow.mark_message, CR_2:scope.change; CR_2:workflow.open_message, CR_2:scope.change; CR_2:workflow.send_message, CR_2:scope.change; CR_2:workflow.send_notice, CR_2:scope.change
-  origin: designer_supplied
-  confirmed_by: the owner
-  confirmation: carried
   worker: change_request/package_to_ledger.py
 ```

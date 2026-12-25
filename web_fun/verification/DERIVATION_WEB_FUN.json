@@ -27,8 +27,8 @@
     }
    ],
    "module": "6933b76d4f278ec4b15a34ca07b071d94a581d5c1b0880545652d0d6fbd813fd",
-   "record": "188b68e2c91519ebf037c1efef8218a6192edd15a975f828f05ca414054883af",
-   "snapshot": "545fa6ff8b98c063a14504207d5492dd8fe10ed54e0545c1bfb879a9f6a88d19",
+   "record": "d0cf8b1f2cf58e4b430b1e34cc13432eadc05e808e85b709c423e7c9bef90e83",
+   "snapshot": "dbf28e74e165fa49e4704df11ee3a5d4ddb410b99736d81e02381f176fe9a5b0",
    "why": ""
   },
   {
@@ -56,14 +56,14 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "89803af7bb38323535b7a00d60afddd32391b3bc77664a8b356ab62868d2000a",
-   "snapshot": "545fa6ff8b98c063a14504207d5492dd8fe10ed54e0545c1bfb879a9f6a88d19",
+   "record": "7ba6e58d7a0875ade1fe7c53ab5004a0f9561a1a6079789a2f4431846175a4de",
+   "snapshot": "dbf28e74e165fa49e4704df11ee3a5d4ddb410b99736d81e02381f176fe9a5b0",
    "why": ""
   }
  ],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_FUN.md",
-  "sha256": "e782533263200e0def38dc3d7f2fdfeb0160a40b2f687f1e07009cb002ba4bee"
+  "sha256": "28b1291b9e371bc5ff4451c60beba0b23bc6fe6f85b29c5e5121721a2c63d900"
  },
  "domain": "web_fun",
  "elements": [
@@ -270,7 +270,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "c483100181ad3d8d8baf7b38344371c98423613c06405ff0553d8a3aaba5ac05"
+   "sha256": "80e352086a8dbfecece55a3e10df95bed178db8d1d66add77c3bcc678403921f"
   },
   {
    "answers": [
@@ -285,7 +285,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_execution_runtime_binding",
-   "sha256": "0522f587609190de2027abb3e8c708700c9854dc4e33b7909be6b6ed6df2be55"
+   "sha256": "f2d5da750e29510afce7bfdab326c4cd502fc220eb78ec94fd3620ddfee2c8c1"
   },
   {
    "answers": [
@@ -543,9 +543,9 @@
   }
  ],
  "ledger": {
-  "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_FUN.md",
+  "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_FUN.md",
   "identity": "web_fun::DOMAIN_LEDGER_WEB_FUN",
-  "sha256": "0aeaa8e3bf953628c3b99b5f5de594c40da7a2f18d4f3f330105163165e9810c"
+  "sha256": "93278c74d93197fea04175452fe2cf293faf773e64c3270d5e9e655570b84ec9"
  },
  "measures": {
   "declaration": {
@@ -576,8 +576,8 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "dde9e6a40e537829633cee48c4d7f4cd142f64dfcc0ab0c303d4e67be19b566c",
-   "snapshot": "b0460a8bd677e0d8b02d90a908cb774d6642049e9199daf80de25748b1c9cd61",
+   "record": "0814e0f0b3c4b39da6280d94f01c795dc2e59c87f44267573413312ac68c882d",
+   "snapshot": "81562d5e71f8da70529540378c2243a108075b5a490aca5adc32f4effd3a0613",
    "why": ""
   }
  ],

@@ -192,7 +192,7 @@ workflow.add_note:
     authorization:
       actors:
         - contacts administrator
-      when: actor.name == 'contacts administrator'
+      when: actor.role == 'contacts administrator'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything

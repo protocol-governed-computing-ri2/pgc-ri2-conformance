@@ -11,11 +11,11 @@ in a final stage: RI-2 never removes it.
 stateDiagram-v2
     direction LR
     state "active" as active
-    state "deleted" as deleted
+    state "forgotten" as forgotten
     [*] --> active : enroll user
-    active --> deleted : forget user
+    active --> forgotten : forget user
     classDef final font-weight:bold,stroke-width:3px
-    class deleted final
+    class forgotten final
 ```
 
 ## wallet
@@ -24,10 +24,12 @@ stateDiagram-v2
 stateDiagram-v2
     direction LR
     state "open" as open
+    state "closed" as closed
     [*] --> open : open wallet
     [*] --> open : open eth wallet
     [*] --> open : open btc wallet
     [*] --> open : open usd wallet
+    open --> closed : close wallets
     classDef final font-weight:bold,stroke-width:3px
-    class open final
+    class closed final
 ```

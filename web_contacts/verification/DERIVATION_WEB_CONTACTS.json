@@ -5,12 +5,12 @@
   "against_a_planted_defect": 0,
   "file": "RUN_CASES_WEB_CONTACTS.json",
   "run_cases": 85,
-  "sha256": "a0b63673613e24e15f79d95636d84f6142d0f755ce218354085942405c706f51"
+  "sha256": "091e83c97642ec762bd9bff1c63eb3a1096c249db0c031101d006b35f9678999"
  },
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_CONTACTS.md",
-  "sha256": "d916441c48b3f75608bfae1df91271ad5e0d1d472b0fb239ba37513c5fc03299"
+  "sha256": "358e571f1abbd92de35f3f1dcffed4cf6ca8b86833626a6d0014548ba9f3fdcc"
  },
  "domain": "web_contacts",
  "elements": [
@@ -2734,9 +2734,9 @@
   }
  ],
  "ledger": {
-  "file": "CR_6_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
+  "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "63b61c17eae7aeb1851ffeea79ac4f82311b852de7125cd0e270999d83fae90c"
+  "sha256": "df8b2f89a3ca00d4c0554c6ba3b61a7e381beb8e85c6815b856c7879b3d5aded"
  },
  "measures": {
   "declaration": {
@@ -2767,8 +2767,8 @@
   {
    "cases_held": 85,
    "counts": true,
-   "record": "375c888b2530c0d7f94a4ede82372b1ad1338ba9a63410c515aadfed4f1c0abc",
-   "snapshot": "1b2678c1f7c62534cb3b808dd41caa87e9828bc949795d245ebd378661b56b58",
+   "record": "e778de908e2bbb11ac00b8cc1560e126f22cb228261105c963af751287900d5a",
+   "snapshot": "65f160e71a940ebc78fab9c9c1f700abf7684a3e44d0c6b8b705e66dca395792",
    "why": ""
   }
  ],

@@ -5,12 +5,12 @@
   "against_a_planted_defect": 0,
   "file": "RUN_CASES_WEB_WALLET.json",
   "run_cases": 34,
-  "sha256": "1e40bab2d16bd435dd380cd8138a02a4102aeb712a409c6366bd3e9cf88e2d0a"
+  "sha256": "e88e86fe0fbdc3422d58fb98eb933c6db46fb2c44ef532a27b9c127dba0193e3"
  },
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_WALLET.md",
-  "sha256": "e4f239ec2cd596b05f7c68e5ce9816db61eecac530459808142daca88ddc34be"
+  "sha256": "ad53587b5a994b712ccf9c95be5cb8421111ab331493c92cebd42888d58c1ebf"
  },
  "domain": "web_wallet",
  "elements": [
@@ -1333,9 +1333,9 @@
   }
  ],
  "ledger": {
-  "file": "CR_2_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
+  "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
   "identity": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
-  "sha256": "de7388d50b6d22fbe61eca00abb84daa93795eca18ed4ad5b6291905dac66365"
+  "sha256": "9bae85f0a108279750b6372979c1431f44d8b512c301c604f403d39cf287dd6e"
  },
  "measures": {
   "declaration": {
@@ -1366,8 +1366,8 @@
   {
    "cases_held": 34,
    "counts": true,
-   "record": "72b86eb5b3e5ebfd2037016d55e6e46f212ab9eaa25ee1295633594c8fa5d45f",
-   "snapshot": "e01ee0e4e8960bd0c61e798bc3fee7730f54d15c499a70b78c25141509b643d0",
+   "record": "ec8b39f397607e39005194b7f190a1e11f89aa7eec0ec0de071541a303ce1a72",
+   "snapshot": "53efa360f3fdc859ab7f951584cc062b63f8aac7388c662775f81a281aca154e",
    "why": ""
   }
  ],

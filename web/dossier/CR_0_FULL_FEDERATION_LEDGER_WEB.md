@@ -18,7 +18,7 @@ platform: platform::PPNP_LOCAL_UNSIGNED
 `many` · seeds `FPMF` · traces design 2a §7.1
 fields: `domain`; `release`, the release name, as `<domain>.<m>@<platform>.<n>`. The machine looks up the identity of its executable seal in the store: its binding, or its behavior when the release binds no component
 ```yaml
-- {domain: web_contacts, release: web_contacts.1@local_unsigned.0}
+- {domain: web_contacts, release: web_contacts.0@local_unsigned.0}
 - {domain: web_mail_client, release: web_mail_client.0@local_unsigned.0}
 ```
 

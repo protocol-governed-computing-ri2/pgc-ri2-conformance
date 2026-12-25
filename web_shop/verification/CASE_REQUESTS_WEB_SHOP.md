@@ -241,34 +241,29 @@ empty store. The requests under `given` are the requests of the cases the run ca
   changes:
     - {type: order, change: created, record: {stage: ordered}}
 - case: 28
-  cr: 1
   caller: "d4b81f37"
   given: []
   request: {}
   changes:
     - {type: customer, change: created, record: {stage: joined}}
 - case: 29
-  cr: 1
   caller: "d4b81f37"
   given:
     - {caller: "d4b81f37", operation: join shop, inputs: {}}
   request: {}
   changes: []
 - case: 30
-  cr: 1
   caller: ""
   given: []
   request: {}
   changes: []
 - case: 31
-  cr: 1
   caller: "isha.adams@omnibachi.org"
   acting_as: "shopkeeper"
   given: []
   request: {}
   changes: []
 - case: 32
-  cr: 1
   caller: "d4b81f37"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -276,14 +271,12 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {unit: "@add_unit_case_on_shelf"}
   changes: []
 - case: 33
-  cr: 1
   caller: "7a90c2ee"
   given: []
   request: {}
   changes:
     - {type: customer, change: created, record: {stage: joined}}
 - case: 34
-  cr: 1
   caller: "7a90c2ee"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -294,7 +287,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {order: "@place_order_case_orders"}
   changes: []
 - case: 35
-  cr: 1
   caller: "7a90c2ee"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -305,7 +297,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {order: "@place_order_case_orders"}
   changes: []
 - case: 36
-  cr: 1
   caller: "7a90c2ee"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -315,7 +306,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {order: "@place_order_case_orders"}
   changes: []
 - case: 37
-  cr: 1
   caller: "7a90c2ee"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -325,7 +315,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {order: "@place_order_case_orders"}
   changes: []
 - case: 38
-  cr: 1
   caller: "isha.adams@omnibachi.org"
   acting_as: "shopkeeper"
   given:
@@ -337,7 +326,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   changes:
     - {type: order, change: updated, record: {stage: cancelled}}
 - case: 39
-  cr: 1
   caller: "d4b81f37"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -347,7 +335,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {order: "@place_order_case_orders"}
   changes: []
 - case: 40
-  cr: 1
   caller: "liam.adams@omnibachi.org"
   acting_as: "warehouse"
   given:
@@ -359,7 +346,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {stage: "paid"}
   changes: []
 - case: 41
-  cr: 1
   caller: "d4b81f37"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -369,7 +355,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {stage: ""}
   changes: []
 - case: 42
-  cr: 1
   caller: "d4b81f37"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -379,7 +364,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {stage: ""}
   changes: []
 - case: 43
-  cr: 1
   caller: "7a90c2ee"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}
@@ -389,7 +373,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {stage: ""}
   changes: []
 - case: 44
-  cr: 3
   caller: "web_contacts"
   given:
     - {caller: "d4b81f37", operation: join shop, inputs: {}}
@@ -397,13 +380,11 @@ empty store. The requests under `given` are the requests of the cases the run ca
   changes:
     - {type: customer, change: updated, record: {stage: forgotten}}
 - case: 45
-  cr: 3
   caller: "web_contacts"
   given: []
   request: {customer: "7a90c2ee"}
   changes: []
 - case: 46
-  cr: 3
   caller: "isha.adams@omnibachi.org"
   acting_as: "shopkeeper"
   given:
@@ -411,7 +392,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {customer: "d4b81f37"}
   changes: []
 - case: 47
-  cr: 3
   caller: "d4b81f37"
   given:
     - {caller: "isha.adams@omnibachi.org", acting_as: "shopkeeper", operation: add item, inputs: {title: "Teapot", price: "2400"}, as: add_item_case_lists}

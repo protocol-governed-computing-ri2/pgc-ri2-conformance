@@ -3,12 +3,14 @@ actor.person:
   title: A person
   from:
     - actor.person
+    - policy.roles
   feeds:
     - B-4
   label: decision
   since: CR_0
   value:
     actor: person
+    kind: person
     sample_name: fakepeachy@gmail.com
     identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
 actor.contacts_administrator:
@@ -16,27 +18,64 @@ actor.contacts_administrator:
   title: The contacts administrator
   from:
     - actor.contacts_administrator
+    - policy.roles
+    - policy.found_by_email
   feeds:
     - B-4
   label: decision
   since: CR_0
   value:
     actor: contacts administrator
-    sample_name: contacts administrator
-    identified_by: the name contacts administrator, which the service takes on trust. The service reads that authorization and never grants it.
+    kind: role
+    sample_name: bachipeachy@gmail.com
+    identified_by: the email address of a person who holds the role contacts administrator, which the domain owner assigns and revokes. The person proves the address by opening the sign-in link the platform mails to it.
 actor.member_domain:
   kind: actor
   title: Another member domain
   from:
     - actor.member_domain
+    - policy.roles
   feeds:
     - B-4
   label: decision
   since: CR_0
   value:
     actor: member domain
+    kind: member
     sample_name: member domain
     identified_by: the name member domain, which the platform gives a call from another member of the federation, such as web_fun. Slice 2's federation names its members.
+actor.web_mail_client:
+  kind: actor
+  title: web_mail_client, the mail service
+  from:
+    - actor.web_mail_client
+    - privacy.other_members
+    - policy.roles
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: web_mail_client
+    kind: member
+    sample_name: web_mail_client
+    identified_by: the name web_mail_client, which the platform gives a reply or a request it relays from that member. The service reads that name and never grants it.
+deadline.notice:
+  kind: deadline
+  title: A notice that waits too long fails
+  from:
+    - fail_notice/input.start
+    - setting.notice_deadline
+  feeds:
+    - O-7
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    record: contact
+    state: awaiting notice
+    after: 900
+    reason: a person should not wait without end for their registration to complete
 profile.domain:
   kind: domain
   title: What is the domain, and is it new?
@@ -63,111 +102,23 @@ profile.problem:
     - purpose.single_source
     - purpose.cast
     - scope.later
+    - policy.asks_notice
+    - scope.first_response
+    - policy.upkeep_from_registered
   feeds:
     - P-2
   label: decision
   since: CR_0
   value:
-    statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database, and sends a link to log in. A new person who wants no wallet needs no identity check (KYC): the service saves them, and web_mail sends “Thank you for registering.” A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not in it.
+    statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
     leaves_out:
-      - Sending the thank-you, which slice 2's web_mail does.
-      - KYC review, which slice 2 adds.
-      - Login and its link, which slice 2 adds.
-      - Opening a wallet, which slice 2's web_wallet does.
-      - The other members' check of each caller, which slice 2 adds to each member.
+      - KYC review, which CR_1 adds.
+      - Login and its link, which a later slice adds.
+      - Opening a wallet, which web_wallet does after KYC.
+      - The other members' check of each caller, which each member adds.
+      - A forget request to another member, which CR_1 adds with web_wallet's enrollment.
+      - A person's view of their own contact, which comes with login.
       - Real sign-in security.
-    clarified:
-      - asked: May the worker add a one-paragraph summary of the requirements?
-        answered_in:
-          - purpose.summary
-      - asked: What may a person do, and never do? Who else takes part?
-        answered_in:
-          - actor.person
-          - actor.contacts_administrator
-          - actor.member_domain
-      - asked: How does the service know who asks?
-        answered_in:
-          - actor.person
-      - asked: Do web_mail or the KYC reviewer call web_contacts?
-        answered_in:
-          - scope.later
-      - asked: Which fields does registration take, and when is each valid? What may a name hold?
-        answered_in:
-          - register_contact/input.start
-          - register_contact/first_name
-          - register_contact/middle_name
-          - register_contact/last_name
-          - register_contact/current_email
-          - register_contact/web_wallet
-          - register_contact/input.prepare
-          - policy.email_prepared
-      - asked: Which statuses can registration end in, and which comes first?
-        answered_in:
-          - policy.check_order
-          - register_contact/rule.permission
-          - register_contact/rule.required_entries
-          - register_contact/rule.valid_names
-          - register_contact/rule.valid_email
-          - register_contact/rule.already_registered
-          - register_contact/end.registered
-          - register_contact/end.registered_with_wallet
-      - asked: A refusal announces no event. How does a duplicate get its login link?
-        answered_in:
-          - register_contact/rule.already_registered
-      - asked: Which upkeep operations exist, and may any other field change?
-        answered_in:
-          - policy.upkeep_refusal
-          - view_contact/step.show
-          - list_contacts/step.list
-          - change_contact_email/step.replace
-          - forget_contact/step.delete
-          - policy.no_other_change
-      - asked: How does another member check that a caller is registered, and what does it learn?
-        answered_in:
-          - verify_person/step.answer
-      - asked: When are two registrations the same person, and what of the same request twice or after forgetting?
-        answered_in:
-          - policy.email_taken
-          - policy.email_key
-          - policy.forget_frees
-          - policy.email_as_written
-          - policy.retries
-      - asked: Which fields does the contact hold, now and for every later slice?
-        answered_in:
-          - policy.one_record
-          - record.contact.contact_id
-          - record.contact.first_name
-          - record.contact.middle_name
-          - record.contact.last_name
-          - record.contact.current_email
-          - record.contact.registration_email
-          - record.contact.web_wallet
-          - record.contact.stage
-          - record.contact.kyc_grounds
-          - record.contact.wallet_address
-      - asked: Where do people inspect the contacts database, and is it the store?
-        answered_in:
-          - privacy.contacts_file
-      - asked: How does web_wallet know a person without knowing who they are?
-        answered_in:
-          - record.contact.wallet_address
-          - privacy.no_personal_details
-      - asked: What stays private, and what does the activity trail hold?
-        answered_in:
-          - privacy.no_personal_details
-          - privacy.activity_trail
-          - policy.forget_frees
-      - asked: Which events does the domain announce, and who picks them up?
-        answered_in:
-          - scope.later
-          - scope.thank_you_notice
-          - scope.kyc_review
-          - scope.login
-          - scope.open_wallet
-          - scope.verify_callers
-      - asked: Which cast do the examples use, and how does an example show a mistake?
-        answered_in:
-          - testing.cast
 profile.owner:
   kind: owner
   title: Who decides this domain?
@@ -184,13 +135,15 @@ profile.authority:
   title: Is the domain an authority, or a concern of one?
   from:
     - scope.authority
+    - scope.owner_principal
   feeds:
     - B-2
   label: decision
   since: CR_0
   value:
-    concern:
-      of: platform::PPAU_DOMAINS
+    authority:
+      basis: web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
+      owner: bachipeachy@gmail.com
 profile.depends_on:
   kind: depends_on
   title: Which other domains does it read?
@@ -206,11 +159,14 @@ profile.federations:
   title: Which federations may compose the domain?
   from:
     - scope.authority
+    - scope.federation
   feeds:
     - B-8
   label: decision
   since: CR_0
-  value: []
+  value:
+    - federation: web
+      reason: The web federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
 profile.privacy:
   kind: privacy
   title: Which details are personal, and where must they never appear?
@@ -277,7 +233,7 @@ profile.workflows:
   title: Which workflows does the business intend?
   from:
     - scope.later
-    - scope.thank_you_notice
+    - policy.asks_notice
     - scope.kyc_review
     - scope.login
     - scope.open_wallet
@@ -294,16 +250,43 @@ profile.workflows:
         - change contact email
         - forget contact
         - verify person
-      plan: this change
-    - change: slice 2
+      plan: the contacts database
+    - change: CR_0
       workflow:
-        - thank the person
-        - KYC review
-        - record the KYC decision
+        - complete registration
+        - fail notice
+        - mark notice uncertain
+        - retry notice
+        - confirm non-delivery
+        - give address
+      plan: registration waits for its notice
+    - change: CR_1
+      workflow:
+        - accept KYC
+        - reject KYC
+        - request wallet notice
+        - complete wallet notice
+        - give pseudonym
+      plan: KYC, the wallet enrollment, the wallet notice and a person's own wallets
+    - change: CR_1
+      workflow:
+        - vouch for shopper
+      plan: web_shop serves only a wallet holder
+    - change: CR_1
+      workflow:
+        - forget contact
+        - ask web_wallet to forget
+        - ask web_shop to forget
+        - settle forget request
+        - mark forget request overdue
+        - list forget requests
+      plan: every member that keeps a record about a person forgets them, and a missing answer shows
+    - change: later
+      workflow:
         - log in
-        - open a wallet
-        - verify every caller
-      plan: the conformance federation
+        - show my contact
+        - retry wallet notice
+      plan: login, a person's own view, and a wallet notice sent again
 event.contact_registered:
   kind: event
   title: A contact registered
@@ -395,14 +378,122 @@ event.person_verified:
     event: person verified
     carries: []
     heard_by: []
+event.registration_completed:
+  kind: event
+  title: A registration completed
+  from:
+    - event.registration_completed
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: complete registration
+    event: registration completed
+    meaning: A person's notice reached them, and they are registered.
+    carries:
+      - contact
+    fields:
+      contact:
+        - web wallet
+    heard_by: []
+event.notice_failed:
+  kind: event
+  title: A notice failed
+  from:
+    - event.notice_failed
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    event: notice failed
+    meaning: A person's notice did not go out, or no reply came in time.
+    carries:
+      - contact
+    heard_by: []
+event.notice_uncertain:
+  kind: event
+  title: A notice is uncertain
+  from:
+    - event.notice_uncertain
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: mark notice uncertain
+    event: notice uncertain
+    meaning: The mail server's answer about a person's notice was lost.
+    carries:
+      - contact
+    heard_by: []
+event.notice_retried:
+  kind: event
+  title: A notice was retried
+  from:
+    - event.notice_retried
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: retry notice
+    event: notice retried
+    meaning: The administrator asked for a failed notice again.
+    carries:
+      - contact
+    heard_by: []
+event.non_delivery_confirmed:
+  kind: event
+  title: Non-delivery was confirmed
+  from:
+    - event.non_delivery_confirmed
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: confirm non-delivery
+    event: non-delivery confirmed
+    meaning: The administrator confirmed that an uncertain notice never arrived.
+    carries:
+      - contact
+    heard_by: []
+event.address_given:
+  kind: event
+  title: An address was given
+  from:
+    - event.address_given
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: give address
+    event: address given
+    meaning: web_contacts gave web_mail_client an address for a pending notice, and kept no copy.
+    carries: []
+    heard_by: []
 lifecycle.contact:
   kind: lifecycle
   title: The contact's stages
   from:
     - record.contact.stage
-    - transition.forget
-    - transition.register
+    - transition.forget_any
+    - transition.await_notice
     - transition.change_email
+    - policy.notice_stages
+    - policy.upkeep_from_registered
+    - workflow.change_contact_email
+    - workflow.verify_person
+    - verify_person/step.registered_only
+    - transition.complete
+    - transition.fail
+    - transition.uncertain
+    - transition.retry
+    - transition.confirm
   feeds:
     - C-1
   label: decision
@@ -411,21 +502,175 @@ lifecycle.contact:
     state: contact
     lifecycle:
       states:
+        - awaiting notice
         - registered
+        - notice failed
+        - notice uncertain
         - deleted
       initial:
-        - registered
+        - awaiting notice
       final:
         - deleted
       transitions:
-        - to: registered
+        - to: awaiting notice
           by: register contact
+        - from: awaiting notice
+          to: registered
+          by: complete registration
+        - from: awaiting notice
+          to: notice failed
+          by: fail notice
+        - from: awaiting notice
+          to: notice uncertain
+          by: mark notice uncertain
+        - from: notice failed
+          to: awaiting notice
+          by: retry notice
+        - from: notice uncertain
+          to: notice failed
+          by: confirm non-delivery
         - from: registered
           to: registered
           by: change contact email
         - from: registered
           to: deleted
           by: forget contact
+        - from: awaiting notice
+          to: deleted
+          by: forget contact
+        - from: notice failed
+          to: deleted
+          by: forget contact
+        - from: notice uncertain
+          to: deleted
+          by: forget contact
+listener.address:
+  kind: listener
+  title: web_mail_client asks for the address
+  from:
+    - workflow.give_address
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: give address
+    request: address
+    from: web_mail_client
+    inputs:
+      - input: contact
+        field: reference
+    reason: web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds
+listener.notice_sent:
+  kind: listener
+  title: A sent notice completes the registration
+  from:
+    - workflow.complete_registration
+    - policy.settles_once
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: complete registration
+    reply: notice
+    from: web_mail_client
+    outcome: notice sent
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+    reason: a person is registered once the notice reaches them
+listener.notice_not_sent:
+  kind: listener
+  title: A notice not sent fails
+  from:
+    - workflow.fail_notice
+    - policy.settles_once
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    reply: notice
+    from: web_mail_client
+    outcome: notice not sent
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+    reason: the mail server refused the notice, so the administrator may retry it
+listener.no_address:
+  kind: listener
+  title: A notice with no address fails
+  from:
+    - workflow.fail_notice
+    - policy.settles_once
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    reply: notice
+    from: web_mail_client
+    outcome: no address
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+    reason: web_mail_client sent nothing, so the administrator may retry it
+listener.notice_refused:
+  kind: listener
+  title: A refused notice fails
+  from:
+    - workflow.fail_notice
+    - policy.settles_once
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    reply: notice
+    from: web_mail_client
+    outcome: refused
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+    reason: web_mail_client refused the request, so nothing was sent
+listener.notice_uncertain:
+  kind: listener
+  title: A notice whose answer was lost is uncertain
+  from:
+    - workflow.mark_notice_uncertain
+    - policy.settles_once
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: mark notice uncertain
+    reply: notice
+    from: web_mail_client
+    outcome: notice uncertain
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+    reason: the person may have the email, so nobody sends it again on their own
 record.contact:
   kind: record
   title: The contact
@@ -739,6 +984,7 @@ view_contact/case.own_contact:
     - testing.cast
     - view_contact/testing.defaults
     - view_contact/testing.notation
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -750,7 +996,7 @@ view_contact/case.own_contact:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      contact: @register_contact/case.wants_wallet
+      contact: fakepeachy@gmail.com
     then: contact viewed
     keeps: a trail entry
     because: the contact's current email is the caller's
@@ -762,6 +1008,7 @@ view_contact/case.another_contact:
     - testing.cast
     - view_contact/testing.defaults
     - view_contact/testing.notation
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -774,7 +1021,7 @@ view_contact/case.another_contact:
       - register_contact/case.wallet_left_out
     given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
     request:
-      contact: @register_contact/case.wallet_left_out
+      contact: gomer.adams@omnibachi.org
     then: refused
     shows:
       message: Not authorized.
@@ -788,6 +1035,7 @@ view_contact/case.unnamed_caller:
     - testing.cast
     - view_contact/testing.defaults
     - view_contact/testing.notation
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -799,7 +1047,7 @@ view_contact/case.unnamed_caller:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      contact: @register_contact/case.wants_wallet
+      contact: fakepeachy@gmail.com
     then: refused
     shows:
       message: Not authorized.
@@ -860,6 +1108,8 @@ change_contact_email/case.changes_email:
     - testing.cast
     - change_contact_email/testing.defaults
     - change_contact_email/testing.notation
+    - testing.after_notice
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -869,9 +1119,10 @@ change_contact_email/case.changes_email:
     caller: person
     after:
       - register_contact/case.wants_wallet
-    given: the contact of register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: @register_contact/case.wants_wallet
+      contact: fakepeachy@gmail.com
       current email: fakepeachy+new@gmail.com
     then: contact email changed
     keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
@@ -884,6 +1135,8 @@ change_contact_email/case.email_taken:
     - testing.cast
     - change_contact_email/testing.defaults
     - change_contact_email/testing.notation
+    - testing.after_notice
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -894,9 +1147,10 @@ change_contact_email/case.email_taken:
     after:
       - register_contact/case.wants_wallet
       - register_contact/case.wallet_left_out
-    given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
+      - complete_registration/case.notice_sent
+    given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
     request:
-      contact: @register_contact/case.wants_wallet
+      contact: fakepeachy@gmail.com
       current email: gomer.adams@omnibachi.org
     then: refused, email already registered
     shows:
@@ -911,6 +1165,8 @@ change_contact_email/case.invalid_email:
     - testing.cast
     - change_contact_email/testing.defaults
     - change_contact_email/testing.notation
+    - testing.after_notice
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -920,9 +1176,10 @@ change_contact_email/case.invalid_email:
     caller: fakepeachy@gmail.com
     after:
       - register_contact/case.wants_wallet
-    given: the contact of register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: @register_contact/case.wants_wallet
+      contact: fakepeachy@gmail.com
       current email: fakepeachy@gmail
     then: refused
     shows:
@@ -937,6 +1194,7 @@ change_contact_email/case.unnamed_caller:
     - testing.cast
     - change_contact_email/testing.defaults
     - change_contact_email/testing.notation
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -948,7 +1206,7 @@ change_contact_email/case.unnamed_caller:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      contact: @register_contact/case.wants_wallet
+      contact: fakepeachy@gmail.com
       current email: fakepeachy+new@gmail.com
     then: refused
     shows:
@@ -963,6 +1221,7 @@ register_contact/case.registration_email_stays_taken:
     - testing.cast
     - register_contact/testing.defaults
     - register_contact/testing.notation
+    - testing.after_notice
   feeds:
     - O-5
   label: decision
@@ -972,8 +1231,9 @@ register_contact/case.registration_email_stays_taken:
     caller: person
     after:
       - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
       - change_contact_email/case.changes_email
-    given: the contact of register_contact/case.wants_wallet, whose current email changed as in change_contact_email/case.changes_email
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose current email changed as in change_contact_email/case.changes_email
     request:
       first name: Isha
       last name: Adams
@@ -991,6 +1251,8 @@ forget_contact/case.person_forgets:
     - testing.cast
     - forget_contact/testing.defaults
     - forget_contact/testing.notation
+    - testing.after_notice
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -1000,9 +1262,10 @@ forget_contact/case.person_forgets:
     caller: person
     after:
       - register_contact/case.wants_wallet
-    given: the contact of register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: @register_contact/case.wants_wallet
+      contact: fakepeachy@gmail.com
     then: contact forgotten
     shows:
       message: The contact is deleted.
@@ -1016,6 +1279,7 @@ forget_contact/case.unnamed_caller:
     - testing.cast
     - forget_contact/testing.defaults
     - forget_contact/testing.notation
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -1027,7 +1291,7 @@ forget_contact/case.unnamed_caller:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      contact: @register_contact/case.wants_wallet
+      contact: fakepeachy@gmail.com
     then: refused
     shows:
       message: Not authorized.
@@ -1041,6 +1305,7 @@ register_contact/case.address_free_after_forget:
     - testing.cast
     - register_contact/testing.defaults
     - register_contact/testing.notation
+    - testing.after_notice
   feeds:
     - O-5
   label: decision
@@ -1050,8 +1315,9 @@ register_contact/case.address_free_after_forget:
     caller: person
     after:
       - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
       - forget_contact/case.person_forgets
-    given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent and forgotten as in forget_contact/case.person_forgets
     request:
       first name: Bachi
       last name: Peachy
@@ -1060,7 +1326,7 @@ register_contact/case.address_free_after_forget:
     then: contact registered
     shows:
       message: Thank you for registering. We will send another email after a wallet is set up.
-    keeps: a new contact at registered, with a new contact id
+    keeps: a new contact at awaiting notice, with a new contact id
     because: forgetting deleted the old contact, so its addresses are free
 forget_contact/case.administrator_forgets:
   kind: case
@@ -1070,6 +1336,8 @@ forget_contact/case.administrator_forgets:
     - testing.cast
     - forget_contact/testing.defaults
     - forget_contact/testing.notation
+    - testing.after_notice
+    - policy.found_by_email
   feeds:
     - O-5
   label: decision
@@ -1079,9 +1347,10 @@ forget_contact/case.administrator_forgets:
     caller: contacts administrator
     after:
       - register_contact/case.wallet_left_out
-    given: the contact of register_contact/case.wallet_left_out
+      - complete_registration/case.gomer_notice_sent
+    given: the contact of register_contact/case.wallet_left_out, registered as in complete_registration/case.gomer_notice_sent
     request:
-      contact: @register_contact/case.wallet_left_out
+      contact: gomer.adams@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is deleted.
@@ -1095,6 +1364,7 @@ verify_person/case.registered:
     - testing.cast
     - verify_person/testing.defaults
     - verify_person/testing.notation
+    - testing.after_notice
   feeds:
     - O-5
   label: decision
@@ -1104,7 +1374,8 @@ verify_person/case.registered:
     caller: member domain
     after:
       - register_contact/case.wants_wallet
-    given: the contact of register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
       current email: fakepeachy@gmail.com
     then: person verified
@@ -1180,6 +1451,539 @@ verify_person/case.blank_address:
     then: person verified
     keeps: a trail entry
     because: the answer is not registered; an empty address matches nobody
+complete_registration/case.notice_sent:
+  kind: case
+  title: A sent notice completes the registration
+  from:
+    - complete_registration/case.notice_sent
+    - testing.after_notice
+    - complete_registration/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: complete registration
+    caller: web_mail_client
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: registration completed
+    keeps: the contact at registered, and a trail entry
+    because: the notice reached the person
+complete_registration/case.gomer_notice_sent:
+  kind: case
+  title: Gomer's notice completes his registration
+  from:
+    - complete_registration/case.gomer_notice_sent
+    - testing.after_notice
+    - complete_registration/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: complete registration
+    caller: web_mail_client
+    after:
+      - register_contact/case.wallet_left_out
+    given: the contact of register_contact/case.wallet_left_out, awaiting notice
+    request:
+      contact: @register_contact/case.wallet_left_out
+    then: registration completed
+    keeps: the contact at registered, and a trail entry
+    because: the notice reached the person
+complete_registration/case.person_may_not_complete:
+  kind: case
+  title: Only the notice's reply completes a registration
+  from:
+    - complete_registration/case.person_may_not_complete
+    - testing.after_notice
+    - complete_registration/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: complete registration
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only web_mail_client's reply completes a registration
+fail_notice/case.notice_not_sent:
+  kind: case
+  title: A notice not sent fails
+  from:
+    - fail_notice/case.notice_not_sent
+    - testing.after_notice
+    - fail_notice/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: fail notice
+    caller: web_mail_client
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: notice failed
+    keeps: the contact at notice failed, and a trail entry
+    because: the mail server refused the notice
+fail_notice/case.administrator_may_not_fail:
+  kind: case
+  title: Only the reply or the deadline fails a notice
+  from:
+    - fail_notice/case.administrator_may_not_fail
+    - testing.after_notice
+    - fail_notice/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: fail notice
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: the administrator never fails a notice by hand
+mark_notice_uncertain/case.answer_lost:
+  kind: case
+  title: A lost answer leaves the notice uncertain
+  from:
+    - mark_notice_uncertain/case.answer_lost
+    - testing.after_notice
+    - mark_notice_uncertain/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark notice uncertain
+    caller: web_mail_client
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: notice uncertain
+    keeps: the contact at notice uncertain, and a trail entry
+    because: the person may have the email
+retry_notice/case.administrator_retries:
+  kind: case
+  title: The administrator retries a failed notice
+  from:
+    - retry_notice/case.administrator_retries
+    - testing.after_notice
+    - retry_notice/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: retry notice
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - fail_notice/case.notice_not_sent
+    given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
+    request:
+      contact: fakepeachy@gmail.com
+    then: notice retried
+    shows:
+      message: The notice is on its way again.
+    keeps: the contact at awaiting notice, a new notice request, and a trail entry
+    because: a failed notice may be sent again
+retry_notice/case.person_may_not_retry:
+  kind: case
+  title: Only the administrator retries a notice
+  from:
+    - retry_notice/case.person_may_not_retry
+    - testing.after_notice
+    - retry_notice/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: retry notice
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+      - fail_notice/case.notice_not_sent
+    given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
+    request:
+      contact: fakepeachy@gmail.com
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the administrator retries a notice
+retry_notice/case.pending_not_retried:
+  kind: case
+  title: A pending notice is not retried
+  from:
+    - retry_notice/case.pending_not_retried
+    - testing.after_notice
+    - retry_notice/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: retry notice
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: fakepeachy@gmail.com
+    then: refused, notice not failed
+    shows:
+      message: Only a failed notice is retried.
+    keeps: only a trail entry
+    because: only a failed notice is retried
+confirm_non_delivery/case.administrator_confirms:
+  kind: case
+  title: The administrator confirms an uncertain notice never arrived
+  from:
+    - confirm_non_delivery/case.administrator_confirms
+    - testing.after_notice
+    - confirm_non_delivery/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: confirm non-delivery
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - mark_notice_uncertain/case.answer_lost
+    given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
+    request:
+      contact: fakepeachy@gmail.com
+    then: non-delivery confirmed
+    keeps: the contact at notice failed, and a trail entry
+    because: the administrator checked with the person
+confirm_non_delivery/case.person_may_not_confirm:
+  kind: case
+  title: Only the administrator confirms non-delivery
+  from:
+    - confirm_non_delivery/case.person_may_not_confirm
+    - testing.after_notice
+    - confirm_non_delivery/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: confirm non-delivery
+    caller: fakepeachy@gmail.com
+    after:
+      - register_contact/case.wants_wallet
+      - mark_notice_uncertain/case.answer_lost
+    given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
+    request:
+      contact: fakepeachy@gmail.com
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only the administrator confirms non-delivery
+give_address/case.pending_notice:
+  kind: case
+  title: web_mail_client gets the address of a pending notice
+  from:
+    - give_address/case.pending_notice
+    - testing.after_notice
+    - give_address/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: give address
+    caller: web_mail_client
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: address given
+    keeps: a trail entry that holds no address
+    because: the contact awaits its notice
+give_address/case.notice_settled:
+  kind: case
+  title: No address once the notice settled
+  from:
+    - give_address/case.notice_settled
+    - testing.after_notice
+    - give_address/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: give address
+    caller: web_mail_client
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: refused, notice not pending
+    keeps: only a trail entry
+    because: web_contacts gives the address only for a pending notice
+give_address/case.administrator_may_not_ask:
+  kind: case
+  title: Only web_mail_client gets an address
+  from:
+    - give_address/case.administrator_may_not_ask
+    - testing.after_notice
+    - give_address/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: give address
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only web_mail_client asks for an address
+verify_person/case.notice_waits:
+  kind: case
+  title: Verify answers no while the notice waits
+  from:
+    - verify_person/case.notice_waits
+    - testing.after_notice
+    - verify_person/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: verify person
+    caller: member domain
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      current email: fakepeachy@gmail.com
+    then: person verified
+    keeps: a trail entry
+    because: the answer is not registered while the notice waits
+mark_notice_uncertain/case.administrator_may_not_mark:
+  kind: case
+  title: Only the notice's reply marks a notice uncertain
+  from:
+    - mark_notice_uncertain/case.administrator_may_not_mark
+    - testing.after_notice
+    - mark_notice_uncertain/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: mark notice uncertain
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: the administrator never marks a notice uncertain by hand
+forget_contact/case.notice_waits:
+  kind: case
+  title: A person is forgotten while the notice waits
+  from:
+    - forget_contact/case.notice_waits
+    - testing.after_notice
+    - forget_contact/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget contact
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet, awaiting notice
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: a person may be forgotten at every stage
+forget_contact/case.notice_failed:
+  kind: case
+  title: The administrator forgets a contact whose notice failed
+  from:
+    - forget_contact/case.notice_failed
+    - testing.after_notice
+    - forget_contact/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget contact
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - fail_notice/case.notice_not_sent
+    given: the contact of register_contact/case.wants_wallet, at notice failed as in fail_notice/case.notice_not_sent
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: a failed notice holds no person back from being forgotten
+forget_contact/case.notice_uncertain:
+  kind: case
+  title: The administrator forgets a contact whose notice is uncertain
+  from:
+    - forget_contact/case.notice_uncertain
+    - testing.after_notice
+    - forget_contact/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget contact
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - mark_notice_uncertain/case.answer_lost
+    given: the contact of register_contact/case.wants_wallet, at notice uncertain as in mark_notice_uncertain/case.answer_lost
+    request:
+      contact: fakepeachy@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: an uncertain notice holds no person back from being forgotten
+give_address/case.forgotten_person:
+  kind: case
+  title: No address for a forgotten person
+  from:
+    - give_address/case.forgotten_person
+    - testing.after_notice
+    - give_address/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: give address
+    caller: web_mail_client
+    after:
+      - register_contact/case.wants_wallet
+      - forget_contact/case.notice_waits
+    given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.notice_waits while the notice waited
+    request:
+      contact: @register_contact/case.wants_wallet
+    then: refused, notice not pending
+    keeps: only a trail entry
+    because: the contact is deleted, so no notice is pending for it
+forget_contact/case.changed_email:
+  kind: case
+  title: The administrator forgets a person who changed their email
+  from:
+    - forget_contact/case.changed_email
+    - testing.after_notice
+    - forget_contact/testing.defaults
+    - policy.found_by_email
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: forget contact
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.changes_email
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email fakepeachy+new@gmail.com as in change_contact_email/case.changes_email
+    request:
+      contact: fakepeachy+new@gmail.com
+    then: contact forgotten
+    shows:
+      message: The contact is deleted.
+    keeps: no contact, and a trail entry
+    because: the administrator may forget any contact
+register_contact/case.inherits_nothing:
+  kind: case
+  title: A new person inherits nothing from a forgotten one
+  from:
+    - register_contact/case.inherits_nothing
+    - testing.after_notice
+    - register_contact/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: person
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.changes_email
+      - forget_contact/case.changed_email
+    given: the contact of register_contact/case.wants_wallet, which changed its email as in change_contact_email/case.changes_email and was forgotten as in forget_contact/case.changed_email
+    request:
+      first name: Liam
+      current email: fakepeachy@gmail.com
+    then: contact registered
+    shows:
+      message: Thank you for registering.
+    keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
+    because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
 request.activity_trail:
   kind: request_record
   title: The activity trail
@@ -1187,6 +1991,7 @@ request.activity_trail:
     - privacy.activity_trail
     - policy.retries
     - policy.on_refusal
+    - policy.not_authorized
   feeds:
     - C-5
   label: decision
@@ -1204,6 +2009,12 @@ request.activity_trail:
         - change contact email
         - forget contact
         - verify person
+        - complete registration
+        - fail notice
+        - mark notice uncertain
+        - retry notice
+        - confirm non-delivery
+        - give address
       platform_records: the requests that the platform refuses before web_contacts runs. The platform keeps them under its own evidence rules.
 register_contact/rule.required_entries:
   kind: rule
@@ -1301,6 +2112,36 @@ subdomain.contacts:
   value:
     subdomain: contacts
     purpose: who the registered people are, and how to reach them
+service.address:
+  kind: service
+  title: web_mail_client asks web_contacts for an address
+  from:
+    - scope.address_service
+    - workflow.give_address
+    - privacy.address
+    - setting.address_wait
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: address
+    takes:
+      reference:
+        type: text
+    replies:
+      address given:
+        gives:
+          current email:
+            type: text
+      refused, notice not pending:
+        gives: {}
+      refused:
+        gives: {}
+    delivery: interactive
+    reply_within: 30
+    rule: web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it
+    reason: web_mail_client sends the notice, and needs the address only while it sends
 term.contact:
   kind: term
   title: Contact
@@ -1390,13 +2231,14 @@ term.stage:
   title: Stage
   from:
     - record.contact.stage
+    - term.stage
   feeds:
     - T-1
   label: decision
   since: CR_0
   value:
     term: stage
-    means: Where a contact stands: registered or deleted
+    means: Where a contact stands: awaiting notice, registered, notice failed, notice uncertain or deleted
 term.forget:
   kind: term
   title: Forget
@@ -1445,6 +2287,30 @@ term.verify:
   value:
     term: verify
     means: Answer another member whether a caller is registered. Not to be confused with view
+term.notice:
+  kind: term
+  title: Notice
+  from:
+    - term.notice
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: notice
+    means: The email web_mail_client sends a person who registers. Not the wallet email
+term.reference:
+  kind: term
+  title: Reference
+  from:
+    - term.reference
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: reference
+    means: web_contacts' own reference for a contact, which it gives one member alone. Not the contact id
 table.settings:
   kind: values
   title: Settings
@@ -1455,6 +2321,18 @@ table.settings:
   since: CR_0
   value:
     longest name: 100 characters, for each of the first, middle and last names
+table.notice_times:
+  kind: values
+  title: The notice's times
+  from:
+    - setting.notice_deadline
+    - setting.address_wait
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    notice deadline: 900 seconds after registration or a retry
+    wait of the address service: 30 seconds
 workflow.register_contact:
   kind: workflow
   title: Register a contact
@@ -1478,6 +2356,13 @@ workflow.register_contact:
     - register_contact/rule.required_entries
     - register_contact/rule.valid_names
     - register_contact/rule.valid_email
+    - register_contact/step.awaits_notice
+    - policy.not_authorized
+    - policy.reference
+    - policy.asks_notice
+    - policy.mail_reaches
+    - transition.await_notice
+    - policy.roles
   feeds:
     - O-1
     - B-5
@@ -1490,7 +2375,7 @@ workflow.register_contact:
     subdomain: contacts
     does: create
     thing: contact
-    creates: a contact at registered, with the contact id the platform assigns
+    creates: a contact at awaiting notice, with the contact id the platform assigns
     inputs:
       first name:
         type: text
@@ -1524,13 +2409,20 @@ workflow.register_contact:
     affects:
       contact:
         change: created
-        to: registered
+        to: awaiting notice
         copies:
           registration email: current email
+    requests:
+      - from: web_mail_client
+        service: notice
+        on: contact registered
+        about: contact
+        takes:
+          reference: reference
     authorization:
       actors:
         - person
-      when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
+      when: actor.role == 'person'
       refuses_with: Registration is not available.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -1570,6 +2462,7 @@ workflow.register_contact:
       S5: contact registered, with web wallet Yes
     saved_together:
       - contact
+      - the notice request
       - the activity trail entry
     sisters: []
 workflow.view_contact:
@@ -1585,6 +2478,8 @@ workflow.view_contact:
     - view_contact/contact
     - view_contact/rule.permission
     - view_contact/end.viewed
+    - policy.roles
+    - policy.found_by_email
   feeds:
     - O-1
     - B-5
@@ -1601,7 +2496,8 @@ workflow.view_contact:
       contact:
         type: text
         required: true
-        means: the contact id
+        means: the contact's current email address
+        by: current email
     outcomes:
       - contact viewed
       - refused
@@ -1620,8 +2516,8 @@ workflow.view_contact:
       actors:
         - person
         - contacts administrator
-      when: actor.name != ''
-      guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+      when: actor.role == 'person' || actor.role == 'contacts administrator'
+      guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads the contact
@@ -1658,6 +2554,11 @@ workflow.list_contacts:
     - list_contacts/stage
     - list_contacts/rule.permission
     - list_contacts/end.listed
+    - list_contacts/step.every_stage
+    - policy.not_authorized
+    - policy.reference
+    - policy.notice_stages
+    - policy.roles
   feeds:
     - O-1
     - B-5
@@ -1684,7 +2585,10 @@ workflow.list_contacts:
         stage: stage
       same_when: exactly
       states:
+        - awaiting notice
         - registered
+        - notice failed
+        - notice uncertain
       when_none_given: lists every record
     visible:
       - first name
@@ -1698,7 +2602,7 @@ workflow.list_contacts:
     authorization:
       actors:
         - contacts administrator
-      when: actor.name == 'contacts administrator'
+      when: actor.role == 'contacts administrator'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any contact
@@ -1739,6 +2643,8 @@ workflow.change_contact_email:
     - change_contact_email/rule.valid_email
     - change_contact_email/rule.email_taken
     - change_contact_email/end.changed
+    - policy.roles
+    - policy.found_by_email
   feeds:
     - O-1
     - B-5
@@ -1757,7 +2663,8 @@ workflow.change_contact_email:
       contact:
         type: text
         required: true
-        means: the contact id
+        means: the contact's current email address
+        by: current email
       current email:
         type: text
         required: true
@@ -1780,7 +2687,7 @@ workflow.change_contact_email:
     authorization:
       actors:
         - person
-      when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
+      when: actor.role == 'person'
       guard: contact.current_email == actor.name
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
@@ -1823,6 +2730,13 @@ workflow.forget_contact:
     - forget_contact/contact
     - forget_contact/rule.permission
     - forget_contact/end.forgotten
+    - forget_contact/step.every_stage
+    - forget_contact/step.pending_notice
+    - policy.not_authorized
+    - policy.reference
+    - transition.forget_any
+    - policy.roles
+    - policy.found_by_email
   feeds:
     - O-1
     - B-5
@@ -1841,7 +2755,8 @@ workflow.forget_contact:
       contact:
         type: text
         required: true
-        means: the contact id
+        means: the contact's current email address
+        by: current email
     outcomes:
       - contact forgotten
       - refused
@@ -1852,7 +2767,11 @@ workflow.forget_contact:
     affects:
       contact:
         change: deleted
-        from: registered
+        from:
+          - registered
+          - awaiting notice
+          - notice failed
+          - notice uncertain
         to: deleted
         erases:
           - middle name
@@ -1865,8 +2784,8 @@ workflow.forget_contact:
       actors:
         - person
         - contacts administrator
-      when: actor.name != ''
-      guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+      when: actor.role == 'person' || actor.role == 'contacts administrator'
+      guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -1908,6 +2827,7 @@ workflow.verify_person:
     - verify_person/current_email
     - verify_person/rule.permission
     - verify_person/end.verified
+    - policy.roles
   feeds:
     - O-1
     - B-5
@@ -1942,7 +2862,7 @@ workflow.verify_person:
     authorization:
       actors:
         - member domain
-      when: actor.name == 'member domain'
+      when: actor.role == 'member domain'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any contact
@@ -1963,6 +2883,459 @@ workflow.verify_person:
       intent: verify person
     announces:
       - event.person_verified
+    saved_together:
+      - the activity trail entry
+    sisters: []
+workflow.complete_registration:
+  kind: workflow
+  title: Complete a registration
+  from:
+    - workflow.complete_registration
+    - complete_registration/input.start
+    - complete_registration/contact
+    - complete_registration/rule.permission
+    - complete_registration/end.completed
+    - policy.not_authorized
+    - policy.reference
+    - policy.settles_once
+    - transition.complete
+    - policy.roles
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: complete registration
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage
+    keeps: every field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact id
+    outcomes:
+      - registration completed
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: registered
+        from: awaiting notice
+        to: registered
+    authorization:
+      actors:
+        - web_mail_client
+      when: actor.role == 'web_mail_client'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the notice's reply completes a registration (workflow.complete_registration)
+    public:
+      public_name: contacts.complete_registration
+      result_classes:
+        registration completed: accepted
+        refused: refused
+    interface:
+      through: a reply from web_mail_client
+      enters:
+        contact: the contact the notice request was about
+      sees: the outcome
+      updates: moves the contact to registered
+    type: simple
+    trigger:
+      intent: complete registration
+    announces:
+      - event.registration_completed
+    saved_together:
+      - contact
+      - the activity trail entry
+    sisters: []
+workflow.fail_notice:
+  kind: workflow
+  title: Record a failed notice
+  from:
+    - workflow.fail_notice
+    - fail_notice/input.start
+    - fail_notice/contact
+    - fail_notice/rule.permission
+    - fail_notice/end.failed
+    - policy.not_authorized
+    - policy.reference
+    - policy.settles_once
+    - transition.fail
+    - setting.notice_deadline
+    - policy.roles
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage
+    keeps: every field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact id
+    outcomes:
+      - notice failed
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: notice failed
+        from: awaiting notice
+        to: notice failed
+    authorization:
+      actors:
+        - web_mail_client
+      when: actor.role == 'web_mail_client'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the notice's reply or its deadline fails a notice (workflow.fail_notice)
+    public:
+      public_name: contacts.fail_notice
+      result_classes:
+        notice failed: accepted
+        refused: refused
+    interface:
+      through: a reply from web_mail_client, or the notice deadline
+      enters:
+        contact: the contact the notice request was about
+      sees: the outcome
+      updates: moves the contact to notice failed
+    type: simple
+    trigger:
+      intent: fail notice
+    announces:
+      - event.notice_failed
+    saved_together:
+      - contact
+      - the activity trail entry
+    sisters: []
+workflow.mark_notice_uncertain:
+  kind: workflow
+  title: Record an uncertain notice
+  from:
+    - workflow.mark_notice_uncertain
+    - mark_notice_uncertain/input.start
+    - mark_notice_uncertain/contact
+    - mark_notice_uncertain/rule.permission
+    - mark_notice_uncertain/end.uncertain
+    - policy.not_authorized
+    - policy.reference
+    - policy.settles_once
+    - transition.uncertain
+    - policy.roles
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: mark notice uncertain
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage
+    keeps: every field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact id
+    outcomes:
+      - notice uncertain
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: notice uncertain
+        from: awaiting notice
+        to: notice uncertain
+    authorization:
+      actors:
+        - web_mail_client
+      when: actor.role == 'web_mail_client'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the notice's reply says the mail server's answer was lost (workflow.mark_notice_uncertain)
+    public:
+      public_name: contacts.mark_notice_uncertain
+      result_classes:
+        notice uncertain: accepted
+        refused: refused
+    interface:
+      through: a reply from web_mail_client
+      enters:
+        contact: the contact the notice request was about
+      sees: the outcome
+      updates: moves the contact to notice uncertain
+    type: simple
+    trigger:
+      intent: mark notice uncertain
+    announces:
+      - event.notice_uncertain
+    saved_together:
+      - contact
+      - the activity trail entry
+    sisters: []
+workflow.retry_notice:
+  kind: workflow
+  title: Retry a failed notice
+  from:
+    - workflow.retry_notice
+    - retry_notice/input.start
+    - retry_notice/contact
+    - retry_notice/rule.permission
+    - retry_notice/end.retried
+    - retry_notice/end.not_failed
+    - policy.not_authorized
+    - policy.reference
+    - transition.retry
+    - policy.roles
+    - policy.found_by_email
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: retry notice
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage
+    keeps: every field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+    outcomes:
+      - notice retried
+      - refused, notice not failed
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused, notice not failed
+    affects:
+      contact:
+        change: awaiting notice
+        from: notice failed
+        to: awaiting notice
+    requests:
+      - from: web_mail_client
+        service: notice
+        on: notice retried
+        about: contact
+        takes:
+          reference: reference
+    authorization:
+      actors:
+        - contacts administrator
+      when: actor.role == 'contacts administrator'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: the administrator retries only a notice that failed for certain (workflow.retry_notice)
+    public:
+      public_name: contacts.retry_notice
+      result_classes:
+        notice retried: accepted
+        refused, notice not failed: refused
+        refused: refused
+      says:
+        notice retried: The notice is on its way again.
+        refused, notice not failed: Only a failed notice is retried.
+    interface:
+      through: a web page
+      enters:
+        contact: the contact id
+      sees: one status
+      updates: moves the contact back to awaiting notice, and asks for a new notice
+    type: simple
+    trigger:
+      intent: retry notice
+    announces:
+      - event.notice_retried
+    saved_together:
+      - contact
+      - the notice request
+      - the activity trail entry
+    sisters: []
+workflow.confirm_non_delivery:
+  kind: workflow
+  title: Confirm that an uncertain notice never arrived
+  from:
+    - workflow.confirm_non_delivery
+    - confirm_non_delivery/input.start
+    - confirm_non_delivery/contact
+    - confirm_non_delivery/rule.permission
+    - confirm_non_delivery/end.confirmed
+    - policy.not_authorized
+    - policy.reference
+    - transition.confirm
+    - policy.roles
+    - policy.found_by_email
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: confirm non-delivery
+    subdomain: contacts
+    does: change
+    thing: contact
+    may_change: the stage
+    keeps: every field
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact's current email address
+        by: current email
+    outcomes:
+      - non-delivery confirmed
+      - refused
+    finds:
+      contact:
+        missing: refused
+        out_of_state: refused
+    affects:
+      contact:
+        change: notice failed
+        from: notice uncertain
+        to: notice failed
+    authorization:
+      actors:
+        - contacts administrator
+      when: actor.role == 'contacts administrator'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts changes anything
+      reason: only the administrator, who checked with the person, confirms that no email arrived (workflow.confirm_non_delivery)
+    public:
+      public_name: contacts.confirm_non_delivery
+      result_classes:
+        non-delivery confirmed: accepted
+        refused: refused
+    interface:
+      through: a web page
+      enters:
+        contact: the contact id
+      sees: one status
+      updates: moves the contact to notice failed
+    type: simple
+    trigger:
+      intent: confirm non-delivery
+    announces:
+      - event.non_delivery_confirmed
+    saved_together:
+      - contact
+      - the activity trail entry
+    sisters: []
+workflow.give_address:
+  kind: workflow
+  title: Give the address for a pending notice
+  from:
+    - workflow.give_address
+    - give_address/input.start
+    - give_address/contact
+    - give_address/rule.permission
+    - give_address/end.given
+    - give_address/end.not_pending
+    - policy.not_authorized
+    - policy.reference
+    - privacy.address
+    - policy.roles
+  feeds:
+    - O-1
+    - B-5
+    - B-6
+    - P-3
+  label: decision
+  since: CR_0
+  value:
+    operation: give address
+    subdomain: contacts
+    does: read
+    thing: contact
+    inputs:
+      contact:
+        type: text
+        required: true
+        means: the contact web_mail_client names by web_contacts' reference
+    outcomes:
+      - address given
+      - refused, notice not pending
+      - refused
+    finds:
+      contact:
+        missing: refused, notice not pending
+        out_of_state: refused, notice not pending
+        in:
+          - awaiting notice
+    visible:
+      - current email
+    authorization:
+      actors:
+        - web_mail_client
+      when: actor.role == 'web_mail_client'
+      refuses_with: Not authorized.
+      keeps: the activity trail keeps every request, admitted or refused
+      checked: before web_contacts reads the contact
+      reason: web_mail_client needs the address only to send a pending notice (workflow.give_address)
+    public:
+      public_name: contacts.give_address
+      result_classes:
+        address given: accepted
+        refused, notice not pending: refused
+        refused: refused
+    interface:
+      through: an interactive request from web_mail_client
+      enters:
+        contact: web_contacts' reference for the person
+      sees: the current email, which it keeps nowhere
+      updates: nothing
+    type: simple
+    trigger:
+      intent: give address
+    announces:
+      - event.address_given
     saved_together:
       - the activity trail entry
     sisters: []

@@ -1,79 +1,17 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_POLICY
-name: web_shop.3@local_unsigned.0
-baseline: 439e6bd4ab9c2fc7e8e1c97fb965f1718aa68ceed917a349454cf3273d15c86b
+name: web_shop.0@local_unsigned.0
+baseline: 4a16f640431868ff45eef49c228bcec678087c8c88c5c0e6f092c8ff7ca9f5f2
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
+  - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: 60dcd4ae12cd193916924d4b473d3eb38126b916482bf4c6dea101e4cb42a76d}
   - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: 77a72450ec934614ff52fc57eb0239ff8efe8865116ee6cc751204c421fc1a47}
   - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: c6c53e7fdd8745d530bd43dd9efef5a70a0ab8e268157b5692a9ea61059adf31}
   - {identity: web_shop::DPOT_CUSTOMER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_CUSTOMER.yaml, sha256: df2e5fb6343c88def016a365afd94d4cff8f37acad7cc679de318b1c8bcf4712}
+  - {identity: web_shop::DPOT_ITEM, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_ITEM.yaml, sha256: e3cbc2de6e1e84959b4b8764b6dd27b8fa6a516fffd99a7b11c2635c0adbc9e8}
   - {identity: web_shop::DPOT_ORDER, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_ORDER.yaml, sha256: 0bb806e7e0e93ba429f74a1cd18686833b17778675b9b4cf7c2e3335db1ad983}
-removes:
-  - web_shop::DBAC_SHOPKEEPER
-  - web_shop::DBAC_SHOPPER
-  - web_shop::DBAC_WAREHOUSE
-  - web_shop::DBCC_CHECK_ADD_ITEM
-  - web_shop::DBCC_CHECK_ADD_UNIT
-  - web_shop::DBEV_ITEM_ADDED
-  - web_shop::DBEV_MY_ORDERS_LISTED
-  - web_shop::DBEV_ORDERS_LISTED
-  - web_shop::DBEV_ORDER_CANCELLED
-  - web_shop::DBEV_ORDER_EXPIRED
-  - web_shop::DBEV_ORDER_PAID
-  - web_shop::DBEV_ORDER_PICKED
-  - web_shop::DBEV_ORDER_PLACED
-  - web_shop::DBEV_ORDER_SHIPPED
-  - web_shop::DBEV_SHOP_JOINED
-  - web_shop::DBEV_UNIT_ADDED
-  - web_shop::DBEV_UNIT_VIEWED
-  - web_shop::DBTE_ADD_ITEM
-  - web_shop::DBTE_ADD_UNIT
-  - web_shop::DBTE_CANCEL_ORDER
-  - web_shop::DBTE_EXPIRE_ORDER
-  - web_shop::DBTE_JOIN_SHOP
-  - web_shop::DBTE_LIST_MY_ORDERS
-  - web_shop::DBTE_LIST_ORDERS
-  - web_shop::DBTE_PAY_ORDER
-  - web_shop::DBTE_PICK_ORDER
-  - web_shop::DBTE_PLACE_ORDER
-  - web_shop::DBTE_SHIP_ORDER
-  - web_shop::DBTE_VIEW_UNIT
-  - web_shop::DBTI_ADD_ITEM
-  - web_shop::DBTI_ADD_UNIT
-  - web_shop::DBTI_CANCEL_ORDER
-  - web_shop::DBTI_EXPIRE_ORDER
-  - web_shop::DBTI_JOIN_SHOP
-  - web_shop::DBTI_LIST_MY_ORDERS
-  - web_shop::DBTI_LIST_ORDERS
-  - web_shop::DBTI_PAY_ORDER
-  - web_shop::DBTI_PICK_ORDER
-  - web_shop::DBTI_PLACE_ORDER
-  - web_shop::DBTI_SHIP_ORDER
-  - web_shop::DBTI_VIEW_UNIT
-  - web_shop::DBWF_ADD_ITEM
-  - web_shop::DBWF_ADD_UNIT
-  - web_shop::DBWF_CANCEL_ORDER
-  - web_shop::DBWF_EXPIRE_ORDER
-  - web_shop::DBWF_JOIN_SHOP
-  - web_shop::DBWF_LIST_MY_ORDERS
-  - web_shop::DBWF_LIST_ORDERS
-  - web_shop::DBWF_PAY_ORDER
-  - web_shop::DBWF_PICK_ORDER
-  - web_shop::DBWF_PLACE_ORDER
-  - web_shop::DBWF_SHIP_ORDER
-  - web_shop::DBWF_VIEW_UNIT
-  - web_shop::DESB_ADD_ITEM
-  - web_shop::DESB_ADD_UNIT
-  - web_shop::DESB_CANCEL_ORDER
-  - web_shop::DESB_EXPIRE_ORDER
-  - web_shop::DESB_JOIN_SHOP
-  - web_shop::DESB_LIST_MY_ORDERS
-  - web_shop::DESB_LIST_ORDERS
-  - web_shop::DESB_PAY_ORDER
-  - web_shop::DESB_PICK_ORDER
-  - web_shop::DESB_PLACE_ORDER
-  - web_shop::DESB_SHIP_ORDER
-  - web_shop::DESB_VIEW_UNIT
+  - {identity: web_shop::DPOT_UNIT, file: ../registry/domain-policy/OBJECT_TYPE/DPOT_UNIT.yaml, sha256: 5a0c06f690d862bdcaf597200153542aec91813811fe3707c0f3049050e01c86}
+  - {identity: web_shop::DPSD_SHOP, file: ../registry/domain-policy/SUBDOMAIN/DPSD_SHOP.yaml, sha256: 7d9234ce00fce6d6e5bff280ec1bebebedacf6972dcf291842c066ac0ba94682}

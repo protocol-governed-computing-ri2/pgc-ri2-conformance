@@ -5,7 +5,7 @@
 ```mermaid
 erDiagram
     USER {
-        text contact_reference UK "required"
+        text contact_reference UK "optional"
         text stage "required"
     }
     WALLET {
@@ -21,7 +21,7 @@ Blocks: lifecycle.user, record.user. Identity: an identifier the service assigns
 
 | Field | Type | Role | Required | Unique | Changes | Erased when |
 | --- | --- | --- | --- | --- | --- | --- |
-| contact reference | text | attribute | yes | the service | — | — |
+| contact reference | text | attribute | no | the service | — | — |
 | stage | text | lifecycle | yes | — | — | — |
 
 ## wallet

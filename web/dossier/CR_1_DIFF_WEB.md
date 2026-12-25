@@ -1,15 +1,16 @@
 # CR_1_DIFF_WEB
 
 identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-predecessor: `d68d8f30f87a6b95493850fe5488fe885252b32dc274ab50331e55ccf16c1463` · baseline `412ab88b9b596aa5d354346c786292140e7506a4b44b7ec3f530b79911897b3a`
+predecessor: `86a0e6b2148beb8b25210d700b076ccf13084c4799537f9d8ba541053aea9af6` · baseline `654263c7d3413dafe47fa7e738eef973c0a1b3c51c65d703ce935ee33812e775`
 
 ### F-2 · members · Which domain releases does the federation compose?
 `many` · seeds `FPMF` · traces design 2a §7.1
 fields: `domain`; `release`, the release name, as `<domain>.<m>@<platform>.<n>`. The machine looks up the identity of its executable seal in the store: its binding, or its behavior when the release binds no component
 ```yaml
-- {domain: web_contacts, release: web_contacts.2@local_unsigned.0}
-- {domain: web_mail_client, release: web_mail_client.1@local_unsigned.0}
+- {domain: web_contacts, release: web_contacts.1@local_unsigned.0}
+- {domain: web_mail_client, release: web_mail_client.0@local_unsigned.0}
 - {domain: web_wallet, release: web_wallet.0@local_unsigned.0}
+- {domain: web_shop, release: web_shop.0@local_unsigned.0}
 ```
 
 ### F-4 · requests · Which services may one member ask of another?
@@ -22,4 +23,31 @@ fields: `caller`, a member whose workflow requests or asks the service; `provide
 - {caller: web_wallet, provider: web_contacts, service: pseudonym}
 - {caller: web_contacts, provider: web_mail_client, service: wallet notice}
 - {caller: web_contacts, provider: web_wallet, service: forget}
+- {caller: web_shop, provider: web_contacts, service: shopper}
+- {caller: web_contacts, provider: web_shop, service: forget}
+```
+
+### F-5 · duties · Which duties do the members owe together?
+`many` · seeds `FPCN` · traces design 2a §7.5
+fields: `duty`, its name; `rule`, one sentence: what each bound member must do; `concerns`, the class of data, kind of record or operation it is about; `covers`, one sentence: what that class covers; `action`, one of erase, keep, disclose, notify, withhold, perform or refrain; `recipient`, who learns something, for a duty to disclose, notify or withhold; `starts`, the `member` and its O-4 `event` that start the duty; `binds`, each member the duty binds, with the `service` of that member that takes the request and the reply outcome it `owes`; `within`, a whole number of seconds the bound members have; `exceptions`, the other duties that come before this one; `answers`, the actor of the starting member who answers for a missing reply; `reason`, why the members owe the duty. The starting member asks each bound member and joins the answers
+```yaml
+- duty: forget a person
+  rule: When web_contacts forgets a person, each bound member erases what links its records to that person, and answers settled.
+  concerns: link to a person
+  covers: each field that ties a member's record to the person it is about
+  action: erase
+  starts:
+    member: web_contacts
+    event: contact forgotten
+  binds:
+    - member: web_wallet
+      service: forget
+      owes: settled
+    - member: web_shop
+      service: forget
+      owes: settled
+  within: 86400
+  exceptions: []
+  answers: contacts administrator
+  reason: A person asks once to be forgotten, and every member that keeps a record about them must do it. web_mail_client keeps no record about a person, so the duty leaves it out.
 ```

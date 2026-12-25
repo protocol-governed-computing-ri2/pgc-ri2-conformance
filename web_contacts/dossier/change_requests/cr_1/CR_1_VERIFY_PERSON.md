@@ -2,13 +2,13 @@
 
 ## Non-authoritative
 
-> Verify answers yes only once the notice completes.
+> A KYC decision keeps the person registered for other members.
 
 ## Authoritative
 
 ### What the caller does
 
-1. `step.registered_only` · This amends CR_0's verify: it answers yes only for a registered contact. It answers no while the notice waits, after it fails, and while it is uncertain.
+1. `step.after_kyc` · This amends CR_0's verify: it answers yes for a registered contact and for a contact at KYC accepted, KYC rejected, wallet notice pending or wallet holder.
 
 ### Test cases
 
@@ -16,5 +16,5 @@
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.registered` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | `fakepeachy@gmail.com` | Registered |
-| `case.notice_waits` | Bachi Peachy registered, awaiting notice | `fakepeachy@gmail.com` | Not registered |
+| `case.kyc_accepted` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | A member verifies `fakepeachy@gmail.com` | Registered |
+| `case.kyc_rejected` | Bachi Peachy at KYC rejected as in `reject_kyc/case.administrator_rejects` | A member verifies `fakepeachy@gmail.com` | Registered |

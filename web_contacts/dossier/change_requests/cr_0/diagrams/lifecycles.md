@@ -10,11 +10,22 @@ in a final stage: RI-2 never removes it.
 ```mermaid
 stateDiagram-v2
     direction LR
+    state "awaiting notice" as awaiting_notice
     state "registered" as registered
+    state "notice failed" as notice_failed
+    state "notice uncertain" as notice_uncertain
     state "deleted" as deleted
-    [*] --> registered : register contact
+    [*] --> awaiting_notice : register contact
+    awaiting_notice --> registered : complete registration
+    awaiting_notice --> notice_failed : fail notice
+    awaiting_notice --> notice_uncertain : mark notice uncertain
+    notice_failed --> awaiting_notice : retry notice
+    notice_uncertain --> notice_failed : confirm non-delivery
     registered --> registered : change contact email
     registered --> deleted : forget contact
+    awaiting_notice --> deleted : forget contact
+    notice_failed --> deleted : forget contact
+    notice_uncertain --> deleted : forget contact
     classDef final font-weight:bold,stroke-width:3px
     class deleted final
 ```

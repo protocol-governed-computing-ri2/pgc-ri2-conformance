@@ -9,6 +9,7 @@
 ### What the caller does
 
 1. `input.start` · The administrator may give a stage to list. Without one, the list holds every contact.
+2. `step.every_stage` · List shows contacts at every stage but deleted.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |

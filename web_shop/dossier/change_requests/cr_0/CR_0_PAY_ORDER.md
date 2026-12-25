@@ -1,42 +1,43 @@
-# CR_0 · Pay order
+# CR_0 · Pay for an order
 
 ## Non-authoritative
 
-> The shopper pays for the unit they ordered. Payment is a pretence: no money moves.
+> Payment moves no money.
 
 ## Authoritative
 
 ### What the caller does
 
-1. `input.start` · The shopper names an ordered unit by its id.
+1. `input.start` · A customer pays for their own order.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
-| `unit` | Unit | The id of a unit the shop holds | Yes | Refused | Refused |
+| `order` | Order | The order's id | Yes | Refused | Refused |
 
 ### Refusals, checked in row order
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | Anyone but the shopper asks | “Not authorized.” |
-| `rule.unit_unknown` | No unit has the id | “No unit has this id.” |
-| `rule.not_awaiting_payment` | The unit is not ordered and unpaid | “The order is not awaiting payment.” |
+| `rule.permission` | The caller is not a signed-in shopper who joined: the shopkeeper, the warehouse, a person nobody vouches for, or a wallet holder who never joined | “Only a customer may do this. Join the shop first.” |
 
 ### What happens after the checks pass
 
-1. `step.pay` · The shop moves the unit to paid, and announces `event.order_paid`. The shop takes no step on the payment while the unit is not picked, as `policy.ship_waits_for_pick` says.
+1. `step.pay` · The shop moves the order to paid, and announces `event.order_paid`.
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |
-| `end.paid` | Order paid | “The order is paid.” | The unit stands paid |
+| `end.paid` | Order paid | “The order is paid.” | The order moves to paid |
+| `end.unknown` | Refused, order unknown | “You have no such order.” | Nothing |
+| `end.not_awaiting` | Refused, not awaiting payment | “The order is not awaiting payment.” | Nothing |
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently from the shop that `testing.shop` describes, with the records its setup names.
+1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
 2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.pays` | Unit `T-001` ordered | The shopper pays | `end.paid`. The shop takes no step, since the unit is not picked |
-| `case.not_awaiting_payment` | Unit `T-001` on the shelf | The shopper pays | `rule.not_awaiting_payment` |
-| `case.shopkeeper_may_not` | Unit `T-001` ordered | The shopkeeper pays for it | `rule.permission` |
+| `case.pays` | The order of `place_order/case.orders`, ordered | The customer pays | `end.paid` |
+| `case.not_awaiting_payment` | The order of `pay_order/case.pays`, paid | The customer pays again | `end.not_awaiting` |
+| `case.another_customer` | The order of `place_order/case.orders`, and a second customer | The second customer pays for it | `end.unknown` |
+| `case.not_joined` | The order of `place_order/case.orders` | A wallet holder who never joined pays | `rule.permission` |

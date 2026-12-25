@@ -8,11 +8,11 @@
 
 ### What the caller does
 
-1. `input.start` · A person names their own contact by its contact id, as `policy.upkeep_refusal` says, and gives the new current email. The service prepares it as `policy.email_prepared` says.
+1. `input.start` · A person names their own contact by its current email address, as `policy.found_by_email` says, and gives the new current email. The service prepares it as `policy.email_prepared` says.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
-| `contact` | Contact | Text, the contact id | Yes | `rule.permission` | `rule.permission` |
+| `contact` | Contact | Text, the contact's current email | Yes | `rule.permission` | `rule.permission` |
 | `current_email` | New current email | Text | Yes | `rule.valid_email` | `rule.valid_email` |
 
 ### Refusals, checked in row order
@@ -33,12 +33,12 @@
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently from the contacts its setup registers.
+1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
 2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.changes_email` | Bachi Peachy registered | Bachi Peachy changes her email to `fakepeachy+new@gmail.com` | `end.changed`. The registration email stays `fakepeachy@gmail.com` |
-| `case.email_taken` | Bachi Peachy and Gomer registered | Bachi Peachy changes her email to `gomer.adams@omnibachi.org` | `rule.email_taken` |
-| `case.invalid_email` | Bachi Peachy registered | Bachi Peachy changes her email to `fakepeachy@gmail` | `rule.valid_email` |
+| `case.changes_email` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | Current email `fakepeachy+new@gmail.com` | `end.changed`. The registration email stays `fakepeachy@gmail.com` |
+| `case.email_taken` | Bachi Peachy and Gomer registered, Bachi Peachy completed | Current email `gomer.adams@omnibachi.org` | `rule.email_taken` |
+| `case.invalid_email` | Bachi Peachy registered and completed | Current email `fakepeachy@gmail` | `rule.valid_email` |
 | `case.unnamed_caller` | Bachi Peachy registered | A caller the platform cannot name changes Bachi Peachy's email | `rule.permission` |

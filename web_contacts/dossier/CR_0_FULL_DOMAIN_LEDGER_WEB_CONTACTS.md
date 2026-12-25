@@ -18,106 +18,15 @@ name: web_contacts
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database, and sends a link to log in. A new person who wants no wallet needs no identity check (KYC): the service saves them, and web_mail sends “Thank you for registering.” A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not in it.
+statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
 leaves_out:
-  - Sending the thank-you, which slice 2's web_mail does.
-  - KYC review, which slice 2 adds.
-  - Login and its link, which slice 2 adds.
-  - Opening a wallet, which slice 2's web_wallet does.
-  - The other members' check of each caller, which slice 2 adds to each member.
+  - KYC review, which CR_1 adds.
+  - Login and its link, which a later slice adds.
+  - Opening a wallet, which web_wallet does after KYC.
+  - The other members' check of each caller, which each member adds.
+  - A forget request to another member, which CR_1 adds with web_wallet's enrollment.
+  - A person's view of their own contact, which comes with login.
   - Real sign-in security.
-clarified:
-  - asked: May the worker add a one-paragraph summary of the requirements?
-    answered_in:
-      - purpose.summary
-  - asked: What may a person do, and never do? Who else takes part?
-    answered_in:
-      - actor.person
-      - actor.contacts_administrator
-      - actor.member_domain
-  - asked: How does the service know who asks?
-    answered_in:
-      - actor.person
-  - asked: Do web_mail or the KYC reviewer call web_contacts?
-    answered_in:
-      - scope.later
-  - asked: Which fields does registration take, and when is each valid? What may a name hold?
-    answered_in:
-      - register_contact/input.start
-      - register_contact/first_name
-      - register_contact/middle_name
-      - register_contact/last_name
-      - register_contact/current_email
-      - register_contact/web_wallet
-      - register_contact/input.prepare
-      - policy.email_prepared
-  - asked: Which statuses can registration end in, and which comes first?
-    answered_in:
-      - policy.check_order
-      - register_contact/rule.permission
-      - register_contact/rule.required_entries
-      - register_contact/rule.valid_names
-      - register_contact/rule.valid_email
-      - register_contact/rule.already_registered
-      - register_contact/end.registered
-      - register_contact/end.registered_with_wallet
-  - asked: A refusal announces no event. How does a duplicate get its login link?
-    answered_in:
-      - register_contact/rule.already_registered
-  - asked: Which upkeep operations exist, and may any other field change?
-    answered_in:
-      - policy.upkeep_refusal
-      - view_contact/step.show
-      - list_contacts/step.list
-      - change_contact_email/step.replace
-      - forget_contact/step.delete
-      - policy.no_other_change
-  - asked: How does another member check that a caller is registered, and what does it learn?
-    answered_in:
-      - verify_person/step.answer
-  - asked: When are two registrations the same person, and what of the same request twice or after forgetting?
-    answered_in:
-      - policy.email_taken
-      - policy.email_key
-      - policy.forget_frees
-      - policy.email_as_written
-      - policy.retries
-  - asked: Which fields does the contact hold, now and for every later slice?
-    answered_in:
-      - policy.one_record
-      - record.contact.contact_id
-      - record.contact.first_name
-      - record.contact.middle_name
-      - record.contact.last_name
-      - record.contact.current_email
-      - record.contact.registration_email
-      - record.contact.web_wallet
-      - record.contact.stage
-      - record.contact.kyc_grounds
-      - record.contact.wallet_address
-  - asked: Where do people inspect the contacts database, and is it the store?
-    answered_in:
-      - privacy.contacts_file
-  - asked: How does web_wallet know a person without knowing who they are?
-    answered_in:
-      - record.contact.wallet_address
-      - privacy.no_personal_details
-  - asked: What stays private, and what does the activity trail hold?
-    answered_in:
-      - privacy.no_personal_details
-      - privacy.activity_trail
-      - policy.forget_frees
-  - asked: Which events does the domain announce, and who picks them up?
-    answered_in:
-      - scope.later
-      - scope.thank_you_notice
-      - scope.kyc_review
-      - scope.login
-      - scope.open_wallet
-      - scope.verify_callers
-  - asked: Which cast do the examples use, and how does an example show a mistake?
-    answered_in:
-      - testing.cast
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -174,6 +83,50 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   updates: nothing
   messages:
     - Not authorized.
+- through: a reply from web_mail_client
+  enters:
+    contact: the contact the notice request was about
+  sees: the outcome
+  updates: moves the contact to registered
+  messages:
+    - Not authorized.
+- through: a reply from web_mail_client, or the notice deadline
+  enters:
+    contact: the contact the notice request was about
+  sees: the outcome
+  updates: moves the contact to notice failed
+  messages:
+    - Not authorized.
+- through: a reply from web_mail_client
+  enters:
+    contact: the contact the notice request was about
+  sees: the outcome
+  updates: moves the contact to notice uncertain
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: one status
+  updates: moves the contact back to awaiting notice, and asks for a new notice
+  messages:
+    - Not authorized.
+    - The notice is on its way again.
+    - Only a failed notice is retried.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: one status
+  updates: moves the contact to notice failed
+  messages:
+    - Not authorized.
+- through: an interactive request from web_mail_client
+  enters:
+    contact: web_contacts' reference for the person
+  sees: the current email, which it keeps nowhere
+  updates: nothing
+  messages:
+    - Not authorized.
 ```
 
 ### Back office: the support staff's view
@@ -214,8 +167,9 @@ owner: the web_contacts domain owner
 `one` · seeds the domain profile, and `DPAU` for an authority · traces `6c` §4, §5, DP-3, DP-4
 answers: `authority`, with its `basis` and optionally its `owner`, the principal who owns the domain, holds the role `domain owner` without a holding record and assigns every other role; or `concern`, with the authority it is a concern `of`
 ```yaml
-concern:
-  of: platform::PPAU_DOMAINS
+authority:
+  basis: web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
+  owner: bachipeachy@gmail.com
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -230,11 +184,17 @@ fields: `domain`, `surface`
 fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: person
+  kind: person
   identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
 - actor: contacts administrator
-  identified_by: the name contacts administrator, which the service takes on trust. The service reads that authorization and never grants it.
+  kind: role
+  identified_by: the email address of a person who holds the role contacts administrator, which the domain owner assigns and revokes. The person proves the address by opening the sign-in link the platform mails to it.
 - actor: member domain
+  kind: member
   identified_by: the name member domain, which the platform gives a call from another member of the federation, such as web_fun. Slice 2's federation names its members.
+- actor: web_mail_client
+  kind: member
+  identified_by: the name web_mail_client, which the platform gives a reply or a request it relays from that member. The service reads that name and never grants it.
 ```
 
 ### B-5 · authorization · Which actors may call each operation, and when?
@@ -244,7 +204,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: register contact
   actors:
     - person
-  when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
+  when: actor.role == 'person'
   refuses_with: Registration is not available.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -253,8 +213,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
   actors:
     - person
     - contacts administrator
-  when: actor.name != ''
-  guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+  when: actor.role == 'person' || actor.role == 'contacts administrator'
+  guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads the contact
@@ -262,7 +222,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: list contacts
   actors:
     - contacts administrator
-  when: actor.name == 'contacts administrator'
+  when: actor.role == 'contacts administrator'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any contact
@@ -270,7 +230,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: change contact email
   actors:
     - person
-  when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
+  when: actor.role == 'person'
   guard: contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
@@ -280,8 +240,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
   actors:
     - person
     - contacts administrator
-  when: actor.name != ''
-  guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+  when: actor.role == 'person' || actor.role == 'contacts administrator'
+  guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -289,11 +249,59 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: verify person
   actors:
     - member domain
-  when: actor.name == 'member domain'
+  when: actor.role == 'member domain'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any contact
   reason: web_contacts is the single source of people. Every other member serves only a registered person
+- operation: complete registration
+  actors:
+    - web_mail_client
+  when: actor.role == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the notice's reply completes a registration (workflow.complete_registration)
+- operation: fail notice
+  actors:
+    - web_mail_client
+  when: actor.role == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the notice's reply or its deadline fails a notice (workflow.fail_notice)
+- operation: mark notice uncertain
+  actors:
+    - web_mail_client
+  when: actor.role == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the notice's reply says the mail server's answer was lost (workflow.mark_notice_uncertain)
+- operation: retry notice
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: the administrator retries only a notice that failed for certain (workflow.retry_notice)
+- operation: confirm non-delivery
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the administrator, who checked with the person, confirms that no email arrived (workflow.confirm_non_delivery)
+- operation: give address
+  actors:
+    - web_mail_client
+  when: actor.role == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads the contact
+  reason: web_mail_client needs the address only to send a pending notice (workflow.give_address)
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -343,6 +351,41 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
   result_classes:
     person verified: accepted
     refused: refused
+- operation: complete registration
+  public_name: contacts.complete_registration
+  result_classes:
+    registration completed: accepted
+    refused: refused
+- operation: fail notice
+  public_name: contacts.fail_notice
+  result_classes:
+    notice failed: accepted
+    refused: refused
+- operation: mark notice uncertain
+  public_name: contacts.mark_notice_uncertain
+  result_classes:
+    notice uncertain: accepted
+    refused: refused
+- operation: retry notice
+  public_name: contacts.retry_notice
+  result_classes:
+    notice retried: accepted
+    refused, notice not failed: refused
+    refused: refused
+  says:
+    notice retried: The notice is on its way again.
+    refused, notice not failed: Only a failed notice is retried.
+- operation: confirm non-delivery
+  public_name: contacts.confirm_non_delivery
+  result_classes:
+    non-delivery confirmed: accepted
+    refused: refused
+- operation: give address
+  public_name: contacts.give_address
+  result_classes:
+    address given: accepted
+    refused, notice not pending: refused
+    refused: refused
 ```
 
 ### B-7 · subdomain · Which parts of the domain own their own records?
@@ -357,7 +400,8 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-[]
+- federation: web
+  reason: The web federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
 ```
 
 ## O. Operations
@@ -370,7 +414,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   subdomain: contacts
   does: create
   thing: contact
-  creates: a contact at registered, with the contact id the platform assigns
+  creates: a contact at awaiting notice, with the contact id the platform assigns
   inputs:
     first name:
       type: text
@@ -404,9 +448,16 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   affects:
     contact:
       change: created
-      to: registered
+      to: awaiting notice
       copies:
         registration email: current email
+  requests:
+    - from: web_mail_client
+      service: notice
+      on: contact registered
+      about: contact
+      takes:
+        reference: reference
   type: simple
 - operation: view contact
   subdomain: contacts
@@ -416,7 +467,8 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     contact:
       type: text
       required: true
-      means: the contact id
+      means: the contact's current email address
+      by: current email
   outcomes:
     - contact viewed
     - refused
@@ -450,7 +502,10 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       stage: stage
     same_when: exactly
     states:
+      - awaiting notice
       - registered
+      - notice failed
+      - notice uncertain
     when_none_given: lists every record
   visible:
     - first name
@@ -472,7 +527,8 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     contact:
       type: text
       required: true
-      means: the contact id
+      means: the contact's current email address
+      by: current email
     current email:
       type: text
       required: true
@@ -503,7 +559,8 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     contact:
       type: text
       required: true
-      means: the contact id
+      means: the contact's current email address
+      by: current email
   outcomes:
     - contact forgotten
     - refused
@@ -514,7 +571,11 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   affects:
     contact:
       change: deleted
-      from: registered
+      from:
+        - registered
+        - awaiting notice
+        - notice failed
+        - notice uncertain
       to: deleted
       erases:
         - middle name
@@ -546,6 +607,158 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   visible: []
   at_most: 1
   answers: registered
+  type: simple
+- operation: complete registration
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - registration completed
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: registered
+      from: awaiting notice
+      to: registered
+  type: simple
+- operation: fail notice
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - notice failed
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: notice failed
+      from: awaiting notice
+      to: notice failed
+  type: simple
+- operation: mark notice uncertain
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - notice uncertain
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: notice uncertain
+      from: awaiting notice
+      to: notice uncertain
+  type: simple
+- operation: retry notice
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact's current email address
+      by: current email
+  outcomes:
+    - notice retried
+    - refused, notice not failed
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused, notice not failed
+  affects:
+    contact:
+      change: awaiting notice
+      from: notice failed
+      to: awaiting notice
+  requests:
+    - from: web_mail_client
+      service: notice
+      on: notice retried
+      about: contact
+      takes:
+        reference: reference
+  type: simple
+- operation: confirm non-delivery
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact's current email address
+      by: current email
+  outcomes:
+    - non-delivery confirmed
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: notice failed
+      from: notice uncertain
+      to: notice failed
+  type: simple
+- operation: give address
+  subdomain: contacts
+  does: read
+  thing: contact
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact web_mail_client names by web_contacts' reference
+  outcomes:
+    - address given
+    - refused, notice not pending
+    - refused
+  finds:
+    contact:
+      missing: refused, notice not pending
+      out_of_state: refused, notice not pending
+      in:
+        - awaiting notice
+  visible:
+    - current email
   type: simple
 ```
 
@@ -605,6 +818,38 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
     - contact
 - operation: verify person
   event: person verified
+  carries: []
+- operation: complete registration
+  event: registration completed
+  meaning: A person's notice reached them, and they are registered.
+  carries:
+    - contact
+  fields:
+    contact:
+      - web wallet
+- operation: fail notice
+  event: notice failed
+  meaning: A person's notice did not go out, or no reply came in time.
+  carries:
+    - contact
+- operation: mark notice uncertain
+  event: notice uncertain
+  meaning: The mail server's answer about a person's notice was lost.
+  carries:
+    - contact
+- operation: retry notice
+  event: notice retried
+  meaning: The administrator asked for a failed notice again.
+  carries:
+    - contact
+- operation: confirm non-delivery
+  event: non-delivery confirmed
+  meaning: The administrator confirmed that an uncertain notice never arrived.
+  carries:
+    - contact
+- operation: give address
+  event: address given
+  meaning: web_contacts gave web_mail_client an address for a pending notice, and kept no copy.
   carries: []
 ```
 
@@ -724,7 +969,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: contact viewed
   keeps: a trail entry
   because: the contact's current email is the caller's
@@ -732,7 +977,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: fakepeachy@gmail.com
   given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
   request:
-    contact: @register_contact/case.wallet_left_out
+    contact: gomer.adams@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
@@ -742,7 +987,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: refused
   shows:
     message: Not authorized.
@@ -766,18 +1011,18 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: only the administrator lists contacts
 - when: change contact email
   caller: person
-  given: the contact of register_contact/case.wants_wallet
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
     current email: fakepeachy+new@gmail.com
   then: contact email changed
   keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
   because: no contact uses the new address
 - when: change contact email
   caller: person
-  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
     current email: gomer.adams@omnibachi.org
   then: refused, email already registered
   shows:
@@ -786,9 +1031,9 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: Gomer's contact uses the address
 - when: change contact email
   caller: fakepeachy@gmail.com
-  given: the contact of register_contact/case.wants_wallet
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
     current email: fakepeachy@gmail
   then: refused
   shows:
@@ -799,7 +1044,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
     current email: fakepeachy+new@gmail.com
   then: refused
   shows:
@@ -808,7 +1053,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the authorization refuses a request with no name
 - when: register contact
   caller: person
-  given: the contact of register_contact/case.wants_wallet, whose current email changed as in change_contact_email/case.changes_email
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose current email changed as in change_contact_email/case.changes_email
   request:
     first name: Isha
     last name: Adams
@@ -820,9 +1065,9 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the address is Bachi Peachy's registration email, the contact's key
 - when: forget contact
   caller: person
-  given: the contact of register_contact/case.wants_wallet
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -832,7 +1077,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: refused
   shows:
     message: Not authorized.
@@ -840,7 +1085,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the authorization refuses a request with no name
 - when: register contact
   caller: person
-  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent and forgotten as in forget_contact/case.person_forgets
   request:
     first name: Bachi
     last name: Peachy
@@ -849,13 +1094,13 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   then: contact registered
   shows:
     message: Thank you for registering. We will send another email after a wallet is set up.
-  keeps: a new contact at registered, with a new contact id
+  keeps: a new contact at awaiting notice, with a new contact id
   because: forgetting deleted the old contact, so its addresses are free
 - when: forget contact
   caller: contacts administrator
-  given: the contact of register_contact/case.wallet_left_out
+  given: the contact of register_contact/case.wallet_left_out, registered as in complete_registration/case.gomer_notice_sent
   request:
-    contact: @register_contact/case.wallet_left_out
+    contact: gomer.adams@omnibachi.org
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -863,7 +1108,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the administrator may forget any contact
 - when: verify person
   caller: member domain
-  given: the contact of register_contact/case.wants_wallet
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
     current email: fakepeachy@gmail.com
   then: person verified
@@ -895,20 +1140,288 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   then: person verified
   keeps: a trail entry
   because: the answer is not registered; an empty address matches nobody
+- when: complete registration
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: registration completed
+  keeps: the contact at registered, and a trail entry
+  because: the notice reached the person
+- when: complete registration
+  caller: web_mail_client
+  given: the contact of register_contact/case.wallet_left_out, awaiting notice
+  request:
+    contact: @register_contact/case.wallet_left_out
+  then: registration completed
+  keeps: the contact at registered, and a trail entry
+  because: the notice reached the person
+- when: complete registration
+  caller: fakepeachy@gmail.com
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_mail_client's reply completes a registration
+- when: fail notice
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: notice failed
+  keeps: the contact at notice failed, and a trail entry
+  because: the mail server refused the notice
+- when: fail notice
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the administrator never fails a notice by hand
+- when: mark notice uncertain
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: notice uncertain
+  keeps: the contact at notice uncertain, and a trail entry
+  because: the person may have the email
+- when: retry notice
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
+  request:
+    contact: fakepeachy@gmail.com
+  then: notice retried
+  shows:
+    message: The notice is on its way again.
+  keeps: the contact at awaiting notice, a new notice request, and a trail entry
+  because: a failed notice may be sent again
+- when: retry notice
+  caller: fakepeachy@gmail.com
+  given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
+  request:
+    contact: fakepeachy@gmail.com
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator retries a notice
+- when: retry notice
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: fakepeachy@gmail.com
+  then: refused, notice not failed
+  shows:
+    message: Only a failed notice is retried.
+  keeps: only a trail entry
+  because: only a failed notice is retried
+- when: confirm non-delivery
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
+  request:
+    contact: fakepeachy@gmail.com
+  then: non-delivery confirmed
+  keeps: the contact at notice failed, and a trail entry
+  because: the administrator checked with the person
+- when: confirm non-delivery
+  caller: fakepeachy@gmail.com
+  given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
+  request:
+    contact: fakepeachy@gmail.com
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator confirms non-delivery
+- when: give address
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: address given
+  keeps: a trail entry that holds no address
+  because: the contact awaits its notice
+- when: give address
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused, notice not pending
+  keeps: only a trail entry
+  because: web_contacts gives the address only for a pending notice
+- when: give address
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_mail_client asks for an address
+- when: verify person
+  caller: member domain
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    current email: fakepeachy@gmail.com
+  then: person verified
+  keeps: a trail entry
+  because: the answer is not registered while the notice waits
+- when: mark notice uncertain
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the administrator never marks a notice uncertain by hand
+- when: forget contact
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: fakepeachy@gmail.com
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a person may be forgotten at every stage
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, at notice failed as in fail_notice/case.notice_not_sent
+  request:
+    contact: fakepeachy@gmail.com
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: a failed notice holds no person back from being forgotten
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, at notice uncertain as in mark_notice_uncertain/case.answer_lost
+  request:
+    contact: fakepeachy@gmail.com
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: an uncertain notice holds no person back from being forgotten
+- when: give address
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.notice_waits while the notice waited
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused, notice not pending
+  keeps: only a trail entry
+  because: the contact is deleted, so no notice is pending for it
+- when: forget contact
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email fakepeachy+new@gmail.com as in change_contact_email/case.changes_email
+  request:
+    contact: fakepeachy+new@gmail.com
+  then: contact forgotten
+  shows:
+    message: The contact is deleted.
+  keeps: no contact, and a trail entry
+  because: the administrator may forget any contact
+- when: register contact
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, which changed its email as in change_contact_email/case.changes_email and was forgotten as in forget_contact/case.changed_email
+  request:
+    first name: Liam
+    current email: fakepeachy@gmail.com
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
+  because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
 ```
 
 ### O-6 · listens · Which operation does an event start?
 `many` · seeds `DPCN`, `DBTI` · traces `3a` §8
 fields: `operation`, the O-1 operation the answer starts; one of `event`, `request` or `reply`, what starts it; `from`, the member whose event, request or reply it is; `outcome`, for a reply, the reply's outcome; `inputs`, one for each input of the operation the answer fills, each with `input` and one of `carried`, `field`, `value` or `about`; `when`, for a join, the `carried` state or the record a reply is about, and the lifecycle states it must stand `in`; `holds` in CEL over `event`, the values the event carries, when the domain acts only on some of them; `refuses_with`, with `holds`; `reason`, why the domain lets the answer start the operation. An `event` is an O-4 event another operation announces, or with `from` an event another member of a federation publishes: each input then names `carried`, one of the C-1 states the event carries, and `field`, one of the fields O-4 says the event carries with that state, or none for the state's identifier, or `value`, a fixed text in place of `carried`. A `request` names a C-7 service the domain serves, with `from`, the member whose requests start the operation: each input then names `field`, one of the fields the service takes, or `value`, a fixed text. A `reply` names the C-7 service of the member `from` that the domain asked, with `outcome`, the reply's outcome: each input then names `about`, which takes the record the request was about, or `field`, one of the fields the reply gives; and `when` names only `in`, the lifecycle states that record must stand in. The event, request or reply grants no authority: the answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
 ```yaml
-[]
+- operation: give address
+  request: address
+  from: web_mail_client
+  inputs:
+    - input: contact
+      field: reference
+  reason: web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds
+- operation: complete registration
+  reply: notice
+  from: web_mail_client
+  outcome: notice sent
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: a person is registered once the notice reaches them
+- operation: fail notice
+  reply: notice
+  from: web_mail_client
+  outcome: notice not sent
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: the mail server refused the notice, so the administrator may retry it
+- operation: fail notice
+  reply: notice
+  from: web_mail_client
+  outcome: no address
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: web_mail_client sent nothing, so the administrator may retry it
+- operation: fail notice
+  reply: notice
+  from: web_mail_client
+  outcome: refused
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: web_mail_client refused the request, so nothing was sent
+- operation: mark notice uncertain
+  reply: notice
+  from: web_mail_client
+  outcome: notice uncertain
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - awaiting notice
+  reason: the person may have the email, so nobody sends it again on their own
 ```
 
 ### O-7 · waits · Which operation does time start?
 `many` · seeds `DPCN`, `DBTI` · traces `3a` §8
 fields: `operation`, the O-1 operation time starts, which changes an existing record of the C-1 state `record`; `record`; `state`, a lifecycle state of the record that is not final; `after`, a whole number of seconds the record may stand in the state; `reason`, why the domain lets time start the operation. The run takes only the record that waited. The answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
 ```yaml
-[]
+- operation: fail notice
+  record: contact
+  state: awaiting notice
+  after: 900
+  reason: a person should not wait without end for their registration to complete
 ```
 
 ## C. Capabilities
@@ -920,19 +1433,46 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
 - state: contact
   lifecycle:
     states:
+      - awaiting notice
       - registered
+      - notice failed
+      - notice uncertain
       - deleted
     initial:
-      - registered
+      - awaiting notice
     final:
       - deleted
     transitions:
-      - to: registered
+      - to: awaiting notice
         by: register contact
+      - from: awaiting notice
+        to: registered
+        by: complete registration
+      - from: awaiting notice
+        to: notice failed
+        by: fail notice
+      - from: awaiting notice
+        to: notice uncertain
+        by: mark notice uncertain
+      - from: notice failed
+        to: awaiting notice
+        by: retry notice
+      - from: notice uncertain
+        to: notice failed
+        by: confirm non-delivery
       - from: registered
         to: registered
         by: change contact email
       - from: registered
+        to: deleted
+        by: forget contact
+      - from: awaiting notice
+        to: deleted
+        by: forget contact
+      - from: notice failed
+        to: deleted
+        by: forget contact
+      - from: notice uncertain
         to: deleted
         by: forget contact
   subdomain: contacts
@@ -1027,6 +1567,12 @@ fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_wi
     - change contact email
     - forget contact
     - verify person
+    - complete registration
+    - fail notice
+    - mark notice uncertain
+    - retry notice
+    - confirm non-delivery
+    - give address
   platform_records: the requests that the platform refuses before web_contacts runs. The platform keeps them under its own evidence rules.
 ```
 
@@ -1043,7 +1589,23 @@ fields: `operation`; `reaches`, an outside system the platform offers, such as a
 `many` · seeds `DBSC`, `DPCN` · traces `2a` §7.4
 fields: `service`, a word, named once in the domain; `takes`, each field a request holds, with its `type`; a field named `reference` holds the caller's own reference for the record its request is about; `replies`, each reply outcome, with the fields it `gives`, each with its `type`; `delivery`, `queued`, delivered at least once, retried and then parked, or `interactive`, which keeps its caller waiting; `reply_within`, a whole number of seconds a caller waits for a reply; `rule`, one sentence for the delivery class's rule, which the machine writes as a row of the domain constitution; `reason`, why the domain serves the request. An O-6 answer names which operation each request starts
 ```yaml
-[]
+- service: address
+  takes:
+    reference:
+      type: text
+  replies:
+    address given:
+      gives:
+        current email:
+          type: text
+    refused, notice not pending:
+      gives: {}
+    refused:
+      gives: {}
+  delivery: interactive
+  reply_within: 30
+  rule: web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it
+  reason: web_mail_client sends the notice, and needs the address only while it sends
 ```
 
 ### M-1 · binding · Where does a capability run, or keep its state?
@@ -1074,7 +1636,7 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
 - term: web wallet
   means: Yes when the person wants a wallet, otherwise No. The service keeps it as a yes or no value
 - term: stage
-  means: Where a contact stands: registered or deleted
+  means: Where a contact stands: awaiting notice, registered, notice failed, notice uncertain or deleted
 - term: forget
   means: Delete a contact for good, which frees its addresses
 - term: KYC
@@ -1083,6 +1645,10 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
   means: The pseudonymous account web_wallet knows a person by. Not the contact id
 - term: verify
   means: Answer another member whether a caller is registered. Not to be confused with view
+- term: notice
+  means: The email web_mail_client sends a person who registers. Not the wallet email
+- term: reference
+  means: web_contacts' own reference for a contact, which it gives one member alone. Not the contact id
 ```
 
 ## X. Open and parked

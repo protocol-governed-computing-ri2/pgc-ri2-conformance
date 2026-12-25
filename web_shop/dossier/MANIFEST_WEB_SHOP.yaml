@@ -7,25 +7,4 @@ changes:
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_SHOP.md
     approval:
       by: the web_shop domain owner
-      package: c6d1ed6bdf5d221fbe4552dad13ba27073a3cd6cd617023c7c998189c52285b4
-  - cr: 1
-    request: change_requests/cr_1/CR_1_PARENT_WEB_SHOP.md
-    diff: CR_1_DIFF_WEB_SHOP.md
-    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_SHOP.md
-    approval:
-      by: the web_shop domain owner
-      package: fcb2db0ddd6657a43b19c13f5931656056f3474d73b7452d00dcb862b596c809
-  - cr: 2
-    request: change_requests/cr_2/CR_2_PARENT_WEB_SHOP.md
-    diff: CR_2_DIFF_WEB_SHOP.md
-    ledger: CR_2_FULL_DOMAIN_LEDGER_WEB_SHOP.md
-    approval:
-      by: the web_shop domain owner
-      package: 278338f35d8dcd0887fec94f46c4d652922048c9b710ed0bf858c2cf15bffeda
-  - cr: 3
-    request: change_requests/cr_3/CR_3_PARENT_WEB_SHOP.md
-    diff: CR_3_DIFF_WEB_SHOP.md
-    ledger: CR_3_FULL_DOMAIN_LEDGER_WEB_SHOP.md
-    approval:
-      by: the web_shop domain owner
-      package: d2f260afa0039a9c8aaac47c70d45a6e8e1bc6aacbf180f1da7b90cf3cec86ce
+      package: 227f36bf22b00db38ab313a3763281f2e870f8b79688dd4f58c4de0e0be0db52

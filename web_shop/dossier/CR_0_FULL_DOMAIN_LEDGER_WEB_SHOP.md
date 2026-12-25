@@ -18,10 +18,10 @@ name: web_shop
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: A small online shop on one machine, made to test how a process waits. The shopkeeper lists items and puts units of them on the shelf. A shopper orders one unit and pays for it, the warehouse picks it, and the shop ships it as soon as it is picked. An order left unpaid for an hour cancels itself, and its unit goes back on the shelf. Each unit sells once, so its stage is its order's stage. Every customer holds a wallet: the shopkeeper records each customer by a wallet address, and the shop refuses an order from anyone it has not recorded.
+statement: A small online shop on one machine, made to test how a process waits. The shopkeeper lists items and puts units of them on the shelf. A shopper orders one unit and pays for it, the warehouse picks it, and the shop ships it as soon as it is picked. An order left unpaid for an hour cancels itself, and its unit may be ordered again. Each unit sells once. Only a person who holds a wallet shops: web_contacts vouches for them when they sign in, under its own reference, and the shop never learns who they are. A person joins the shop once, and then pays for, cancels and sees only their own orders.
 leaves_out:
   - Real payment, which a later change takes from the customer's wallet.
-  - Asking another member whether a wallet address is real, which a later change adds.
+  - A list of the units for sale.
   - Accounts and carts.
   - An order of several units, refunds and returns.
   - Picking before payment.
@@ -58,73 +58,101 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
 - through: a web page
   enters:
     unit: the unit's id
-    customer: the customer's wallet address
   sees: one status
   updates: orders the unit
   messages:
-    - Not authorized.
+    - Only a customer may do this. Join the shop first.
     - The unit is ordered for you.
-    - An order needs a recorded customer, who holds a wallet.
     - No unit has this id.
-    - The unit is not on the shelf.
+    - This unit is already ordered.
 - through: a web page
   enters:
-    unit: the unit's id
+    order: the order's id
   sees: one status
   updates: pays for the order
   messages:
-    - Not authorized.
+    - Only a customer may do this. Join the shop first.
     - The order is paid.
-    - No unit has this id.
+    - You have no such order.
     - The order is not awaiting payment.
 - through: a web page
   enters:
-    unit: the unit's id
+    order: the order's id
   sees: one status
-  updates: picks the unit
+  updates: picks the order
   messages:
     - Not authorized.
-    - The unit is picked.
-    - No unit has this id.
+    - The order is picked.
+    - No order has this id.
     - The order is not paid.
 - through: a web page
   enters:
-    unit: the unit's id
+    order: the order's id
   sees: one status
-  updates: ships the unit
+  updates: ships the order
   messages:
     - Not authorized.
     - The order is shipped.
-    - No unit has this id.
+    - No order has this id.
     - The order is not picked.
 - through: a web page
   enters:
-    unit: the unit's id
+    order: the order's id
   sees: one status
-  updates: puts the unit back on the shelf
+  updates: cancels the order, so the unit may be ordered again
   messages:
-    - Not authorized.
+    - Only a customer may do this. Join the shop first.
     - The order is cancelled.
-    - No unit has this id.
+    - You have no such order.
     - The order is not awaiting payment.
 - through: a web page
   enters:
     unit: the unit's id
-  sees: the unit's barcode and stage
+  sees: the unit's item and barcode
   updates: nothing
   messages:
     - Not authorized.
     - No unit has this id.
 - through: a web page
-  enters:
-    wallet address: the person's wallet address
+  enters: {}
   sees: one status
-  updates: records a customer
+  updates: makes the person a customer
   messages:
-    - A customer needs a wallet address.
+    - Only a person who holds a wallet may join.
+    - Welcome to the shop. You may now order.
+    - You have already joined the shop.
+- through: a web page
+  enters:
+    order: the order's id
+  sees: one status
+  updates: cancels the order, so the unit may be ordered again
+  messages:
     - Not authorized.
-    - The customer is recorded.
-    - This customer is already recorded.
+    - The order is expired.
+    - No order has this id.
+    - The order is not awaiting payment.
+- through: a web page
+  enters:
+    stage: a stage, or nothing for every order
+  sees: each order with its id, unit and stage, and never its customer
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    stage: a stage, or nothing for every order
+  sees: their own orders, each with its id, unit and stage
+  updates: nothing
+  messages:
+    - Only a customer may do this. Join the shop first.
+- through: a request from web_contacts
+  enters:
+    customer: web_contacts' own reference for the person
+  sees: the outcome, and nothing else
+  updates: erases the customer's contact reference
+  messages:
+    - Not authorized.
+    - The shop holds nothing that names this person.
 ```
 
 ### Back office: the support staff's view
@@ -143,7 +171,7 @@ fields: `need`, such as a console log for troubleshooting; `for`; `kept`
 fields: `need`, `keeps`, `reviewed_by`, `removed_by`
 ```yaml
 - need: the activity trail
-  keeps: every request, answered or refused, with no wallet address
+  keeps: every request, answered or refused, with no contact reference
   reviewed_by: support staff
   removed_by: nobody; the trail keeps every entry
 ```
@@ -163,6 +191,7 @@ answers: `authority`, with its `basis` and optionally its `owner`, the principal
 ```yaml
 authority:
   basis: The shop takes customers' orders, so its owner decides every change to its rules.
+  owner: bachipeachy@gmail.com
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -177,11 +206,22 @@ fields: `domain`, `surface`
 fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: shopkeeper
-  identified_by: the name a person signs in with, taken on trust until login arrives
+  kind: role
+  identified_by: the sign-in name of a person who holds the role shopkeeper, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
 - actor: shopper
-  identified_by: the name a person signs in with, taken on trust until login arrives
+  kind: person
+  signs_in_through:
+    from: web_contacts
+    service: shopper
+  identified_by: web_contacts' reference for them, which the platform gives in place of their sign-in name. The service reads that reference and never grants it.
 - actor: warehouse
-  identified_by: the name a person signs in with, taken on trust until login arrives
+  kind: role
+  apart_from:
+    - shopkeeper
+  identified_by: the sign-in name of a person who holds the role warehouse, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+- actor: web_contacts
+  kind: member
+  identified_by: the name web_contacts, which the platform gives a service request it relays from that member
 ```
 
 ### B-5 · authorization · Which actors may call each operation, and when?
@@ -191,7 +231,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: add item
   actors:
     - shopkeeper
-  when: actor.name == 'shopkeeper'
+  when: actor.role == 'shopkeeper'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop changes anything
@@ -199,7 +239,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: add unit
   actors:
     - shopkeeper
-  when: actor.name == 'shopkeeper'
+  when: actor.role == 'shopkeeper'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop changes anything
@@ -207,23 +247,25 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: place order
   actors:
     - shopper
-  when: actor.name == 'shopper'
-  refuses_with: Not authorized.
+  account: true
+  when: actor.role == 'shopper'
+  refuses_with: Only a customer may do this. Join the shop first.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop changes anything
-  reason: a shopper orders, as the customer their wallet address names
+  reason: only a customer orders, and the order is theirs alone
 - operation: pay order
   actors:
     - shopper
-  when: actor.name == 'shopper'
-  refuses_with: Not authorized.
+  account: true
+  when: actor.role == 'shopper'
+  refuses_with: Only a customer may do this. Join the shop first.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop changes anything
-  reason: a shopper pays for their order
+  reason: a customer pays for their own order
 - operation: pick order
   actors:
     - warehouse
-  when: actor.name == 'warehouse'
+  when: actor.role == 'warehouse'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop changes anything
@@ -231,37 +273,73 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: ship order
   actors:
     - warehouse
-  when: actor.name == 'warehouse'
+  when: actor.role == 'warehouse'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop changes anything
-  reason: the warehouse ships by hand, when the shop has not already shipped the unit
+  reason: the warehouse ships by hand, when the shop has not already shipped the order
 - operation: cancel order
   actors:
     - shopper
-  when: actor.name == 'shopper'
-  refuses_with: Not authorized.
+  account: true
+  when: actor.role == 'shopper'
+  refuses_with: Only a customer may do this. Join the shop first.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop changes anything
-  reason: a shopper may cancel an order not yet paid
+  reason: a customer may cancel their own order until they pay
 - operation: view unit
   actors:
     - shopkeeper
     - shopper
     - warehouse
-  when: actor.name != ''
+  when: actor.role == 'shopkeeper' || actor.role == 'shopper' || actor.role == 'warehouse'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop reads anything
-  reason: anyone who gives a name may see where a unit stands
-- operation: record customer
+  reason: anyone who gives a name may see a unit
+- operation: join shop
+  actors:
+    - shopper
+  account: true
+  when: actor.role == 'shopper'
+  refuses_with: Only a person who holds a wallet may join.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_shop changes anything
+  reason: web_contacts vouches for a wallet holder, and the shop trusts that
+- operation: expire order
   actors:
     - shopkeeper
-  when: actor.name == 'shopkeeper'
+  when: actor.role == 'shopkeeper'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_shop changes anything
-  reason: the shopkeeper decides who may order, until web_contacts does
+  reason: the shopkeeper may free a unit by hand before the hour does
+- operation: list orders
+  actors:
+    - shopkeeper
+    - warehouse
+  when: actor.role == 'shopkeeper' || actor.role == 'warehouse'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_shop reads anything
+  reason: the warehouse finds what to pick, and the shopkeeper sees what sold
+- operation: list my orders
+  actors:
+    - shopper
+  account: true
+  when: actor.role == 'shopper'
+  refuses_with: Only a customer may do this. Join the shop first.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_shop reads anything
+  reason: a customer sees only their own orders
+- operation: forget customer
+  actors:
+    - web_contacts
+  when: actor.name == 'web_contacts'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_shop changes anything
+  reason: only web_contacts forgets a person, when it forgets the contact
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -292,58 +370,56 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
   public_name: shop.place_order
   result_classes:
     order placed: accepted
-    refused, no wallet: refused
     refused, unit not stocked: refused
-    refused, unit not on the shelf: refused
+    refused, unit already ordered: refused
     refused: refused
   says:
     order placed: The unit is ordered for you.
-    refused, no wallet: An order needs a recorded customer, who holds a wallet.
     refused, unit not stocked: No unit has this id.
-    refused, unit not on the shelf: The unit is not on the shelf.
+    refused, unit already ordered: This unit is already ordered.
 - operation: pay order
   public_name: shop.pay_order
   result_classes:
     order paid: accepted
-    refused, unit not stocked: refused
+    refused, order unknown: refused
     refused, not awaiting payment: refused
     refused: refused
   says:
     order paid: The order is paid.
-    refused, unit not stocked: No unit has this id.
+    refused, order unknown: You have no such order.
     refused, not awaiting payment: The order is not awaiting payment.
 - operation: pick order
   public_name: shop.pick_order
   result_classes:
     order picked: accepted
-    refused, unit not stocked: refused
+    refused, order unknown: refused
     refused, not paid: refused
     refused: refused
   says:
-    order picked: The unit is picked.
-    refused, unit not stocked: No unit has this id.
+    order picked: The order is picked.
+    refused, order unknown: No order has this id.
     refused, not paid: The order is not paid.
 - operation: ship order
   public_name: shop.ship_order
   result_classes:
     order shipped: accepted
-    refused, unit not stocked: refused
+    refused, order unknown: refused
     refused, not picked: refused
     refused: refused
   says:
     order shipped: The order is shipped.
-    refused, unit not stocked: No unit has this id.
+    refused, order unknown: No order has this id.
     refused, not picked: The order is not picked.
 - operation: cancel order
   public_name: shop.cancel_order
   result_classes:
     order cancelled: accepted
-    refused, unit not stocked: refused
+    refused, order unknown: refused
     refused, not awaiting payment: refused
     refused: refused
   says:
     order cancelled: The order is cancelled.
-    refused, unit not stocked: No unit has this id.
+    refused, order unknown: You have no such order.
     refused, not awaiting payment: The order is not awaiting payment.
 - operation: view unit
   public_name: shop.view_unit
@@ -353,15 +429,43 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     refused: refused
   says:
     refused, unit not stocked: No unit has this id.
-- operation: record customer
-  public_name: shop.record_customer
+- operation: join shop
+  public_name: shop.join_shop
   result_classes:
-    customer recorded: accepted
-    refused, customer known: refused
+    shop joined: accepted
+    refused, already joined: refused
     refused: refused
   says:
-    customer recorded: The customer is recorded.
-    refused, customer known: This customer is already recorded.
+    shop joined: Welcome to the shop. You may now order.
+    refused, already joined: You have already joined the shop.
+- operation: expire order
+  public_name: shop.expire_order
+  result_classes:
+    order expired: accepted
+    refused, order unknown: refused
+    refused, not awaiting payment: refused
+    refused: refused
+  says:
+    order expired: The order is expired.
+    refused, order unknown: No order has this id.
+    refused, not awaiting payment: The order is not awaiting payment.
+- operation: list orders
+  public_name: shop.list_orders
+  result_classes:
+    orders listed: accepted
+    refused: refused
+- operation: list my orders
+  public_name: shop.my_orders
+  result_classes:
+    my orders listed: accepted
+    refused: refused
+- operation: forget customer
+  public_name: shop.forget
+  result_classes:
+    settled: accepted
+    refused: refused
+  says:
+    settled: The shop holds nothing that names this person.
 ```
 
 ### B-7 · subdomain · Which parts of the domain own their own records?
@@ -376,7 +480,8 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 `many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
-[]
+- federation: web
+  reason: The web federation lets web_shop ask web_contacts whether a signed-in person holds a wallet.
 ```
 
 ## O. Operations
@@ -441,60 +546,51 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   type: simple
 - operation: place order
   subdomain: shop
-  does: change
-  thing: unit
-  may_change: the unit's stage, from on shelf to ordered, and its customer
-  keeps: the unit's barcode and its item
+  does: create
+  thing: order
+  creates: an order at ordered, for one unit, owned by the customer who places it
   inputs:
     unit:
       type: text
       required: true
       means: the unit's id
-    customer:
-      type: text
-      required: true
-      by: wallet address
-      means: the customer's wallet address
   outcomes:
     - order placed
-    - refused, no wallet
     - refused, unit not stocked
-    - refused, unit not on the shelf
+    - refused, unit already ordered
     - refused
   finds:
-    customer:
-      missing: refused, no wallet
     unit:
       missing: refused, unit not stocked
-      out_of_state: refused, unit not on the shelf
+  refuses:
+    refused, unit already ordered: unit
   affects:
-    unit:
-      change: ordered
-      from: on shelf
+    order:
+      change: created
       to: ordered
   type: simple
 - operation: pay order
   subdomain: shop
   does: change
-  thing: unit
-  may_change: the unit's stage, from ordered to paid
-  keeps: the unit's barcode and its item
+  thing: order
+  may_change: the order's stage, from ordered to paid
+  keeps: the order's unit and its customer
   inputs:
-    unit:
+    order:
       type: text
       required: true
-      means: the unit's id
+      means: the order's id
   outcomes:
     - order paid
-    - refused, unit not stocked
+    - refused, order unknown
     - refused, not awaiting payment
     - refused
   finds:
-    unit:
-      missing: refused, unit not stocked
+    order:
+      missing: refused, order unknown
       out_of_state: refused, not awaiting payment
   affects:
-    unit:
+    order:
       change: paid
       from: ordered
       to: paid
@@ -502,25 +598,25 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
 - operation: pick order
   subdomain: shop
   does: change
-  thing: unit
-  may_change: the unit's stage, from paid to picked
-  keeps: the unit's barcode and its item
+  thing: order
+  may_change: the order's stage, from paid to picked
+  keeps: the order's unit and its customer
   inputs:
-    unit:
+    order:
       type: text
       required: true
-      means: the unit's id
+      means: the order's id
   outcomes:
     - order picked
-    - refused, unit not stocked
+    - refused, order unknown
     - refused, not paid
     - refused
   finds:
-    unit:
-      missing: refused, unit not stocked
+    order:
+      missing: refused, order unknown
       out_of_state: refused, not paid
   affects:
-    unit:
+    order:
       change: picked
       from: paid
       to: picked
@@ -528,25 +624,25 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
 - operation: ship order
   subdomain: shop
   does: change
-  thing: unit
-  may_change: the unit's stage, from picked to shipped
-  keeps: the unit's barcode and its item
+  thing: order
+  may_change: the order's stage, from picked to shipped
+  keeps: the order's unit and its customer
   inputs:
-    unit:
+    order:
       type: text
       required: true
-      means: the unit's id
+      means: the order's id
   outcomes:
     - order shipped
-    - refused, unit not stocked
+    - refused, order unknown
     - refused, not picked
     - refused
   finds:
-    unit:
-      missing: refused, unit not stocked
+    order:
+      missing: refused, order unknown
       out_of_state: refused, not picked
   affects:
-    unit:
+    order:
       change: shipped
       from: picked
       to: shipped
@@ -554,30 +650,28 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
 - operation: cancel order
   subdomain: shop
   does: change
-  thing: unit
-  may_change: the unit's stage, from ordered back to on shelf, and its customer, which the cancel erases
-  keeps: the unit's barcode and its item
+  thing: order
+  may_change: the order's stage
+  keeps: the order, its customer and its unit; the unit may be ordered again
   inputs:
-    unit:
+    order:
       type: text
       required: true
-      means: the unit's id
+      means: the order's id
   outcomes:
     - order cancelled
-    - refused, unit not stocked
+    - refused, order unknown
     - refused, not awaiting payment
     - refused
   finds:
-    unit:
-      missing: refused, unit not stocked
+    order:
+      missing: refused, order unknown
       out_of_state: refused, not awaiting payment
   affects:
-    unit:
-      change: back on the shelf
+    order:
+      change: cancelled
       from: ordered
-      to: on shelf
-      erases:
-        - customer
+      to: cancelled
   type: simple
 - operation: view unit
   subdomain: shop
@@ -596,29 +690,134 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     unit:
       missing: refused, unit not stocked
   visible:
+    - item
     - barcode
-    - stage
   type: simple
-- operation: record customer
+- operation: join shop
   subdomain: shop
   does: create
   thing: customer
-  creates: a customer who may order, known by a wallet address
-  inputs:
-    wallet address:
-      type: text
-      required: true
-      means: the wallet address web_wallet shows the person
+  creates: a customer, known only by web_contacts' reference for the person
+  inputs: {}
   outcomes:
-    - customer recorded
-    - refused, customer known
+    - shop joined
+    - refused, already joined
     - refused
   refuses:
-    refused, customer known: wallet address
+    refused, already joined: contact reference
   affects:
     customer:
       change: created
-      to: recorded
+      to: joined
+  type: simple
+- operation: expire order
+  subdomain: shop
+  does: change
+  thing: order
+  may_change: the order's stage
+  keeps: the order, its customer and its unit; the unit may be ordered again
+  inputs:
+    order:
+      type: text
+      required: true
+      means: the order's id
+  outcomes:
+    - order expired
+    - refused, order unknown
+    - refused, not awaiting payment
+    - refused
+  finds:
+    order:
+      missing: refused, order unknown
+      out_of_state: refused, not awaiting payment
+  affects:
+    order:
+      change: cancelled
+      from: ordered
+      to: cancelled
+  type: simple
+- operation: list orders
+  subdomain: shop
+  does: query
+  thing: order
+  inputs:
+    stage:
+      type: text
+      required: false
+      when_empty: ""
+      means: the stage to list, or nothing for every order
+  outcomes:
+    - orders listed
+    - refused
+  filters:
+    match:
+      stage: stage
+    same_when: exactly
+    states:
+      - ordered
+      - paid
+      - picked
+      - shipped
+    when_none_given: lists every record
+  visible:
+    - unit
+    - stage
+  at_most: 100
+  type: simple
+- operation: list my orders
+  subdomain: shop
+  does: query
+  thing: order
+  inputs:
+    stage:
+      type: text
+      required: false
+      when_empty: ""
+      means: the stage to list, or nothing for every order
+  outcomes:
+    - my orders listed
+    - refused
+  filters:
+    match:
+      stage: stage
+    same_when: exactly
+    states:
+      - ordered
+      - paid
+      - picked
+      - shipped
+    when_none_given: lists every record
+  visible:
+    - unit
+    - stage
+  at_most: 100
+  type: simple
+- operation: forget customer
+  subdomain: shop
+  does: change
+  thing: customer
+  may_change: the customer's stage, and its contact reference, which it erases
+  keeps: the customer's id, which their orders name
+  inputs:
+    customer:
+      type: text
+      required: true
+      by: contact reference
+      means: web_contacts' own reference for the person
+  outcomes:
+    - settled
+    - refused
+  finds:
+    customer:
+      missing: settled
+      out_of_state: settled
+  affects:
+    customer:
+      change: forgotten
+      from: joined
+      to: forgotten
+      erases:
+        - contact reference
   type: simple
 ```
 
@@ -635,9 +834,6 @@ fields: `applies_to`, `holds` in CEL, `refuses_with`, `reason`
 - applies_to: add unit
   holds: barcode.matches('[^ ]')
   refuses_with: A unit needs a barcode.
-- applies_to: record customer
-  holds: wallet_address.matches('[^ ]')
-  refuses_with: A customer needs a wallet address.
 ```
 
 ### O-3 · table · Which named tables do the rules look up?
@@ -663,36 +859,54 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
     - unit
 - operation: place order
   event: order placed
-  meaning: A shopper ordered a unit from the shelf, which now waits for payment.
+  meaning: A customer ordered a unit, and the order waits for payment.
   carries:
-    - unit
+    - order
 - operation: pay order
   event: order paid
-  meaning: A shopper paid for an ordered unit, which now waits for the warehouse.
+  meaning: A customer paid for their order, which now waits for the warehouse.
   carries:
-    - unit
+    - order
 - operation: pick order
   event: order picked
-  meaning: The warehouse picked a paid unit, which is ready to ship.
+  meaning: The warehouse picked a paid order, which is ready to ship.
   carries:
-    - unit
+    - order
 - operation: ship order
   event: order shipped
-  meaning: A picked unit left the shop.
+  meaning: A picked order left the shop.
   carries:
-    - unit
+    - order
 - operation: cancel order
   event: order cancelled
-  meaning: An unpaid order ended, and its unit went back on the shelf.
+  meaning: A customer ended their unpaid order, and its unit may be ordered again.
   carries:
-    - unit
+    - order
 - operation: view unit
   event: unit viewed
   meaning: Someone looked at a unit, and nothing changed.
   carries: []
-- operation: record customer
-  event: customer recorded
-  meaning: The shopkeeper recorded a person who holds a wallet, so they may order.
+- operation: join shop
+  event: shop joined
+  meaning: A wallet holder became a customer, and may order.
+  carries:
+    - customer
+- operation: expire order
+  event: order expired
+  meaning: An unpaid order ended, and its unit may be ordered again.
+  carries:
+    - order
+- operation: list orders
+  event: orders listed
+  meaning: The shopkeeper or the warehouse looked at the orders, and nothing changed.
+  carries: []
+- operation: list my orders
+  event: my orders listed
+  meaning: A customer looked at their own orders, and nothing changed.
+  carries: []
+- operation: forget customer
+  event: settled
+  meaning: The shop holds nothing that names this customer any more.
   carries:
     - customer
 ```
@@ -791,32 +1005,29 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the barcode is checked before the catalog
 - when: place order
   caller: shopper
-  given: the unit of add_unit/case.on_shelf, on the shelf, and the customer of record_customer/case.records
+  given: the unit of add_unit/case.on_shelf, and the customer of join_shop/case.joins
   request:
     unit: @add_unit/case.on_shelf
-    customer: 7be2c41d
   then: order placed
   shows:
     message: The unit is ordered for you.
-  keeps: the unit, now ordered, and a trail entry
-  because: the unit is on the shelf, and the shop knows the customer
+  keeps: an order at ordered, owned by the customer, and a trail entry
+  because: nobody has ordered the unit
 - when: place order
-  caller: shopper
-  given: the unit of place_order/case.orders, ordered
+  caller: 7a90c2ee
+  given: the order of place_order/case.orders, and a second customer
   request:
     unit: @add_unit/case.on_shelf
-    customer: 7be2c41d
-  then: refused, unit not on the shelf
+  then: refused, unit already ordered
   shows:
-    message: The unit is not on the shelf.
+    message: This unit is already ordered.
   keeps: only a trail entry
-  because: each unit sells once
+  because: an order for the unit exists
 - when: place order
   caller: shopper
-  given: the customer of record_customer/case.records, and no units
+  given: the customer of join_shop/case.joins, and no units
   request:
     unit: "99"
-    customer: 7be2c41d
   then: refused, unit not stocked
   shows:
     message: No unit has this id.
@@ -824,42 +1035,42 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the shop holds no such unit
 - when: pay order
   caller: shopper
-  given: the unit of place_order/case.orders, ordered
+  given: the order of place_order/case.orders, ordered
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: order paid
   shows:
     message: The order is paid.
-  keeps: the unit, now paid, and a trail entry
+  keeps: the order, now paid, and a trail entry
   delivers: []
-  because: the order awaits payment, and a paid unit waits for the warehouse before it ships
+  because: the order awaits payment, and a paid order waits for the warehouse
 - when: pay order
   caller: shopper
-  given: the unit of add_unit/case.on_shelf, on the shelf
+  given: the order of pay_order/case.pays, paid
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: refused, not awaiting payment
   shows:
     message: The order is not awaiting payment.
   keeps: only a trail entry
-  because: nobody ordered the unit
+  because: the order is already paid
 - when: pick order
   caller: warehouse
-  given: the unit of pay_order/case.pays, paid
+  given: the order of pay_order/case.pays, paid
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: order picked
   shows:
-    message: The unit is picked.
-  keeps: the unit, now picked, and a trail entry. The shop then ships it
+    message: The order is picked.
+  keeps: the order, now picked, and a trail entry. The shop then ships it
   delivers:
     - order shipped
-  because: the order is paid, and a picked unit that is paid for ships at once
+  because: a picked order that is paid for ships at once
 - when: pick order
   caller: warehouse
-  given: the unit of place_order/case.orders, ordered and unpaid
+  given: the order of place_order/case.orders, ordered and unpaid
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: refused, not paid
   shows:
     message: The order is not paid.
@@ -867,29 +1078,29 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the warehouse picks only a paid order
 - when: ship order
   caller: warehouse
-  given: the unit of pick_order/case.picks, which the shop shipped when it was picked
+  given: the order of pick_order/case.picks, which the shop shipped
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: refused, not picked
   shows:
     message: The order is not picked.
   keeps: only a trail entry
-  because: the pick shipped the unit at once, so it is no longer picked
+  because: the pick shipped the order at once
 - when: cancel order
   caller: shopper
-  given: the unit of place_order/case.orders, ordered
+  given: the order of place_order/case.orders, ordered
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: order cancelled
   shows:
     message: The order is cancelled.
-  keeps: the unit, back on the shelf, and a trail entry
+  keeps: the order at cancelled, and a trail entry
   because: the order awaits payment
 - when: cancel order
   caller: shopper
-  given: the unit of pay_order/case.pays, paid
+  given: the order of pay_order/case.pays, paid
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: refused, not awaiting payment
   shows:
     message: The order is not awaiting payment.
@@ -897,7 +1108,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: only an unpaid order cancels
 - when: view unit
   caller: shopper
-  given: the unit of add_unit/case.on_shelf, on the shelf
+  given: the unit of add_unit/case.on_shelf
   request:
     unit: @add_unit/case.on_shelf
   then: unit viewed
@@ -926,14 +1137,14 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: only the shopkeeper changes the catalog, and the name is checked first
 - when: pick order
   caller: shopper
-  given: the unit of pay_order/case.pays, paid
+  given: the order of pay_order/case.pays, paid
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
-  because: only the warehouse picks, and the name is checked first
+  because: only the warehouse picks
 - when: add unit
   caller: shopper
   given: the Teapot of add_item/case.lists
@@ -947,45 +1158,24 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: only the shopkeeper stocks the shelf, and the name is checked first
 - when: place order
   caller: warehouse
-  given: the unit of add_unit/case.on_shelf, on the shelf
-  request:
-    unit: @add_unit/case.on_shelf
-    customer: 7be2c41d
-  then: refused
-  shows:
-    message: Not authorized.
-  keeps: only a trail entry
-  because: only a shopper orders, and the name is checked first
-- when: pay order
-  caller: shopkeeper
-  given: the unit of place_order/case.orders, ordered
+  given: the unit of add_unit/case.on_shelf
   request:
     unit: @add_unit/case.on_shelf
   then: refused
   shows:
-    message: Not authorized.
+    message: Only a customer may do this. Join the shop first.
   keeps: only a trail entry
-  because: only a shopper pays, and the name is checked first
+  because: only a customer orders
 - when: ship order
   caller: shopper
-  given: the unit of pick_order/case.picks, which the shop shipped
+  given: the order of pick_order/case.picks, which the shop shipped
   request:
-    unit: @add_unit/case.on_shelf
+    order: @place_order/case.orders
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
-  because: only the warehouse ships by hand, and the name is checked first
-- when: cancel order
-  caller: warehouse
-  given: the unit of place_order/case.orders, ordered
-  request:
-    unit: @add_unit/case.on_shelf
-  then: refused
-  shows:
-    message: Not authorized.
-  keeps: only a trail entry
-  because: only a shopper cancels, and the name is checked first
+  because: only the warehouse ships by hand
 - when: view unit
   caller: ""
   given: the unit of add_unit/case.on_shelf
@@ -996,68 +1186,208 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     message: Not authorized.
   keeps: only a trail entry
   because: a person must give a name, and the name is checked first
-- when: record customer
-  caller: shopkeeper
-  given: an empty shop
+- when: place order
+  caller: shopper
+  given: the unit of cancel_order/case.cancels, whose order was cancelled
   request:
-    wallet address: 7be2c41d
-  then: customer recorded
+    unit: @add_unit/case.on_shelf
+  then: order placed
   shows:
-    message: The customer is recorded.
-  keeps: the customer with the wallet address 7be2c41d, and a trail entry
-  because: no customer has the wallet address
-- when: record customer
-  caller: shopkeeper
-  given: the customer of record_customer/case.records
-  request:
-    wallet address: 7be2c41d
-  then: refused, customer known
-  shows:
-    message: This customer is already recorded.
-  keeps: only a trail entry
-  because: the shop keeps each wallet address once
-- when: record customer
-  caller: shopkeeper
-  given: an empty shop
-  request:
-    wallet address: ""
-  then: refused
-  shows:
-    message: A customer needs a wallet address.
-  keeps: only a trail entry
-  because: every customer holds a wallet
-- when: record customer
+    message: The unit is ordered for you.
+  keeps: a new order, and a trail entry
+  because: the cancelled order gave up its unit
+- when: join shop
   caller: shopper
   given: an empty shop
+  request: {}
+  then: shop joined
+  shows:
+    message: Welcome to the shop. You may now order.
+  keeps: a customer with web_contacts' reference, and a trail entry
+  because: web_contacts vouches for the person
+- when: join shop
+  caller: shopper
+  given: the customer of join_shop/case.joins
+  request: {}
+  then: refused, already joined
+  shows:
+    message: You have already joined the shop.
+  keeps: only a trail entry
+  because: the shop keeps each person once
+- when: join shop
+  caller: ""
+  given: an empty shop
+  request: {}
+  then: refused
+  shows:
+    message: Only a person who holds a wallet may join.
+  keeps: only a trail entry
+  because: web_contacts gives no reference for a person with no wallet
+- when: join shop
+  caller: shopkeeper
+  given: an empty shop
+  request: {}
+  then: refused
+  shows:
+    message: Only a person who holds a wallet may join.
+  keeps: only a trail entry
+  because: the shopkeeper runs the shop
+- when: place order
+  caller: shopper
+  given: the unit of add_unit/case.on_shelf, and no customers
   request:
-    wallet address: 7be2c41d
+    unit: @add_unit/case.on_shelf
+  then: refused
+  shows:
+    message: Only a customer may do this. Join the shop first.
+  keeps: only a trail entry
+  because: the person has not joined the shop
+- when: join shop
+  caller: 7a90c2ee
+  given: an empty shop
+  request: {}
+  then: shop joined
+  shows:
+    message: Welcome to the shop. You may now order.
+  keeps: a customer with web_contacts' reference, and a trail entry
+  because: web_contacts vouches for the person
+- when: pay order
+  caller: 7a90c2ee
+  given: the order of place_order/case.orders, and a second customer
+  request:
+    order: @place_order/case.orders
+  then: refused, order unknown
+  shows:
+    message: You have no such order.
+  keeps: only a trail entry
+  because: a customer reaches only their own orders
+- when: cancel order
+  caller: 7a90c2ee
+  given: the order of place_order/case.orders, and a second customer
+  request:
+    order: @place_order/case.orders
+  then: refused, order unknown
+  shows:
+    message: You have no such order.
+  keeps: only a trail entry
+  because: a customer reaches only their own orders
+- when: cancel order
+  caller: 7a90c2ee
+  given: the order of place_order/case.orders
+  request:
+    order: @place_order/case.orders
+  then: refused
+  shows:
+    message: Only a customer may do this. Join the shop first.
+  keeps: only a trail entry
+  because: the person has not joined the shop
+- when: pay order
+  caller: 7a90c2ee
+  given: the order of place_order/case.orders
+  request:
+    order: @place_order/case.orders
+  then: refused
+  shows:
+    message: Only a customer may do this. Join the shop first.
+  keeps: only a trail entry
+  because: the person has not joined the shop
+- when: expire order
+  caller: shopkeeper
+  given: the order of place_order/case.orders, ordered
+  request:
+    order: @place_order/case.orders
+  then: order expired
+  shows:
+    message: The order is expired.
+  keeps: the order at cancelled, and a trail entry
+  because: the order awaits payment
+- when: expire order
+  caller: shopper
+  given: the order of place_order/case.orders, ordered
+  request:
+    order: @place_order/case.orders
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
-  because: the shopkeeper vouches for each wallet address
+  because: time or the shopkeeper expires an order
+- when: list orders
+  caller: warehouse
+  given: the order of pay_order/case.pays, paid
+  request:
+    stage: paid
+  then: orders listed
+  keeps: only a trail entry
+  because: the warehouse finds what to pick
+- when: list orders
+  caller: shopper
+  given: the order of place_order/case.orders
+  request:
+    stage: ""
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: a customer sees only their own orders
+- when: list my orders
+  caller: shopper
+  given: the order of place_order/case.orders
+  request:
+    stage: ""
+  then: my orders listed
+  keeps: only a trail entry
+  because: the customer owns the order
+- when: list my orders
+  caller: 7a90c2ee
+  given: the order of place_order/case.orders
+  request:
+    stage: ""
+  then: refused
+  shows:
+    message: Only a customer may do this. Join the shop first.
+  keeps: only a trail entry
+  because: the person has not joined the shop
+- when: forget customer
+  caller: web_contacts
+  given: the customer of join_shop/case.joins
+  request:
+    customer: d4b81f37
+  then: settled
+  shows:
+    message: The shop holds nothing that names this person.
+  keeps: the customer at forgotten, without its reference, and a trail entry
+  because: web_contacts forgot the person
+- when: forget customer
+  caller: web_contacts
+  given: an empty shop
+  request:
+    customer: 7a90c2ee
+  then: settled
+  shows:
+    message: The shop holds nothing that names this person.
+  keeps: only a trail entry
+  finds_nothing: yes
+  because: the shop holds nothing that names them
+- when: forget customer
+  caller: shopkeeper
+  given: the customer of join_shop/case.joins
+  request:
+    customer: d4b81f37
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_contacts asks the shop to forget
 - when: place order
   caller: shopper
-  given: the unit of add_unit/case.on_shelf, on the shelf, and no customers
+  given: a unit on the shelf, and the customer of join_shop/case.joins forgotten
   request:
     unit: @add_unit/case.on_shelf
-    customer: 0c93aa5f
-  then: refused, no wallet
+  then: refused
   shows:
-    message: An order needs a recorded customer, who holds a wallet.
-  keeps: the unit on the shelf, and a trail entry
-  because: no customer has the wallet address
-- when: place order
-  caller: shopper
-  given: the unit of cancel_order/case.cancels, back on the shelf
-  request:
-    unit: @add_unit/case.on_shelf
-    customer: 7be2c41d
-  then: order placed
-  shows:
-    message: The unit is ordered for you.
-  keeps: the unit, now ordered, and a trail entry
-  because: the cancel put the unit back on the shelf
+    message: Only a customer may do this. Join the shop first.
+  keeps: only a trail entry
+  because: no customer holds the reference any more
 ```
 
 ### O-6 · listens · Which operation does an event start?
@@ -1067,31 +1397,38 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
 - operation: ship order
   event: order paid
   inputs:
-    - input: unit
-      carried: unit
+    - input: order
+      carried: order
   when:
-    carried: unit
+    carried: order
     in:
       - picked
-  reason: a picked unit that is paid for needs nothing more to ship
+  reason: a picked order that is paid for needs nothing more to ship
 - operation: ship order
   event: order picked
   inputs:
-    - input: unit
-      carried: unit
+    - input: order
+      carried: order
   when:
-    carried: unit
+    carried: order
     in:
       - picked
-  reason: a picked unit that is paid for needs nothing more to ship
+  reason: a picked order that is paid for needs nothing more to ship
+- operation: forget customer
+  request: forget
+  from: web_contacts
+  inputs:
+    - input: customer
+      field: reference
+  reason: web_contacts forgot the person, and web_shop trusts that decision
 ```
 
 ### O-7 · waits · Which operation does time start?
 `many` · seeds `DPCN`, `DBTI` · traces `3a` §8
 fields: `operation`, the O-1 operation time starts, which changes an existing record of the C-1 state `record`; `record`; `state`, a lifecycle state of the record that is not final; `after`, a whole number of seconds the record may stand in the state; `reason`, why the domain lets time start the operation. The run takes only the record that waited. The answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
 ```yaml
-- operation: cancel order
-  record: unit
+- operation: expire order
+  record: order
   state: ordered
   after: 3600
   reason: a unit no shopper pays for goes back on the shelf for the next customer
@@ -1137,32 +1474,13 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
   lifecycle:
     states:
       - on shelf
-      - ordered
-      - paid
-      - picked
-      - shipped
     initial:
       - on shelf
     final:
-      - shipped
+      - on shelf
     transitions:
       - to: on shelf
         by: add unit
-      - from: on shelf
-        to: ordered
-        by: place order
-      - from: ordered
-        to: paid
-        by: pay order
-      - from: paid
-        to: picked
-        by: pick order
-      - from: picked
-        to: shipped
-        by: ship order
-      - from: ordered
-        to: on shelf
-        by: cancel order
   subdomain: shop
   identity: an identifier the service assigns when the unit goes on the shelf; it never changes
   fields:
@@ -1177,48 +1495,106 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       of: item
       role: attribute
       required: true
-    customer:
-      type: reference
-      of: customer
-      role: attribute
-      required: false
     stage:
       type: text
       role: lifecycle
       required: true
   written_by:
     - add unit
-    - place order
-    - pay order
-    - pick order
-    - ship order
-    - cancel order
 - state: customer
   lifecycle:
     states:
-      - recorded
+      - joined
+      - forgotten
     initial:
-      - recorded
+      - joined
     final:
-      - recorded
+      - forgotten
     transitions:
-      - to: recorded
-        by: record customer
+      - to: joined
+        by: join shop
+      - from: joined
+        to: forgotten
+        by: forget customer
   subdomain: shop
-  identity: an identifier the service assigns when the shopkeeper records the customer; it never changes
+  identity: an identifier the service assigns when the person joins; it never changes
   fields:
-    wallet address:
+    contact reference:
       type: text
       role: attribute
-      required: true
+      required: false
       unique_within: the service
-      refuses_with: This customer is already recorded.
+      refuses_with: You have already joined the shop.
     stage:
       type: text
       role: lifecycle
       required: true
   written_by:
-    - record customer
+    - join shop
+    - forget customer
+- state: order
+  lifecycle:
+    states:
+      - ordered
+      - paid
+      - picked
+      - shipped
+      - cancelled
+    initial:
+      - ordered
+    final:
+      - shipped
+      - cancelled
+    transitions:
+      - to: ordered
+        by: place order
+      - from: ordered
+        to: paid
+        by: pay order
+      - from: paid
+        to: picked
+        by: pick order
+      - from: picked
+        to: shipped
+        by: ship order
+      - from: ordered
+        to: cancelled
+        by: cancel order
+      - from: ordered
+        to: cancelled
+        by: expire order
+  subdomain: shop
+  identity: an identifier the service assigns when the customer orders; it never changes
+  object_owner: customer
+  fields:
+    customer:
+      type: reference
+      of: customer
+      role: attribute
+      required: true
+    unit:
+      type: reference
+      of: unit
+      role: attribute
+      required: true
+      unique_within: the service
+      held_in:
+        - ordered
+        - paid
+        - picked
+        - shipped
+      refuses_with: This unit is already ordered.
+    stage:
+      type: text
+      role: lifecycle
+      required: true
+  written_by:
+    - place order
+    - pay order
+    - pick order
+    - ship order
+    - cancel order
+    - expire order
 ```
 
 ### C-2 · computation · Which values does the domain work out?
@@ -1248,19 +1624,22 @@ fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_wi
 ```yaml
 - record: the activity trail
   holds: every request, admitted or refused. Each entry holds who asked, the operation, its position and time, the request identity, the ids of the records it changed, and the outcome.
-  leaves_out: every wallet address
+  leaves_out: every contact reference
   reviewed_by: support staff
   removed_by: nobody; the trail keeps every entry
   atomic_with:
     - add item
     - add unit
-    - record customer
+    - join shop
     - place order
     - pay order
     - pick order
     - ship order
     - cancel order
+    - expire order
     - view unit
+    - list orders
+    - list my orders
   platform_records: the requests that the platform refuses before web_shop runs. The platform keeps them under its own evidence rules.
 ```
 
@@ -1277,7 +1656,19 @@ fields: `operation`; `reaches`, an outside system the platform offers, such as a
 `many` · seeds `DBSC`, `DPCN` · traces `2a` §7.4
 fields: `service`, a word, named once in the domain; `takes`, each field a request holds, with its `type`; a field named `reference` holds the caller's own reference for the record its request is about; `replies`, each reply outcome, with the fields it `gives`, each with its `type`; `delivery`, `queued`, delivered at least once, retried and then parked, or `interactive`, which keeps its caller waiting; `reply_within`, a whole number of seconds a caller waits for a reply; `rule`, one sentence for the delivery class's rule, which the machine writes as a row of the domain constitution; `reason`, why the domain serves the request. An O-6 answer names which operation each request starts
 ```yaml
-[]
+- service: forget
+  takes:
+    reference:
+      type: text
+  replies:
+    settled:
+      gives: {}
+    refused:
+      gives: {}
+  delivery: queued
+  reply_within: 3600
+  rule: web_shop acts once on each forget request, and its reply never tells whether the person was a customer
+  reason: web_contacts forgets the person, and web_shop follows so no record links an order to them
 ```
 
 ### M-1 · binding · Where does a capability run, or keep its state?
@@ -1306,25 +1697,25 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
 - term: barcode
   means: the label that names one unit. No two units share one
 - term: shelf
-  means: the units on shelf, which a shopper may order
+  means: the units the shop holds
 - term: order
-  means: a customer's claim on one unit, from ordering it until it ships or is cancelled. Its stage is the unit's stage
+  means: a customer's claim on one unit. As an input, its id
 - term: stage
-  means: where a unit stands: on shelf, ordered, paid, picked or shipped
+  means: where an order stands: ordered, paid, picked or shipped
 - term: shopkeeper
   means: the person who lists items and adds units: one who signs in as shopkeeper
 - term: customer
-  means: a shopper the shopkeeper recorded, who holds a wallet. As an input, their wallet address
+  means: a shopper who joined the shop
 - term: warehouse
   means: the person who picks and ships: one who signs in as warehouse
 - term: activity trail
   means: the list of every request, admitted or refused, in order
 - term: debug log
   means: the platform's timestamped log of each run's start and end
-- term: wallet address
-  means: the address of a wallet, which web_wallet shows the person who holds it
 - term: shopper
-  means: the person who orders, pays and cancels: one who signs in as shopper
+  means: a person who signed in, and for whom web_contacts vouches because they hold a wallet
+- term: contact reference
+  means: web_contacts' own reference for a person, which it gives web_shop alone
 ```
 
 ## X. Open and parked

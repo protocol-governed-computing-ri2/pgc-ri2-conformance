@@ -1,41 +1,41 @@
-# CR_0 · Ship order
+# CR_0 · Ship an order
 
 ## Non-authoritative
 
-> A picked unit leaves the shop, at once or by the warehouse's hand.
+> The shop ships a picked order at once.
 
 ## Authoritative
 
 ### What the caller does
 
-1. `input.start` · The shop starts this workflow when a paid unit stands picked. The warehouse may also ship a picked unit by hand, naming it by its id.
+1. `input.start` · The shop ships an order when it is paid and stands picked. The warehouse may also ship a picked order by hand.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
-| `unit` | Unit | The id of a unit the shop holds | Yes | Refused | Refused |
+| `order` | Order | The order's id | Yes | Refused | Refused |
 
 ### Refusals, checked in row order
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | Anyone but the warehouse asks, outside the shop's own step | “Not authorized.” |
-| `rule.unit_unknown` | No unit has the id | “No unit has this id.” |
-| `rule.not_picked` | The unit is not picked | “The order is not picked.” |
+| `rule.permission` | Anyone but the warehouse asks, outside the events | “Not authorized.” |
 
 ### What happens after the checks pass
 
-1. `step.ship` · The shop moves the unit to shipped, where it stays, and announces `event.order_shipped`.
+1. `step.ship` · The shop moves the order to shipped, and announces `event.order_shipped`. A shipped order stays on record.
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |
-| `end.shipped` | Order shipped | “The order is shipped.” | The unit stands shipped |
+| `end.shipped` | Order shipped | “The order is shipped.” | The order moves to shipped |
+| `end.unknown` | Refused, order unknown | “No order has this id.” | Nothing |
+| `end.not_picked` | Refused, not picked | “The order is not picked.” | Nothing |
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently from the shop that `testing.shop` describes, with the records its setup names.
+1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
 2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.already_shipped` | Unit `T-001` picked, which the shop shipped | The warehouse ships it by hand | `rule.not_picked` |
-| `case.shopper_may_not` | Unit `T-001` picked, which the shop shipped | The shopper ships it | `rule.permission` |
+| `case.already_shipped` | The order of `pick_order/case.picks`, which the shop shipped | The warehouse ships it by hand | `end.not_picked` |
+| `case.shopper_may_not` | The order of `pick_order/case.picks`, which the shop shipped | The customer ships it | `rule.permission` |

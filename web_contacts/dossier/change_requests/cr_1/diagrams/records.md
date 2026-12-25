@@ -5,7 +5,7 @@
 ```mermaid
 erDiagram
     CONTACT {
-        text first_name "required"
+        text first_name "optional"
         text middle_name "optional"
         text last_name "optional"
         text current_email UK "optional"
@@ -13,6 +13,11 @@ erDiagram
         yes_no web_wallet "required"
         text kyc_grounds "optional"
         text wallet_address "optional"
+        text stage "required"
+    }
+    FORGET_REQUEST {
+        reference contact "required"
+        text member "required"
         text stage "required"
     }
 ```
@@ -23,7 +28,7 @@ Blocks: lifecycle.contact, record.contact. Identity: an identifier the service a
 
 | Field | Type | Role | Required | Unique | Changes | Erased when |
 | --- | --- | --- | --- | --- | --- | --- |
-| first name | text | attribute | yes | — | — | — |
+| first name | text | attribute | no | — | — | — |
 | middle name | text | attribute | no | — | — | — |
 | last name | text | attribute | no | — | — | — |
 | current email | text | attribute | no | the service | — | — |
@@ -31,4 +36,14 @@ Blocks: lifecycle.contact, record.contact. Identity: an identifier the service a
 | web wallet | yes_no | attribute | yes | — | — | — |
 | KYC grounds | text | attribute | no | — | — | — |
 | wallet address | text | attribute | no | — | — | — |
+| stage | text | lifecycle | yes | — | — | — |
+
+## forget request
+
+Blocks: lifecycle.forget_request, record.forget_request. Identity: an identifier the service assigns when web_contacts asks; it never changes.
+
+| Field | Type | Role | Required | Unique | Changes | Erased when |
+| --- | --- | --- | --- | --- | --- | --- |
+| contact | reference | attribute | yes | — | — | — |
+| member | text | attribute | yes | — | — | — |
 | stage | text | lifecycle | yes | — | — | — |

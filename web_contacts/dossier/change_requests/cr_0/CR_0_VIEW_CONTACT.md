@@ -9,11 +9,11 @@
 
 ### What the caller does
 
-1. `input.start` · The caller names a contact by its contact id, as `policy.upkeep_refusal` says.
+1. `input.start` · The caller names a contact by its current email address, as `policy.found_by_email` says.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
-| `contact` | Contact | Text, the contact id | Yes | `rule.permission` | `rule.permission` |
+| `contact` | Contact | Text, the contact's current email | Yes | `rule.permission` | `rule.permission` |
 
 ### Refusals, checked in row order
 

@@ -8,11 +8,13 @@
 
 ### What the caller does
 
-1. `input.start` · The caller names a contact by its contact id, as `policy.upkeep_refusal` says.
+1. `input.start` · The caller names a contact by its current email address, as `policy.found_by_email` says.
+2. `step.every_stage` · A person, or the contacts administrator, forgets a contact at every stage but deleted: registered, awaiting notice, notice failed or notice uncertain.
+3. `step.pending_notice` · A notice that waits for a forgotten contact finds no contact. web_contacts gives no address for it, and a late reply about it changes nothing. The federation's case SF-17 shows the late reply.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
-| `contact` | Contact | Text, the contact id | Yes | `rule.permission` | `rule.permission` |
+| `contact` | Contact | Text, the contact's current email | Yes | `rule.permission` | `rule.permission` |
 
 ### Refusals, checked in row order
 
@@ -30,11 +32,15 @@
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently from the contacts its setup registers.
+1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
 2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.person_forgets` | Bachi Peachy registered | Bachi Peachy asks to be forgotten | `end.forgotten` |
+| `case.person_forgets` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | Bachi Peachy asks to be forgotten | `end.forgotten` |
 | `case.unnamed_caller` | Bachi Peachy registered | A caller the platform cannot name asks to forget Bachi Peachy | `rule.permission` |
-| `case.administrator_forgets` | Gomer registered | Bhash, as the administrator, forgets Gomer's contact | `end.forgotten` |
+| `case.administrator_forgets` | Gomer registered and completed as in `complete_registration/case.gomer_notice_sent` | The administrator forgets Gomer | `end.forgotten` |
+| `case.notice_waits` | Bachi Peachy registered, awaiting notice | Bachi Peachy asks to be forgotten | `end.forgotten` |
+| `case.notice_failed` | Bachi Peachy's notice failed as in `fail_notice/case.notice_not_sent` | The administrator forgets her | `end.forgotten` |
+| `case.notice_uncertain` | Bachi Peachy's notice is uncertain as in `mark_notice_uncertain/case.answer_lost` | The administrator forgets her | `end.forgotten` |
+| `case.changed_email` | Bachi Peachy registered, completed, then changed her email to `fakepeachy+new@gmail.com` | The administrator forgets her | `end.forgotten` |

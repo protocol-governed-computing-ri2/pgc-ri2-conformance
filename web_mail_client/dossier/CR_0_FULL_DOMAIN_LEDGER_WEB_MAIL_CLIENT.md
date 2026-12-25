@@ -131,6 +131,7 @@ answers: `authority`, with its `basis` and optionally its `owner`, the principal
 ```yaml
 authority:
   basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
+  owner: bachipeachy@gmail.com
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -145,8 +146,10 @@ fields: `domain`, `surface`
 fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: mailbox owner
-  identified_by: the name a person declares in the page's name field, taken on trust. The service runs on this machine only
+  kind: role
+  identified_by: the sign-in name of a person who holds the role mailbox owner, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
 - actor: web_contacts
+  kind: member
   identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
 ```
 
@@ -157,7 +160,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: list inbox
   actors:
     - mailbox owner
-  when: actor.name == 'mailbox owner'
+  when: actor.role == 'mailbox owner'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before the service reaches the mailbox
@@ -165,7 +168,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: open message
   actors:
     - mailbox owner
-  when: actor.name == 'mailbox owner'
+  when: actor.role == 'mailbox owner'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before the service reaches the mailbox
@@ -173,7 +176,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: mark message
   actors:
     - mailbox owner
-  when: actor.name == 'mailbox owner'
+  when: actor.role == 'mailbox owner'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before the service reaches the mailbox
@@ -181,7 +184,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: send message
   actors:
     - mailbox owner
-  when: actor.name == 'mailbox owner'
+  when: actor.role == 'mailbox owner'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before the service reaches the mailbox
@@ -189,7 +192,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: send notice
   actors:
     - web_contacts
-  when: actor.name == 'web_contacts'
+  when: actor.role == 'web_contacts'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before the service reaches web_contacts or the mailbox
@@ -374,12 +377,12 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     subject:
       type: text
       required: false
-      when_empty: Thank you for registering
+      when_empty: Welcome to web_contacts
       means: the notice's subject
     text:
       type: text
       required: false
-      when_empty: Thank you for registering with web_contacts.
+      when_empty: Thank you for registering with web_contacts. This email confirms your address, and your registration is complete.
       means: the notice's plain text
   outcomes:
     - notice sent

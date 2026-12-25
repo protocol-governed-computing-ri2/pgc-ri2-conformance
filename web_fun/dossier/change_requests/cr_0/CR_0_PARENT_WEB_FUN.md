@@ -18,6 +18,7 @@
 4. `scope.domain` · The domain is `web_fun`, a collection of games. Its owner decides the business rules. Each game has its own subdomain. The only one in CR_0 is `term.collatz_conjecture`.
 5. `scope.alone` · CR_0 stands alone. It joins no federation, calls no other domain and requires no account or membership in `web_contacts`.
 6. `scope.approval` · The workflow becomes available only after the owner approves this parent and its child.
+7. `scope.owner_principal` · web_fun is an authority of its own. Bhash Ganti, `bachipeachy@gmail.com`, owns it. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
 
 ### Terms
 
@@ -30,7 +31,7 @@
 
 | Name | How we recognize them | What they do | What they may never do |
 | --- | --- | --- | --- |
-| `actor.collatz_user` | The person declares the name `collatz user` on the local web page. Take it on trust. Match exactly, including case and spaces | Computes a sequence | Use the game under any other name |
+| `actor.collatz_user` | A person of the staff, by their sign-in name, who acts as `collatz user` while they hold the role. The cases use Liam Adams, `liam.adams@omnibachi.org`, from the cast | Computes a sequence | Use the game under any other name |
 
 ### Workflows in delivery order
 
@@ -62,6 +63,7 @@
 ### Rules for every workflow
 
 1. `policy.request_identity` · A caller may give a request an identity. No identity or a new one means a fresh request. Check a reused identity before anything else. Compare the caller, operation and entry text exactly, filling missing or empty entries with their defaults or empty text before comparison. For a match, repeat the first outcome and its plain values without running again. The platform keeps no list for a replay, so the sequence is not repeated. For a different request under that identity, refuse with “This request identity already names another request.” Neither adds to either log or announces an event.
-2. `policy.check_order` · For fresh requests check permission first. A missing or unknown caller has no permission. Next the platform rejects unexpected fields or entries of the wrong kind in its own words. Only requests passing these checks enter the workflow.
-3. `policy.first_refusal` · Check the child's remaining rules in order. Show only the first refusal. A refusal produces no calculation, result log entry or event.
-4. `scope.later` · A future CR could require every player to be a registered contact. Other games can join `web_fun` through their own CRs.
+2. `policy.role` · The collatz user is a role. The domain owner assigns it and revokes it, and a person acts in it only while they hold it. A caller who holds no role is refused, whatever name they give.
+3. `policy.check_order` · For fresh requests check permission first. A missing or unknown caller has no permission. Next the platform rejects unexpected fields or entries of the wrong kind in its own words. Only requests passing these checks enter the workflow.
+4. `policy.first_refusal` · Check the child's remaining rules in order. Show only the first refusal. A refusal produces no calculation, result log entry or event.
+5. `scope.later` · A future CR could require every player to be a registered contact. Other games can join `web_fun` through their own CRs.

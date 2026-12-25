@@ -10,7 +10,7 @@
 # data/federations/web/, with the ten people of the cast registered, their KYC decided, wallets
 # opened, shop stock and orders. A drive keeps every change people make, until --fresh or --empty.
 #
-# One serve process runs the four members manifest version 5 pins, at http://127.0.0.1:7879/
+# One serve process runs the four members manifest version 1 pins, at http://127.0.0.1:7879/
 # (D139). Between requests it relays and delivers, so a registration completes and KYC opens the
 # wallets on their own. The stores live in data/drive/. Ctrl-C stops everything.
 #
@@ -37,12 +37,12 @@ DATA=${DATA:-$W/data/drive}
 SECRETS=${SECRETS:-$W/data/platform/secrets}
 GUIDE=$W/pgc-ri2-conformance/testdrive.txt
 PORT=7879
-FM=$STORE/federations/web/releases/5/manifest
+FM=$STORE/federations/web/releases/1/manifest
 RELEASES=(
-  "$STORE/local_unsigned.0/web_contacts/releases/6/binding"
-  "$STORE/local_unsigned.0/web_mail_client/releases/2/binding"
-  "$STORE/local_unsigned.0/web_wallet/releases/2/binding"
-  "$STORE/local_unsigned.0/web_shop/releases/3/binding"
+  "$STORE/local_unsigned.0/web_contacts/releases/1/binding"
+  "$STORE/local_unsigned.0/web_mail_client/releases/0/binding"
+  "$STORE/local_unsigned.0/web_wallet/releases/0/binding"
+  "$STORE/local_unsigned.0/web_shop/releases/0/binding"
 )
 
 SEED=$W/data/federations/web

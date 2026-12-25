@@ -1,6 +1,10 @@
 """Run the contract's multi-request and file-failure cases on the sealed binding.
 
 Usage: python3 -I check_game.py <execution target/release> <binding>
+
+Liam Adams plays, in the collatz user role web_fun's owner, Bhash Ganti, gives him. Both come from the
+cast. Each store gets a secret of its own, since the domain keeps a holding under its own reference
+for the person.
 """
 import json
 from pathlib import Path
@@ -14,6 +18,16 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "pgc-ri2-transformation" / "tools" / "lib"))
 import stores  # noqa: E402
 
+CAST = Path(__file__).resolve().parents[2] / "cast/CAST.json"
+PEOPLE = {p["handle"]: p["email_address"] for p in json.loads(CAST.read_text())["people"]}
+OWNER, PLAYER, ROLE = PEOPLE["bhash"], PEOPLE["liam"], "collatz user"
+
+
+def give_secret(data):
+    secret = data / "platform/secrets/web_fun.secret"
+    secret.parent.mkdir(parents=True)
+    secret.write_text("0" * 64)
+
 
 class Launcher(unittest.TestCase):
     def test_launch_and_restart_with_saved_result(self):
@@ -26,12 +40,17 @@ class Launcher(unittest.TestCase):
             (root / "snapshots").symlink_to(snapshots, target_is_directory=True)
             tools = root / "pgc-ri2-execution/target/release"
             tools.mkdir(parents=True)
-            for tool in ("ready", "activate"):
+            for tool in ("ready", "activate", "roles", "stand-in"):
                 (tools / tool).symlink_to((bin_dir / tool).resolve())
             # Use the real readiness and activation tools. Replace only the listener.
             server = tools / "serve"
             server.write_text('#!/bin/sh\nexec "$(dirname "$0")/ready" "$1" --data "$3"\n')
             server.chmod(0o755)
+            cast = root / "pgc-ri2-conformance/cast/CAST.json"
+            cast.parent.mkdir()
+            cast.symlink_to(CAST)
+            give_secret(root / "data")
+            (root / "evidence").mkdir()
 
             def launch():
                 report = subprocess.check_output(["bash", script], text=True)
@@ -39,8 +58,7 @@ class Launcher(unittest.TestCase):
 
             launch()
             launch()
-            (root / "evidence").mkdir()
-            subprocess.run([bin_dir / "run", binding, "collatz.sequence", "--caller", "collatz user",
+            subprocess.run([bin_dir / "run", binding, "collatz.sequence", "--caller", PLAYER, "--role", ROLE,
                             "--data", root / "data", "--evidence", root / "evidence",
                             "--fuel", "1000000", "start=7"], check=True, stdout=subprocess.PIPE)
             store = root / "data/web_fun"
@@ -58,13 +76,15 @@ class Game(unittest.TestCase):
         self.data = root / "data"
         self.evidence = root / "evidence"
         self.evidence.mkdir()
+        give_secret(self.data)
         subprocess.run([bin_dir / "activate", binding, "--data", self.data], check=True)
+        subprocess.run([bin_dir / "roles", "assign", binding, "--data", self.data, "--evidence", self.evidence,
+                        "--by", OWNER, PLAYER, ROLE], check=True, stdout=subprocess.PIPE)
         self.game = self.data / "web_fun"
         self.results = self.game / "result_log"
 
     def submit(self, start=7, budget=None, identity=None):
-        args = [bin_dir / "run", binding, "collatz.sequence", "--caller", "collatz user",
-                "--data", self.data, "--evidence", self.evidence, "--fuel", "1000000",
+        args = [bin_dir / "run", binding, "collatz.sequence", "--caller", PLAYER, "--role", ROLE, "--data", self.data, "--evidence", self.evidence, "--fuel", "1000000",
                 f"start={start}"]
         if budget is not None:
             args.append(f"step_budget={budget}")
@@ -89,7 +109,7 @@ class Game(unittest.TestCase):
         events = []
         for row in log:
             self.assertEqual(row["operation"], "collatz.sequence")
-            self.assertNotIn("collatz user", json.dumps(row))
+            self.assertNotIn(PLAYER, json.dumps(row))
             self.assertTrue({"start", "step_budget", "sequence"}.isdisjoint(row))
             announced = row.get("announced", [])
             self.assertEqual(len(announced), int(row["outcome"] == "sequence_computed"))

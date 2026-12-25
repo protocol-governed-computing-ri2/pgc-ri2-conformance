@@ -22,18 +22,9 @@ stateDiagram-v2
 stateDiagram-v2
     direction LR
     state "on shelf" as on_shelf
-    state "ordered" as ordered
-    state "paid" as paid
-    state "picked" as picked
-    state "shipped" as shipped
     [*] --> on_shelf : add unit
-    on_shelf --> ordered : place order
-    ordered --> paid : pay order
-    paid --> picked : pick order
-    picked --> shipped : ship order
-    ordered --> on_shelf : cancel order
     classDef final font-weight:bold,stroke-width:3px
-    class shipped final
+    class on_shelf final
 ```
 
 ## customer
@@ -41,8 +32,30 @@ stateDiagram-v2
 ```mermaid
 stateDiagram-v2
     direction LR
-    state "recorded" as recorded
-    [*] --> recorded : record customer
+    state "joined" as joined
+    state "forgotten" as forgotten
+    [*] --> joined : join shop
+    joined --> forgotten : forget customer
     classDef final font-weight:bold,stroke-width:3px
-    class recorded final
+    class forgotten final
+```
+
+## order
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "ordered" as ordered
+    state "paid" as paid
+    state "picked" as picked
+    state "shipped" as shipped
+    state "cancelled" as cancelled
+    [*] --> ordered : place order
+    ordered --> paid : pay order
+    paid --> picked : pick order
+    picked --> shipped : ship order
+    ordered --> cancelled : cancel order
+    ordered --> cancelled : expire order
+    classDef final font-weight:bold,stroke-width:3px
+    class shipped,cancelled final
 ```

@@ -20,6 +20,16 @@
 | `current_email` | Current email | Text, the address the person writes from | Yes | `rule.required_entries` | `rule.required_entries` |
 | `web_wallet` | Web wallet | Yes or No | No | Keep No | Keep No |
 
+### What happens after the checks pass
+
+1. `step.awaits_notice` · In the same commit, the service asks web_mail_client for the notice. The request holds web_contacts' own reference for the person, and nothing else.
+2. `step.save` · The service saves the contact at the stage awaiting notice. It copies the current email into the registration email, the contact's key. It announces `event.contact_registered` with the web wallet choice.
+
+| Name | Outcome | What the caller sees | What changes |
+| --- | --- | --- | --- |
+| `end.registered` | Contact registered, and the person wants no wallet | “Thank you for registering.” | A new contact at awaiting notice |
+| `end.registered_with_wallet` | Contact registered, and the person wants a wallet | “Thank you for registering. We will send another email after a wallet is set up.” | A new contact at awaiting notice, with web wallet Yes |
+
 ### Refusals, checked in row order
 
 | Name | Refuse if | Exact message |
@@ -30,18 +40,9 @@
 | `rule.valid_email` | The current email lacks one `@` with text before it and, after it, a domain that holds a dot with text on both sides, or it has a space inside it | “Please check your current email.” |
 | `rule.already_registered` | The email address is already registered, as `policy.email_taken` says. Nothing is sent: the person then starts login | “This email address is already registered. Please log in.” |
 
-### What happens after the checks pass
-
-1. `step.save` · The service saves the contact at the stage registered. It copies the current email into the registration email, the contact's key. It announces `event.contact_registered` with the web wallet choice.
-
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.registered` | Contact registered, and the person wants no wallet | “Thank you for registering.” | A new contact at registered |
-| `end.registered_with_wallet` | Contact registered, and the person wants a wallet | “Thank you for registering. We will send another email after a wallet is set up.” | A new contact at registered, with web wallet Yes |
-
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently with no contacts, unless its setup says otherwise. The person named registers through the web page under their own email.
+1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
 2. `testing.notation` · A dash (`–`) omits an entry. Quoted text keeps its spaces. A rule name expects that refusal and its exact message. A refusal changes nothing.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
@@ -55,5 +56,6 @@
 | `case.name_symbols` | – | Liam: `L<iam>`, Adams, `liam.adams@omnibachi.org` | `rule.valid_names` |
 | `case.wants_no_wallet` | – | Liam: Liam, Adams, `liam.adams@omnibachi.org`, web wallet No | `end.registered` |
 | `case.unnamed_caller` | – | A caller the platform cannot name registers Liam | `rule.permission` |
-| `case.registration_email_stays_taken` | Bachi Peachy registered, then changed her email to `fakepeachy+new@gmail.com` | Isha, by mistake: Isha, Adams, `fakepeachy@gmail.com` | `rule.already_registered`. The registration email stays taken |
-| `case.address_free_after_forget` | Bachi Peachy registered, then was forgotten | Bachi Peachy again: `fakepeachy@gmail.com`, web wallet Yes | `end.registered_with_wallet`, with a new contact id |
+| `case.registration_email_stays_taken` | Bachi Peachy registered, completed as in `complete_registration/case.notice_sent`, and changed her current email as in `change_contact_email/case.changes_email` | Isha Adams with `fakepeachy@gmail.com` | `rule.already_registered`. The registration email stays taken |
+| `case.address_free_after_forget` | Bachi Peachy registered, completed and forgotten as in `forget_contact/case.person_forgets` | Bachi Peachy with `fakepeachy@gmail.com`, web wallet Yes | `end.registered_with_wallet`, with a new contact id |
+| `case.inherits_nothing` | Bachi Peachy changed her email and was forgotten as in `forget_contact/case.changed_email` | Liam with `fakepeachy@gmail.com` | `end.registered`, with a new contact id |

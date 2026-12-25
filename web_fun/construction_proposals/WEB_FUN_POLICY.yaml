@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_POLICY
-name: web_fun.1@local_unsigned.0
-baseline: 19ac70dd0a3573641d1b214db2888f3fd1c04c90fe19d9b52e45b85441c2ba37
+name: web_fun.0@local_unsigned.0
+baseline: 4a16f640431868ff45eef49c228bcec678087c8c88c5c0e6f092c8ff7ca9f5f2
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -11,17 +11,3 @@ candidates:
   - {identity: web_fun::DPCN_WEB_FUN, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_FUN.yaml, sha256: f7683875a1fccca45148ff832d8b5d62ba115b90bc4706f602092870cbd93c8f}
   - {identity: web_fun::DPNP_WEB_FUN, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_FUN.yaml, sha256: 140757f581de0490f60dee1023b307c7997a697b7fbd2fa36b44c70764db4d6f}
   - {identity: web_fun::DPSD_COLLATZ_CONJECTURE, file: ../registry/domain-policy/SUBDOMAIN/DPSD_COLLATZ_CONJECTURE.yaml, sha256: a5622c9bd6f55e3fa81873d12e4b0723dcd42b87362e97674ba8716242d24bdb}
-removes:
-  - web_fun::DBAC_COLLATZ_USER
-  - web_fun::DBCC_APPEND_THE_RUN
-  - web_fun::DBCC_CHECK_COMPUTE_SEQUENCE
-  - web_fun::DBCC_WORK_OUT_THE_SEQUENCE
-  - web_fun::DBCS_APPEND_THE_RUN
-  - web_fun::DBCT_WORK_OUT_THE_SEQUENCE
-  - web_fun::DBEV_SEQUENCE_COMPUTED
-  - web_fun::DBTE_COMPUTE_SEQUENCE
-  - web_fun::DBTI_COMPUTE_SEQUENCE
-  - web_fun::DBWF_COMPUTE_SEQUENCE
-  - web_fun::DERB_APPEND_THE_RUN
-  - web_fun::DERB_WORK_OUT_THE_SEQUENCE
-  - web_fun::DESB_COMPUTE_SEQUENCE

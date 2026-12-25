@@ -38,8 +38,12 @@ flowchart LR
     event_my_wallets_listed -.-> event_my_wallets_listed_none["no listener yet"]
     workflow_forget_user["forget user"]
     actor_web_contacts(["web_contacts"]) -->|"forget user"| workflow_forget_user
-    workflow_forget_user --> event_user_forgotten>"user forgotten"]
-    event_user_forgotten -.-> event_user_forgotten_none["no listener yet"]
+    workflow_forget_user --> event_settled>"settled"]
+    event_settled -.-> workflow_close_wallets["workflow.close_wallets"]
+    workflow_close_wallets["close wallets"]
+    actor_wallet_operator(["wallet operator"]) -->|"close wallets"| workflow_close_wallets
+    workflow_close_wallets --> event_wallets_closed>"wallets closed"]
+    event_wallets_closed -.-> event_wallets_closed_none["no listener yet"]
 ```
 
 | Workflow | Trigger | Announces | Heard by |
@@ -51,4 +55,5 @@ flowchart LR
 | open btc wallet (workflow.open_btc_wallet) | intent: open btc wallet | btc wallet opened (event.btc_wallet_opened) | nobody yet |
 | open usd wallet (workflow.open_usd_wallet) | intent: open usd wallet | usd wallet opened (event.usd_wallet_opened) | nobody yet |
 | list my wallets (workflow.list_my_wallets) | intent: list my wallets | my wallets listed (event.my_wallets_listed) | nobody yet |
-| forget user (workflow.forget_user) | intent: forget user | user forgotten (event.user_forgotten) | nobody yet |
+| forget user (workflow.forget_user) | intent: forget user | settled (event.settled) | workflow.close_wallets |
+| close wallets (workflow.close_wallets) | intent: close wallets | wallets closed (event.wallets_closed) | nobody yet |

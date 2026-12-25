@@ -4,14 +4,16 @@ actor.collatz_user:
   from:
     - actor.collatz_user
     - term.name
+    - policy.role
   feeds:
     - B-4
   label: decision
   since: CR_0
   value:
     actor: collatz user
-    sample_name: collatz user
-    identified_by: The person declares the name collatz user on the local web page. Take it on trust. Match exactly, including case and spaces.
+    kind: role
+    sample_name: liam.adams@omnibachi.org
+    identified_by: the sign-in name of a person who holds the role collatz user, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
 binding.work_out_the_sequence:
   kind: binding
   title: work out the sequence
@@ -147,13 +149,15 @@ profile.authority:
     - scope.domain
     - term.collatz_conjecture
     - scope.alone
+    - scope.owner_principal
   feeds:
     - B-2
   label: platform constraint
   since: CR_0
   value:
-    concern:
-      of: platform::PPAU_DOMAINS
+    authority:
+      basis: web_fun keeps the Collatz runs its users ask for, so its owner decides every change to its rules.
+      owner: bachipeachy@gmail.com
 profile.application_support:
   kind: application_support
   title: Result log
@@ -171,27 +175,61 @@ profile.application_support:
     keeps: Completed sequences
     reviewed_by: anyone with file access
     removed_by: a person by hand
-request.activity_trail:
-  kind: request_record
-  title: Activity trail
+effect.append_the_run:
+  kind: effect
+  title: append the run
   from:
-    - privacy.activity_trail
-    - policy.request_identity
-    - policy.check_order
-    - policy.first_refusal
+    - purpose.keep_results
+    - policy.no_records
+    - policy.result_log
+    - record.result_log.start
+    - record.result_log.step_budget
+    - record.result_log.sequence
+    - record.result_log.largest_value
+    - privacy.result_log
+    - compute_sequence/step.save
   feeds:
-    - C-5
+    - C-3
   label: decision
   since: CR_0
   value:
-    record: activity trail
-    holds: The platform keeps a separate, append-only activity trail. Each request that enters the workflow leaves one entry, even if an input rule refuses it. Record the time, fingerprints of the caller and request, the operation, rule decisions, outcome and event if any. Keep the name, entries and sequence out of the trail. The game offers no way to browse either log.
-    leaves_out: names, submitted entries and sequences
-    reviewed_by: platform operator
-    removed_by: nobody
-    atomic_with:
-      - compute sequence
-    platform_records: Requests refused before the workflow starts
+    effect: append to the result log
+    by: append the run
+    after: sequence computed
+    writes:
+      start:
+        type: whole_number
+        means: The starting whole number used
+      step budget:
+        type: text
+        means: The whole number of steps allowed, including the default when used
+      sequence:
+        type: list of whole_number
+        means: The ordered list of whole numbers from the start through 1
+      largest value:
+        type: whole_number
+        means: The greatest number in that list, including the start
+    reads: nothing
+    mode: append only, repeats included
+    removed_by: a person by hand
+    when_it_fails:
+      outcome: sequence computed
+      shows: Result not saved.
+event.sequence_computed:
+  kind: event
+  title: Sequence computed
+  from:
+    - event.sequence_computed
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: compute sequence
+    event: sequence computed
+    meaning: The sequence reached 1, whether or not the result was saved
+    carries: []
+    published: false
 compute_sequence/case.save_fails:
   kind: scenario
   title: Contract case 27
@@ -270,61 +308,6 @@ compute_sequence/case.identity_reused:
     then: refused
     runs_from: the platform's request identity and result log checks, not the run cases
     because: Parent's identity refusal. One result, one trail entry and one event in total
-effect.append_the_run:
-  kind: effect
-  title: append the run
-  from:
-    - purpose.keep_results
-    - policy.no_records
-    - policy.result_log
-    - record.result_log.start
-    - record.result_log.step_budget
-    - record.result_log.sequence
-    - record.result_log.largest_value
-    - privacy.result_log
-    - compute_sequence/step.save
-  feeds:
-    - C-3
-  label: decision
-  since: CR_0
-  value:
-    effect: append to the result log
-    by: append the run
-    after: sequence computed
-    writes:
-      start:
-        type: whole_number
-        means: The starting whole number used
-      step budget:
-        type: text
-        means: The whole number of steps allowed, including the default when used
-      sequence:
-        type: list of whole_number
-        means: The ordered list of whole numbers from the start through 1
-      largest value:
-        type: whole_number
-        means: The greatest number in that list, including the start
-    reads: nothing
-    mode: append only, repeats included
-    removed_by: a person by hand
-    when_it_fails:
-      outcome: sequence computed
-      shows: Result not saved.
-event.sequence_computed:
-  kind: event
-  title: Sequence computed
-  from:
-    - event.sequence_computed
-  feeds:
-    - O-4
-  label: decision
-  since: CR_0
-  value:
-    operation: compute sequence
-    event: sequence computed
-    meaning: The sequence reached 1, whether or not the result was saved
-    carries: []
-    published: false
 compute_sequence/case.seven:
   kind: run_case
   title: Contract case 1
@@ -964,6 +947,27 @@ compute_sequence/case.start_before_budget:
       message: Enter a positive integer.
     keeps: only a trail entry
     because: Contract case 30. Rule 2
+request.activity_trail:
+  kind: request_record
+  title: Activity trail
+  from:
+    - privacy.activity_trail
+    - policy.request_identity
+    - policy.check_order
+    - policy.first_refusal
+  feeds:
+    - C-5
+  label: decision
+  since: CR_0
+  value:
+    record: activity trail
+    holds: The platform keeps a separate, append-only activity trail. Each request that enters the workflow leaves one entry, even if an input rule refuses it. Record the time, fingerprints of the caller and request, the operation, rule decisions, outcome and event if any. Keep the name, entries and sequence out of the trail. The game offers no way to browse either log.
+    leaves_out: names, submitted entries and sequences
+    reviewed_by: platform operator
+    removed_by: nobody
+    atomic_with:
+      - compute sequence
+    platform_records: Requests refused before the workflow starts
 compute_sequence/rule.valid_start:
   kind: rule
   title: Start
@@ -1090,6 +1094,7 @@ workflow.compute_sequence:
     - compute_sequence/end.budget
     - compute_sequence/end.loop
     - compute_sequence/end.too_large
+    - policy.role
   feeds:
     - P-3
     - B-5
@@ -1128,7 +1133,7 @@ workflow.compute_sequence:
     authorization:
       actors:
         - collatz user
-      when: actor.name == 'collatz user'
+      when: actor.role == 'collatz user'
       refuses_with: Not authorized.
       checked: before the entries
       keeps: nothing

@@ -30,6 +30,9 @@
 
 1. `step.limit` · Use only the two entries with the default applied. The largest allowed **sequence value** is 9007199254740991. If the start exceeds it, stop as Too large before putting anything in the list.
 2. `step.first` · Put the start in the list at step 0. It costs no step. At each point use the first matching row below, including just after the last allowed step.
+3. `step.next` · For `branch.even` and `branch.odd`, if the proposed number exceeds the limit, stop as `end.too_large`. Never round, wrap or include an out-of-range number. Otherwise append the new number, count one step and return to `branch.complete`. Tripling and adding 1 together count as one step.
+4. `step.graph` · Each of the four ends below is accepted. For a graph, plot the list in order, step number horizontally and value vertically. Join consecutive points and mark and label the largest value. A one-number list shows one marked point.
+5. `step.save` · Apply the parent's log and event rules. If saving the result fails, keep the same outcome and display the extra note “Result not saved.”
 
 | Name | When | What to do |
 | --- | --- | --- |
@@ -38,10 +41,6 @@
 | `branch.budget` | The number of steps taken equals the budget | Stop as `end.budget` |
 | `branch.even` | The current number is even | Halve it |
 | `branch.odd` | The current number is odd | Triple it and add 1 |
-
-3. `step.next` · For `branch.even` and `branch.odd`, if the proposed number exceeds the limit, stop as `end.too_large`. Never round, wrap or include an out-of-range number. Otherwise append the new number, count one step and return to `branch.complete`. Tripling and adding 1 together count as one step.
-4. `step.graph` · Each of the four ends below is accepted. For a graph, plot the list in order, step number horizontally and value vertically. Join consecutive points and mark and label the largest value. A one-number list shows one marked point.
-5. `step.save` · Apply the parent's log and event rules. If saving the result fails, keep the same outcome and display the extra note “Result not saved.”
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |

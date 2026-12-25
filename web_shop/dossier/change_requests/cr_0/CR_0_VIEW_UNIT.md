@@ -2,7 +2,7 @@
 
 ## Non-authoritative
 
-> Anyone who signs in sees where a unit stands, and never who ordered it.
+> Anyone who signs in sees a unit's item and barcode, and never who ordered it.
 
 ## Authoritative
 
@@ -23,19 +23,19 @@
 
 ### What happens after the checks pass
 
-1. `step.show` · The shop shows the unit's barcode and its stage, and announces `event.unit_viewed`.
+1. `step.show` · The shop shows the unit's item and barcode, and announces `event.unit_viewed`.
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |
-| `end.viewed` | Unit viewed | Its barcode and its stage | Nothing |
+| `end.viewed` | Unit viewed | Its item and its barcode | Nothing |
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently from the shop that `testing.shop` describes, with the records its setup names.
+1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
 2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.views` | Unit `T-001` on the shelf | The shopper views it | `end.viewed`: its barcode and stage |
+| `case.views` | The unit of `add_unit/case.on_shelf` | A shopper views it | `end.viewed`: its item and barcode |
 | `case.unit_unknown` | An empty shop | The shopper views unit `99` | `rule.unit_unknown` |
 | `case.no_name` | Unit `T-001` on the shelf | A person who gives no name views it | `rule.permission` |

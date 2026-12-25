@@ -49,11 +49,11 @@
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
     "old": "            if change.get(\"every\") is not None:\n                one[\"every\"] = plain(word(change[\"every\"]))\n",
-    "new": "            if op[\"operation\"] == \"cancel order\":\n                one[\"every\"] = plain(\"item\")\n"
+    "new": "            if op[\"operation\"] == \"cancel order\":\n                one[\"every\"] = plain(\"unit\")\n"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.intent.key: K10: web_shop::DBWF_CANCEL_ORDER changes every web_shop::DPOT_UNIT by item, which is no required field of it that holds the record its key names"
+  "names": "declaration.intent.key: K10: web_shop::DBWF_CANCEL_ORDER changes every web_shop::DPOT_ORDER by unit, which is no required field of it that holds the record its key names"
  },
  {
   "name": "K10: an event carries one of the records that a change to every record of one owner moves",
@@ -63,11 +63,11 @@
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
     "old": "            if change.get(\"every\") is not None:\n                one[\"every\"] = plain(word(change[\"every\"]))\n",
-    "new": "            if op[\"operation\"] == \"pay order\":\n                one[\"every\"] = plain(\"item\")\n"
+    "new": "            if op[\"operation\"] == \"pay order\":\n                one[\"every\"] = plain(\"unit\")\n"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.intent.affects: K10: web_shop::DBWF_PAY_ORDER changes every web_shop::DPOT_UNIT of one owner, so no event carries one of them and no request is about one"
+  "names": "declaration.intent.affects: K10: web_shop::DBWF_PAY_ORDER changes every web_shop::DPOT_ORDER of one owner, so no event carries one of them and no request is about one"
  },
  {
   "name": "D1: a deadline waits for no time",
@@ -81,74 +81,74 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.ingress: D1: web_shop::DBWF_CANCEL_ORDER waits in a state its record type lacks or cannot leave, for no time, or without its key taking the record"
+  "names": "declaration.ingress: D1: web_shop::DBWF_EXPIRE_ORDER waits in a state its record type lacks or cannot leave, for no time, or without its key taking the record"
  },
  {
-  "name": "a unit that frees its barcode once it ships",
+  "name": "an order that frees its unit once it ships",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_models.py",
-    "old": "        if name in erased:\n            field[\"erased_by\"]",
-    "new": "        if name == \"barcode\":\n            field[\"held_in\"] = [\"on_shelf\", \"ordered\", \"paid\", \"picked\"]\n        if name in erased:\n            field[\"erased_by\"]"
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"ordered\", \"paid\", \"picked\"]"
    }
   ],
   "expect": null
  },
  {
-  "name": "S11: a new unit does not hold its barcode",
+  "name": "S11: a new order does not hold its unit",
   "law": "S11",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_models.py",
-    "old": "        if name in erased:\n            field[\"erased_by\"]",
-    "new": "        if name == \"barcode\":\n            field[\"held_in\"] = [\"ordered\", \"paid\", \"picked\", \"shipped\"]\n        if name in erased:\n            field[\"erased_by\"]"
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"paid\", \"picked\", \"shipped\"]"
    }
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
-  "names": "declaration.fields: S11: a new record starts in a state that does not hold its barcode"
+  "names": "declaration.fields: S11: a new record starts in a state that does not hold its unit"
  },
  {
-  "name": "S11: a paid unit does not hold its barcode",
+  "name": "S11: a paid order does not hold its unit",
   "law": "S11",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_models.py",
-    "old": "        if name in erased:\n            field[\"erased_by\"]",
-    "new": "        if name == \"barcode\":\n            field[\"held_in\"] = [\"on_shelf\", \"ordered\", \"picked\", \"shipped\"]\n        if name in erased:\n            field[\"erased_by\"]"
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"ordered\"]"
    }
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
-  "names": "declaration.fields: S11: a live record, in a state that is not final, does not hold its barcode"
+  "names": "declaration.fields: S11: a live record, in a state that is not final, does not hold its unit"
  },
  {
-  "name": "S11: a unit takes its barcode back when its order is cancelled",
+  "name": "S11: an order takes its unit back when it is picked",
   "law": "S11",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_models.py",
-    "old": "        if name in erased:\n            field[\"erased_by\"]",
-    "new": "        if name == \"barcode\":\n            field[\"held_in\"] = [\"on_shelf\", \"paid\", \"picked\", \"shipped\"]\n        if name in erased:\n            field[\"erased_by\"]"
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"ordered\", \"picked\", \"shipped\"]"
    }
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
-  "names": "declaration.fields: S11: a transition leads from a state that freed barcode to one that holds it"
+  "names": "declaration.fields: S11: a transition leads from a state that freed unit to one that holds it"
  },
  {
-  "name": "S11: a barcode is held in a state no unit has",
+  "name": "S11: a unit is held in a state no order has",
   "law": "S11",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_models.py",
-    "old": "        if name in erased:\n            field[\"erased_by\"]",
-    "new": "        if name == \"barcode\":\n            field[\"held_in\"] = [\"on_shelf\", \"ordered\", \"paid\", \"picked\", \"shipped\", \"lost\"]\n        if name in erased:\n            field[\"erased_by\"]"
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"ordered\", \"paid\", \"picked\", \"shipped\", \"lost\"]"
    }
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
-  "names": "declaration.fields: S11: barcode names in held_in a state the lifecycle does not declare, or is unique within nothing"
+  "names": "declaration.fields: S11: unit names in held_in a state the lifecycle does not declare, or is unique within nothing"
  }
 ]

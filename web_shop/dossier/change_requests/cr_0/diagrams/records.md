@@ -12,11 +12,15 @@ erDiagram
     UNIT {
         text barcode UK "required"
         reference item "required"
-        reference customer "optional"
         text stage "required"
     }
     CUSTOMER {
-        text wallet_address UK "required"
+        text contact_reference UK "optional"
+        text stage "required"
+    }
+    ORDER {
+        reference customer "required"
+        reference unit UK "required"
         text stage "required"
     }
 ```
@@ -39,14 +43,23 @@ Blocks: lifecycle.unit, record.unit. Identity: an identifier the service assigns
 | --- | --- | --- | --- | --- | --- | --- |
 | barcode | text | attribute | yes | the service | — | — |
 | item | reference | attribute | yes | — | — | — |
-| customer | reference | attribute | no | — | — | — |
 | stage | text | lifecycle | yes | — | — | — |
 
 ## customer
 
-Blocks: lifecycle.customer, record.customer. Identity: an identifier the service assigns when the shopkeeper records the customer; it never changes.
+Blocks: lifecycle.customer, record.customer. Identity: an identifier the service assigns when the person joins; it never changes.
 
 | Field | Type | Role | Required | Unique | Changes | Erased when |
 | --- | --- | --- | --- | --- | --- | --- |
-| wallet address | text | attribute | yes | the service | — | — |
+| contact reference | text | attribute | no | the service | — | — |
+| stage | text | lifecycle | yes | — | — | — |
+
+## order
+
+Blocks: lifecycle.order, record.order. Identity: an identifier the service assigns when the customer orders; it never changes.
+
+| Field | Type | Role | Required | Unique | Changes | Erased when |
+| --- | --- | --- | --- | --- | --- | --- |
+| customer | reference | attribute | yes | — | — | — |
+| unit | reference | attribute | yes | the service | — | — |
 | stage | text | lifecycle | yes | — | — | — |

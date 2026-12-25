@@ -1,6 +1,0 @@
-# Lifecycles
-
-> Drawn by `draw_diagrams.py` from the package's elements. Do not edit: `check_cr.py` draws it again and compares.
-
-Each record's stages. A bold stage is final. A record that keeps its stage in a field stays
-in a final stage: RI-2 never removes it.

@@ -40,10 +40,27 @@ flowchart LR
     actor_warehouse(["warehouse"]) -->|"view unit"| workflow_view_unit
     workflow_view_unit --> event_unit_viewed>"unit viewed"]
     event_unit_viewed -.-> event_unit_viewed_none["no listener yet"]
-    workflow_record_customer["record customer"]
-    actor_shopkeeper(["shopkeeper"]) -->|"record customer"| workflow_record_customer
-    workflow_record_customer --> event_customer_recorded>"customer recorded"]
-    event_customer_recorded -.-> event_customer_recorded_none["no listener yet"]
+    workflow_join_shop["join shop"]
+    actor_shopper(["shopper"]) -->|"join shop"| workflow_join_shop
+    workflow_join_shop --> event_shop_joined>"shop joined"]
+    event_shop_joined -.-> event_shop_joined_none["no listener yet"]
+    workflow_expire_order["expire order"]
+    actor_shopkeeper(["shopkeeper"]) -->|"expire order"| workflow_expire_order
+    workflow_expire_order --> event_order_expired>"order expired"]
+    event_order_expired -.-> event_order_expired_none["no listener yet"]
+    workflow_list_orders["list orders"]
+    actor_shopkeeper(["shopkeeper"]) -->|"list orders"| workflow_list_orders
+    actor_warehouse(["warehouse"]) -->|"list orders"| workflow_list_orders
+    workflow_list_orders --> event_orders_listed>"orders listed"]
+    event_orders_listed -.-> event_orders_listed_none["no listener yet"]
+    workflow_list_my_orders["list my orders"]
+    actor_shopper(["shopper"]) -->|"list my orders"| workflow_list_my_orders
+    workflow_list_my_orders --> event_my_orders_listed>"my orders listed"]
+    event_my_orders_listed -.-> event_my_orders_listed_none["no listener yet"]
+    workflow_forget_customer["forget customer"]
+    actor_web_contacts(["web_contacts"]) -->|"forget customer"| workflow_forget_customer
+    workflow_forget_customer --> event_settled>"settled"]
+    event_settled -.-> event_settled_none["no listener yet"]
 ```
 
 | Workflow | Trigger | Announces | Heard by |
@@ -56,4 +73,8 @@ flowchart LR
 | ship order (workflow.ship_order) | intent: ship order | order shipped (event.order_shipped) | nobody yet |
 | cancel order (workflow.cancel_order) | intent: cancel order | order cancelled (event.order_cancelled) | nobody yet |
 | view unit (workflow.view_unit) | intent: view unit | unit viewed (event.unit_viewed) | nobody yet |
-| record customer (workflow.record_customer) | intent: record customer | customer recorded (event.customer_recorded) | nobody yet |
+| join shop (workflow.join_shop) | intent: join shop | shop joined (event.shop_joined) | nobody yet |
+| expire order (workflow.expire_order) | intent: expire order | order expired (event.order_expired) | nobody yet |
+| list orders (workflow.list_orders) | intent: list orders | orders listed (event.orders_listed) | nobody yet |
+| list my orders (workflow.list_my_orders) | intent: list my orders | my orders listed (event.my_orders_listed) | nobody yet |
+| forget customer (workflow.forget_customer) | intent: forget customer | settled (event.settled) | nobody yet |

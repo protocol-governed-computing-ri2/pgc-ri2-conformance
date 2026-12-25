@@ -314,11 +314,11 @@
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
     "old": "        inputs[word(k)] = given(k, v, states, ns)\n",
-    "new": "        inputs[word(k)] = given(k, v, states, ns)\n        inputs[word(k)].pop(\"of\", None)\n"
+    "new": "        inputs[word(k)] = given(k, v, states, ns)\n        if not v.get(\"by\"):\n            inputs[word(k)].pop(\"of\", None)\n"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.intent.inputs: I1: web_contacts::DBWF_VIEW_CONTACT takes contact, which references no object type in `of`"
+  "names": "declaration.intent.inputs: I1: web_contacts::DBWF_COMPLETE_REGISTRATION takes contact, which references no object type in `of`"
  },
  {
   "name": "V1: an event names no subject",

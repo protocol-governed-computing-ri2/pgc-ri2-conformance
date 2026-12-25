@@ -88,7 +88,7 @@
    ]
   },
   {
-   "name": "SF-08: web_mail_client upgrades to release 1 while a notice waits; the pending request completes under the new release, with one send",
+   "name": "SF-08: web_contacts upgrades to release 1 while a notice waits; the pending request completes under the new release, with one send",
    "starts_on": "earlier",
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
@@ -99,28 +99,30 @@
    ]
   },
   {
-   "name": "SF-09: after the upgrade, neither member's earlier release takes its store back, and the pair still serves",
+   "name": "SF-09: after the upgrade, web_contacts' release 0 does not take its store back, and the pair still serves",
    "starts_on": "earlier",
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
     {"upgrade": true},
-    {"activate": "web_mail_client", "release": "web_mail_client.0@local_unsigned.0", "refused": "does not succeed"},
-    {"activate": "web_contacts", "release": "web_contacts.1@local_unsigned.0", "refused": "does not succeed"},
+    {"activate": "web_contacts", "release": "web_contacts.0@local_unsigned.0", "refused": "does not succeed"},
     {"run": "contacts.register", "domain": "web_contacts", "caller": "liam@omnibachi.org", "request": {"current_email": "liam@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
     {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "id": "@liam", "sends": 2}}
    ]
   },
   {
-   "name": "SF-10: the head release activates on release 0's store; each contact stays registered, none waits for a notice, and a forget from before the upgrade finds no contact to ask about",
-   "seeded": true,
+   "name": "SF-10: a person is forgotten before the upgrade, which deletes their contact; the new release then finds no contact to ask about, and asks no member to forget",
+   "starts_on": "earlier",
    "steps": [
-    {"activate": "web_contacts"},
-    {"activate": "web_mail_client"},
-    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "requests": {"domain": "web_contacts", "count": 0}}},
+    {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
+    {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com"}, "expect": "contact_forgotten"},
+    {"settle": true, "expect": []},
+    {"upgrade": true},
     {"settle": true, "expect": [{"operation": "web_contacts.ask_web_shop_to_forget", "outcome": "refused_not_forgotten"}, {"operation": "web_contacts.ask_web_wallet_to_forget", "outcome": "refused_not_forgotten"}]},
-    {"check": {"sends": 0}}
+    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "asked", "count": 0}}},
+    {"check": {"sends": 1}}
    ]
   },
   {
@@ -320,31 +322,31 @@
    ]
   },
   {
-   "name": "SF-27: stores that ran under manifest version 4 move to the head; a cancelled order now stays and frees its unit, and a person who enrolled and joined before the move is forgotten everywhere. web_contacts reads their old enrollment after the forget, so it asks web_wallet twice, and every request settles",
-   "starts_on": "web.4@local_unsigned.0",
+   "name": "SF-27: a person who registered under manifest version 0 goes on under version 1: the administrator still holds their role and accepts KYC, web_wallet opens the wallets, the person joins the shop and orders, a cancelled order stays and frees its unit, and forgetting reaches every member",
+   "starts_on": "earlier",
    "steps": [
     {"assign": "contacts administrator", "domain": "web_contacts", "principal": "bachipeachy@gmail.com", "by": "bachipeachy@gmail.com"},
-    {"assign": "shopkeeper", "domain": "web_shop", "principal": "isha.adams@omnibachi.org", "by": "bachipeachy@gmail.com"},
     {"run": "contacts.register", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
+    {"upgrade": true},
+    {"assign": "shopkeeper", "domain": "web_shop", "principal": "isha.adams@omnibachi.org", "by": "bachipeachy@gmail.com"},
     {"run": "contacts.accept_kyc", "domain": "web_contacts", "caller": "bachipeachy@gmail.com", "role": "contacts administrator", "request": {"contact": "fakepeachy@gmail.com", "kyc_grounds": "passport checked"}, "expect": "kyc_accepted"},
     {"settle": true, "expect": [{"operation": "web_wallet.enroll_user", "outcome": "user_enrolled"}, {"operation": "web_wallet.open_eth_wallet", "outcome": "eth_wallet_opened"}, {"operation": "web_wallet.open_btc_wallet", "outcome": "btc_wallet_opened"}, {"operation": "web_wallet.open_usd_wallet", "outcome": "usd_wallet_opened"}, {"operation": "web_contacts.request_wallet_notice", "outcome": "wallet_notice_requested"}, {"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_wallet_notice", "outcome": "wallet_notice_sent"}]},
     {"run": "shop.add_item", "domain": "web_shop", "caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "request": {"title": "Teapot", "price": "2400"}, "expect": "item_added", "as": "teapot"},
     {"run": "shop.add_unit", "domain": "web_shop", "caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "request": {"item": "@teapot", "barcode": "T-001"}, "expect": "unit_added", "as": "t1"},
     {"run": "shop.join_shop", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {}, "expect": "shop_joined"},
     {"run": "shop.place_order", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {"unit": "@t1"}, "expect": "order_placed", "as": "order"},
-    {"upgrade": true},
     {"run": "shop.cancel_order", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {"order": "@order"}, "expect": "order_cancelled"},
     {"check": {"count": {"domain": "web_shop", "type": "order", "stage": "cancelled", "count": 1}}},
     {"run": "shop.place_order", "domain": "web_shop", "signed_in": "fakepeachy@gmail.com", "request": {"unit": "@t1"}, "expect": "order_placed", "as": "again"},
     {"check": {"count": {"domain": "web_shop", "type": "order", "stage": "ordered", "count": 1}}},
     {"run": "contacts.forget", "domain": "web_contacts", "caller": "fakepeachy@gmail.com", "request": {"contact": "fakepeachy@gmail.com"}, "expect": "contact_forgotten"},
-    {"settle": true, "expect": [{"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_wallet.close_wallets", "outcome": "wallets_closed"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}]},
+    {"settle": true, "expect": [{"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_wallet.close_wallets", "outcome": "wallets_closed"}]},
     {"check": {"count": {"domain": "web_contacts", "type": "contact", "stage": "forgotten", "count": 1}}},
     {"check": {"count": {"domain": "web_wallet", "type": "user", "stage": "forgotten", "count": 1}}},
     {"check": {"count": {"domain": "web_wallet", "type": "wallet", "stage": "closed", "count": 3}}},
     {"check": {"count": {"domain": "web_shop", "type": "customer", "stage": "forgotten", "count": 1}}},
-    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "settled", "count": 3}}}
+    {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "settled", "count": 2}}}
    ]
   }
  ]

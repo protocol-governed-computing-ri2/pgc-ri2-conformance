@@ -1,47 +1,45 @@
-# CR_0 · Place order
+# CR_0 · Place an order
 
 ## Non-authoritative
 
-> A recorded customer claims one unit on the shelf.
+> A customer orders a unit nobody has ordered.
 
 ## Authoritative
 
 ### What the caller does
 
-1. `input.start` · The shopper names one unit by its id, and orders it under their wallet address.
+1. `input.start` · A customer orders a unit by its id. The platform finds the customer, and makes them the order's owner.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
-| `unit` | Unit | The id of a unit the shop holds | Yes | Refused | Refused |
-| `customer` | Customer | The wallet address of a customer the shop recorded | Yes | Refused | Refused |
+| `unit` | Unit | The unit's id | Yes | Refused | Refused |
 
 ### Refusals, checked in row order
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | Anyone but the shopper asks | “Not authorized.” |
-| `rule.no_wallet` | No customer has the wallet address | “An order needs a recorded customer, who holds a wallet.” |
-| `rule.unit_unknown` | No unit has the id | “No unit has this id.” |
-| `rule.not_on_shelf` | The unit is not on the shelf | “The unit is not on the shelf.” |
+| `rule.permission` | The caller is not a signed-in shopper who joined: the shopkeeper, the warehouse, a person nobody vouches for, or a wallet holder who never joined | “Only a customer may do this. Join the shop first.” |
 
 ### What happens after the checks pass
 
-1. `step.order` · The shop moves the unit to ordered, keeps its customer, and announces `event.order_placed`. The wait for payment starts, as `policy.unpaid_waits` says.
+1. `step.create` · The shop creates an order at ordered for the unit and the customer, and announces `event.order_placed`.
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |
-| `end.ordered` | Order placed | “The unit is ordered for you.” | The unit stands ordered, for the customer |
+| `end.placed` | Order placed | “The unit is ordered for you.” | A new order at ordered |
+| `end.not_stocked` | Refused, unit not stocked | “No unit has this id.” | Nothing |
+| `end.already_ordered` | Refused, unit already ordered | “This unit is already ordered.” | Nothing |
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently from the shop that `testing.shop` describes, with the records its setup names.
+1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
 2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.orders` | Unit `T-001` on the shelf, and the customer `7be2c41d` recorded | The shopper orders it under `7be2c41d` | `end.ordered` |
-| `case.already_ordered` | Unit `T-001` ordered | The shopper orders it again | `rule.not_on_shelf` |
-| `case.unit_unknown` | The customer `7be2c41d` recorded | The shopper orders unit `99` | `rule.unit_unknown` |
-| `case.warehouse_may_not` | Unit `T-001` on the shelf | The warehouse orders it | `rule.permission` |
-| `case.no_wallet` | Unit `T-001` on the shelf | A shopper orders it under `0c93aa5f` | `rule.no_wallet` |
-| `case.sells_again` | The order of `T-001` cancelled | The shopper orders the unit again | `end.ordered` |
+| `case.orders` | The unit of `add_unit/case.on_shelf`, and the customer of `join_shop/case.joins` | The customer orders the unit | `end.placed` |
+| `case.already_ordered` | The order of `place_order/case.orders`, and a second customer | The second customer orders the same unit | `end.already_ordered` |
+| `case.unit_unknown` | The customer of `join_shop/case.joins`, and no units | The customer orders unit `99` | `end.not_stocked` |
+| `case.not_joined` | The unit of `add_unit/case.on_shelf`, and no customers | A wallet holder orders before joining | `rule.permission` |
+| `case.warehouse_may_not` | The unit of `add_unit/case.on_shelf` | The warehouse orders the unit | `rule.permission` |
+| `case.sells_again` | The unit of `cancel_order/case.cancels`, whose order was cancelled | The customer orders the unit again | `end.placed` |

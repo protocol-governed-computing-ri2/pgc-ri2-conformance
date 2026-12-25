@@ -3,10 +3,9 @@
 ## Non-authoritative
 
 > web_mail_client lets one person read and send mail from their own Gmail account, through a small
-> web page on their own machine. It moves the earlier `web_mail` into the conformance suite, as one
-> change: listing the inbox, opening a message, marking it and sending one, and the notices
-> web_contacts asks for. A later domain,
-> `web_mail_server`, may serve its own mailboxes, such as accounts at omnibachi.org.
+> web page on their own machine: they list the inbox, open a message, mark it and send one. The
+> mailbox also sends the notices web_contacts asks for. A later domain, `web_mail_server`, may serve
+> its own mailboxes, such as accounts at omnibachi.org.
 >
 > The person lists the inbox first, because only the list shows the message ids that opening and
 > marking need. Sending comes next, because it is the only workflow the person starts that changes
@@ -18,7 +17,7 @@
 
 ### Purpose and scope
 
-1. `scope.owner` · CR_0 creates the new domain `web_mail_client`, a client of a mail server. The web_mail_client owner decides every rule here. Only the exact name `mailbox owner` may use the service, and only web_contacts may ask for a notice.
+1. `scope.owner` · CR_0 creates the new domain `web_mail_client`, a client of a mail server. The web_mail_client owner decides every rule here. Only a person who holds the role `mailbox owner` may use the service, and only web_contacts may ask for a notice.
 2. `purpose.reach_mailbox` · One person reads and sends mail from their own Gmail account, through a small web page on their own machine. The mailbox stays at Gmail: the service only reaches it, through the mail server.
 3. `purpose.govern_every_request` · A service that reaches a mailbox could read messages, change their marks and send mail in the person's name, so the person must trust it to act only as asked. The service governs every request it serves, and records its decision and the mail server's answer. The mail server decides what is in the mailbox: the service never shows a stored copy as the mailbox. When web_contacts asks, the mailbox also sends a notice to a person web_contacts registered, or a wallet notice once their wallets open, at the address web_contacts gives at send time, and keeps that address nowhere.
 4. `purpose.summary` · The domain lists the inbox, opens a message, marks it, sends one, and sends web_contacts' notice. The business intends these five workflows, and this change holds them all.
@@ -26,9 +25,9 @@
 6. `scope.authority` · web_mail_client claims authority of its own. It sends mail from the owner's mailbox, so its owner, not the platform's domains authority, decides every change to its rules. It reads no other domain's records.
 7. `scope.federation` · The `web` federation may compose web_mail_client. Its manifest lets web_contacts ask web_mail_client for each notice and each wallet notice, and lets web_mail_client ask web_contacts for the address at send time. No other federation may compose web_mail_client.
 8. `scope.mail_server` · Gmail, the mail server, keeps the messages and their marks, checks the app password and answers each request. It never receives a request the service has not admitted.
-9. `scope.later` · This change leaves out several people or several mailboxes; folders other than the inbox, and moving or deleting messages; marks other than read and flagged, and marking several messages at once; copies, blind copies, attachments, HTML display, replies, forwards and drafts; search, sorting and threads; sending a notice again, since web_contacts decides when to ask again, under its own rules; a forget request from web_contacts, since web_mail_client keeps nothing about a person, so it has nothing to forget; and the `web` federation's manifest, which its steward writes.
-10. `scope.address_service` · web_contacts' address service answers `address given`, with the field `current email`; `refused, notice not pending`; or `refused`. web_contacts' CR_1 states the same answers.
-11. `scope.open` · One question waits on the platform architect, before the privacy cases: the platform's door to the mail server writes each send's request, the address included, into its intents and receipts log. The platform must keep a digest there in place of the request.
+9. `scope.later` · This change leaves out several people or several mailboxes; folders other than the inbox, and moving or deleting messages; marks other than read and flagged, and marking several messages at once; copies, blind copies, attachments, HTML display, replies, forwards and drafts; search, sorting and threads; sending a notice again, since web_contacts decides when to ask again, under its own rules; a forget request from web_contacts, since web_mail_client keeps nothing about a person, so it has nothing to forget; and the `web` federation's manifest, which its steward writes. Nothing waits on a decision.
+10. `scope.address_service` · web_contacts' address service answers `address given`, with the field `current email`; `refused, notice not pending`; or `refused`. web_contacts' CR_0 states the same answers.
+11. `scope.owner_principal` · Bhash Ganti, `bachipeachy@gmail.com`, owns web_mail_client. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
 
 ### Terms
 
@@ -60,8 +59,10 @@
 
 | Name | How we recognize them | What they do | What they may never do |
 | --- | --- | --- | --- |
-| `actor.mailbox_owner` | They declare their name in the page's name field, and the service takes it on trust. The name matches only when it is exactly `mailbox owner` | Sets up the mailbox once, at first start; lists the inbox; opens, marks and sends messages | Use the service under any other name |
-| `actor.web_contacts` | The name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it | Asks for a notice to a registered person, naming the person by its own reference. Gives the person's address when web_mail_client asks for it | Send any other message, or read the inbox |
+| `actor.mailbox_owner` | A person of the staff, by their sign-in name, who acts as `mailbox owner` while they hold the role. The cases use Bachi Peachy, `fakepeachy@gmail.com`, from the cast | Sets up the mailbox once, at first start; lists the inbox; opens, marks and sends messages | Use the service under any other name |
+| `actor.web_contacts` | A member. The name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it | Asks for a notice to a registered person, naming the person by its own reference. Gives the person's address when web_mail_client asks for it | Send any other message, or read the inbox |
+
+1. `policy.roles` · The mailbox owner is a role. The domain owner assigns it and revokes it, and a person acts in it only while they hold it. Each workflow admits its caller by the kind of actor they act as: the mailbox owner by role, and web_contacts by its name.
 
 ### Workflows in delivery order
 
@@ -94,8 +95,8 @@
 | --- | --- | --- |
 | `setting.page_size` | Messages to a page. The business may change it without changing the rules | 50 |
 | `setting.longest_wait` | The longest wait for the mail server. The business may change it without changing the rules | 30 seconds |
-| `setting.notice_subject` | The notice's subject. The business may change it without changing the rules | Thank you for registering |
-| `setting.notice_text` | The notice's text. The business may change it without changing the rules | Thank you for registering with web_contacts. |
+| `setting.notice_subject` | The notice's subject. The business may change it without changing the rules | Welcome to web_contacts |
+| `setting.notice_text` | The notice's text. The business may change it without changing the rules | Thank you for registering with web_contacts. This email confirms your address, and your registration is complete. |
 | `setting.wallet_notice_subject` | The wallet notice's subject, which the mailbox owner chooses | Your wallets are open |
 | `setting.wallet_notice_text` | The wallet notice's text, which the mailbox owner chooses | web_wallet opened your ETH, BTC and USD wallets. Sign in to see them. |
 
@@ -105,7 +106,8 @@
 2. `privacy.debug_log` · The platform keeps a debug log for troubleshooting: a line with a timestamp when each run starts, naming the public operation, and one when it ends, with its outcome. The log holds no inputs, results or names. Support staff read the debug log and the activity trail, and never see a message's sender, subject, text or the app password.
 3. `privacy.activity_trail` · Each request, admitted or refused, adds one entry to the activity trail: its position and time, the intent, the status shown, and the event announced. An entry holds no page, message id, mark, sender, recipient, address, subject, text or name. Support staff review the trail, and nobody changes or removes an entry.
 4. `privacy.address` · The address reaches only the step that sends the notice. It never appears in the activity trail, the reply to web_contacts, an event or an evidence record.
-5. `privacy.no_content` · No log, record or announcement holds a message's content, sender, recipients, subject, an address or the app password. The name a person declares and the message id appear in no log, and the name in no result.
+5. `privacy.mail_door` · The platform's door to the mail server keeps only a digest of each send in its intents and receipts log, and never the address (D131).
+6. `privacy.no_content` · No log, record or announcement holds a message's content, sender, recipients, subject, an address or the app password. The name a person declares and the message id appear in no log, and the name in no result.
 
 ### Rules for every workflow
 

@@ -52,8 +52,8 @@
    {
     "do": "replace",
     "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
-    "old": "      states:\n        - registered\n        - deleted\n",
-    "new": "      states:\n        - registered\n        - deleted\n        - archived\n"
+    "old": "        - notice uncertain\n        - deleted\n      initial:\n",
+    "new": "        - notice uncertain\n        - deleted\n        - archived\n      initial:\n"
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
@@ -82,7 +82,7 @@
    {
     "do": "replace",
     "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
-    "old": "        change: created\n        to: registered\n",
+    "old": "        change: created\n        to: awaiting notice\n",
     "new": "        change: created\n        to: deleted\n"
    }
   ],
@@ -127,8 +127,8 @@
    {
     "do": "replace",
     "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
-    "old": "    authorization:\n      actors:\n        - person\n      when: actor.name != '' && actor.name != 'contacts administrator'",
-    "new": "    authorization:\n      when: actor.name != '' && actor.name != 'contacts administrator'"
+    "old": "    authorization:\n      actors:\n        - person\n      when: actor.role == 'person'\n      refuses_with: Registration is not available.\n",
+    "new": "    authorization:\n      when: actor.role == 'person'\n      refuses_with: Registration is not available.\n"
    }
   ],
   "expect": "refused at stage 2, the behavior, without bindings: the cause is the designer's ledger",
@@ -172,8 +172,8 @@
    {
     "do": "replace",
     "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
-    "old": "    fields:\n      contact:\n        - web wallet\n    heard_by: []",
-    "new": "    fields:\n      contact:\n        - last name\n    heard_by: []"
+    "old": "    event: contact registered\n    carries:\n      - contact\n    fields:\n      contact:\n        - web wallet\n",
+    "new": "    event: contact registered\n    carries:\n      - contact\n    fields:\n      contact:\n        - last name\n"
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",

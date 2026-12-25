@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `a15b9ee1c28cbd064951afe3de33802658609da226c0898fc0c1402206b286d8` · `c4e099eba7973852d429def9aa78bede55bd044dcc2c8e4d51fdf435925874cd`
+merges: `bc9f366dcb222aa24dd54756b99c65110a276202ddb6cf1bf09a5d606f830098` · `8060e815bc8c8816dce42695e7f04a0ae558f80e0b1820f992c3f925c1265655`
 
 ## P. Problem
 
@@ -19,13 +19,13 @@ name: web_contacts
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
+statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. The contacts administrator accepts or rejects KYC for a registered person who wants a wallet. On acceptance web_contacts asks web_wallet to enroll them. Once web_wallet opens their wallets, web_contacts asks web_mail_client to tell them, and the sent notice makes them a wallet holder. When they sign in, web_contacts gives web_wallet its own reference for them, so web_wallet shows them their own wallets. For web_shop it does the same for a wallet holder alone, so only a person with a wallet shops. A person may be forgotten at every stage. web_contacts then erases the contact, asks web_wallet and web_shop to forget the person, and keeps each request on record until the member settles it. The contacts administrator answers for a missing reply. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
 leaves_out:
-  - KYC review, which CR_3 adds.
-  - Login and its link, which a later slice adds.
-  - Opening a wallet, which web_wallet does after KYC.
+  - Sending the wallet notice again.
+  - A check that the person chose a wallet before KYC.
+  - Changing the current email after a KYC decision.
+  - Login with a link, which a later slice adds.
   - The other members' check of each caller, which each member adds.
-  - A forget request to another member, which CR_3 adds with web_wallet's enrollment.
   - A person's view of their own contact, which comes with login.
   - Real sign-in security.
 ```
@@ -71,12 +71,12 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
     - This email address is already registered.
 - through: a web page
   enters:
-    contact: the contact id
+    contact: the contact's current email address
   sees: one status
-  updates: deletes the contact
+  updates: erases the contact; web_contacts then asks web_wallet and web_shop to forget the person
   messages:
     - Not authorized.
-    - The contact is deleted.
+    - The contact is forgotten.
 - through: a call from another member domain
   enters:
     current email: the caller's email address
@@ -128,6 +128,95 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   updates: nothing
   messages:
     - Not authorized.
+- through: a web page
+  enters:
+    contact: the contact id and the KYC grounds
+  sees: one status
+  updates: moves the contact to KYC accepted, and asks web_wallet to enroll the person
+  messages:
+    - Not authorized.
+    - KYC is accepted. web_wallet opens the person's wallets.
+- through: a web page
+  enters:
+    contact: the contact id and the KYC grounds
+  sees: one status
+  updates: moves the contact to KYC rejected
+  messages:
+    - Not authorized.
+    - KYC is rejected. The person gets no wallet.
+- through: an interactive request from web_wallet
+  enters:
+    current email: the name the person signed in with
+  sees: web_wallet's reference for the person, or nothing
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a reply from web_wallet
+  enters:
+    contact: the contact the enrollment request was about
+  sees: the outcome
+  updates: moves the contact to wallet notice pending, and asks web_mail_client for the wallet notice
+  messages:
+    - Not authorized.
+- through: a reply from web_mail_client
+  enters:
+    contact: the contact the wallet notice request was about
+  sees: the outcome
+  updates: moves the contact to wallet holder
+  messages:
+    - Not authorized.
+- through: an interactive request from web_shop
+  enters:
+    current email: the name the person signed in with
+  sees: web_shop's reference for the person, or nothing
+  updates: nothing
+  messages:
+    - Not authorized.
+- through: a web page
+  enters:
+    contact: the contact id the list of forget requests shows
+  sees: one status
+  updates: records a forget request, and asks web_wallet to forget the person
+  messages:
+    - This operation asks only web_wallet.
+    - Not authorized.
+    - web_wallet is asked to forget this person.
+    - No forgotten contact has this id.
+- through: a web page
+  enters:
+    contact: the contact id the list of forget requests shows
+  sees: one status
+  updates: records a forget request, and asks web_shop to forget the person
+  messages:
+    - This operation asks only web_shop.
+    - Not authorized.
+    - web_shop is asked to forget this person.
+    - No forgotten contact has this id.
+- through: a web page
+  enters:
+    forget request: the forget request's id, as the list shows it
+  sees: one status
+  updates: moves the forget request to settled
+  messages:
+    - Not authorized.
+    - The forget request is settled.
+    - This forget request waits for no answer.
+- through: a web page
+  enters:
+    forget request: the forget request's id, as the list shows it
+  sees: one status
+  updates: moves the forget request to overdue
+  messages:
+    - Not authorized.
+    - The forget request is overdue.
+    - This forget request waits for no answer.
+- through: a web page
+  enters:
+    member: a member, or nothing for every member
+  sees: the forget requests that wait, each with its id, contact id, member and stage
+  updates: nothing
+  messages:
+    - Not authorized.
 ```
 
 ### Back office: the support staff's view
@@ -170,6 +259,7 @@ answers: `authority`, with its `basis` and optionally its `owner`, the principal
 ```yaml
 authority:
   basis: web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
+  owner: bachipeachy@gmail.com
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -184,13 +274,23 @@ fields: `domain`, `surface`
 fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
 ```yaml
 - actor: person
+  kind: person
   identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
 - actor: contacts administrator
-  identified_by: the name contacts administrator, which the service takes on trust. The service reads that authorization and never grants it.
+  kind: role
+  identified_by: the email address of a person who holds the role contacts administrator, which the domain owner assigns and revokes. The person proves the address by opening the sign-in link the platform mails to it.
 - actor: member domain
+  kind: member
   identified_by: the name member domain, which the platform gives a call from another member of the federation, such as web_fun. Slice 2's federation names its members.
 - actor: web_mail_client
+  kind: member
   identified_by: the name web_mail_client, which the platform gives a reply or a request it relays from that member. The service reads that name and never grants it.
+- actor: web_wallet
+  kind: member
+  identified_by: the name web_wallet, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+- actor: web_shop
+  kind: member
+  identified_by: the name web_shop, which the platform gives a request or a reply it relays from that member. The service reads that name and never grants it.
 ```
 
 ### B-5 · authorization · Which actors may call each operation, and when?
@@ -200,7 +300,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: register contact
   actors:
     - person
-  when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
+  when: actor.role == 'person'
   refuses_with: Registration is not available.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -209,8 +309,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
   actors:
     - person
     - contacts administrator
-  when: actor.name != ''
-  guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+  when: actor.role == 'person' || actor.role == 'contacts administrator'
+  guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads the contact
@@ -218,7 +318,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: list contacts
   actors:
     - contacts administrator
-  when: actor.name == 'contacts administrator'
+  when: actor.role == 'contacts administrator'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any contact
@@ -226,7 +326,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: change contact email
   actors:
     - person
-  when: actor.name != '' && actor.name != 'contacts administrator' && actor.name != 'member domain'
+  when: actor.role == 'person'
   guard: contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
@@ -236,8 +336,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
   actors:
     - person
     - contacts administrator
-  when: actor.name != ''
-  guard: actor.name == 'contacts administrator' || contact.current_email == actor.name
+  when: actor.role == 'person' || actor.role == 'contacts administrator'
+  guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -245,7 +345,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: verify person
   actors:
     - member domain
-  when: actor.name == 'member domain'
+  when: actor.role == 'member domain'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any contact
@@ -253,7 +353,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: complete registration
   actors:
     - web_mail_client
-  when: actor.name == 'web_mail_client'
+  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -261,7 +361,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: fail notice
   actors:
     - web_mail_client
-  when: actor.name == 'web_mail_client'
+  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -269,7 +369,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: mark notice uncertain
   actors:
     - web_mail_client
-  when: actor.name == 'web_mail_client'
+  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -277,7 +377,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: retry notice
   actors:
     - contacts administrator
-  when: actor.name == 'contacts administrator'
+  when: actor.role == 'contacts administrator'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -285,7 +385,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: confirm non-delivery
   actors:
     - contacts administrator
-  when: actor.name == 'contacts administrator'
+  when: actor.role == 'contacts administrator'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -293,11 +393,99 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: give address
   actors:
     - web_mail_client
-  when: actor.name == 'web_mail_client'
+  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads the contact
   reason: web_mail_client needs the address only to send a pending notice (workflow.give_address)
+- operation: accept KYC
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the administrator runs KYC (workflow.accept_kyc)
+- operation: reject KYC
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the administrator runs KYC (workflow.reject_kyc)
+- operation: give pseudonym
+  actors:
+    - web_wallet
+  when: actor.role == 'web_wallet'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads any contact
+  reason: web_wallet serves a person only under its own reference for them
+- operation: request wallet notice
+  actors:
+    - web_wallet
+  when: actor.role == 'web_wallet'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only web_wallet's enrollment reply starts the wallet notice (workflow.request_wallet_notice)
+- operation: complete wallet notice
+  actors:
+    - web_mail_client
+  when: actor.role == 'web_mail_client'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only the wallet notice's reply completes it (workflow.complete_wallet_notice)
+- operation: vouch for shopper
+  actors:
+    - web_shop
+  when: actor.role == 'web_shop'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads any contact
+  reason: web_shop serves only a person who holds a wallet, under its own reference for them
+- operation: ask web_wallet to forget
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: web_contacts asks web_wallet on its own when it forgets a person; the administrator may ask again when no answer comes (policy.who_answers)
+- operation: ask web_shop to forget
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: web_contacts asks web_shop on its own when it forgets a person; the administrator may ask again when no answer comes (policy.who_answers)
+- operation: settle forget request
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: a member's answer settles a request on its own; the administrator settles one by hand once the member's owner confirms (policy.who_answers)
+- operation: mark forget request overdue
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: a request that waits too long becomes overdue on its own; the administrator may mark one sooner (policy.forget_wait)
+- operation: list forget requests
+  actors:
+    - contacts administrator
+  when: actor.role == 'contacts administrator'
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts reads any forget request
+  reason: only the contacts administrator answers for a missing reply
 ```
 
 ### B-6 · public_operation · Which operations are offered from outside?
@@ -341,7 +529,7 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     contact forgotten: accepted
     refused: refused
   says:
-    contact forgotten: The contact is deleted.
+    contact forgotten: The contact is forgotten.
 - operation: verify person
   public_name: contacts.verify
   result_classes:
@@ -382,6 +570,81 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     address given: accepted
     refused, notice not pending: refused
     refused: refused
+- operation: accept KYC
+  public_name: contacts.accept_kyc
+  result_classes:
+    KYC accepted: accepted
+    refused: refused
+  says:
+    KYC accepted: KYC is accepted. web_wallet opens the person's wallets.
+- operation: reject KYC
+  public_name: contacts.reject_kyc
+  result_classes:
+    KYC rejected: accepted
+    refused: refused
+  says:
+    KYC rejected: KYC is rejected. The person gets no wallet.
+- operation: give pseudonym
+  public_name: contacts.give_pseudonym
+  result_classes:
+    pseudonym given: accepted
+    refused: refused
+- operation: request wallet notice
+  public_name: contacts.request_wallet_notice
+  result_classes:
+    wallet notice requested: accepted
+    refused: refused
+- operation: complete wallet notice
+  public_name: contacts.complete_wallet_notice
+  result_classes:
+    wallet notice sent: accepted
+    refused: refused
+- operation: vouch for shopper
+  public_name: contacts.vouch_for_shopper
+  result_classes:
+    shopper vouched for: accepted
+    refused: refused
+- operation: ask web_wallet to forget
+  public_name: contacts.ask_web_wallet_to_forget
+  result_classes:
+    web_wallet asked: accepted
+    refused, not forgotten: refused
+    refused: refused
+  says:
+    web_wallet asked: web_wallet is asked to forget this person.
+    refused, not forgotten: No forgotten contact has this id.
+- operation: ask web_shop to forget
+  public_name: contacts.ask_web_shop_to_forget
+  result_classes:
+    web_shop asked: accepted
+    refused, not forgotten: refused
+    refused: refused
+  says:
+    web_shop asked: web_shop is asked to forget this person.
+    refused, not forgotten: No forgotten contact has this id.
+- operation: settle forget request
+  public_name: contacts.settle_forget_request
+  result_classes:
+    forget request settled: accepted
+    refused, not waiting: refused
+    refused: refused
+  says:
+    forget request settled: The forget request is settled.
+    refused, not waiting: This forget request waits for no answer.
+- operation: mark forget request overdue
+  public_name: contacts.mark_forget_request_overdue
+  result_classes:
+    forget request overdue: accepted
+    refused, not waiting: refused
+    refused: refused
+  says:
+    forget request overdue: The forget request is overdue.
+    refused, not waiting: This forget request waits for no answer.
+- operation: list forget requests
+  public_name: contacts.list_forget_requests
+  result_classes:
+    forget requests listed: accepted
+    refused: refused
 ```
 
 ### B-7 · subdomain · Which parts of the domain own their own records?
@@ -397,7 +660,7 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
 - federation: web
-  reason: The web federation lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask for the address at send time.
+  reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, web_wallet for each enrollment, and web_wallet and web_shop for each forget. It lets web_mail_client ask for the address at send time, web_wallet ask for a signed-in person's reference, and web_shop ask whether a signed-in person holds a wallet.
 ```
 
 ## O. Operations
@@ -463,7 +726,8 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     contact:
       type: text
       required: true
-      means: the contact id
+      means: the contact's current email address
+      by: current email
   outcomes:
     - contact viewed
     - refused
@@ -501,6 +765,10 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       - registered
       - notice failed
       - notice uncertain
+      - KYC accepted
+      - KYC rejected
+      - wallet notice pending
+      - wallet holder
     when_none_given: lists every record
   visible:
     - first name
@@ -522,7 +790,8 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     contact:
       type: text
       required: true
-      means: the contact id
+      means: the contact's current email address
+      by: current email
     current email:
       type: text
       required: true
@@ -547,13 +816,14 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   subdomain: contacts
   does: change
   thing: contact
-  may_change: everything; forget deletes the contact
-  keeps: nothing; the contact id is never given again
+  may_change: the stage, and every personal detail, which it erases
+  keeps: the contact id, which is never given again, and the web wallet choice
   inputs:
     contact:
       type: text
       required: true
-      means: the contact id
+      means: the contact's current email address
+      by: current email
   outcomes:
     - contact forgotten
     - refused
@@ -563,14 +833,19 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       out_of_state: refused
   affects:
     contact:
-      change: deleted
+      change: forgotten
       from:
         - registered
         - awaiting notice
         - notice failed
         - notice uncertain
-      to: deleted
+        - KYC accepted
+        - KYC rejected
+        - wallet notice pending
+        - wallet holder
+      to: forgotten
       erases:
+        - first name
         - middle name
         - last name
         - current email
@@ -596,6 +871,10 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     same_when: ignoring case and repeated spaces
     states:
       - registered
+      - KYC accepted
+      - KYC rejected
+      - wallet notice pending
+      - wallet holder
     when_none_given: lists nothing
   visible: []
   at_most: 1
@@ -683,7 +962,8 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     contact:
       type: text
       required: true
-      means: the contact id
+      means: the contact's current email address
+      by: current email
   outcomes:
     - notice retried
     - refused, notice not failed
@@ -715,7 +995,8 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     contact:
       type: text
       required: true
-      means: the contact id
+      means: the contact's current email address
+      by: current email
   outcomes:
     - non-delivery confirmed
     - refused
@@ -748,8 +1029,328 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
       out_of_state: refused, notice not pending
       in:
         - awaiting notice
+        - wallet notice pending
   visible:
     - current email
+  type: simple
+- operation: accept KYC
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage and the KYC grounds
+  keeps: every other field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact's current email address
+      by: current email
+    KYC grounds:
+      type: text
+      required: true
+      means: a short note of what the KYC review checked
+  outcomes:
+    - KYC accepted
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: KYC accepted
+      from: registered
+      to: KYC accepted
+  requests:
+    - from: web_wallet
+      service: enroll
+      on: KYC accepted
+      about: contact
+      takes:
+        reference: reference
+  type: simple
+- operation: reject KYC
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage and the KYC grounds
+  keeps: every other field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact's current email address
+      by: current email
+    KYC grounds:
+      type: text
+      required: true
+      means: a short note of what the KYC review found
+  outcomes:
+    - KYC rejected
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: KYC rejected
+      from: registered
+      to: KYC rejected
+  type: simple
+- operation: give pseudonym
+  subdomain: contacts
+  does: query
+  thing: contact
+  inputs:
+    current email:
+      type: text
+      required: true
+      means: the name the person signed in with
+  outcomes:
+    - pseudonym given
+    - refused
+  filters:
+    match:
+      current email: current email
+    same_when: ignoring case and repeated spaces
+    states:
+      - KYC accepted
+      - wallet notice pending
+      - wallet holder
+    when_none_given: lists nothing
+  visible: []
+  at_most: 1
+  type: simple
+- operation: request wallet notice
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every other field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact web_wallet enrolled
+  outcomes:
+    - wallet notice requested
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: wallet notice pending
+      from: KYC accepted
+      to: wallet notice pending
+  requests:
+    - from: web_mail_client
+      service: wallet notice
+      on: wallet notice requested
+      about: contact
+      takes:
+        reference: reference
+  type: simple
+- operation: complete wallet notice
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the stage
+  keeps: every other field
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id
+  outcomes:
+    - wallet notice sent
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused
+  affects:
+    contact:
+      change: wallet holder
+      from: wallet notice pending
+      to: wallet holder
+  type: simple
+- operation: vouch for shopper
+  subdomain: contacts
+  does: query
+  thing: contact
+  inputs:
+    current email:
+      type: text
+      required: true
+      means: the name the person signed in with
+  outcomes:
+    - shopper vouched for
+    - refused
+  filters:
+    match:
+      current email: current email
+    same_when: ignoring case and repeated spaces
+    states:
+      - wallet holder
+    when_none_given: lists nothing
+  visible: []
+  at_most: 1
+  type: simple
+- operation: ask web_wallet to forget
+  subdomain: contacts
+  does: create
+  thing: forget request
+  creates: a forget request at asked, for web_wallet and the forgotten contact
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id of a forgotten contact
+    member:
+      type: text
+      required: false
+      when_empty: web_wallet
+      means: the member asked, web_wallet when the entry is empty
+  outcomes:
+    - web_wallet asked
+    - refused, not forgotten
+    - refused
+  finds:
+    contact:
+      missing: refused, not forgotten
+      out_of_state: refused, not forgotten
+      in:
+        - forgotten
+  affects:
+    forget request:
+      change: created
+      to: asked
+  requests:
+    - from: web_wallet
+      service: forget
+      on: web_wallet asked
+      about: forget request
+      takes:
+        reference: contact
+  type: simple
+- operation: ask web_shop to forget
+  subdomain: contacts
+  does: create
+  thing: forget request
+  creates: a forget request at asked, for web_shop and the forgotten contact
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact id of a forgotten contact
+    member:
+      type: text
+      required: false
+      when_empty: web_shop
+      means: the member asked, web_shop when the entry is empty
+  outcomes:
+    - web_shop asked
+    - refused, not forgotten
+    - refused
+  finds:
+    contact:
+      missing: refused, not forgotten
+      out_of_state: refused, not forgotten
+      in:
+        - forgotten
+  affects:
+    forget request:
+      change: created
+      to: asked
+  requests:
+    - from: web_shop
+      service: forget
+      on: web_shop asked
+      about: forget request
+      takes:
+        reference: contact
+  type: simple
+- operation: settle forget request
+  subdomain: contacts
+  does: change
+  thing: forget request
+  may_change: the stage
+  keeps: the contact id and the member
+  inputs:
+    forget request:
+      type: text
+      required: true
+      means: the forget request's id
+  outcomes:
+    - forget request settled
+    - refused, not waiting
+    - refused
+  finds:
+    forget request:
+      missing: refused, not waiting
+      out_of_state: refused, not waiting
+  affects:
+    forget request:
+      change: settled
+      from:
+        - asked
+        - overdue
+      to: settled
+  type: simple
+- operation: mark forget request overdue
+  subdomain: contacts
+  does: change
+  thing: forget request
+  may_change: the stage
+  keeps: the contact id and the member
+  inputs:
+    forget request:
+      type: text
+      required: true
+      means: the forget request's id
+  outcomes:
+    - forget request overdue
+    - refused, not waiting
+    - refused
+  finds:
+    forget request:
+      missing: refused, not waiting
+      out_of_state: refused, not waiting
+  affects:
+    forget request:
+      change: overdue
+      from: asked
+      to: overdue
+  type: simple
+- operation: list forget requests
+  subdomain: contacts
+  does: query
+  thing: forget request
+  inputs:
+    member:
+      type: text
+      required: false
+      when_empty: ""
+      means: the member whose requests to list, or nothing for every member
+  outcomes:
+    - forget requests listed
+    - refused
+  filters:
+    match:
+      member: member
+    same_when: exactly
+    states:
+      - asked
+      - overdue
+    when_none_given: lists every record
+  visible:
+    - contact
+    - member
+    - stage
+  at_most: 100
   type: simple
 ```
 
@@ -773,6 +1374,14 @@ fields: `applies_to`, `holds` in CEL, `refuses_with`, `reason`
   holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
   refuses_with: Please check your current email.
   reason: one @, some text before it, and a domain with a dot after it
+- applies_to: ask web_wallet to forget
+  holds: member == 'web_wallet'
+  refuses_with: This operation asks only web_wallet.
+  reason: each member has a workflow of its own, because each request goes to one member
+- applies_to: ask web_shop to forget
+  holds: member == 'web_shop'
+  refuses_with: This operation asks only web_shop.
+  reason: each member has a workflow of its own, because each request goes to one member
 ```
 
 ### O-3 · table · Which named tables do the rules look up?
@@ -805,6 +1414,7 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
     - contact
 - operation: forget contact
   event: contact forgotten
+  meaning: web_contacts erased a person's contact, and each member that keeps a record about them is asked to forget them.
   carries:
     - contact
 - operation: verify person
@@ -841,6 +1451,57 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
 - operation: give address
   event: address given
   meaning: web_contacts gave web_mail_client an address for a pending notice, and kept no copy.
+  carries: []
+- operation: accept KYC
+  event: KYC accepted
+  meaning: The administrator accepted a person's KYC, and web_wallet is asked to enroll them.
+  carries:
+    - contact
+- operation: reject KYC
+  event: KYC rejected
+  meaning: The administrator rejected a person's KYC, and the person gets no wallet.
+  carries:
+    - contact
+- operation: give pseudonym
+  event: pseudonym given
+  meaning: web_contacts gave web_wallet its reference for a signed-in person, or nothing.
+  carries: []
+- operation: request wallet notice
+  event: wallet notice requested
+  meaning: web_wallet opened a person's wallets, and web_mail_client is asked to tell them.
+  carries:
+    - contact
+- operation: complete wallet notice
+  event: wallet notice sent
+  meaning: The wallet notice reached the person, and they hold wallets.
+  carries:
+    - contact
+- operation: vouch for shopper
+  event: shopper vouched for
+  meaning: web_contacts gave web_shop its reference for a wallet holder, or nothing.
+  carries: []
+- operation: ask web_wallet to forget
+  event: web_wallet asked
+  meaning: web_contacts asked web_wallet to forget a person, and waits for its answer.
+  carries:
+    - forget request
+- operation: ask web_shop to forget
+  event: web_shop asked
+  meaning: web_contacts asked web_shop to forget a person, and waits for its answer.
+  carries:
+    - forget request
+- operation: settle forget request
+  event: forget request settled
+  meaning: A member holds nothing that names a forgotten person any more.
+  carries:
+    - forget request
+- operation: mark forget request overdue
+  event: forget request overdue
+  meaning: A member did not settle a forget request in time, and the contacts administrator answers for it.
+  carries:
+    - forget request
+- operation: list forget requests
+  event: forget requests listed
   carries: []
 ```
 
@@ -960,7 +1621,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: contact viewed
   keeps: a trail entry
   because: the contact's current email is the caller's
@@ -968,7 +1629,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: fakepeachy@gmail.com
   given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
   request:
-    contact: @register_contact/case.wallet_left_out
+    contact: gomer.adams@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
@@ -978,7 +1639,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: refused
   shows:
     message: Not authorized.
@@ -1004,7 +1665,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
     current email: fakepeachy+new@gmail.com
   then: contact email changed
   keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
@@ -1013,7 +1674,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
     current email: gomer.adams@omnibachi.org
   then: refused, email already registered
   shows:
@@ -1024,7 +1685,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: fakepeachy@gmail.com
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
     current email: fakepeachy@gmail
   then: refused
   shows:
@@ -1035,7 +1696,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
     current email: fakepeachy+new@gmail.com
   then: refused
   shows:
@@ -1058,17 +1719,20 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: contact forgotten
   shows:
-    message: The contact is deleted.
-  keeps: no contact, and a trail entry
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
   because: a person may ask to be forgotten
 - when: forget contact
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: refused
   shows:
     message: Not authorized.
@@ -1091,11 +1755,14 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wallet_left_out, registered as in complete_registration/case.gomer_notice_sent
   request:
-    contact: @register_contact/case.wallet_left_out
+    contact: gomer.adams@omnibachi.org
   then: contact forgotten
   shows:
-    message: The contact is deleted.
-  keeps: no contact, and a trail entry
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
   because: the administrator may forget any contact
 - when: verify person
   caller: member domain
@@ -1187,7 +1854,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: notice retried
   shows:
     message: The notice is on its way again.
@@ -1197,7 +1864,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: fakepeachy@gmail.com
   given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: refused
   shows:
     message: Not authorized.
@@ -1207,7 +1874,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: refused, notice not failed
   shows:
     message: Only a failed notice is retried.
@@ -1217,7 +1884,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: non-delivery confirmed
   keeps: the contact at notice failed, and a trail entry
   because: the administrator checked with the person
@@ -1225,7 +1892,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: fakepeachy@gmail.com
   given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: refused
   shows:
     message: Not authorized.
@@ -1279,31 +1946,40 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: contact forgotten
   shows:
-    message: The contact is deleted.
-  keeps: no contact, and a trail entry
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
   because: a person may be forgotten at every stage
 - when: forget contact
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, at notice failed as in fail_notice/case.notice_not_sent
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: contact forgotten
   shows:
-    message: The contact is deleted.
-  keeps: no contact, and a trail entry
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
   because: a failed notice holds no person back from being forgotten
 - when: forget contact
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, at notice uncertain as in mark_notice_uncertain/case.answer_lost
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy@gmail.com
   then: contact forgotten
   shows:
-    message: The contact is deleted.
-  keeps: no contact, and a trail entry
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
   because: an uncertain notice holds no person back from being forgotten
 - when: give address
   caller: web_mail_client
@@ -1312,16 +1988,19 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     contact: @register_contact/case.wants_wallet
   then: refused, notice not pending
   keeps: only a trail entry
-  because: the contact is deleted, so no notice is pending for it
+  because: the contact is forgotten, so no notice is pending for it
 - when: forget contact
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email fakepeachy+new@gmail.com as in change_contact_email/case.changes_email
   request:
-    contact: @register_contact/case.wants_wallet
+    contact: fakepeachy+new@gmail.com
   then: contact forgotten
   shows:
-    message: The contact is deleted.
-  keeps: no contact, and a trail entry
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
   because: the administrator may forget any contact
 - when: register contact
   caller: person
@@ -1334,6 +2013,361 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     message: Thank you for registering.
   keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
   because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
+- when: accept KYC
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: fakepeachy@gmail.com
+    KYC grounds: passport checked
+  then: KYC accepted
+  shows:
+    message: KYC is accepted. web_wallet opens the person's wallets.
+  keeps: the contact at KYC accepted with its KYC grounds, an enrollment request to web_wallet, and a trail entry
+  because: the person is registered, and the administrator runs KYC
+- when: accept KYC
+  caller: fakepeachy@gmail.com
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: fakepeachy@gmail.com
+    KYC grounds: passport checked
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator runs KYC
+- when: forget contact
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
+  request:
+    contact: fakepeachy@gmail.com
+  then: contact forgotten
+  shows:
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
+  because: a person may be forgotten at every stage
+- when: verify person
+  caller: member domain
+  given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
+  request:
+    current email: fakepeachy@gmail.com
+  then: person verified
+  keeps: a trail entry
+  because: KYC accepted counts as registered
+- when: reject KYC
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: fakepeachy@gmail.com
+    KYC grounds: document expired
+  then: KYC rejected
+  shows:
+    message: KYC is rejected. The person gets no wallet.
+  keeps: the contact at KYC rejected with its KYC grounds, and a trail entry
+  because: the person is registered, and the administrator runs KYC
+- when: reject KYC
+  caller: fakepeachy@gmail.com
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: fakepeachy@gmail.com
+    KYC grounds: document expired
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the administrator runs KYC
+- when: verify person
+  caller: member domain
+  given: the contact of register_contact/case.wants_wallet, at KYC rejected as in reject_kyc/case.administrator_rejects
+  request:
+    current email: fakepeachy@gmail.com
+  then: person verified
+  keeps: a trail entry
+  because: KYC rejected counts as registered
+- when: forget contact
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, at KYC rejected as in reject_kyc/case.administrator_rejects
+  request:
+    contact: fakepeachy@gmail.com
+  then: contact forgotten
+  shows:
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
+  because: a person may be forgotten at every stage
+- when: give pseudonym
+  caller: web_wallet
+  given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
+  request:
+    current email: fakepeachy@gmail.com
+  then: pseudonym given
+  keeps: a trail entry
+  because: a contact at KYC accepted has the address
+- when: give pseudonym
+  caller: fakepeachy@gmail.com
+  given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
+  request:
+    current email: fakepeachy@gmail.com
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_wallet asks for a pseudonym
+- when: request wallet notice
+  caller: web_wallet
+  given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: wallet notice requested
+  keeps: the contact at wallet notice pending, a wallet notice request to web_mail_client, and a trail entry
+  because: web_wallet opened the person's wallets
+- when: request wallet notice
+  caller: fakepeachy@gmail.com
+  given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only web_wallet's reply starts the wallet notice
+- when: complete wallet notice
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, at wallet notice pending as in request_wallet_notice/case.user_enrolled
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: wallet notice sent
+  keeps: the contact at wallet holder, and a trail entry
+  because: the wallet notice reached the person
+- when: complete wallet notice
+  caller: fakepeachy@gmail.com
+  given: the contact of register_contact/case.wants_wallet, at wallet notice pending as in request_wallet_notice/case.user_enrolled
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the wallet notice's reply completes it
+- when: give address
+  caller: web_mail_client
+  given: the contact of register_contact/case.wants_wallet, at wallet notice pending as in request_wallet_notice/case.user_enrolled
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: address given
+  keeps: a trail entry that holds no address
+  because: the contact's wallet notice is pending
+- when: give pseudonym
+  caller: web_wallet
+  given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
+  request:
+    current email: fakepeachy@gmail.com
+  then: pseudonym given
+  keeps: a trail entry
+  because: a wallet holder has the address
+- when: forget contact
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
+  request:
+    contact: fakepeachy@gmail.com
+  then: contact forgotten
+  shows:
+    message: The contact is forgotten.
+  keeps: the contact at forgotten without any personal detail, and a trail entry
+  delivers:
+    - web_shop asked
+    - web_wallet asked
+  because: a person may be forgotten at every stage
+- when: vouch for shopper
+  caller: web_shop
+  given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
+  request:
+    current email: fakepeachy@gmail.com
+  then: shopper vouched for
+  keeps: a trail entry
+  because: a wallet holder has the address
+- when: vouch for shopper
+  caller: web_wallet
+  given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
+  request:
+    current email: fakepeachy@gmail.com
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: each member asks only for its own reference
+- when: ask web_wallet to forget
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: web_wallet asked
+  shows:
+    message: web_wallet is asked to forget this person.
+  keeps: a forget request at asked, a request to web_wallet, and a trail entry
+  because: the administrator answers for a missing reply, and may ask again
+- when: ask web_wallet to forget
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused, not forgotten
+  shows:
+    message: No forgotten contact has this id.
+  keeps: only a trail entry
+  because: web_contacts asks a member to forget only a person it forgot itself
+- when: ask web_wallet to forget
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
+  request:
+    contact: @register_contact/case.wants_wallet
+    member: web_shop
+  then: refused
+  shows:
+    message: This operation asks only web_wallet.
+  keeps: only a trail entry
+  because: each member has a workflow of its own
+- when: ask web_wallet to forget
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the contacts administrator asks by hand
+- when: ask web_shop to forget
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: web_shop asked
+  shows:
+    message: web_shop is asked to forget this person.
+  keeps: a forget request at asked, a request to web_shop, and a trail entry
+  because: the administrator answers for a missing reply, and may ask again
+- when: ask web_shop to forget
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused, not forgotten
+  shows:
+    message: No forgotten contact has this id.
+  keeps: only a trail entry
+  because: web_contacts asks a member to forget only a person it forgot itself
+- when: ask web_shop to forget
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
+  request:
+    contact: @register_contact/case.wants_wallet
+    member: web_wallet
+  then: refused
+  shows:
+    message: This operation asks only web_shop.
+  keeps: only a trail entry
+  because: each member has a workflow of its own
+- when: ask web_shop to forget
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets
+  request:
+    contact: @register_contact/case.wants_wallet
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the contacts administrator asks by hand
+- when: settle forget request
+  caller: contacts administrator
+  given: the forget request of ask_web_wallet_to_forget/case.asks_again, at asked
+  request:
+    forget request: @ask_web_wallet_to_forget/case.asks_again
+  then: forget request settled
+  shows:
+    message: The forget request is settled.
+  keeps: the request at settled, and a trail entry
+  because: the member's owner confirmed that the member forgot the person
+- when: settle forget request
+  caller: contacts administrator
+  given: the forget request of ask_web_wallet_to_forget/case.asks_again, overdue as in mark_forget_request_overdue/case.marks
+  request:
+    forget request: @ask_web_wallet_to_forget/case.asks_again
+  then: forget request settled
+  shows:
+    message: The forget request is settled.
+  keeps: the request at settled, and a trail entry
+  because: a late answer still counts
+- when: settle forget request
+  caller: contacts administrator
+  given: the forget request of ask_web_wallet_to_forget/case.asks_again, settled
+  request:
+    forget request: @ask_web_wallet_to_forget/case.asks_again
+  then: refused, not waiting
+  shows:
+    message: This forget request waits for no answer.
+  keeps: only a trail entry
+  because: the member already answered
+- when: settle forget request
+  caller: person
+  given: the forget request of ask_web_wallet_to_forget/case.asks_again, at asked
+  request:
+    forget request: @ask_web_wallet_to_forget/case.asks_again
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the contacts administrator settles by hand
+- when: mark forget request overdue
+  caller: contacts administrator
+  given: the forget request of ask_web_wallet_to_forget/case.asks_again, at asked
+  request:
+    forget request: @ask_web_wallet_to_forget/case.asks_again
+  then: forget request overdue
+  shows:
+    message: The forget request is overdue.
+  keeps: the request at overdue, and a trail entry
+  because: the administrator knows that no answer comes
+- when: mark forget request overdue
+  caller: contacts administrator
+  given: the forget request of ask_web_wallet_to_forget/case.asks_again, settled
+  request:
+    forget request: @ask_web_wallet_to_forget/case.asks_again
+  then: refused, not waiting
+  shows:
+    message: This forget request waits for no answer.
+  keeps: only a trail entry
+  because: the member already answered
+- when: mark forget request overdue
+  caller: person
+  given: the forget request of ask_web_wallet_to_forget/case.asks_again, at asked
+  request:
+    forget request: @ask_web_wallet_to_forget/case.asks_again
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the contacts administrator marks by hand
+- when: list forget requests
+  caller: contacts administrator
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets, with one request to each member
+  request: {}
+  then: forget requests listed
+  keeps: a trail entry
+  because: both members still owe an answer
+- when: list forget requests
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, forgotten as in forget_contact/case.person_forgets, with one request to each member
+  request: {}
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only the contacts administrator sees them
 ```
 
 ### O-6 · listens · Which operation does an event start?
@@ -1402,6 +2436,89 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
     in:
       - awaiting notice
   reason: the person may have the email, so nobody sends it again on their own
+- operation: give pseudonym
+  request: pseudonym
+  from: web_wallet
+  inputs:
+    - input: current email
+      field: name
+  reason: a person signs in once, and web_wallet sees them only under its own reference
+- operation: request wallet notice
+  reply: enroll
+  from: web_wallet
+  outcome: user enrolled
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - KYC accepted
+  reason: the person's wallets are open, so web_contacts tells them
+- operation: complete wallet notice
+  reply: wallet notice
+  from: web_mail_client
+  outcome: notice sent
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - wallet notice pending
+  reason: the person knows their wallets are open once the notice reaches them
+- operation: vouch for shopper
+  request: shopper
+  from: web_shop
+  inputs:
+    - input: current email
+      field: name
+  reason: a person signs in once, and web_shop sees them only under its own reference
+- operation: ask web_wallet to forget
+  event: contact forgotten
+  inputs:
+    - input: contact
+      carried: contact
+  reason: web_wallet keeps a record under web_contacts' reference for the person, so it must forget them too
+- operation: ask web_wallet to forget
+  reply: enroll
+  from: web_wallet
+  outcome: user enrolled
+  inputs:
+    - input: contact
+      about: true
+  when:
+    in:
+      - forgotten
+  reason: web_wallet enrolled a person web_contacts had already forgotten, so it must forget them again
+- operation: settle forget request
+  reply: forget
+  from: web_wallet
+  outcome: settled
+  inputs:
+    - input: forget request
+      about: true
+  when:
+    in:
+      - asked
+      - overdue
+  reason: web_wallet holds nothing that names the person any more, and a late answer still counts
+- operation: ask web_shop to forget
+  event: contact forgotten
+  inputs:
+    - input: contact
+      carried: contact
+  reason: web_shop keeps a record under web_contacts' reference for the person, so it must forget them too
+- operation: settle forget request
+  reply: forget
+  from: web_shop
+  outcome: settled
+  inputs:
+    - input: forget request
+      about: true
+  when:
+    in:
+      - asked
+      - overdue
+  reason: web_shop holds nothing that names the person any more, and a late answer still counts
 ```
 
 ### O-7 · waits · Which operation does time start?
@@ -1413,6 +2530,11 @@ fields: `operation`, the O-1 operation time starts, which changes an existing re
   state: awaiting notice
   after: 900
   reason: a person should not wait without end for their registration to complete
+- operation: mark forget request overdue
+  record: forget request
+  state: asked
+  after: 86400
+  reason: a missing answer must show, so the contacts administrator follows it up
 ```
 
 ## C. Capabilities
@@ -1428,11 +2550,15 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       - registered
       - notice failed
       - notice uncertain
-      - deleted
+      - KYC accepted
+      - KYC rejected
+      - wallet notice pending
+      - wallet holder
+      - forgotten
     initial:
       - awaiting notice
     final:
-      - deleted
+      - forgotten
     transitions:
       - to: awaiting notice
         by: register contact
@@ -1455,16 +2581,40 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
         to: registered
         by: change contact email
       - from: registered
-        to: deleted
+        to: KYC accepted
+        by: accept KYC
+      - from: registered
+        to: KYC rejected
+        by: reject KYC
+      - from: KYC accepted
+        to: wallet notice pending
+        by: request wallet notice
+      - from: wallet notice pending
+        to: wallet holder
+        by: complete wallet notice
+      - from: registered
+        to: forgotten
         by: forget contact
       - from: awaiting notice
-        to: deleted
+        to: forgotten
         by: forget contact
       - from: notice failed
-        to: deleted
+        to: forgotten
         by: forget contact
       - from: notice uncertain
-        to: deleted
+        to: forgotten
+        by: forget contact
+      - from: KYC accepted
+        to: forgotten
+        by: forget contact
+      - from: KYC rejected
+        to: forgotten
+        by: forget contact
+      - from: wallet notice pending
+        to: forgotten
+        by: forget contact
+      - from: wallet holder
+        to: forgotten
         by: forget contact
   subdomain: contacts
   identity: an identifier the service assigns at registration; it never changes
@@ -1476,7 +2626,7 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
     first name:
       type: text
       role: attribute
-      required: true
+      required: false
     middle name:
       type: text
       role: attribute
@@ -1519,6 +2669,51 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
     - register contact
     - change contact email
     - forget contact
+- state: forget request
+  lifecycle:
+    states:
+      - asked
+      - overdue
+      - settled
+    initial:
+      - asked
+    final:
+      - settled
+    transitions:
+      - to: asked
+        by: ask web_wallet to forget
+      - to: asked
+        by: ask web_shop to forget
+      - from: asked
+        to: settled
+        by: settle forget request
+      - from: overdue
+        to: settled
+        by: settle forget request
+      - from: asked
+        to: overdue
+        by: mark forget request overdue
+  subdomain: contacts
+  identity: an identifier the service assigns when web_contacts asks; it never changes
+  fields:
+    contact:
+      type: reference
+      of: contact
+      role: attribute
+      required: true
+    member:
+      type: text
+      role: attribute
+      required: true
+    stage:
+      type: text
+      role: lifecycle
+      required: true
+  written_by:
+    - ask web_wallet to forget
+    - ask web_shop to forget
+    - settle forget request
+    - mark forget request overdue
 ```
 
 ### C-2 · computation · Which values does the domain work out?
@@ -1564,6 +2759,17 @@ fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_wi
     - retry notice
     - confirm non-delivery
     - give address
+    - accept KYC
+    - reject KYC
+    - give pseudonym
+    - request wallet notice
+    - complete wallet notice
+    - vouch for shopper
+    - ask web_wallet to forget
+    - ask web_shop to forget
+    - settle forget request
+    - mark forget request overdue
+    - list forget requests
   platform_records: the requests that the platform refuses before web_contacts runs. The platform keeps them under its own evidence rules.
 ```
 
@@ -1597,6 +2803,36 @@ fields: `service`, a word, named once in the domain; `takes`, each field a reque
   reply_within: 30
   rule: web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it
   reason: web_mail_client sends the notice, and needs the address only while it sends
+- service: pseudonym
+  takes:
+    name:
+      type: text
+  replies:
+    pseudonym given:
+      gives:
+        reference:
+          type: text
+    refused:
+      gives: {}
+  delivery: interactive
+  reply_within: 30
+  rule: web_contacts gives web_wallet only web_wallet's own reference for a person at KYC accepted, and nothing else
+  reason: web_wallet serves a signed-in person only under its own reference for them
+- service: shopper
+  takes:
+    name:
+      type: text
+  replies:
+    shopper vouched for:
+      gives:
+        reference:
+          type: text
+    refused:
+      gives: {}
+  delivery: interactive
+  reply_within: 30
+  rule: web_contacts gives web_shop only web_shop's own reference for a wallet holder, and nothing else
+  reason: a person needs a wallet to shop, and web_shop never learns who they are
 ```
 
 ### M-1 · binding · Where does a capability run, or keep its state?
@@ -1627,9 +2863,9 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
 - term: web wallet
   means: Yes when the person wants a wallet, otherwise No. The service keeps it as a yes or no value
 - term: stage
-  means: Where a contact stands: awaiting notice, registered, notice failed, notice uncertain or deleted
+  means: Where a contact stands: awaiting notice, registered, notice failed, notice uncertain, KYC accepted, KYC rejected, wallet notice pending, wallet holder or forgotten
 - term: forget
-  means: Delete a contact for good, which frees its addresses
+  means: Erase every personal detail of a contact for good, which frees its addresses, and ask each member that keeps a record about the person to forget them
 - term: KYC
   means: The check of a person's identity before a wallet opens
 - term: wallet address
@@ -1640,6 +2876,16 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
   means: The email web_mail_client sends a person who registers. Not the wallet email
 - term: reference
   means: web_contacts' own reference for a contact, which it gives one member alone. Not the contact id
+- term: KYC grounds
+  means: A short note of what the KYC review checked. Not the KYC evidence, which stays outside the service
+- term: pseudonym
+  means: The reference web_contacts gives one member for a signed-in person. Not a sign-in name
+- term: wallet holder
+  means: A contact whose wallets web_wallet opened, and whom the wallet notice reached. Not a User_ID
+- term: forget request
+  means: web_contacts' record of asking one member to forget one person
+- term: member
+  means: a domain of the web federation; a forget request names the one it asks
 ```
 
 ## X. Open and parked

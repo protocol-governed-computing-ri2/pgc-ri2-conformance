@@ -4,14 +4,33 @@ actor.mailbox_owner:
   from:
     - actor.mailbox_owner
     - list_inbox/rule.permission
+    - policy.roles
   feeds:
     - B-4
   label: decision
   since: CR_0
   value:
     actor: mailbox owner
-    sample_name: mailbox owner
-    identified_by: the name a person declares in the page's name field, taken on trust. The service runs on this machine only
+    kind: role
+    sample_name: fakepeachy@gmail.com
+    identified_by: the sign-in name of a person who holds the role mailbox owner, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+actor.web_contacts:
+  kind: actor
+  title: web_contacts, the contacts service
+  from:
+    - actor.web_contacts
+    - policy.notice_service
+    - policy.asks_address
+    - policy.roles
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: web_contacts
+    kind: member
+    sample_name: web_contacts
+    identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
 binding.list_inbox:
   kind: binding
   title: Where each capability runs
@@ -64,6 +83,18 @@ binding.send_message:
   value:
     - capability: send message
       place: mailbox
+binding.send_notice:
+  kind: binding
+  title: Where sending a notice runs
+  from:
+    - send_notice/step.send
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    - capability: send notice
+      place: mailbox
 profile.domain:
   kind: domain
   title: What is the domain, and is it new?
@@ -87,7 +118,7 @@ profile.problem:
     - purpose.same_as_before
     - send_notice/input.start
     - send_notice/reference
-    - scope.open
+    - privacy.mail_door
   feeds:
     - P-2
   label: decision
@@ -117,6 +148,7 @@ profile.authority:
   title: Is the domain an authority, or a concern of one?
   from:
     - scope.authority
+    - scope.owner_principal
   feeds:
     - B-2
   label: decision
@@ -124,6 +156,7 @@ profile.authority:
   value:
     authority:
       basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
+      owner: bachipeachy@gmail.com
 profile.depends_on:
   kind: depends_on
   title: Which other domains does it read?
@@ -176,6 +209,18 @@ profile.workflows:
     - change: CR_0
       workflow: send a notice
       plan: sends web_contacts' notice to the address web_contacts gives at send time
+profile.federations:
+  kind: federations
+  title: Which federations may compose the domain?
+  from:
+    - scope.federation
+  feeds:
+    - B-8
+  label: decision
+  since: CR_0
+  value:
+    - federation: web
+      reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, and lets web_mail_client ask for the address at send time.
 event.inbox_listed:
   kind: event
   title: The inbox was listed
@@ -240,6 +285,64 @@ event.message_sent:
     meaning: The person sent a message from their mailbox, through the mail server.
     carries: []
     heard_by: []
+event.notice_sent:
+  kind: event
+  title: A notice was sent
+  from:
+    - event.notice_sent
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    event: notice sent
+    meaning: The mailbox sent a notice web_contacts asked for.
+    carries: []
+    heard_by: []
+listener.notice:
+  kind: listener
+  title: web_contacts' notice request sends the notice
+  from:
+    - send_notice/input.start
+    - send_notice/reference
+    - policy.notice_service
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    request: notice
+    from: web_contacts
+    inputs:
+      - input: reference
+        field: reference
+    reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+listener.wallet_notice:
+  kind: listener
+  title: web_contacts' wallet notice request sends the notice
+  from:
+    - policy.wallet_notice_service
+    - send_notice/input.wallet_notice
+    - setting.wallet_notice_subject
+    - setting.wallet_notice_text
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: send notice
+    request: wallet notice
+    from: web_contacts
+    inputs:
+      - input: reference
+        field: reference
+      - input: subject
+        value: Your wallets are open
+      - input: text
+        value: web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.
+    reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
 outside_service.list_inbox:
   kind: outside
   title: The mail server
@@ -374,6 +477,27 @@ outside_service.send_message:
         mutated: message sent
         not_mutated: not sent
         unknown: outcome unknown
+      gives: {}
+outside_service.send_notice:
+  kind: outside
+  title: The mail server sends a notice
+  from:
+    - send_notice/step.send
+    - send_notice/end.notice_sent
+    - send_notice/end.not_sent
+    - send_notice/end.uncertain
+  feeds:
+    - C-6
+  label: decision
+  since: CR_0
+  value:
+    - operation: send notice
+      reaches: a mail server
+      asks: send
+      answers:
+        mutated: notice sent
+        not_mutated: notice not sent
+        unknown: notice uncertain
       gives: {}
 list_inbox/case.newest_first:
   kind: case
@@ -1409,6 +1533,73 @@ send_message/case.stranger:
       message: Not authorized.
     keeps: nothing in the sent folder, and only a trail entry with S0
     because: only the exact name mailbox owner may send, and the name is checked first
+send_notice/case.no_address:
+  kind: case
+  title: With no address, no notice goes out
+  from:
+    - send_notice/case.no_address
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: web_contacts
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: no address
+    shows:
+      message: web_contacts gave no address, so no notice went out.
+    keeps: a trail entry, and nothing in the sent folder
+    because: no member answers the address request here, so the ask ends in no reply
+send_notice/case.only_web_contacts:
+  kind: case
+  title: Only web_contacts asks for a notice
+  from:
+    - send_notice/case.only_web_contacts
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: mailbox owner
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: only a trail entry
+    because: only web_contacts asks for a notice
+send_notice/case.address_given:
+  kind: case
+  title: web_contacts gives the address, and the notice goes out
+  from:
+    - send_notice/case.address_given
+    - testing.reference
+    - send_notice/testing.defaults
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: send notice
+    caller: web_contacts
+    given:
+      inbox: []
+    request:
+      reference: 9e1c47b2
+    then: notice sent
+    keeps: one notice in the sent folder, and a trail entry that holds no address
+    runs_from: the pair's federation
+    because: web_contacts answers the address request; this case runs in the pair's federation
 request.activity_trail:
   kind: request_record
   title: The activity trail
@@ -1501,6 +1692,68 @@ send_message/rule.has_address:
     applies_to: send message
     holds: to.matches('^ *[^@ ,]+@[^@ ,]+')
     refuses_with: Enter at least one email address.
+service.notice:
+  kind: service
+  title: web_contacts asks web_mail_client for a notice
+  from:
+    - send_notice/input.start
+    - send_notice/reference
+    - send_notice/step.reply
+    - policy.notice_service
+    - policy.asks_address
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: notice
+    takes:
+      reference:
+        type: text
+    replies:
+      notice sent:
+        gives: {}
+      notice not sent:
+        gives: {}
+      notice uncertain:
+        gives: {}
+      no address:
+        gives: {}
+      refused:
+        gives: {}
+    delivery: queued
+    reply_within: 600
+    rule: web_mail_client acts once on each notice request, and its reply gives only the outcome
+    reason: web_contacts registers people, and the mailbox thanks each one
+service.wallet_notice:
+  kind: service
+  title: web_contacts asks web_mail_client for a wallet notice
+  from:
+    - policy.wallet_notice_service
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: wallet notice
+    takes:
+      reference:
+        type: text
+    replies:
+      notice sent:
+        gives: {}
+      notice not sent:
+        gives: {}
+      notice uncertain:
+        gives: {}
+      no address:
+        gives: {}
+      refused:
+        gives: {}
+    delivery: queued
+    reply_within: 600
+    rule: web_mail_client acts once on each wallet notice request, and its reply gives only the outcome
+    reason: web_contacts tells a person their wallets are open, and the mailbox sends that email
 term.mailbox:
   kind: term
   title: Mailbox
@@ -1717,6 +1970,42 @@ term.text:
   value:
     term: text
     means: a message's plain text, the body the person writes or reads
+term.reference:
+  kind: term
+  title: Reference
+  from:
+    - term.reference
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: reference
+    means: web_contacts' own reference for a person, which it gives web_mail_client alone. Not the person's email address
+term.notice:
+  kind: term
+  title: Notice
+  from:
+    - term.notice
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: notice
+    means: The message the mailbox sends a person web_contacts registered, on web_contacts' request
+term.wallet_notice:
+  kind: term
+  title: Wallet notice
+  from:
+    - term.wallet_notice
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: wallet notice
+    means: The message the mailbox sends a person once their wallets open, on web_contacts' request, in the mailbox owner's words. Not the notice
 table.settings:
   kind: values
   title: Settings
@@ -1729,6 +2018,20 @@ table.settings:
   value:
     messages to a page: "50"
     longest wait for the mail server: 30 seconds
+table.notice:
+  kind: values
+  title: The notice
+  from:
+    - setting.notice_subject
+    - setting.notice_text
+    - send_notice/subject
+    - send_notice/text
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    subject of the notice: Welcome to web_contacts
+    text of the notice: Thank you for registering with web_contacts. This email confirms your address, and your registration is complete.
 workflow.list_inbox:
   kind: workflow
   title: List the inbox
@@ -1747,6 +2050,7 @@ workflow.list_inbox:
     - event.inbox_listed
     - workflow.list_inbox
     - list_inbox/input.prepare
+    - policy.roles
   feeds:
     - O-1
     - B-5
@@ -1774,7 +2078,7 @@ workflow.list_inbox:
     authorization:
       actors:
         - mailbox owner
-      when: actor.name == 'mailbox owner'
+      when: actor.role == 'mailbox owner'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches the mailbox
@@ -1835,6 +2139,7 @@ workflow.open_message:
     - event.message_opened
     - workflow.open_message
     - open_message/message
+    - policy.roles
   feeds:
     - O-1
     - B-5
@@ -1862,7 +2167,7 @@ workflow.open_message:
     authorization:
       actors:
         - mailbox owner
-      when: actor.name == 'mailbox owner'
+      when: actor.role == 'mailbox owner'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches the mailbox
@@ -1925,6 +2230,7 @@ workflow.mark_message:
     - workflow.mark_message
     - mark_message/message
     - mark_message/mark
+    - policy.roles
   feeds:
     - O-1
     - B-5
@@ -1956,7 +2262,7 @@ workflow.mark_message:
     authorization:
       actors:
         - mailbox owner
-      when: actor.name == 'mailbox owner'
+      when: actor.role == 'mailbox owner'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches the mailbox
@@ -2023,6 +2329,7 @@ workflow.send_message:
     - event.message_sent
     - workflow.send_message
     - send_message/to
+    - policy.roles
   feeds:
     - O-1
     - B-5
@@ -2059,7 +2366,7 @@ workflow.send_message:
     authorization:
       actors:
         - mailbox owner
-      when: actor.name == 'mailbox owner'
+      when: actor.role == 'mailbox owner'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches the mailbox
@@ -2103,33 +2410,6 @@ workflow.send_message:
     saved_together:
       - the activity trail entry
     sisters: []
-profile.federations:
-  kind: federations
-  title: Which federations may compose the domain?
-  from:
-    - scope.federation
-  feeds:
-    - B-8
-  label: decision
-  since: CR_0
-  value:
-    - federation: web
-      reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, and lets web_mail_client ask for the address at send time.
-actor.web_contacts:
-  kind: actor
-  title: web_contacts, the contacts service
-  from:
-    - actor.web_contacts
-    - policy.notice_service
-    - policy.asks_address
-  feeds:
-    - B-4
-  label: decision
-  since: CR_0
-  value:
-    actor: web_contacts
-    sample_name: web_contacts
-    identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
 workflow.send_notice:
   kind: workflow
   title: Send a notice
@@ -2155,6 +2435,8 @@ workflow.send_notice:
     - policy.check_order
     - policy.keeps_no_notice
     - privacy.address
+    - privacy.mail_door
+    - policy.roles
   feeds:
     - O-1
     - B-5
@@ -2175,12 +2457,12 @@ workflow.send_notice:
       subject:
         type: text
         required: false
-        when_empty: Thank you for registering
+        when_empty: Welcome to web_contacts
         means: the notice's subject
       text:
         type: text
         required: false
-        when_empty: Thank you for registering with web_contacts.
+        when_empty: Thank you for registering with web_contacts. This email confirms your address, and your registration is complete.
         means: the notice's plain text
     outcomes:
       - notice sent
@@ -2206,7 +2488,7 @@ workflow.send_notice:
     authorization:
       actors:
         - web_contacts
-      when: actor.name == 'web_contacts'
+      when: actor.role == 'web_contacts'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches web_contacts or the mailbox
@@ -2237,273 +2519,3 @@ workflow.send_notice:
     saved_together:
       - the activity trail entry
     sisters: []
-outside_service.send_notice:
-  kind: outside
-  title: The mail server sends a notice
-  from:
-    - send_notice/step.send
-    - send_notice/end.notice_sent
-    - send_notice/end.not_sent
-    - send_notice/end.uncertain
-  feeds:
-    - C-6
-  label: decision
-  since: CR_0
-  value:
-    - operation: send notice
-      reaches: a mail server
-      asks: send
-      answers:
-        mutated: notice sent
-        not_mutated: notice not sent
-        unknown: notice uncertain
-      gives: {}
-binding.send_notice:
-  kind: binding
-  title: Where sending a notice runs
-  from:
-    - send_notice/step.send
-  feeds:
-    - M-1
-  label: platform constraint
-  since: CR_0
-  value:
-    - capability: send notice
-      place: mailbox
-service.notice:
-  kind: service
-  title: web_contacts asks web_mail_client for a notice
-  from:
-    - send_notice/input.start
-    - send_notice/reference
-    - send_notice/step.reply
-    - policy.notice_service
-    - policy.asks_address
-  feeds:
-    - C-7
-  label: decision
-  since: CR_0
-  value:
-    service: notice
-    takes:
-      reference:
-        type: text
-    replies:
-      notice sent:
-        gives: {}
-      notice not sent:
-        gives: {}
-      notice uncertain:
-        gives: {}
-      no address:
-        gives: {}
-      refused:
-        gives: {}
-    delivery: queued
-    reply_within: 600
-    rule: web_mail_client acts once on each notice request, and its reply gives only the outcome
-    reason: web_contacts registers people, and the mailbox thanks each one
-service.wallet_notice:
-  kind: service
-  title: web_contacts asks web_mail_client for a wallet notice
-  from:
-    - policy.wallet_notice_service
-  feeds:
-    - C-7
-  label: decision
-  since: CR_0
-  value:
-    service: wallet notice
-    takes:
-      reference:
-        type: text
-    replies:
-      notice sent:
-        gives: {}
-      notice not sent:
-        gives: {}
-      notice uncertain:
-        gives: {}
-      no address:
-        gives: {}
-      refused:
-        gives: {}
-    delivery: queued
-    reply_within: 600
-    rule: web_mail_client acts once on each wallet notice request, and its reply gives only the outcome
-    reason: web_contacts tells a person their wallets are open, and the mailbox sends that email
-listener.notice:
-  kind: listener
-  title: web_contacts' notice request sends the notice
-  from:
-    - send_notice/input.start
-    - send_notice/reference
-    - policy.notice_service
-  feeds:
-    - O-6
-  label: decision
-  since: CR_0
-  value:
-    operation: send notice
-    request: notice
-    from: web_contacts
-    inputs:
-      - input: reference
-        field: reference
-    reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
-listener.wallet_notice:
-  kind: listener
-  title: web_contacts' wallet notice request sends the notice
-  from:
-    - policy.wallet_notice_service
-    - send_notice/input.wallet_notice
-    - setting.wallet_notice_subject
-    - setting.wallet_notice_text
-  feeds:
-    - O-6
-  label: decision
-  since: CR_0
-  value:
-    operation: send notice
-    request: wallet notice
-    from: web_contacts
-    inputs:
-      - input: reference
-        field: reference
-      - input: subject
-        value: Your wallets are open
-      - input: text
-        value: web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.
-    reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
-table.notice:
-  kind: values
-  title: The notice
-  from:
-    - setting.notice_subject
-    - setting.notice_text
-    - send_notice/subject
-    - send_notice/text
-  feeds: []
-  label: decision
-  since: CR_0
-  value:
-    subject of the notice: Thank you for registering
-    text of the notice: Thank you for registering with web_contacts.
-term.reference:
-  kind: term
-  title: Reference
-  from:
-    - term.reference
-  feeds:
-    - T-1
-  label: decision
-  since: CR_0
-  value:
-    term: reference
-    means: web_contacts' own reference for a person, which it gives web_mail_client alone. Not the person's email address
-term.notice:
-  kind: term
-  title: Notice
-  from:
-    - term.notice
-  feeds:
-    - T-1
-  label: decision
-  since: CR_0
-  value:
-    term: notice
-    means: The message the mailbox sends a person web_contacts registered, on web_contacts' request
-event.notice_sent:
-  kind: event
-  title: A notice was sent
-  from:
-    - event.notice_sent
-  feeds:
-    - O-4
-  label: decision
-  since: CR_0
-  value:
-    operation: send notice
-    event: notice sent
-    meaning: The mailbox sent a notice web_contacts asked for.
-    carries: []
-    heard_by: []
-send_notice/case.no_address:
-  kind: case
-  title: With no address, no notice goes out
-  from:
-    - send_notice/case.no_address
-    - testing.reference
-    - send_notice/testing.defaults
-  feeds:
-    - O-5
-  label: decision
-  since: CR_0
-  value:
-    when: send notice
-    caller: web_contacts
-    given:
-      inbox: []
-    request:
-      reference: 9e1c47b2
-    then: no address
-    shows:
-      message: web_contacts gave no address, so no notice went out.
-    keeps: a trail entry, and nothing in the sent folder
-    because: no member answers the address request here, so the ask ends in no reply
-send_notice/case.only_web_contacts:
-  kind: case
-  title: Only web_contacts asks for a notice
-  from:
-    - send_notice/case.only_web_contacts
-    - testing.reference
-    - send_notice/testing.defaults
-  feeds:
-    - O-5
-  label: decision
-  since: CR_0
-  value:
-    when: send notice
-    caller: mailbox owner
-    given:
-      inbox: []
-    request:
-      reference: 9e1c47b2
-    then: refused
-    shows:
-      message: Not authorized.
-    keeps: only a trail entry
-    because: only web_contacts asks for a notice
-send_notice/case.address_given:
-  kind: case
-  title: web_contacts gives the address, and the notice goes out
-  from:
-    - send_notice/case.address_given
-    - testing.reference
-    - send_notice/testing.defaults
-  feeds: []
-  label: decision
-  since: CR_0
-  value:
-    when: send notice
-    caller: web_contacts
-    given:
-      inbox: []
-    request:
-      reference: 9e1c47b2
-    then: notice sent
-    keeps: one notice in the sent folder, and a trail entry that holds no address
-    runs_from: the pair's federation
-    because: web_contacts answers the address request; this case runs in the pair's federation
-term.wallet_notice:
-  kind: term
-  title: Wallet notice
-  from:
-    - term.wallet_notice
-  feeds:
-    - T-1
-  label: decision
-  since: CR_0
-  value:
-    term: wallet notice
-    means: The message the mailbox sends a person once their wallets open, on web_contacts' request, in the mailbox owner's words. Not the notice

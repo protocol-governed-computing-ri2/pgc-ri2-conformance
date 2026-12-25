@@ -5,12 +5,12 @@
   "against_a_planted_defect": 0,
   "file": "RUN_CASES_WEB_SHOP.json",
   "run_cases": 47,
-  "sha256": "0276e1cf8c3fa3983db23e779551be7607b9c1ca7e2af93f0a93e9ea579136ec"
+  "sha256": "ef2f04e3ab02c2272b0ca59dc4dafc1a6f93f0a46b955c052da2ef526ae38c96"
  },
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_SHOP.md",
-  "sha256": "52652387cc47ae087152b63485ba11259be38205d1803a8ce35a97c7933ef3ce"
+  "sha256": "b356d33312f1c032d9370464ed7ddbc18fa8e6d64d41c588fb421806a4ae8783"
  },
  "domain": "web_shop",
  "elements": [
@@ -1616,9 +1616,9 @@
   }
  ],
  "ledger": {
-  "file": "CR_3_FULL_DOMAIN_LEDGER_WEB_SHOP.md",
+  "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_SHOP.md",
   "identity": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
-  "sha256": "5e81b8051b945e1b300979995069ba147dfbcabc49bef515ca084ccf9a77de69"
+  "sha256": "6b873fb8854f5d5fc5b9dde2fcb70faf264054ecddbf94ea5a290dbc9a74e7a1"
  },
  "measures": {
   "declaration": {
@@ -1649,8 +1649,8 @@
   {
    "cases_held": 47,
    "counts": true,
-   "record": "63d0fcb68d9d462d4c64fb5a1be7e75c09baa95063d7a1030ed9e47033c359ec",
-   "snapshot": "379ae8c017cec92295516471f6d1f300d06f990ba29c16838ef85b8937387f6b",
+   "record": "8b92b1a29f4533e2e8021389117aa9daa7a425a97bce202de18bb2a1bfd20b55",
+   "snapshot": "fb42379a23585a6a4cae1e5e3e3992b5db20ef031238dd0a16f0f99a415dfab2",
    "why": ""
   }
  ],
