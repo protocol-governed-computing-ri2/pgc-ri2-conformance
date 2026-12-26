@@ -1261,11 +1261,11 @@
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
-   "sha256": "1893f431f96dfa7751c5737bbf6f1c486d49c41cad8c6fde80579d0eaf48899f",
+   "sha256": "73e55c89de617ac36617291425124088d8f627dea97492e7c0cf0f5f82a3ce1c",
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "a0adeb830418879c62ed13438bad598ec8ca78a8f0d32a8a550560ffe876da92",
+   "sha256": "9875b4ae3ebd74bd5630a5e1a43e36c2fd4403f1e7b0f4ef4613b069e707ae49",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -1310,7 +1310,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "034ce62d493e7e2e873b42c308924257618812a569f1afb6b9a73a2645916d79",
+   "answer_sha256": "8fcee6d2d3b87adbe6eb72fd87104868d09a994967685002aa922d4a6e15c831",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1423,7 +1423,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
   "identity": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
-  "sha256": "c5fb18219b764b7692694e7ef9b0dbe275845c2aed458353ac40ab4a663aa0e8"
+  "sha256": "a011b0e04d1b627fa0aaf7766f90134c91a54b472c5b2baad421205f793a14a9"
  },
  "measures": {
   "declaration": {
@@ -1454,13 +1454,13 @@
   {
    "cases_held": 36,
    "counts": true,
-   "record": "83280a31fda437f948e25741c250e686dabb3ced57ffa84b27537893f5bd2bb7",
-   "snapshot": "9688e1dcb66ce1bebab3066216ab76e142c55d0c1a5a731ad4ab518ffae2de2e",
+   "record": "ff571231373f06d4584e2de7f6af3151d2102c94d3d7145de3d90dbd536079c3",
+   "snapshot": "7413f728f17c81d6dc460a3a53a480d98cf244a7d664c9a6db62733a54c058c8",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "a1541a798bfb813699a754edcfcfd7957528c905e00b929e2c96873fb2db3f3c"
+  "sha256": "528ce325699f40c6c1eaf3931522af901dfb804956d4c8b156aa3043aa2452ce"
  }
 }

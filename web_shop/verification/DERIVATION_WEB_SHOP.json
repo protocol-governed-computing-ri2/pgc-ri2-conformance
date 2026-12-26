@@ -1593,11 +1593,11 @@
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
-   "sha256": "1893f431f96dfa7751c5737bbf6f1c486d49c41cad8c6fde80579d0eaf48899f",
+   "sha256": "73e55c89de617ac36617291425124088d8f627dea97492e7c0cf0f5f82a3ce1c",
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "a0adeb830418879c62ed13438bad598ec8ca78a8f0d32a8a550560ffe876da92",
+   "sha256": "9875b4ae3ebd74bd5630a5e1a43e36c2fd4403f1e7b0f4ef4613b069e707ae49",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -1642,7 +1642,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "034ce62d493e7e2e873b42c308924257618812a569f1afb6b9a73a2645916d79",
+   "answer_sha256": "8fcee6d2d3b87adbe6eb72fd87104868d09a994967685002aa922d4a6e15c831",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1734,7 +1734,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_SHOP.md",
   "identity": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
-  "sha256": "68ecd98ae759fd0a6de28791dd46c497e5d01d4224df51fa2547a542b3ad0778"
+  "sha256": "63972d45c1739c7c2de8a32d260e387deae2e8d1c3d8eb6aa0d648b2432234b2"
  },
  "measures": {
   "declaration": {
@@ -1765,13 +1765,13 @@
   {
    "cases_held": 47,
    "counts": true,
-   "record": "7ef433dbb8d4ba69e3bad92691c46b4d17abebe7175d3a3d39b4545dd15cbc20",
-   "snapshot": "8d2fe4120b31253300345d8e7f8bba3083fbe67956820a5ea22f01ad31c81c55",
+   "record": "3657c65de981f730cdd4e4e5ca1b5680a93bde0cb8e62f3a8b8b3706542b1f9c",
+   "snapshot": "17fd56f53c4824c1d60c4d4fd810d0a94e2f0bb01e28faee9dce79c16ffcd445",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "a1541a798bfb813699a754edcfcfd7957528c905e00b929e2c96873fb2db3f3c"
+  "sha256": "528ce325699f40c6c1eaf3931522af901dfb804956d4c8b156aa3043aa2452ce"
  }
 }

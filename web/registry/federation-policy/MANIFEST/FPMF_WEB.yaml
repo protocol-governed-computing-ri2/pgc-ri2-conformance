@@ -12,16 +12,16 @@ declaration:
   members:
     - domain: web_contacts
       release: web_contacts.1@local_unsigned.0
-      seal: acf0707c32379078f430de2df015efeb784261dd93cf8ee3be8299fa4ec1026d
+      seal: 0b05d37a20f9053b88b4da0afb9b4e6b0535c73f23fa23fa0df03c87a74614e7
     - domain: web_mail_client
       release: web_mail_client.0@local_unsigned.0
-      seal: 481c2c4eb14cb7a1d3f5cd072c50ccf82cf06628204d5c651784be6212711b38
+      seal: f392edcd1bc7f31fc56c8825bf46aad887aa713d713ae192bae7969823b4ecba
     - domain: web_wallet
       release: web_wallet.0@local_unsigned.0
-      seal: 9688e1dcb66ce1bebab3066216ab76e142c55d0c1a5a731ad4ab518ffae2de2e
+      seal: 7413f728f17c81d6dc460a3a53a480d98cf244a7d664c9a6db62733a54c058c8
     - domain: web_shop
       release: web_shop.0@local_unsigned.0
-      seal: 8d2fe4120b31253300345d8e7f8bba3083fbe67956820a5ea22f01ad31c81c55
+      seal: 17fd56f53c4824c1d60c4d4fd810d0a94e2f0bb01e28faee9dce79c16ffcd445
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}

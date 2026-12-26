@@ -5,20 +5,21 @@ from the change requests its owner approved: a parent contract, one child contra
 their translation (`pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md`). Every case runs
 against the sealed platform, and each planted defect must be refused.
 
-The suite covers one domain at a time, in dependency order. It now builds `web_contacts`,
-`web_mail_client`, `web_wallet` and `web_shop`, each standalone at `CR_0`. The other folders wait for their change requests in the same form, and the suite leaves
-them out until then.
+The suite covers five domains and one federation. `web_contacts` has two releases, so the suite also
+upgrades a filled store. Every other domain has one.
 
 ## What it holds
 
 | Folder | Holds | Who writes it |
 |---|---|---|
 | `conform.sh` | The regression: builds RI-2 from what people write, and runs every case | People |
-| `cast/` | `CAST.json`: the six people that every case and scenario draws on | People |
+| `cast/` | `CAST.json`: the ten people that every case and scenario draws on | People |
 | `web_contacts/` | The contacts domain: the single source of people for every other member | Its owner, through a worker |
 | `web_mail_client/` | The mail client domain: reads the inbox and sends the notice | Its owner, through a worker |
 | `web_wallet/` | Enrollment and wallets | Its owner, through a worker |
 | `web_shop/` | Inventory and orders for wallet holders | Its owner, through a worker |
+| `web_fun/` | A number game, on its own outside the federation | Its owner, through a worker |
+| `testdrive.sh`, `testdrive.txt` | The federation in a browser, and its walk-through | People |
 | `web/` | The four-member web federation, its dossier, scenarios, cases and planted defects | The federation steward, through a worker |
 
 Each domain folder has the five folders that every RI-2 domain has:
@@ -40,13 +41,11 @@ bash pgc-ri2-conformance/conform.sh           # use scratch snapshots, evidence 
 bash pgc-ri2-conformance/conform.sh --clean   # build snapshots/, evidence/ and data/ fresh in the workspace
 ```
 
-The suite builds the machines and both platforms. It checks `web_contacts`' contracts, and proves
-that every permanent name survives a new note, heading, message and refusal. It builds release 0,
-runs its run cases, state cases and scenario, and refuses each planted build defect, a stale
-projection, and a missing, wrong or outdated approval. It checks and builds `web_mail_client`'s release 0 the
-same way, and runs its run cases against the stand-in mail server. `web_wallet`'s release 0 follows, and its
-enrollment opens one wallet of each kind. `web_shop`'s release 0 follows, and only a recorded
-customer, who holds a wallet, may order.
+The suite builds the machines and both platforms, and runs the platform's own checks. It then builds the
+five domains side by side. For each one it checks the contracts, seals every release, runs every case and
+refuses every planted defect. It runs the federation in one process and over HTTP, and drives the web
+interface. It applies two test changes to a filled store. Last it checks every evidence record, says what
+proves each rule of the model, and reports the four measures.
 
 ## Read the results
 
