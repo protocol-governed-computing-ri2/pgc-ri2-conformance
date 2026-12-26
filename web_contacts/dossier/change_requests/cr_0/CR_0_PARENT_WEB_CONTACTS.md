@@ -8,7 +8,7 @@
 >
 > This parent names the actors, the workflows each may start, the contact record, its lifecycle,
 > the rules for every workflow and what stays private. Each child says what its one workflow does.
-> The platform's state workflows carry out every change to a record when a domain workflow asks.
+> The platform's state operations carry out every change to a record when a domain workflow asks.
 >
 > Register is the genesis workflow: nothing else runs until a contact exists. List comes next,
 > because the administrator learns from it which contact to view or forget. Workflows that only look
@@ -25,7 +25,7 @@
 3. `purpose.registration` · A new person registers with a required first name, an optional middle and last name, a required current email and a web wallet choice of Yes or No. The service adds the registration email, a copy of the current email that never changes.
 4. `purpose.outcomes` · Registration ends in one of three ways. A person already in the contacts database is refused, and signs in with that address instead. A new person who wants no wallet needs no identity check (KYC): the service saves them, and web_mail_client sends their notice. A new person who wants a wallet must also pass KYC before the wallet opens.
 5. `purpose.events_now` · CR_0 records each later step as an event now, and later members act on it.
-6. `purpose.upkeep` · CR_0 holds registration and the upkeep of a contact, so its workflows use every record state workflow.
+6. `purpose.upkeep` · CR_0 holds registration and the upkeep of a contact, so its workflows use every record state operation.
 7. `purpose.fields_up_front` · The owner defines every field the domain needs up front, to keep later changes small.
 8. `purpose.one_database` · The service keeps every contact in one database that people can read. Its key, the registration email, is unique and never changes. Mail providers give each address to one mailbox, and the service relies on that.
 9. `purpose.single_source` · No other web_* domain serves a person who is not in the contacts database. web_contacts is the single source of people and the way into every other service. For example, a person plays no web_fun game until they register.
@@ -158,7 +158,7 @@
 1. `policy.forget_frees` · Forget deletes the contact. Its registration email and current email are free again, and its contact id is never given again.
 2. `privacy.no_personal_details` · Names and email addresses never appear in an event or the activity trail. An event carries the contact id, and the web wallet choice when it has one. Only web_contacts holds the link between a contact and its wallet address. web_wallet never reads web_contacts.
 3. `privacy.activity_trail` · Each request, answered or refused, adds one entry to the activity trail: who asked, the operation, the time, the request identity, the contact id when there is one, and the outcome. The administrator reads the trail. Nobody edits it or removes an entry.
-4. `privacy.contacts_file` · After each commit, the platform writes `data/web_contacts/contacts.json`: every registered contact, keyed by registration email. People read it. Nobody edits it. The record store stays the truth, and the state workflows alone change it.
+4. `privacy.contacts_file` · After each commit, the platform writes `data/web_contacts/contacts.json`: every registered contact, keyed by registration email. People read it. Nobody edits it. The record store stays the truth, and the state operations alone change it.
 5. `privacy.address` · web_contacts gives the address only to web_mail_client's run that sends the notice. No trail entry, reply, event or evidence record holds it.
 6. `privacy.other_members` · web_mail_client keeps nothing about a person, and its trail holds only web_contacts' reference, which no one can resolve once the contact is deleted. So forgetting asks no other member to forget. The first member that keeps something about a person, web_wallet's identity, adds that request.
 7. `privacy.protected_fields` · A contact's personal fields are protected, each by a class. The three names are `names`. The two email addresses are `contact details`. The KYC grounds are an `identity check`, and the wallet address is a `wallet link`. A workflow shows a protected value only as the table below says. Whoever runs the platform can also open the file of `privacy.contacts_file`, which holds every field.

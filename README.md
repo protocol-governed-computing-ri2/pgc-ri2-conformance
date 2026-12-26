@@ -83,3 +83,7 @@ by permanent name. The check projects the change into the ledger, the decision l
 requests, and writes its report to `carry/`. It reports no problem before the owner approves.
 
 The tools live in `pgc-ri2-transformation`. This repository holds content only.
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

@@ -2394,7 +2394,7 @@ rule.unique_email:
     kind: record
     holds: a new email address matches no contact's registration email and no contact's current email, ignoring letter case and the spaces at either end
     at: registration, and every change of a current email
-    enforced_by: the contact's registration email and current email, each unique within the service (record.contact); the record state workflows refuse a second contact with either
+    enforced_by: the contact's registration email and current email, each unique within the service (record.contact); the record state operations refuse a second contact with either
     refuses_with: This email address is already registered.
 subdomain.contacts:
   kind: subdomain

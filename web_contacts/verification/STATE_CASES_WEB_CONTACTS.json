@@ -68,7 +68,7 @@
   {
    "case": "SW-08",
    "about": "A run that requests a record type change is refused",
-   "proved_by": "BUILD_DEFECTS_WEB_CONTACTS S2: construction refuses a workflow step that calls a record type state workflow; the runtime also stops a run at any such step"
+   "proved_by": "BUILD_DEFECTS_WEB_CONTACTS S2: construction refuses a workflow step that calls a record type state operation; the runtime also stops a run at any such step"
   },
   {
    "case": "SW-09",
