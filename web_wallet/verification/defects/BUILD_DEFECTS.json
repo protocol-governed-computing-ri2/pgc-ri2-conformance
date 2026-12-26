@@ -62,5 +62,34 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.steps: X2: web_wallet::DBWF_ENROLL_USER changes an outside system and rests on records, so a second attempt could decide otherwise after the change. One run commits the decision, and its event starts the run that acts"
+ },
+ {
+  "name": "P2: a generated record type loses the mark on the field that names a person",
+  "rule": "disclosed_by_rule",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "if f.get(\"protected\") is not None:",
+    "new": "if False:"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.fields: P2: contact_reference of web_wallet::DPRT_USER names a person or can be erased, and the record type marks no class that protects it"
+ },
+ {
+  "name": "P4: a member learns who is enrolled, and the constitution lets it learn that about itself alone",
+  "law": "P4",
+  "rule": "disclosed_by_rule",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "\"about\": one[\"about\"]})",
+    "new": "\"about\": \"themselves\"})"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.grants: P4: web_wallet::DBWF_ENROLL_USER tells web_contacts by refused_already_enrolled that contact_reference is in use, and no disclosure lets web_contacts learn that about anyone"
  }
 ]

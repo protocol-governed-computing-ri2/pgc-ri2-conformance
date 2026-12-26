@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BINDING
 name: web_contacts.1@local_unsigned.0
-baseline: b7bbc9204290bcf845302649db78ba6598b41307f39d251acc526d4f2ed6b168
+baseline: e92d7f9c90c237d719aa11f53a9c7d823055a5763c4af852ba82abc833efd890
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -22,7 +22,7 @@ candidates:
   - {identity: web_contacts::DEGS_LIST_FORGET_REQUESTS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_FORGET_REQUESTS.yaml, sha256: 6a867d3d85fc4151dcbfd60198723c1bdb5d7c7d6dfc18b64d805e846c8fd3ca}
   - {identity: web_contacts::DEGS_MARK_FORGET_REQUEST_OVERDUE, file: ../registry/domain-binding/GRANT_SET/DEGS_MARK_FORGET_REQUEST_OVERDUE.yaml, sha256: 9931d6bf7e4e50a961cf273889375ed52155dc711c5c36174d52988635011602}
   - {identity: web_contacts::DEGS_MARK_NOTICE_UNCERTAIN, file: ../registry/domain-binding/GRANT_SET/DEGS_MARK_NOTICE_UNCERTAIN.yaml, sha256: 780827e0593b97446a62fc4ba575bfd95a2672c5f5aabd5bf11bc1e959ebc191}
-  - {identity: web_contacts::DEGS_REGISTER_CONTACT, file: ../registry/domain-binding/GRANT_SET/DEGS_REGISTER_CONTACT.yaml, sha256: 9c68e9aaf2ada8a9c12e3c5403a1d0be3c473ccfb3ad4cc3dda40155ae1ba8a3}
+  - {identity: web_contacts::DEGS_REGISTER_CONTACT, file: ../registry/domain-binding/GRANT_SET/DEGS_REGISTER_CONTACT.yaml, sha256: 1f9dfbd8547b4f6e9366a2de363d70ed8114472b1820a212a65db0eb7a61bae6}
   - {identity: web_contacts::DEGS_REJECT_KYC, file: ../registry/domain-binding/GRANT_SET/DEGS_REJECT_KYC.yaml, sha256: 5c59a50e6a4a18c130e24eba61eb690769a541b8de133b65249e2cc9d53c2987}
   - {identity: web_contacts::DEGS_REQUEST_WALLET_NOTICE, file: ../registry/domain-binding/GRANT_SET/DEGS_REQUEST_WALLET_NOTICE.yaml, sha256: 15596736192ba791ecc4a5cb1a32ad1cb8ac46de82202a3b3f87e1fb0bdb7d2e}
   - {identity: web_contacts::DEGS_RETRY_NOTICE, file: ../registry/domain-binding/GRANT_SET/DEGS_RETRY_NOTICE.yaml, sha256: 440231f7c5eea4ca403cac8a74fc1c0a6200efa872a0f990fa6d714a427cf5eb}

@@ -131,6 +131,7 @@
 3. `privacy.other_members` · web_wallet and web_shop each keep a record under web_contacts' reference for the person, so web_contacts asks both to forget them. web_mail_client keeps no record about a person, so web_contacts asks it nothing.
 4. `privacy.forget_request` · A forget request holds a contact id and a member's name, and no personal detail. Each member hears only its own reference for the person, so two members cannot match what they were asked.
 5. `privacy.vouch` · The activity trail keeps each request to vouch, and never the reference it gave.
+6. `privacy.protected_fields` · Every field of the contact keeps the class CR_0 gave it. No workflow shows the KYC grounds or the wallet address. A forget request holds no protected field.
 
 ### Rules for every workflow
 

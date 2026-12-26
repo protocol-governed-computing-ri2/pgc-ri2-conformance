@@ -407,6 +407,22 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
+- question: B-10
+  cr: 0
+  answer_digest: 0894a2aed4ca3892baba39f9a37c352077c0d2fd37de5b128a3e623c7c229ded
+  designer_said: disclosure.enrolled_already: confirmed in the package, from the CR privacy.enrolled_already
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-10
+  cr: 0
+  answer_digest: 3c44f81cd2595a0d691ce8da67da770c73309ab9ce253195090ce454dbe7f77e
+  designer_said: disclosure.enrolled_already: confirmed in the package, from the CR privacy.enrolled_already
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
   answer_digest: 1a60db864573c58d34fb564e2bae7b526435d6f84c2e16ab9e3cc6192b5e6cf9
@@ -977,8 +993,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: b75be43ca2abc2dd6e2c791461c81020f6b8a56981d75c1aa441b0e41fb56a97
-  designer_said: lifecycle.user (decision), record.user (decision): confirmed in the package, from the CR record.user.contact_reference, transition.enroll, transition.forget, policy.forget; record.user.user_id, record.user.stage, record.user.contact_reference, policy.no_other_tie, purpose.user_id, privacy.reference_in_identity, policy.one_user, policy.keyed_addresses, policy.forget
+  answer_digest: 549bac7eac06d2ab78da1a653d1fa6a68f10c43286bdd5bdadae3e1195e8d5c7
+  designer_said: lifecycle.user (decision), record.user (decision): confirmed in the package, from the CR record.user.contact_reference, transition.enroll, transition.forget, policy.forget; record.user.user_id, record.user.stage, record.user.contact_reference, policy.no_other_tie, purpose.user_id, privacy.reference_in_identity, policy.one_user, policy.keyed_addresses, policy.forget, privacy.protected_reference
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -993,8 +1009,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: 39ff7708490d29b9e5ccb0967c104d82fd8b60b9cd282791c3bb7693ae572d0c
-  designer_said: lifecycle.user (decision), record.user (decision), lifecycle.wallet (decision), record.wallet (decision): confirmed in the package, from the CR record.user.contact_reference, transition.enroll, transition.forget, policy.forget; record.user.user_id, record.user.stage, record.user.contact_reference, policy.no_other_tie, purpose.user_id, privacy.reference_in_identity, policy.one_user, policy.keyed_addresses, policy.forget; record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, purpose.three_kinds, policy.keyed_addresses, privacy.own_wallets, policy.forget; record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, transition.open, transition.open_eth, transition.open_btc, transition.open_usd, transition.close, term.close
+  answer_digest: 4c5a4ab0ae7678e7a2e44e69b32c73f5969198003141f67a5b608e8c25da3fdb
+  designer_said: lifecycle.user (decision), record.user (decision), lifecycle.wallet (decision), record.wallet (decision): confirmed in the package, from the CR record.user.contact_reference, transition.enroll, transition.forget, policy.forget; record.user.user_id, record.user.stage, record.user.contact_reference, policy.no_other_tie, purpose.user_id, privacy.reference_in_identity, policy.one_user, policy.keyed_addresses, policy.forget, privacy.protected_reference; record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, purpose.three_kinds, policy.keyed_addresses, privacy.own_wallets, policy.forget; record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, transition.open, transition.open_eth, transition.open_btc, transition.open_usd, transition.close, term.close
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit

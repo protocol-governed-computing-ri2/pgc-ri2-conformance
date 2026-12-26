@@ -48,6 +48,8 @@ declaration:
         - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_CREATE_RECORD
       record_type: web_contacts::DPRT_CONTACT
+      guard:
+        - {field: current_email, equals: caller}
   announces: [web_contacts::DBEV_CONTACT_REGISTERED]
   requests:
     - contract: web_mail_client::DBSC_NOTICE

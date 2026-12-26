@@ -14,9 +14,9 @@ declaration:
   key: registration_email
   reserves: [current_email, registration_email]
   fields:
-    - {name: first_name, type: text, role: attribute, required: false}
-    - {name: middle_name, type: text, role: attribute, required: false}
-    - {name: last_name, type: text, role: attribute, required: false}
+    - {name: first_name, type: text, role: attribute, required: false, protected: [names]}
+    - {name: middle_name, type: text, role: attribute, required: false, protected: [names]}
+    - {name: last_name, type: text, role: attribute, required: false, protected: [names]}
     - name: current_email
       type: text
       role: attribute
@@ -25,6 +25,7 @@ declaration:
       refuses_with: This email address is already registered.
       normalize: lower_case_trimmed
       names_principal: true
+      protected: [contact_details]
     - name: registration_email
       type: text
       role: attribute
@@ -33,9 +34,10 @@ declaration:
       refuses_with: This email address is already registered.
       normalize: lower_case_trimmed
       names_principal: true
+      protected: [contact_details]
     - {name: web_wallet, type: yes_no, role: attribute, required: true}
-    - {name: kyc_grounds, type: text, role: attribute, required: false}
-    - {name: wallet_address, type: text, role: attribute, required: false}
+    - {name: kyc_grounds, type: text, role: attribute, required: false, protected: [identity_check]}
+    - {name: wallet_address, type: text, role: attribute, required: false, protected: [wallet_link]}
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
     states: [awaiting_notice, registered, notice_failed, notice_uncertain, kyc_accepted, kyc_rejected, wallet_notice_pending, wallet_holder, forgotten]
@@ -64,4 +66,4 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: 2e53e48261a1d87e6d10820295a925cd8a3b7706beef50f2377bcbdc42c9927a}
+      - {question: C-1, digest: 7bc1f8fa4755aefc77b9b4b40147e4501ad4d13d5260ee0faea975c5f4a5a90d}

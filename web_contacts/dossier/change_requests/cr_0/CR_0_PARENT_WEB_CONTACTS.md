@@ -161,6 +161,15 @@
 4. `privacy.contacts_file` · After each commit, the platform writes `data/web_contacts/contacts.json`: every registered contact, keyed by registration email. People read it. Nobody edits it. The record store stays the truth, and the state workflows alone change it.
 5. `privacy.address` · web_contacts gives the address only to web_mail_client's run that sends the notice. No trail entry, reply, event or evidence record holds it.
 6. `privacy.other_members` · web_mail_client keeps nothing about a person, and its trail holds only web_contacts' reference, which no one can resolve once the contact is deleted. So forgetting asks no other member to forget. The first member that keeps something about a person, web_wallet's identity, adds that request.
+7. `privacy.protected_fields` · A contact's personal fields are protected, each by a class. The three names are `names`. The two email addresses are `contact details`. The KYC grounds are an `identity check`, and the wallet address is a `wallet link`. A workflow shows a protected value only as the table below says. Whoever runs the platform can also open the file of `privacy.contacts_file`, which holds every field.
+
+| Name | Who learns it | What they learn | About whom | Why |
+| --- | --- | --- | --- | --- |
+| `privacy.own_details` | A person | Names and contact details | Themselves | A person may see what web_contacts keeps about them |
+| `privacy.staff_details` | The contacts administrator | Names and contact details | Anyone | The administrator finds the contact to view, help or forget |
+| `privacy.mail_details` | web_mail_client | Contact details | Anyone | The notice needs the person's address when web_mail_client sends it |
+| `privacy.own_registration` | A person who registers | That their address is already registered | Themselves | The person learns that they need no second contact |
+| `privacy.address_in_use` | A registered person who changes their email | That the new address is already registered | Anyone | The person must choose another address. Only a registered person can ask, and the activity trail keeps each request |
 
 ### Rules for every workflow
 

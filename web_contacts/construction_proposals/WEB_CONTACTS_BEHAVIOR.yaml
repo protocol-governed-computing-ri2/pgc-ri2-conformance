@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BEHAVIOR
 name: web_contacts.1@local_unsigned.0
-baseline: 270258edcf52a24e193f41bac1e80e1518843b5652985d752af59a559632169f
+baseline: 483a07757ba484f1da6f875b2cd64a27e7b7fc1fb17f332ba8c39985cb0383ee
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -105,7 +105,7 @@ candidates:
   - {identity: web_contacts::DBWF_LIST_FORGET_REQUESTS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_FORGET_REQUESTS.yaml, sha256: 11b6ec0236d748899e9521389426ad05f99c72b2625942cb2835c8f69dff37b2}
   - {identity: web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_FORGET_REQUEST_OVERDUE.yaml, sha256: 2dc9d348912e666fedd670dc3a98147a82f8831204c91a7fef923b3a4d57cf86}
   - {identity: web_contacts::DBWF_MARK_NOTICE_UNCERTAIN, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_NOTICE_UNCERTAIN.yaml, sha256: 6942948790ca17246c9aed30bb6236cbd41f98206a5d6cbcdae12702c1ca671f}
-  - {identity: web_contacts::DBWF_REGISTER_CONTACT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REGISTER_CONTACT.yaml, sha256: 08bb2929ebf29ae1b3140565ae35ddef5012537a1d29cf628652f5a4d82a362a}
+  - {identity: web_contacts::DBWF_REGISTER_CONTACT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REGISTER_CONTACT.yaml, sha256: 34cdc917fb56e797f74c72af5affcedd8f008d87d314d9540d8f31126f35977d}
   - {identity: web_contacts::DBWF_REJECT_KYC, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REJECT_KYC.yaml, sha256: 7969b67aed7415c7065ec4e6dee5cfbce967f7c1ce4bd7a4b96ae0a29371f68d}
   - {identity: web_contacts::DBWF_REQUEST_WALLET_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REQUEST_WALLET_NOTICE.yaml, sha256: 4c0224e49432a59ede6d8df79511cc86b50579a655113820b56c2b6f0c4e733a}
   - {identity: web_contacts::DBWF_RETRY_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_RETRY_NOTICE.yaml, sha256: c745f2c28b04b9aab3a76d26838d2e71ef2d3749ec72c2ba2e6c4b39ecb02f7b}

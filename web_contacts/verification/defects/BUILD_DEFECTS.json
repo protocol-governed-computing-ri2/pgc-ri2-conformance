@@ -148,10 +148,12 @@
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
     "old": "\"record_type\": plain(f\"{ns}::DPRT_{word(t).upper()}\"), \"guard\": guard, \"inputs\": inputs,",
-    "new": "\"record_type\": plain(f\"{ns}::DPRT_{word(t).upper()}\"), \"guard\": guard or [{\"in_state\": [plain(\"registered\")]}], \"inputs\": inputs,"
+    "new": "\"record_type\": plain(f\"{ns}::DPRT_{word(t).upper()}\"), \"guard\": [*(guard or []), {\"in_state\": [plain(\"registered\")]}], \"inputs\": inputs,"
    }
   ],
-  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "law": "S10",
+  "names": "declaration.steps: S10: web_contacts::DBWF_REGISTER_CONTACT guards platform::PBSW_CREATE_RECORD with a test on a record or a value it does not have, and with no record it may test only the caller, or a value the step stores"
  },
  {
   "name": "S6: two steps take one identity",
@@ -751,5 +753,49 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.paths: W2: reply_notice_notice_sent of web_contacts::DBTI_COMPLETE_REGISTRATION can find its record in deleted, notice_failed, and answers for deleted, notice_failed, and no other path starts the workflow later"
+ },
+ {
+  "name": "P3: the administrator sees everybody, and the constitution lets them see only themselves",
+  "law": "P3",
+  "rule": "disclosed_by_rule",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "\"about\": one[\"about\"]})",
+    "new": "\"about\": \"themselves\"})"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.grants: P3: web_contacts::DBWF_LIST_CONTACTS shows first_name to contacts_administrator, and no disclosure lets contacts_administrator learn names about anyone"
+ },
+ {
+  "name": "P5: a disclosure opens the KYC grounds, which no workflow shows",
+  "law": "P5",
+  "rule": "disclosed_by_rule",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "for c in one[\"classes\"]]}",
+    "new": "for c in [*one[\"classes\"], \"identity check\"]]}"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.disclosures: P5: the disclosure WC-501 of web_contacts::DPCN_WEB_CONTACTS lets person learn identity_check, and no workflow shows person any such thing"
+ },
+ {
+  "name": "P5: a disclosure opens classes and an outcome at once",
+  "rule": "disclosed_by_rule",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "{\"classes\": [plain(word(c)) for c in one[\"classes\"]]}",
+    "new": "{\"classes\": [plain(word(c)) for c in one[\"classes\"]], \"outcome\": plain(\"refused\")}"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.disclosures: P5: the disclosure WC-501 of web_contacts::DPCN_WEB_CONTACTS names neither protected classes nor one outcome of one operation, or it names no row of its constitution"
  }
 ]

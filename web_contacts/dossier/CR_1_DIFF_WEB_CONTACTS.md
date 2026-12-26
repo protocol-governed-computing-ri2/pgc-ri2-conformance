@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `9d52f117eb13a0ee19e5c5c477ad1d2127f1649d8b83aadb373d67a17bda5424` · baseline `a13dabe0e7901be34cb95bb8e6f77d2a6cdf33f368ecb663dfe36ed35258d768`
+predecessor: `8f0f12091154a1683675ef7419b7c696751dff9491d46170ffefedc16f546a95` · baseline `8f2a9a2c151742a67feb6a9ffcf3d8458d377283f6ee8b97629673fb5af4922a`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
@@ -29,7 +29,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
     - Please enter your first name and current email.
     - Please check your name.
     - Please check your current email.
-    - Registration is not available.
+    - Sign in with the email address you want to register.
     - Thank you for registering.
     - This email address is already registered. Please log in.
 - through: a web page
@@ -282,10 +282,11 @@ fields: `operation`; `actors`, each person and role that may command the operati
     - person
   needs:
     - controls the address
-  refuses_with: Registration is not available.
+  guard: contact.current_email == actor.name
+  refuses_with: Sign in with the email address you want to register.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: any person may register. A caller who proves no address, asks in a role or is another member gets status S0 (actor.contacts_administrator, policy.sign_in)
+  reason: any person may register the address they signed in with. A caller who proves no address, asks in a role, is another member or enters another address gets status S0 (actor.contacts_administrator, policy.sign_in)
 - operation: view contact
   actors:
     - person
@@ -1493,7 +1494,7 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
 
 ### O-5 · case · Given a state, which outcome does a request give, and why?
 `many` · seeds the run cases and planted defects · traces `industry`
-fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `known_as`, when `caller` names a role and the domain's people sign in through another member, the reference that member gives for the caller; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `finds_nothing`, `yes` when the request names a record the domain does not hold and still ends in the operation's success outcome, so the run changes nothing, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
+fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `known_as`, when `caller` names a role and the domain's people sign in through another member, the reference that member gives for the caller; `signed_in_as`, the address this person signed in with, when it is not the actor's `sample_name`; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `finds_nothing`, `yes` when the request names a record the domain does not hold and still ends in the operation's success outcome, so the run changes nothing, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
 ```yaml
 - when: register contact
   caller: person
@@ -1510,6 +1511,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: no contact uses the address; the event carries web wallet Yes, which slice 2's KYC review hears
 - when: register contact
   caller: person
+  signed_in_as: gomer.adams@omnibachi.org
   given: no contacts
   request:
     first name: Gomer
@@ -1522,6 +1524,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: web wallet left out means No
 - when: register contact
   caller: person
+  signed_in_as: centristuprising@gmail.com
   given: no contacts
   request:
     first name: Bachi
@@ -1580,6 +1583,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the first name holds < and >
 - when: register contact
   caller: person
+  signed_in_as: liam.adams@omnibachi.org
   given: no contacts
   request:
     first name: Liam
@@ -1600,11 +1604,12 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     current email: liam.adams@omnibachi.org
   then: refused
   shows:
-    message: Registration is not available.
+    message: Sign in with the email address you want to register.
   keeps: only a trail entry
   because: a person signs in before they start anything (S0, policy.sign_in)
 - when: register contact
   caller: person
+  signed_in_as: bachipeachy@gmail.com
   given: no contacts
   request:
     first name: Bhash
@@ -1706,8 +1711,8 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose current email changed as in change_contact_email/case.changes_email
   request:
-    first name: Isha
-    last name: Adams
+    first name: Bachi
+    last name: Peachy
     current email: fakepeachy@gmail.com
   then: refused, email already registered
   shows:
@@ -2012,6 +2017,32 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     message: Thank you for registering.
   keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
   because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
+- when: register contact
+  caller: person
+  signed_in_as: isha.adams@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet
+  request:
+    first name: Isha
+    last name: Adams
+    current email: fakepeachy@gmail.com
+  then: refused
+  shows:
+    message: Sign in with the email address you want to register.
+  keeps: only a trail entry
+  because: the address is not the caller's, so the answer comes before the search for it
+- when: register contact
+  caller: person
+  signed_in_as: isha.adams@omnibachi.org
+  given: no contacts
+  request:
+    first name: Isha
+    last name: Adams
+    current email: fakepeachy@gmail.com
+  then: refused
+  shows:
+    message: Sign in with the email address you want to register.
+  keeps: only a trail entry
+  because: the caller has not proved the address, and the answer is the one a registered address gets
 - when: accept KYC
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
@@ -2627,7 +2658,7 @@ fields: `operation`, the O-1 operation time starts, which changes an existing re
 
 ### C-1 · state · What does the domain remember?
 `many` · seeds `DPRT`, `DBCS` · traces `6c` §5 (its stores), DP-7, `3a` §6.2
-fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, `normalize`, `lower case trimmed` for a value the platform stores and compares in that form, and `names_principal`, `true` for a field that holds the name or the reference the domain knows a person by; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
+fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, `normalize`, `lower case trimmed` for a value the platform stores and compares in that form, `names_principal`, `true` for a field that holds the name or the reference the domain knows a person by, and `protected`, the classes that protect the field, in the domain's own words, for a value that reaches a person or a member only by a disclosure B-10 states; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
 ```yaml
 - state: contact
   lifecycle:
@@ -2713,14 +2744,20 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       type: text
       role: attribute
       required: false
+      protected:
+        - names
     middle name:
       type: text
       role: attribute
       required: false
+      protected:
+        - names
     last name:
       type: text
       role: attribute
       required: false
+      protected:
+        - names
     current email:
       type: text
       role: attribute
@@ -2729,6 +2766,8 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       refuses_with: This email address is already registered.
       normalize: lower case trimmed
       names_principal: true
+      protected:
+        - contact details
     registration email:
       type: text
       role: attribute
@@ -2737,6 +2776,8 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       refuses_with: This email address is already registered.
       normalize: lower case trimmed
       names_principal: true
+      protected:
+        - contact details
     web wallet:
       type: yes_no
       role: attribute
@@ -2745,10 +2786,14 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       type: text
       role: attribute
       required: false
+      protected:
+        - identity check
     wallet address:
       type: text
       role: attribute
       required: false
+      protected:
+        - wallet link
     stage:
       type: text
       role: lifecycle

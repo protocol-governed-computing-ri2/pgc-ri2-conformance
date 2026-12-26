@@ -511,6 +511,22 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
+- question: B-10
+  cr: 0
+  answer_digest: 522d1b7a4250ad3f1cbfb5cb6e2c2b820a24081d81245690ba43913d5b3eafee
+  designer_said: disclosure.joined_already: confirmed in the package, from the CR privacy.joined_already
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-10
+  cr: 0
+  answer_digest: 16be17e7fb12ad596dfb7575bc0f6c9fb05644d6f02e29d887bde25115f1a7f9
+  designer_said: disclosure.joined_already: confirmed in the package, from the CR privacy.joined_already
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
   answer_digest: 565f5594d1b9a78d3467e7afa739d549c127585f9ae963ede6f933dff25e1f61
@@ -1225,8 +1241,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: 635f8365715360ce5e1d52aab6602151731488d5a9f85a3870d1f0c482d220b9
-  designer_said: lifecycle.customer (decision), record.customer (decision): confirmed in the package, from the CR policy.same_record, record.customer.contact_reference, record.customer.stage, purpose.wallet_customers, policy.forget; record.customer.stage, transition.join, transition.forget, policy.forget
+  answer_digest: 1ddcb96ed0b322f46aa644f1ff9ad1c5525e21f4a6d692f01c3dbc3af2f0df0c
+  designer_said: lifecycle.customer (decision), record.customer (decision): confirmed in the package, from the CR policy.same_record, record.customer.contact_reference, record.customer.stage, purpose.wallet_customers, policy.forget, privacy.protected_reference; record.customer.stage, transition.join, transition.forget, policy.forget
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -1241,8 +1257,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: 9b1ba1bb60316679d5a72422cb44adbbe08384dac5459f7ef2218f1b6d6f9f90
-  designer_said: lifecycle.item (decision), record.item (decision), lifecycle.unit (decision), record.unit (decision), lifecycle.customer (decision), record.customer (decision), lifecycle.order (decision), record.order (decision): confirmed in the package, from the CR policy.same_record, record.customer.contact_reference, record.customer.stage, purpose.wallet_customers, policy.forget; record.customer.stage, transition.join, transition.forget, policy.forget; record.item.title, record.item.price, policy.same_record; record.item.title, record.item.price, transition.add_item, record.item.stage; record.order.customer, record.order.unit, record.order.stage, policy.own_orders, policy.one_live_order; record.unit.barcode, record.unit.item, record.unit.stage, policy.unit_stages, policy.same_record; record.unit.barcode, record.unit.item, record.unit.stage, policy.unit_stages, transition.add_unit, transition.order, transition.pay, transition.pick, transition.ship, transition.cancel; transition.order, transition.pay, transition.pick, transition.ship, transition.cancel, transition.expire
+  answer_digest: 0b7c4735b98d320486665acef1d27cd29384f2e59db7a23072f89734fd0d52a6
+  designer_said: lifecycle.item (decision), record.item (decision), lifecycle.unit (decision), record.unit (decision), lifecycle.customer (decision), record.customer (decision), lifecycle.order (decision), record.order (decision): confirmed in the package, from the CR policy.same_record, record.customer.contact_reference, record.customer.stage, purpose.wallet_customers, policy.forget, privacy.protected_reference; record.customer.stage, transition.join, transition.forget, policy.forget; record.item.title, record.item.price, policy.same_record; record.item.title, record.item.price, transition.add_item, record.item.stage; record.order.customer, record.order.unit, record.order.stage, policy.own_orders, policy.one_live_order; record.unit.barcode, record.unit.item, record.unit.stage, policy.unit_stages, policy.same_record; record.unit.barcode, record.unit.item, record.unit.stage, policy.unit_stages, transition.add_unit, transition.order, transition.pay, transition.pick, transition.ship, transition.cancel; transition.order, transition.pay, transition.pick, transition.ship, transition.cancel, transition.expire
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit

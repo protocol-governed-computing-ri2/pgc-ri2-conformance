@@ -23,14 +23,20 @@ record.contact:
         type: text
         role: attribute
         required: true
+        protected:
+          - names
       middle name:
         type: text
         role: attribute
         required: false
+        protected:
+          - names
       last name:
         type: text
         role: attribute
         required: false
+        protected:
+          - names
       current email:
         type: text
         role: attribute
@@ -39,6 +45,8 @@ record.contact:
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
         names_principal: true
+        protected:
+          - contact details
       registration email:
         type: text
         role: attribute
@@ -47,6 +55,8 @@ record.contact:
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
         names_principal: true
+        protected:
+          - contact details
       web wallet:
         type: yes_no
         role: attribute
@@ -55,10 +65,14 @@ record.contact:
         type: text
         role: attribute
         required: false
+        protected:
+          - identity check
       wallet address:
         type: text
         role: attribute
         required: false
+        protected:
+          - wallet link
       stage:
         type: text
         role: lifecycle
@@ -67,6 +81,8 @@ record.contact:
         type: text
         role: attribute
         required: false
+        protected:
+          - contact details
     written_by:
       - register contact
       - change contact email

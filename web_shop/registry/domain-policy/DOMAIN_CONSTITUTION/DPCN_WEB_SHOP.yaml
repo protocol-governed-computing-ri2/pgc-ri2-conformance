@@ -63,6 +63,11 @@ declaration:
       evidence: observational
       title: "a role's holder may act on their own record in pick order, ship order, expire order"
       reason: "each step follows what the customer already did, and moves no money"
+    - requirement: WS-501
+      checked: construction.composition
+      evidence: observational
+      title: "shopper may learn `refused, already joined` of join shop about themselves"
+      reason: the shopper learns that they can order at once
   conditions:
     - condition: add_item_rule_1
       over: request
@@ -98,6 +103,8 @@ declaration:
   separations:
     - {requirement: WS-401, roles: [shopkeeper, warehouse]}
     - {requirement: WS-402, operations: [pick_order, ship_order, expire_order], own_record: allowed}
+  disclosures:
+    - {requirement: WS-501, operation: join_shop, outcome: refused_already_joined, to: shopper, about: themselves}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
@@ -116,6 +123,7 @@ declaration:
       - {question: B-5, digest: f41edbe384c25a7c771df5bc317f457916ddfd71e0336eab6a35b593c031e3a4}
       - {question: B-9, digest: c55efbf51ef21c2a4b635f1132e6cfc9e950a60f21cdca722c77454e677df34e}
       - {question: B-9, digest: add0e1c28877607d2a1a0836fb28c34f662303bb282f846c03ae34607a721c3e}
+      - {question: B-10, digest: 522d1b7a4250ad3f1cbfb5cb6e2c2b820a24081d81245690ba43913d5b3eafee}
       - {question: O-2, digest: 45b9b3ed90a4f3b4d0a363250b2cb8e5fb4a383736229ba8c9cffce1abfcf4a9}
       - {question: O-2, digest: 561117530185b6ac3bc755b7f6a8917fad40f76fdcb8c574f88c954a145b2094}
       - {question: O-2, digest: 532ecb655cc77376030df4bcb17d10f3410bb4c43fe4910e80e0839db74936e4}

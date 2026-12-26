@@ -78,6 +78,11 @@ declaration:
       evidence: observational
       title: "a role's holder never acts on their own record in open wallet, open eth wallet, open btc wallet, open usd wallet, close wallets"
       reason: nobody decides about their own money
+    - requirement: WW-501
+      checked: construction.composition
+      evidence: observational
+      title: "web_contacts may learn `refused, already enrolled` of enroll user about anyone"
+      reason: "web_contacts gave the reference and asked for the enrollment, so it must hear how the request ended"
   conditions:
     - condition: open_wallet_rule_1
       over: request
@@ -115,6 +120,8 @@ declaration:
       operations: [open_wallet, open_eth_wallet, open_btc_wallet, open_usd_wallet, close_wallets]
       own_record: refused
       says: You may not open or close a wallet of your own. Ask another wallet operator.
+  disclosures:
+    - {requirement: WW-501, operation: enroll_user, outcome: refused_already_enrolled, to: web_contacts, about: anyone}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
@@ -128,6 +135,7 @@ declaration:
       - {question: B-5, digest: 39bd37933847886085184a1f425769188023747630b1b46cf7605886894cfd21}
       - {question: B-5, digest: a6333c3baa07fc2aae3eef2eb554dfdcfc678ac123d06807ff909ce24f293e56}
       - {question: B-9, digest: 37563c44ab3606b680b0ca5e440f4f36b30a7b001cc0b902eef159b504a9fcaf}
+      - {question: B-10, digest: 0894a2aed4ca3892baba39f9a37c352077c0d2fd37de5b128a3e623c7c229ded}
       - {question: O-2, digest: c4c6b64e2d68fc6fb377686c83f935799a22f21c64bfd575b80a21e2a51af497}
       - {question: O-2, digest: ae262b69f8c48b813d869a382639d515a87cc2426fe1dfcfff20e6e256a0e3e0}
       - {question: O-2, digest: e5022ccc4cf6b25884528f3e06dd99aae7fb95a4d172874c5554feb072dbce80}

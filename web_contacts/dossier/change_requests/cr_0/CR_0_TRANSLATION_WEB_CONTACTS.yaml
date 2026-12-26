@@ -112,6 +112,86 @@ separation.own_contact:
       - confirm non-delivery
     own_record: allowed
     reason: every person may ask to be forgotten, and neither step about a notice decides anything about the administrator
+disclosure.own_details:
+  kind: disclosure
+  title: A person sees their own details
+  from:
+    - privacy.own_details
+  feeds:
+    - B-10
+  label: decision
+  since: CR_0
+  value:
+    classes:
+      - names
+      - contact details
+    to: person
+    about: themselves
+    reason: a person may see what web_contacts keeps about them
+disclosure.staff_details:
+  kind: disclosure
+  title: The contacts administrator sees every contact's details
+  from:
+    - privacy.staff_details
+  feeds:
+    - B-10
+  label: decision
+  since: CR_0
+  value:
+    classes:
+      - names
+      - contact details
+    to: contacts administrator
+    about: anyone
+    reason: the administrator finds the contact to view, help or forget
+disclosure.mail_details:
+  kind: disclosure
+  title: web_mail_client gets the address a notice goes to
+  from:
+    - privacy.mail_details
+    - privacy.address
+  feeds:
+    - B-10
+  label: decision
+  since: CR_0
+  value:
+    classes:
+      - contact details
+    to: web_mail_client
+    about: anyone
+    reason: the notice needs the person's address when web_mail_client sends it
+disclosure.own_registration:
+  kind: disclosure
+  title: A person learns that they are registered already
+  from:
+    - privacy.own_registration
+    - register_contact/rule.already_registered
+  feeds:
+    - B-10
+  label: decision
+  since: CR_0
+  value:
+    operation: register contact
+    outcome: refused, email already registered
+    to: person
+    about: themselves
+    reason: the person learns that they need no second contact
+disclosure.address_in_use:
+  kind: disclosure
+  title: A person who changes their email learns that the new one is taken
+  from:
+    - privacy.address_in_use
+    - change_contact_email/rule.email_taken
+  feeds:
+    - B-10
+  label: decision
+  since: CR_0
+  value:
+    operation: change contact email
+    outcome: refused, email already registered
+    to: person
+    about: anyone
+    reason: the person must choose another address; only a registered person can ask, and the activity trail keeps each request
 deadline.notice:
   kind: deadline
   title: A notice that waits too long fails
@@ -224,6 +304,7 @@ profile.privacy:
     - record.contact.wallet_address
     - privacy.no_personal_details
     - policy.forget_frees
+    - privacy.protected_fields
   feeds: []
   label: decision
   since: CR_0
@@ -802,6 +883,7 @@ record.contact:
     - policy.no_other_change
     - policy.email_prepared
     - policy.own_record
+    - privacy.protected_fields
   feeds:
     - C-1
   label: decision
@@ -819,14 +901,20 @@ record.contact:
         type: text
         role: attribute
         required: true
+        protected:
+          - names
       middle name:
         type: text
         role: attribute
         required: false
+        protected:
+          - names
       last name:
         type: text
         role: attribute
         required: false
+        protected:
+          - names
       current email:
         type: text
         role: attribute
@@ -835,6 +923,8 @@ record.contact:
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
         names_principal: true
+        protected:
+          - contact details
       registration email:
         type: text
         role: attribute
@@ -843,6 +933,8 @@ record.contact:
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
         names_principal: true
+        protected:
+          - contact details
       web wallet:
         type: yes_no
         role: attribute
@@ -851,10 +943,14 @@ record.contact:
         type: text
         role: attribute
         required: false
+        protected:
+          - identity check
       wallet address:
         type: text
         role: attribute
         required: false
+        protected:
+          - wallet link
       stage:
         type: text
         role: lifecycle
@@ -904,6 +1000,7 @@ register_contact/case.wallet_left_out:
   value:
     when: register contact
     caller: person
+    signed_in_as: gomer.adams@omnibachi.org
     given: no contacts
     request:
       first name: Gomer
@@ -929,6 +1026,7 @@ register_contact/case.one_name:
   value:
     when: register contact
     caller: person
+    signed_in_as: centristuprising@gmail.com
     given: no contacts
     request:
       first name: Bachi
@@ -1054,6 +1152,7 @@ register_contact/case.wants_no_wallet:
   value:
     when: register contact
     caller: person
+    signed_in_as: liam.adams@omnibachi.org
     given: no contacts
     request:
       first name: Liam
@@ -1087,7 +1186,7 @@ register_contact/case.unnamed_caller:
       current email: liam.adams@omnibachi.org
     then: refused
     shows:
-      message: Registration is not available.
+      message: Sign in with the email address you want to register.
     keeps: only a trail entry
     because: a person signs in before they start anything (S0, policy.sign_in)
 register_contact/case.administrator_registers:
@@ -1105,6 +1204,7 @@ register_contact/case.administrator_registers:
   value:
     when: register contact
     caller: person
+    signed_in_as: bachipeachy@gmail.com
     given: no contacts
     request:
       first name: Bhash
@@ -1375,8 +1475,8 @@ register_contact/case.registration_email_stays_taken:
       - change_contact_email/case.changes_email
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose current email changed as in change_contact_email/case.changes_email
     request:
-      first name: Isha
-      last name: Adams
+      first name: Bachi
+      last name: Peachy
       current email: fakepeachy@gmail.com
     then: refused, email already registered
     shows:
@@ -2124,6 +2224,62 @@ register_contact/case.inherits_nothing:
       message: Thank you for registering.
     keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
     because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
+register_contact/case.taken_address_of_another:
+  kind: case
+  title: Nobody learns that another person's address is registered
+  from:
+    - register_contact/case.taken_address_of_another
+    - register_contact/rule.own_address
+    - testing.cast
+    - register_contact/testing.defaults
+    - register_contact/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: person
+    signed_in_as: isha.adams@omnibachi.org
+    after:
+      - register_contact/case.wants_wallet
+    given: the contact of register_contact/case.wants_wallet
+    request:
+      first name: Isha
+      last name: Adams
+      current email: fakepeachy@gmail.com
+    then: refused
+    shows:
+      message: Sign in with the email address you want to register.
+    keeps: only a trail entry
+    because: the address is not the caller's, so the answer comes before the search for it
+register_contact/case.free_address_of_another:
+  kind: case
+  title: The answer is the same when the address is free
+  from:
+    - register_contact/case.free_address_of_another
+    - register_contact/rule.own_address
+    - testing.cast
+    - register_contact/testing.defaults
+    - register_contact/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: person
+    signed_in_as: isha.adams@omnibachi.org
+    given: no contacts
+    request:
+      first name: Isha
+      last name: Adams
+      current email: fakepeachy@gmail.com
+    then: refused
+    shows:
+      message: Sign in with the email address you want to register.
+    keeps: only a trail entry
+    because: the caller has not proved the address, and the answer is the one a registered address gets
 request.activity_trail:
   kind: request_record
   title: The activity trail
@@ -2531,6 +2687,7 @@ workflow.register_contact:
     - policy.mail_reaches
     - transition.await_notice
     - policy.roles
+    - register_contact/rule.own_address
   feeds:
     - O-1
     - B-5
@@ -2592,10 +2749,11 @@ workflow.register_contact:
         - person
       needs:
         - controls the address
-      refuses_with: Registration is not available.
+      guard: contact.current_email == actor.name
+      refuses_with: Sign in with the email address you want to register.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
-      reason: any person may register. A caller who proves no address, asks in a role or is another member gets status S0 (actor.contacts_administrator, policy.sign_in)
+      reason: any person may register the address they signed in with. A caller who proves no address, asks in a role, is another member or enters another address gets status S0 (actor.contacts_administrator, policy.sign_in)
     public:
       public_name: contacts.register
       result_classes:

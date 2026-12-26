@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_POLICY
 name: web_fun.0@local_unsigned.0
-baseline: bf2750965c5a7bdce8fe89db05b928e9ddf3633f35c699e93d994ffd6609d966
+baseline: 12cb33198464fe885fae9abcd4abd842bf7397ec7fe2f4bdf4b3fa325e8959a3
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED

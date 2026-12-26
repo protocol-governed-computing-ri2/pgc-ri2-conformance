@@ -163,6 +163,31 @@ declaration:
       evidence: observational
       title: "a role's holder never acts on their own record in accept KYC, reject KYC"
       reason: nobody decides about themselves
+    - requirement: WC-501
+      checked: construction.composition
+      evidence: observational
+      title: person may learn names and contact details about themselves
+      reason: a person may see what web_contacts keeps about them
+    - requirement: WC-502
+      checked: construction.composition
+      evidence: observational
+      title: contacts administrator may learn names and contact details about anyone
+      reason: "the administrator finds the contact to view, help or forget"
+    - requirement: WC-503
+      checked: construction.composition
+      evidence: observational
+      title: web_mail_client may learn contact details about anyone
+      reason: "the notice needs the person's address when web_mail_client sends it"
+    - requirement: WC-504
+      checked: construction.composition
+      evidence: observational
+      title: "person may learn `refused, email already registered` of register contact about themselves"
+      reason: the person learns that they need no second contact
+    - requirement: WC-505
+      checked: construction.composition
+      evidence: observational
+      title: "person may learn `refused, email already registered` of change contact email about anyone"
+      reason: "the person must choose another address; only a registered person can ask, and the activity trail keeps each request"
   conditions:
     - condition: register_contact_rule_1
       over: request
@@ -218,10 +243,24 @@ declaration:
       operations: [accept_kyc, reject_kyc]
       own_record: refused
       says: You may not decide your own KYC. Ask another administrator.
+  disclosures:
+    - {requirement: WC-501, classes: [names, contact_details], to: person, about: themselves}
+    - {requirement: WC-502, classes: [names, contact_details], to: contacts_administrator, about: anyone}
+    - {requirement: WC-503, classes: [contact_details], to: web_mail_client, about: anyone}
+    - requirement: WC-504
+      operation: register_contact
+      outcome: refused_email_already_registered
+      to: person
+      about: themselves
+    - requirement: WC-505
+      operation: change_contact_email
+      outcome: refused_email_already_registered
+      to: person
+      about: anyone
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 090181cce79bfc5b7f1c658a5089caa1adc67f45e14a62f3de269fbeb4a85823}
+      - {question: B-5, digest: e40e47fd91cb0db0b6d30f82d1fd285e2945e49d5a91409cb46629e9fe190959}
       - {question: B-5, digest: 3f76f90e8eb597c612f32b456d6b460d12f9f3572e22187598e549c820ef6c7a}
       - {question: B-5, digest: db8e2c3ef564efbdab9b06d2ce0f410352393e6a70e2459f47b138d688c6075e}
       - {question: B-5, digest: 09bc9cc5fba7afdde6480c83e5fd98510370cb12438447be8ab80d1a991f8c66}
@@ -246,6 +285,11 @@ declaration:
       - {question: B-5, digest: fc862035529ae241d9f81986e449c61c25fdfa6c62fced86e79ca4c00fb4ac0a}
       - {question: B-9, digest: a818af2d2ef37f061277876825e6b743bde716fe4fdae95161bfad03f435d84d}
       - {question: B-9, digest: 98e6b204b14fe255eba507b3ea8e6013997ba81f67967d349d2c9420662f7194}
+      - {question: B-10, digest: 436ef33ba8d48b897c54a2b93939ddc26df4a8fa0e44eaf5f68ad46a94f0aa35}
+      - {question: B-10, digest: 466190ff4763d50096a971a49cd9dd364d2fc077616c5707e52c3cd1a33d88bb}
+      - {question: B-10, digest: ffd3f50d3b1836a1b6af5ee40ab9ca8dc4a82c1c3902ffe9a05ba09604cf801d}
+      - {question: B-10, digest: 6f1bab09d8be732c9544c55146da02de077ca581a546987eb6bbe00032a74ed4}
+      - {question: B-10, digest: 0191c3f24110652be4fb9c8a507272b5f347a2a6797df419561ed5f1b0c0f0bf}
       - {question: O-2, digest: 113726ded97ca3d08dacebf069075ca2d39ac054baeb2dd981f911796206a696}
       - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
       - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}

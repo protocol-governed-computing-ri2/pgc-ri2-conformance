@@ -88,5 +88,20 @@
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
   "names": "C-1, O-1  K11: C-1 says forget user takes wallet from open to open, and the affects of that operation says otherwise"
+ },
+ {
+  "name": "P2: the reference that names a person carries no protected class",
+  "law": "P2",
+  "project": "the web_wallet domain owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_WALLET.yaml",
+    "old": "        names_principal: true\n        protected:\n          - person link\n",
+    "new": "        names_principal: true\n"
+   }
+  ],
+  "expect": "refused at stage 1, declare: the cause is the designer's ledger",
+  "names": "O-1  DPRT_USER: P2: contact_reference of web_wallet::DPRT_USER names a person or can be erased, and the record type marks no class that protects it"
  }
 ]

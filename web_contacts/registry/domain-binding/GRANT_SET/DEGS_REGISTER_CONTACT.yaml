@@ -12,9 +12,9 @@ declaration:
   grants:
     - grant: command
       command: {actors: [web_contacts::DBAC_PERSON], needs: [controls_the_address]}
-      reason: "any person may register. A caller who proves no address, asks in a role or is another member gets status S0 (actor.contacts_administrator, policy.sign_in)"
-  refuses_with: Registration is not available.
+      reason: "any person may register the address they signed in with. A caller who proves no address, asks in a role, is another member or enters another address gets status S0 (actor.contacts_administrator, policy.sign_in)"
+  refuses_with: Sign in with the email address you want to register.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 090181cce79bfc5b7f1c658a5089caa1adc67f45e14a62f3de269fbeb4a85823}
+      - {question: B-5, digest: e40e47fd91cb0db0b6d30f82d1fd285e2945e49d5a91409cb46629e9fe190959}

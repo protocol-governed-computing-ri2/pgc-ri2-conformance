@@ -5,7 +5,8 @@ package's run cases, so the package stays the one source (D-47). Each case start
 empty store. The requests under `given` are the requests of the cases the run case names in
 `after`, and each must end as its operation says it ends. Then the case's own request runs.
 
-- **A caller is a person,** named by the `sample_name` of the actor the run case names.
+- **A caller is a person,** named by the address they signed in with: the `signed_in_as` of the run
+  case, or the `sample_name` of the actor it names.
   When that actor is a role, the person acts in it (`acting_as`) and holds it when the case
   starts. A case lists under `unheld` a role its caller never held, and under `revoked` a
   role the owner revoked before its request runs. `known_as` is the reference the sign-in

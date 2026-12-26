@@ -152,6 +152,11 @@
 5. `privacy.no_names` · The shop keeps no name, no email address and no wallet address. Only web_contacts can tell which person its reference names. No event and no result shows a reference, and viewing a unit never shows who ordered it.
 6. `policy.one_live_order` · A unit sits in at most one order that is ordered, paid, picked or shipped. A cancelled order gives up its unit for good. A shipped order keeps it, so a unit sells once.
 7. `policy.forget` · When web_contacts forgets a person, the shop erases the customer's contact reference, and forgotten is final. The customer's orders stay, and nobody can name their customer. A person who returns joins again under a new reference.
+8. `privacy.protected_reference` · The customer's contact reference is protected, by the class `person link`. Whoever holds it could link an order to a person, so no workflow shows it.
+
+| Name | Who learns it | What they learn | About whom | Why |
+| --- | --- | --- | --- | --- |
+| `privacy.joined_already` | A shopper | That they have already joined | Themselves | The shopper learns that they can order at once |
 
 ### Rules for every workflow
 

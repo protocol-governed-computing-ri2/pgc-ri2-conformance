@@ -127,6 +127,21 @@ separation.own_orders:
       - expire order
     own_record: allowed
     reason: each step follows what the customer already did, and moves no money
+disclosure.joined_already:
+  kind: disclosure
+  title: A shopper learns that they have already joined
+  from:
+    - privacy.joined_already
+  feeds:
+    - B-10
+  label: decision
+  since: CR_0
+  value:
+    operation: join shop
+    outcome: refused, already joined
+    to: shopper
+    about: themselves
+    reason: the shopper learns that they can order at once
 deadline.unpaid_order:
   kind: deadline
   title: An unpaid order expires after an hour
@@ -225,6 +240,7 @@ profile.privacy:
     - privacy.no_names
     - privacy.no_reference_out
     - purpose.wallet_customers
+    - privacy.protected_reference
   feeds: []
   label: decision
   since: CR_0
@@ -819,6 +835,7 @@ record.customer:
     - record.customer.stage
     - purpose.wallet_customers
     - policy.forget
+    - privacy.protected_reference
   feeds:
     - C-1
   label: decision
@@ -835,6 +852,8 @@ record.customer:
         unique_within: the service
         refuses_with: You have already joined the shop.
         names_principal: true
+        protected:
+          - person link
       stage:
         type: text
         role: lifecycle

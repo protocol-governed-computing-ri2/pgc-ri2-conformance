@@ -12,7 +12,7 @@ declaration:
   component:
     digest: 4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552
   basis:
-    check: b5bd2f4180849ae0392eddad6f10b18a149142a6903df507bd6cd0bdf81f721b
+    check: 0e0b8acffb0d42922ffad4227fff6ec2e3feb37a043b15ffb4fc72df9d63bdd1
   place: local
   base: 453028
   per_record: 0

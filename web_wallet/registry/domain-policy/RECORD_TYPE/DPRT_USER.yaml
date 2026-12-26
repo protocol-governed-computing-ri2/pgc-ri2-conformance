@@ -19,6 +19,7 @@ declaration:
       unique_within: service
       refuses_with: This person is already enrolled.
       names_principal: true
+      protected: [person_link]
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
     states: [active, forgotten]
@@ -30,4 +31,4 @@ declaration:
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: C-1, digest: b75be43ca2abc2dd6e2c791461c81020f6b8a56981d75c1aa441b0e41fb56a97}
+      - {question: C-1, digest: 549bac7eac06d2ab78da1a653d1fa6a68f10c43286bdd5bdadae3e1195e8d5c7}

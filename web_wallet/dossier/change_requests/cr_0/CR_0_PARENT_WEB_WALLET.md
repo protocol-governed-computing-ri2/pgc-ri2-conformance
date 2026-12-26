@@ -133,6 +133,11 @@
 7. `privacy.nothing_out` · No event carries a reference. `event.user_enrolled` and `event.settled` carry the User_ID alone, and stay inside web_wallet. No reply gives a User_ID or a wallet address. No workflow shows a contact reference to anyone.
 8. `privacy.activity_trail` · Each request, answered or refused, adds one entry to the activity trail: who asked, the operation, the time, the request identity, the record's identity when there is one, and the outcome.
 9. `privacy.platform_gaps` · Today the two subdomains share one store, reader standing covers the whole platform, and the platform's evidence keeps each request's plain values. The platform ledger closes these three gaps for every domain alike, and web_wallet proceeds meanwhile.
+10. `privacy.protected_reference` · The user's contact reference is protected, by the class `person link`. Whoever holds it could link a wallet to a person, so no workflow shows it.
+
+| Name | Who learns it | What they learn | About whom | Why |
+| --- | --- | --- | --- | --- |
+| `privacy.enrolled_already` | web_contacts | That a person is already enrolled | Anyone | web_contacts gave the reference and asked for the enrollment, so it must hear how the request ended |
 
 ### Rules for every workflow
 

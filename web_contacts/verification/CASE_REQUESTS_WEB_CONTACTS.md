@@ -5,7 +5,8 @@ package's run cases, so the package stays the one source (D-47). Each case start
 empty store. The requests under `given` are the requests of the cases the run case names in
 `after`, and each must end as its operation says it ends. Then the case's own request runs.
 
-- **A caller is a person,** named by the `sample_name` of the actor the run case names.
+- **A caller is a person,** named by the address they signed in with: the `signed_in_as` of the run
+  case, or the `sample_name` of the actor it names.
   When that actor is a role, the person acts in it (`acting_as`) and holds it when the case
   starts. A case lists under `unheld` a role its caller never held, and under `revoked` a
   role the owner revoked before its request runs. `known_as` is the reference the sign-in
@@ -24,13 +25,13 @@ empty store. The requests under `given` are the requests of the cases the run ca
   changes:
     - {type: contact, change: created, record: {stage: awaiting_notice}}
 - case: 2
-  caller: "fakepeachy@gmail.com"
+  caller: "gomer.adams@omnibachi.org"
   given: []
   request: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}
   changes:
     - {type: contact, change: created, record: {stage: awaiting_notice}}
 - case: 3
-  caller: "fakepeachy@gmail.com"
+  caller: "centristuprising@gmail.com"
   given: []
   request: {first name: "Bachi", current email: "centristuprising@gmail.com", web wallet: true}
   changes:
@@ -57,7 +58,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {first name: "L<iam>", last name: "Adams", current email: "liam.adams@omnibachi.org"}
   changes: []
 - case: 8
-  caller: "fakepeachy@gmail.com"
+  caller: "liam.adams@omnibachi.org"
   given: []
   request: {first name: "Liam", last name: "Adams", current email: "liam.adams@omnibachi.org", web wallet: false}
   changes:
@@ -68,7 +69,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {first name: "Liam", last name: "Adams", current email: "liam.adams@omnibachi.org"}
   changes: []
 - case: 10
-  caller: "fakepeachy@gmail.com"
+  caller: "bachipeachy@gmail.com"
   given: []
   request: {first name: "Bhash", last name: "Ganti", current email: "bachipeachy@gmail.com", web wallet: true}
   changes:
@@ -83,7 +84,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   caller: "fakepeachy@gmail.com"
   given:
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}}
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}, as: register_contact_case_wallet_left_out}
+    - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}, as: register_contact_case_wallet_left_out}
   request: {contact: "gomer.adams@omnibachi.org"}
   changes: []
 - case: 13
@@ -97,7 +98,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   acting_as: "contacts administrator"
   given:
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}}
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}}
+    - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}}
   request: {}
   changes: []
 - case: 15
@@ -118,7 +119,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   caller: "fakepeachy@gmail.com"
   given:
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}}
+    - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "fakepeachy@gmail.com", current email: "gomer.adams@omnibachi.org"}
   changes: []
@@ -141,7 +142,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
     - {caller: "fakepeachy@gmail.com", operation: change contact email, inputs: {contact: "fakepeachy@gmail.com", current email: "fakepeachy+new@gmail.com"}}
-  request: {first name: "Isha", last name: "Adams", current email: "fakepeachy@gmail.com"}
+  request: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com"}
   changes: []
 - case: 21
   caller: "fakepeachy@gmail.com"
@@ -170,7 +171,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
   given:
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}, as: register_contact_case_wallet_left_out}
+    - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}, as: register_contact_case_wallet_left_out}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wallet_left_out"}}
   request: {contact: "gomer.adams@omnibachi.org"}
   changes:
@@ -209,7 +210,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
 - case: 30
   caller: "web_mail_client"
   given:
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}, as: register_contact_case_wallet_left_out}
+    - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}, as: register_contact_case_wallet_left_out}
   request: {contact: "@register_contact_case_wallet_left_out"}
   changes:
     - {type: contact, change: updated, record: {stage: registered}}
@@ -365,6 +366,17 @@ empty store. The requests under `given` are the requests of the cases the run ca
   changes:
     - {type: contact, change: created, record: {stage: awaiting_notice}}
 - case: 51
+  caller: "isha.adams@omnibachi.org"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}}
+  request: {first name: "Isha", last name: "Adams", current email: "fakepeachy@gmail.com"}
+  changes: []
+- case: 52
+  caller: "isha.adams@omnibachi.org"
+  given: []
+  request: {first name: "Isha", last name: "Adams", current email: "fakepeachy@gmail.com"}
+  changes: []
+- case: 53
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -374,7 +386,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}
   changes:
     - {type: contact, change: updated, record: {stage: kyc_accepted, kyc_grounds: "passport checked"}}
-- case: 52
+- case: 54
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -382,15 +394,15 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}
   changes: []
-- case: 53
+- case: 55
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
   given:
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bhash", last name: "Ganti", current email: "bachipeachy@gmail.com", web wallet: true}, as: register_contact_case_administrator_registers}
+    - {caller: "bachipeachy@gmail.com", operation: register contact, inputs: {first name: "Bhash", last name: "Ganti", current email: "bachipeachy@gmail.com", web wallet: true}, as: register_contact_case_administrator_registers}
   request: {contact: "bachipeachy@gmail.com", KYC grounds: "passport checked"}
   changes: []
-- case: 54
+- case: 56
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -400,7 +412,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "fakepeachy@gmail.com"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 55
+- case: 57
   cr: 1
   caller: "web_fun"
   given:
@@ -409,7 +421,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
-- case: 56
+- case: 58
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -419,7 +431,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "fakepeachy@gmail.com", KYC grounds: "document expired"}
   changes:
     - {type: contact, change: updated, record: {stage: kyc_rejected, kyc_grounds: "document expired"}}
-- case: 57
+- case: 59
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -427,15 +439,15 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "fakepeachy@gmail.com", KYC grounds: "document expired"}
   changes: []
-- case: 58
+- case: 60
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
   given:
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bhash", last name: "Ganti", current email: "bachipeachy@gmail.com", web wallet: true}, as: register_contact_case_administrator_registers}
+    - {caller: "bachipeachy@gmail.com", operation: register contact, inputs: {first name: "Bhash", last name: "Ganti", current email: "bachipeachy@gmail.com", web wallet: true}, as: register_contact_case_administrator_registers}
   request: {contact: "bachipeachy@gmail.com", KYC grounds: "passport checked"}
   changes: []
-- case: 59
+- case: 61
   cr: 1
   caller: "web_fun"
   given:
@@ -444,7 +456,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: reject KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "document expired"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
-- case: 60
+- case: 62
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -454,7 +466,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "fakepeachy@gmail.com"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 61
+- case: 63
   cr: 1
   caller: "web_wallet"
   given:
@@ -463,7 +475,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
-- case: 62
+- case: 64
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -472,7 +484,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
-- case: 63
+- case: 65
   cr: 1
   caller: "web_wallet"
   given:
@@ -482,26 +494,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: contact, change: updated, record: {stage: wallet_notice_pending}}
-- case: 64
-  cr: 1
-  caller: "fakepeachy@gmail.com"
-  given:
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
-    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-    - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
-  request: {contact: "@register_contact_case_wants_wallet"}
-  changes: []
-- case: 65
-  cr: 1
-  caller: "web_mail_client"
-  given:
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
-    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-    - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
-    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
-  request: {contact: "@register_contact_case_wants_wallet"}
-  changes:
-    - {type: contact, change: updated, record: {stage: wallet_holder}}
 - case: 66
   cr: 1
   caller: "fakepeachy@gmail.com"
@@ -509,7 +501,6 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
-    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
 - case: 67
@@ -521,8 +512,29 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
     - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "@register_contact_case_wants_wallet"}
-  changes: []
+  changes:
+    - {type: contact, change: updated, record: {stage: wallet_holder}}
 - case: 68
+  cr: 1
+  caller: "fakepeachy@gmail.com"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
+  request: {contact: "@register_contact_case_wants_wallet"}
+  changes: []
+- case: 69
+  cr: 1
+  caller: "web_mail_client"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "fakepeachy@gmail.com", KYC grounds: "passport checked"}}
+    - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
+  request: {contact: "@register_contact_case_wants_wallet"}
+  changes: []
+- case: 70
   cr: 1
   caller: "web_wallet"
   given:
@@ -533,7 +545,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
-- case: 69
+- case: 71
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -545,7 +557,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "fakepeachy@gmail.com"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 70
+- case: 72
   cr: 1
   caller: "web_shop"
   given:
@@ -556,7 +568,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
-- case: 71
+- case: 73
   cr: 1
   caller: "web_wallet"
   given:
@@ -567,7 +579,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {current email: "fakepeachy@gmail.com"}
   changes: []
-- case: 72
+- case: 74
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -578,32 +590,13 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: forget_request, change: created, record: {stage: asked}}
-- case: 73
-  cr: 1
-  caller: "bachipeachy@gmail.com"
-  acting_as: "contacts administrator"
-  given:
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
-    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-  request: {contact: "@register_contact_case_wants_wallet"}
-  changes: []
-- case: 74
-  cr: 1
-  caller: "bachipeachy@gmail.com"
-  acting_as: "contacts administrator"
-  given:
-    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
-    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-    - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "fakepeachy@gmail.com"}}
-  request: {contact: "@register_contact_case_wants_wallet", member: "web_shop"}
-  changes: []
 - case: 75
   cr: 1
-  caller: "fakepeachy@gmail.com"
+  caller: "bachipeachy@gmail.com"
+  acting_as: "contacts administrator"
   given:
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-    - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "fakepeachy@gmail.com"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
 - case: 76
@@ -614,16 +607,15 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
     - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "fakepeachy@gmail.com"}}
-  request: {contact: "@register_contact_case_wants_wallet"}
-  changes:
-    - {type: forget_request, change: created, record: {stage: asked}}
+  request: {contact: "@register_contact_case_wants_wallet", member: "web_shop"}
+  changes: []
 - case: 77
   cr: 1
-  caller: "bachipeachy@gmail.com"
-  acting_as: "contacts administrator"
+  caller: "fakepeachy@gmail.com"
   given:
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "fakepeachy@gmail.com"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
 - case: 78
@@ -634,9 +626,29 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
     - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "fakepeachy@gmail.com"}}
+  request: {contact: "@register_contact_case_wants_wallet"}
+  changes:
+    - {type: forget_request, change: created, record: {stage: asked}}
+- case: 79
+  cr: 1
+  caller: "bachipeachy@gmail.com"
+  acting_as: "contacts administrator"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+  request: {contact: "@register_contact_case_wants_wallet"}
+  changes: []
+- case: 80
+  cr: 1
+  caller: "bachipeachy@gmail.com"
+  acting_as: "contacts administrator"
+  given:
+    - {caller: "fakepeachy@gmail.com", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "fakepeachy@gmail.com", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "fakepeachy@gmail.com"}}
   request: {contact: "@register_contact_case_wants_wallet", member: "web_wallet"}
   changes: []
-- case: 79
+- case: 81
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -645,7 +657,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "fakepeachy@gmail.com"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 80
+- case: 82
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -657,7 +669,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes:
     - {type: forget_request, change: updated, record: {stage: settled}}
-- case: 81
+- case: 83
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -670,7 +682,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes:
     - {type: forget_request, change: updated, record: {stage: settled}}
-- case: 82
+- case: 84
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -682,7 +694,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: settle forget request, inputs: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}}
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes: []
-- case: 83
+- case: 85
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -692,7 +704,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: ask web_wallet to forget, inputs: {contact: "@register_contact_case_wants_wallet"}, as: ask_web_wallet_to_forget_case_asks_again}
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes: []
-- case: 84
+- case: 86
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -704,7 +716,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes:
     - {type: forget_request, change: updated, record: {stage: overdue}}
-- case: 85
+- case: 87
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -716,7 +728,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: settle forget request, inputs: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}}
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes: []
-- case: 86
+- case: 88
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:
@@ -726,7 +738,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachipeachy@gmail.com", acting_as: "contacts administrator", operation: ask web_wallet to forget, inputs: {contact: "@register_contact_case_wants_wallet"}, as: ask_web_wallet_to_forget_case_asks_again}
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes: []
-- case: 87
+- case: 89
   cr: 1
   caller: "bachipeachy@gmail.com"
   acting_as: "contacts administrator"
@@ -736,7 +748,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "fakepeachy@gmail.com", operation: forget contact, inputs: {contact: "fakepeachy@gmail.com"}}
   request: {}
   changes: []
-- case: 88
+- case: 90
   cr: 1
   caller: "fakepeachy@gmail.com"
   given:

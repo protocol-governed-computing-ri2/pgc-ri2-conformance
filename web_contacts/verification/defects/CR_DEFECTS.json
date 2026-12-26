@@ -127,8 +127,8 @@
    {
     "do": "replace",
     "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
-    "old": "    authorization:\n      actors:\n        - person\n      needs:\n        - controls the address\n      refuses_with: Registration is not available.\n",
-    "new": "    authorization:\n      needs:\n        - controls the address\n      refuses_with: Registration is not available.\n"
+    "old": "    authorization:\n      actors:\n        - person\n      needs:\n        - controls the address\n      guard: contact.current_email == actor.name\n      refuses_with: Sign in with the email address you want to register.\n",
+    "new": "    authorization:\n      needs:\n        - controls the address\n      guard: contact.current_email == actor.name\n      refuses_with: Sign in with the email address you want to register.\n"
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",

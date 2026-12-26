@@ -104,6 +104,21 @@ separation.own_wallets:
     own_record: refused
     refuses_with: You may not open or close a wallet of your own. Ask another wallet operator.
     reason: nobody decides about their own money
+disclosure.enrolled_already:
+  kind: disclosure
+  title: web_contacts learns that a person is already enrolled
+  from:
+    - privacy.enrolled_already
+  feeds:
+    - B-10
+  label: decision
+  since: CR_0
+  value:
+    operation: enroll user
+    outcome: refused, already enrolled
+    to: web_contacts
+    about: anyone
+    reason: web_contacts gave the reference and asked for the enrollment, so it must hear how the request ended
 profile.domain:
   kind: domain
   title: What is the domain, and is it new?
@@ -203,6 +218,7 @@ profile.privacy:
     - policy.forget
     - privacy.platform_gaps
     - policy.settled
+    - privacy.protected_reference
   feeds: []
   label: decision
   since: CR_0
@@ -632,6 +648,7 @@ record.user:
     - policy.one_user
     - policy.keyed_addresses
     - policy.forget
+    - privacy.protected_reference
   feeds:
     - C-1
   label: decision
@@ -648,6 +665,8 @@ record.user:
         unique_within: the service
         refuses_with: This person is already enrolled.
         names_principal: true
+        protected:
+          - person link
       stage:
         type: text
         role: lifecycle
