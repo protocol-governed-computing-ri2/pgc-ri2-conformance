@@ -8,7 +8,7 @@
 
 ### What the caller does
 
-1. `input.start` · Anyone who gives a name the shop knows names a unit by its id.
+1. `input.start` · The shopkeeper, the warehouse or a shopper web_contacts vouches for names a unit by its id.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | The caller gives no name the shop knows | “Not authorized.” |
+| `rule.permission` | The caller is none of the shopkeeper, the warehouse and a shopper web_contacts vouches for | “Not authorized.” |
 | `rule.unit_unknown` | No unit has the id | “No unit has this id.” |
 
 ### What happens after the checks pass
@@ -38,4 +38,4 @@
 | --- | --- | --- | --- |
 | `case.views` | The unit of `add_unit/case.on_shelf` | A shopper views it | `end.viewed`: its item and barcode |
 | `case.unit_unknown` | An empty shop | The shopper views unit `99` | `rule.unit_unknown` |
-| `case.no_name` | Unit `T-001` on the shelf | A person who gives no name views it | `rule.permission` |
+| `case.no_name` | Unit `T-001` on the shelf | A person web_contacts does not vouch for views it | `rule.permission` |

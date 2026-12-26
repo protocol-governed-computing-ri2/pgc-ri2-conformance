@@ -10,19 +10,12 @@ envelope:
 declaration:
   workflow: web_wallet::DBWF_FORGET_USER
   grants:
-    - grant: command
-      command:
-        actors: [web_wallet::DBAC_WEB_CONTACTS]
-        authorization:
-          when: "actor.role == 'web_contacts'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: "only web_contacts forgets a person, when it forgets the contact (purpose.three_kinds)"
     - grant: request_forget
-      service: {contract: web_wallet::DBSC_FORGET, from: web_contacts}
+      service: {contract: web_wallet::DBSC_FORGET, from: web_wallet::DBAC_WEB_CONTACTS}
       reason: "web_contacts forgot the person, and web_wallet trusts that decision"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: 7c4946e0fc0b58bc6e49031fec6a73dfef818f4bc2fa0e5ad78c8119314a269d}
+      - {question: B-5, digest: 39bd37933847886085184a1f425769188023747630b1b46cf7605886894cfd21}
       - {question: O-6, digest: 4a0f2d766b64c7fefdfc7d74fa932c1a1ccac1908ff6679cbd0d7494cae48651}

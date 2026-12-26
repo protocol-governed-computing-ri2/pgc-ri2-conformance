@@ -11,14 +11,10 @@ declaration:
   workflow: web_mail_client::DBWF_MARK_MESSAGE
   grants:
     - grant: command
-      command:
-        actors: [web_mail_client::DBAC_MAILBOX_OWNER]
-        authorization:
-          when: "actor.role == 'mailbox owner'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_mail_client::DBAC_MAILBOX_OWNER], needs: [controls_the_address]}
       reason: only the mailbox owner changes the mailbox
+  refuses_with: Not authorized.
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
-      - {question: B-5, digest: d4b5960a89059829bed04793f0e2fe19a7031b0ce3562f05250afaf05a81b460}
+      - {question: B-5, digest: 2dcb40f12a4770de73030dcb62b69ca1639fc25b655ee71cba5f685dc9b0cbe0}

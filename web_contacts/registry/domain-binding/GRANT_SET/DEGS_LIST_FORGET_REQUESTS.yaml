@@ -11,14 +11,10 @@ declaration:
   workflow: web_contacts::DBWF_LIST_FORGET_REQUESTS
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: only the contacts administrator answers for a missing reply
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: edd162a6f7540deb9c9d0b9002ef33d2055a909b8b7840031232bba2edfeb044}
+      - {question: B-5, digest: fc862035529ae241d9f81986e449c61c25fdfa6c62fced86e79ca4c00fb4ac0a}

@@ -11,18 +11,14 @@ declaration:
   workflow: web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: "web_contacts asks web_shop on its own when it forgets a person; the administrator may ask again when no answer comes (policy.who_answers)"
     - grant: event_contact_forgotten
       event: {event: web_contacts::DBEV_CONTACT_FORGOTTEN}
       reason: "web_shop keeps a record under web_contacts' reference for the person, so it must forget them too"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 9da7e516606a0fdc4a424fc630a0cc6764bdb203d19b8ff9046e2d5e863bab00}
+      - {question: B-5, digest: 5fba31e2906c429aa38ac4602ea6bf7a520acce517b9d0256fdcfccbfe517307}
       - {question: O-6, digest: 29f07fc75dcc0ab4eafd37abff63788ba44bcedcdaf8811c01f37cc849bfc932}

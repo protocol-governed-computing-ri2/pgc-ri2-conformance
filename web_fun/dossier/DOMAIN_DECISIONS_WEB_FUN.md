@@ -25,16 +25,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: d2fcf0c9fc8940a76020f2ef885a045ebbc82740c3e4bff581c472367d91ac07
-  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role
+  answer_digest: 837a8ebafe58072af439cc337876f31828eb881589c3abdfa6638fd8fffd366d
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role, policy.sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: f7f472ac0c419c72b634b006d8a35c4350ead63021f1a21ce1755f9b5a8144c3
-  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role
+  answer_digest: bec7e4fb5996b575050f29d3cd8119e2fe72bcfaa24fbcc3b760c014730e7d5a
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role, policy.sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -89,32 +89,32 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 86004e12b2622ec462df7c4aea5eebaf2e971f9c8d7a24cfc2c1be912006e9c4
-  designer_said: actor.collatz_user: confirmed in the package, from the CR actor.collatz_user, term.name, policy.role
+  answer_digest: e1ba41c1a76bbfd119bf99541fae9469d3531df17505bdb7b215a1fb4c17902c
+  designer_said: actor.collatz_user: confirmed in the package, from the CR actor.collatz_user, term.name, policy.role, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 2424335d3e2c86a95d0d5d81c5cc4f6da0a1ca7f234b0ce22d9893e4b4fe00e3
-  designer_said: actor.collatz_user: confirmed in the package, from the CR actor.collatz_user, term.name, policy.role
+  answer_digest: dd2766590b4eba43c9d4151356f84bf6618200e3622ab46cc69e9d277ea2bf77
+  designer_said: actor.collatz_user: confirmed in the package, from the CR actor.collatz_user, term.name, policy.role, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 7d7f1b8351a500c9e4a94233c8f0800a4b1c127ed0df35bb6db01ebf0bc0ef90
-  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role
+  answer_digest: 6837f749903b3dc1d0b3ddd6f8b9630cb80fff5e489f841e4134362258b79bcb
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role, policy.sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 11b909a24bb435181cf7354eda7d38e3f382f008487cc97f0312e3a25473885b
-  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role
+  answer_digest: 8f159215737a5c4f3f0c6ca3e2e42335717e2590da15832aef6141ccc737bf82
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role, policy.sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -122,7 +122,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 83d12c1845e542a609d90cf615860c9a37192d5b44d089fa18729f56635fd646
-  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role, policy.sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -130,7 +130,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 1e82e229fefd8e4fdc23abe1fbdab315fbc350286f3a2ab05556c5bee129deaf
-  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role, policy.sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -159,10 +159,18 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 0
+  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  designer_said: no block of the package feeds it: confirmed empty in the package
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
   answer_digest: 369e39f0007a1e3a287863fcfa2196f1c22399543d1e73d15104a6a53c8f3c80
-  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role, policy.sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -170,7 +178,7 @@ CR answers they trace to.
 - question: O-1
   cr: 0
   answer_digest: 3cb4299e57346914670fe3ffda698994aa0bc4e775baf84abc02d393344aab28
-  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role
+  designer_said: workflow.compute_sequence: confirmed in the package, from the CR actor.collatz_user, term.name, workflow.compute_sequence, term.collatz_conjecture, policy.check_order, policy.first_refusal, compute_sequence/input.start, compute_sequence/input.retry, compute_sequence/start, compute_sequence/step_budget, compute_sequence/rule.permission, compute_sequence/step.graph, compute_sequence/step.save, compute_sequence/end.complete, compute_sequence/end.budget, compute_sequence/end.loop, compute_sequence/end.too_large, policy.role, policy.sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -609,7 +617,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: T-1
   cr: 0
-  answer_digest: ecb36e49e4204683c9ae662f3841af209dc437e03d9c69a4e752e97713348d70
+  answer_digest: 723b3fce4b833dd9ef4959070f5b3ef70c913eb27be9b1b9840335c45b0c6310
   designer_said: term.name: confirmed in the package, from the CR actor.collatz_user, term.name
   origin: designer_supplied
   confirmed_by: the owner
@@ -617,7 +625,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: T-1
   cr: 0
-  answer_digest: 308f7501353598f05d469d6ca59b3378f9e3e0c1dd1a4fafec2b5b3cd618d9ad
+  answer_digest: 11091e07e47ec16f4e916ea68bc29f24f8325cde70d85b4583ddc1ea979b4513
   designer_said: term.start (decision), term.step_budget (decision), term.sequence (decision), term.largest_value (decision), term.name (decision): confirmed in the package, from the CR actor.collatz_user, term.name; record.result_log.largest_value; record.result_log.sequence; record.result_log.start; record.result_log.step_budget
   origin: designer_supplied
   confirmed_by: the owner

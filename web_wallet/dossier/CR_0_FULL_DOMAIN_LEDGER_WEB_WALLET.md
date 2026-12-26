@@ -47,6 +47,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   messages:
     - The kind is ETH, BTC or USD.
     - Not authorized.
+    - You may not open or close a wallet of your own. Ask another wallet operator.
     - The wallet is open.
     - No user has this User_ID.
 - through: a web page
@@ -64,6 +65,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   messages:
     - This operation opens only ETH wallets.
     - Not authorized.
+    - You may not open or close a wallet of your own. Ask another wallet operator.
     - The ETH wallet is open.
     - No user has this User_ID.
 - through: a web page
@@ -74,6 +76,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   messages:
     - This operation opens only BTC wallets.
     - Not authorized.
+    - You may not open or close a wallet of your own. Ask another wallet operator.
     - The BTC wallet is open.
     - No user has this User_ID.
 - through: a web page
@@ -84,6 +87,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   messages:
     - This operation opens only USD wallets.
     - Not authorized.
+    - You may not open or close a wallet of your own. Ask another wallet operator.
     - The USD wallet is open.
     - No user has this User_ID.
 - through: a web page
@@ -108,6 +112,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   updates: closes every open wallet of the user
   messages:
     - Not authorized.
+    - You may not open or close a wallet of your own. Ask another wallet operator.
     - Every wallet of this user is closed.
     - No forgotten user has this User_ID.
 ```
@@ -159,31 +164,51 @@ fields: `domain`, `surface`
 ```
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
-`many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
+`many` · seeds `DBAC`, `DEID` · traces `6c` §5 (its boundary exposure), `5a`
+fields: `actor`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (another member of the federation, which never calls by command); `identified_by`, the method by which the platform knows them, one of `a mailed link`, `a member's key`, `a sign-in through a member` or `a declared name`; `signs_in_through`, for a sign-in through a member, that member and its service, `from` and `service`, so the domain sees the caller only under the reference that service gives; `proves`, the facts about the caller that the method proves, among `controls the address`, `holds the key` and `one principal per person`, or `[]` for a declared name; `lasts`, how long one identification lasts, and what ends it; `trusts`, what the method takes on trust: `covers`, `looked_at`, what the owner looked at before they decided to trust it, and `look_again`, when to look again
 ```yaml
 - actor: web_contacts
   kind: member
-  identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+  identified_by: a member's key
+  proves:
+    - holds the key
+  lasts: one message
+  trusts:
+    covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+    looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+    look_again: when somebody else runs the platform of a member
 - actor: wallet operator
   kind: role
-  identified_by: the sign-in name of a person who holds the role wallet operator, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+  identified_by: a mailed link
+  proves:
+    - controls the address
+  lasts: until the person signs out or the server stops
+  trusts:
+    covers: only the person opens mail sent to their address
+    looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+    look_again: when wallets hold money
 - actor: person
   kind: person
   signs_in_through:
     from: web_contacts
     service: pseudonym
-  identified_by: web_contacts' reference for them, which the platform gives in place of their sign-in name. The service reads that reference and never grants it.
+  identified_by: a sign-in through a member
+  proves:
+    - controls the address
+  lasts: one request. The platform asks web_contacts each time
+  trusts:
+    covers: web_contacts names the right person
+    looked_at: web_contacts proves an address with a mailed link, and one contact holds each address
+    look_again: when web_contacts changes how it knows people
 ```
 
-### B-5 · authorization · Which actors may call each operation, and when?
-`many` · seeds `DPCN`, `DEGS`, `DBAC`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the actors declare a kind, `actor.role`, the actor the caller acts as; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state operation checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+### B-5 · authorization · Who may start each operation, and what must the platform know about them?
+`many` · seeds `DPCN`, `DEGS`, `DBTI` · traces `2e`, `6c` §5
+fields: `operation`; `actors`, each person and role that may command the operation, and each member whose request or reply starts it (O-6); `needs`, for an operation a person or a role may command, the facts about the caller that the platform must have proved, in the words of B-4's `proves`; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state operation checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: enroll user
   actors:
     - web_contacts
-  when: actor.role == 'web_contacts'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
@@ -191,7 +216,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: open wallet
   actors:
     - wallet operator
-  when: actor.role == 'wallet operator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
@@ -199,7 +225,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: list wallets
   actors:
     - wallet operator
-  when: actor.role == 'wallet operator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet reads any wallet
@@ -207,7 +234,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: open eth wallet
   actors:
     - wallet operator
-  when: actor.role == 'wallet operator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
@@ -215,7 +243,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: open btc wallet
   actors:
     - wallet operator
-  when: actor.role == 'wallet operator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
@@ -223,7 +252,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: open usd wallet
   actors:
     - wallet operator
-  when: actor.role == 'wallet operator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
@@ -231,8 +261,9 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: list my wallets
   actors:
     - person
+  needs:
+    - controls the address
   account: true
-  when: actor.role == 'person'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet reads any wallet
@@ -240,7 +271,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: forget user
   actors:
     - web_contacts
-  when: actor.role == 'web_contacts'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
@@ -248,7 +278,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: close wallets
   actors:
     - wallet operator
-  when: actor.role == 'wallet operator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_wallet changes anything
@@ -347,6 +378,21 @@ fields: `federation`, the federation's name; `reason`, why the domain's authorit
 ```yaml
 - federation: web
   reason: The web federation lets web_contacts ask web_wallet to enroll and to forget a person, and lets web_wallet ask web_contacts for its reference for a signed-in person.
+```
+
+### B-9 · separation · Which acts does the domain keep apart, so nobody decides too much alone?
+`many` · seeds `DPCN` · traces `2e`, `industry` (separation of duties)
+fields: `roles`, two or more roles that one principal never holds together; or `operations`, each operation that a role may command and that changes a record about a person, with `own_record`, either `refused` or `allowed`, whether the role's holder may act there on a record about themselves; `refuses_with`, for `refused`, what the holder reads; `reason`, why the domain keeps the acts apart, or lets one person do both. Construction refuses the domain while such an operation has no answer
+```yaml
+- operations:
+    - open wallet
+    - open eth wallet
+    - open btc wallet
+    - open usd wallet
+    - close wallets
+  own_record: refused
+  refuses_with: You may not open or close a wallet of your own. Ask another wallet operator.
+  reason: nobody decides about their own money
 ```
 
 ## O. Operations
@@ -690,7 +736,7 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
 
 ### O-5 · case · Given a state, which outcome does a request give, and why?
 `many` · seeds the run cases and planted defects · traces `industry`
-fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `finds_nothing`, `yes` when the request names a record the domain does not hold and still ends in the operation's success outcome, so the run changes nothing, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
+fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `known_as`, when `caller` names a role and the domain's people sign in through another member, the reference that member gives for the caller; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `finds_nothing`, `yes` when the request names a record the domain does not hold and still ends in the operation's success outcome, so the run changes nothing, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
 ```yaml
 - when: enroll user
   caller: web_contacts
@@ -746,6 +792,18 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     message: Not authorized.
   keeps: only a trail entry
   because: web_contacts never learns or uses a User_ID
+- when: open wallet
+  caller: wallet operator
+  known_as: a1f4e09c
+  given: the user of enroll_user/case.enrolls, who is the wallet operator
+  request:
+    user: @enroll_user/case.enrolls
+    kind: ETH
+  then: refused
+  shows:
+    message: You may not open or close a wallet of your own. Ask another wallet operator.
+  keeps: only a trail entry
+  because: web_contacts gives the operator the reference that user holds
 - when: list wallets
   caller: wallet operator
   given: the user of enroll_user/case.enrolls, with its three wallets
@@ -1022,6 +1080,17 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   keeps: only a trail entry
   because: only a forgotten user's wallets close
 - when: close wallets
+  caller: wallet operator
+  known_as: a1f4e09c
+  given: the user of enroll_user/case.enrolls, who is the wallet operator
+  request:
+    user: @enroll_user/case.enrolls
+  then: refused
+  shows:
+    message: You may not open or close a wallet of your own. Ask another wallet operator.
+  keeps: only a trail entry
+  because: web_contacts gives the operator the reference that user holds
+- when: close wallets
   caller: web_contacts
   given: the user of enroll_user/case.enrolls, forgotten
   request:
@@ -1099,7 +1168,7 @@ fields: `operation`, the O-1 operation time starts, which changes an existing re
 
 ### C-1 · state · What does the domain remember?
 `many` · seeds `DPRT`, `DBCS` · traces `6c` §5 (its stores), DP-7, `3a` §6.2
-fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, and `normalize`, `lower case trimmed` for a value the platform stores and compares in that form; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
+fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, `normalize`, `lower case trimmed` for a value the platform stores and compares in that form, and `names_principal`, `true` for a field that holds the name or the reference the domain knows a person by; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
 ```yaml
 - state: user
   lifecycle:
@@ -1125,6 +1194,7 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       required: false
       unique_within: the service
       refuses_with: This person is already enrolled.
+      names_principal: true
     stage:
       type: text
       role: lifecycle

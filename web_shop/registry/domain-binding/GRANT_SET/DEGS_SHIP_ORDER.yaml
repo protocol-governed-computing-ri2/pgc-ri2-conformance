@@ -11,9 +11,7 @@ declaration:
   workflow: web_shop::DBWF_SHIP_ORDER
   grants:
     - grant: command
-      command:
-        actors: [web_shop::DBAC_WAREHOUSE]
-        authorization: {when: "actor.role == 'warehouse'", refuses_with: Not authorized., checked: before_the_entries}
+      command: {actors: [web_shop::DBAC_WAREHOUSE], needs: [controls_the_address]}
       reason: "the warehouse ships by hand, when the shop has not already shipped the order"
     - grant: event_order_paid
       event: {event: web_shop::DBEV_ORDER_PAID}
@@ -21,9 +19,10 @@ declaration:
     - grant: event_order_picked
       event: {event: web_shop::DBEV_ORDER_PICKED}
       reason: a picked order that is paid for needs nothing more to ship
+  refuses_with: Not authorized.
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: bc2054d2b61bd0d2c1439ff3b5649caf95462c4a298d855f477d202f60332f3a}
+      - {question: B-5, digest: a9941997bcc5d223bda784ff96f80d86461f38ce7eded8005ccebc850d72d807}
       - {question: O-6, digest: f0bd8d64f3e66aefe48bb4be69afb4211fccfa67f8b96ac81a522692c287f590}
       - {question: O-6, digest: fcd5a9bbaa0c6cbfb73c4b6873cf6d3c58fad50544170d7e51f19625b4af17f8}

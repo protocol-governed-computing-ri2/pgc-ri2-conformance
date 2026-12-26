@@ -13,12 +13,10 @@ declaration:
     - grant: command
       command:
         actors: [web_contacts::DBAC_PERSON, web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'person' || actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+        needs: [controls_the_address]
       reason: "a person asks to be forgotten; the administrator may forget any contact"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: a2104fed270fb4e8d6758c12adc66634570e9fd43fd96fb31becf2ec08c6d1f3}
+      - {question: B-5, digest: d72ba2939ada17f2e231a686142b001fe01c16abe0f2e6df010c14a580d3861e}

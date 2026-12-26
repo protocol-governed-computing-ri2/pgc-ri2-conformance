@@ -58,7 +58,7 @@
   {"caller": "liam.adams@omnibachi.org", "role": "warehouse", "operation": "shop.cancel_order", "request": {"order": "@o1"}, "expect": "refused"},
   {"caller": "d4b81f37", "operation": "shop.pick_order", "request": {"order": "@o1"}, "expect": "refused"},
   {"caller": "d4b81f37", "operation": "shop.ship_order", "request": {"order": "@o1"}, "expect": "refused"},
-  {"caller": "web_contacts", "operation": "shop.forget", "request": {"customer": "7a90c2ee"}, "expect": "settled"},
+  {"caller": "web_contacts", "path": "request_forget", "operation": "shop.forget", "request": {"customer": "7a90c2ee"}, "expect": "settled"},
   {"caller": "7a90c2ee", "operation": "shop.place_order", "request": {"unit": "@u3"}, "expect": "refused"},
   {"time": "+3601", "delivers": []}
  ]

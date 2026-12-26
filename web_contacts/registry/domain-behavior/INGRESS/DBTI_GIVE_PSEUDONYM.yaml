@@ -9,11 +9,6 @@ envelope:
     accepted_by: [web_contacts_domain_owner]
 declaration:
   paths:
-    - path: command
-      command:
-        operation_identity: contacts.give_pseudonym
-        normalization:
-          - {input: current_email, from: the name the person signed in with}
     - path: request_pseudonym
       service:
         contract: web_contacts::DBSC_PSEUDONYM

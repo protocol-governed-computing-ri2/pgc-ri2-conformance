@@ -160,5 +160,20 @@
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
   "names": "declaration.fields: S11: unit names in held_in a state the lifecycle does not declare, or is unique within nothing"
+ },
+ {
+  "name": "G9: a separation names one role twice",
+  "law": "G9",
+  "rule": "roles_kept_apart",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "for r in sep[\"roles\"]]",
+    "new": "for r in sep[\"roles\"][:1] * 2]"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.separations: G9: the separation WS-401 of web_shop::DPCN_WEB_SHOP names shopkeeper and shopkeeper, and each must be a role the domain declares, named once"
  }
 ]

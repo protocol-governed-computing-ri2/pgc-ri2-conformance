@@ -7,11 +7,11 @@ changes:
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
     approval:
       by: the web_contacts domain owner
-      package: 1bb80767e262ea9032b42bb310505afc73213cfb7bcc23d2682b4d801a0c36b8
+      package: 119560cf2fd94d363fee19ba1acec75966734925608b51de35b6e0d1f1825185
   - cr: 1
     request: change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md
     diff: CR_1_DIFF_WEB_CONTACTS.md
     ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
     approval:
       by: the web_contacts domain owner
-      package: 6bf6c7dbbea87346ad7661ee1d3921bde194fec31f3306f1bd50e33becdc2bed
+      package: 93c79d8974034213ddb9f9983e86883460e4031c21081124a148471400809aea

@@ -10,16 +10,12 @@ envelope:
 declaration:
   workflow: web_contacts::DBWF_VOUCH_FOR_SHOPPER
   grants:
-    - grant: command
-      command:
-        actors: [web_contacts::DBAC_WEB_SHOP]
-        authorization: {when: "actor.role == 'web_shop'", refuses_with: Not authorized., checked: before_the_entries}
-      reason: "web_shop serves only a person who holds a wallet, under its own reference for them"
     - grant: request_shopper
-      service: {contract: web_contacts::DBSC_SHOPPER, from: web_shop}
+      service: {contract: web_contacts::DBSC_SHOPPER, from: web_contacts::DBAC_WEB_SHOP}
       reason: "a person signs in once, and web_shop sees them only under its own reference"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: b69976ab5c1b8a4d8972be69e73b303b993a48118d412de2eab12006fafe5d9c}
+      - {question: B-5, digest: d018c2162a48aa2e4fe8cac7a732faa6f04419ed0aa7d3557f46f05a02910995}
       - {question: O-6, digest: c2e7ac53362a9140ddc75e5109c8f9d29d3659b5afd97dca7f0f576d0068df1a}

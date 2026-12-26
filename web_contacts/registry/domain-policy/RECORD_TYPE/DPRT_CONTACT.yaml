@@ -24,6 +24,7 @@ declaration:
       unique_within: service
       refuses_with: This email address is already registered.
       normalize: lower_case_trimmed
+      names_principal: true
     - name: registration_email
       type: text
       role: attribute
@@ -31,6 +32,7 @@ declaration:
       unique_within: service
       refuses_with: This email address is already registered.
       normalize: lower_case_trimmed
+      names_principal: true
     - {name: web_wallet, type: yes_no, role: attribute, required: true}
     - {name: kyc_grounds, type: text, role: attribute, required: false}
     - {name: wallet_address, type: text, role: attribute, required: false}
@@ -62,4 +64,4 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: 481f36b21484187cc3acbd3e08b88e1299b5f251b98909414d56d207d06018dc}
+      - {question: C-1, digest: 2e53e48261a1d87e6d10820295a925cd8a3b7706beef50f2377bcbdc42c9927a}

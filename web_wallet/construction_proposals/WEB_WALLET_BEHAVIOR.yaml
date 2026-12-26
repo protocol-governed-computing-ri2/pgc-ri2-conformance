@@ -1,15 +1,15 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_BEHAVIOR
 name: web_wallet.0@local_unsigned.0
-baseline: c18e40e4e5fdf4d15a76e3b439907396a252feeb2b91bb9100c158312b3542e1
+baseline: 43c4952eb1407dbcece9c00020dfdb2dcd770ff6db813d099855d420d6fd10e5
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_wallet::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 7dc47648c84612c32b091054e20c5083b05b3bffdda9f21406b5862ccdb33d1c}
-  - {identity: web_wallet::DBAC_WALLET_OPERATOR, file: ../registry/domain-behavior/ACTOR/DBAC_WALLET_OPERATOR.yaml, sha256: 86502dfce03fbc2f56b78747b128e99ad11a4e904979567fa0a1465b61987022}
-  - {identity: web_wallet::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 56c7aa60adb9a02ee61db865c5af56eca4b1dd31b9e94f900706c696fbe11e38}
+  - {identity: web_wallet::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 3ec1413e75d64d2012110238ffd290f03fbe90dd7b93ca6a0c28d4e29ae5c41e}
+  - {identity: web_wallet::DBAC_WALLET_OPERATOR, file: ../registry/domain-behavior/ACTOR/DBAC_WALLET_OPERATOR.yaml, sha256: 36a4919f00c88944b1c0509c88e6bf4f6f372a99a9d572cbc5735c58d274d689}
+  - {identity: web_wallet::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 9e587e1c00bbd473051f70c66ea24a593324e4e601c7d6c7eac38f7fa2a2ec24}
   - {identity: web_wallet::DBCC_CHECK_OPEN_BTC_WALLET, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_OPEN_BTC_WALLET.yaml, sha256: 8a029d12dd3f403f1e9157d8dc2a5329316ae235025424637484a07376969fc4}
   - {identity: web_wallet::DBCC_CHECK_OPEN_ETH_WALLET, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_OPEN_ETH_WALLET.yaml, sha256: 61721c4350a54be839947958337a9b9082b341f7c5dd2ff46a288b7d490fa472}
   - {identity: web_wallet::DBCC_CHECK_OPEN_USD_WALLET, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_OPEN_USD_WALLET.yaml, sha256: 8b5e8708cc89faf6ed654f1826039bc3fcc33c5cbb4a9cf2dbbb15e6fd8825f1}
@@ -35,8 +35,8 @@ candidates:
   - {identity: web_wallet::DBTE_OPEN_USD_WALLET, file: ../registry/domain-behavior/EGRESS/DBTE_OPEN_USD_WALLET.yaml, sha256: 4ac742f8deed9cbfda63b97823c2c867ed9d14c58115cfa599a82f66f363ce7f}
   - {identity: web_wallet::DBTE_OPEN_WALLET, file: ../registry/domain-behavior/EGRESS/DBTE_OPEN_WALLET.yaml, sha256: c10c3c95e406066c8208b795c096a1ed620a7461b4a6ee2e6ba05720faa95037}
   - {identity: web_wallet::DBTI_CLOSE_WALLETS, file: ../registry/domain-behavior/INGRESS/DBTI_CLOSE_WALLETS.yaml, sha256: 0ab10c18864493c5e49ec343a5ac3ccb4672da904ed20a0c0f0e9ec902c21736}
-  - {identity: web_wallet::DBTI_ENROLL_USER, file: ../registry/domain-behavior/INGRESS/DBTI_ENROLL_USER.yaml, sha256: 64717335d690bae3ca9291136d20409862b0882b682c07c6240b222b877d629a}
-  - {identity: web_wallet::DBTI_FORGET_USER, file: ../registry/domain-behavior/INGRESS/DBTI_FORGET_USER.yaml, sha256: 843296b2f3354aef2081b2fb242eb4cfe09aebf5eebbbeab435939a524368ad1}
+  - {identity: web_wallet::DBTI_ENROLL_USER, file: ../registry/domain-behavior/INGRESS/DBTI_ENROLL_USER.yaml, sha256: 7b2b8d3cfa87fa84ed26adca272ee0836c1b18b10da50986e40bb2b08117ca2a}
+  - {identity: web_wallet::DBTI_FORGET_USER, file: ../registry/domain-behavior/INGRESS/DBTI_FORGET_USER.yaml, sha256: a07ed94a55d36cbbf5c20b4bdbae2fc7f3bf458aabd2bbf447e6d66518b589ff}
   - {identity: web_wallet::DBTI_LIST_MY_WALLETS, file: ../registry/domain-behavior/INGRESS/DBTI_LIST_MY_WALLETS.yaml, sha256: c802499676c2c8b6d4dda162e13ef68975dc11ec0cbe4bf030327cdbb7644f87}
   - {identity: web_wallet::DBTI_LIST_WALLETS, file: ../registry/domain-behavior/INGRESS/DBTI_LIST_WALLETS.yaml, sha256: c4edebd9628ee1b1d12bd3d28d95bfa35ee42b89ccf4b0c05efffbff832b5c35}
   - {identity: web_wallet::DBTI_OPEN_BTC_WALLET, file: ../registry/domain-behavior/INGRESS/DBTI_OPEN_BTC_WALLET.yaml, sha256: 3c79651899fdeb3a474b90b5abce68718e9a3f98e55b5a12a4c0d39feca53660}

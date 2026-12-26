@@ -9,10 +9,9 @@ envelope:
     accepted_by: [web_contacts_domain_owner]
 declaration:
   actor: web_mail_client
-  identified_by: declared_name
   declared_as: web_mail_client
   kind: member
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: e5f58037f64e9b978bf6cc6a67c73c1001128835fea73e9673d0fcd469372749}
+      - {question: B-4, digest: 7d71c4c1413a90d4b87597a85d3d8e51d2894878d041b7ce4757170ae397cd1f}

@@ -45,9 +45,9 @@
 | `term.shelf` | The units the shop holds | Catalog |
 | `term.order` | A customer's claim on one unit. As an input, its id | Unit |
 | `term.stage` | Where an order stands: ordered, paid, picked or shipped | Status |
-| `term.shopkeeper` | The person who lists items and adds units: one who signs in as `shopkeeper` | Customer |
+| `term.shopkeeper` | The person who lists items and adds units: one who holds the role `shopkeeper` | Customer |
 | `term.customer` | A shopper who joined the shop | Shopper |
-| `term.warehouse` | The person who picks and ships: one who signs in as `warehouse` | Shopkeeper |
+| `term.warehouse` | The person who picks and ships: one who holds the role `warehouse` | Shopkeeper |
 | `term.activity_trail` | The list of every request, admitted or refused, in order | Debug log |
 | `term.debug_log` | The platform's timestamped log of each run's start and end | Activity trail |
 | `term.shopper` | A person who signed in, and for whom web_contacts vouches because they hold a wallet | Customer |
@@ -57,12 +57,19 @@
 
 | Name | How we recognize them | What they do | What they may never do |
 | --- | --- | --- | --- |
-| `actor.shopkeeper` | A person of the staff, by their sign-in name, who acts as `shopkeeper` while they hold the role. The cases use Isha Adams, `isha.adams@omnibachi.org`, from the cast | Lists items in the catalog, puts units on the shelf, lists the orders, and may expire an unpaid order by hand | Order, pay or pick |
+| `actor.shopkeeper` | A role. A person of the staff, by the email address they prove with a sign-in link, who acts as `shopkeeper` while they hold the role. The cases use Isha Adams, `isha.adams@omnibachi.org`, from the cast | Lists items in the catalog, puts units on the shelf, lists the orders, and may expire an unpaid order by hand | Order, pay or pick |
 | `actor.shopper` | A person. By web_contacts' reference for them, which the platform gives in place of their sign-in name when web_contacts vouches for them. A person with no wallet gets no reference, and web_shop sees them under no name | Joins the shop, orders a unit, pays for and cancels their own orders, lists their own orders, and views a unit | Learn another person's orders; change the catalog; pick or ship |
-| `actor.warehouse` | A person of the staff, by their sign-in name, who acts as `warehouse` while they hold the role. The cases use Liam Adams, `liam.adams@omnibachi.org`, from the cast. Nobody holds the warehouse role and the shopkeeper role together | Picks a paid order, and may ship a picked order by hand | Pay for an order |
-| `actor.web_contacts` | By the name `web_contacts`, which the platform gives a service request it relays from that member | Asks the shop to forget a person web_contacts forgot | Learn whether the person was a customer |
+| `actor.warehouse` | A role. A person of the staff, by the email address they prove with a sign-in link, who acts as `warehouse` while they hold the role. The cases use Liam Adams, `liam.adams@omnibachi.org`, from the cast | Picks a paid order, and may ship a picked order by hand | Pay for an order |
+| `actor.web_contacts` | A member. By its key, as `policy.members` says | Asks the shop to forget a person web_contacts forgot | Learn whether the person was a customer |
 
 1. `policy.roles` · The shopkeeper and the warehouse are roles. The domain owner assigns each one and revokes it, and a person acts in one only while they hold it. Each workflow admits its caller by the kind of actor they act as: the shopkeeper and the warehouse by role, a shopper as a person, and web_contacts as a member. web_shop never learns a shopper's name, email address or wallet address.
+2. `policy.roles_apart` · Nobody holds the shopkeeper role and the warehouse role together, so nobody both lists a unit and hands it out. The platform refuses the second role when the owner assigns it. It also refuses every run in either role while one person holds both.
+3. `policy.own_record` · The shopkeeper may expire an order of their own, and the warehouse may pick and ship one. Each step follows what the customer already did, and moves no money.
+4. `policy.sign_in` · The platform mails a sign-in link to the address a person gives. Opening the link proves that the person controls that address. The link works once, within 15 minutes, and the sign-in lasts until the person signs out or the server stops. Every workflow a person starts, for themselves or in a role, needs that proof. So a caller who only states a name starts nothing. A person with two addresses counts as two people.
+5. `policy.trust_sign_in` · We trust that only the person opens mail sent to their address. We looked at the link: it works once and soon ends, and the browser keeps only the session's random identifier. We look again when an order moves money.
+6. `policy.trust_web_contacts` · We trust web_contacts to name the right person. We looked at how it knows people: a mailed link proves an address, and one contact holds each address. We look again when web_contacts changes how it knows people.
+7. `policy.members` · Another member never starts a workflow here by command. It sends a request, a reply or an event. The platform knows the member by its key, which signs each message between two platforms. When one platform runs both members, it reads the message from the sender's own store.
+8. `policy.trust_members` · We trust that only the member holds its key, and that a platform which runs both members names each sender truthfully. We looked at the key: it signs every message and every answer. We look again when somebody else runs a member's platform.
 
 ### Workflows in delivery order
 
@@ -148,7 +155,7 @@
 
 ### Rules for every workflow
 
-1. `policy.check_order` · Each person opens the shop's page, signs in by name, chooses an operation, fills its fields and sends it. The shop checks the name first, then the fields, then the records the request names. It shows one status, and the interaction ends.
-2. `policy.same_record` · Two items are the same when their titles are the same, and two units when their barcodes are the same. Each comparison ignores letter case and the spaces at either end. Two customers are the same when their contact references match exactly. The names `shopkeeper` and `warehouse` match only exactly.
+1. `policy.check_order` · Each person signs in, opens the shop's page, chooses an operation, fills its fields and sends it. The shop checks who asks first, then the fields, then the records the request names. It shows one status, and the interaction ends.
+2. `policy.same_record` · Two items are the same when their titles are the same, and two units when their barcodes are the same. Each comparison ignores letter case and the spaces at either end. Two customers are the same when their contact references match exactly.
 3. `testing.shop` · The cases start from an empty shop. A Teapot priced 2400 pence is the item, and `T-001` is its first unit.
 4. `testing.references` · The cases use two references: the shopper's, `d4b81f37`, and a second wallet holder's, `7a90c2ee`.

@@ -1,13 +1,13 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_POLICY
 name: web_fun.0@local_unsigned.0
-baseline: 2db0eec63863cc915b4fdcf2aa62276b37250080119d5d4f7421d4b1c8b6de61
+baseline: 68b1209a20142f41ef7ac6477a3eeac37ce4cccdbaef404506d003e999edc88f
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
   - {identity: web_fun::DPAU_WEB_FUN, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_FUN.yaml, sha256: 6a2cf1335ead3d87a4573c410873f85b473a86122343a1f8cf273666ccad3b50}
-  - {identity: web_fun::DPCN_WEB_FUN, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_FUN.yaml, sha256: 910ccdddbe445eafe5c874ec5cca09880d5b5c8d2c5f52851bd37aa66222e096}
+  - {identity: web_fun::DPCN_WEB_FUN, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_FUN.yaml, sha256: ffe53925935b7d1cffc4ffa99fccb47dc36b85e0dc5c9cfb242e6ab8ca940bab}
   - {identity: web_fun::DPNP_WEB_FUN, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_FUN.yaml, sha256: a50bebfcf8cd6fc72e8f0959a4a39d916310521f99bc41643f54c0827f8bdb93}
   - {identity: web_fun::DPSD_COLLATZ_CONJECTURE, file: ../registry/domain-policy/SUBDOMAIN/DPSD_COLLATZ_CONJECTURE.yaml, sha256: a5622c9bd6f55e3fa81873d12e4b0723dcd42b87362e97674ba8716242d24bdb}

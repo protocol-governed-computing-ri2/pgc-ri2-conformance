@@ -11,12 +11,7 @@ declaration:
   workflow: web_contacts::DBWF_SETTLE_FORGET_REQUEST
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: "a member's answer settles a request on its own; the administrator settles one by hand once the member's owner confirms (policy.who_answers)"
     - grant: reply_web_wallet_forget_settled
       reply: {contract: web_wallet::DBSC_FORGET, outcome: settled}
@@ -24,9 +19,10 @@ declaration:
     - grant: reply_web_shop_forget_settled
       reply: {contract: web_shop::DBSC_FORGET, outcome: settled}
       reason: "web_shop holds nothing that names the person any more, and a late answer still counts"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: c9dcbb1b45a66b3ff2dbf2facda13524bb92852a011f9d4c6297d212b373979d}
+      - {question: B-5, digest: 5d4dfb98d5c855f3f64594e18df894274988488ec2f1b5002040599bbe76d11c}
       - {question: O-6, digest: 166fb38633626dcfcb9b987764f54a1bc9fbea78efcd3915b56d28c0cde4d58e}
       - {question: O-6, digest: eb6883874a28c54540b451380e507168c735572bd89fd8d1333ef160cd582b74}

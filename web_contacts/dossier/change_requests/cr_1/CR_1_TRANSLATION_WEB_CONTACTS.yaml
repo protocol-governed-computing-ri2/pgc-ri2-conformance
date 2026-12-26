@@ -12,7 +12,14 @@ actor.web_wallet:
     actor: web_wallet
     kind: member
     sample_name: web_wallet
-    identified_by: the name web_wallet, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+    identified_by: a member's key
+    proves:
+      - holds the key
+    lasts: one message
+    trusts:
+      covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+      looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+      look_again: when somebody else runs the platform of a member
 actor.web_shop:
   kind: actor
   title: web_shop, the shop
@@ -27,7 +34,32 @@ actor.web_shop:
     actor: web_shop
     kind: member
     sample_name: web_shop
-    identified_by: the name web_shop, which the platform gives a request or a reply it relays from that member. The service reads that name and never grants it.
+    identified_by: a member's key
+    proves:
+      - holds the key
+    lasts: one message
+    trusts:
+      covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+      looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+      look_again: when somebody else runs the platform of a member
+separation.own_kyc:
+  kind: separation
+  title: A contacts administrator and their own KYC
+  from:
+    - policy.own_kyc
+    - accept_kyc/rule.own_record
+    - reject_kyc/rule.own_record
+  feeds:
+    - B-9
+  label: decision
+  since: CR_1
+  value:
+    operations:
+      - accept KYC
+      - reject KYC
+    own_record: refused
+    refuses_with: You may not decide your own KYC. Ask another administrator.
+    reason: nobody decides about themselves
 deadline.forget_wait:
   kind: deadline
   title: A forget request waits at most one day
@@ -64,10 +96,8 @@ profile.problem:
       - Sending the wallet notice again.
       - A check that the person chose a wallet before KYC.
       - Changing the current email after a KYC decision.
-      - Login with a link, which a later slice adds.
       - The other members' check of each caller, which each member adds.
-      - A person's view of their own contact, which comes with login.
-      - Real sign-in security.
+      - A page that finds a person's own contact by the address they signed in with.
 profile.federations:
   kind: federations
   title: Which federations may compose the domain?
@@ -645,6 +675,7 @@ record.contact:
         unique_within: the service
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
+        names_principal: true
       registration email:
         type: text
         role: attribute
@@ -652,6 +683,7 @@ record.contact:
         unique_within: the service
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
+        names_principal: true
       web wallet:
         type: yes_no
         role: attribute
@@ -958,6 +990,33 @@ accept_kyc/case.person_may_not_accept:
       message: Not authorized.
     keeps: only a trail entry
     because: only the administrator runs KYC
+accept_kyc/case.own_kyc:
+  kind: case
+  title: An administrator never accepts their own KYC
+  from:
+    - accept_kyc/case.own_kyc
+    - accept_kyc/rule.own_record
+    - testing.after_kyc
+    - accept_kyc/testing.defaults
+    - workflow.accept_kyc
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: accept KYC
+    caller: contacts administrator
+    after:
+      - register_contact/case.administrator_registers
+    given: the contact of register_contact/case.administrator_registers, which is the administrator's own
+    request:
+      contact: bachipeachy@gmail.com
+      KYC grounds: passport checked
+    then: refused
+    shows:
+      message: You may not decide your own KYC. Ask another administrator.
+    keeps: only a trail entry
+    because: nobody decides about themselves
 forget_contact/case.kyc_accepted:
   kind: case
   title: A person at KYC accepted is forgotten
@@ -1001,7 +1060,7 @@ verify_person/case.kyc_accepted:
   since: CR_1
   value:
     when: verify person
-    caller: member domain
+    caller: web_fun
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
@@ -1066,6 +1125,33 @@ reject_kyc/case.person_may_not_reject:
       message: Not authorized.
     keeps: only a trail entry
     because: only the administrator runs KYC
+reject_kyc/case.own_kyc:
+  kind: case
+  title: An administrator never rejects their own KYC
+  from:
+    - reject_kyc/case.own_kyc
+    - reject_kyc/rule.own_record
+    - testing.after_kyc
+    - reject_kyc/testing.defaults
+    - workflow.reject_kyc
+  feeds:
+    - O-5
+  label: decision
+  since: CR_1
+  value:
+    when: reject KYC
+    caller: contacts administrator
+    after:
+      - register_contact/case.administrator_registers
+    given: the contact of register_contact/case.administrator_registers, which is the administrator's own
+    request:
+      contact: bachipeachy@gmail.com
+      KYC grounds: passport checked
+    then: refused
+    shows:
+      message: You may not decide your own KYC. Ask another administrator.
+    keeps: only a trail entry
+    because: nobody decides about themselves
 verify_person/case.kyc_rejected:
   kind: case
   title: A member verifies a person at KYC rejected
@@ -1079,7 +1165,7 @@ verify_person/case.kyc_rejected:
   since: CR_1
   value:
     when: verify person
-    caller: member domain
+    caller: web_fun
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
@@ -2134,7 +2220,8 @@ workflow.list_contacts:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any contact
@@ -2223,7 +2310,8 @@ workflow.forget_contact:
       actors:
         - person
         - contacts administrator
-      when: actor.role == 'person' || actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
@@ -2275,7 +2363,7 @@ workflow.verify_person:
       current email:
         type: text
         required: true
-        means: the caller's email address, as the other member's platform names it
+        means: the email address the person proved to the member that asks
     outcomes:
       - person verified
       - refused
@@ -2296,8 +2384,7 @@ workflow.verify_person:
     answers: registered
     authorization:
       actors:
-        - member domain
-      when: actor.role == 'member domain'
+        - web_fun
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any contact
@@ -2308,9 +2395,9 @@ workflow.verify_person:
         person verified: accepted
         refused: refused
     interface:
-      through: a call from another member domain
+      through: an interactive request from web_fun
       enters:
-        current email: the caller's email address
+        current email: the person's email address
       sees: registered, or not registered
       updates: nothing
     type: simple
@@ -2362,7 +2449,6 @@ workflow.give_address:
     authorization:
       actors:
         - web_mail_client
-      when: actor.role == 'web_mail_client'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads the contact
@@ -2448,7 +2534,8 @@ workflow.accept_kyc:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -2529,7 +2616,8 @@ workflow.reject_kyc:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -2603,7 +2691,6 @@ workflow.give_pseudonym:
     authorization:
       actors:
         - web_wallet
-      when: actor.role == 'web_wallet'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any contact
@@ -2681,7 +2768,6 @@ workflow.request_wallet_notice:
     authorization:
       actors:
         - web_wallet
-      when: actor.role == 'web_wallet'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -2753,7 +2839,6 @@ workflow.complete_wallet_notice:
     authorization:
       actors:
         - web_mail_client
-      when: actor.role == 'web_mail_client'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -2823,7 +2908,6 @@ workflow.vouch_for_shopper:
     authorization:
       actors:
         - web_shop
-      when: actor.role == 'web_shop'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any contact
@@ -2912,7 +2996,8 @@ workflow.ask_web_wallet_to_forget:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3006,7 +3091,8 @@ workflow.ask_web_shop_to_forget:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3087,7 +3173,8 @@ workflow.settle_forget_request:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3164,7 +3251,8 @@ workflow.mark_forget_request_overdue:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3242,7 +3330,8 @@ workflow.list_forget_requests:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any forget request

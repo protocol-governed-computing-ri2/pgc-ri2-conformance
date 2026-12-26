@@ -193,47 +193,47 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: ea5f4e02ce202d709eb8d670494c5afc0b84b86bc0622415fa9b2baf552f80bf
-  designer_said: actor.shopkeeper: confirmed in the package, from the CR actor.shopkeeper, policy.roles
+  answer_digest: bc3e4b9cdbe1953f621a9aef65487949672a80c17b7d5d5cf30dd13ce921e2fc
+  designer_said: actor.shopkeeper: confirmed in the package, from the CR actor.shopkeeper, policy.roles, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 5a8cb94581512401c9cc7aaafd972a6e879b59aa0b33a2434c8684c36f4de229
-  designer_said: actor.shopper: confirmed in the package, from the CR actor.shopper, policy.roles, term.shopper
+  answer_digest: a86614387f6e541a13b89c25c395d7a2c2f8964d5048306f295a3635452afe3f
+  designer_said: actor.shopper: confirmed in the package, from the CR actor.shopper, policy.roles, term.shopper, policy.sign_in, policy.trust_web_contacts
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 38f9be6d5e7a7b35bd7aabe802953e3cbb097a8f8ee9f7fdfee655c60cdec61c
-  designer_said: actor.warehouse: confirmed in the package, from the CR actor.warehouse, policy.roles
+  answer_digest: f7fa49f52b4309c4090d9691ef3371e67f3b01eace60e66d1c2f80d4bfa220b2
+  designer_said: actor.warehouse: confirmed in the package, from the CR actor.warehouse, policy.roles, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 6321c1eade385737b192d07d244ee19bd2049d64fb0929e8080591a3600c89b8
-  designer_said: actor.web_contacts: confirmed in the package, from the CR actor.web_contacts
+  answer_digest: be35ab4008fadcfb2d289d255a954f8eb9bb530341b556236f26222c68b17f0a
+  designer_said: actor.web_contacts: confirmed in the package, from the CR actor.web_contacts, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 6d4de2ecfd378b13427b07af33974d7a0bdd7e08c577e8d6551cbf3ccf10eb87
-  designer_said: actor.shopkeeper (decision), actor.shopper (decision), actor.warehouse (decision), actor.web_contacts (decision): confirmed in the package, from the CR actor.shopkeeper, policy.roles; actor.shopper, policy.roles, term.shopper; actor.warehouse, policy.roles; actor.web_contacts
+  answer_digest: 69b76d6299627d3b26adf650f0ba2a3c029fbdadb6b36e3a4fac449deb0f5be9
+  designer_said: actor.shopkeeper (decision), actor.shopper (decision), actor.warehouse (decision), actor.web_contacts (decision): confirmed in the package, from the CR actor.shopkeeper, policy.roles, policy.sign_in, policy.trust_sign_in; actor.shopper, policy.roles, term.shopper, policy.sign_in, policy.trust_web_contacts; actor.warehouse, policy.roles, policy.sign_in, policy.trust_sign_in; actor.web_contacts, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 3a10360523fdfdeb2c3cf0f931d555dfaf8aa0fdde1f91920e5cf023fae97fb4
+  answer_digest: 8d0adeab7475be0f53fcfef9604db9c526d3ed65a04206e5eda17d642472eda8
   designer_said: workflow.add_item: confirmed in the package, from the CR policy.check_order, add_item/input.start, add_item/title, add_item/price, add_item/rule.permission, add_item/rule.has_title, add_item/rule.price_in_pence, add_item/rule.title_in_use, add_item/end.listed, workflow.add_item, add_item/step.list, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -241,7 +241,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 921631faa3f0cb092435afbf16d7fce8017a2875ae0a42de2bf55fbc9f9f6f59
+  answer_digest: 0254a6a19304c9b16adb930ed2057e1368e312de22e997a519f821fabd06c7ff
   designer_said: workflow.add_unit: confirmed in the package, from the CR policy.check_order, add_unit/input.start, add_unit/item, add_unit/barcode, add_unit/rule.permission, add_unit/rule.has_barcode, add_unit/rule.item_not_listed, add_unit/rule.barcode_in_use, add_unit/end.on_shelf, workflow.add_unit, add_unit/step.shelve, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -249,7 +249,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 0e76abbd1d6cbbf3eb21706d4628cb731dc1e6c62a5920ffff8eeb9369a32455
+  answer_digest: 51de8fb73bf93f6bff950bc7c8d212dbb57c474f0484183f4aafac3256ca55d0
   designer_said: workflow.place_order: confirmed in the package, from the CR policy.check_order, policy.unit_stages, place_order/unit, place_order/rule.permission, workflow.place_order, place_order/input.start, place_order/step.create, place_order/end.placed, place_order/end.not_stocked, place_order/end.already_ordered, policy.own_orders, transition.order, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -257,7 +257,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: f23195484ff91f688c08e4ad958bd8275d5e40735bafa0572270c34667a62b15
+  answer_digest: 74b340bf6744401f5b7986b10ac69b6a9b1a3f091cfea7558a59b5b6ad380c5f
   designer_said: workflow.pay_order: confirmed in the package, from the CR policy.check_order, policy.unit_stages, pay_order/rule.permission, pay_order/end.paid, workflow.pay_order, pay_order/input.start, pay_order/step.pay, pay_order/order, pay_order/end.unknown, pay_order/end.not_awaiting, policy.own_orders, transition.pay, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -265,7 +265,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 12357f49fb38d93ace0ba5600717b05f698c4a42bcdd81ff68f8809f7943cf9f
+  answer_digest: 89de03e34f654c43460c5a90a160f33937a324fcc9aeb26bbe4dcbe5b9732cae
   designer_said: workflow.pick_order: confirmed in the package, from the CR policy.check_order, policy.unit_stages, pick_order/rule.permission, pick_order/end.picked, workflow.pick_order, pick_order/input.start, pick_order/step.pick, pick_order/order, pick_order/end.unknown, pick_order/end.not_paid, transition.pick, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -273,7 +273,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: bc2054d2b61bd0d2c1439ff3b5649caf95462c4a298d855f477d202f60332f3a
+  answer_digest: a9941997bcc5d223bda784ff96f80d86461f38ce7eded8005ccebc850d72d807
   designer_said: workflow.ship_order: confirmed in the package, from the CR policy.check_order, policy.unit_stages, ship_order/rule.permission, ship_order/end.shipped, policy.ship_waits_for_pick, workflow.ship_order, ship_order/input.start, ship_order/step.ship, ship_order/order, ship_order/end.unknown, ship_order/end.not_picked, transition.ship, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -281,7 +281,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 2765b3c87f9bb75483f78b36be6a73d13be2cae90ebc26eab2923e32dd630345
+  answer_digest: 29ef1108d8f0ce4edb77638dc41c48be645966be05636f770138dc5c41b8af11
   designer_said: workflow.cancel_order: confirmed in the package, from the CR policy.check_order, policy.unit_stages, cancel_order/rule.permission, cancel_order/end.cancelled, policy.unpaid_waits, workflow.cancel_order, cancel_order/input.start, cancel_order/order, cancel_order/step.keep, cancel_order/end.unknown, cancel_order/end.not_awaiting, policy.own_orders, transition.cancel, policy.roles, policy.one_live_order
   origin: designer_supplied
   confirmed_by: the owner
@@ -289,7 +289,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 788f1743782f96aeda35603b7446c985176ea0fc7f32f1581df7dd69d4e25c2a
+  answer_digest: 42d4d979806b65e3699c7aabc8f06d7077ff1d5b96f8c32e31075a4431f67974
   designer_said: workflow.view_unit: confirmed in the package, from the CR policy.check_order, view_unit/input.start, view_unit/unit, view_unit/rule.permission, view_unit/rule.unit_unknown, view_unit/end.viewed, workflow.view_unit, view_unit/step.show, policy.unit_stages, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -297,7 +297,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 5660fffb949618c247414a1a8223b30b18ff9f26b19059fe3f31e60199a75948
+  answer_digest: 98dc9df169a0612c6bc249965722d27406bf5d6c7a16838c1023ab9dbd73fa0a
   designer_said: workflow.join_shop: confirmed in the package, from the CR workflow.join_shop, join_shop/input.start, join_shop/rule.permission, join_shop/step.keep, join_shop/end.joined, join_shop/end.already_joined, transition.join, purpose.wallet_customers, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -305,7 +305,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 198a826024c0ae1e012a045e81f0c8fd0b8d4cc8ca15d729ce7216acaabb7116
+  answer_digest: 7785bd75e306ee5c9128660db2fad303d24d4fd18e6cc836f038fdaf8cdf660f
   designer_said: workflow.expire_order: confirmed in the package, from the CR workflow.expire_order, expire_order/input.start, expire_order/order, expire_order/rule.permission, expire_order/step.keep, expire_order/end.expired, expire_order/end.unknown, expire_order/end.not_awaiting, policy.unpaid_waits, transition.expire, policy.roles, policy.one_live_order
   origin: designer_supplied
   confirmed_by: the owner
@@ -313,7 +313,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 2de50b7715cf85839da868df726cf8f4f716450e0d041165398c56ce3646cfea
+  answer_digest: 58b091d2721ab738295c33fd452bbcb881d411686a76150531b6d9037003465f
   designer_said: workflow.list_orders: confirmed in the package, from the CR workflow.list_orders, list_orders/input.start, list_orders/stage, list_orders/rule.permission, list_orders/step.list, list_orders/end.listed, privacy.no_reference_out, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -321,7 +321,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 97d43baffd5f9289b94d64c1a4bae6abd29ec90db93888465720001355b8f030
+  answer_digest: a12f7d0eb00eda8509a4e7721f5580758773a894ed320bf2d07721c9af71a4fc
   designer_said: workflow.list_my_orders: confirmed in the package, from the CR workflow.list_my_orders, list_my_orders/input.start, list_my_orders/stage, list_my_orders/rule.permission, list_my_orders/step.list, list_my_orders/end.listed, policy.own_orders, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -329,7 +329,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: d81424a5d4a29ec80f3dbcba69017a980e63c08148bbfca468ae47b85769ae2d
+  answer_digest: f41edbe384c25a7c771df5bc317f457916ddfd71e0336eab6a35b593c031e3a4
   designer_said: workflow.forget_customer: confirmed in the package, from the CR workflow.forget_customer, forget_customer/input.start, forget_customer/customer, forget_customer/rule.permission, forget_customer/step.erase, forget_customer/step.orders_stay, forget_customer/step.reply, forget_customer/end.settled, policy.forget, transition.forget
   origin: designer_supplied
   confirmed_by: the owner
@@ -337,7 +337,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 91aeb40129c36746546b804a20f212fbd25ec48757dd2869ce87b30102587ee8
+  answer_digest: 3fc38162162c400b8cf23749314ac9cbe9e90d23b5e3dfceaa12583e7fb66cd8
   designer_said: workflow.add_item (decision), workflow.add_unit (decision), workflow.place_order (decision), workflow.pay_order (decision), workflow.pick_order (decision), workflow.ship_order (decision), workflow.cancel_order (decision), workflow.view_unit (decision), workflow.join_shop (decision), workflow.expire_order (decision), workflow.list_orders (decision), workflow.list_my_orders (decision), workflow.forget_customer (decision): confirmed in the package, from the CR policy.check_order, add_item/input.start, add_item/title, add_item/price, add_item/rule.permission, add_item/rule.has_title, add_item/rule.price_in_pence, add_item/rule.title_in_use, add_item/end.listed, workflow.add_item, add_item/step.list, policy.roles; policy.check_order, add_unit/input.start, add_unit/item, add_unit/barcode, add_unit/rule.permission, add_unit/rule.has_barcode, add_unit/rule.item_not_listed, add_unit/rule.barcode_in_use, add_unit/end.on_shelf, workflow.add_unit, add_unit/step.shelve, policy.roles; policy.check_order, policy.unit_stages, cancel_order/rule.permission, cancel_order/end.cancelled, policy.unpaid_waits, workflow.cancel_order, cancel_order/input.start, cancel_order/order, cancel_order/step.keep, cancel_order/end.unknown, cancel_order/end.not_awaiting, policy.own_orders, transition.cancel, policy.roles, policy.one_live_order; policy.check_order, policy.unit_stages, pay_order/rule.permission, pay_order/end.paid, workflow.pay_order, pay_order/input.start, pay_order/step.pay, pay_order/order, pay_order/end.unknown, pay_order/end.not_awaiting, policy.own_orders, transition.pay, policy.roles; policy.check_order, policy.unit_stages, pick_order/rule.permission, pick_order/end.picked, workflow.pick_order, pick_order/input.start, pick_order/step.pick, pick_order/order, pick_order/end.unknown, pick_order/end.not_paid, transition.pick, policy.roles; policy.check_order, policy.unit_stages, place_order/unit, place_order/rule.permission, workflow.place_order, place_order/input.start, place_order/step.create, place_order/end.placed, place_order/end.not_stocked, place_order/end.already_ordered, policy.own_orders, transition.order, policy.roles; policy.check_order, policy.unit_stages, ship_order/rule.permission, ship_order/end.shipped, policy.ship_waits_for_pick, workflow.ship_order, ship_order/input.start, ship_order/step.ship, ship_order/order, ship_order/end.unknown, ship_order/end.not_picked, transition.ship, policy.roles; policy.check_order, view_unit/input.start, view_unit/unit, view_unit/rule.permission, view_unit/rule.unit_unknown, view_unit/end.viewed, workflow.view_unit, view_unit/step.show, policy.unit_stages, policy.roles; workflow.expire_order, expire_order/input.start, expire_order/order, expire_order/rule.permission, expire_order/step.keep, expire_order/end.expired, expire_order/end.unknown, expire_order/end.not_awaiting, policy.unpaid_waits, transition.expire, policy.roles, policy.one_live_order; workflow.forget_customer, forget_customer/input.start, forget_customer/customer, forget_customer/rule.permission, forget_customer/step.erase, forget_customer/step.orders_stay, forget_customer/step.reply, forget_customer/end.settled, policy.forget, transition.forget; workflow.join_shop, join_shop/input.start, join_shop/rule.permission, join_shop/step.keep, join_shop/end.joined, join_shop/end.already_joined, transition.join, purpose.wallet_customers, policy.roles; workflow.list_my_orders, list_my_orders/input.start, list_my_orders/stage, list_my_orders/rule.permission, list_my_orders/step.list, list_my_orders/end.listed, policy.own_orders, policy.roles; workflow.list_orders, list_orders/input.start, list_orders/stage, list_orders/rule.permission, list_orders/step.list, list_orders/end.listed, privacy.no_reference_out, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -483,6 +483,30 @@ CR answers they trace to.
   cr: 0
   answer_digest: 8d315bee32a0b9dea9b118eb7a6a58e216bdfcd874a7beacc4d88c69ba2c334b
   designer_said: profile.federations: confirmed in the package, from the CR scope.federation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 0
+  answer_digest: c55efbf51ef21c2a4b635f1132e6cfc9e950a60f21cdca722c77454e677df34e
+  designer_said: separation.shop_and_warehouse: confirmed in the package, from the CR policy.roles_apart
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 0
+  answer_digest: add0e1c28877607d2a1a0836fb28c34f662303bb282f846c03ae34607a721c3e
+  designer_said: separation.own_orders: confirmed in the package, from the CR policy.own_record
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 0
+  answer_digest: d5dd6cc0ec1951d75a958bb78738bed6492b643e705806e8217543612f03f01f
+  designer_said: separation.shop_and_warehouse (decision), separation.own_orders (decision): confirmed in the package, from the CR policy.own_record; policy.roles_apart
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -953,7 +977,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 715f3c410eb9c150045942e1bd5ef05179fd844101cdce8ad20d504784e3e8d8
+  answer_digest: b288ae35b0cca5a306b7a3e2b13fcccb13f21b42b863a0e3fe1725f8104dd01b
   designer_said: view_unit/case.no_name: confirmed in the package, from the CR view_unit/case.no_name, testing.shop, view_unit/testing.defaults, view_unit/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -1129,7 +1153,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: ea017f6cb5f5f468383116b7dc717140f8d5f0bd6ad69a6b546de7d78154773e
+  answer_digest: e6e49a98c76c52719728632b4f9271e0d53bd95d50d7acf77d0f7ff511a0058c
   designer_said: add_item/case.lists (decision), add_item/case.needs_title (decision), add_item/case.price_in_pence (decision), add_item/case.title_in_use (decision), add_unit/case.on_shelf (decision), add_unit/case.item_not_listed (decision), add_unit/case.barcode_in_use (decision), add_unit/case.needs_barcode (decision), place_order/case.orders (decision), place_order/case.already_ordered (decision), place_order/case.unit_unknown (decision), pay_order/case.pays (decision), pay_order/case.not_awaiting_payment (decision), pick_order/case.picks (decision), pick_order/case.unpaid_not_picked (decision), ship_order/case.already_shipped (decision), cancel_order/case.cancels (decision), cancel_order/case.paid_not_cancelled (decision), view_unit/case.views (decision), view_unit/case.unit_unknown (decision), add_item/case.shopper_may_not (decision), pick_order/case.shopper_may_not (decision), add_unit/case.shopper_may_not (decision), place_order/case.warehouse_may_not (decision), ship_order/case.shopper_may_not (decision), view_unit/case.no_name (decision), place_order/case.sells_again (decision), join_shop/case.joins (decision), join_shop/case.joins_once (decision), join_shop/case.no_wallet (decision), join_shop/case.shopkeeper_may_not (decision), place_order/case.not_joined (decision), join_shop/case.second_person (decision), pay_order/case.another_customer (decision), cancel_order/case.another_customer (decision), cancel_order/case.not_joined (decision), pay_order/case.not_joined (decision), expire_order/case.shopkeeper_expires (decision), expire_order/case.customer_may_not (decision), list_orders/case.warehouse_lists (decision), list_orders/case.customer_may_not (decision), list_my_orders/case.lists (decision), list_my_orders/case.not_joined (decision), forget_customer/case.forgets (decision), forget_customer/case.never_joined (decision), forget_customer/case.shopkeeper_may_not (decision), forget_customer/case.forgotten_may_not_order (decision): confirmed in the package, from the CR add_item/case.needs_title, testing.shop, add_item/testing.defaults, add_item/testing.notation; add_item/case.price_in_pence, testing.shop, add_item/testing.defaults, add_item/testing.notation; add_item/case.shopper_may_not, testing.shop, add_item/testing.defaults, add_item/testing.notation; add_item/case.title_in_use, testing.shop, add_item/testing.defaults, add_item/testing.notation; add_unit/case.barcode_in_use, testing.shop, add_unit/testing.defaults, add_unit/testing.notation; add_unit/case.item_not_listed, testing.shop, add_unit/testing.defaults, add_unit/testing.notation; add_unit/case.needs_barcode, testing.shop, add_unit/testing.defaults, add_unit/testing.notation; add_unit/case.on_shelf, testing.shop, add_unit/testing.defaults, add_unit/testing.notation; add_unit/case.shopper_may_not, testing.shop, add_unit/testing.defaults, add_unit/testing.notation; cancel_order/case.another_customer, testing.references, cancel_order/testing.defaults; cancel_order/case.cancels, testing.shop, cancel_order/testing.defaults, cancel_order/testing.notation, testing.references; cancel_order/case.not_joined, testing.references, cancel_order/testing.defaults; cancel_order/case.paid_not_cancelled, testing.shop, cancel_order/testing.defaults, cancel_order/testing.notation, testing.references; expire_order/case.customer_may_not, testing.references, expire_order/testing.defaults; expire_order/case.shopkeeper_expires, testing.references, expire_order/testing.defaults; forget_customer/case.forgets, forget_customer/testing.defaults; forget_customer/case.forgotten_may_not_order, forget_customer/testing.defaults; forget_customer/case.never_joined, forget_customer/testing.defaults; forget_customer/case.shopkeeper_may_not, forget_customer/testing.defaults; join_shop/case.joins, testing.references, join_shop/testing.defaults; join_shop/case.joins_once, testing.references, join_shop/testing.defaults; join_shop/case.no_wallet, testing.references, join_shop/testing.defaults; join_shop/case.second_person, testing.references, join_shop/testing.defaults; join_shop/case.shopkeeper_may_not, testing.references, join_shop/testing.defaults; list_my_orders/case.lists, testing.references, list_my_orders/testing.defaults; list_my_orders/case.not_joined, testing.references, list_my_orders/testing.defaults; list_orders/case.customer_may_not, testing.references, list_orders/testing.defaults; list_orders/case.warehouse_lists, testing.references, list_orders/testing.defaults; pay_order/case.another_customer, testing.references, pay_order/testing.defaults; pay_order/case.not_awaiting_payment, testing.shop, pay_order/testing.defaults, pay_order/testing.notation, testing.references; pay_order/case.not_joined, testing.references, pay_order/testing.defaults; pay_order/case.pays, testing.shop, pay_order/testing.defaults, pay_order/testing.notation, testing.references; pick_order/case.picks, testing.shop, pick_order/testing.defaults, pick_order/testing.notation, testing.references; pick_order/case.shopper_may_not, testing.shop, pick_order/testing.defaults, pick_order/testing.notation, testing.references; pick_order/case.unpaid_not_picked, testing.shop, pick_order/testing.defaults, pick_order/testing.notation, testing.references; place_order/case.already_ordered, testing.shop, place_order/testing.defaults, place_order/testing.notation, testing.references; place_order/case.not_joined, testing.references, place_order/testing.defaults; place_order/case.orders, testing.shop, place_order/testing.defaults, place_order/testing.notation, testing.references; place_order/case.sells_again, testing.shop, place_order/testing.defaults, place_order/testing.notation, testing.references, policy.one_live_order; place_order/case.unit_unknown, testing.shop, place_order/testing.defaults, place_order/testing.notation, testing.references; place_order/case.warehouse_may_not, testing.shop, place_order/testing.defaults, place_order/testing.notation, testing.references; ship_order/case.already_shipped, testing.shop, ship_order/testing.defaults, ship_order/testing.notation, testing.references; ship_order/case.shopper_may_not, testing.shop, ship_order/testing.defaults, ship_order/testing.notation, testing.references; testing.shop, add_item/case.lists, add_item/testing.defaults, add_item/testing.notation; view_unit/case.no_name, testing.shop, view_unit/testing.defaults, view_unit/testing.notation; view_unit/case.unit_unknown, testing.shop, view_unit/testing.defaults, view_unit/testing.notation; view_unit/case.views, testing.shop, view_unit/testing.defaults, view_unit/testing.notation, testing.references
   origin: designer_supplied
   confirmed_by: the owner
@@ -1201,7 +1225,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: 0b7b230056982cc061220f7d1b890763ee301cf5a6b98992e04ca4c3b1d4ca1d
+  answer_digest: 635f8365715360ce5e1d52aab6602151731488d5a9f85a3870d1f0c482d220b9
   designer_said: lifecycle.customer (decision), record.customer (decision): confirmed in the package, from the CR policy.same_record, record.customer.contact_reference, record.customer.stage, purpose.wallet_customers, policy.forget; record.customer.stage, transition.join, transition.forget, policy.forget
   origin: designer_supplied
   confirmed_by: the owner
@@ -1217,7 +1241,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: 5e475f93a26925bdc246e69a57902afbd025efaa59999cbe226513199a0936f4
+  answer_digest: 9b1ba1bb60316679d5a72422cb44adbbe08384dac5459f7ef2218f1b6d6f9f90
   designer_said: lifecycle.item (decision), record.item (decision), lifecycle.unit (decision), record.unit (decision), lifecycle.customer (decision), record.customer (decision), lifecycle.order (decision), record.order (decision): confirmed in the package, from the CR policy.same_record, record.customer.contact_reference, record.customer.stage, purpose.wallet_customers, policy.forget; record.customer.stage, transition.join, transition.forget, policy.forget; record.item.title, record.item.price, policy.same_record; record.item.title, record.item.price, transition.add_item, record.item.stage; record.order.customer, record.order.unit, record.order.stage, policy.own_orders, policy.one_live_order; record.unit.barcode, record.unit.item, record.unit.stage, policy.unit_stages, policy.same_record; record.unit.barcode, record.unit.item, record.unit.stage, policy.unit_stages, transition.add_unit, transition.order, transition.pay, transition.pick, transition.ship, transition.cancel; transition.order, transition.pay, transition.pick, transition.ship, transition.cancel, transition.expire
   origin: designer_supplied
   confirmed_by: the owner
@@ -1369,7 +1393,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: T-1
   cr: 0
-  answer_digest: 028a8389beb6510beba821df8279b9ff3a7d978c9906d45992e7f72cb13a97a5
+  answer_digest: 77f33fb73fcbffc01b4a2dbd43d14f3465340c6f06788a371f042763ad749ea6
   designer_said: term.shopkeeper: confirmed in the package, from the CR term.shopkeeper
   origin: designer_supplied
   confirmed_by: the owner
@@ -1385,7 +1409,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: T-1
   cr: 0
-  answer_digest: 43476cd7dd9aa7b523b9e5b3c2e2f69d6d3718b1248a04c2966a1f1efa62db60
+  answer_digest: 95cbdf92a0975049a22feb87db15a58b72deb525801af6c6dd97e7fc14480ecf
   designer_said: term.warehouse: confirmed in the package, from the CR term.warehouse
   origin: designer_supplied
   confirmed_by: the owner
@@ -1425,7 +1449,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: T-1
   cr: 0
-  answer_digest: 1e4033069e92fb78e24f7efc545bfef08023da32303d34442a6d8eda4e69120f
+  answer_digest: b515ae33fc0dd970f93965e4ec2afb5ec39d69f58b3d999403f9a0b51bd27f48
   designer_said: term.catalog (decision), term.item (decision), term.title (decision), term.price (decision), term.unit (decision), term.barcode (decision), term.shelf (decision), term.order (decision), term.stage (decision), term.shopkeeper (decision), term.customer (decision), term.warehouse (decision), term.activity_trail (decision), term.debug_log (decision), term.shopper (decision), term.contact_reference (decision): confirmed in the package, from the CR term.activity_trail; term.barcode; term.catalog; term.contact_reference; term.customer; term.debug_log; term.item; term.order; term.price; term.shelf; term.shopkeeper; term.shopper; term.stage; term.title; term.unit; term.warehouse
   origin: designer_supplied
   confirmed_by: the owner

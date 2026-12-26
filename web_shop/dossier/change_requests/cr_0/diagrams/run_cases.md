@@ -29,7 +29,7 @@
 | add_unit/case.shopper_may_not, A shopper does not stock the shelf | the Teapot of add_item/case.lists | item: @add_item/case.lists, barcode: T-002 | refused | Not authorized. | in RI-2 |
 | place_order/case.warehouse_may_not, The warehouse does not order | the unit of add_unit/case.on_shelf | unit: @add_unit/case.on_shelf | refused | Only a customer may do this. Join the shop first. | in RI-2 |
 | ship_order/case.shopper_may_not, A customer does not ship | the order of pick_order/case.picks, which the shop shipped | order: @place_order/case.orders | refused | Not authorized. | in RI-2 |
-| view_unit/case.no_name, A person with no name sees nothing | the unit of add_unit/case.on_shelf | unit: @add_unit/case.on_shelf | refused | Not authorized. | in RI-2 |
+| view_unit/case.no_name, A person web_contacts does not vouch for sees nothing | the unit of add_unit/case.on_shelf | unit: @add_unit/case.on_shelf | refused | Not authorized. | in RI-2 |
 | place_order/case.sells_again, A cancelled unit sells again | the unit of cancel_order/case.cancels, whose order was cancelled | unit: @add_unit/case.on_shelf | order placed | The unit is ordered for you. | in RI-2 |
 | join_shop/case.joins, A wallet holder joins the shop | an empty shop |  | shop joined | Welcome to the shop. You may now order. | in RI-2 |
 | join_shop/case.joins_once, A person joins once | the customer of join_shop/case.joins |  | refused, already joined | You have already joined the shop. | in RI-2 |

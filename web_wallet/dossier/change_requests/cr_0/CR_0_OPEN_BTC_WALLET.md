@@ -20,6 +20,7 @@
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
 | `rule.permission` | Anyone but the wallet operator asks, outside the event | “Not authorized.” |
+| `rule.own_record` | The user is the wallet operator themselves, as `policy.own_record` says | “You may not open or close a wallet of your own. Ask another wallet operator.” |
 | `rule.only_btc` | The kind is not BTC | “This operation opens only BTC wallets.” |
 
 ### What happens after the checks pass

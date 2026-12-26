@@ -11,14 +11,10 @@ declaration:
   workflow: web_contacts::DBWF_LIST_CONTACTS
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: only the administrator sees every contact
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 5885645151528506b42ec5872f77e554fb688363f685212cb3dd61470c87b241}
+      - {question: B-5, digest: db8e2c3ef564efbdab9b06d2ce0f410352393e6a70e2459f47b138d688c6075e}

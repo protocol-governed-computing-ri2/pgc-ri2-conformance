@@ -34,11 +34,11 @@
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | The platform cannot name the caller, or the contacts administrator or a member domain asks | “Registration is not available.” |
+| `rule.permission` | The caller proves no address, asks in the role `contacts administrator`, or is another member | “Registration is not available.” |
 | `rule.required_entries` | The first name or the current email is missing | “Please enter your first name and current email.” |
 | `rule.valid_names` | A name is longer than `setting.longest_name`, or holds `<`, `>` or `@` | “Please check your name.” |
 | `rule.valid_email` | The current email lacks one `@` with text before it and, after it, a domain that holds a dot with text on both sides, or it has a space inside it | “Please check your current email.” |
-| `rule.already_registered` | The email address is already registered, as `policy.email_taken` says. Nothing is sent: the person then starts login | “This email address is already registered. Please log in.” |
+| `rule.already_registered` | The email address is already registered, as `policy.email_taken` says. Nothing is sent: the person signs in with that address instead | “This email address is already registered. Please log in.” |
 
 ### Test cases
 
@@ -55,7 +55,8 @@
 | `case.invalid_email` | – | Isha: Isha, Adams, `isha.adams@omnibachi` | `rule.valid_email` |
 | `case.name_symbols` | – | Liam: `L<iam>`, Adams, `liam.adams@omnibachi.org` | `rule.valid_names` |
 | `case.wants_no_wallet` | – | Liam: Liam, Adams, `liam.adams@omnibachi.org`, web wallet No | `end.registered` |
-| `case.unnamed_caller` | – | A caller the platform cannot name registers Liam | `rule.permission` |
+| `case.unnamed_caller` | – | A caller who proves no address registers Liam | `rule.permission` |
+| `case.administrator_registers` | – | Bhash Ganti, the administrator: Bhash, Ganti, `bachipeachy@gmail.com`, web wallet Yes | `end.registered_with_wallet` |
 | `case.registration_email_stays_taken` | Bachi Peachy registered, completed as in `complete_registration/case.notice_sent`, and changed her current email as in `change_contact_email/case.changes_email` | Isha Adams with `fakepeachy@gmail.com` | `rule.already_registered`. The registration email stays taken |
 | `case.address_free_after_forget` | Bachi Peachy registered, completed and forgotten as in `forget_contact/case.person_forgets` | Bachi Peachy with `fakepeachy@gmail.com`, web wallet Yes | `end.registered_with_wallet`, with a new contact id |
 | `case.inherits_nothing` | Bachi Peachy changed her email and was forgotten as in `forget_contact/case.changed_email` | Liam with `fakepeachy@gmail.com` | `end.registered`, with a new contact id |

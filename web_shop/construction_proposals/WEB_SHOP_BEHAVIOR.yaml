@@ -1,16 +1,16 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BEHAVIOR
 name: web_shop.0@local_unsigned.0
-baseline: 8307bbca9c5a8c304b92dc0148a2564f9031eb3d55f886b2bd3fa4eff978d439
+baseline: a0c37596b5c8b8ef33a62c560da01d5c1ebdc670f51b1ada80d58157f0efe03d
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_shop::DBAC_SHOPKEEPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPKEEPER.yaml, sha256: 201c54cf168e0f6abcbd91f2975f4374ff268125f7e6ce9786618f2fa058c4b5}
-  - {identity: web_shop::DBAC_SHOPPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPPER.yaml, sha256: c75673b61eed1a8a9e53ef70c1ccc285fd799435785386cf3781bf311331c798}
-  - {identity: web_shop::DBAC_WAREHOUSE, file: ../registry/domain-behavior/ACTOR/DBAC_WAREHOUSE.yaml, sha256: 567b7abd3a07b9a3ecc73194470890d0b3d4b3202becad703128c33e18d83db3}
-  - {identity: web_shop::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: ead23b0b4f0124a7ecdd3c2ffda2803589016b90326b0d640a14fcbd604841ac}
+  - {identity: web_shop::DBAC_SHOPKEEPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPKEEPER.yaml, sha256: 44c7f7be772e9f31641c60e9731ad3e3bc418b4aea3eca7a3314b3e6fed71808}
+  - {identity: web_shop::DBAC_SHOPPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPPER.yaml, sha256: 8538362e43c5f261aaa8b7cfe527c62929e2067768f6f1460f0ead3ed8d1fcfc}
+  - {identity: web_shop::DBAC_WAREHOUSE, file: ../registry/domain-behavior/ACTOR/DBAC_WAREHOUSE.yaml, sha256: 298c751ddc80908188b69caf79d6e736065a490cefb787eb743642390139ecb5}
+  - {identity: web_shop::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 2f3b3fc4f6282e6fa41e0d8902b4e4b7914b3341ea31a1baecdce3626159b4c8}
   - {identity: web_shop::DBCC_CHECK_ADD_ITEM, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_ADD_ITEM.yaml, sha256: d8633f6e5e809d04b6e2d47507584e1d9023521677ebbc942e21f4679cbe4e6f}
   - {identity: web_shop::DBCC_CHECK_ADD_UNIT, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_ADD_UNIT.yaml, sha256: d41450f9ef9a681c7a4c2588cce90fae515ee9f0f26d87198063ee5beb60e5c3}
   - {identity: web_shop::DBEV_ITEM_ADDED, file: ../registry/domain-behavior/EVENT/DBEV_ITEM_ADDED.yaml, sha256: 863b1b5beae50997776e926d5ea6b9ecec2cad752bab0e3aea051689793530fc}
@@ -44,7 +44,7 @@ candidates:
   - {identity: web_shop::DBTI_ADD_UNIT, file: ../registry/domain-behavior/INGRESS/DBTI_ADD_UNIT.yaml, sha256: e32b56f5a298c258a4a83b42972d7759962e2601d4474caa8c2ff2b2c206d540}
   - {identity: web_shop::DBTI_CANCEL_ORDER, file: ../registry/domain-behavior/INGRESS/DBTI_CANCEL_ORDER.yaml, sha256: ffb5e16250f6aefc8a90a8ff34ad37788b8e8a85f81424ea1d38e797ff97505e}
   - {identity: web_shop::DBTI_EXPIRE_ORDER, file: ../registry/domain-behavior/INGRESS/DBTI_EXPIRE_ORDER.yaml, sha256: 5bb3359558863e2ee405334e1dafeb2cfbcee1197972ac53269f158a1d048a75}
-  - {identity: web_shop::DBTI_FORGET_CUSTOMER, file: ../registry/domain-behavior/INGRESS/DBTI_FORGET_CUSTOMER.yaml, sha256: 9c1bfa34c09951320f1a4759a44e7e65e5846f443d5e46f20370f58741ba3dc4}
+  - {identity: web_shop::DBTI_FORGET_CUSTOMER, file: ../registry/domain-behavior/INGRESS/DBTI_FORGET_CUSTOMER.yaml, sha256: 2fac704a3222bea33643edbe48fbfab1bb8284453d0471c66f76ce83704284b7}
   - {identity: web_shop::DBTI_JOIN_SHOP, file: ../registry/domain-behavior/INGRESS/DBTI_JOIN_SHOP.yaml, sha256: 124dad328d87be72fef8d5724f61db6a9cb2006a9218d768d41b28272e264cff}
   - {identity: web_shop::DBTI_LIST_MY_ORDERS, file: ../registry/domain-behavior/INGRESS/DBTI_LIST_MY_ORDERS.yaml, sha256: 979d9f590ff9d8c8b417c9ce2ef113059d9e6bcb59e6ddcc8707471dc8624da5}
   - {identity: web_shop::DBTI_LIST_ORDERS, file: ../registry/domain-behavior/INGRESS/DBTI_LIST_ORDERS.yaml, sha256: b1b575a175e1fe5ee9fd93df8019f5a4c4c9d7cf52dbcf5511bc2a5b7fd72c50}

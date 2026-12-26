@@ -19,6 +19,7 @@
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
 | `rule.permission` | Anyone but the wallet operator asks, outside the event | “Not authorized.” |
+| `rule.own_record` | The user is the wallet operator themselves, as `policy.own_record` says | “You may not open or close a wallet of your own. Ask another wallet operator.” |
 
 ### What happens after the checks pass
 
@@ -38,6 +39,7 @@
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
 | `case.none_left` | `forget_user/case.forgets` | The wallet operator closes the wallets of the forgotten user again | `end.closed`; nothing is left to close |
+| `case.own_wallets` | web_contacts knows the wallet operator as `a1f4e09c` | The wallet operator closes the wallets of its User_ID | `rule.own_record` |
 | `case.still_active` | – | The wallet operator closes the wallets of an active user | `end.no_forgotten_user`; the wallets stay open |
 | `case.only_operator` | `forget_user/case.forgets` | web_contacts closes the wallets of the forgotten user | `rule.permission` |
 | `case.none_opens_after` | `forget_user/case.forgets` | The wallet operator opens another ETH wallet for the forgotten user | `open_wallet/end.user_unknown` |

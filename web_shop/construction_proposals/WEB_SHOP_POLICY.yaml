@@ -1,16 +1,16 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_POLICY
 name: web_shop.0@local_unsigned.0
-baseline: 2db0eec63863cc915b4fdcf2aa62276b37250080119d5d4f7421d4b1c8b6de61
+baseline: 68b1209a20142f41ef7ac6477a3eeac37ce4cccdbaef404506d003e999edc88f
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
   - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: f92f4439ff517bdbef86a17cd0a1607f63b212173a4fcdd308f018dd13fbb68a}
-  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: 8e45acde8e94beac788b6603429647c1fe8871b05f61d6c0d307035f29f03c62}
+  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: 4613413dec1ec23769b2b15563a7db775c6df1688c631e991ddab0cca9bc20f1}
   - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: 014f7424ae93703d1ab3c25769ad590b81dff22f7399605ea52e065d42e176db}
-  - {identity: web_shop::DPRT_CUSTOMER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CUSTOMER.yaml, sha256: 4599786f04536584925f3f44035ad3b337f0a01283fc5191519de83a3a624db2}
+  - {identity: web_shop::DPRT_CUSTOMER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CUSTOMER.yaml, sha256: bf752de19fed6f92ecb831031de0957c358f8de5b9d28e7451d92bb1de833345}
   - {identity: web_shop::DPRT_ITEM, file: ../registry/domain-policy/RECORD_TYPE/DPRT_ITEM.yaml, sha256: 536057ca8e11722c54b94d228e8d3bd03e4a36a6805e3672f25b56a1555f3e1d}
   - {identity: web_shop::DPRT_ORDER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_ORDER.yaml, sha256: 9aec3474daef6afbf3c3e2958c782f9f2196fbebe77f9e5e61a23ad71cca1752}
   - {identity: web_shop::DPRT_UNIT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_UNIT.yaml, sha256: 1b6b701576af2cbf9348d84896bee527d2f97d986c60c781f8e329cf168707fe}

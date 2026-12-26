@@ -11,11 +11,10 @@ declaration:
   workflow: web_shop::DBWF_ADD_UNIT
   grants:
     - grant: command
-      command:
-        actors: [web_shop::DBAC_SHOPKEEPER]
-        authorization: {when: "actor.role == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
+      command: {actors: [web_shop::DBAC_SHOPKEEPER], needs: [controls_the_address]}
       reason: only the shopkeeper stocks the shelf
+  refuses_with: Not authorized.
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 921631faa3f0cb092435afbf16d7fce8017a2875ae0a42de2bf55fbc9f9f6f59}
+      - {question: B-5, digest: 0254a6a19304c9b16adb930ed2057e1368e312de22e997a519f821fabd06c7ff}

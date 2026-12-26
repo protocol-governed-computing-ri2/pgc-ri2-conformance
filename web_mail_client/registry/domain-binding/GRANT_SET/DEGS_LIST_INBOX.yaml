@@ -11,14 +11,10 @@ declaration:
   workflow: web_mail_client::DBWF_LIST_INBOX
   grants:
     - grant: command
-      command:
-        actors: [web_mail_client::DBAC_MAILBOX_OWNER]
-        authorization:
-          when: "actor.role == 'mailbox owner'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_mail_client::DBAC_MAILBOX_OWNER], needs: [controls_the_address]}
       reason: only the mailbox owner reads the mailbox
+  refuses_with: Not authorized.
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
-      - {question: B-5, digest: d2e1275e1de405c1aa58b7111a11191125812c3f1a0445fc981d648a33d16d77}
+      - {question: B-5, digest: a3ba341085677d56742fa9083d75f7f39b3276d536e4a4a8d06937952b707461}

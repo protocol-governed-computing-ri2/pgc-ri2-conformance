@@ -11,18 +11,14 @@ declaration:
   workflow: web_wallet::DBWF_OPEN_USD_WALLET
   grants:
     - grant: command
-      command:
-        actors: [web_wallet::DBAC_WALLET_OPERATOR]
-        authorization:
-          when: "actor.role == 'wallet operator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_wallet::DBAC_WALLET_OPERATOR], needs: [controls_the_address]}
       reason: "enrollment opens a user's US dollar wallet (purpose.three_kinds); the wallet operator may open one again"
     - grant: event_user_enrolled
       event: {event: web_wallet::DBEV_USER_ENROLLED}
       reason: "every enrolled user needs a US dollar wallet, and nobody has to ask for it"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: 131e57a5735d4431f17e0686ef8679df8587665281e06cb6d52eae56ea250190}
+      - {question: B-5, digest: f368743dbb2f0e88a5045321a08792d36d889c4565326124811cb271af069819}
       - {question: O-6, digest: 4c7be8ced0b7eb1f5e3adf6fc1b1fc381c2f6a2a4bfe8df958ae8f96656baa76}

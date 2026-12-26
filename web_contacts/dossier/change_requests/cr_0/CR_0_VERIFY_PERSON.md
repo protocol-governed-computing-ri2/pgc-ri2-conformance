@@ -9,7 +9,7 @@
 
 ### What the caller does
 
-1. `input.start` · A member domain gives the caller's email address, as its own platform names the caller.
+1. `input.start` · web_fun asks through the service `registration`, and gives the email address the person proved.
 2. `step.registered_only` · The service answers yes only for a registered contact. It answers no while the notice waits, after it fails, and while it is uncertain.
 
 | Field | Label | Kind | Required | If missing | If blank |
@@ -20,7 +20,7 @@
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | Anyone but a member domain asks | “Not authorized.” |
+| `rule.permission` | Anyone but web_fun asks | “Not authorized.” |
 
 ### What happens after the checks pass
 
@@ -40,5 +40,5 @@
 | `case.registered` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | `fakepeachy@gmail.com` | Registered |
 | `case.notice_waits` | Bachi Peachy registered, awaiting notice | `fakepeachy@gmail.com` | Not registered |
 | `case.not_registered` | – | web_fun verifies `liam.adams@omnibachi.org` | `end.verified`: not registered |
-| `case.only_member_domain` | Bachi Peachy registered | Bachi Peachy verifies `fakepeachy@gmail.com` | `rule.permission` |
+| `case.only_web_fun` | Bachi Peachy registered | Bachi Peachy verifies `fakepeachy@gmail.com` | `rule.permission` |
 | `case.blank_address` | Bachi Peachy registered | web_fun verifies an address of spaces only | `end.verified`: not registered |

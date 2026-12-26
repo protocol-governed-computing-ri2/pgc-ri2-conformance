@@ -42,4 +42,4 @@ declaration:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:
       - {question: C-3, digest: 5e8b1dfd3b78a0c707b1958057ed712a0d61c914f96b3896765df9f6f61cec41}
-      - {question: P-3, digest: d2fcf0c9fc8940a76020f2ef885a045ebbc82740c3e4bff581c472367d91ac07}
+      - {question: P-3, digest: 837a8ebafe58072af439cc337876f31828eb881589c3abdfa6638fd8fffd366d}

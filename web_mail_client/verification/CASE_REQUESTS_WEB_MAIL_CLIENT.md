@@ -8,7 +8,8 @@ empty store. The requests under `given` are the requests of the cases the run ca
 - **A caller is a person,** named by the `sample_name` of the actor the run case names.
   When that actor is a role, the person acts in it (`acting_as`) and holds it when the case
   starts. A case lists under `unheld` a role its caller never held, and under `revoked` a
-  role the owner revoked before its request runs.
+  role the owner revoked before its request runs. `known_as` is the reference the sign-in
+  member gives for that person, when it knows them.
 - **`changes` lists every record the case's request changes,** from the workflow card's
   `affects`, when the case ends in the operation's success outcome. A created record holds at
   least the fields shown. An empty list means the store stays as it was.

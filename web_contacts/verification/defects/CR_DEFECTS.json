@@ -127,12 +127,12 @@
    {
     "do": "replace",
     "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
-    "old": "    authorization:\n      actors:\n        - person\n      when: actor.role == 'person'\n      refuses_with: Registration is not available.\n",
-    "new": "    authorization:\n      when: actor.role == 'person'\n      refuses_with: Registration is not available.\n"
+    "old": "    authorization:\n      actors:\n        - person\n      needs:\n        - controls the address\n      refuses_with: Registration is not available.\n",
+    "new": "    authorization:\n      needs:\n        - controls the address\n      refuses_with: Registration is not available.\n"
    }
   ],
-  "expect": "refused at stage 2, the behavior, without bindings: the cause is the designer's ledger",
-  "names": "refused: B-5 register contact: the authorization names no actors or no reason, and the grant set grants by both"
+  "expect": "refused at stage 1, declare: the cause is the designer's ledger",
+  "names": "B-5  'register contact': `needs` lists facts among controls the address, holds the key, one principal per person when a person or a role may command the operation, and stays out when only members start it"
  },
  {
   "name": "S8: a reference field names no record type",

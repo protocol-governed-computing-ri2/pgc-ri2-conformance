@@ -9,11 +9,6 @@ envelope:
     accepted_by: [web_wallet_domain_owner]
 declaration:
   paths:
-    - path: command
-      command:
-        operation_identity: wallet.enroll
-        normalization:
-          - {input: contact_reference, from: "web_contacts' own reference for the person"}
     - path: request_enroll
       service:
         contract: web_wallet::DBSC_ENROLL

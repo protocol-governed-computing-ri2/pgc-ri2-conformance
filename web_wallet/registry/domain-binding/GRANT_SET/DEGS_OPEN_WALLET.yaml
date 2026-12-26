@@ -11,14 +11,10 @@ declaration:
   workflow: web_wallet::DBWF_OPEN_WALLET
   grants:
     - grant: command
-      command:
-        actors: [web_wallet::DBAC_WALLET_OPERATOR]
-        authorization:
-          when: "actor.role == 'wallet operator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_wallet::DBAC_WALLET_OPERATOR], needs: [controls_the_address]}
       reason: "the wallet operator opens another wallet for a user; the first wallet opens when the user is enrolled (purpose.three_kinds)"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: a0eb5532c8d46d9aff8b18c5d7031c015682b4203299a42c1a8377a3b5d95030}
+      - {question: B-5, digest: c834528c76703609e95fc0bf849dc59ba5c3219fd599a295999d4fe910f2cb05}

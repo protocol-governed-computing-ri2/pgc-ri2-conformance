@@ -400,18 +400,22 @@ RD=$TMP/wallet_roles
 mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW" --data "$RD" > /dev/null 2>&1
 OWNER=bachipeachy@gmail.com
 GOMER=gomer.adams@omnibachi.org
-held_run() { "$X/run" "$WW" wallet.list --caller "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL; }
+held_run() { "$X/run" "$WW" wallet.list --signed-in "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL; }
 check "only web_wallet's owner assigns a role" "Only the owner of web_wallet assigns or revokes its roles" \
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$GOMER' '$GOMER' 'wallet operator'; [ \$? -eq 1 ]"
 check "the owner assigns only a role web_wallet declares" "web_wallet declares no role shopkeeper" \
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' shopkeeper; [ \$? -eq 1 ]"
+check "a caller who only states a name starts nothing, whatever role they name" "#needs: Not authorized" \
+  "$X/run" "$WW" wallet.list --caller "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL
 check "a person who holds no role is refused acting in it" "#role: You do not hold the role wallet operator" held_run
 check "the owner assigns the role, and the person then lists the wallets as the wallet operator" "wallets_listed \\(accepted\\)" \
-  bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --caller '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
+  bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --signed-in '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
 check "the owner revokes the role, and the next request is refused" "#role: You do not hold the role wallet operator" \
-  bash -c "'$X/roles' revoke '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --caller '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
+  bash -c "'$X/roles' revoke '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --signed-in '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
 check "web_wallet's store keeps each holding under a keyed reference, and no sign-in name" "^keyed$" \
   bash -c "grep -rq gomer '$RD' && echo plain || echo keyed"
+check "the runtime refuses a wallet operator who opens a wallet for themselves (G8), and lets them open one for somebody else" "cases, 0 failed" \
+  python3 -I "$T/tests/runtime_cases.py" "$X/run-state-cases" "$WW" "$WD/verification/defects/RUNTIME_DEFECTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 }
 
 stream_shop() {
@@ -437,6 +441,8 @@ check "the owner gives Isha the shopkeeper role" "shopkeeper is assigned" shop_r
 check "the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper" "keeps apart from warehouse" \
   bash -c "'$X/roles' assign '$WS' --data '$SRD' --evidence '$INTO/evidence' --by bachipeachy@gmail.com isha.adams@omnibachi.org warehouse; [ \$? -eq 1 ]"
 check "the owner gives Liam the warehouse role" "warehouse is assigned" shop_role assign liam.adams@omnibachi.org warehouse
+check "the owner cannot give one person both roles web_shop keeps apart, and that person commands nothing in the second (G9)" "cases, 0 failed" \
+  python3 -I "$T/tests/runtime_cases.py" "$X/run-state-cases" "$WS" "$SD/verification/defects/RUNTIME_DEFECTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the shop's scenario runs every operation of release 0, and an hour expires each unpaid order" "every operation exercised" \
   "$X/run-scenario" "$WS" "$SD/verification/SCENARIO_WEB_SHOP.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 }
@@ -471,7 +477,7 @@ check "construction refuses each planted build defect" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $TMP/contacts_release0/web_contacts $PL $W $D/verification/defects/BUILD_DEFECTS.json"
 check "the build refuses each planted breach of a ledger law in web_contacts' CR_0" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $TMP/contacts_release0/web_contacts $PL $W $D/verification/defects/CR_DEFECTS.json"
-check "the runtime refuses a caller who names another person's record (G3), and a run that stops halfway leaves nothing (K6)" "cases, 0 failed" \
+check "the runtime refuses a caller who names another person's record (G3) and a caller who only states their name (G6), and a run that stops halfway leaves nothing (K6)" "cases, 0 failed" \
   python3 -I "$T/tests/runtime_cases.py" "$X/run-state-cases" "$SNAP" "$D/verification/defects/RUNTIME_DEFECTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 }
 
@@ -497,7 +503,7 @@ GEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.loa
 check "construction refuses each planted federation defect (F1 to F3, F5 to F10)" "cases, 0 failed" \
   python3 -I "$T/tests/change_cases.py" "$W/pgc-ri2-construction/target/release/construct" "$F/registry" "$INTO/snapshots" "$GEN" "$F/verification/defects/FEDERATION_DEFECTS.json"
 check "run refuses a release the manifest does not pin" "pins no member whose seal is" \
-  bash -c "$X/run $SNAP contacts.verify --caller 'member domain' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM current_email=x 2>&1; true"
+  bash -c "$X/run $SNAP contacts.list --signed-in bachipeachy@gmail.com --role 'contacts administrator' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM 2>&1; true"
 # one registration across the pair: the request, the ask for the address, the send on the stand-in
 # mail server, and the reply that completes the registration. Then serve takes both members and the manifest
 federation_probe() {
@@ -534,7 +540,7 @@ check "web_mail_client asks web_contacts for the address under the manifest, and
 # manifest version 0 and upgrade to the head manifest. SF-20 accepts KYC, and
 # web_wallet enrolls the person, opens their three wallets, and the wallet notice makes them a wallet
 # holder. SF-21 rejects KYC, and nothing opens. SF-22 forgets a wallet holder at every member the
-# constitution binds
+# constitution binds, and SF-28 refuses a wallet operator their own wallets
 check "the members' recovery, privacy, enrollment and role cases hold, and each open case says why (SF)" "cases, 0 failed" \
   python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_WEB.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
@@ -688,11 +694,11 @@ check "TEST_CR_1 builds release 1 on release 0, the same as a build from scratch
 RS=$RT/into/snapshots/local_unsigned.0/web_contacts/releases
 R1S=""
 for l in binding behavior policy; do if [ -d "$RS/1/$l" ]; then R1S=$RS/1/$l; break; fi; done
-VERIFY=(contacts.verify --caller "member domain" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL current_email=liam@omnibachi.org)
+LISTS=(contacts.list --signed-in bachipeachy@gmail.com --role "contacts administrator" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL)
 mkdir -p "$RT/data/platform/secrets"
 cp "$RT/into/data/platform/secrets/web_contacts.secret" "$RT/data/platform/secrets/"
 check "the scenario fills release 0's store" "every operation exercised" "$X/run-scenario" "$RS/0/binding" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL
-check "release 1 refuses the store until activation migrates it" "runs UPDATE_RECORD_TYPE first" "$X/run" "$R1S" "${VERIFY[@]}"
+check "release 1 refuses the store until activation migrates it" "runs UPDATE_RECORD_TYPE first" "$X/run" "$R1S" "${LISTS[@]}"
 STORE=$RT/data/web_contacts
 check "readiness at release 1 reports UPDATE_RECORD_TYPE on the contact, and changes nothing (SW-12)" "^unchanged: .*contact: activation gives updated" bash -c \
   "b=\$(cat $STORE/*.db | shasum -a 256); r=\$($X/ready $R1S --data $RT/data); a=\$(cat $STORE/*.db | shasum -a 256); [ \"\$b\" = \"\$a\" ] && echo \"unchanged: \$(echo \$r)\""
@@ -703,8 +709,8 @@ check "every contact holds the new phone field, and the type is at revision 2" "
   bash -c "python3 -I $T/evidence/show_store.py $RT/data/web_contacts | python3 -I -c 'import json,sys; d=json.load(sys.stdin); r=d[\"records\"][\"contact\"]; n=sum(1 for v in r.values() if v.get(\"phone\")==\"\"); print(\"migrated %d of %d, type revision %d\" % (n, len(r), d[\"types\"][\"contact\"][\"revision\"]))'"
 check "READ_RECORD_TYPE answers the contact's definition at revision 2" "PBSW_READ_RECORD_TYPE web_contacts contact: found" "$X/ready" "$R1S" --data "$RT/data" --type web_contacts.contact --revision 2
 check "READ_RECORD_TYPE finds no revision 1, which the store no longer holds" "PBSW_READ_RECORD_TYPE web_contacts contact: not_found" "$X/ready" "$R1S" --data "$RT/data" --type web_contacts.contact --revision 1
-check "release 1 serves the migrated store" "person_verified" "$X/run" "$R1S" "${VERIFY[@]}"
-check "release 0 refuses the migrated store" "runs UPDATE_RECORD_TYPE first" "$X/run" "$RS/0/binding" "${VERIFY[@]}"
+check "release 1 serves the migrated store" "contacts_listed" "$X/run" "$R1S" "${LISTS[@]}"
+check "release 0 refuses the migrated store" "runs UPDATE_RECORD_TYPE first" "$X/run" "$RS/0/binding" "${LISTS[@]}"
 check "readiness refuses to take the store back to release 0" "does not succeed the release that established it" bash -c "$X/ready $RS/0/binding --data $RT/data 2>&1; true"
 # TEST_CR_2 removes the note that TEST_CR_1 added, so release 2 retires a record type
 R1=$RT/releases/$(comm -13 <(echo "$BEFORE") <(ls "$RT/releases") | head -1)
@@ -721,13 +727,13 @@ R2S=""
 for l in binding behavior policy; do if [ -d "$RS/2/$l" ]; then R2S=$RS/2/$l; break; fi; done
 cp -R "$RT/data" "$RT/noted"
 check "the administrator adds a note at release 1, in a copy of the store" "note_added" \
-  "$X/run" "$R1S" contacts.add_note --caller bachipeachy@gmail.com --role "contacts administrator" --data "$RT/noted" --evidence "$RT/evidence" --fuel $FUEL "text=Call back on Monday."
+  "$X/run" "$R1S" contacts.add_note --signed-in bachipeachy@gmail.com --role "contacts administrator" --data "$RT/noted" --evidence "$RT/evidence" --fuel $FUEL "text=Call back on Monday."
 check "readiness at release 2 refuses to retire the note while one remains" "1 of its records remain" bash -c "$X/ready $R2S --data $RT/noted 2>&1; true"
 check "readiness at release 2 reports DELETE_RECORD_TYPE on the note" "note: activation gives retired" "$X/ready" "$R2S" --data "$RT/data"
 EXPECT2=$("$X/ready" "$R2S" --data "$RT/data" | sed -n 's/^activate with //p')
 check "activation at release 2 retires the note" "PBSW_DELETE_RECORD_TYPE web_contacts note: retired" "$X/activate" "$R2S" --data "$RT/data" $EXPECT2
 check "READ_RECORD_TYPE refuses the note, which release 2 does not seal" "seals no such record type" bash -c "$X/ready $R2S --data $RT/data --type web_contacts.note 2>&1; true"
-check "release 2 serves the store" "person_verified" "$X/run" "$R2S" "${VERIFY[@]}"
+check "release 2 serves the store" "contacts_listed" "$X/run" "$R2S" "${LISTS[@]}"
 # release 1 listens to web_wallet's event, and release 2 drops the listener
 RGEN=$(python3 -I -c 'import json,sys; print(next(n["identity"] for n in json.load(open(sys.argv[1])) if n["name"] == "local_unsigned.0:binding"))' "$RT/into/snapshots/names.json")
 check "construction refuses a manifest that lists release 1 and no subscription for the event it takes (F4)" "cases, 0 failed" \
@@ -769,7 +775,7 @@ section "the measures"
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
   --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" "$C/web_fun/verification/RUN_CASES_WEB_FUN.json" \
-  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json" "$SD/verification/defects/BUILD_DEFECTS.json" "$FD/verification/defects/BUILD_DEFECTS.json" "$D/verification/defects/CR_DEFECTS.json" "$WD/verification/defects/CR_DEFECTS.json" "$FD/verification/defects/CR_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json" "$F/verification/defects/MEMBER_EVENT_DEFECTS.json" "$D/verification/defects/RUNTIME_DEFECTS.json"
+  --defects "$D/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/BUILD_DEFECTS.json" "$SD/verification/defects/BUILD_DEFECTS.json" "$FD/verification/defects/BUILD_DEFECTS.json" "$D/verification/defects/CR_DEFECTS.json" "$WD/verification/defects/CR_DEFECTS.json" "$FD/verification/defects/CR_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json" "$F/verification/defects/MEMBER_EVENT_DEFECTS.json" "$D/verification/defects/RUNTIME_DEFECTS.json" "$WD/verification/defects/RUNTIME_DEFECTS.json" "$SD/verification/defects/RUNTIME_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
 section_end

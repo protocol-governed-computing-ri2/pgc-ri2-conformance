@@ -13,7 +13,7 @@
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
     "old": "    for pol in listens:\n        if \"request\" in pol:",
-    "new": "    for pol in []:\n        if \"request\" in pol:"
+    "new": "    for pol in [p for p in listens if \"event\" not in p]:\n        if \"request\" in pol:"
    }
   ],
   "expect": "refused at stage 6, the binding seal: the cause is construction or a check",

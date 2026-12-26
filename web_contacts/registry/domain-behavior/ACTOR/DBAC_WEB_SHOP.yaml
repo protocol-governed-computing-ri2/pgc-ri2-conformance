@@ -9,10 +9,9 @@ envelope:
     accepted_by: [web_contacts_domain_owner]
 declaration:
   actor: web_shop
-  identified_by: declared_name
   declared_as: web_shop
   kind: member
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: 07d936efcf62a9f6b2265e45194eb92c363729c8decc8f0f414163d6a4c51417}
+      - {question: B-4, digest: 93f76502a9064618c306d8445e84ca6d6c089edd07947efd3c413f67fa1b045e}

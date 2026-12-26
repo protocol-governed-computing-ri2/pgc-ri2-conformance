@@ -10,23 +10,16 @@ envelope:
 declaration:
   workflow: web_mail_client::DBWF_SEND_NOTICE
   grants:
-    - grant: command
-      command:
-        actors: [web_mail_client::DBAC_WEB_CONTACTS]
-        authorization:
-          when: "actor.role == 'web_contacts'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: "only web_contacts asks for a notice, and only about a person it registered (actor.web_contacts)"
     - grant: request_notice
-      service: {contract: web_mail_client::DBSC_NOTICE, from: web_contacts}
+      service: {contract: web_mail_client::DBSC_NOTICE, from: web_mail_client::DBAC_WEB_CONTACTS}
       reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
     - grant: request_wallet_notice
-      service: {contract: web_mail_client::DBSC_WALLET_NOTICE, from: web_contacts}
+      service: {contract: web_mail_client::DBSC_WALLET_NOTICE, from: web_mail_client::DBAC_WEB_CONTACTS}
       reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
+  refuses_with: Not authorized.
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
-      - {question: B-5, digest: e0181333e4b646e7cb373bd4792a889c84b8969eda9cf43f7a2edd29c8c897c5}
+      - {question: B-5, digest: dccd58165aa4bd2641661d5e5257899b047825dc1b3399d7ea114fab6acee61e}
       - {question: O-6, digest: c6be0341e720fdade1d9e029acc8fa1115816760ab51be344c2fb3526ea748f8}
       - {question: O-6, digest: fa71ecec07e80d39b69fd9ffe6cd68fa6457649df846780fdf4e6caeb8e0fb14}

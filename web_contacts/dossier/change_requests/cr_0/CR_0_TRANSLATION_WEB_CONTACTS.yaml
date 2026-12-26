@@ -4,6 +4,8 @@ actor.person:
   from:
     - actor.person
     - policy.roles
+    - policy.sign_in
+    - policy.trust_sign_in
   feeds:
     - B-4
   label: decision
@@ -12,7 +14,14 @@ actor.person:
     actor: person
     kind: person
     sample_name: fakepeachy@gmail.com
-    identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
+    identified_by: a mailed link
+    proves:
+      - controls the address
+    lasts: until the person signs out or the server stops
+    trusts:
+      covers: only the person opens mail sent to their address
+      looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+      look_again: when web_contacts keeps more about a person than their names, addresses and KYC grounds
 actor.contacts_administrator:
   kind: actor
   title: The contacts administrator
@@ -20,6 +29,8 @@ actor.contacts_administrator:
     - actor.contacts_administrator
     - policy.roles
     - policy.found_by_email
+    - policy.sign_in
+    - policy.trust_sign_in
   feeds:
     - B-4
   label: decision
@@ -28,22 +39,38 @@ actor.contacts_administrator:
     actor: contacts administrator
     kind: role
     sample_name: bachipeachy@gmail.com
-    identified_by: the email address of a person who holds the role contacts administrator, which the domain owner assigns and revokes. The person proves the address by opening the sign-in link the platform mails to it.
-actor.member_domain:
+    identified_by: a mailed link
+    proves:
+      - controls the address
+    lasts: until the person signs out or the server stops
+    trusts:
+      covers: only the person opens mail sent to their address
+      looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+      look_again: when web_contacts keeps more about a person than their names, addresses and KYC grounds
+actor.web_fun:
   kind: actor
-  title: Another member domain
+  title: web_fun, the games
   from:
-    - actor.member_domain
+    - actor.web_fun
     - policy.roles
+    - policy.members
+    - policy.trust_members
   feeds:
     - B-4
   label: decision
   since: CR_0
   value:
-    actor: member domain
+    actor: web_fun
     kind: member
-    sample_name: member domain
-    identified_by: the name member domain, which the platform gives a call from another member of the federation, such as web_fun. Slice 2's federation names its members.
+    sample_name: web_fun
+    identified_by: a member's key
+    proves:
+      - holds the key
+    lasts: one message
+    trusts:
+      covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+      looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+      look_again: when somebody else runs the platform of a member
 actor.web_mail_client:
   kind: actor
   title: web_mail_client, the mail service
@@ -51,6 +78,8 @@ actor.web_mail_client:
     - actor.web_mail_client
     - privacy.other_members
     - policy.roles
+    - policy.members
+    - policy.trust_members
   feeds:
     - B-4
   label: decision
@@ -59,7 +88,30 @@ actor.web_mail_client:
     actor: web_mail_client
     kind: member
     sample_name: web_mail_client
-    identified_by: the name web_mail_client, which the platform gives a reply or a request it relays from that member. The service reads that name and never grants it.
+    identified_by: a member's key
+    proves:
+      - holds the key
+    lasts: one message
+    trusts:
+      covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+      looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+      look_again: when somebody else runs the platform of a member
+separation.own_contact:
+  kind: separation
+  title: A contacts administrator and their own contact
+  from:
+    - policy.own_record
+  feeds:
+    - B-9
+  label: decision
+  since: CR_0
+  value:
+    operations:
+      - forget contact
+      - retry notice
+      - confirm non-delivery
+    own_record: allowed
+    reason: every person may ask to be forgotten, and neither step about a notice decides anything about the administrator
 deadline.notice:
   kind: deadline
   title: A notice that waits too long fails
@@ -113,12 +165,10 @@ profile.problem:
     statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
     leaves_out:
       - KYC review, which CR_1 adds.
-      - Login and its link, which a later slice adds.
       - Opening a wallet, which web_wallet does after KYC.
       - The other members' check of each caller, which each member adds.
       - A forget request to another member, which CR_1 adds with web_wallet's enrollment.
-      - A person's view of their own contact, which comes with login.
-      - Real sign-in security.
+      - A page that finds a person's own contact by the address they signed in with.
 profile.owner:
   kind: owner
   title: Who decides this domain?
@@ -235,7 +285,6 @@ profile.workflows:
     - scope.later
     - policy.asks_notice
     - scope.kyc_review
-    - scope.login
     - scope.open_wallet
     - scope.verify_callers
   feeds: []
@@ -283,10 +332,9 @@ profile.workflows:
       plan: every member that keeps a record about a person forgets them, and a missing answer shows
     - change: later
       workflow:
-        - log in
         - show my contact
         - retry wallet notice
-      plan: login, a person's own view, and a wallet notice sent again
+      plan: a person's own view, and a wallet notice sent again
 event.contact_registered:
   kind: event
   title: A contact registered
@@ -561,6 +609,24 @@ listener.address:
       - input: contact
         field: reference
     reason: web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds
+listener.registration:
+  kind: listener
+  title: web_fun asks whether a person is registered
+  from:
+    - workflow.verify_person
+    - policy.registration_service
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: verify person
+    request: registration
+    from: web_fun
+    inputs:
+      - input: current email
+        field: current email
+    reason: web_fun serves only a registered person, and web_contacts alone knows who is registered
 listener.notice_sent:
   kind: listener
   title: A sent notice completes the registration
@@ -690,6 +756,7 @@ record.contact:
     - policy.email_key
     - policy.no_other_change
     - policy.email_prepared
+    - policy.own_record
   feeds:
     - C-1
   label: decision
@@ -722,6 +789,7 @@ record.contact:
         unique_within: the service
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
+        names_principal: true
       registration email:
         type: text
         role: attribute
@@ -729,6 +797,7 @@ record.contact:
         unique_within: the service
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
+        names_principal: true
       web wallet:
         type: yes_no
         role: attribute
@@ -953,7 +1022,7 @@ register_contact/case.wants_no_wallet:
     because: a person who chooses No gets one sentence
 register_contact/case.unnamed_caller:
   kind: case
-  title: A caller the platform cannot name may not register
+  title: A caller who proves no address may not register
   from:
     - register_contact/case.unnamed_caller
     - testing.cast
@@ -975,7 +1044,33 @@ register_contact/case.unnamed_caller:
     shows:
       message: Registration is not available.
     keeps: only a trail entry
-    because: the authorization refuses a request with no name (S0)
+    because: a person signs in before they start anything (S0, policy.sign_in)
+register_contact/case.administrator_registers:
+  kind: case
+  title: The administrator registers like any other person
+  from:
+    - register_contact/case.administrator_registers
+    - testing.cast
+    - register_contact/testing.defaults
+    - register_contact/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: register contact
+    caller: person
+    given: no contacts
+    request:
+      first name: Bhash
+      last name: Ganti
+      current email: bachipeachy@gmail.com
+      web wallet: true
+    then: contact registered
+    shows:
+      message: Thank you for registering. We will send another email after a wallet is set up.
+    keeps: a contact awaiting its notice, with web wallet Yes, and a trail entry
+    because: no contact uses the address, and a person who holds a role registers like any other
 view_contact/case.own_contact:
   kind: case
   title: A person views their own contact
@@ -1371,7 +1466,7 @@ verify_person/case.registered:
   since: CR_0
   value:
     when: verify person
-    caller: member domain
+    caller: web_fun
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
@@ -1395,18 +1490,18 @@ verify_person/case.not_registered:
   since: CR_0
   value:
     when: verify person
-    caller: member domain
+    caller: web_fun
     given: no contacts
     request:
       current email: liam.adams@omnibachi.org
     then: person verified
     keeps: a trail entry
     because: the answer is not registered, and the member refuses Liam
-verify_person/case.only_member_domain:
+verify_person/case.only_web_fun:
   kind: case
-  title: Only a member domain verifies
+  title: Only web_fun verifies a person
   from:
-    - verify_person/case.only_member_domain
+    - verify_person/case.only_web_fun
     - testing.cast
     - verify_person/testing.defaults
     - verify_person/testing.notation
@@ -1426,7 +1521,7 @@ verify_person/case.only_member_domain:
     shows:
       message: Not authorized.
     keeps: only a trail entry
-    because: only a member domain verifies a person
+    because: only web_fun asks whether a person is registered
 verify_person/case.blank_address:
   kind: case
   title: A member verifies an address of spaces only
@@ -1442,7 +1537,7 @@ verify_person/case.blank_address:
   since: CR_0
   value:
     when: verify person
-    caller: member domain
+    caller: web_fun
     after:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
@@ -1796,7 +1891,7 @@ verify_person/case.notice_waits:
   since: CR_0
   value:
     when: verify person
-    caller: member domain
+    caller: web_fun
     after:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet, awaiting notice
@@ -2142,6 +2237,34 @@ service.address:
     reply_within: 30
     rule: web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it
     reason: web_mail_client sends the notice, and needs the address only while it sends
+service.registration:
+  kind: service
+  title: Another member asks whether a person is registered
+  from:
+    - policy.registration_service
+    - workflow.verify_person
+    - verify_person/step.answer
+    - setting.registration_wait
+  feeds:
+    - C-7
+  label: decision
+  since: CR_0
+  value:
+    service: registration
+    takes:
+      current email:
+        type: text
+    replies:
+      person verified:
+        gives:
+          registered:
+            type: yes_no
+      refused:
+        gives: {}
+    delivery: interactive
+    reply_within: 30
+    rule: web_contacts says only whether a registered contact has this current email
+    reason: every other member serves only a registered person, and learns nothing more about them
 term.contact:
   kind: term
   title: Contact
@@ -2422,11 +2545,12 @@ workflow.register_contact:
     authorization:
       actors:
         - person
-      when: actor.role == 'person'
+      needs:
+        - controls the address
       refuses_with: Registration is not available.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
-      reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (actor.contacts_administrator, actor.member_domain)
+      reason: any person may register. A caller who proves no address, asks in a role or is another member gets status S0 (actor.contacts_administrator, policy.sign_in)
     public:
       public_name: contacts.register
       result_classes:
@@ -2516,7 +2640,8 @@ workflow.view_contact:
       actors:
         - person
         - contacts administrator
-      when: actor.role == 'person' || actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
@@ -2602,7 +2727,8 @@ workflow.list_contacts:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any contact
@@ -2687,12 +2813,13 @@ workflow.change_contact_email:
     authorization:
       actors:
         - person
-      when: actor.role == 'person'
+      needs:
+        - controls the address
       guard: contact.current_email == actor.name
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
-      reason: only the person changes their own current email; staff and member roles never do (actor.contacts_administrator, actor.member_domain)
+      reason: only the person changes their own current email; the staff and other members never do (actor.contacts_administrator)
     public:
       public_name: contacts.change_email
       result_classes:
@@ -2784,7 +2911,8 @@ workflow.forget_contact:
       actors:
         - person
         - contacts administrator
-      when: actor.role == 'person' || actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
@@ -2817,7 +2945,8 @@ workflow.verify_person:
   title: Verify a person for another member
   from:
     - purpose.single_source
-    - actor.member_domain
+    - actor.web_fun
+    - policy.registration_service
     - verify_person/step.answer
     - policy.upkeep_refusal
     - workflow.verify_person
@@ -2844,7 +2973,7 @@ workflow.verify_person:
       current email:
         type: text
         required: true
-        means: the caller's email address, as the other member's platform names it
+        means: the email address the person proved to the member that asks
     outcomes:
       - person verified
       - refused
@@ -2861,8 +2990,7 @@ workflow.verify_person:
     answers: registered
     authorization:
       actors:
-        - member domain
-      when: actor.role == 'member domain'
+        - web_fun
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads any contact
@@ -2873,9 +3001,9 @@ workflow.verify_person:
         person verified: accepted
         refused: refused
     interface:
-      through: a call from another member domain
+      through: an interactive request from web_fun
       enters:
-        current email: the caller's email address
+        current email: the person's email address
       sees: registered, or not registered
       updates: nothing
     type: simple
@@ -2934,7 +3062,6 @@ workflow.complete_registration:
     authorization:
       actors:
         - web_mail_client
-      when: actor.role == 'web_mail_client'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3008,7 +3135,6 @@ workflow.fail_notice:
     authorization:
       actors:
         - web_mail_client
-      when: actor.role == 'web_mail_client'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3081,7 +3207,6 @@ workflow.mark_notice_uncertain:
     authorization:
       actors:
         - web_mail_client
-      when: actor.role == 'web_mail_client'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3164,7 +3289,8 @@ workflow.retry_notice:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3243,7 +3369,8 @@ workflow.confirm_non_delivery:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything
@@ -3314,7 +3441,6 @@ workflow.give_address:
     authorization:
       actors:
         - web_mail_client
-      when: actor.role == 'web_mail_client'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts reads the contact

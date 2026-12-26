@@ -10,19 +10,12 @@ envelope:
 declaration:
   workflow: web_contacts::DBWF_COMPLETE_WALLET_NOTICE
   grants:
-    - grant: command
-      command:
-        actors: [web_contacts::DBAC_WEB_MAIL_CLIENT]
-        authorization:
-          when: "actor.role == 'web_mail_client'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: "only the wallet notice's reply completes it (workflow.complete_wallet_notice)"
     - grant: reply_wallet_notice_notice_sent
       reply: {contract: web_mail_client::DBSC_WALLET_NOTICE, outcome: notice_sent}
       reason: the person knows their wallets are open once the notice reaches them
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 4a08774196d90edc0c545b28372ba1ae0d063edb773fd6c2e49d19d91fdc38ba}
+      - {question: B-5, digest: 92a1837193fab367b164191894e2436c95aa02a48b266c9529c6806c8e8cb32f}
       - {question: O-6, digest: 9bebe41938438b7b2d8e406986199813ec4d401167f6b4496859c7b85d745ebd}

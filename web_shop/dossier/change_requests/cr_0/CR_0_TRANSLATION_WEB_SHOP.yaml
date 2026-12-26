@@ -4,6 +4,8 @@ actor.shopkeeper:
   from:
     - actor.shopkeeper
     - policy.roles
+    - policy.sign_in
+    - policy.trust_sign_in
   feeds:
     - B-4
   label: decision
@@ -12,7 +14,14 @@ actor.shopkeeper:
     actor: shopkeeper
     kind: role
     sample_name: isha.adams@omnibachi.org
-    identified_by: the sign-in name of a person who holds the role shopkeeper, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+    identified_by: a mailed link
+    proves:
+      - controls the address
+    lasts: until the person signs out or the server stops
+    trusts:
+      covers: only the person opens mail sent to their address
+      looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+      look_again: when an order moves money
 actor.shopper:
   kind: actor
   title: The shopper
@@ -20,6 +29,8 @@ actor.shopper:
     - actor.shopper
     - policy.roles
     - term.shopper
+    - policy.sign_in
+    - policy.trust_web_contacts
   feeds:
     - B-4
   label: decision
@@ -31,13 +42,22 @@ actor.shopper:
     signs_in_through:
       from: web_contacts
       service: shopper
-    identified_by: web_contacts' reference for them, which the platform gives in place of their sign-in name. The service reads that reference and never grants it.
+    identified_by: a sign-in through a member
+    proves:
+      - controls the address
+    lasts: one request. The platform asks web_contacts each time
+    trusts:
+      covers: web_contacts names the right person
+      looked_at: web_contacts proves an address with a mailed link, and one contact holds each address
+      look_again: when web_contacts changes how it knows people
 actor.warehouse:
   kind: actor
   title: The warehouse
   from:
     - actor.warehouse
     - policy.roles
+    - policy.sign_in
+    - policy.trust_sign_in
   feeds:
     - B-4
   label: decision
@@ -45,15 +65,22 @@ actor.warehouse:
   value:
     actor: warehouse
     kind: role
-    apart_from:
-      - shopkeeper
     sample_name: liam.adams@omnibachi.org
-    identified_by: the sign-in name of a person who holds the role warehouse, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+    identified_by: a mailed link
+    proves:
+      - controls the address
+    lasts: until the person signs out or the server stops
+    trusts:
+      covers: only the person opens mail sent to their address
+      looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+      look_again: when an order moves money
 actor.web_contacts:
   kind: actor
   title: web_contacts, the member that forgets a person
   from:
     - actor.web_contacts
+    - policy.members
+    - policy.trust_members
   feeds:
     - B-4
   label: decision
@@ -62,7 +89,44 @@ actor.web_contacts:
     actor: web_contacts
     kind: member
     sample_name: web_contacts
-    identified_by: the name web_contacts, which the platform gives a service request it relays from that member
+    identified_by: a member's key
+    proves:
+      - holds the key
+    lasts: one message
+    trusts:
+      covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+      looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+      look_again: when somebody else runs the platform of a member
+separation.shop_and_warehouse:
+  kind: separation
+  title: The shopkeeper and the warehouse stay apart
+  from:
+    - policy.roles_apart
+  feeds:
+    - B-9
+  label: decision
+  since: CR_0
+  value:
+    roles:
+      - shopkeeper
+      - warehouse
+    reason: nobody both lists a unit and hands it out
+separation.own_orders:
+  kind: separation
+  title: The shop's staff and an order of their own
+  from:
+    - policy.own_record
+  feeds:
+    - B-9
+  label: decision
+  since: CR_0
+  value:
+    operations:
+      - pick order
+      - ship order
+      - expire order
+    own_record: allowed
+    reason: each step follows what the customer already did, and moves no money
 deadline.unpaid_order:
   kind: deadline
   title: An unpaid order expires after an hour
@@ -756,6 +820,7 @@ record.customer:
         required: false
         unique_within: the service
         refuses_with: You have already joined the shop.
+        names_principal: true
       stage:
         type: text
         role: lifecycle
@@ -1494,7 +1559,7 @@ ship_order/case.shopper_may_not:
     because: only the warehouse ships by hand
 view_unit/case.no_name:
   kind: case
-  title: A person with no name sees nothing
+  title: A person web_contacts does not vouch for sees nothing
   from:
     - view_unit/case.no_name
     - testing.shop
@@ -1517,7 +1582,7 @@ view_unit/case.no_name:
     shows:
       message: Not authorized.
     keeps: only a trail entry
-    because: a person must give a name, and the name is checked first
+    because: web_contacts gives the shop no reference for them, so the shop knows nobody
 place_order/case.sells_again:
   kind: case
   title: A cancelled unit sells again
@@ -2279,7 +2344,7 @@ term.shopkeeper:
   since: CR_0
   value:
     term: shopkeeper
-    means: the person who lists items and adds units: one who signs in as shopkeeper
+    means: the person who lists items and adds units: one who holds the role shopkeeper
 term.customer:
   kind: term
   title: Customer
@@ -2303,7 +2368,7 @@ term.warehouse:
   since: CR_0
   value:
     term: warehouse
-    means: the person who picks and ships: one who signs in as warehouse
+    means: the person who picks and ships: one who holds the role warehouse
 term.activity_trail:
   kind: term
   title: Activity trail
@@ -2413,7 +2478,8 @@ workflow.add_item:
     authorization:
       actors:
         - shopkeeper
-      when: actor.role == 'shopkeeper'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -2498,7 +2564,8 @@ workflow.add_unit:
     authorization:
       actors:
         - shopkeeper
-      when: actor.role == 'shopkeeper'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -2582,8 +2649,9 @@ workflow.place_order:
     authorization:
       actors:
         - shopper
+      needs:
+        - controls the address
       account: true
-      when: actor.role == 'shopper'
       refuses_with: Only a customer may do this. Join the shop first.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -2667,8 +2735,9 @@ workflow.pay_order:
     authorization:
       actors:
         - shopper
+      needs:
+        - controls the address
       account: true
-      when: actor.role == 'shopper'
       refuses_with: Only a customer may do this. Join the shop first.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -2751,7 +2820,8 @@ workflow.pick_order:
     authorization:
       actors:
         - warehouse
-      when: actor.role == 'warehouse'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -2835,7 +2905,8 @@ workflow.ship_order:
     authorization:
       actors:
         - warehouse
-      when: actor.role == 'warehouse'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -2921,8 +2992,9 @@ workflow.cancel_order:
     authorization:
       actors:
         - shopper
+      needs:
+        - controls the address
       account: true
-      when: actor.role == 'shopper'
       refuses_with: Only a customer may do this. Join the shop first.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -2999,11 +3071,12 @@ workflow.view_unit:
         - shopkeeper
         - shopper
         - warehouse
-      when: actor.role == 'shopkeeper' || actor.role == 'shopper' || actor.role == 'warehouse'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop reads anything
-      reason: anyone who gives a name may see a unit
+      reason: the shopkeeper, the warehouse and every shopper web_contacts vouches for may see a unit
     public:
       public_name: shop.view_unit
       result_classes:
@@ -3066,8 +3139,9 @@ workflow.join_shop:
     authorization:
       actors:
         - shopper
+      needs:
+        - controls the address
       account: true
-      when: actor.role == 'shopper'
       refuses_with: Only a person who holds a wallet may join.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -3147,7 +3221,8 @@ workflow.expire_order:
     authorization:
       actors:
         - shopkeeper
-      when: actor.role == 'shopkeeper'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything
@@ -3229,7 +3304,8 @@ workflow.list_orders:
       actors:
         - shopkeeper
         - warehouse
-      when: actor.role == 'shopkeeper' || actor.role == 'warehouse'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop reads anything
@@ -3303,8 +3379,9 @@ workflow.list_my_orders:
     authorization:
       actors:
         - shopper
+      needs:
+        - controls the address
       account: true
-      when: actor.role == 'shopper'
       refuses_with: Only a customer may do this. Join the shop first.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop reads anything
@@ -3379,7 +3456,6 @@ workflow.forget_customer:
     authorization:
       actors:
         - web_contacts
-      when: actor.name == 'web_contacts'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_shop changes anything

@@ -9,10 +9,9 @@ envelope:
     accepted_by: [web_shop_domain_owner]
 declaration:
   actor: shopkeeper
-  identified_by: declared_name
   declared_as: shopkeeper
   kind: role
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-4, digest: ea5f4e02ce202d709eb8d670494c5afc0b84b86bc0622415fa9b2baf552f80bf}
+      - {question: B-4, digest: bc3e4b9cdbe1953f621a9aef65487949672a80c17b7d5d5cf30dd13ce921e2fc}

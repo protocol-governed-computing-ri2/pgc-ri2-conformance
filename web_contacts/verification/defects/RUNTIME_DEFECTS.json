@@ -5,39 +5,184 @@
    "name": "two people register, and each changes their own address",
    "expect": null,
    "steps": [
-    {"ready": "created"},
-    {"caller": "fakepeachy@gmail.com", "operation": "contacts.register", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered"},
-    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
-    {"caller": "web_mail_client", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
-    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "current_email": "liam@omnibachi.org"}, "expect": "contact_email_changed"}
+    {
+     "ready": "created"
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "operation": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "web_wallet": false
+     },
+     "expect": "contact_registered"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "current_email": "liam.adams@omnibachi.org",
+      "first_name": "Liam",
+      "web_wallet": false
+     },
+     "expect": "contact_registered",
+     "as": "liam"
+    },
+    {
+     "caller": "web_mail_client",
+     "path": "reply_notice_notice_sent",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@liam"
+     },
+     "expect": "registration_completed"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "liam.adams@omnibachi.org",
+      "current_email": "liam@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    }
    ],
-   "store": {"records": {"contact": 2}}
+   "store": {
+    "records": {
+     "contact": 2
+    }
+   }
   },
   {
    "name": "K6: a run stops after its first write, and leaves no record",
    "law": "K6",
    "expect": "stopped",
    "steps": [
-    {"ready": "created"},
-    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered"},
-    {"stops_at": "trail", "of": "contacts.db"},
-    {"caller": "fakepeachy@gmail.com", "operation": "contacts.register", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "stopped", "fails_with": "a planted stop", "unchanged": true, "response": {}},
-    {"stops_at": "none", "of": "contacts.db"}
+    {
+     "ready": "created"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "current_email": "liam.adams@omnibachi.org",
+      "first_name": "Liam",
+      "web_wallet": false
+     },
+     "expect": "contact_registered"
+    },
+    {
+     "stops_at": "trail",
+     "of": "contacts.db"
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "operation": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "web_wallet": false
+     },
+     "expect": "stopped",
+     "fails_with": "a planted stop",
+     "unchanged": true,
+     "response": {}
+    },
+    {
+     "stops_at": "none",
+     "of": "contacts.db"
+    }
    ],
-   "store": {"records": {"contact": 1}}
+   "store": {
+    "records": {
+     "contact": 1
+    }
+   }
   },
   {
    "name": "G3: a caller names another person's contact",
    "law": "G3",
    "expect": "refused",
    "steps": [
-    {"ready": "created"},
-    {"caller": "fakepeachy@gmail.com", "operation": "contacts.register", "request": {"current_email": "fakepeachy@gmail.com", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
-    {"caller": "web_mail_client", "operation": "contacts.complete_registration", "request": {"contact": "@bachi"}, "expect": "registration_completed"},
-    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered"},
-    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "fakepeachy@gmail.com", "current_email": "mine@omnibachi.org"}, "expect": "refused", "refused_by": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard", "unchanged": true}
+    {
+     "ready": "created"
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "operation": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "web_wallet": false
+     },
+     "expect": "contact_registered",
+     "as": "bachi"
+    },
+    {
+     "caller": "web_mail_client",
+     "path": "reply_notice_notice_sent",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@bachi"
+     },
+     "expect": "registration_completed"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "current_email": "liam.adams@omnibachi.org",
+      "first_name": "Liam",
+      "web_wallet": false
+     },
+     "expect": "contact_registered"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "fakepeachy@gmail.com",
+      "current_email": "mine@omnibachi.org"
+     },
+     "expect": "refused",
+     "refused_by": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard",
+     "unchanged": true
+    }
    ],
-   "store": {"records": {"contact": 2}}
+   "store": {
+    "records": {
+     "contact": 2
+    }
+   }
+  },
+  {
+   "name": "G6: a caller only states the name of a person",
+   "law": "G6",
+   "expect": "refused",
+   "steps": [
+    {
+     "ready": "created"
+    },
+    {
+     "caller": "fakepeachy@gmail.com",
+     "operation": "contacts.register",
+     "request": {
+      "current_email": "fakepeachy@gmail.com",
+      "first_name": "Bachi",
+      "web_wallet": false
+     },
+     "expect": "refused",
+     "proves": "nothing",
+     "refused_by": "web_contacts::DEGS_REGISTER_CONTACT#needs",
+     "unchanged": true
+    }
+   ],
+   "store": {
+    "records": {
+     "contact": 0
+    }
+   }
   }
  ]
 }

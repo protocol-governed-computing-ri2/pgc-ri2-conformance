@@ -73,7 +73,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DEGS_SEND_NOTICE#command",
+   "in": "web_mail_client::DEGS_SEND_NOTICE#request_notice",
    "killed_by": [
     36
    ],
@@ -229,7 +229,7 @@
    "refuses_in": [
     36
    ],
-   "rule": "web_mail_client::DEGS_SEND_NOTICE#command"
+   "rule": "web_mail_client::DEGS_SEND_NOTICE#request_notice"
   }
  ],
  "run_cases": [
@@ -2240,6 +2240,7 @@
     },
     "place": "mailbox"
    },
+   "path": "request_notice",
    "public_name": "web_mail_client.send_notice",
    "request": {
     "reference": "9e1c47b2",

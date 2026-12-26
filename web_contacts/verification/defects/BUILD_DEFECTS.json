@@ -202,8 +202,14 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "for x in auth[\"actors\"]],",
-    "new": "for x in auth[\"actors\"]] + [plain(f\"{ns}::DBAC_STRANGER\")],"
+    "old": "for x in commands],\n",
+    "new": "for x in commands] + [plain(f\"{ns}::DBAC_STRANGER\")],\n"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_run_cases.py",
+    "old": "[actors[w] for w in (command or {}).get(\"actors\") or []]",
+    "new": "[actors[w] for w in (command or {}).get(\"actors\") or [] if w in actors]"
    }
   ],
   "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
@@ -218,7 +224,7 @@
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
     "old": "    for pol in listens:\n        if \"request\" in pol:",
-    "new": "    grants[0][\"event\"] = {\"event\": \"web_mail_client::DBEV_SENT\"}\n    for pol in listens:\n        if \"request\" in pol:"
+    "new": "    if grants: grants[0][\"event\"] = {\"event\": \"web_mail_client::DBEV_SENT\"}\n    for pol in listens:\n        if \"request\" in pol:"
    }
   ],
   "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
@@ -412,12 +418,12 @@
    {
     "do": "replace",
     "file": "platforms/registry/platform-policy/KIND_DEFINITION/PPKD_ACTOR.md",
-    "old": "identified_by: {position: 2,",
-    "new": "identified_by: {position: 1,"
+    "old": "    kind: {position: 3,",
+    "new": "    kind: {position: 1,"
    }
   ],
   "expect": "refused at stage 5, genesis seal: the cause is construction or a check",
-  "names": "PPKD_ACTOR.md · platform::PPCN_MODEL_RULES#typed_value (every field holds a value of its declared type) · declaration_value_misfits_contract declaration.fields: O1: the positions here are 1, 6, 3, 1, 5, 7, 4, and 7 fields take each number from 1 to 7 once"
+  "names": "PPKD_ACTOR.md · platform::PPCN_MODEL_RULES#typed_value (every field holds a value of its declared type) · declaration_value_misfits_contract declaration.fields: O1: the positions here are 1, 2, 1, 4, and 4 fields take each number from 1 to 4 once"
  },
  {
   "name": "M5: a workflow leaves out a record type it reads",
@@ -457,8 +463,8 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "            \"paths\": [{\"path\": \"command\", \"command\": {\n                \"operation_identity\": plain(pub[\"public_name\"]),",
-    "new": "            \"paths\": [{\"path\": \"command\", \"command\": {\n                \"operation_identity\": plain(\"contacts.serve\"),"
+    "old": "command_path = [{\"path\": \"command\", \"command\": {\n            \"operation_identity\": plain(pub[\"public_name\"]),",
+    "new": "command_path = [{\"path\": \"command\", \"command\": {\n            \"operation_identity\": plain(\"contacts.serve\"),"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
@@ -504,6 +510,12 @@
     "file": "tools/lanes/ledger_to_policy.py",
     "old": "\"required\": [plain(c) for c in capabilities]",
     "new": "\"required\": [plain(c) for c in capabilities if c != \"view_contact\"]"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "\"facts_needed\": needed}",
+    "new": "\"facts_needed\": [n for n in needed if str(n[\"operation\"]) != \"view_contact\"]}"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
@@ -649,5 +661,80 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.intent.inputs: K4: optional input middle_name states no when_empty value"
+ },
+ {
+  "name": "U2: a command grant admits a member",
+  "law": "U2",
+  "rule": "declared_interaction",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "for x in commands],\n",
+    "new": "for x in commands] + [plain(f\"{ns}::DBAC_WEB_MAIL_CLIENT\")],\n"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.grants: U2: web_contacts::DEGS_CHANGE_CONTACT_EMAIL#command lets the member web_contacts::DBAC_WEB_MAIL_CLIENT start the workflow by command, and a member starts one by a request, a reply or an event"
+ },
+ {
+  "name": "G4: an identification claims a fact its method does not prove",
+  "law": "G4",
+  "rule": "identification_within_boundary",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"proves\": [ledger.FACTS[f] for f in act[\"proves\"]]",
+    "new": "\"proves\": [ledger.FACTS[\"holds the key\"]]"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.method: G4: web_contacts::DEID_CONTACTS_ADMINISTRATOR identifies web_contacts::DBAC_CONTACTS_ADMINISTRATOR by mailed_link, and the platform boundary supports no such method that proves holds_the_key"
+ },
+ {
+  "name": "G5: a grant needs other facts than the constitution sets",
+  "law": "G5",
+  "rule": "known_well_enough",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "**({\"facts_needed\": needed} if needed else {}), ",
+    "new": ""
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.grants: G5: web_contacts::DEGS_CHANGE_CONTACT_EMAIL#command needs controls_the_address about its caller, and the constitution sets nothing for change_contact_email"
+ },
+ {
+  "name": "G7: the constitution leaves out whether a role may act on its holder's own record",
+  "law": "G7",
+  "rule": "acts_kept_apart",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "**({\"separations\": separations} if separations else {}),\n",
+    "new": "\n"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.grants: G7: a role may start web_contacts::DBWF_CONFIRM_NON_DELIVERY, which changes a record about a person, and no separation of the constitution says whether its holder may act on their own"
+ },
+ {
+  "name": "S13: a guard compares the caller with a field that names nobody",
+  "law": "S13",
+  "rule": "owner_checked",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "if f.get(\"names_principal\") is not None:",
+    "new": "if False:"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S13: a guard of web_contacts::DBWF_CHANGE_CONTACT_EMAIL compares the caller with current_email, which web_contacts::DPRT_CONTACT does not say names a person"
  }
 ]

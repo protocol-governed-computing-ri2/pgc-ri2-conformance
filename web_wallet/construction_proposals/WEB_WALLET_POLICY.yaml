@@ -1,16 +1,16 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_POLICY
 name: web_wallet.0@local_unsigned.0
-baseline: 2db0eec63863cc915b4fdcf2aa62276b37250080119d5d4f7421d4b1c8b6de61
+baseline: 68b1209a20142f41ef7ac6477a3eeac37ce4cccdbaef404506d003e999edc88f
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
   - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: e63dd7a1531d8ff87dccb985225717087bcc0e676368c526173f1b51c4f395ab}
-  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 7152d03fd2fbe798b4bee94f5e3883e2d0f3cb1a4cf416a7e22a6959c94b065d}
+  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 2c50f4f5ca86b002c7529942aea735e1d67098ed433aeea02c71410aa5e0c5cf}
   - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: 46859ef0814b3e6c638ca5b6aaac35195be2bed9c6ec1b921c7d01df080c24e8}
-  - {identity: web_wallet::DPRT_USER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_USER.yaml, sha256: 0e62480a337c745679c1355bf2856ec0268ff81a538c8f2699fafa0d8cb007a7}
+  - {identity: web_wallet::DPRT_USER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_USER.yaml, sha256: 89e649869b68ba92687585aeba6b89b88b1f5fe6cafb2b0db19322927488e41e}
   - {identity: web_wallet::DPRT_WALLET, file: ../registry/domain-policy/RECORD_TYPE/DPRT_WALLET.yaml, sha256: 928ea017f43b6f697b98b8b115a4facebf05a23876070c075eab611a798ccc87}
   - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: f28f75520a84a6944010037859aa9169e05e038f2c7fb87a62e8bcee0274e206}
   - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: 4e2a478525ba0ce5cb782324a11c44d0bcd267987a3d7c391f10ce911cef03db}

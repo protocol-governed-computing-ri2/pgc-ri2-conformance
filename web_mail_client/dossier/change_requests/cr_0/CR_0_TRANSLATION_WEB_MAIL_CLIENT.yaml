@@ -5,6 +5,8 @@ actor.mailbox_owner:
     - actor.mailbox_owner
     - list_inbox/rule.permission
     - policy.roles
+    - policy.sign_in
+    - policy.trust_sign_in
   feeds:
     - B-4
   label: decision
@@ -13,7 +15,14 @@ actor.mailbox_owner:
     actor: mailbox owner
     kind: role
     sample_name: fakepeachy@gmail.com
-    identified_by: the sign-in name of a person who holds the role mailbox owner, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+    identified_by: a mailed link
+    proves:
+      - controls the address
+    lasts: until the person signs out or the server stops
+    trusts:
+      covers: only the person opens mail sent to their address
+      looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+      look_again: when somebody can reach the pages from another machine
 actor.web_contacts:
   kind: actor
   title: web_contacts, the contacts service
@@ -22,6 +31,8 @@ actor.web_contacts:
     - policy.notice_service
     - policy.asks_address
     - policy.roles
+    - policy.members
+    - policy.trust_members
   feeds:
     - B-4
   label: decision
@@ -30,7 +41,14 @@ actor.web_contacts:
     actor: web_contacts
     kind: member
     sample_name: web_contacts
-    identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+    identified_by: a member's key
+    proves:
+      - holds the key
+    lasts: one message
+    trusts:
+      covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+      looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+      look_again: when somebody else runs the platform of a member
 binding.list_inbox:
   kind: binding
   title: Where each capability runs
@@ -1873,7 +1891,7 @@ term.mailbox_owner:
   since: CR_0
   value:
     term: mailbox owner
-    means: the only actor who may list the inbox, and open, mark or send a message: a person who types exactly mailbox owner in the page's name field
+    means: the only actor who may list the inbox, and open, mark or send a message: a person who holds the role mailbox owner
 term.name:
   kind: term
   title: Name
@@ -1885,7 +1903,7 @@ term.name:
   since: CR_0
   value:
     term: name
-    means: the name a person declares in the page's name field
+    means: the name the platform knows a caller by, the email address they signed in with
 term.debug_log:
   kind: term
   title: Debug log
@@ -2051,6 +2069,7 @@ workflow.list_inbox:
     - workflow.list_inbox
     - list_inbox/input.prepare
     - policy.roles
+    - policy.sign_in
   feeds:
     - O-1
     - B-5
@@ -2078,7 +2097,8 @@ workflow.list_inbox:
     authorization:
       actors:
         - mailbox owner
-      when: actor.role == 'mailbox owner'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches the mailbox
@@ -2098,7 +2118,7 @@ workflow.list_inbox:
     interface:
       through: a web page on this machine
       enters:
-        name: required, declared and taken on trust
+        name: the email address the mailbox owner signed in with
         page: which page of the inbox to show, 1 when left empty
       sees: the inbox, 50 messages to a page, newest first, each with its sender, subject, date and its unread, flagged and attachment marks, and whether older messages exist
       updates: nothing
@@ -2140,6 +2160,7 @@ workflow.open_message:
     - workflow.open_message
     - open_message/message
     - policy.roles
+    - policy.sign_in
   feeds:
     - O-1
     - B-5
@@ -2167,7 +2188,8 @@ workflow.open_message:
     authorization:
       actors:
         - mailbox owner
-      when: actor.role == 'mailbox owner'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches the mailbox
@@ -2187,7 +2209,7 @@ workflow.open_message:
     interface:
       through: a web page on this machine
       enters:
-        name: required, declared and taken on trust
+        name: the email address the mailbox owner signed in with
         message: the id of the message to open, from the inbox list
       sees: one message's sender, recipients, subject, date and plain text, and its read, flagged and attachment marks
       updates: nothing
@@ -2231,6 +2253,7 @@ workflow.mark_message:
     - mark_message/message
     - mark_message/mark
     - policy.roles
+    - policy.sign_in
   feeds:
     - O-1
     - B-5
@@ -2262,7 +2285,8 @@ workflow.mark_message:
     authorization:
       actors:
         - mailbox owner
-      when: actor.role == 'mailbox owner'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches the mailbox
@@ -2282,7 +2306,7 @@ workflow.mark_message:
     interface:
       through: a web page on this machine
       enters:
-        name: required, declared and taken on trust
+        name: the email address the mailbox owner signed in with
         message: the id of the message to mark, from the message page
         mark: read, unread, flagged or unflagged
       sees: whether the mark was set
@@ -2330,6 +2354,7 @@ workflow.send_message:
     - workflow.send_message
     - send_message/to
     - policy.roles
+    - policy.sign_in
   feeds:
     - O-1
     - B-5
@@ -2366,7 +2391,8 @@ workflow.send_message:
     authorization:
       actors:
         - mailbox owner
-      when: actor.role == 'mailbox owner'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches the mailbox
@@ -2384,7 +2410,7 @@ workflow.send_message:
     interface:
       through: a web page on this machine
       enters:
-        name: required, declared and taken on trust
+        name: the email address the mailbox owner signed in with
         to: one or more email addresses, separated by commas
         subject: the subject, which may be left out
         text: the message's plain text, which may be left out
@@ -2437,6 +2463,7 @@ workflow.send_notice:
     - privacy.address
     - privacy.mail_door
     - policy.roles
+    - policy.members
   feeds:
     - O-1
     - B-5
@@ -2488,7 +2515,6 @@ workflow.send_notice:
     authorization:
       actors:
         - web_contacts
-      when: actor.role == 'web_contacts'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before the service reaches web_contacts or the mailbox

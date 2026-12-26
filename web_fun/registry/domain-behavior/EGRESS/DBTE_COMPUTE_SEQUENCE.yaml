@@ -31,5 +31,5 @@ declaration:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:
       - {question: B-6, digest: 83d12c1845e542a609d90cf615860c9a37192d5b44d089fa18729f56635fd646}
-      - {question: P-3, digest: d2fcf0c9fc8940a76020f2ef885a045ebbc82740c3e4bff581c472367d91ac07}
+      - {question: P-3, digest: 837a8ebafe58072af439cc337876f31828eb881589c3abdfa6638fd8fffd366d}
       - {question: O-1, digest: 369e39f0007a1e3a287863fcfa2196f1c22399543d1e73d15104a6a53c8f3c80}

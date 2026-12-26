@@ -13,7 +13,7 @@ declaration:
   reply_within: 30
   rule:
     constitution: web_contacts::DPCN_WEB_CONTACTS
-    requirement: WC-302
+    requirement: WC-303
   takes:
     name: {holds: text, required: true}
   replies:

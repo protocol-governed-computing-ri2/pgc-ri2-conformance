@@ -13,13 +13,11 @@ declaration:
     - grant: command
       command:
         actors: [web_shop::DBAC_SHOPPER]
-        authorization:
-          when: "actor.role == 'shopper'"
-          refuses_with: Only a person who holds a wallet may join.
-          checked: before_the_entries
-          account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: admit}
+        needs: [controls_the_address]
+        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: admit}
       reason: "web_contacts vouches for a wallet holder, and the shop trusts that"
+  refuses_with: Only a person who holds a wallet may join.
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 5660fffb949618c247414a1a8223b30b18ff9f26b19059fe3f31e60199a75948}
+      - {question: B-5, digest: 98dc9df169a0612c6bc249965722d27406bf5d6c7a16838c1023ab9dbd73fa0a}

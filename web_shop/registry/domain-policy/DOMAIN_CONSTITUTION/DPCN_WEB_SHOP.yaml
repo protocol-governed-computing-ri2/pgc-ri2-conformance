@@ -53,6 +53,16 @@ declaration:
       evidence: observational
       title: "forget: queued delivery"
       reason: "web_shop acts once on each forget request, and its reply never tells whether the person was a customer"
+    - requirement: WS-401
+      checked: execution
+      evidence: observational
+      title: nobody is shopkeeper and warehouse at once
+      reason: nobody both lists a unit and hands it out
+    - requirement: WS-402
+      checked: execution
+      evidence: observational
+      title: "a role's holder may act on their own record in pick order, ship order, expire order"
+      reason: "each step follows what the customer already did, and moves no money"
   conditions:
     - condition: add_item_rule_1
       over: request
@@ -72,22 +82,40 @@ declaration:
   capabilities:
     required: [add_item, add_unit, place_order, pay_order, pick_order, ship_order, cancel_order, view_unit, join_shop, expire_order, list_orders, list_my_orders, forget_customer]
     permitted: []
+  facts_needed:
+    - {operation: add_item, facts: [controls_the_address]}
+    - {operation: add_unit, facts: [controls_the_address]}
+    - {operation: place_order, facts: [controls_the_address]}
+    - {operation: pay_order, facts: [controls_the_address]}
+    - {operation: pick_order, facts: [controls_the_address]}
+    - {operation: ship_order, facts: [controls_the_address]}
+    - {operation: cancel_order, facts: [controls_the_address]}
+    - {operation: view_unit, facts: [controls_the_address]}
+    - {operation: join_shop, facts: [controls_the_address]}
+    - {operation: expire_order, facts: [controls_the_address]}
+    - {operation: list_orders, facts: [controls_the_address]}
+    - {operation: list_my_orders, facts: [controls_the_address]}
+  separations:
+    - {requirement: WS-401, roles: [shopkeeper, warehouse]}
+    - {requirement: WS-402, operations: [pick_order, ship_order, expire_order], own_record: allowed}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 3a10360523fdfdeb2c3cf0f931d555dfaf8aa0fdde1f91920e5cf023fae97fb4}
-      - {question: B-5, digest: 921631faa3f0cb092435afbf16d7fce8017a2875ae0a42de2bf55fbc9f9f6f59}
-      - {question: B-5, digest: 0e76abbd1d6cbbf3eb21706d4628cb731dc1e6c62a5920ffff8eeb9369a32455}
-      - {question: B-5, digest: f23195484ff91f688c08e4ad958bd8275d5e40735bafa0572270c34667a62b15}
-      - {question: B-5, digest: 12357f49fb38d93ace0ba5600717b05f698c4a42bcdd81ff68f8809f7943cf9f}
-      - {question: B-5, digest: bc2054d2b61bd0d2c1439ff3b5649caf95462c4a298d855f477d202f60332f3a}
-      - {question: B-5, digest: 2765b3c87f9bb75483f78b36be6a73d13be2cae90ebc26eab2923e32dd630345}
-      - {question: B-5, digest: 788f1743782f96aeda35603b7446c985176ea0fc7f32f1581df7dd69d4e25c2a}
-      - {question: B-5, digest: 5660fffb949618c247414a1a8223b30b18ff9f26b19059fe3f31e60199a75948}
-      - {question: B-5, digest: 198a826024c0ae1e012a045e81f0c8fd0b8d4cc8ca15d729ce7216acaabb7116}
-      - {question: B-5, digest: 2de50b7715cf85839da868df726cf8f4f716450e0d041165398c56ce3646cfea}
-      - {question: B-5, digest: 97d43baffd5f9289b94d64c1a4bae6abd29ec90db93888465720001355b8f030}
-      - {question: B-5, digest: d81424a5d4a29ec80f3dbcba69017a980e63c08148bbfca468ae47b85769ae2d}
+      - {question: B-5, digest: 8d0adeab7475be0f53fcfef9604db9c526d3ed65a04206e5eda17d642472eda8}
+      - {question: B-5, digest: 0254a6a19304c9b16adb930ed2057e1368e312de22e997a519f821fabd06c7ff}
+      - {question: B-5, digest: 51de8fb73bf93f6bff950bc7c8d212dbb57c474f0484183f4aafac3256ca55d0}
+      - {question: B-5, digest: 74b340bf6744401f5b7986b10ac69b6a9b1a3f091cfea7558a59b5b6ad380c5f}
+      - {question: B-5, digest: 89de03e34f654c43460c5a90a160f33937a324fcc9aeb26bbe4dcbe5b9732cae}
+      - {question: B-5, digest: a9941997bcc5d223bda784ff96f80d86461f38ce7eded8005ccebc850d72d807}
+      - {question: B-5, digest: 29ef1108d8f0ce4edb77638dc41c48be645966be05636f770138dc5c41b8af11}
+      - {question: B-5, digest: 42d4d979806b65e3699c7aabc8f06d7077ff1d5b96f8c32e31075a4431f67974}
+      - {question: B-5, digest: 98dc9df169a0612c6bc249965722d27406bf5d6c7a16838c1023ab9dbd73fa0a}
+      - {question: B-5, digest: 7785bd75e306ee5c9128660db2fad303d24d4fd18e6cc836f038fdaf8cdf660f}
+      - {question: B-5, digest: 58b091d2721ab738295c33fd452bbcb881d411686a76150531b6d9037003465f}
+      - {question: B-5, digest: a12f7d0eb00eda8509a4e7721f5580758773a894ed320bf2d07721c9af71a4fc}
+      - {question: B-5, digest: f41edbe384c25a7c771df5bc317f457916ddfd71e0336eab6a35b593c031e3a4}
+      - {question: B-9, digest: c55efbf51ef21c2a4b635f1132e6cfc9e950a60f21cdca722c77454e677df34e}
+      - {question: B-9, digest: add0e1c28877607d2a1a0836fb28c34f662303bb282f846c03ae34607a721c3e}
       - {question: O-2, digest: 45b9b3ed90a4f3b4d0a363250b2cb8e5fb4a383736229ba8c9cffce1abfcf4a9}
       - {question: O-2, digest: 561117530185b6ac3bc755b7f6a8917fad40f76fdcb8c574f88c954a145b2094}
       - {question: O-2, digest: 532ecb655cc77376030df4bcb17d10f3410bb4c43fe4910e80e0839db74936e4}

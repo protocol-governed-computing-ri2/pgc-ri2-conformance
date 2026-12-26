@@ -10,16 +10,12 @@ envelope:
 declaration:
   workflow: web_contacts::DBWF_REQUEST_WALLET_NOTICE
   grants:
-    - grant: command
-      command:
-        actors: [web_contacts::DBAC_WEB_WALLET]
-        authorization: {when: "actor.role == 'web_wallet'", refuses_with: Not authorized., checked: before_the_entries}
-      reason: "only web_wallet's enrollment reply starts the wallet notice (workflow.request_wallet_notice)"
     - grant: reply_enroll_user_enrolled
       reply: {contract: web_wallet::DBSC_ENROLL, outcome: user_enrolled}
       reason: "the person's wallets are open, so web_contacts tells them"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 74357ec2555c23eca1d9da40e72bcd13b1b4a615bf7dc01819f79b36a2563708}
+      - {question: B-5, digest: 2744645ce44dccbebc7113711f270b27c0529f21caa747ed57fe07b046cd1772}
       - {question: O-6, digest: 0e50789cbbf5c8bf1c2cca7eccc6ca4451d751c2fcabbfba2e4fe86929c72c30}

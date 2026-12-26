@@ -42,8 +42,8 @@
 | `term.mail_server` | Gmail's server, which the service reaches through IMAP | Mailbox |
 | `term.app_password` | The password Gmail issues for one application, kept only in the secrets file | Secrets file |
 | `term.secrets_file` | The file on the person's machine that holds their name, Gmail address and app password | Execution record |
-| `term.mailbox_owner` | The only actor who may list the inbox, and open, mark or send a message: a person who types exactly `mailbox owner` in the page's name field | Name |
-| `term.name` | The name a person declares in the page's name field | Mailbox owner |
+| `term.mailbox_owner` | The only actor who may list the inbox, and open, mark or send a message: a person who holds the role `mailbox owner` | Name |
+| `term.name` | The name the platform knows a caller by: the email address they signed in with | Mailbox owner |
 | `term.debug_log` | The platform's timestamped log of each run's start and end, for troubleshooting | Activity trail |
 | `term.activity_trail` | The list of every request, admitted or refused, in order, with its time, status and event. It holds no page, content or name | Debug log |
 | `term.plain_text` | The part of a message written without formatting, which the service shows. The service shows no HTML | Message |
@@ -59,10 +59,14 @@
 
 | Name | How we recognize them | What they do | What they may never do |
 | --- | --- | --- | --- |
-| `actor.mailbox_owner` | A person of the staff, by their sign-in name, who acts as `mailbox owner` while they hold the role. The cases use Bachi Peachy, `fakepeachy@gmail.com`, from the cast | Sets up the mailbox once, at first start; lists the inbox; opens, marks and sends messages | Use the service under any other name |
-| `actor.web_contacts` | A member. The name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it | Asks for a notice to a registered person, naming the person by its own reference. Gives the person's address when web_mail_client asks for it | Send any other message, or read the inbox |
+| `actor.mailbox_owner` | A role. A person of the staff, by the email address they prove with a sign-in link, who acts as `mailbox owner` while they hold the role. The cases use Bachi Peachy, `fakepeachy@gmail.com`, from the cast | Sets up the mailbox once, at first start; lists the inbox; opens, marks and sends messages | Use the service under any other name |
+| `actor.web_contacts` | A member. By its key, as `policy.members` says | Asks for a notice to a registered person, naming the person by its own reference. Gives the person's address when web_mail_client asks for it | Send any other message, or read the inbox |
 
-1. `policy.roles` · The mailbox owner is a role. The domain owner assigns it and revokes it, and a person acts in it only while they hold it. Each workflow admits its caller by the kind of actor they act as: the mailbox owner by role, and web_contacts by its name.
+1. `policy.roles` · The mailbox owner is a role. The domain owner assigns it and revokes it, and a person acts in it only while they hold it. Each workflow admits its caller by the kind of actor they act as: the mailbox owner by role, and web_contacts as a member.
+2. `policy.sign_in` · The platform mails a sign-in link to the address a person gives. Opening the link proves that the person controls that address. The link works once, within 15 minutes, and the sign-in lasts until the person signs out or the server stops. Every workflow a person starts, for themselves or in a role, needs that proof. So a caller who only states a name starts nothing. A person with two addresses counts as two people.
+3. `policy.trust_sign_in` · We trust that only the person opens mail sent to their address. We looked at the link: it works once and soon ends, and the browser keeps only the session's random identifier. We look again when somebody can reach the pages from another machine.
+4. `policy.members` · Another member never starts a workflow here by command. It sends a request, a reply or an event. The platform knows the member by its key, which signs each message between two platforms. When one platform runs both members, it reads the message from the sender's own store.
+5. `policy.trust_members` · We trust that only the member holds its key, and that a platform which runs both members names each sender truthfully. We looked at the key: it signs every message and every answer. We look again when somebody else runs a member's platform.
 
 ### Workflows in delivery order
 
@@ -107,10 +111,10 @@
 3. `privacy.activity_trail` · Each request, admitted or refused, adds one entry to the activity trail: its position and time, the intent, the status shown, and the event announced. An entry holds no page, message id, mark, sender, recipient, address, subject, text or name. Support staff review the trail, and nobody changes or removes an entry.
 4. `privacy.address` · The address reaches only the step that sends the notice. It never appears in the activity trail, the reply to web_contacts, an event or an evidence record.
 5. `privacy.mail_door` · The platform's door to the mail server keeps only a digest of each send in its intents and receipts log, and never the address (D131).
-6. `privacy.no_content` · No log, record or announcement holds a message's content, sender, recipients, subject, an address or the app password. The name a person declares and the message id appear in no log, and the name in no result.
+6. `privacy.no_content` · No log, record or announcement holds a message's content, sender, recipients, subject, an address or the app password. The address a person signs in with and the message id appear in no log, and the address in no result.
 
 ### Rules for every workflow
 
-1. `policy.check_order` · The service checks the name first, then each entry in the order its child lists the refusals, before it reaches the mail server. It shows one status: the first refusal, or else the mail server's answer. The interaction ends when the service shows the status.
+1. `policy.check_order` · The service checks who asks first, then each entry in the order its child lists the refusals, before it reaches the mail server. It shows one status: the first refusal, or else the mail server's answer. The interaction ends when the service shows the status.
 2. `testing.stand_in` · Every case runs against a stand-in mail server on the person's machine, so none needs the network. Unless a case says otherwise, the inbox holds two messages: Ann's “Lunch on Friday”, message 1, dated Mon 2 Mar 2026 10:00, read; and Bob's “The report”, message 2, dated Tue 3 Mar 2026 09:30, unread, with an attachment. The sent folder starts empty.
 3. `testing.reference` · The notice's examples use the reference `9e1c47b2`, which web_contacts gives for Bachi Peachy from the cast. No example names a person to web_mail_client.

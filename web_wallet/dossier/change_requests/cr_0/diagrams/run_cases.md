@@ -9,6 +9,7 @@
 | enroll_user/case.only_web_contacts, Only web_contacts enrolls | no users | contact reference: a1f4e09c | refused | Not authorized. | in RI-2 |
 | open_wallet/case.another_wallet, The wallet operator opens another wallet | the user of enroll_user/case.enrolls, with its three wallets | user: @enroll_user/case.enrolls, kind: ETH | wallet opened | The wallet is open. | in RI-2 |
 | open_wallet/case.only_operator, Only the wallet operator opens a wallet | the user of enroll_user/case.enrolls | user: @enroll_user/case.enrolls, kind: ETH | refused | Not authorized. | in RI-2 |
+| open_wallet/case.own_wallet, A wallet operator opens no wallet of their own | the user of enroll_user/case.enrolls, who is the wallet operator | user: @enroll_user/case.enrolls, kind: ETH | refused | You may not open or close a wallet of your own. Ask another wallet operator. | in RI-2 |
 | list_wallets/case.operator_lists, The wallet operator lists the wallets | the user of enroll_user/case.enrolls, with its three wallets |  | wallets listed | — | in RI-2 |
 | list_wallets/case.only_operator, Only the wallet operator lists the wallets | the user of enroll_user/case.enrolls, with its three wallets |  | refused | Not authorized. | in RI-2 |
 | open_wallet/case.unknown_kind, A wallet's kind is ETH, BTC or USD | the user of enroll_user/case.enrolls, with its three wallets | user: @enroll_user/case.enrolls, kind: EUR | refused | The kind is ETH, BTC or USD. | in RI-2 |
@@ -36,5 +37,6 @@
 | open_wallet/case.revoked, A person whose role the owner revoked opens no wallet | the user of enroll_user/case.enrolls, with its three wallets | user: @enroll_user/case.enrolls, kind: ETH | refused | You do not hold the role wallet operator. | in RI-2 |
 | close_wallets/case.none_left, The operator closes a forgotten user's wallets again | the user of enroll_user/case.enrolls, forgotten, whose wallets closed | user: @enroll_user/case.enrolls | wallets closed | Every wallet of this user is closed. | in RI-2 |
 | close_wallets/case.still_active, An active user's wallets stay open | the user of enroll_user/case.enrolls, active, with its three wallets | user: @enroll_user/case.enrolls | refused, no forgotten user | No forgotten user has this User_ID. | in RI-2 |
+| close_wallets/case.own_wallets, A wallet operator closes no wallet of their own | the user of enroll_user/case.enrolls, who is the wallet operator | user: @enroll_user/case.enrolls | refused | You may not open or close a wallet of your own. Ask another wallet operator. | in RI-2 |
 | close_wallets/case.only_operator, web_contacts cannot close wallets | the user of enroll_user/case.enrolls, forgotten | user: @enroll_user/case.enrolls | refused | Not authorized. | in RI-2 |
 | close_wallets/case.none_opens_after, No wallet opens for a forgotten user | the user of enroll_user/case.enrolls, forgotten | user: @enroll_user/case.enrolls, kind: ETH | refused, user unknown | No user has this User_ID. | in RI-2 |

@@ -11,11 +11,10 @@ declaration:
   workflow: web_contacts::DBWF_CHANGE_CONTACT_EMAIL
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_PERSON]
-        authorization: {when: "actor.role == 'person'", refuses_with: Not authorized., checked: before_the_entries}
-      reason: "only the person changes their own current email; staff and member roles never do (actor.contacts_administrator, actor.member_domain)"
+      command: {actors: [web_contacts::DBAC_PERSON], needs: [controls_the_address]}
+      reason: "only the person changes their own current email; the staff and other members never do (actor.contacts_administrator)"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 1dd633c5fe8210e99e8a689794e561a3f660af342515bf506bd28f06d5ed798e}
+      - {question: B-5, digest: 09bc9cc5fba7afdde6480c83e5fd98510370cb12438447be8ab80d1a991f8c66}

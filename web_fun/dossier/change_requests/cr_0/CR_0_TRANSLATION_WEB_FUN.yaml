@@ -5,6 +5,8 @@ actor.collatz_user:
     - actor.collatz_user
     - term.name
     - policy.role
+    - policy.sign_in
+    - policy.trust_sign_in
   feeds:
     - B-4
   label: decision
@@ -13,7 +15,14 @@ actor.collatz_user:
     actor: collatz user
     kind: role
     sample_name: liam.adams@omnibachi.org
-    identified_by: the sign-in name of a person who holds the role collatz user, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+    identified_by: a mailed link
+    proves:
+      - controls the address
+    lasts: until the person signs out or the server stops
+    trusts:
+      covers: only the person opens mail sent to their address
+      looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+      look_again: when a game keeps something about its player
 binding.work_out_the_sequence:
   kind: binding
   title: work out the sequence
@@ -1072,7 +1081,7 @@ term.name:
   since: CR_0
   value:
     term: name
-    means: Declared caller name
+    means: The name the platform knows a caller by, the email address they signed in with
 workflow.compute_sequence:
   kind: workflow
   title: Compute sequence
@@ -1095,6 +1104,7 @@ workflow.compute_sequence:
     - compute_sequence/end.loop
     - compute_sequence/end.too_large
     - policy.role
+    - policy.sign_in
   feeds:
     - P-3
     - B-5
@@ -1133,11 +1143,12 @@ workflow.compute_sequence:
     authorization:
       actors:
         - collatz user
-      when: actor.role == 'collatz user'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       checked: before the entries
       keeps: nothing
-      reason: Exact declared name only
+      reason: only a person who holds the role collatz user plays, once they prove their address (policy.role, policy.sign_in)
     public:
       public_name: collatz.sequence
       result_classes:
@@ -1152,7 +1163,7 @@ workflow.compute_sequence:
     interface:
       through: a local web page
       enters:
-        name: required
+        name: the email address the player signed in with
         start: required
         step budget: optional, default 1000
       sees:

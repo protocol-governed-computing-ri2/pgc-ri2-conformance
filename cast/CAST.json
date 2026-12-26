@@ -1,5 +1,5 @@
 {
- "because": "Every conformance case and scenario draws its people from this cast, ten people in all, so a reader of data/ sees names they recognize, and no step makes up a person. web_contacts registers every person here first, and every other member serves only a registered person. Mail goes to the stand-in mail server; only the manual Gmail smoke test reaches a real mailbox. A person who wants a wallet has a real Gmail mailbox, so the notices and the wallet email reach a working client. The omnibachi.org addresses get mailboxes when web_mail_server serves them. Each person's roles are the role words the domains declare. A test drive passes them to serve, so a person acts in each role they hold without signing in again. Bhash Ganti owns every domain and holds every role but one of each pair a domain keeps apart: web_shop keeps the shopkeeper and the warehouse apart, so Bhash and Isha keep the shop, and Liam ships.",
+ "because": "Every conformance case and scenario draws its people from this cast, ten people in all, so a reader of data/ sees names they recognize, and no step makes up a person. web_contacts registers every person here first, and every other member serves only a registered person. Mail goes to the stand-in mail server; only the manual Gmail smoke test reaches a real mailbox. A person who wants a wallet has a real Gmail mailbox, so the notices and the wallet email reach a working client. The omnibachi.org addresses get mailboxes when web_mail_server serves them. Each person's roles are the role words the domains declare. A test drive passes them to serve, so a person acts in each role they hold without signing in again. Bhash Ganti owns every domain and holds every role but one of each pair a domain keeps apart: web_shop keeps the shopkeeper and the warehouse apart, so Bhash and Isha keep the shop, and Liam ships. Nobody decides their own KYC, so Isha is a second contacts administrator.",
  "people": [
   {
    "handle": "peachy",
@@ -61,7 +61,7 @@
    "real_mailbox": false,
    "web_wallet": "No",
    "roles": [
-    "shopkeeper"
+    "contacts administrator", "shopkeeper"
    ]
   },
   {

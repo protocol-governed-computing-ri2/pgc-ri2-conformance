@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `a67f8fd62e1d6d0d1872a3e04acf95ac7968f6c01aabd7be36691bd1b02a85cf` · `ed9ca49132e1898092506e7d66a7592473b7e48ef54944cd2f494e1e90862c77`
+merges: `34bd6b478aad823b111eb729b881ef51ef47dc18f77947b808dc8ada6a72170a` · `2c518006faaf02d790b77737fef38ac216a0447059574c6915984c43a9aa81c3`
 
 ## P. Problem
 
@@ -24,10 +24,8 @@ leaves_out:
   - Sending the wallet notice again.
   - A check that the person chose a wallet before KYC.
   - Changing the current email after a KYC decision.
-  - Login with a link, which a later slice adds.
   - The other members' check of each caller, which each member adds.
-  - A person's view of their own contact, which comes with login.
-  - Real sign-in security.
+  - A page that finds a person's own contact by the address they signed in with.
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -77,9 +75,9 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   messages:
     - Not authorized.
     - The contact is forgotten.
-- through: a call from another member domain
+- through: an interactive request from web_fun
   enters:
-    current email: the caller's email address
+    current email: the person's email address
   sees: registered, or not registered
   updates: nothing
   messages:
@@ -135,6 +133,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   updates: moves the contact to KYC accepted, and asks web_wallet to enroll the person
   messages:
     - Not authorized.
+    - You may not decide your own KYC. Ask another administrator.
     - KYC is accepted. web_wallet opens the person's wallets.
 - through: a web page
   enters:
@@ -143,6 +142,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   updates: moves the contact to KYC rejected
   messages:
     - Not authorized.
+    - You may not decide your own KYC. Ask another administrator.
     - KYC is rejected. The person gets no wallet.
 - through: an interactive request from web_wallet
   enters:
@@ -270,46 +270,90 @@ fields: `domain`, `surface`
 ```
 
 ### B-4 · actor · Who may call the domain, and how does the platform identify them?
-`many` · seeds `DBAC` · traces `6c` §5 (its boundary exposure), `5a`
-fields: `actor`, `identified_by`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (a federation member the manifest proves); `apart_from`, for a `role`, the other roles one principal never holds together with it; `signs_in_through`, for a person another member knows, that member and its service, `from` and `service`, through which the platform signs them in, so the domain sees them only under the reference that service gives
+`many` · seeds `DBAC`, `DEID` · traces `6c` §5 (its boundary exposure), `5a`
+fields: `actor`; `kind`, one of `person` (any signed-in principal acting as themselves), `role` (a principal acts in it only while they hold it) or `member` (another member of the federation, which never calls by command); `identified_by`, the method by which the platform knows them, one of `a mailed link`, `a member's key`, `a sign-in through a member` or `a declared name`; `signs_in_through`, for a sign-in through a member, that member and its service, `from` and `service`, so the domain sees the caller only under the reference that service gives; `proves`, the facts about the caller that the method proves, among `controls the address`, `holds the key` and `one principal per person`, or `[]` for a declared name; `lasts`, how long one identification lasts, and what ends it; `trusts`, what the method takes on trust: `covers`, `looked_at`, what the owner looked at before they decided to trust it, and `look_again`, when to look again
 ```yaml
 - actor: person
   kind: person
-  identified_by: the name the platform gives the caller, which names their current email address. In slice 1 a test identity names it, and the service takes it on trust.
+  identified_by: a mailed link
+  proves:
+    - controls the address
+  lasts: until the person signs out or the server stops
+  trusts:
+    covers: only the person opens mail sent to their address
+    looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+    look_again: when web_contacts keeps more about a person than their names, addresses and KYC grounds
 - actor: contacts administrator
   kind: role
-  identified_by: the email address of a person who holds the role contacts administrator, which the domain owner assigns and revokes. The person proves the address by opening the sign-in link the platform mails to it.
-- actor: member domain
+  identified_by: a mailed link
+  proves:
+    - controls the address
+  lasts: until the person signs out or the server stops
+  trusts:
+    covers: only the person opens mail sent to their address
+    looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+    look_again: when web_contacts keeps more about a person than their names, addresses and KYC grounds
+- actor: web_fun
   kind: member
-  identified_by: the name member domain, which the platform gives a call from another member of the federation, such as web_fun. Slice 2's federation names its members.
+  identified_by: a member's key
+  proves:
+    - holds the key
+  lasts: one message
+  trusts:
+    covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+    looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+    look_again: when somebody else runs the platform of a member
 - actor: web_mail_client
   kind: member
-  identified_by: the name web_mail_client, which the platform gives a reply or a request it relays from that member. The service reads that name and never grants it.
+  identified_by: a member's key
+  proves:
+    - holds the key
+  lasts: one message
+  trusts:
+    covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+    looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+    look_again: when somebody else runs the platform of a member
 - actor: web_wallet
   kind: member
-  identified_by: the name web_wallet, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+  identified_by: a member's key
+  proves:
+    - holds the key
+  lasts: one message
+  trusts:
+    covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+    looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+    look_again: when somebody else runs the platform of a member
 - actor: web_shop
   kind: member
-  identified_by: the name web_shop, which the platform gives a request or a reply it relays from that member. The service reads that name and never grants it.
+  identified_by: a member's key
+  proves:
+    - holds the key
+  lasts: one message
+  trusts:
+    covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+    looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+    look_again: when somebody else runs the platform of a member
 ```
 
-### B-5 · authorization · Which actors may call each operation, and when?
-`many` · seeds `DPCN`, `DEGS`, `DBAC`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the actors declare a kind, `actor.role`, the actor the caller acts as; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state operation checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+### B-5 · authorization · Who may start each operation, and what must the platform know about them?
+`many` · seeds `DPCN`, `DEGS`, `DBTI` · traces `2e`, `6c` §5
+fields: `operation`; `actors`, each person and role that may command the operation, and each member whose request or reply starts it (O-6); `needs`, for an operation a person or a role may command, the facts about the caller that the platform must have proved, in the words of B-4's `proves`; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state operation checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: register contact
   actors:
     - person
-  when: actor.role == 'person'
+  needs:
+    - controls the address
   refuses_with: Registration is not available.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: any person may register. A request with no name, or from a staff or member role, gets status S0 (actor.contacts_administrator, actor.member_domain)
+  reason: any person may register. A caller who proves no address, asks in a role or is another member gets status S0 (actor.contacts_administrator, policy.sign_in)
 - operation: view contact
   actors:
     - person
     - contacts administrator
-  when: actor.role == 'person' || actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
@@ -318,7 +362,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: list contacts
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any contact
@@ -326,17 +371,19 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: change contact email
   actors:
     - person
-  when: actor.role == 'person'
+  needs:
+    - controls the address
   guard: contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the person changes their own current email; staff and member roles never do (actor.contacts_administrator, actor.member_domain)
+  reason: only the person changes their own current email; the staff and other members never do (actor.contacts_administrator)
 - operation: forget contact
   actors:
     - person
     - contacts administrator
-  when: actor.role == 'person' || actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   guard: actor.role == 'contacts administrator' || contact.current_email == actor.name
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
@@ -344,8 +391,7 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
   reason: a person asks to be forgotten; the administrator may forget any contact
 - operation: verify person
   actors:
-    - member domain
-  when: actor.role == 'member domain'
+    - web_fun
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any contact
@@ -353,7 +399,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: complete registration
   actors:
     - web_mail_client
-  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -361,7 +406,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: fail notice
   actors:
     - web_mail_client
-  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -369,7 +413,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: mark notice uncertain
   actors:
     - web_mail_client
-  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -377,7 +420,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: retry notice
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -385,7 +429,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: confirm non-delivery
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -393,7 +438,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: give address
   actors:
     - web_mail_client
-  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads the contact
@@ -401,7 +445,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: accept KYC
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -409,7 +454,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: reject KYC
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -417,7 +463,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: give pseudonym
   actors:
     - web_wallet
-  when: actor.role == 'web_wallet'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any contact
@@ -425,7 +470,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: request wallet notice
   actors:
     - web_wallet
-  when: actor.role == 'web_wallet'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -433,7 +477,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: complete wallet notice
   actors:
     - web_mail_client
-  when: actor.role == 'web_mail_client'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -441,7 +484,6 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: vouch for shopper
   actors:
     - web_shop
-  when: actor.role == 'web_shop'
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any contact
@@ -449,7 +491,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: ask web_wallet to forget
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -457,7 +500,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: ask web_shop to forget
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -465,7 +509,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: settle forget request
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -473,7 +518,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: mark forget request overdue
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
@@ -481,7 +527,8 @@ fields: `operation`, `actors`, `when` in CEL, over `actor.name` and, when the ac
 - operation: list forget requests
   actors:
     - contacts administrator
-  when: actor.role == 'contacts administrator'
+  needs:
+    - controls the address
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts reads any forget request
@@ -661,6 +708,24 @@ fields: `federation`, the federation's name; `reason`, why the domain's authorit
 ```yaml
 - federation: web
   reason: The web federation lets web_contacts ask web_mail_client for each notice and each wallet notice, web_wallet for each enrollment, and web_wallet and web_shop for each forget. It lets web_mail_client ask for the address at send time, web_wallet ask for a signed-in person's reference, and web_shop ask whether a signed-in person holds a wallet.
+```
+
+### B-9 · separation · Which acts does the domain keep apart, so nobody decides too much alone?
+`many` · seeds `DPCN` · traces `2e`, `industry` (separation of duties)
+fields: `roles`, two or more roles that one principal never holds together; or `operations`, each operation that a role may command and that changes a record about a person, with `own_record`, either `refused` or `allowed`, whether the role's holder may act there on a record about themselves; `refuses_with`, for `refused`, what the holder reads; `reason`, why the domain keeps the acts apart, or lets one person do both. Construction refuses the domain while such an operation has no answer
+```yaml
+- operations:
+    - forget contact
+    - retry notice
+    - confirm non-delivery
+  own_record: allowed
+  reason: every person may ask to be forgotten, and neither step about a notice decides anything about the administrator
+- operations:
+    - accept KYC
+    - reject KYC
+  own_record: refused
+  refuses_with: You may not decide your own KYC. Ask another administrator.
+  reason: nobody decides about themselves
 ```
 
 ## O. Operations
@@ -861,7 +926,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     current email:
       type: text
       required: true
-      means: the caller's email address, as the other member's platform names it
+      means: the email address the person proved to the member that asks
   outcomes:
     - person verified
     - refused
@@ -1507,7 +1572,7 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
 
 ### O-5 · case · Given a state, which outcome does a request give, and why?
 `many` · seeds the run cases and planted defects · traces `industry`
-fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `finds_nothing`, `yes` when the request names a record the domain does not hold and still ends in the operation's success outcome, so the run changes nothing, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
+fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the default, `none` or `revoked`; `known_as`, when `caller` names a role and the domain's people sign in through another member, the reference that member gives for the caller; `given` for a state, `request`, `then`, `gives`, `shows`, `keeps`, `finds_nothing`, `yes` when the request names a record the domain does not hold and still ends in the operation's success outcome, so the run changes nothing, `delivers`, the outcomes of the runs the case's own events start, in order, `because`. Asked right after the problem.
 ```yaml
 - when: register contact
   caller: person
@@ -1616,7 +1681,20 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   shows:
     message: Registration is not available.
   keeps: only a trail entry
-  because: the authorization refuses a request with no name (S0)
+  because: a person signs in before they start anything (S0, policy.sign_in)
+- when: register contact
+  caller: person
+  given: no contacts
+  request:
+    first name: Bhash
+    last name: Ganti
+    current email: bachipeachy@gmail.com
+    web wallet: true
+  then: contact registered
+  shows:
+    message: Thank you for registering. We will send another email after a wallet is set up.
+  keeps: a contact awaiting its notice, with web wallet Yes, and a trail entry
+  because: no contact uses the address, and a person who holds a role registers like any other
 - when: view contact
   caller: person
   given: the contact of register_contact/case.wants_wallet
@@ -1765,7 +1843,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     - web_wallet asked
   because: the administrator may forget any contact
 - when: verify person
-  caller: member domain
+  caller: web_fun
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
     current email: fakepeachy@gmail.com
@@ -1773,7 +1851,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   keeps: a trail entry
   because: a registered contact has the address
 - when: verify person
-  caller: member domain
+  caller: web_fun
   given: no contacts
   request:
     current email: liam.adams@omnibachi.org
@@ -1789,9 +1867,9 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   shows:
     message: Not authorized.
   keeps: only a trail entry
-  because: only a member domain verifies a person
+  because: only web_fun asks whether a person is registered
 - when: verify person
-  caller: member domain
+  caller: web_fun
   given: the contact of register_contact/case.wants_wallet
   request:
     current email: "   "
@@ -1925,7 +2003,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   keeps: only a trail entry
   because: only web_mail_client asks for an address
 - when: verify person
-  caller: member domain
+  caller: web_fun
   given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
     current email: fakepeachy@gmail.com
@@ -2035,6 +2113,17 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     message: Not authorized.
   keeps: only a trail entry
   because: only the administrator runs KYC
+- when: accept KYC
+  caller: contacts administrator
+  given: the contact of register_contact/case.administrator_registers, which is the administrator's own
+  request:
+    contact: bachipeachy@gmail.com
+    KYC grounds: passport checked
+  then: refused
+  shows:
+    message: You may not decide your own KYC. Ask another administrator.
+  keeps: only a trail entry
+  because: nobody decides about themselves
 - when: forget contact
   caller: person
   given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
@@ -2049,7 +2138,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     - web_wallet asked
   because: a person may be forgotten at every stage
 - when: verify person
-  caller: member domain
+  caller: web_fun
   given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
   request:
     current email: fakepeachy@gmail.com
@@ -2078,8 +2167,19 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     message: Not authorized.
   keeps: only a trail entry
   because: only the administrator runs KYC
+- when: reject KYC
+  caller: contacts administrator
+  given: the contact of register_contact/case.administrator_registers, which is the administrator's own
+  request:
+    contact: bachipeachy@gmail.com
+    KYC grounds: passport checked
+  then: refused
+  shows:
+    message: You may not decide your own KYC. Ask another administrator.
+  keeps: only a trail entry
+  because: nobody decides about themselves
 - when: verify person
-  caller: member domain
+  caller: web_fun
   given: the contact of register_contact/case.wants_wallet, at KYC rejected as in reject_kyc/case.administrator_rejects
   request:
     current email: fakepeachy@gmail.com
@@ -2381,6 +2481,13 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
     - input: contact
       field: reference
   reason: web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds
+- operation: verify person
+  request: registration
+  from: web_fun
+  inputs:
+    - input: current email
+      field: current email
+  reason: web_fun serves only a registered person, and web_contacts alone knows who is registered
 - operation: complete registration
   reply: notice
   from: web_mail_client
@@ -2541,7 +2648,7 @@ fields: `operation`, the O-1 operation time starts, which changes an existing re
 
 ### C-1 · state · What does the domain remember?
 `many` · seeds `DPRT`, `DBCS` · traces `6c` §5 (its stores), DP-7, `3a` §6.2
-fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, and `normalize`, `lower case trimmed` for a value the platform stores and compares in that form; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
+fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, `normalize`, `lower case trimmed` for a value the platform stores and compares in that form, and `names_principal`, `true` for a field that holds the name or the reference the domain knows a person by; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
 ```yaml
 - state: contact
   lifecycle:
@@ -2642,6 +2749,7 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       unique_within: the service
       refuses_with: This email address is already registered.
       normalize: lower case trimmed
+      names_principal: true
     registration email:
       type: text
       role: attribute
@@ -2649,6 +2757,7 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       unique_within: the service
       refuses_with: This email address is already registered.
       normalize: lower case trimmed
+      names_principal: true
     web wallet:
       type: yes_no
       role: attribute
@@ -2803,6 +2912,21 @@ fields: `service`, a word, named once in the domain; `takes`, each field a reque
   reply_within: 30
   rule: web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it
   reason: web_mail_client sends the notice, and needs the address only while it sends
+- service: registration
+  takes:
+    current email:
+      type: text
+  replies:
+    person verified:
+      gives:
+        registered:
+          type: yes_no
+    refused:
+      gives: {}
+  delivery: interactive
+  reply_within: 30
+  rule: web_contacts says only whether a registered contact has this current email
+  reason: every other member serves only a registered person, and learns nothing more about them
 - service: pseudonym
   takes:
     name:

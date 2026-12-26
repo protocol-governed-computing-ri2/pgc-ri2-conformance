@@ -13,13 +13,11 @@ declaration:
     - grant: command
       command:
         actors: [web_shop::DBAC_SHOPPER]
-        authorization:
-          when: "actor.role == 'shopper'"
-          refuses_with: Only a customer may do this. Join the shop first.
-          checked: before_the_entries
-          account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
+        needs: [controls_the_address]
+        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
       reason: a customer sees only their own orders
+  refuses_with: Only a customer may do this. Join the shop first.
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 97d43baffd5f9289b94d64c1a4bae6abd29ec90db93888465720001355b8f030}
+      - {question: B-5, digest: a12f7d0eb00eda8509a4e7721f5580758773a894ed320bf2d07721c9af71a4fc}

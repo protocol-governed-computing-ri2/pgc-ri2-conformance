@@ -11,12 +11,7 @@ declaration:
   workflow: web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: "web_contacts asks web_wallet on its own when it forgets a person; the administrator may ask again when no answer comes (policy.who_answers)"
     - grant: event_contact_forgotten
       event: {event: web_contacts::DBEV_CONTACT_FORGOTTEN}
@@ -24,9 +19,10 @@ declaration:
     - grant: reply_enroll_user_enrolled
       reply: {contract: web_wallet::DBSC_ENROLL, outcome: user_enrolled}
       reason: "web_wallet enrolled a person web_contacts had already forgotten, so it must forget them again"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 9af8a46da383b89c767c832b0e91ca286ad4ffbf55af6ef550581154065c44b6}
+      - {question: B-5, digest: a7b637ad11d78c048cfab97803370df1644a2bd695a2f350faa1ab3c2d610bd3}
       - {question: O-6, digest: b62d15f09b670565ec394359dbf24f88b0848983d7bfb1d0509f0ea996caa8a2}
       - {question: O-6, digest: b547c92ce796970ff981937e3a90a80a61eed5ab034925dfed0ab74dd581dd95}

@@ -10,16 +10,12 @@ envelope:
 declaration:
   workflow: web_contacts::DBWF_GIVE_PSEUDONYM
   grants:
-    - grant: command
-      command:
-        actors: [web_contacts::DBAC_WEB_WALLET]
-        authorization: {when: "actor.role == 'web_wallet'", refuses_with: Not authorized., checked: before_the_entries}
-      reason: web_wallet serves a person only under its own reference for them
     - grant: request_pseudonym
-      service: {contract: web_contacts::DBSC_PSEUDONYM, from: web_wallet}
+      service: {contract: web_contacts::DBSC_PSEUDONYM, from: web_contacts::DBAC_WEB_WALLET}
       reason: "a person signs in once, and web_wallet sees them only under its own reference"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: f97aba25594beb58420cbe73ea79fc0e12d5d8a18216c52cec5d1b9c5d30ed80}
+      - {question: B-5, digest: 5de9bdbd60391327493f0b2eb64b1661e6cd0782ff1e3881591bd3a0286dfc0f}
       - {question: O-6, digest: 885a216bc3e24bef5ec51dc49e9af1e804114ba59d5360ee085637f848a81e50}

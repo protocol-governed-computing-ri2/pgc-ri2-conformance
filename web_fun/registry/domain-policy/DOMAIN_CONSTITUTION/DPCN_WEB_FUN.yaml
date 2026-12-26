@@ -37,9 +37,11 @@ declaration:
   capabilities:
     required: [compute_sequence]
     permitted: []
+  facts_needed:
+    - {operation: compute_sequence, facts: [controls_the_address]}
   provenance:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:
-      - {question: B-5, digest: 7d7f1b8351a500c9e4a94233c8f0800a4b1c127ed0df35bb6db01ebf0bc0ef90}
+      - {question: B-5, digest: 6837f749903b3dc1d0b3ddd6f8b9630cb80fff5e489f841e4134362258b79bcb}
       - {question: O-2, digest: 2cd2305a659174fa52a60cb721a7aa79df19023e721e2079d57a53c698d10b83}
       - {question: O-2, digest: 49432e71b233caac3e88fcf9a14f1781982440aa944b6f9edf3fc1a870986212}

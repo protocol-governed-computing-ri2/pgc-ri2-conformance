@@ -29,7 +29,7 @@ flowchart LR
     workflow_forget_contact --> event_contact_forgotten>"contact forgotten"]
     event_contact_forgotten -.-> event_contact_forgotten_none["no listener yet"]
     workflow_verify_person["verify person"]
-    actor_member_domain(["member domain"]) -->|"verify person"| workflow_verify_person
+    actor_web_fun(["web_fun"]) -->|"verify person"| workflow_verify_person
     workflow_verify_person --> event_person_verified>"person verified"]
     event_person_verified -.-> event_person_verified_none["no listener yet"]
     workflow_complete_registration["complete registration"]

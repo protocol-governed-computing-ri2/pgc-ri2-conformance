@@ -38,6 +38,7 @@ record.contact:
         unique_within: the service
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
+        names_principal: true
       registration email:
         type: text
         role: attribute
@@ -45,6 +46,7 @@ record.contact:
         unique_within: the service
         refuses_with: This email address is already registered.
         normalize: lower case trimmed
+        names_principal: true
       web wallet:
         type: yes_no
         role: attribute
@@ -192,7 +194,8 @@ workflow.add_note:
     authorization:
       actors:
         - contacts administrator
-      when: actor.role == 'contacts administrator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_contacts changes anything

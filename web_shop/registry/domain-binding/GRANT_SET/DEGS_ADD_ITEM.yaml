@@ -11,11 +11,10 @@ declaration:
   workflow: web_shop::DBWF_ADD_ITEM
   grants:
     - grant: command
-      command:
-        actors: [web_shop::DBAC_SHOPKEEPER]
-        authorization: {when: "actor.role == 'shopkeeper'", refuses_with: Not authorized., checked: before_the_entries}
+      command: {actors: [web_shop::DBAC_SHOPKEEPER], needs: [controls_the_address]}
       reason: only the shopkeeper changes the catalog
+  refuses_with: Not authorized.
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 3a10360523fdfdeb2c3cf0f931d555dfaf8aa0fdde1f91920e5cf023fae97fb4}
+      - {question: B-5, digest: 8d0adeab7475be0f53fcfef9604db9c526d3ed65a04206e5eda17d642472eda8}

@@ -78,7 +78,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DEGS_FORGET_CUSTOMER#command",
+   "in": "web_shop::DEGS_FORGET_CUSTOMER#request_forget",
    "killed_by": [
     46
    ],
@@ -214,7 +214,7 @@
    "refuses_in": [
     46
    ],
-   "rule": "web_shop::DEGS_FORGET_CUSTOMER#command"
+   "rule": "web_shop::DEGS_FORGET_CUSTOMER#request_forget"
   },
   {
    "holds_in": [
@@ -1814,7 +1814,7 @@
   },
   {
    "answer": {
-    "digest": "715f3c410eb9c150045942e1bd5ef05179fd844101cdce8ad20d504784e3e8d8",
+    "digest": "b288ae35b0cca5a306b7a3e2b13fcccb13f21b42b863a0e3fe1725f8104dd01b",
     "item": 26,
     "question": "O-5"
    },
@@ -1866,7 +1866,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DEGS_VIEW_UNIT#role",
+   "stops_at": "web_shop::DEGS_VIEW_UNIT#needs",
    "workflow": "web_shop::DBWF_VIEW_UNIT"
   },
   {
@@ -2051,7 +2051,7 @@
    "public_name": "shop.join_shop",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DEGS_JOIN_SHOP#role",
+   "stops_at": "web_shop::DEGS_JOIN_SHOP#needs",
    "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
@@ -2970,6 +2970,7 @@
      "request": {}
     }
    ],
+   "path": "request_forget",
    "public_name": "shop.forget",
    "request": {
     "customer": "d4b81f37"
@@ -2998,6 +2999,7 @@
     }
    },
    "given": [],
+   "path": "request_forget",
    "public_name": "shop.forget",
    "request": {
     "customer": "7a90c2ee"
@@ -3099,6 +3101,7 @@
     {
      "caller": "web_contacts",
      "expect": "settled",
+     "path": "request_forget",
      "public_name": "shop.forget",
      "request": {
       "customer": "d4b81f37"

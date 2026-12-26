@@ -9,10 +9,9 @@ envelope:
     accepted_by: [web_fun_domain_owner]
 declaration:
   actor: collatz_user
-  identified_by: declared_name
   declared_as: collatz user
   kind: role
   provenance:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:
-      - {question: B-4, digest: 86004e12b2622ec462df7c4aea5eebaf2e971f9c8d7a24cfc2c1be912006e9c4}
+      - {question: B-4, digest: e1ba41c1a76bbfd119bf99541fae9469d3531df17505bdb7b215a1fb4c17902c}

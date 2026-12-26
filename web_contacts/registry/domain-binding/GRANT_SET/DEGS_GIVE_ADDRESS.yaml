@@ -10,19 +10,12 @@ envelope:
 declaration:
   workflow: web_contacts::DBWF_GIVE_ADDRESS
   grants:
-    - grant: command
-      command:
-        actors: [web_contacts::DBAC_WEB_MAIL_CLIENT]
-        authorization:
-          when: "actor.role == 'web_mail_client'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: web_mail_client needs the address only to send a pending notice (workflow.give_address)
     - grant: request_address
-      service: {contract: web_contacts::DBSC_ADDRESS, from: web_mail_client}
+      service: {contract: web_contacts::DBSC_ADDRESS, from: web_contacts::DBAC_WEB_MAIL_CLIENT}
       reason: "web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 9fe92176926ae81d836f4a1ba36f78484105af850911a27ca581d237a7680f4e}
+      - {question: B-5, digest: 582d16ead25dfac887e4954f177784e8e3ab292519ce9da88604f581990e70f1}
       - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}

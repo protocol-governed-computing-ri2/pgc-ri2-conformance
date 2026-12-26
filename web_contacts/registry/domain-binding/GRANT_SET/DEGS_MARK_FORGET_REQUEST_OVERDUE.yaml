@@ -11,18 +11,14 @@ declaration:
   workflow: web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: "a request that waits too long becomes overdue on its own; the administrator may mark one sooner (policy.forget_wait)"
     - grant: deadline_forget_request_asked
       deadline: {record: web_contacts::DPRT_FORGET_REQUEST, state: asked}
       reason: "a missing answer must show, so the contacts administrator follows it up"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 318782f2c2dd0104edb7f07589f881f560e3ab9ffc118cbb5618feb12c408026}
+      - {question: B-5, digest: c7c8e3b0a4b2b901aced10cabee7d33ae1f8ff56f28a919b764c2c453cd2cb5e}
       - {question: O-7, digest: 77a853fb633c959c9dbf90ae4677da81cd4aa087411ce87c47d991edc5ea5225}

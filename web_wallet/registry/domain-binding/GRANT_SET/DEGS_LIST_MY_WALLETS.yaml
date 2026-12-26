@@ -13,13 +13,11 @@ declaration:
     - grant: command
       command:
         actors: [web_wallet::DBAC_PERSON]
-        authorization:
-          when: "actor.role == 'person'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-          account: {record_type: web_wallet::DPRT_USER, field: contact_reference, if_none: refuse}
+        needs: [controls_the_address]
+        account: {record_type: web_wallet::DPRT_USER, field: contact_reference, if_none: refuse}
       reason: a person sees only the wallets their own user holds (workflow.list_my_wallets)
+  refuses_with: Not authorized.
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: 16217dbe8fb69f9c20f0bbcec1198b51f43dbaed8d72988e4122c7e4cd3b6a8e}
+      - {question: B-5, digest: 8042a3bcd0506e0b7a4029d5ef0f56d99a2b928bd2c60f699470e3934b021593}

@@ -9,10 +9,9 @@ envelope:
     accepted_by: [web_mail_client_domain_owner]
 declaration:
   actor: mailbox_owner
-  identified_by: declared_name
   declared_as: mailbox owner
   kind: role
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
-      - {question: B-4, digest: e1369df8375af8d308293fe7dcb699cf34e650bb51a31c0929ac382485c0ce68}
+      - {question: B-4, digest: 8a0a735e393eb8d74b61def09c9a6572e8096edb9860d24f4c36d23ecc730c57}

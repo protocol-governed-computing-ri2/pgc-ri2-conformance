@@ -9,11 +9,9 @@ envelope:
     accepted_by: [web_wallet_domain_owner]
 declaration:
   actor: person
-  identified_by: declared_name
   declared_as: person
-  signs_in_through: web_contacts::DBSC_PSEUDONYM
   kind: person
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-4, digest: 35956bdeca1751cda9fcfba816ec5dca32db75ec60e606a225edb4feb5c186b4}
+      - {question: B-4, digest: 509c998e8fe9f9c9ceaf11b304a62d450df759d560176b4af72dc49688f135d6}

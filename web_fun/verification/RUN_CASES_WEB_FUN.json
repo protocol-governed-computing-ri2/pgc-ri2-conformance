@@ -952,7 +952,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DEGS_COMPUTE_SEQUENCE#role",
+   "stops_at": "web_fun::DEGS_COMPUTE_SEQUENCE#needs",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {

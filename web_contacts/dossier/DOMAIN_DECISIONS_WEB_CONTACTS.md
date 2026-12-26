@@ -17,7 +17,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-2
   cr: 0
-  answer_digest: f5050fc93501655a9238083a70f9ff4523aff4a250c4ac760e65942bd6e6adf2
+  answer_digest: 0a3bea4b91304cbeb1b9793322c64554bc934139605f3b602779569bad0debfc
   designer_said: profile.problem: confirmed in the package, from the CR purpose.summary, purpose.registration, purpose.outcomes, purpose.events_now, purpose.upkeep, purpose.fields_up_front, purpose.one_database, purpose.single_source, purpose.cast, scope.later, policy.asks_notice, scope.first_response, policy.upkeep_from_registered
   origin: designer_supplied
   confirmed_by: the owner
@@ -65,8 +65,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: 3bdf9232c65f24ba676fe608123dfeaa30c245416ff085311d990c2782094b00
-  designer_said: workflow.verify_person: confirmed in the package, from the CR purpose.single_source, actor.member_domain, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles
+  answer_digest: 61196a8b2a9a7a23367f3093da6c54cdab4afa4892bb366a18c3c62d8f1ebf70
+  designer_said: workflow.verify_person: confirmed in the package, from the CR purpose.single_source, actor.web_fun, policy.registration_service, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -121,8 +121,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: ec4cbecad41bd0e1c3decffdaf32bf7f05a553b8dc45c364b2cd8aed927c2a93
-  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision): confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email; policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; purpose.single_source, actor.member_domain, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
+  answer_digest: 9db962322d9346838c869c7df46a6f22b1f2d3c0fa27dd0ffb4bb5cf6bcfc8b1
+  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision): confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email; policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; purpose.single_source, actor.web_fun, policy.registration_service, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -193,47 +193,47 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 9ed3acde1b8f84123078e99044cb2a530442144033ce7310c759e0bb55535201
-  designer_said: actor.person: confirmed in the package, from the CR actor.person, policy.roles
+  answer_digest: 2743e8dd1ec3e95d3428644480c8669c77d79630f1e5595a288f9fd355addc73
+  designer_said: actor.person: confirmed in the package, from the CR actor.person, policy.roles, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 7bcafdd3fc09ea4df62e922e82e01800da640638e4fcdaf59c342d3dfbac321e
-  designer_said: actor.contacts_administrator: confirmed in the package, from the CR actor.contacts_administrator, policy.roles, policy.found_by_email
+  answer_digest: 913b4cff8ce495aff82adef64dd7c7b2d5701605165a326b70b9454f1e6c4fb9
+  designer_said: actor.contacts_administrator: confirmed in the package, from the CR actor.contacts_administrator, policy.roles, policy.found_by_email, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 0343758e4be75721d4564b18d9a943e7ef828510c284bb0d45508c0319e0a4bd
-  designer_said: actor.member_domain: confirmed in the package, from the CR actor.member_domain, policy.roles
+  answer_digest: f59c0ac5935e3e4815744ed10adf895a148b10bee5473ad56d068fa3bcae97f9
+  designer_said: actor.web_fun: confirmed in the package, from the CR actor.web_fun, policy.roles, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: e5f58037f64e9b978bf6cc6a67c73c1001128835fea73e9673d0fcd469372749
-  designer_said: actor.web_mail_client: confirmed in the package, from the CR actor.web_mail_client, privacy.other_members, policy.roles
+  answer_digest: 7d71c4c1413a90d4b87597a85d3d8e51d2894878d041b7ce4757170ae397cd1f
+  designer_said: actor.web_mail_client: confirmed in the package, from the CR actor.web_mail_client, privacy.other_members, policy.roles, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 80b0f05d7c47804c58ec20438b89328f1c1979bbaa501795ff41bcfe9b090ba4
-  designer_said: actor.person (decision), actor.contacts_administrator (decision), actor.member_domain (decision), actor.web_mail_client (decision): confirmed in the package, from the CR actor.contacts_administrator, policy.roles, policy.found_by_email; actor.member_domain, policy.roles; actor.person, policy.roles; actor.web_mail_client, privacy.other_members, policy.roles
+  answer_digest: d31b2e5c8306dc0520aa5ae56dc8b895f907451718794e393f3a197150fb06fa
+  designer_said: actor.person (decision), actor.contacts_administrator (decision), actor.web_fun (decision), actor.web_mail_client (decision): confirmed in the package, from the CR actor.contacts_administrator, policy.roles, policy.found_by_email, policy.sign_in, policy.trust_sign_in; actor.person, policy.roles, policy.sign_in, policy.trust_sign_in; actor.web_fun, policy.roles, policy.members, policy.trust_members; actor.web_mail_client, privacy.other_members, policy.roles, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 03e07cdb0a36f4e6edcd1e96a730b01d76d756f6e1b6fd0030e971cf36f8e15f
+  answer_digest: 090181cce79bfc5b7f1c658a5089caa1adc67f45e14a62f3de269fbeb4a85823
   designer_said: workflow.register_contact: confirmed in the package, from the CR register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -241,7 +241,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 2ba718dd040ad57f3cd5dd26588df74b13950b7c1260ea740fa7d6590df19165
+  answer_digest: 3f76f90e8eb597c612f32b456d6b460d12f9f3572e22187598e549c820ef6c7a
   designer_said: workflow.view_contact: confirmed in the package, from the CR policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -249,7 +249,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 5885645151528506b42ec5872f77e554fb688363f685212cb3dd61470c87b241
+  answer_digest: db8e2c3ef564efbdab9b06d2ce0f410352393e6a70e2459f47b138d688c6075e
   designer_said: workflow.list_contacts: confirmed in the package, from the CR policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -257,7 +257,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 1dd633c5fe8210e99e8a689794e561a3f660af342515bf506bd28f06d5ed798e
+  answer_digest: 09bc9cc5fba7afdde6480c83e5fd98510370cb12438447be8ab80d1a991f8c66
   designer_said: workflow.change_contact_email: confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -265,7 +265,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: a2104fed270fb4e8d6758c12adc66634570e9fd43fd96fb31becf2ec08c6d1f3
+  answer_digest: d72ba2939ada17f2e231a686142b001fe01c16abe0f2e6df010c14a580d3861e
   designer_said: workflow.forget_contact: confirmed in the package, from the CR policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -273,15 +273,15 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 1b56173e6f55124d12a5a7b06d38c555ef4105c2a418fde11c7460382c925f79
-  designer_said: workflow.verify_person: confirmed in the package, from the CR purpose.single_source, actor.member_domain, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles
+  answer_digest: 61ffe10aa4e07555d901bcb5f0af782f2699c6ef71c5c5831494a075a93f3c41
+  designer_said: workflow.verify_person: confirmed in the package, from the CR purpose.single_source, actor.web_fun, policy.registration_service, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: c5b69926812baf59a1544f5f9116157697b7bcc477ecf7b53ff15f627df847f8
+  answer_digest: 89c90963056521a7ea5baaf6e0bcd517c2ac5f3d1e386f211e97f23ceb11fc7f
   designer_said: workflow.complete_registration: confirmed in the package, from the CR workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -289,7 +289,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 6966083d8cd6f84d39686b3ed7a7044d85451c514fa20544a6c0c2bc8d2c21a4
+  answer_digest: 0ae9cd30f61c1389e0be72db557aaac838b9d61399ad7916484c8c7685d0a60a
   designer_said: workflow.fail_notice: confirmed in the package, from the CR workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -297,7 +297,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 0e94fe4be439592bb5885e4f34b2b2d3293e30c90261bdb1d6363fe8f23abc45
+  answer_digest: c3de00e3d30a8697f2b8d9d6208e116b2208d10846fbfe083cc82735d8dcecbf
   designer_said: workflow.mark_notice_uncertain: confirmed in the package, from the CR workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -305,7 +305,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: efeec8d41a17f625af282c1166db1bbce8ada9ebb820147814c5accf95200834
+  answer_digest: 7efa1753dad054a4115936ee0471d8b59a5cd0d3089264196e9cc967fbb33ebb
   designer_said: workflow.retry_notice: confirmed in the package, from the CR workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -313,7 +313,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: acb863f5a78533afbb4a80cec3d6e9015300df8bbfaa8ef79db54981bce04fa0
+  answer_digest: 8b4357e95244277672ca59d202d82d90ad0c42b922a9aeabe430d0dcbd64f5fd
   designer_said: workflow.confirm_non_delivery: confirmed in the package, from the CR workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -321,7 +321,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 9fe92176926ae81d836f4a1ba36f78484105af850911a27ca581d237a7680f4e
+  answer_digest: 582d16ead25dfac887e4954f177784e8e3ab292519ce9da88604f581990e70f1
   designer_said: workflow.give_address: confirmed in the package, from the CR workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -329,8 +329,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: fd6cbfa850e748f7b97503519b6b25c9c1c9a53e719c8340856f64a7bb3a8727
-  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision): confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email; policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; purpose.single_source, actor.member_domain, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
+  answer_digest: 1ebbbbe8ffeb72e92694de3ccc069a1a406b54bfc464d6d6681a297c2a34a7f2
+  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision): confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email; policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; purpose.single_source, actor.web_fun, policy.registration_service, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -378,7 +378,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 69781558efff0e5a4c4c9b36137895d97125509ce0beaaca8234cefafaed2c35
-  designer_said: workflow.verify_person: confirmed in the package, from the CR purpose.single_source, actor.member_domain, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles
+  designer_said: workflow.verify_person: confirmed in the package, from the CR purpose.single_source, actor.web_fun, policy.registration_service, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -434,7 +434,7 @@ CR answers they trace to.
 - question: B-6
   cr: 0
   answer_digest: 6f3e5d0b25fd73a7b39c09073c1cbf512d121a627060e44790755b2838f0219f
-  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision): confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email; policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; purpose.single_source, actor.member_domain, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
+  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision): confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email; policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; purpose.single_source, actor.web_fun, policy.registration_service, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -467,6 +467,22 @@ CR answers they trace to.
   cr: 0
   answer_digest: d43d92111a434a56d33d57bb88e195eea2bebdb0274f53101fa12765b0f01a52
   designer_said: profile.federations: confirmed in the package, from the CR scope.authority, scope.federation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 0
+  answer_digest: a818af2d2ef37f061277876825e6b743bde716fe4fdae95161bfad03f435d84d
+  designer_said: separation.own_contact: confirmed in the package, from the CR policy.own_record
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 0
+  answer_digest: 15ac90d9580d70081e9e81e3c6c487c98fcfd557de7493d8a214f090bc2892f0
+  designer_said: separation.own_contact: confirmed in the package, from the CR policy.own_record
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -513,8 +529,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 57baae48918fb50ccc3b4834cbbf8c3d25d8a85dab52bfac529dfe127d79548e
-  designer_said: workflow.verify_person: confirmed in the package, from the CR purpose.single_source, actor.member_domain, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles
+  answer_digest: 22136d0abfd05954c7110da17d1aca241d84e102dd57015799b07cb8804f9715
+  designer_said: workflow.verify_person: confirmed in the package, from the CR purpose.single_source, actor.web_fun, policy.registration_service, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -569,8 +585,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 0
-  answer_digest: 909cf79aa6bce629b2dececf3f53142035520721352f3f2f30397c82848facbd
-  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision): confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email; policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; purpose.single_source, actor.member_domain, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
+  answer_digest: 9e1a27e7da370b0b65359b2cb8ae9e782fe5cbb1d43a73d93c4d8a3e8278bd00
+  designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision): confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, forget_contact/step.delete, policy.forget_frees, workflow.forget_contact, event.contact_forgotten, policy.check_order, forget_contact/input.start, forget_contact/contact, forget_contact/rule.permission, forget_contact/end.forgotten, forget_contact/step.every_stage, forget_contact/step.pending_notice, policy.not_authorized, policy.reference, transition.forget_any, policy.roles, policy.found_by_email; policy.upkeep_refusal, list_contacts/step.list, workflow.list_contacts, event.contacts_listed, policy.check_order, list_contacts/input.start, list_contacts/stage, list_contacts/rule.permission, list_contacts/end.listed, list_contacts/step.every_stage, policy.not_authorized, policy.reference, policy.notice_stages, policy.roles; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; purpose.single_source, actor.web_fun, policy.registration_service, verify_person/step.answer, policy.upkeep_refusal, workflow.verify_person, event.person_verified, policy.check_order, verify_person/input.start, verify_person/current_email, verify_person/rule.permission, verify_person/end.verified, policy.roles; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.give_address, give_address/input.start, give_address/contact, give_address/rule.permission, give_address/end.given, give_address/end.not_pending, policy.not_authorized, policy.reference, privacy.address, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -793,8 +809,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: f348785396c5c5ff158b8bae4d7a76679f296376244cb95ba2035f210e290b08
+  answer_digest: c33155a350ef08cec7d15755ddbadbe473f010bda072669a63249816dd24af24
   designer_said: register_contact/case.unnamed_caller: confirmed in the package, from the CR register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 0
+  answer_digest: 68f779b823a69160a371ca0d5165ed45d745cc28cb730ab604815f3d4de24c3e
+  designer_said: register_contact/case.administrator_registers: confirmed in the package, from the CR register_contact/case.administrator_registers, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -913,7 +937,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: b04e4379f32bf1fd58d60f5afcb3c53fc3e199d34cc17be2a060c4d4c0bdf215
+  answer_digest: 345729db640b2d08d69498496043f07092c1bd71efd6bc9d33b0ee816daec570
   designer_said: verify_person/case.registered: confirmed in the package, from the CR verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -921,7 +945,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 1ad42921d2d37a16310becf46b8f3a9e4546d2d154d21cb9ca926db9842e096b
+  answer_digest: 492eb108d751756a25c0765d0525dc93d5dce7c2b138dd66b22784229819a89c
   designer_said: verify_person/case.not_registered: confirmed in the package, from the CR verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -929,15 +953,15 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 70d494528d735caff69d95238dd347bfbf48da60ad5217722d6b92d0fead2543
-  designer_said: verify_person/case.only_member_domain: confirmed in the package, from the CR verify_person/case.only_member_domain, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
+  answer_digest: 36e1a8d5ad5fc9431630418d9faac2c6b0672c22313d2a5c61090a620ba17e25
+  designer_said: verify_person/case.only_web_fun: confirmed in the package, from the CR verify_person/case.only_web_fun, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: a2ae18200fbb0304182eb7fa7dad5c1a4febeffc05e7aea19d5847526b6ee5b4
+  answer_digest: 99f22c4904c3b2bb78e50c386c7a694d559535d4b013d6ea75ee4bdaf78784e3
   designer_said: verify_person/case.blank_address: confirmed in the package, from the CR verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -1057,7 +1081,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 37638bcd92147195e0fe4306a7d4669f0cc867b8b9e49ecb492db24738441cfb
+  answer_digest: 83f034735182343b8e9300d222f731348da4e7357e71d3d0d33ec8c58f87f5e5
   designer_said: verify_person/case.notice_waits: confirmed in the package, from the CR verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -1121,8 +1145,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 87b06136a6973e6553ecb4c4442e9e5856b585017b625821ee62694f929a8f6a
-  designer_said: register_contact/case.wants_wallet (decision), register_contact/case.wallet_left_out (decision), register_contact/case.one_name (decision), register_contact/case.already_registered (decision), register_contact/case.first_name_required (decision), register_contact/case.invalid_email (decision), register_contact/case.name_symbols (decision), register_contact/case.wants_no_wallet (decision), register_contact/case.unnamed_caller (decision), view_contact/case.own_contact (decision), view_contact/case.another_contact (decision), view_contact/case.unnamed_caller (decision), list_contacts/case.administrator_lists (decision), list_contacts/case.person_may_not_list (decision), change_contact_email/case.changes_email (decision), change_contact_email/case.email_taken (decision), change_contact_email/case.invalid_email (decision), change_contact_email/case.unnamed_caller (decision), register_contact/case.registration_email_stays_taken (decision), forget_contact/case.person_forgets (decision), forget_contact/case.unnamed_caller (decision), register_contact/case.address_free_after_forget (decision), forget_contact/case.administrator_forgets (decision), verify_person/case.registered (decision), verify_person/case.not_registered (decision), verify_person/case.only_member_domain (decision), verify_person/case.blank_address (decision), complete_registration/case.notice_sent (decision), complete_registration/case.gomer_notice_sent (decision), complete_registration/case.person_may_not_complete (decision), fail_notice/case.notice_not_sent (decision), fail_notice/case.administrator_may_not_fail (decision), mark_notice_uncertain/case.answer_lost (decision), retry_notice/case.administrator_retries (decision), retry_notice/case.person_may_not_retry (decision), retry_notice/case.pending_not_retried (decision), confirm_non_delivery/case.administrator_confirms (decision), confirm_non_delivery/case.person_may_not_confirm (decision), give_address/case.pending_notice (decision), give_address/case.notice_settled (decision), give_address/case.administrator_may_not_ask (decision), verify_person/case.notice_waits (decision), mark_notice_uncertain/case.administrator_may_not_mark (decision), forget_contact/case.notice_waits (decision), forget_contact/case.notice_failed (decision), forget_contact/case.notice_uncertain (decision), give_address/case.forgotten_person (decision), forget_contact/case.changed_email (decision), register_contact/case.inherits_nothing (decision): confirmed in the package, from the CR change_contact_email/case.changes_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.email_taken, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.invalid_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.unnamed_caller, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, policy.found_by_email; complete_registration/case.gomer_notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.person_may_not_complete, testing.after_notice, complete_registration/testing.defaults; confirm_non_delivery/case.administrator_confirms, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; confirm_non_delivery/case.person_may_not_confirm, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; fail_notice/case.administrator_may_not_fail, testing.after_notice, fail_notice/testing.defaults; fail_notice/case.notice_not_sent, testing.after_notice, fail_notice/testing.defaults; forget_contact/case.administrator_forgets, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, testing.after_notice, policy.found_by_email; forget_contact/case.changed_email, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_failed, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_uncertain, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_waits, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.person_forgets, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, testing.after_notice, policy.found_by_email; forget_contact/case.unnamed_caller, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, policy.found_by_email; give_address/case.administrator_may_not_ask, testing.after_notice, give_address/testing.defaults; give_address/case.forgotten_person, testing.after_notice, give_address/testing.defaults; give_address/case.notice_settled, testing.after_notice, give_address/testing.defaults; give_address/case.pending_notice, testing.after_notice, give_address/testing.defaults; list_contacts/case.administrator_lists, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; mark_notice_uncertain/case.administrator_may_not_mark, testing.after_notice, mark_notice_uncertain/testing.defaults; mark_notice_uncertain/case.answer_lost, testing.after_notice, mark_notice_uncertain/testing.defaults; register_contact/case.address_free_after_forget, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.first_name_required, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.inherits_nothing, testing.after_notice, register_contact/testing.defaults; register_contact/case.invalid_email, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.name_symbols, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.registration_email_stays_taken, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wallet_left_out, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_no_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; retry_notice/case.administrator_retries, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.pending_not_retried, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.person_may_not_retry, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults; verify_person/case.only_member_domain, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice; view_contact/case.another_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.own_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.unnamed_caller, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
+  answer_digest: 3724399efa6168e56a96a5641fe9d7dcc39549f89f730e15bd3e588ab736f590
+  designer_said: register_contact/case.wants_wallet (decision), register_contact/case.wallet_left_out (decision), register_contact/case.one_name (decision), register_contact/case.already_registered (decision), register_contact/case.first_name_required (decision), register_contact/case.invalid_email (decision), register_contact/case.name_symbols (decision), register_contact/case.wants_no_wallet (decision), register_contact/case.unnamed_caller (decision), register_contact/case.administrator_registers (decision), view_contact/case.own_contact (decision), view_contact/case.another_contact (decision), view_contact/case.unnamed_caller (decision), list_contacts/case.administrator_lists (decision), list_contacts/case.person_may_not_list (decision), change_contact_email/case.changes_email (decision), change_contact_email/case.email_taken (decision), change_contact_email/case.invalid_email (decision), change_contact_email/case.unnamed_caller (decision), register_contact/case.registration_email_stays_taken (decision), forget_contact/case.person_forgets (decision), forget_contact/case.unnamed_caller (decision), register_contact/case.address_free_after_forget (decision), forget_contact/case.administrator_forgets (decision), verify_person/case.registered (decision), verify_person/case.not_registered (decision), verify_person/case.only_web_fun (decision), verify_person/case.blank_address (decision), complete_registration/case.notice_sent (decision), complete_registration/case.gomer_notice_sent (decision), complete_registration/case.person_may_not_complete (decision), fail_notice/case.notice_not_sent (decision), fail_notice/case.administrator_may_not_fail (decision), mark_notice_uncertain/case.answer_lost (decision), retry_notice/case.administrator_retries (decision), retry_notice/case.person_may_not_retry (decision), retry_notice/case.pending_not_retried (decision), confirm_non_delivery/case.administrator_confirms (decision), confirm_non_delivery/case.person_may_not_confirm (decision), give_address/case.pending_notice (decision), give_address/case.notice_settled (decision), give_address/case.administrator_may_not_ask (decision), verify_person/case.notice_waits (decision), mark_notice_uncertain/case.administrator_may_not_mark (decision), forget_contact/case.notice_waits (decision), forget_contact/case.notice_failed (decision), forget_contact/case.notice_uncertain (decision), give_address/case.forgotten_person (decision), forget_contact/case.changed_email (decision), register_contact/case.inherits_nothing (decision): confirmed in the package, from the CR change_contact_email/case.changes_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.email_taken, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.invalid_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.unnamed_caller, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, policy.found_by_email; complete_registration/case.gomer_notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.person_may_not_complete, testing.after_notice, complete_registration/testing.defaults; confirm_non_delivery/case.administrator_confirms, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; confirm_non_delivery/case.person_may_not_confirm, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; fail_notice/case.administrator_may_not_fail, testing.after_notice, fail_notice/testing.defaults; fail_notice/case.notice_not_sent, testing.after_notice, fail_notice/testing.defaults; forget_contact/case.administrator_forgets, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, testing.after_notice, policy.found_by_email; forget_contact/case.changed_email, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_failed, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_uncertain, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_waits, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.person_forgets, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, testing.after_notice, policy.found_by_email; forget_contact/case.unnamed_caller, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, policy.found_by_email; give_address/case.administrator_may_not_ask, testing.after_notice, give_address/testing.defaults; give_address/case.forgotten_person, testing.after_notice, give_address/testing.defaults; give_address/case.notice_settled, testing.after_notice, give_address/testing.defaults; give_address/case.pending_notice, testing.after_notice, give_address/testing.defaults; list_contacts/case.administrator_lists, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; mark_notice_uncertain/case.administrator_may_not_mark, testing.after_notice, mark_notice_uncertain/testing.defaults; mark_notice_uncertain/case.answer_lost, testing.after_notice, mark_notice_uncertain/testing.defaults; register_contact/case.address_free_after_forget, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.administrator_registers, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.first_name_required, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.inherits_nothing, testing.after_notice, register_contact/testing.defaults; register_contact/case.invalid_email, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.name_symbols, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.registration_email_stays_taken, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wallet_left_out, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_no_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; retry_notice/case.administrator_retries, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.pending_not_retried, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.person_may_not_retry, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults; verify_person/case.only_web_fun, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice; view_contact/case.another_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.own_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.unnamed_caller, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -1131,6 +1155,14 @@ CR answers they trace to.
   cr: 0
   answer_digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e
   designer_said: listener.address: confirmed in the package, from the CR workflow.give_address
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-6
+  cr: 0
+  answer_digest: 60195de73b71c30ff8b95883d39ee6cc171875c5d7525b94efa02bf2ce9a5b09
+  designer_said: listener.registration: confirmed in the package, from the CR workflow.verify_person, policy.registration_service
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -1177,8 +1209,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: 8a723eb4e6b8bf5de8427dee83045490acd8ba443449a755258650d1f6ebc71e
-  designer_said: listener.address (decision), listener.notice_sent (decision), listener.notice_not_sent (decision), listener.no_address (decision), listener.notice_refused (decision), listener.notice_uncertain (decision): confirmed in the package, from the CR workflow.complete_registration, policy.settles_once; workflow.fail_notice, policy.settles_once; workflow.give_address; workflow.mark_notice_uncertain, policy.settles_once
+  answer_digest: 129460cb735e5dc9967b4887c0bb68476edb42fc1ac0dc81cca42122aa14e39e
+  designer_said: listener.address (decision), listener.registration (decision), listener.notice_sent (decision), listener.notice_not_sent (decision), listener.no_address (decision), listener.notice_refused (decision), listener.notice_uncertain (decision): confirmed in the package, from the CR workflow.complete_registration, policy.settles_once; workflow.fail_notice, policy.settles_once; workflow.give_address; workflow.mark_notice_uncertain, policy.settles_once; workflow.verify_person, policy.registration_service
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -1201,16 +1233,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: 601a13b1235f8135ad0643f40321e59bcf87f31c87047d26509359f9488d07a7
-  designer_said: lifecycle.contact (decision), record.contact (decision): confirmed in the package, from the CR policy.one_record, record.contact.contact_id, record.contact.first_name, record.contact.middle_name, record.contact.last_name, record.contact.current_email, record.contact.registration_email, record.contact.web_wallet, record.contact.stage, record.contact.kyc_grounds, record.contact.wallet_address, policy.email_taken, policy.email_key, policy.no_other_change, policy.email_prepared; record.contact.stage, transition.forget_any, transition.await_notice, transition.change_email, policy.notice_stages, policy.upkeep_from_registered, workflow.change_contact_email, workflow.verify_person, verify_person/step.registered_only, transition.complete, transition.fail, transition.uncertain, transition.retry, transition.confirm
+  answer_digest: b50128fb4b5eac46a6c3ab9d0fedd68bb643b18f045808107ed4bdae4e0727fe
+  designer_said: lifecycle.contact (decision), record.contact (decision): confirmed in the package, from the CR policy.one_record, record.contact.contact_id, record.contact.first_name, record.contact.middle_name, record.contact.last_name, record.contact.current_email, record.contact.registration_email, record.contact.web_wallet, record.contact.stage, record.contact.kyc_grounds, record.contact.wallet_address, policy.email_taken, policy.email_key, policy.no_other_change, policy.email_prepared, policy.own_record; record.contact.stage, transition.forget_any, transition.await_notice, transition.change_email, policy.notice_stages, policy.upkeep_from_registered, workflow.change_contact_email, workflow.verify_person, verify_person/step.registered_only, transition.complete, transition.fail, transition.uncertain, transition.retry, transition.confirm
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: ec23f8ea11afd29319980a38a1ff952cc0bc3aa14218616f30c015b044ecb80f
-  designer_said: lifecycle.contact (decision), record.contact (decision): confirmed in the package, from the CR policy.one_record, record.contact.contact_id, record.contact.first_name, record.contact.middle_name, record.contact.last_name, record.contact.current_email, record.contact.registration_email, record.contact.web_wallet, record.contact.stage, record.contact.kyc_grounds, record.contact.wallet_address, policy.email_taken, policy.email_key, policy.no_other_change, policy.email_prepared; record.contact.stage, transition.forget_any, transition.await_notice, transition.change_email, policy.notice_stages, policy.upkeep_from_registered, workflow.change_contact_email, workflow.verify_person, verify_person/step.registered_only, transition.complete, transition.fail, transition.uncertain, transition.retry, transition.confirm
+  answer_digest: ccf4449ce85130de1b3df6a986b2fc50b8a2ec55df25f86ec0021d0761f442db
+  designer_said: lifecycle.contact (decision), record.contact (decision): confirmed in the package, from the CR policy.one_record, record.contact.contact_id, record.contact.first_name, record.contact.middle_name, record.contact.last_name, record.contact.current_email, record.contact.registration_email, record.contact.web_wallet, record.contact.stage, record.contact.kyc_grounds, record.contact.wallet_address, policy.email_taken, policy.email_key, policy.no_other_change, policy.email_prepared, policy.own_record; record.contact.stage, transition.forget_any, transition.await_notice, transition.change_email, policy.notice_stages, policy.upkeep_from_registered, workflow.change_contact_email, workflow.verify_person, verify_person/step.registered_only, transition.complete, transition.fail, transition.uncertain, transition.retry, transition.confirm
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -1273,8 +1305,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-7
   cr: 0
-  answer_digest: 809cae873ba03a6eafa2e191523a384c0adabe5798cd5499da2c91bd24542ebb
-  designer_said: service.address: confirmed in the package, from the CR scope.address_service, workflow.give_address, privacy.address, setting.address_wait
+  answer_digest: 21478d291c7a48d84d2a90b1f342d577860cf5451c0b98fb97140dd955e9752c
+  designer_said: service.registration: confirmed in the package, from the CR policy.registration_service, workflow.verify_person, verify_person/step.answer, setting.registration_wait
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: C-7
+  cr: 0
+  answer_digest: e4071b14cdcb24eabd77ab872543e6ee1dff72c3d3761df9c0b3d80f26725908
+  designer_said: service.address (decision), service.registration (decision): confirmed in the package, from the CR policy.registration_service, workflow.verify_person, verify_person/step.answer, setting.registration_wait; scope.address_service, workflow.give_address, privacy.address, setting.address_wait
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -1409,7 +1449,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-2
   cr: 1
-  answer_digest: 1065b2a082b2f26cc83cdcdecbc9a7507dff1dced58c53b960bdc3f68c38ac59
+  answer_digest: 50aee3201ee1fcc07b685b97746557ef7f9d230a83191f4fe90c00f7839fea16
   designer_said: profile.problem: confirmed in the package, from the CR CR_1:scope.change, CR_1:scope.later, CR_1:policy.enroll, CR_1:policy.forget_reaches_members, CR_1:purpose.same_as_before
   origin: designer_supplied
   confirmed_by: the owner
@@ -1457,7 +1497,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 1
-  answer_digest: 3bdf9232c65f24ba676fe608123dfeaa30c245416ff085311d990c2782094b00
+  answer_digest: 61196a8b2a9a7a23367f3093da6c54cdab4afa4892bb366a18c3c62d8f1ebf70
   designer_said: workflow.verify_person: confirmed in the package, from the CR CR_1:workflow.verify_person, CR_1:verify_person/step.after_kyc, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered
   origin: designer_supplied
   confirmed_by: the owner
@@ -1513,7 +1553,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 1
-  answer_digest: fb56d0679e5d2f3690f8b60ab97a82e3a5fac7d82117d1041f182407c73a404b
+  answer_digest: ca83e93e07bcb65e61fcbb915722bf8e42dd80a8a1009ea425f99b19d920f5ad
   designer_said: workflow.accept_kyc: confirmed in the package, from the CR CR_1:workflow.accept_kyc, CR_1:accept_kyc/input.start, CR_1:accept_kyc/contact, CR_1:accept_kyc/kyc_grounds, CR_1:accept_kyc/rule.permission, CR_1:accept_kyc/end.accepted, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:policy.enroll, CR_1:transition.accept, CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
@@ -1521,7 +1561,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 1
-  answer_digest: b413fbc4d74872e4653fd7c60b83c3044042cd3b494c1d15f154b858b1779e2a
+  answer_digest: 416c43bd767ffd91da125f267c108d83d315a2968024988ef495310ea085092e
   designer_said: workflow.reject_kyc: confirmed in the package, from the CR CR_1:workflow.reject_kyc, CR_1:reject_kyc/input.start, CR_1:reject_kyc/contact, CR_1:reject_kyc/kyc_grounds, CR_1:reject_kyc/rule.permission, CR_1:reject_kyc/end.rejected, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:transition.reject, CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
@@ -1601,7 +1641,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 1
-  answer_digest: 2abc5b9e84f6c15014aba5ec8f7122471b40ca4d1050711d5600729ab48f60e7
+  answer_digest: 59da0bb9b66428fc36622531140dc95eb6a5b28712676acb8affd514871f61d4
   designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision), workflow.accept_kyc (decision), workflow.reject_kyc (decision), workflow.give_pseudonym (decision), workflow.request_wallet_notice (decision), workflow.complete_wallet_notice (decision), workflow.vouch_for_shopper (decision), workflow.ask_web_wallet_to_forget (decision), workflow.ask_web_shop_to_forget (decision), workflow.settle_forget_request (decision), workflow.mark_forget_request_overdue (decision), workflow.list_forget_requests (decision): confirmed in the package, from the CR CR_1:workflow.accept_kyc, CR_1:accept_kyc/input.start, CR_1:accept_kyc/contact, CR_1:accept_kyc/kyc_grounds, CR_1:accept_kyc/rule.permission, CR_1:accept_kyc/end.accepted, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:policy.enroll, CR_1:transition.accept, CR_1:policy.new_stages; CR_1:workflow.ask_web_shop_to_forget, CR_1:ask_web_shop_to_forget/input.start, CR_1:ask_web_shop_to_forget/contact, CR_1:ask_web_shop_to_forget/member, CR_1:ask_web_shop_to_forget/rule.permission, CR_1:ask_web_shop_to_forget/step.find_contact, CR_1:ask_web_shop_to_forget/step.ask, CR_1:ask_web_shop_to_forget/end.asked, CR_1:ask_web_shop_to_forget/end.not_forgotten, CR_1:policy.forget_reaches_members, CR_1:policy.who_answers; CR_1:workflow.ask_web_wallet_to_forget, CR_1:ask_web_wallet_to_forget/input.start, CR_1:ask_web_wallet_to_forget/contact, CR_1:ask_web_wallet_to_forget/member, CR_1:ask_web_wallet_to_forget/rule.permission, CR_1:ask_web_wallet_to_forget/step.find_contact, CR_1:ask_web_wallet_to_forget/step.ask, CR_1:ask_web_wallet_to_forget/end.asked, CR_1:ask_web_wallet_to_forget/end.not_forgotten, CR_1:policy.forget_reaches_members, CR_1:policy.late_enrollment, CR_1:policy.who_answers; CR_1:workflow.complete_wallet_notice, CR_1:complete_wallet_notice/input.start, CR_1:complete_wallet_notice/contact, CR_1:complete_wallet_notice/rule.permission, CR_1:complete_wallet_notice/end.sent, CR_1:policy.not_authorized, CR_1:policy.wallet_notice, CR_1:transition.wallet_holder; CR_1:workflow.forget_contact, CR_1:forget_contact/step.every_stage, CR_1:forget_contact/step.erase, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered, CR_1:policy.forget_reaches_members, CR_1:transition.forget_any, CR_1:forget_contact/end.forgotten, CR_1:policy.forget_frees; CR_1:workflow.give_address, CR_1:give_address/step.wallet_notice, CR_1:policy.not_authorized, CR_1:policy.wallet_notice; CR_1:workflow.give_pseudonym, CR_1:give_pseudonym/input.start, CR_1:give_pseudonym/current_email, CR_1:give_pseudonym/rule.permission, CR_1:give_pseudonym/step.find, CR_1:give_pseudonym/end.given, CR_1:policy.not_authorized, CR_1:policy.pseudonym, CR_1:privacy.pseudonym; CR_1:workflow.list_contacts, CR_1:list_contacts/step.every_stage, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered; CR_1:workflow.list_forget_requests, CR_1:list_forget_requests/input.start, CR_1:list_forget_requests/member, CR_1:list_forget_requests/rule.permission, CR_1:list_forget_requests/step.list, CR_1:list_forget_requests/end.listed, CR_1:policy.who_answers, CR_1:actor.contacts_administrator; CR_1:workflow.mark_forget_request_overdue, CR_1:mark_forget_request_overdue/input.start, CR_1:mark_forget_request_overdue/forget_request, CR_1:mark_forget_request_overdue/rule.permission, CR_1:mark_forget_request_overdue/step.mark, CR_1:mark_forget_request_overdue/end.overdue, CR_1:mark_forget_request_overdue/end.not_asked, CR_1:policy.forget_wait, CR_1:policy.who_answers; CR_1:workflow.reject_kyc, CR_1:reject_kyc/input.start, CR_1:reject_kyc/contact, CR_1:reject_kyc/kyc_grounds, CR_1:reject_kyc/rule.permission, CR_1:reject_kyc/end.rejected, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:transition.reject, CR_1:policy.new_stages; CR_1:workflow.request_wallet_notice, CR_1:request_wallet_notice/input.start, CR_1:request_wallet_notice/contact, CR_1:request_wallet_notice/rule.permission, CR_1:request_wallet_notice/end.requested, CR_1:policy.not_authorized, CR_1:policy.wallet_notice, CR_1:transition.wallet_notice, CR_1:privacy.member_requests; CR_1:workflow.settle_forget_request, CR_1:settle_forget_request/input.start, CR_1:settle_forget_request/forget_request, CR_1:settle_forget_request/rule.permission, CR_1:settle_forget_request/step.settle, CR_1:settle_forget_request/end.settled, CR_1:settle_forget_request/end.not_waiting, CR_1:policy.forget_wait, CR_1:policy.who_answers, CR_1:actor.contacts_administrator; CR_1:workflow.verify_person, CR_1:verify_person/step.after_kyc, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered; CR_1:workflow.vouch_for_shopper, CR_1:vouch_for_shopper/input.start, CR_1:vouch_for_shopper/current_email, CR_1:vouch_for_shopper/rule.permission, CR_1:vouch_for_shopper/step.find, CR_1:vouch_for_shopper/end.vouched, CR_1:policy.not_authorized, CR_1:policy.own_reference, CR_1:privacy.vouch; policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1609,39 +1649,39 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
-  answer_digest: 9ed3acde1b8f84123078e99044cb2a530442144033ce7310c759e0bb55535201
-  designer_said: actor.person: confirmed in the package, from the CR actor.person, policy.roles
+  answer_digest: 2743e8dd1ec3e95d3428644480c8669c77d79630f1e5595a288f9fd355addc73
+  designer_said: actor.person: confirmed in the package, from the CR actor.person, policy.roles, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
-  answer_digest: 7bcafdd3fc09ea4df62e922e82e01800da640638e4fcdaf59c342d3dfbac321e
-  designer_said: actor.contacts_administrator: confirmed in the package, from the CR actor.contacts_administrator, policy.roles, policy.found_by_email
+  answer_digest: 913b4cff8ce495aff82adef64dd7c7b2d5701605165a326b70b9454f1e6c4fb9
+  designer_said: actor.contacts_administrator: confirmed in the package, from the CR actor.contacts_administrator, policy.roles, policy.found_by_email, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
-  answer_digest: 0343758e4be75721d4564b18d9a943e7ef828510c284bb0d45508c0319e0a4bd
-  designer_said: actor.member_domain: confirmed in the package, from the CR actor.member_domain, policy.roles
+  answer_digest: f59c0ac5935e3e4815744ed10adf895a148b10bee5473ad56d068fa3bcae97f9
+  designer_said: actor.web_fun: confirmed in the package, from the CR actor.web_fun, policy.roles, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
-  answer_digest: e5f58037f64e9b978bf6cc6a67c73c1001128835fea73e9673d0fcd469372749
-  designer_said: actor.web_mail_client: confirmed in the package, from the CR actor.web_mail_client, privacy.other_members, policy.roles
+  answer_digest: 7d71c4c1413a90d4b87597a85d3d8e51d2894878d041b7ce4757170ae397cd1f
+  designer_said: actor.web_mail_client: confirmed in the package, from the CR actor.web_mail_client, privacy.other_members, policy.roles, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
-  answer_digest: 2b8c12d6d6a6bd36f19068725c120b31132b2225ae4b41de3500de14d44c35a3
+  answer_digest: 5c48c665a0c497498c647f5f389b01ce663ba8990ef9ca9cee36935fed06257a
   designer_said: actor.web_wallet: confirmed in the package, from the CR CR_1:actor.web_wallet, CR_1:privacy.member_requests
   origin: designer_supplied
   confirmed_by: the owner
@@ -1649,7 +1689,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
-  answer_digest: 07d936efcf62a9f6b2265e45194eb92c363729c8decc8f0f414163d6a4c51417
+  answer_digest: 93f76502a9064618c306d8445e84ca6d6c089edd07947efd3c413f67fa1b045e
   designer_said: actor.web_shop: confirmed in the package, from the CR CR_1:actor.web_shop, CR_1:policy.shop_reaches
   origin: designer_supplied
   confirmed_by: the owner
@@ -1657,15 +1697,15 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 1
-  answer_digest: 25169d1a16b3df7c4a2fdcf01f0f56c895931959e3fa0a27eb87b990e0da1e66
-  designer_said: actor.person (decision), actor.contacts_administrator (decision), actor.member_domain (decision), actor.web_mail_client (decision), actor.web_wallet (decision), actor.web_shop (decision): confirmed in the package, from the CR CR_1:actor.web_shop, CR_1:policy.shop_reaches; CR_1:actor.web_wallet, CR_1:privacy.member_requests; actor.contacts_administrator, policy.roles, policy.found_by_email; actor.member_domain, policy.roles; actor.person, policy.roles; actor.web_mail_client, privacy.other_members, policy.roles
+  answer_digest: cd3f4be8999b37943585bf6eae07b1d9ca6e53db51b0962db20d2e1d0ce7f3d7
+  designer_said: actor.person (decision), actor.contacts_administrator (decision), actor.web_fun (decision), actor.web_mail_client (decision), actor.web_wallet (decision), actor.web_shop (decision): confirmed in the package, from the CR CR_1:actor.web_shop, CR_1:policy.shop_reaches; CR_1:actor.web_wallet, CR_1:privacy.member_requests; actor.contacts_administrator, policy.roles, policy.found_by_email, policy.sign_in, policy.trust_sign_in; actor.person, policy.roles, policy.sign_in, policy.trust_sign_in; actor.web_fun, policy.roles, policy.members, policy.trust_members; actor.web_mail_client, privacy.other_members, policy.roles, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 03e07cdb0a36f4e6edcd1e96a730b01d76d756f6e1b6fd0030e971cf36f8e15f
+  answer_digest: 090181cce79bfc5b7f1c658a5089caa1adc67f45e14a62f3de269fbeb4a85823
   designer_said: workflow.register_contact: confirmed in the package, from the CR register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -1673,7 +1713,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 2ba718dd040ad57f3cd5dd26588df74b13950b7c1260ea740fa7d6590df19165
+  answer_digest: 3f76f90e8eb597c612f32b456d6b460d12f9f3572e22187598e549c820ef6c7a
   designer_said: workflow.view_contact: confirmed in the package, from the CR policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1681,7 +1721,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 5885645151528506b42ec5872f77e554fb688363f685212cb3dd61470c87b241
+  answer_digest: db8e2c3ef564efbdab9b06d2ce0f410352393e6a70e2459f47b138d688c6075e
   designer_said: workflow.list_contacts: confirmed in the package, from the CR CR_1:workflow.list_contacts, CR_1:list_contacts/step.every_stage, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered
   origin: designer_supplied
   confirmed_by: the owner
@@ -1689,7 +1729,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 1dd633c5fe8210e99e8a689794e561a3f660af342515bf506bd28f06d5ed798e
+  answer_digest: 09bc9cc5fba7afdde6480c83e5fd98510370cb12438447be8ab80d1a991f8c66
   designer_said: workflow.change_contact_email: confirmed in the package, from the CR policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1697,7 +1737,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: a2104fed270fb4e8d6758c12adc66634570e9fd43fd96fb31becf2ec08c6d1f3
+  answer_digest: d72ba2939ada17f2e231a686142b001fe01c16abe0f2e6df010c14a580d3861e
   designer_said: workflow.forget_contact: confirmed in the package, from the CR CR_1:workflow.forget_contact, CR_1:forget_contact/step.every_stage, CR_1:forget_contact/step.erase, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered, CR_1:policy.forget_reaches_members, CR_1:transition.forget_any, CR_1:forget_contact/end.forgotten, CR_1:policy.forget_frees
   origin: designer_supplied
   confirmed_by: the owner
@@ -1705,7 +1745,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 1b56173e6f55124d12a5a7b06d38c555ef4105c2a418fde11c7460382c925f79
+  answer_digest: 61ffe10aa4e07555d901bcb5f0af782f2699c6ef71c5c5831494a075a93f3c41
   designer_said: workflow.verify_person: confirmed in the package, from the CR CR_1:workflow.verify_person, CR_1:verify_person/step.after_kyc, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered
   origin: designer_supplied
   confirmed_by: the owner
@@ -1713,7 +1753,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: c5b69926812baf59a1544f5f9116157697b7bcc477ecf7b53ff15f627df847f8
+  answer_digest: 89c90963056521a7ea5baaf6e0bcd517c2ac5f3d1e386f211e97f23ceb11fc7f
   designer_said: workflow.complete_registration: confirmed in the package, from the CR workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -1721,7 +1761,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 6966083d8cd6f84d39686b3ed7a7044d85451c514fa20544a6c0c2bc8d2c21a4
+  answer_digest: 0ae9cd30f61c1389e0be72db557aaac838b9d61399ad7916484c8c7685d0a60a
   designer_said: workflow.fail_notice: confirmed in the package, from the CR workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -1729,7 +1769,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 0e94fe4be439592bb5885e4f34b2b2d3293e30c90261bdb1d6363fe8f23abc45
+  answer_digest: c3de00e3d30a8697f2b8d9d6208e116b2208d10846fbfe083cc82735d8dcecbf
   designer_said: workflow.mark_notice_uncertain: confirmed in the package, from the CR workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -1737,7 +1777,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: efeec8d41a17f625af282c1166db1bbce8ada9ebb820147814c5accf95200834
+  answer_digest: 7efa1753dad054a4115936ee0471d8b59a5cd0d3089264196e9cc967fbb33ebb
   designer_said: workflow.retry_notice: confirmed in the package, from the CR workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1745,7 +1785,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: acb863f5a78533afbb4a80cec3d6e9015300df8bbfaa8ef79db54981bce04fa0
+  answer_digest: 8b4357e95244277672ca59d202d82d90ad0c42b922a9aeabe430d0dcbd64f5fd
   designer_said: workflow.confirm_non_delivery: confirmed in the package, from the CR workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1753,7 +1793,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 9fe92176926ae81d836f4a1ba36f78484105af850911a27ca581d237a7680f4e
+  answer_digest: 582d16ead25dfac887e4954f177784e8e3ab292519ce9da88604f581990e70f1
   designer_said: workflow.give_address: confirmed in the package, from the CR CR_1:workflow.give_address, CR_1:give_address/step.wallet_notice, CR_1:policy.not_authorized, CR_1:policy.wallet_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -1761,7 +1801,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: fdd9f877e668e46d5ff328c79b3d04934d2f9b23f388e9aa6b21464b76767b4e
+  answer_digest: a8b18428aae27b0e36e113c2e185f5de8571cf9e8916edfa23826aff062b3998
   designer_said: workflow.accept_kyc: confirmed in the package, from the CR CR_1:workflow.accept_kyc, CR_1:accept_kyc/input.start, CR_1:accept_kyc/contact, CR_1:accept_kyc/kyc_grounds, CR_1:accept_kyc/rule.permission, CR_1:accept_kyc/end.accepted, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:policy.enroll, CR_1:transition.accept, CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
@@ -1769,7 +1809,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 5243c7ea156efdc3d5091b2fa68a1e6c0045c77c448ce93cddd50c89cefda62f
+  answer_digest: 63b833d631b9628262a7590fb5f86183e87a092972ce5ba6285ac90acd9511a1
   designer_said: workflow.reject_kyc: confirmed in the package, from the CR CR_1:workflow.reject_kyc, CR_1:reject_kyc/input.start, CR_1:reject_kyc/contact, CR_1:reject_kyc/kyc_grounds, CR_1:reject_kyc/rule.permission, CR_1:reject_kyc/end.rejected, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:transition.reject, CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
@@ -1777,7 +1817,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: f97aba25594beb58420cbe73ea79fc0e12d5d8a18216c52cec5d1b9c5d30ed80
+  answer_digest: 5de9bdbd60391327493f0b2eb64b1661e6cd0782ff1e3881591bd3a0286dfc0f
   designer_said: workflow.give_pseudonym: confirmed in the package, from the CR CR_1:workflow.give_pseudonym, CR_1:give_pseudonym/input.start, CR_1:give_pseudonym/current_email, CR_1:give_pseudonym/rule.permission, CR_1:give_pseudonym/step.find, CR_1:give_pseudonym/end.given, CR_1:policy.not_authorized, CR_1:policy.pseudonym, CR_1:privacy.pseudonym
   origin: designer_supplied
   confirmed_by: the owner
@@ -1785,7 +1825,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 74357ec2555c23eca1d9da40e72bcd13b1b4a615bf7dc01819f79b36a2563708
+  answer_digest: 2744645ce44dccbebc7113711f270b27c0529f21caa747ed57fe07b046cd1772
   designer_said: workflow.request_wallet_notice: confirmed in the package, from the CR CR_1:workflow.request_wallet_notice, CR_1:request_wallet_notice/input.start, CR_1:request_wallet_notice/contact, CR_1:request_wallet_notice/rule.permission, CR_1:request_wallet_notice/end.requested, CR_1:policy.not_authorized, CR_1:policy.wallet_notice, CR_1:transition.wallet_notice, CR_1:privacy.member_requests
   origin: designer_supplied
   confirmed_by: the owner
@@ -1793,7 +1833,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 4a08774196d90edc0c545b28372ba1ae0d063edb773fd6c2e49d19d91fdc38ba
+  answer_digest: 92a1837193fab367b164191894e2436c95aa02a48b266c9529c6806c8e8cb32f
   designer_said: workflow.complete_wallet_notice: confirmed in the package, from the CR CR_1:workflow.complete_wallet_notice, CR_1:complete_wallet_notice/input.start, CR_1:complete_wallet_notice/contact, CR_1:complete_wallet_notice/rule.permission, CR_1:complete_wallet_notice/end.sent, CR_1:policy.not_authorized, CR_1:policy.wallet_notice, CR_1:transition.wallet_holder
   origin: designer_supplied
   confirmed_by: the owner
@@ -1801,7 +1841,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: b69976ab5c1b8a4d8972be69e73b303b993a48118d412de2eab12006fafe5d9c
+  answer_digest: d018c2162a48aa2e4fe8cac7a732faa6f04419ed0aa7d3557f46f05a02910995
   designer_said: workflow.vouch_for_shopper: confirmed in the package, from the CR CR_1:workflow.vouch_for_shopper, CR_1:vouch_for_shopper/input.start, CR_1:vouch_for_shopper/current_email, CR_1:vouch_for_shopper/rule.permission, CR_1:vouch_for_shopper/step.find, CR_1:vouch_for_shopper/end.vouched, CR_1:policy.not_authorized, CR_1:policy.own_reference, CR_1:privacy.vouch
   origin: designer_supplied
   confirmed_by: the owner
@@ -1809,7 +1849,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 9af8a46da383b89c767c832b0e91ca286ad4ffbf55af6ef550581154065c44b6
+  answer_digest: a7b637ad11d78c048cfab97803370df1644a2bd695a2f350faa1ab3c2d610bd3
   designer_said: workflow.ask_web_wallet_to_forget: confirmed in the package, from the CR CR_1:workflow.ask_web_wallet_to_forget, CR_1:ask_web_wallet_to_forget/input.start, CR_1:ask_web_wallet_to_forget/contact, CR_1:ask_web_wallet_to_forget/member, CR_1:ask_web_wallet_to_forget/rule.permission, CR_1:ask_web_wallet_to_forget/step.find_contact, CR_1:ask_web_wallet_to_forget/step.ask, CR_1:ask_web_wallet_to_forget/end.asked, CR_1:ask_web_wallet_to_forget/end.not_forgotten, CR_1:policy.forget_reaches_members, CR_1:policy.late_enrollment, CR_1:policy.who_answers
   origin: designer_supplied
   confirmed_by: the owner
@@ -1817,7 +1857,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 9da7e516606a0fdc4a424fc630a0cc6764bdb203d19b8ff9046e2d5e863bab00
+  answer_digest: 5fba31e2906c429aa38ac4602ea6bf7a520acce517b9d0256fdcfccbfe517307
   designer_said: workflow.ask_web_shop_to_forget: confirmed in the package, from the CR CR_1:workflow.ask_web_shop_to_forget, CR_1:ask_web_shop_to_forget/input.start, CR_1:ask_web_shop_to_forget/contact, CR_1:ask_web_shop_to_forget/member, CR_1:ask_web_shop_to_forget/rule.permission, CR_1:ask_web_shop_to_forget/step.find_contact, CR_1:ask_web_shop_to_forget/step.ask, CR_1:ask_web_shop_to_forget/end.asked, CR_1:ask_web_shop_to_forget/end.not_forgotten, CR_1:policy.forget_reaches_members, CR_1:policy.who_answers
   origin: designer_supplied
   confirmed_by: the owner
@@ -1825,7 +1865,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: c9dcbb1b45a66b3ff2dbf2facda13524bb92852a011f9d4c6297d212b373979d
+  answer_digest: 5d4dfb98d5c855f3f64594e18df894274988488ec2f1b5002040599bbe76d11c
   designer_said: workflow.settle_forget_request: confirmed in the package, from the CR CR_1:workflow.settle_forget_request, CR_1:settle_forget_request/input.start, CR_1:settle_forget_request/forget_request, CR_1:settle_forget_request/rule.permission, CR_1:settle_forget_request/step.settle, CR_1:settle_forget_request/end.settled, CR_1:settle_forget_request/end.not_waiting, CR_1:policy.forget_wait, CR_1:policy.who_answers, CR_1:actor.contacts_administrator
   origin: designer_supplied
   confirmed_by: the owner
@@ -1833,7 +1873,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 318782f2c2dd0104edb7f07589f881f560e3ab9ffc118cbb5618feb12c408026
+  answer_digest: c7c8e3b0a4b2b901aced10cabee7d33ae1f8ff56f28a919b764c2c453cd2cb5e
   designer_said: workflow.mark_forget_request_overdue: confirmed in the package, from the CR CR_1:workflow.mark_forget_request_overdue, CR_1:mark_forget_request_overdue/input.start, CR_1:mark_forget_request_overdue/forget_request, CR_1:mark_forget_request_overdue/rule.permission, CR_1:mark_forget_request_overdue/step.mark, CR_1:mark_forget_request_overdue/end.overdue, CR_1:mark_forget_request_overdue/end.not_asked, CR_1:policy.forget_wait, CR_1:policy.who_answers
   origin: designer_supplied
   confirmed_by: the owner
@@ -1841,7 +1881,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: edd162a6f7540deb9c9d0b9002ef33d2055a909b8b7840031232bba2edfeb044
+  answer_digest: fc862035529ae241d9f81986e449c61c25fdfa6c62fced86e79ca4c00fb4ac0a
   designer_said: workflow.list_forget_requests: confirmed in the package, from the CR CR_1:workflow.list_forget_requests, CR_1:list_forget_requests/input.start, CR_1:list_forget_requests/member, CR_1:list_forget_requests/rule.permission, CR_1:list_forget_requests/step.list, CR_1:list_forget_requests/end.listed, CR_1:policy.who_answers, CR_1:actor.contacts_administrator
   origin: designer_supplied
   confirmed_by: the owner
@@ -1849,7 +1889,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 1
-  answer_digest: 74f00a0a71417bec7954db6052d6277763ec300a003b7ad29299605a41f1331f
+  answer_digest: af76a60def7bfba7a207604dc76bf0fe5e5c7774851bc9c51cc31e8f820c82a4
   designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision), workflow.accept_kyc (decision), workflow.reject_kyc (decision), workflow.give_pseudonym (decision), workflow.request_wallet_notice (decision), workflow.complete_wallet_notice (decision), workflow.vouch_for_shopper (decision), workflow.ask_web_wallet_to_forget (decision), workflow.ask_web_shop_to_forget (decision), workflow.settle_forget_request (decision), workflow.mark_forget_request_overdue (decision), workflow.list_forget_requests (decision): confirmed in the package, from the CR CR_1:workflow.accept_kyc, CR_1:accept_kyc/input.start, CR_1:accept_kyc/contact, CR_1:accept_kyc/kyc_grounds, CR_1:accept_kyc/rule.permission, CR_1:accept_kyc/end.accepted, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:policy.enroll, CR_1:transition.accept, CR_1:policy.new_stages; CR_1:workflow.ask_web_shop_to_forget, CR_1:ask_web_shop_to_forget/input.start, CR_1:ask_web_shop_to_forget/contact, CR_1:ask_web_shop_to_forget/member, CR_1:ask_web_shop_to_forget/rule.permission, CR_1:ask_web_shop_to_forget/step.find_contact, CR_1:ask_web_shop_to_forget/step.ask, CR_1:ask_web_shop_to_forget/end.asked, CR_1:ask_web_shop_to_forget/end.not_forgotten, CR_1:policy.forget_reaches_members, CR_1:policy.who_answers; CR_1:workflow.ask_web_wallet_to_forget, CR_1:ask_web_wallet_to_forget/input.start, CR_1:ask_web_wallet_to_forget/contact, CR_1:ask_web_wallet_to_forget/member, CR_1:ask_web_wallet_to_forget/rule.permission, CR_1:ask_web_wallet_to_forget/step.find_contact, CR_1:ask_web_wallet_to_forget/step.ask, CR_1:ask_web_wallet_to_forget/end.asked, CR_1:ask_web_wallet_to_forget/end.not_forgotten, CR_1:policy.forget_reaches_members, CR_1:policy.late_enrollment, CR_1:policy.who_answers; CR_1:workflow.complete_wallet_notice, CR_1:complete_wallet_notice/input.start, CR_1:complete_wallet_notice/contact, CR_1:complete_wallet_notice/rule.permission, CR_1:complete_wallet_notice/end.sent, CR_1:policy.not_authorized, CR_1:policy.wallet_notice, CR_1:transition.wallet_holder; CR_1:workflow.forget_contact, CR_1:forget_contact/step.every_stage, CR_1:forget_contact/step.erase, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered, CR_1:policy.forget_reaches_members, CR_1:transition.forget_any, CR_1:forget_contact/end.forgotten, CR_1:policy.forget_frees; CR_1:workflow.give_address, CR_1:give_address/step.wallet_notice, CR_1:policy.not_authorized, CR_1:policy.wallet_notice; CR_1:workflow.give_pseudonym, CR_1:give_pseudonym/input.start, CR_1:give_pseudonym/current_email, CR_1:give_pseudonym/rule.permission, CR_1:give_pseudonym/step.find, CR_1:give_pseudonym/end.given, CR_1:policy.not_authorized, CR_1:policy.pseudonym, CR_1:privacy.pseudonym; CR_1:workflow.list_contacts, CR_1:list_contacts/step.every_stage, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered; CR_1:workflow.list_forget_requests, CR_1:list_forget_requests/input.start, CR_1:list_forget_requests/member, CR_1:list_forget_requests/rule.permission, CR_1:list_forget_requests/step.list, CR_1:list_forget_requests/end.listed, CR_1:policy.who_answers, CR_1:actor.contacts_administrator; CR_1:workflow.mark_forget_request_overdue, CR_1:mark_forget_request_overdue/input.start, CR_1:mark_forget_request_overdue/forget_request, CR_1:mark_forget_request_overdue/rule.permission, CR_1:mark_forget_request_overdue/step.mark, CR_1:mark_forget_request_overdue/end.overdue, CR_1:mark_forget_request_overdue/end.not_asked, CR_1:policy.forget_wait, CR_1:policy.who_answers; CR_1:workflow.reject_kyc, CR_1:reject_kyc/input.start, CR_1:reject_kyc/contact, CR_1:reject_kyc/kyc_grounds, CR_1:reject_kyc/rule.permission, CR_1:reject_kyc/end.rejected, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:transition.reject, CR_1:policy.new_stages; CR_1:workflow.request_wallet_notice, CR_1:request_wallet_notice/input.start, CR_1:request_wallet_notice/contact, CR_1:request_wallet_notice/rule.permission, CR_1:request_wallet_notice/end.requested, CR_1:policy.not_authorized, CR_1:policy.wallet_notice, CR_1:transition.wallet_notice, CR_1:privacy.member_requests; CR_1:workflow.settle_forget_request, CR_1:settle_forget_request/input.start, CR_1:settle_forget_request/forget_request, CR_1:settle_forget_request/rule.permission, CR_1:settle_forget_request/step.settle, CR_1:settle_forget_request/end.settled, CR_1:settle_forget_request/end.not_waiting, CR_1:policy.forget_wait, CR_1:policy.who_answers, CR_1:actor.contacts_administrator; CR_1:workflow.verify_person, CR_1:verify_person/step.after_kyc, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered; CR_1:workflow.vouch_for_shopper, CR_1:vouch_for_shopper/input.start, CR_1:vouch_for_shopper/current_email, CR_1:vouch_for_shopper/rule.permission, CR_1:vouch_for_shopper/step.find, CR_1:vouch_for_shopper/end.vouched, CR_1:policy.not_authorized, CR_1:policy.own_reference, CR_1:privacy.vouch; policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2063,6 +2103,30 @@ CR answers they trace to.
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 1
+  answer_digest: a818af2d2ef37f061277876825e6b743bde716fe4fdae95161bfad03f435d84d
+  designer_said: separation.own_contact: confirmed in the package, from the CR policy.own_record
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 1
+  answer_digest: 98e6b204b14fe255eba507b3ea8e6013997ba81f67967d349d2c9420662f7194
+  designer_said: separation.own_kyc: confirmed in the package, from the CR CR_1:policy.own_kyc, CR_1:accept_kyc/rule.own_record, CR_1:reject_kyc/rule.own_record
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 1
+  answer_digest: 153d0c0d69d45b5cacaa660452aa948953a063f5be7bec3531319c43c500ae8f
+  designer_said: separation.own_contact (decision), separation.own_kyc (decision): confirmed in the package, from the CR CR_1:policy.own_kyc, CR_1:accept_kyc/rule.own_record, CR_1:reject_kyc/rule.own_record; policy.own_record
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 1
   answer_digest: 9b385c84be55c2a49fdb3d3c2fc8f3260ced92eedebd57eecde08788553eece6
@@ -2105,7 +2169,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 1
-  answer_digest: 35bd3c853e3753442e9087fb6d160217e7bc33f7bb2c3d7959888cc9f46b9edd
+  answer_digest: 3062cf576c673dafbaf1f7c59943e059d758acff13026972ccd7d1f1d2b4502d
   designer_said: workflow.verify_person: confirmed in the package, from the CR CR_1:workflow.verify_person, CR_1:verify_person/step.after_kyc, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered
   origin: designer_supplied
   confirmed_by: the owner
@@ -2249,7 +2313,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-1
   cr: 1
-  answer_digest: 5dade48755b08a5f00564907f1f09eca18b9ddf7b09f30c213eac733614a2c2c
+  answer_digest: 938de5f8c3d79b2009150384d7eb626a56ecb75a6ffc4cd3570750010bd56cf4
   designer_said: workflow.register_contact (decision), workflow.view_contact (decision), workflow.list_contacts (decision), workflow.change_contact_email (decision), workflow.forget_contact (decision), workflow.verify_person (decision), workflow.complete_registration (decision), workflow.fail_notice (decision), workflow.mark_notice_uncertain (decision), workflow.retry_notice (decision), workflow.confirm_non_delivery (decision), workflow.give_address (decision), workflow.accept_kyc (decision), workflow.reject_kyc (decision), workflow.give_pseudonym (decision), workflow.request_wallet_notice (decision), workflow.complete_wallet_notice (decision), workflow.vouch_for_shopper (decision), workflow.ask_web_wallet_to_forget (decision), workflow.ask_web_shop_to_forget (decision), workflow.settle_forget_request (decision), workflow.mark_forget_request_overdue (decision), workflow.list_forget_requests (decision): confirmed in the package, from the CR CR_1:workflow.accept_kyc, CR_1:accept_kyc/input.start, CR_1:accept_kyc/contact, CR_1:accept_kyc/kyc_grounds, CR_1:accept_kyc/rule.permission, CR_1:accept_kyc/end.accepted, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:policy.enroll, CR_1:transition.accept, CR_1:policy.new_stages; CR_1:workflow.ask_web_shop_to_forget, CR_1:ask_web_shop_to_forget/input.start, CR_1:ask_web_shop_to_forget/contact, CR_1:ask_web_shop_to_forget/member, CR_1:ask_web_shop_to_forget/rule.permission, CR_1:ask_web_shop_to_forget/step.find_contact, CR_1:ask_web_shop_to_forget/step.ask, CR_1:ask_web_shop_to_forget/end.asked, CR_1:ask_web_shop_to_forget/end.not_forgotten, CR_1:policy.forget_reaches_members, CR_1:policy.who_answers; CR_1:workflow.ask_web_wallet_to_forget, CR_1:ask_web_wallet_to_forget/input.start, CR_1:ask_web_wallet_to_forget/contact, CR_1:ask_web_wallet_to_forget/member, CR_1:ask_web_wallet_to_forget/rule.permission, CR_1:ask_web_wallet_to_forget/step.find_contact, CR_1:ask_web_wallet_to_forget/step.ask, CR_1:ask_web_wallet_to_forget/end.asked, CR_1:ask_web_wallet_to_forget/end.not_forgotten, CR_1:policy.forget_reaches_members, CR_1:policy.late_enrollment, CR_1:policy.who_answers; CR_1:workflow.complete_wallet_notice, CR_1:complete_wallet_notice/input.start, CR_1:complete_wallet_notice/contact, CR_1:complete_wallet_notice/rule.permission, CR_1:complete_wallet_notice/end.sent, CR_1:policy.not_authorized, CR_1:policy.wallet_notice, CR_1:transition.wallet_holder; CR_1:workflow.forget_contact, CR_1:forget_contact/step.every_stage, CR_1:forget_contact/step.erase, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered, CR_1:policy.forget_reaches_members, CR_1:transition.forget_any, CR_1:forget_contact/end.forgotten, CR_1:policy.forget_frees; CR_1:workflow.give_address, CR_1:give_address/step.wallet_notice, CR_1:policy.not_authorized, CR_1:policy.wallet_notice; CR_1:workflow.give_pseudonym, CR_1:give_pseudonym/input.start, CR_1:give_pseudonym/current_email, CR_1:give_pseudonym/rule.permission, CR_1:give_pseudonym/step.find, CR_1:give_pseudonym/end.given, CR_1:policy.not_authorized, CR_1:policy.pseudonym, CR_1:privacy.pseudonym; CR_1:workflow.list_contacts, CR_1:list_contacts/step.every_stage, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered; CR_1:workflow.list_forget_requests, CR_1:list_forget_requests/input.start, CR_1:list_forget_requests/member, CR_1:list_forget_requests/rule.permission, CR_1:list_forget_requests/step.list, CR_1:list_forget_requests/end.listed, CR_1:policy.who_answers, CR_1:actor.contacts_administrator; CR_1:workflow.mark_forget_request_overdue, CR_1:mark_forget_request_overdue/input.start, CR_1:mark_forget_request_overdue/forget_request, CR_1:mark_forget_request_overdue/rule.permission, CR_1:mark_forget_request_overdue/step.mark, CR_1:mark_forget_request_overdue/end.overdue, CR_1:mark_forget_request_overdue/end.not_asked, CR_1:policy.forget_wait, CR_1:policy.who_answers; CR_1:workflow.reject_kyc, CR_1:reject_kyc/input.start, CR_1:reject_kyc/contact, CR_1:reject_kyc/kyc_grounds, CR_1:reject_kyc/rule.permission, CR_1:reject_kyc/end.rejected, CR_1:policy.not_authorized, CR_1:policy.kyc_outside, CR_1:transition.reject, CR_1:policy.new_stages; CR_1:workflow.request_wallet_notice, CR_1:request_wallet_notice/input.start, CR_1:request_wallet_notice/contact, CR_1:request_wallet_notice/rule.permission, CR_1:request_wallet_notice/end.requested, CR_1:policy.not_authorized, CR_1:policy.wallet_notice, CR_1:transition.wallet_notice, CR_1:privacy.member_requests; CR_1:workflow.settle_forget_request, CR_1:settle_forget_request/input.start, CR_1:settle_forget_request/forget_request, CR_1:settle_forget_request/rule.permission, CR_1:settle_forget_request/step.settle, CR_1:settle_forget_request/end.settled, CR_1:settle_forget_request/end.not_waiting, CR_1:policy.forget_wait, CR_1:policy.who_answers, CR_1:actor.contacts_administrator; CR_1:workflow.verify_person, CR_1:verify_person/step.after_kyc, CR_1:policy.not_authorized, CR_1:policy.counts_as_registered; CR_1:workflow.vouch_for_shopper, CR_1:vouch_for_shopper/input.start, CR_1:vouch_for_shopper/current_email, CR_1:vouch_for_shopper/rule.permission, CR_1:vouch_for_shopper/step.find, CR_1:vouch_for_shopper/end.vouched, CR_1:policy.not_authorized, CR_1:policy.own_reference, CR_1:privacy.vouch; policy.upkeep_refusal, change_contact_email/step.replace, policy.email_taken, workflow.change_contact_email, event.contact_email_changed, policy.check_order, change_contact_email/input.start, change_contact_email/contact, change_contact_email/current_email, change_contact_email/rule.permission, change_contact_email/rule.valid_email, change_contact_email/rule.email_taken, change_contact_email/end.changed, policy.roles, policy.found_by_email; policy.upkeep_refusal, view_contact/step.show, workflow.view_contact, event.contact_viewed, policy.check_order, view_contact/input.start, view_contact/contact, view_contact/rule.permission, view_contact/end.viewed, policy.roles, policy.found_by_email; register_contact/input.start, register_contact/first_name, register_contact/middle_name, register_contact/last_name, register_contact/current_email, register_contact/web_wallet, register_contact/input.prepare, policy.email_prepared, register_contact/rule.already_registered, register_contact/step.save, policy.check_order, register_contact/rule.permission, register_contact/end.registered, register_contact/end.registered_with_wallet, workflow.register_contact, event.contact_registered, register_contact/rule.required_entries, register_contact/rule.valid_names, register_contact/rule.valid_email, register_contact/step.awaits_notice, policy.not_authorized, policy.reference, policy.asks_notice, policy.mail_reaches, transition.await_notice, policy.roles; workflow.complete_registration, complete_registration/input.start, complete_registration/contact, complete_registration/rule.permission, complete_registration/end.completed, policy.not_authorized, policy.reference, policy.settles_once, transition.complete, policy.roles; workflow.confirm_non_delivery, confirm_non_delivery/input.start, confirm_non_delivery/contact, confirm_non_delivery/rule.permission, confirm_non_delivery/end.confirmed, policy.not_authorized, policy.reference, transition.confirm, policy.roles, policy.found_by_email; workflow.fail_notice, fail_notice/input.start, fail_notice/contact, fail_notice/rule.permission, fail_notice/end.failed, policy.not_authorized, policy.reference, policy.settles_once, transition.fail, setting.notice_deadline, policy.roles; workflow.mark_notice_uncertain, mark_notice_uncertain/input.start, mark_notice_uncertain/contact, mark_notice_uncertain/rule.permission, mark_notice_uncertain/end.uncertain, policy.not_authorized, policy.reference, policy.settles_once, transition.uncertain, policy.roles; workflow.retry_notice, retry_notice/input.start, retry_notice/contact, retry_notice/rule.permission, retry_notice/end.retried, retry_notice/end.not_failed, policy.not_authorized, policy.reference, transition.retry, policy.roles, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2569,8 +2633,16 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: f348785396c5c5ff158b8bae4d7a76679f296376244cb95ba2035f210e290b08
+  answer_digest: c33155a350ef08cec7d15755ddbadbe473f010bda072669a63249816dd24af24
   designer_said: register_contact/case.unnamed_caller: confirmed in the package, from the CR register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: 68f779b823a69160a371ca0d5165ed45d745cc28cb730ab604815f3d4de24c3e
+  designer_said: register_contact/case.administrator_registers: confirmed in the package, from the CR register_contact/case.administrator_registers, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
@@ -2689,7 +2761,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: b04e4379f32bf1fd58d60f5afcb3c53fc3e199d34cc17be2a060c4d4c0bdf215
+  answer_digest: 345729db640b2d08d69498496043f07092c1bd71efd6bc9d33b0ee816daec570
   designer_said: verify_person/case.registered: confirmed in the package, from the CR verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -2697,7 +2769,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 1ad42921d2d37a16310becf46b8f3a9e4546d2d154d21cb9ca926db9842e096b
+  answer_digest: 492eb108d751756a25c0765d0525dc93d5dce7c2b138dd66b22784229819a89c
   designer_said: verify_person/case.not_registered: confirmed in the package, from the CR verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -2705,15 +2777,15 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 70d494528d735caff69d95238dd347bfbf48da60ad5217722d6b92d0fead2543
-  designer_said: verify_person/case.only_member_domain: confirmed in the package, from the CR verify_person/case.only_member_domain, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
+  answer_digest: 36e1a8d5ad5fc9431630418d9faac2c6b0672c22313d2a5c61090a620ba17e25
+  designer_said: verify_person/case.only_web_fun: confirmed in the package, from the CR verify_person/case.only_web_fun, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: a2ae18200fbb0304182eb7fa7dad5c1a4febeffc05e7aea19d5847526b6ee5b4
+  answer_digest: 99f22c4904c3b2bb78e50c386c7a694d559535d4b013d6ea75ee4bdaf78784e3
   designer_said: verify_person/case.blank_address: confirmed in the package, from the CR verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -2833,7 +2905,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 37638bcd92147195e0fe4306a7d4669f0cc867b8b9e49ecb492db24738441cfb
+  answer_digest: 83f034735182343b8e9300d222f731348da4e7357e71d3d0d33ec8c58f87f5e5
   designer_said: verify_person/case.notice_waits: confirmed in the package, from the CR verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -2913,6 +2985,14 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
+  answer_digest: 459f93431756ed955d3472646e88e6dba89f0b8f7ae0432f62123815e5e9da66
+  designer_said: accept_kyc/case.own_kyc: confirmed in the package, from the CR CR_1:accept_kyc/case.own_kyc, CR_1:accept_kyc/rule.own_record, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
   answer_digest: 63273af3c52868f876f88a23e73a9835fc04094c5f56d44db7a2af9d820e7264
   designer_said: forget_contact/case.kyc_accepted: confirmed in the package, from the CR CR_1:forget_contact/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact
   origin: designer_supplied
@@ -2921,7 +3001,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: e3cc24727d0fe368214ac6a69f6568518d716ff263f61dc12656fe2273c140ef
+  answer_digest: 7bbba9ec01f0eba6cfaf58787ff9a581203f912494efb9da96a26b2af4b578b1
   designer_said: verify_person/case.kyc_accepted: confirmed in the package, from the CR CR_1:verify_person/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -2945,7 +3025,15 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: a14d23d86c88d6a1c5fe6b1c91b675e511436c9d90c7cdb8bf7be2f7195764b1
+  answer_digest: f195fb8bb0dce771ee3a82cb8f78a1c6293660526403032d6680b27ae0714e43
+  designer_said: reject_kyc/case.own_kyc: confirmed in the package, from the CR CR_1:reject_kyc/case.own_kyc, CR_1:reject_kyc/rule.own_record, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 1
+  answer_digest: d69e7536361a85fb4e4c81c2f802c1d938e252ff0b77528491a69ec2bd592340
   designer_said: verify_person/case.kyc_rejected: confirmed in the package, from the CR CR_1:verify_person/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3185,8 +3273,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: bf7b4b948a15adf52bc3bf6188cdf522d1b9b391d4f0f6df4b38cb986d7f7b3f
-  designer_said: register_contact/case.wants_wallet (decision), register_contact/case.wallet_left_out (decision), register_contact/case.one_name (decision), register_contact/case.already_registered (decision), register_contact/case.first_name_required (decision), register_contact/case.invalid_email (decision), register_contact/case.name_symbols (decision), register_contact/case.wants_no_wallet (decision), register_contact/case.unnamed_caller (decision), view_contact/case.own_contact (decision), view_contact/case.another_contact (decision), view_contact/case.unnamed_caller (decision), list_contacts/case.administrator_lists (decision), list_contacts/case.person_may_not_list (decision), change_contact_email/case.changes_email (decision), change_contact_email/case.email_taken (decision), change_contact_email/case.invalid_email (decision), change_contact_email/case.unnamed_caller (decision), register_contact/case.registration_email_stays_taken (decision), forget_contact/case.person_forgets (decision), forget_contact/case.unnamed_caller (decision), register_contact/case.address_free_after_forget (decision), forget_contact/case.administrator_forgets (decision), verify_person/case.registered (decision), verify_person/case.not_registered (decision), verify_person/case.only_member_domain (decision), verify_person/case.blank_address (decision), complete_registration/case.notice_sent (decision), complete_registration/case.gomer_notice_sent (decision), complete_registration/case.person_may_not_complete (decision), fail_notice/case.notice_not_sent (decision), fail_notice/case.administrator_may_not_fail (decision), mark_notice_uncertain/case.answer_lost (decision), retry_notice/case.administrator_retries (decision), retry_notice/case.person_may_not_retry (decision), retry_notice/case.pending_not_retried (decision), confirm_non_delivery/case.administrator_confirms (decision), confirm_non_delivery/case.person_may_not_confirm (decision), give_address/case.pending_notice (decision), give_address/case.notice_settled (decision), give_address/case.administrator_may_not_ask (decision), verify_person/case.notice_waits (decision), mark_notice_uncertain/case.administrator_may_not_mark (decision), forget_contact/case.notice_waits (decision), forget_contact/case.notice_failed (decision), forget_contact/case.notice_uncertain (decision), give_address/case.forgotten_person (decision), forget_contact/case.changed_email (decision), register_contact/case.inherits_nothing (decision), accept_kyc/case.administrator_accepts (decision), accept_kyc/case.person_may_not_accept (decision), forget_contact/case.kyc_accepted (decision), verify_person/case.kyc_accepted (decision), reject_kyc/case.administrator_rejects (decision), reject_kyc/case.person_may_not_reject (decision), verify_person/case.kyc_rejected (decision), forget_contact/case.kyc_rejected (decision), give_pseudonym/case.kyc_accepted (decision), give_pseudonym/case.person_may_not_ask (decision), request_wallet_notice/case.user_enrolled (decision), request_wallet_notice/case.person_may_not_request (decision), complete_wallet_notice/case.notice_sent (decision), complete_wallet_notice/case.person_may_not_complete (decision), give_address/case.wallet_notice_pending (decision), give_pseudonym/case.wallet_holder (decision), forget_contact/case.wallet_holder (decision), vouch_for_shopper/case.wallet_holder (decision), vouch_for_shopper/case.only_web_shop (decision), ask_web_wallet_to_forget/case.asks_again (decision), ask_web_wallet_to_forget/case.still_registered (decision), ask_web_wallet_to_forget/case.other_member (decision), ask_web_wallet_to_forget/case.person_may_not_ask (decision), ask_web_shop_to_forget/case.asks_again (decision), ask_web_shop_to_forget/case.still_registered (decision), ask_web_shop_to_forget/case.other_member (decision), ask_web_shop_to_forget/case.person_may_not_ask (decision), settle_forget_request/case.settles (decision), settle_forget_request/case.settles_overdue (decision), settle_forget_request/case.settled_once (decision), settle_forget_request/case.person_may_not_settle (decision), mark_forget_request_overdue/case.marks (decision), mark_forget_request_overdue/case.already_settled (decision), mark_forget_request_overdue/case.person_may_not_mark (decision), list_forget_requests/case.administrator_lists (decision), list_forget_requests/case.person_may_not_list (decision): confirmed in the package, from the CR CR_1:accept_kyc/case.administrator_accepts, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc; CR_1:accept_kyc/case.person_may_not_accept, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc; CR_1:ask_web_shop_to_forget/case.asks_again, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.other_member, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.person_may_not_ask, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.still_registered, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.asks_again, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.other_member, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.person_may_not_ask, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.still_registered, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:complete_wallet_notice/case.notice_sent, CR_1:testing.after_kyc, CR_1:complete_wallet_notice/testing.defaults; CR_1:complete_wallet_notice/case.person_may_not_complete, CR_1:testing.after_kyc, CR_1:complete_wallet_notice/testing.defaults; CR_1:forget_contact/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:forget_contact/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:forget_contact/case.wallet_holder, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:give_address/case.wallet_notice_pending, CR_1:testing.after_kyc, CR_1:give_address/testing.defaults; CR_1:give_pseudonym/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:give_pseudonym/case.person_may_not_ask, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:give_pseudonym/case.wallet_holder, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:list_forget_requests/case.administrator_lists, CR_1:list_forget_requests/testing.defaults, CR_1:testing.after_kyc; CR_1:list_forget_requests/case.person_may_not_list, CR_1:list_forget_requests/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.already_settled, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.marks, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.person_may_not_mark, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:policy.forget_frees; CR_1:reject_kyc/case.administrator_rejects, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc; CR_1:reject_kyc/case.person_may_not_reject, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc; CR_1:request_wallet_notice/case.person_may_not_request, CR_1:testing.after_kyc, CR_1:request_wallet_notice/testing.defaults; CR_1:request_wallet_notice/case.user_enrolled, CR_1:testing.after_kyc, CR_1:request_wallet_notice/testing.defaults; CR_1:settle_forget_request/case.person_may_not_settle, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settled_once, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settles, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settles_overdue, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:verify_person/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults; CR_1:verify_person/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults; CR_1:vouch_for_shopper/case.only_web_shop, CR_1:testing.after_kyc, CR_1:vouch_for_shopper/testing.defaults; CR_1:vouch_for_shopper/case.wallet_holder, CR_1:testing.after_kyc, CR_1:vouch_for_shopper/testing.defaults; CR_1:workflow.forget_contact, CR_1:forget_contact/case.administrator_forgets, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.changed_email, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_failed, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_uncertain, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_waits, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.person_forgets, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; change_contact_email/case.changes_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.email_taken, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.invalid_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.unnamed_caller, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, policy.found_by_email; complete_registration/case.gomer_notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.person_may_not_complete, testing.after_notice, complete_registration/testing.defaults; confirm_non_delivery/case.administrator_confirms, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; confirm_non_delivery/case.person_may_not_confirm, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; fail_notice/case.administrator_may_not_fail, testing.after_notice, fail_notice/testing.defaults; fail_notice/case.notice_not_sent, testing.after_notice, fail_notice/testing.defaults; forget_contact/case.unnamed_caller, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, policy.found_by_email; give_address/case.administrator_may_not_ask, testing.after_notice, give_address/testing.defaults; give_address/case.notice_settled, testing.after_notice, give_address/testing.defaults; give_address/case.pending_notice, testing.after_notice, give_address/testing.defaults; list_contacts/case.administrator_lists, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; mark_notice_uncertain/case.administrator_may_not_mark, testing.after_notice, mark_notice_uncertain/testing.defaults; mark_notice_uncertain/case.answer_lost, testing.after_notice, mark_notice_uncertain/testing.defaults; register_contact/case.address_free_after_forget, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.first_name_required, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.inherits_nothing, testing.after_notice, register_contact/testing.defaults; register_contact/case.invalid_email, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.name_symbols, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.registration_email_stays_taken, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wallet_left_out, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_no_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; retry_notice/case.administrator_retries, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.pending_not_retried, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.person_may_not_retry, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults; verify_person/case.only_member_domain, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice; view_contact/case.another_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.own_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.unnamed_caller, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
+  answer_digest: f9ed0fc4b914211f2292dd53385f74991dd0266127c23093bbd62770bafa1c24
+  designer_said: register_contact/case.wants_wallet (decision), register_contact/case.wallet_left_out (decision), register_contact/case.one_name (decision), register_contact/case.already_registered (decision), register_contact/case.first_name_required (decision), register_contact/case.invalid_email (decision), register_contact/case.name_symbols (decision), register_contact/case.wants_no_wallet (decision), register_contact/case.unnamed_caller (decision), register_contact/case.administrator_registers (decision), view_contact/case.own_contact (decision), view_contact/case.another_contact (decision), view_contact/case.unnamed_caller (decision), list_contacts/case.administrator_lists (decision), list_contacts/case.person_may_not_list (decision), change_contact_email/case.changes_email (decision), change_contact_email/case.email_taken (decision), change_contact_email/case.invalid_email (decision), change_contact_email/case.unnamed_caller (decision), register_contact/case.registration_email_stays_taken (decision), forget_contact/case.person_forgets (decision), forget_contact/case.unnamed_caller (decision), register_contact/case.address_free_after_forget (decision), forget_contact/case.administrator_forgets (decision), verify_person/case.registered (decision), verify_person/case.not_registered (decision), verify_person/case.only_web_fun (decision), verify_person/case.blank_address (decision), complete_registration/case.notice_sent (decision), complete_registration/case.gomer_notice_sent (decision), complete_registration/case.person_may_not_complete (decision), fail_notice/case.notice_not_sent (decision), fail_notice/case.administrator_may_not_fail (decision), mark_notice_uncertain/case.answer_lost (decision), retry_notice/case.administrator_retries (decision), retry_notice/case.person_may_not_retry (decision), retry_notice/case.pending_not_retried (decision), confirm_non_delivery/case.administrator_confirms (decision), confirm_non_delivery/case.person_may_not_confirm (decision), give_address/case.pending_notice (decision), give_address/case.notice_settled (decision), give_address/case.administrator_may_not_ask (decision), verify_person/case.notice_waits (decision), mark_notice_uncertain/case.administrator_may_not_mark (decision), forget_contact/case.notice_waits (decision), forget_contact/case.notice_failed (decision), forget_contact/case.notice_uncertain (decision), give_address/case.forgotten_person (decision), forget_contact/case.changed_email (decision), register_contact/case.inherits_nothing (decision), accept_kyc/case.administrator_accepts (decision), accept_kyc/case.person_may_not_accept (decision), accept_kyc/case.own_kyc (decision), forget_contact/case.kyc_accepted (decision), verify_person/case.kyc_accepted (decision), reject_kyc/case.administrator_rejects (decision), reject_kyc/case.person_may_not_reject (decision), reject_kyc/case.own_kyc (decision), verify_person/case.kyc_rejected (decision), forget_contact/case.kyc_rejected (decision), give_pseudonym/case.kyc_accepted (decision), give_pseudonym/case.person_may_not_ask (decision), request_wallet_notice/case.user_enrolled (decision), request_wallet_notice/case.person_may_not_request (decision), complete_wallet_notice/case.notice_sent (decision), complete_wallet_notice/case.person_may_not_complete (decision), give_address/case.wallet_notice_pending (decision), give_pseudonym/case.wallet_holder (decision), forget_contact/case.wallet_holder (decision), vouch_for_shopper/case.wallet_holder (decision), vouch_for_shopper/case.only_web_shop (decision), ask_web_wallet_to_forget/case.asks_again (decision), ask_web_wallet_to_forget/case.still_registered (decision), ask_web_wallet_to_forget/case.other_member (decision), ask_web_wallet_to_forget/case.person_may_not_ask (decision), ask_web_shop_to_forget/case.asks_again (decision), ask_web_shop_to_forget/case.still_registered (decision), ask_web_shop_to_forget/case.other_member (decision), ask_web_shop_to_forget/case.person_may_not_ask (decision), settle_forget_request/case.settles (decision), settle_forget_request/case.settles_overdue (decision), settle_forget_request/case.settled_once (decision), settle_forget_request/case.person_may_not_settle (decision), mark_forget_request_overdue/case.marks (decision), mark_forget_request_overdue/case.already_settled (decision), mark_forget_request_overdue/case.person_may_not_mark (decision), list_forget_requests/case.administrator_lists (decision), list_forget_requests/case.person_may_not_list (decision): confirmed in the package, from the CR CR_1:accept_kyc/case.administrator_accepts, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc; CR_1:accept_kyc/case.own_kyc, CR_1:accept_kyc/rule.own_record, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc; CR_1:accept_kyc/case.person_may_not_accept, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc; CR_1:ask_web_shop_to_forget/case.asks_again, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.other_member, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.person_may_not_ask, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.still_registered, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.asks_again, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.other_member, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.person_may_not_ask, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.still_registered, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:complete_wallet_notice/case.notice_sent, CR_1:testing.after_kyc, CR_1:complete_wallet_notice/testing.defaults; CR_1:complete_wallet_notice/case.person_may_not_complete, CR_1:testing.after_kyc, CR_1:complete_wallet_notice/testing.defaults; CR_1:forget_contact/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:forget_contact/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:forget_contact/case.wallet_holder, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:give_address/case.wallet_notice_pending, CR_1:testing.after_kyc, CR_1:give_address/testing.defaults; CR_1:give_pseudonym/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:give_pseudonym/case.person_may_not_ask, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:give_pseudonym/case.wallet_holder, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:list_forget_requests/case.administrator_lists, CR_1:list_forget_requests/testing.defaults, CR_1:testing.after_kyc; CR_1:list_forget_requests/case.person_may_not_list, CR_1:list_forget_requests/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.already_settled, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.marks, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.person_may_not_mark, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:policy.forget_frees; CR_1:reject_kyc/case.administrator_rejects, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc; CR_1:reject_kyc/case.own_kyc, CR_1:reject_kyc/rule.own_record, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc; CR_1:reject_kyc/case.person_may_not_reject, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc; CR_1:request_wallet_notice/case.person_may_not_request, CR_1:testing.after_kyc, CR_1:request_wallet_notice/testing.defaults; CR_1:request_wallet_notice/case.user_enrolled, CR_1:testing.after_kyc, CR_1:request_wallet_notice/testing.defaults; CR_1:settle_forget_request/case.person_may_not_settle, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settled_once, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settles, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settles_overdue, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:verify_person/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults; CR_1:verify_person/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults; CR_1:vouch_for_shopper/case.only_web_shop, CR_1:testing.after_kyc, CR_1:vouch_for_shopper/testing.defaults; CR_1:vouch_for_shopper/case.wallet_holder, CR_1:testing.after_kyc, CR_1:vouch_for_shopper/testing.defaults; CR_1:workflow.forget_contact, CR_1:forget_contact/case.administrator_forgets, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.changed_email, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_failed, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_uncertain, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_waits, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.person_forgets, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; change_contact_email/case.changes_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.email_taken, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.invalid_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.unnamed_caller, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, policy.found_by_email; complete_registration/case.gomer_notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.person_may_not_complete, testing.after_notice, complete_registration/testing.defaults; confirm_non_delivery/case.administrator_confirms, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; confirm_non_delivery/case.person_may_not_confirm, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; fail_notice/case.administrator_may_not_fail, testing.after_notice, fail_notice/testing.defaults; fail_notice/case.notice_not_sent, testing.after_notice, fail_notice/testing.defaults; forget_contact/case.unnamed_caller, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, policy.found_by_email; give_address/case.administrator_may_not_ask, testing.after_notice, give_address/testing.defaults; give_address/case.notice_settled, testing.after_notice, give_address/testing.defaults; give_address/case.pending_notice, testing.after_notice, give_address/testing.defaults; list_contacts/case.administrator_lists, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; mark_notice_uncertain/case.administrator_may_not_mark, testing.after_notice, mark_notice_uncertain/testing.defaults; mark_notice_uncertain/case.answer_lost, testing.after_notice, mark_notice_uncertain/testing.defaults; register_contact/case.address_free_after_forget, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.administrator_registers, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.first_name_required, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.inherits_nothing, testing.after_notice, register_contact/testing.defaults; register_contact/case.invalid_email, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.name_symbols, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.registration_email_stays_taken, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wallet_left_out, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_no_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; retry_notice/case.administrator_retries, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.pending_not_retried, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.person_may_not_retry, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults; verify_person/case.only_web_fun, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice; view_contact/case.another_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.own_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.unnamed_caller, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
@@ -3195,6 +3283,14 @@ CR answers they trace to.
   cr: 1
   answer_digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e
   designer_said: listener.address: confirmed in the package, from the CR workflow.give_address
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: O-6
+  cr: 1
+  answer_digest: 60195de73b71c30ff8b95883d39ee6cc171875c5d7525b94efa02bf2ce9a5b09
+  designer_said: listener.registration: confirmed in the package, from the CR workflow.verify_person, policy.registration_service
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
@@ -3313,8 +3409,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: dccbcbe52c3e4c43bfd947c326b19f61a3ec08eacaef8877f6de71bfef57874b
-  designer_said: listener.address (decision), listener.notice_sent (decision), listener.notice_not_sent (decision), listener.no_address (decision), listener.notice_refused (decision), listener.notice_uncertain (decision), listener.pseudonym (decision), listener.user_enrolled (decision), listener.wallet_notice_sent (decision), listener.shopper (decision), listener.forgotten_to_web_wallet (decision), listener.late_enrollment (decision), listener.web_wallet_settled (decision), listener.forgotten_to_web_shop (decision), listener.web_shop_settled (decision): confirmed in the package, from the CR CR_1:ask_web_shop_to_forget/input.start, CR_1:event.contact_forgotten; CR_1:ask_web_wallet_to_forget/input.start, CR_1:event.contact_forgotten; CR_1:ask_web_wallet_to_forget/input.start, CR_1:policy.late_enrollment; CR_1:settle_forget_request/input.start, CR_1:policy.forget_wait; CR_1:workflow.complete_wallet_notice, CR_1:policy.wallet_notice; CR_1:workflow.give_pseudonym, CR_1:policy.pseudonym; CR_1:workflow.request_wallet_notice, CR_1:policy.wallet_replies; CR_1:workflow.vouch_for_shopper, CR_1:policy.shop_reaches; workflow.complete_registration, policy.settles_once; workflow.fail_notice, policy.settles_once; workflow.give_address; workflow.mark_notice_uncertain, policy.settles_once
+  answer_digest: 026634b7a14fb5311d295fb7de49a4bf8c5872cdb7ee0792dcd47441072fe110
+  designer_said: listener.address (decision), listener.registration (decision), listener.notice_sent (decision), listener.notice_not_sent (decision), listener.no_address (decision), listener.notice_refused (decision), listener.notice_uncertain (decision), listener.pseudonym (decision), listener.user_enrolled (decision), listener.wallet_notice_sent (decision), listener.shopper (decision), listener.forgotten_to_web_wallet (decision), listener.late_enrollment (decision), listener.web_wallet_settled (decision), listener.forgotten_to_web_shop (decision), listener.web_shop_settled (decision): confirmed in the package, from the CR CR_1:ask_web_shop_to_forget/input.start, CR_1:event.contact_forgotten; CR_1:ask_web_wallet_to_forget/input.start, CR_1:event.contact_forgotten; CR_1:ask_web_wallet_to_forget/input.start, CR_1:policy.late_enrollment; CR_1:settle_forget_request/input.start, CR_1:policy.forget_wait; CR_1:workflow.complete_wallet_notice, CR_1:policy.wallet_notice; CR_1:workflow.give_pseudonym, CR_1:policy.pseudonym; CR_1:workflow.request_wallet_notice, CR_1:policy.wallet_replies; CR_1:workflow.vouch_for_shopper, CR_1:policy.shop_reaches; workflow.complete_registration, policy.settles_once; workflow.fail_notice, policy.settles_once; workflow.give_address; workflow.mark_notice_uncertain, policy.settles_once; workflow.verify_person, policy.registration_service
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
@@ -3345,7 +3441,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 1
-  answer_digest: 481f36b21484187cc3acbd3e08b88e1299b5f251b98909414d56d207d06018dc
+  answer_digest: 2e53e48261a1d87e6d10820295a925cd8a3b7706beef50f2377bcbdc42c9927a
   designer_said: lifecycle.contact (decision), record.contact (decision): confirmed in the package, from the CR CR_1:policy.new_stages, CR_1:policy.counts_as_registered, CR_1:transition.accept, CR_1:transition.reject, CR_1:transition.wallet_notice, CR_1:transition.wallet_holder, CR_1:transition.forget_any, CR_1:policy.forget_frees; CR_1:record.contact.first_name, CR_1:policy.forget_frees
   origin: designer_supplied
   confirmed_by: the owner
@@ -3361,7 +3457,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 1
-  answer_digest: bae3dacae7e72eb0dbde85d5be9fad19e7e0cf42c47053b302cd0dae3758200b
+  answer_digest: 442da0889f3a2981135af6b682dcd0f4c386e844ac9d9097679b252cf59a8dc7
   designer_said: lifecycle.contact (decision), record.contact (decision), lifecycle.forget_request (decision), record.forget_request (decision): confirmed in the package, from the CR CR_1:policy.new_stages, CR_1:policy.counts_as_registered, CR_1:transition.accept, CR_1:transition.reject, CR_1:transition.wallet_notice, CR_1:transition.wallet_holder, CR_1:transition.forget_any, CR_1:policy.forget_frees; CR_1:record.contact.first_name, CR_1:policy.forget_frees; CR_1:record.forget_request.forget_request_id, CR_1:record.forget_request.contact, CR_1:record.forget_request.member, CR_1:record.forget_request.stage, CR_1:term.forget_request, CR_1:privacy.forget_request; CR_1:transition.ask_web_wallet, CR_1:transition.ask_web_shop, CR_1:transition.settle, CR_1:transition.overdue
   origin: designer_supplied
   confirmed_by: the owner
@@ -3393,6 +3489,14 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-7
   cr: 1
+  answer_digest: 21478d291c7a48d84d2a90b1f342d577860cf5451c0b98fb97140dd955e9752c
+  designer_said: service.registration: confirmed in the package, from the CR policy.registration_service, workflow.verify_person, verify_person/step.answer, setting.registration_wait
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: carried
+  worker: change_request/package_to_ledger.py
+- question: C-7
+  cr: 1
   answer_digest: c64bd8ccf52870bc76c5f00673bd319ca05d03f3908e49c914c63468fe692695
   designer_said: service.pseudonym: confirmed in the package, from the CR CR_1:workflow.give_pseudonym, CR_1:policy.pseudonym, CR_1:privacy.pseudonym, CR_1:setting.pseudonym_wait
   origin: designer_supplied
@@ -3409,8 +3513,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-7
   cr: 1
-  answer_digest: 8d0ceeb93948e4222b70c97c99728f10ff94329979c639d3270c1d5321d8d954
-  designer_said: service.address (decision), service.pseudonym (decision), service.shopper (decision): confirmed in the package, from the CR CR_1:workflow.give_pseudonym, CR_1:policy.pseudonym, CR_1:privacy.pseudonym, CR_1:setting.pseudonym_wait; CR_1:workflow.vouch_for_shopper, CR_1:policy.shop_reaches, CR_1:policy.own_reference, CR_1:setting.shopper_wait; scope.address_service, workflow.give_address, privacy.address, setting.address_wait
+  answer_digest: fc107a606a1cab3792b547d697ce1685bedb9445ea30f9300a3fbe333565c994
+  designer_said: service.address (decision), service.registration (decision), service.pseudonym (decision), service.shopper (decision): confirmed in the package, from the CR CR_1:workflow.give_pseudonym, CR_1:policy.pseudonym, CR_1:privacy.pseudonym, CR_1:setting.pseudonym_wait; CR_1:workflow.vouch_for_shopper, CR_1:policy.shop_reaches, CR_1:policy.own_reference, CR_1:setting.shopper_wait; policy.registration_service, workflow.verify_person, verify_person/step.answer, setting.registration_wait; scope.address_service, workflow.give_address, privacy.address, setting.address_wait
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried

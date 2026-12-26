@@ -10,19 +10,12 @@ envelope:
 declaration:
   workflow: web_shop::DBWF_FORGET_CUSTOMER
   grants:
-    - grant: command
-      command:
-        actors: [web_shop::DBAC_WEB_CONTACTS]
-        authorization:
-          when: "actor.name == 'web_contacts'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: "only web_contacts forgets a person, when it forgets the contact"
     - grant: request_forget
-      service: {contract: web_shop::DBSC_FORGET, from: web_contacts}
+      service: {contract: web_shop::DBSC_FORGET, from: web_shop::DBAC_WEB_CONTACTS}
       reason: "web_contacts forgot the person, and web_shop trusts that decision"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: d81424a5d4a29ec80f3dbcba69017a980e63c08148bbfca468ae47b85769ae2d}
+      - {question: B-5, digest: f41edbe384c25a7c771df5bc317f457916ddfd71e0336eab6a35b593c031e3a4}
       - {question: O-6, digest: c80815b27a1d0dc505b3074ffe621c6451be7fab525f9dfdf510927f3c870f3f}

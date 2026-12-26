@@ -51,69 +51,74 @@ declaration:
     - requirement: WC-102
       checked: execution
       evidence: observational
+      title: "verify person on web_fun's request for registration"
+      reason: "web_fun serves only a registered person, and web_contacts alone knows who is registered"
+    - requirement: WC-103
+      checked: execution
+      evidence: observational
       title: "complete registration on web_mail_client's reply notice sent to notice"
       reason: a person is registered once the notice reaches them
-    - requirement: WC-103
+    - requirement: WC-104
       checked: execution
       evidence: observational
       title: "fail notice on web_mail_client's reply notice not sent to notice"
       reason: "the mail server refused the notice, so the administrator may retry it"
-    - requirement: WC-104
+    - requirement: WC-105
       checked: execution
       evidence: observational
       title: "fail notice on web_mail_client's reply no address to notice"
       reason: "web_mail_client sent nothing, so the administrator may retry it"
-    - requirement: WC-105
+    - requirement: WC-106
       checked: execution
       evidence: observational
       title: "fail notice on web_mail_client's reply refused to notice"
       reason: "web_mail_client refused the request, so nothing was sent"
-    - requirement: WC-106
+    - requirement: WC-107
       checked: execution
       evidence: observational
       title: "mark notice uncertain on web_mail_client's reply notice uncertain to notice"
       reason: "the person may have the email, so nobody sends it again on their own"
-    - requirement: WC-107
+    - requirement: WC-108
       checked: execution
       evidence: observational
       title: "give pseudonym on web_wallet's request for pseudonym"
       reason: "a person signs in once, and web_wallet sees them only under its own reference"
-    - requirement: WC-108
+    - requirement: WC-109
       checked: execution
       evidence: observational
       title: "request wallet notice on web_wallet's reply user enrolled to enroll"
       reason: "the person's wallets are open, so web_contacts tells them"
-    - requirement: WC-109
+    - requirement: WC-110
       checked: execution
       evidence: observational
       title: "complete wallet notice on web_mail_client's reply notice sent to wallet notice"
       reason: the person knows their wallets are open once the notice reaches them
-    - requirement: WC-110
+    - requirement: WC-111
       checked: execution
       evidence: observational
       title: "vouch for shopper on web_shop's request for shopper"
       reason: "a person signs in once, and web_shop sees them only under its own reference"
-    - requirement: WC-111
+    - requirement: WC-112
       checked: execution
       evidence: observational
       title: ask web_wallet to forget on contact forgotten
       reason: "web_wallet keeps a record under web_contacts' reference for the person, so it must forget them too"
-    - requirement: WC-112
+    - requirement: WC-113
       checked: execution
       evidence: observational
       title: "ask web_wallet to forget on web_wallet's reply user enrolled to enroll"
       reason: "web_wallet enrolled a person web_contacts had already forgotten, so it must forget them again"
-    - requirement: WC-113
+    - requirement: WC-114
       checked: execution
       evidence: observational
       title: "settle forget request on web_wallet's reply settled to forget"
       reason: "web_wallet holds nothing that names the person any more, and a late answer still counts"
-    - requirement: WC-114
+    - requirement: WC-115
       checked: execution
       evidence: observational
       title: ask web_shop to forget on contact forgotten
       reason: "web_shop keeps a record under web_contacts' reference for the person, so it must forget them too"
-    - requirement: WC-115
+    - requirement: WC-116
       checked: execution
       evidence: observational
       title: "settle forget request on web_shop's reply settled to forget"
@@ -136,13 +141,28 @@ declaration:
     - requirement: WC-302
       checked: execution
       evidence: observational
+      title: "registration: interactive delivery"
+      reason: web_contacts says only whether a registered contact has this current email
+    - requirement: WC-303
+      checked: execution
+      evidence: observational
       title: "pseudonym: interactive delivery"
       reason: "web_contacts gives web_wallet only web_wallet's own reference for a person at KYC accepted, and nothing else"
-    - requirement: WC-303
+    - requirement: WC-304
       checked: execution
       evidence: observational
       title: "shopper: interactive delivery"
       reason: "web_contacts gives web_shop only web_shop's own reference for a wallet holder, and nothing else"
+    - requirement: WC-401
+      checked: execution
+      evidence: observational
+      title: "a role's holder may act on their own record in forget contact, retry notice, confirm non-delivery"
+      reason: "every person may ask to be forgotten, and neither step about a notice decides anything about the administrator"
+    - requirement: WC-402
+      checked: execution
+      evidence: observational
+      title: "a role's holder never acts on their own record in accept KYC, reject KYC"
+      reason: nobody decides about themselves
   conditions:
     - condition: register_contact_rule_1
       over: request
@@ -177,32 +197,55 @@ declaration:
   capabilities:
     required: [register_contact, view_contact, list_contacts, change_contact_email, forget_contact, verify_person, complete_registration, fail_notice, mark_notice_uncertain, retry_notice, confirm_non_delivery, give_address, accept_kyc, reject_kyc, give_pseudonym, request_wallet_notice, complete_wallet_notice, vouch_for_shopper, ask_web_wallet_to_forget, ask_web_shop_to_forget, settle_forget_request, mark_forget_request_overdue, list_forget_requests]
     permitted: []
+  facts_needed:
+    - {operation: register_contact, facts: [controls_the_address]}
+    - {operation: view_contact, facts: [controls_the_address]}
+    - {operation: list_contacts, facts: [controls_the_address]}
+    - {operation: change_contact_email, facts: [controls_the_address]}
+    - {operation: forget_contact, facts: [controls_the_address]}
+    - {operation: retry_notice, facts: [controls_the_address]}
+    - {operation: confirm_non_delivery, facts: [controls_the_address]}
+    - {operation: accept_kyc, facts: [controls_the_address]}
+    - {operation: reject_kyc, facts: [controls_the_address]}
+    - {operation: ask_web_wallet_to_forget, facts: [controls_the_address]}
+    - {operation: ask_web_shop_to_forget, facts: [controls_the_address]}
+    - {operation: settle_forget_request, facts: [controls_the_address]}
+    - {operation: mark_forget_request_overdue, facts: [controls_the_address]}
+    - {operation: list_forget_requests, facts: [controls_the_address]}
+  separations:
+    - {requirement: WC-401, operations: [forget_contact, retry_notice, confirm_non_delivery], own_record: allowed}
+    - requirement: WC-402
+      operations: [accept_kyc, reject_kyc]
+      own_record: refused
+      says: You may not decide your own KYC. Ask another administrator.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 03e07cdb0a36f4e6edcd1e96a730b01d76d756f6e1b6fd0030e971cf36f8e15f}
-      - {question: B-5, digest: 2ba718dd040ad57f3cd5dd26588df74b13950b7c1260ea740fa7d6590df19165}
-      - {question: B-5, digest: 5885645151528506b42ec5872f77e554fb688363f685212cb3dd61470c87b241}
-      - {question: B-5, digest: 1dd633c5fe8210e99e8a689794e561a3f660af342515bf506bd28f06d5ed798e}
-      - {question: B-5, digest: a2104fed270fb4e8d6758c12adc66634570e9fd43fd96fb31becf2ec08c6d1f3}
-      - {question: B-5, digest: 1b56173e6f55124d12a5a7b06d38c555ef4105c2a418fde11c7460382c925f79}
-      - {question: B-5, digest: c5b69926812baf59a1544f5f9116157697b7bcc477ecf7b53ff15f627df847f8}
-      - {question: B-5, digest: 6966083d8cd6f84d39686b3ed7a7044d85451c514fa20544a6c0c2bc8d2c21a4}
-      - {question: B-5, digest: 0e94fe4be439592bb5885e4f34b2b2d3293e30c90261bdb1d6363fe8f23abc45}
-      - {question: B-5, digest: efeec8d41a17f625af282c1166db1bbce8ada9ebb820147814c5accf95200834}
-      - {question: B-5, digest: acb863f5a78533afbb4a80cec3d6e9015300df8bbfaa8ef79db54981bce04fa0}
-      - {question: B-5, digest: 9fe92176926ae81d836f4a1ba36f78484105af850911a27ca581d237a7680f4e}
-      - {question: B-5, digest: fdd9f877e668e46d5ff328c79b3d04934d2f9b23f388e9aa6b21464b76767b4e}
-      - {question: B-5, digest: 5243c7ea156efdc3d5091b2fa68a1e6c0045c77c448ce93cddd50c89cefda62f}
-      - {question: B-5, digest: f97aba25594beb58420cbe73ea79fc0e12d5d8a18216c52cec5d1b9c5d30ed80}
-      - {question: B-5, digest: 74357ec2555c23eca1d9da40e72bcd13b1b4a615bf7dc01819f79b36a2563708}
-      - {question: B-5, digest: 4a08774196d90edc0c545b28372ba1ae0d063edb773fd6c2e49d19d91fdc38ba}
-      - {question: B-5, digest: b69976ab5c1b8a4d8972be69e73b303b993a48118d412de2eab12006fafe5d9c}
-      - {question: B-5, digest: 9af8a46da383b89c767c832b0e91ca286ad4ffbf55af6ef550581154065c44b6}
-      - {question: B-5, digest: 9da7e516606a0fdc4a424fc630a0cc6764bdb203d19b8ff9046e2d5e863bab00}
-      - {question: B-5, digest: c9dcbb1b45a66b3ff2dbf2facda13524bb92852a011f9d4c6297d212b373979d}
-      - {question: B-5, digest: 318782f2c2dd0104edb7f07589f881f560e3ab9ffc118cbb5618feb12c408026}
-      - {question: B-5, digest: edd162a6f7540deb9c9d0b9002ef33d2055a909b8b7840031232bba2edfeb044}
+      - {question: B-5, digest: 090181cce79bfc5b7f1c658a5089caa1adc67f45e14a62f3de269fbeb4a85823}
+      - {question: B-5, digest: 3f76f90e8eb597c612f32b456d6b460d12f9f3572e22187598e549c820ef6c7a}
+      - {question: B-5, digest: db8e2c3ef564efbdab9b06d2ce0f410352393e6a70e2459f47b138d688c6075e}
+      - {question: B-5, digest: 09bc9cc5fba7afdde6480c83e5fd98510370cb12438447be8ab80d1a991f8c66}
+      - {question: B-5, digest: d72ba2939ada17f2e231a686142b001fe01c16abe0f2e6df010c14a580d3861e}
+      - {question: B-5, digest: 61ffe10aa4e07555d901bcb5f0af782f2699c6ef71c5c5831494a075a93f3c41}
+      - {question: B-5, digest: 89c90963056521a7ea5baaf6e0bcd517c2ac5f3d1e386f211e97f23ceb11fc7f}
+      - {question: B-5, digest: 0ae9cd30f61c1389e0be72db557aaac838b9d61399ad7916484c8c7685d0a60a}
+      - {question: B-5, digest: c3de00e3d30a8697f2b8d9d6208e116b2208d10846fbfe083cc82735d8dcecbf}
+      - {question: B-5, digest: 7efa1753dad054a4115936ee0471d8b59a5cd0d3089264196e9cc967fbb33ebb}
+      - {question: B-5, digest: 8b4357e95244277672ca59d202d82d90ad0c42b922a9aeabe430d0dcbd64f5fd}
+      - {question: B-5, digest: 582d16ead25dfac887e4954f177784e8e3ab292519ce9da88604f581990e70f1}
+      - {question: B-5, digest: a8b18428aae27b0e36e113c2e185f5de8571cf9e8916edfa23826aff062b3998}
+      - {question: B-5, digest: 63b833d631b9628262a7590fb5f86183e87a092972ce5ba6285ac90acd9511a1}
+      - {question: B-5, digest: 5de9bdbd60391327493f0b2eb64b1661e6cd0782ff1e3881591bd3a0286dfc0f}
+      - {question: B-5, digest: 2744645ce44dccbebc7113711f270b27c0529f21caa747ed57fe07b046cd1772}
+      - {question: B-5, digest: 92a1837193fab367b164191894e2436c95aa02a48b266c9529c6806c8e8cb32f}
+      - {question: B-5, digest: d018c2162a48aa2e4fe8cac7a732faa6f04419ed0aa7d3557f46f05a02910995}
+      - {question: B-5, digest: a7b637ad11d78c048cfab97803370df1644a2bd695a2f350faa1ab3c2d610bd3}
+      - {question: B-5, digest: 5fba31e2906c429aa38ac4602ea6bf7a520acce517b9d0256fdcfccbfe517307}
+      - {question: B-5, digest: 5d4dfb98d5c855f3f64594e18df894274988488ec2f1b5002040599bbe76d11c}
+      - {question: B-5, digest: c7c8e3b0a4b2b901aced10cabee7d33ae1f8ff56f28a919b764c2c453cd2cb5e}
+      - {question: B-5, digest: fc862035529ae241d9f81986e449c61c25fdfa6c62fced86e79ca4c00fb4ac0a}
+      - {question: B-9, digest: a818af2d2ef37f061277876825e6b743bde716fe4fdae95161bfad03f435d84d}
+      - {question: B-9, digest: 98e6b204b14fe255eba507b3ea8e6013997ba81f67967d349d2c9420662f7194}
       - {question: O-2, digest: 113726ded97ca3d08dacebf069075ca2d39ac054baeb2dd981f911796206a696}
       - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
       - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}
@@ -210,6 +253,7 @@ declaration:
       - {question: O-2, digest: 972f1faf32d87c6de152524597cdb197b19634d788f2e3a6d42ac53ecba15dbb}
       - {question: O-2, digest: cd69023520cf7a02a409f3b9fe5649fe7114a052b48f085eaec2cb2ebd0e25c1}
       - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}
+      - {question: O-6, digest: 60195de73b71c30ff8b95883d39ee6cc171875c5d7525b94efa02bf2ce9a5b09}
       - {question: O-6, digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8}
       - {question: O-6, digest: 6366e15c5890c7a30c418dfff64824f95e9ffc294c1680824f3f18cf4e139c95}
       - {question: O-6, digest: 511b9e39e88c49bc3429eec8676d5cad21511599a4c0983828bc4ab1e69987f6}
@@ -227,5 +271,6 @@ declaration:
       - {question: O-7, digest: 43c2a5ca2e03cc415d8be76c68f2f7243b8b4108d2a08679a48240ac3733325d}
       - {question: O-7, digest: 77a853fb633c959c9dbf90ae4677da81cd4aa087411ce87c47d991edc5ea5225}
       - {question: C-7, digest: 1c287cce0f7764b023dd279e36732daa806e411a99b966c3aa8fa16afa8b8cb5}
+      - {question: C-7, digest: 21478d291c7a48d84d2a90b1f342d577860cf5451c0b98fb97140dd955e9752c}
       - {question: C-7, digest: c64bd8ccf52870bc76c5f00673bd319ca05d03f3908e49c914c63468fe692695}
       - {question: C-7, digest: fb910b257fdadab8ca01d50dec5e06029b3d2c57f10d68edc50a6b8167398372}

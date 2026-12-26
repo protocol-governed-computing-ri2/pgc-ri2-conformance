@@ -11,14 +11,10 @@ declaration:
   workflow: web_contacts::DBWF_CONFIRM_NON_DELIVERY
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: "only the administrator, who checked with the person, confirms that no email arrived (workflow.confirm_non_delivery)"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: acb863f5a78533afbb4a80cec3d6e9015300df8bbfaa8ef79db54981bce04fa0}
+      - {question: B-5, digest: 8b4357e95244277672ca59d202d82d90ad0c42b922a9aeabe430d0dcbd64f5fd}

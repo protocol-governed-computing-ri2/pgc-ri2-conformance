@@ -73,6 +73,11 @@ declaration:
       evidence: observational
       title: "forget: queued delivery"
       reason: "web_wallet acts once on each forget request, and its reply never tells whether it knew the person"
+    - requirement: WW-401
+      checked: execution
+      evidence: observational
+      title: "a role's holder never acts on their own record in open wallet, open eth wallet, open btc wallet, open usd wallet, close wallets"
+      reason: nobody decides about their own money
   conditions:
     - condition: open_wallet_rule_1
       over: request
@@ -97,18 +102,32 @@ declaration:
   capabilities:
     required: [enroll_user, open_wallet, list_wallets, open_eth_wallet, open_btc_wallet, open_usd_wallet, list_my_wallets, forget_user, close_wallets]
     permitted: []
+  facts_needed:
+    - {operation: open_wallet, facts: [controls_the_address]}
+    - {operation: list_wallets, facts: [controls_the_address]}
+    - {operation: open_eth_wallet, facts: [controls_the_address]}
+    - {operation: open_btc_wallet, facts: [controls_the_address]}
+    - {operation: open_usd_wallet, facts: [controls_the_address]}
+    - {operation: list_my_wallets, facts: [controls_the_address]}
+    - {operation: close_wallets, facts: [controls_the_address]}
+  separations:
+    - requirement: WW-401
+      operations: [open_wallet, open_eth_wallet, open_btc_wallet, open_usd_wallet, close_wallets]
+      own_record: refused
+      says: You may not open or close a wallet of your own. Ask another wallet operator.
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: fc61ac2b0525d8d6fca5a1f61dd1289474ab03056f0896f7afe0872732d41726}
-      - {question: B-5, digest: a0eb5532c8d46d9aff8b18c5d7031c015682b4203299a42c1a8377a3b5d95030}
-      - {question: B-5, digest: b8b8e683dc53729e0d05b80e2e1ea776694847411b0542974d35ea4a57dbf15f}
-      - {question: B-5, digest: db9f9501675d83110aeb9681f2f3201d039df49f2573a1d686085a5ec282d6ee}
-      - {question: B-5, digest: 9a5198704cfac68d9ff7c1b5d80e5ec7f1ded85a9126d2eb2e99534a75887021}
-      - {question: B-5, digest: 131e57a5735d4431f17e0686ef8679df8587665281e06cb6d52eae56ea250190}
-      - {question: B-5, digest: 16217dbe8fb69f9c20f0bbcec1198b51f43dbaed8d72988e4122c7e4cd3b6a8e}
-      - {question: B-5, digest: 7c4946e0fc0b58bc6e49031fec6a73dfef818f4bc2fa0e5ad78c8119314a269d}
-      - {question: B-5, digest: aa991256682868592bd26c7036b104352e2c2d30b3c3144cd33118b6de0db7e4}
+      - {question: B-5, digest: 6f6a632db5b59c7b6bf33478e88d86ca04aa605d5225d0f713af08bfc2f33f72}
+      - {question: B-5, digest: c834528c76703609e95fc0bf849dc59ba5c3219fd599a295999d4fe910f2cb05}
+      - {question: B-5, digest: a0de6619e8966541838c89867af3ef59baa4457d160537553d6769d5f522b4fe}
+      - {question: B-5, digest: bf1b71f3bddb1c62839c0cde80307026cfa3b49d6168ce7d040a65a720727b98}
+      - {question: B-5, digest: f9f43524f682cdfb65fe1b21113a5af891fac1ba0c92b900afee0bdda4107276}
+      - {question: B-5, digest: f368743dbb2f0e88a5045321a08792d36d889c4565326124811cb271af069819}
+      - {question: B-5, digest: 8042a3bcd0506e0b7a4029d5ef0f56d99a2b928bd2c60f699470e3934b021593}
+      - {question: B-5, digest: 39bd37933847886085184a1f425769188023747630b1b46cf7605886894cfd21}
+      - {question: B-5, digest: a6333c3baa07fc2aae3eef2eb554dfdcfc678ac123d06807ff909ce24f293e56}
+      - {question: B-9, digest: 37563c44ab3606b680b0ca5e440f4f36b30a7b001cc0b902eef159b504a9fcaf}
       - {question: O-2, digest: c4c6b64e2d68fc6fb377686c83f935799a22f21c64bfd575b80a21e2a51af497}
       - {question: O-2, digest: ae262b69f8c48b813d869a382639d515a87cc2426fe1dfcfff20e6e256a0e3e0}
       - {question: O-2, digest: e5022ccc4cf6b25884528f3e06dd99aae7fb95a4d172874c5554feb072dbce80}

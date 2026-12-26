@@ -20,6 +20,7 @@
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
 | `rule.permission` | The caller is not the contacts administrator | “Not authorized.” |
+| `rule.own_record` | The contact is the administrator's own, as `policy.own_kyc` says | “You may not decide your own KYC. Ask another administrator.” |
 
 ### What happens after the checks pass
 
@@ -34,4 +35,5 @@
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
 | `case.administrator_accepts` | Bachi Peachy registered as in `complete_registration/case.notice_sent` | The administrator accepts KYC, with the grounds `passport checked` | KYC accepted; an enrollment request to web_wallet |
+| `case.own_kyc` | Bhash Ganti, the administrator, registered as in `register_contact/case.administrator_registers` | The administrator accepts their own KYC | `rule.own_record` |
 | `case.person_may_not_accept` | Bachi Peachy registered as in `complete_registration/case.notice_sent` | Bachi Peachy accepts her own KYC | `rule.permission` |

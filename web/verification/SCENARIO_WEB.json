@@ -1,11 +1,17 @@
 {
  "federation": "web",
- "about": "Bhash Ganti, who owns every member, first gives each cast person the roles the cast lists. All ten people of the cast then register with web_contacts, and web_mail_client sends each one the notice that completes their registration. Bhash, acting as the contacts administrator, accepts KYC for each person who asked for a wallet, naming each by their email address. web_wallet enrolls each one under web_contacts' reference alone, and opens one ETH, one BTC and one USD wallet for them, and the wallet notice makes each of them a wallet holder. Maya changes her email. Bhash rejects Daniel's KYC and forgets Ravi. web_contacts asks web_wallet and web_shop to forget Ravi too, and both answer settled, although neither one knew Ravi. Bhash and Isha, as shopkeepers, add three items and five units. Bachi Peachy joins the shop, orders a teapot and pays, and orders a mug she leaves unpaid. Bachi joins, orders a kettle and pays. Liam, as the warehouse, picks the teapot's order, and the shop ships it. Last, a member domain verifies Bachi Peachy by the address. The stores this run leaves are the seed every new test drive starts on.",
+ "about": "Bhash Ganti, who owns every member, first gives each cast person the roles the cast lists. All ten people of the cast then register with web_contacts, and web_mail_client sends each one the notice that completes their registration. Bhash, acting as the contacts administrator, accepts KYC for the others who asked for a wallet, naming each by their email address. The platform refuses Bhash's own KYC, and Isha, the second administrator, accepts it. web_wallet enrolls each one under web_contacts' reference alone, and opens one ETH, one BTC and one USD wallet for them, and the wallet notice makes each of them a wallet holder. Maya changes her email. Bhash rejects Daniel's KYC and forgets Ravi. web_contacts asks web_wallet and web_shop to forget Ravi too, and both answer settled, although neither one knew Ravi. Bhash and Isha, as shopkeepers, add three items and five units. Bachi Peachy joins the shop, orders a teapot and pays, and orders a mug she leaves unpaid. Bachi joins, orders a kettle and pays. Liam, as the warehouse, picks the teapot's order, and the shop ships it. The stores this run leaves are the seed every new test drive starts on.",
  "steps": [
   {
    "assign": "contacts administrator",
    "domain": "web_contacts",
    "principal": "bachipeachy@gmail.com",
+   "by": "bachipeachy@gmail.com"
+  },
+  {
+   "assign": "contacts administrator",
+   "domain": "web_contacts",
+   "principal": "isha.adams@omnibachi.org",
    "by": "bachipeachy@gmail.com"
   },
   {
@@ -328,6 +334,18 @@
     "contact": "bachipeachy@gmail.com",
     "kyc_grounds": "passport checked"
    },
+   "expect": "refused",
+   "then": [],
+   "role": "contacts administrator"
+  },
+  {
+   "caller": "isha.adams@omnibachi.org",
+   "domain": "web_contacts",
+   "operation": "contacts.accept_kyc",
+   "request": {
+    "contact": "bachipeachy@gmail.com",
+    "kyc_grounds": "passport checked"
+   },
    "expect": "kyc_accepted",
    "then": [
     {
@@ -636,16 +654,6 @@
    "expect": "order_paid",
    "then": [],
    "signed_in": "centristuprising@gmail.com"
-  },
-  {
-   "caller": "member domain",
-   "domain": "web_contacts",
-   "operation": "contacts.verify",
-   "request": {
-    "current_email": "fakepeachy@gmail.com"
-   },
-   "expect": "person_verified",
-   "then": []
   }
  ]
 }

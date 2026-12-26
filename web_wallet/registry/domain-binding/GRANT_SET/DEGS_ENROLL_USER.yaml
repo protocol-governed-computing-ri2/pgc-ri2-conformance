@@ -10,19 +10,12 @@ envelope:
 declaration:
   workflow: web_wallet::DBWF_ENROLL_USER
   grants:
-    - grant: command
-      command:
-        actors: [web_wallet::DBAC_WEB_CONTACTS]
-        authorization:
-          when: "actor.role == 'web_contacts'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: "only web_contacts enrolls a person, once KYC accepts them (actor.web_contacts)"
     - grant: request_enroll
-      service: {contract: web_wallet::DBSC_ENROLL, from: web_contacts}
+      service: {contract: web_wallet::DBSC_ENROLL, from: web_wallet::DBAC_WEB_CONTACTS}
       reason: "KYC accepted the person at web_contacts, and web_wallet trusts that decision"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: fc61ac2b0525d8d6fca5a1f61dd1289474ab03056f0896f7afe0872732d41726}
+      - {question: B-5, digest: 6f6a632db5b59c7b6bf33478e88d86ca04aa605d5225d0f713af08bfc2f33f72}
       - {question: O-6, digest: e52821e7837b8168d074f2c250817de8636a7af5ed09dc8a0e034ddb2f5d7e4b}

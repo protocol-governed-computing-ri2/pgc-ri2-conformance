@@ -10,15 +10,12 @@ envelope:
 declaration:
   workflow: web_contacts::DBWF_VERIFY_PERSON
   grants:
-    - grant: command
-      command:
-        actors: [web_contacts::DBAC_MEMBER_DOMAIN]
-        authorization:
-          when: "actor.role == 'member domain'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: web_contacts is the single source of people. Every other member serves only a registered person
+    - grant: request_registration
+      service: {contract: web_contacts::DBSC_REGISTRATION, from: web_contacts::DBAC_WEB_FUN}
+      reason: "web_fun serves only a registered person, and web_contacts alone knows who is registered"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 1b56173e6f55124d12a5a7b06d38c555ef4105c2a418fde11c7460382c925f79}
+      - {question: B-5, digest: 61ffe10aa4e07555d901bcb5f0af782f2699c6ef71c5c5831494a075a93f3c41}
+      - {question: O-6, digest: 60195de73b71c30ff8b95883d39ee6cc171875c5d7525b94efa02bf2ce9a5b09}

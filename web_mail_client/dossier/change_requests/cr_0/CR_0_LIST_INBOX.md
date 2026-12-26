@@ -8,7 +8,7 @@
 
 ### What the caller does
 
-1. `input.start` · The person opens the inbox page. It shows a name field and a page field. The person types their name and, if they like, a page, and asks for the inbox.
+1. `input.start` · The mailbox owner signs in, opens the inbox page and asks for the inbox. They may give a page.
 2. `input.prepare` · The service removes the spaces at either end of the page and keeps it as a whole number: ` 2 ` is page 2. An entry of spaces only counts as left out.
 
 | Field | Label | Kind | Required | If missing | If blank |
@@ -19,7 +19,7 @@
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | The name is not exactly `mailbox owner`. The service does not reach the mail server | “Not authorized.” |
+| `rule.permission` | The caller does not hold the role `mailbox owner`. The service does not reach the mail server | “Not authorized.” |
 | `rule.valid_page` | The page is not valid | “No such page.” |
 
 ### What happens after the checks pass
@@ -35,7 +35,7 @@
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently with the inbox `testing.stand_in` describes, under the name `mailbox owner`.
+1. `testing.defaults` · Each case starts independently with the inbox `testing.stand_in` describes, and its caller holds the role `mailbox owner`.
 2. `testing.notation` · Quoted text keeps its spaces. A rule name expects that refusal and its exact message. Every request adds one entry to the activity trail.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |

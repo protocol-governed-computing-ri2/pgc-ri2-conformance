@@ -58,7 +58,7 @@ class Launcher(unittest.TestCase):
 
             launch()
             launch()
-            subprocess.run([bin_dir / "run", binding, "collatz.sequence", "--caller", PLAYER, "--role", ROLE,
+            subprocess.run([bin_dir / "run", binding, "collatz.sequence", "--signed-in", PLAYER, "--role", ROLE,
                             "--data", root / "data", "--evidence", root / "evidence",
                             "--fuel", "1000000", "start=7"], check=True, stdout=subprocess.PIPE)
             store = root / "data/web_fun"
@@ -84,7 +84,7 @@ class Game(unittest.TestCase):
         self.results = self.game / "result_log"
 
     def submit(self, start=7, budget=None, identity=None):
-        args = [bin_dir / "run", binding, "collatz.sequence", "--caller", PLAYER, "--role", ROLE, "--data", self.data, "--evidence", self.evidence, "--fuel", "1000000",
+        args = [bin_dir / "run", binding, "collatz.sequence", "--signed-in", PLAYER, "--role", ROLE, "--data", self.data, "--evidence", self.evidence, "--fuel", "1000000",
                 f"start={start}"]
         if budget is not None:
             args.append(f"step_budget={budget}")

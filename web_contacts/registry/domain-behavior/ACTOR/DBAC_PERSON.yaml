@@ -9,10 +9,9 @@ envelope:
     accepted_by: [web_contacts_domain_owner]
 declaration:
   actor: person
-  identified_by: declared_name
   declared_as: person
   kind: person
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-4, digest: 9ed3acde1b8f84123078e99044cb2a530442144033ce7310c759e0bb55535201}
+      - {question: B-4, digest: 2743e8dd1ec3e95d3428644480c8669c77d79630f1e5595a288f9fd355addc73}

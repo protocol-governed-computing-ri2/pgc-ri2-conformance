@@ -13,12 +13,10 @@ declaration:
     - grant: command
       command:
         actors: [web_shop::DBAC_SHOPKEEPER, web_shop::DBAC_SHOPPER, web_shop::DBAC_WAREHOUSE]
-        authorization:
-          when: "actor.role == 'shopkeeper' || actor.role == 'shopper' || actor.role == 'warehouse'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: anyone who gives a name may see a unit
+        needs: [controls_the_address]
+      reason: "the shopkeeper, the warehouse and every shopper web_contacts vouches for may see a unit"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-5, digest: 788f1743782f96aeda35603b7446c985176ea0fc7f32f1581df7dd69d4e25c2a}
+      - {question: B-5, digest: 42d4d979806b65e3699c7aabc8f06d7077ff1d5b96f8c32e31075a4431f67974}

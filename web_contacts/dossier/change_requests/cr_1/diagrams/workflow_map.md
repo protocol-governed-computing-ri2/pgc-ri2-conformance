@@ -30,7 +30,7 @@ flowchart LR
     event_contact_forgotten -.-> workflow_ask_web_shop_to_forget["workflow.ask_web_shop_to_forget"]
     event_contact_forgotten -.-> workflow_ask_web_wallet_to_forget["workflow.ask_web_wallet_to_forget"]
     workflow_verify_person["verify person"]
-    actor_member_domain(["member domain"]) -->|"verify person"| workflow_verify_person
+    actor_web_fun(["web_fun"]) -->|"verify person"| workflow_verify_person
     workflow_verify_person --> event_person_verified>"person verified"]
     event_person_verified -.-> event_person_verified_none["no listener yet"]
     workflow_complete_registration["complete registration"]

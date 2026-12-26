@@ -11,14 +11,10 @@ declaration:
   workflow: web_contacts::DBWF_RETRY_NOTICE
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: the administrator retries only a notice that failed for certain (workflow.retry_notice)
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: efeec8d41a17f625af282c1166db1bbce8ada9ebb820147814c5accf95200834}
+      - {question: B-5, digest: 7efa1753dad054a4115936ee0471d8b59a5cd0d3089264196e9cc967fbb33ebb}

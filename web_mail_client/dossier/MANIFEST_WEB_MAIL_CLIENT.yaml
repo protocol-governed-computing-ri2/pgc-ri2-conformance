@@ -6,5 +6,5 @@ changes:
     request: change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md
     ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md
     approval:
-      by: the web_mail_client owner
-      package: 10f8f40682e8bb1707a00acbf7f27fbe34f3110940d00e2040965097adada9dd
+      by: web_mail_client_owner
+      package: 2e026a15300221d7cddfc196eb7e5f94d334918e0ee7696797fc73833c585c11

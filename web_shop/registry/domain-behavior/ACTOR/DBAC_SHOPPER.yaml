@@ -9,11 +9,9 @@ envelope:
     accepted_by: [web_shop_domain_owner]
 declaration:
   actor: shopper
-  identified_by: declared_name
   declared_as: shopper
-  signs_in_through: web_contacts::DBSC_SHOPPER
   kind: person
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-4, digest: 5a8cb94581512401c9cc7aaafd972a6e879b59aa0b33a2434c8684c36f4de229}
+      - {question: B-4, digest: a86614387f6e541a13b89c25c395d7a2c2f8964d5048306f295a3635452afe3f}

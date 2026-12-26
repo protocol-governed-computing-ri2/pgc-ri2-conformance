@@ -20,6 +20,7 @@
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
 | `rule.permission` | Anyone but the wallet operator asks | “Not authorized.” |
+| `rule.own_record` | The user is the wallet operator themselves, as `policy.own_record` says | “You may not open or close a wallet of your own. Ask another wallet operator.” |
 | `rule.valid_kind` | The kind is none of ETH, BTC and USD | “The kind is ETH, BTC or USD.” |
 
 ### What happens after the checks pass
@@ -41,6 +42,7 @@
 | --- | --- | --- | --- |
 | `case.another_wallet` | – | The wallet operator opens another ETH wallet for its User_ID | `end.opened`; the User_ID holds four wallets |
 | `case.only_operator` | – | web_contacts opens a wallet for its User_ID | `rule.permission` |
+| `case.own_wallet` | web_contacts knows the wallet operator as `a1f4e09c` | The wallet operator opens another ETH wallet for its User_ID | `rule.own_record` |
 | `case.unknown_kind` | – | The wallet operator opens a wallet of kind EUR for its User_ID | `rule.valid_kind` |
 | `case.unknown_user` | No users | The wallet operator opens a wallet of kind ETH for the User_ID `nobody`, which web_wallet never assigns | `end.user_unknown` |
 | `case.unheld` | Gomer Adams never held the role | Gomer Adams, acting as the wallet operator, opens another ETH wallet for its User_ID | Refused with “You do not hold the role wallet operator.” Nothing changes |

@@ -8,7 +8,7 @@
 
 ### What the caller does
 
-1. `input.start` · On the local web page the player declares the caller name the parent describes, chooses **Compute sequence**, fills in the entries below and submits. The name identifies the caller separately from the two entries. Each press of Compute starts a fresh request.
+1. `input.start` · The player signs in as the parent describes, chooses **Compute sequence** on the local web page, fills in the entries below and submits. The sign-in identifies the caller, separately from the two entries. Each press of Compute starts a fresh request.
 2. `input.retry` · Show the outcome and its feedback on the page. The player can change the entries and try again.
 
 | Field | Label | Kind | Required | If missing | If blank |

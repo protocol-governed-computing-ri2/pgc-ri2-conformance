@@ -10,19 +10,12 @@ envelope:
 declaration:
   workflow: web_contacts::DBWF_COMPLETE_REGISTRATION
   grants:
-    - grant: command
-      command:
-        actors: [web_contacts::DBAC_WEB_MAIL_CLIENT]
-        authorization:
-          when: "actor.role == 'web_mail_client'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
-      reason: "only the notice's reply completes a registration (workflow.complete_registration)"
     - grant: reply_notice_notice_sent
       reply: {contract: web_mail_client::DBSC_NOTICE, outcome: notice_sent}
       reason: a person is registered once the notice reaches them
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: c5b69926812baf59a1544f5f9116157697b7bcc477ecf7b53ff15f627df847f8}
+      - {question: B-5, digest: 89c90963056521a7ea5baaf6e0bcd517c2ac5f3d1e386f211e97f23ceb11fc7f}
       - {question: O-6, digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8}

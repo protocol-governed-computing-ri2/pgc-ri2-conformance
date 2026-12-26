@@ -25,13 +25,16 @@
 | Name | Meaning | Not to be confused with |
 | --- | --- | --- |
 | `term.collatz_conjecture` | The game that follows the Collatz rule within the player's step budget | The domain `web_fun` |
-| `term.name` | The caller name a person declares on the local web page | Collatz user |
+| `term.name` | The name the platform knows a caller by: the email address they signed in with | Collatz user |
 
 ### Actors
 
 | Name | How we recognize them | What they do | What they may never do |
 | --- | --- | --- | --- |
-| `actor.collatz_user` | A person of the staff, by their sign-in name, who acts as `collatz user` while they hold the role. The cases use Liam Adams, `liam.adams@omnibachi.org`, from the cast | Computes a sequence | Use the game under any other name |
+| `actor.collatz_user` | A role. A person of the staff, by the email address they prove with a sign-in link, who acts as `collatz user` while they hold the role. The cases use Liam Adams, `liam.adams@omnibachi.org`, from the cast | Computes a sequence | Use the game under any other name |
+
+1. `policy.sign_in` · The platform mails a sign-in link to the address a person gives. Opening the link proves that the person controls that address. The link works once, within 15 minutes, and the sign-in lasts until the person signs out or the server stops. Every workflow a person starts, for themselves or in a role, needs that proof. So a caller who only states a name starts nothing. A person with two addresses counts as two people.
+2. `policy.trust_sign_in` · We trust that only the person opens mail sent to their address. We looked at the link: it works once and soon ends, and the browser keeps only the session's random identifier. We look again when a game keeps something about its player.
 
 ### Workflows in delivery order
 
@@ -64,6 +67,6 @@
 
 1. `policy.request_identity` · A caller may give a request an identity. No identity or a new one means a fresh request. Check a reused identity before anything else. Compare the caller, operation and entry text exactly, filling missing or empty entries with their defaults or empty text before comparison. For a match, repeat the first outcome and its plain values without running again. The platform keeps no list for a replay, so the sequence is not repeated. For a different request under that identity, refuse with “This request identity already names another request.” Neither adds to either log or announces an event.
 2. `policy.role` · The collatz user is a role. The domain owner assigns it and revokes it, and a person acts in it only while they hold it. A caller who holds no role is refused, whatever name they give.
-3. `policy.check_order` · For fresh requests check permission first. A missing or unknown caller has no permission. Next the platform rejects unexpected fields or entries of the wrong kind in its own words. Only requests passing these checks enter the workflow.
+3. `policy.check_order` · For fresh requests check permission first. A caller with no proven address, or without the role, has no permission. Next the platform rejects unexpected fields or entries of the wrong kind in its own words. Only requests passing these checks enter the workflow.
 4. `policy.first_refusal` · Check the child's remaining rules in order. Show only the first refusal. A refusal produces no calculation, result log entry or event.
 5. `scope.later` · A future CR could require every player to be a registered contact. Other games can join `web_fun` through their own CRs.

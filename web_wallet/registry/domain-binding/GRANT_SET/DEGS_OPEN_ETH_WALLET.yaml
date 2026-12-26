@@ -11,18 +11,14 @@ declaration:
   workflow: web_wallet::DBWF_OPEN_ETH_WALLET
   grants:
     - grant: command
-      command:
-        actors: [web_wallet::DBAC_WALLET_OPERATOR]
-        authorization:
-          when: "actor.role == 'wallet operator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_wallet::DBAC_WALLET_OPERATOR], needs: [controls_the_address]}
       reason: "enrollment opens a user's ether wallet (purpose.three_kinds); the wallet operator may open one again"
     - grant: event_user_enrolled
       event: {event: web_wallet::DBEV_USER_ENROLLED}
       reason: "every enrolled user needs a ether wallet, and nobody has to ask for it"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: db9f9501675d83110aeb9681f2f3201d039df49f2573a1d686085a5ec282d6ee}
+      - {question: B-5, digest: bf1b71f3bddb1c62839c0cde80307026cfa3b49d6168ce7d040a65a720727b98}
       - {question: O-6, digest: d1d07d5e3dc68d060f5662a129a4ce103b8400a956eb18a23bdcb8a1bf0d8304}

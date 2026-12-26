@@ -1,20 +1,20 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
 name: web_contacts.1@local_unsigned.0
-baseline: 6a850aea69c7eb1582f3f40914da0956b28b7d9e30aaf16787944dfadfc874cf
+baseline: 35a36c8d191f69450418c5d5d9c754a1e7e3fac49e3d66dc09f2e30171a4ea6c
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 8d9507dded4295d0c7ffe54a5cbf665a1a1ab5fee096459bce8980898274b723}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: a32cb105cc4133fbd653c3f2a07318a19b6d79cd621d4fbb2c00879e3db1ce05}
-  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: 3710589819f6af5aa51198ded8b3bbf7f047820b19b77cef01673573adc6326d}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 3fda3ec0f2281bfe7fee774b37f139c79066143485c4fdc38c1e58592c76af0a}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 00a7c8b7d172a511c817b3d3c1df6801afc223b56ccb8d0466bed655f49e0042}
+  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: dabd59b7cf103f541360070915e8f8a014de0bd644f93e3a85a97edffc507be1}
   - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: 0f9733ce2d09fb5adef928feec7059030d007371b3aaaecf6e38188a001df54b}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
-  - web_contacts::DBAC_MEMBER_DOMAIN
   - web_contacts::DBAC_PERSON
+  - web_contacts::DBAC_WEB_FUN
   - web_contacts::DBAC_WEB_MAIL_CLIENT
   - web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL
   - web_contacts::DBCC_CHECK_REGISTER_CONTACT
@@ -31,6 +31,7 @@ removes:
   - web_contacts::DBEV_PERSON_VERIFIED
   - web_contacts::DBEV_REGISTRATION_COMPLETED
   - web_contacts::DBSC_ADDRESS
+  - web_contacts::DBSC_REGISTRATION
   - web_contacts::DBTE_CHANGE_CONTACT_EMAIL
   - web_contacts::DBTE_COMPLETE_REGISTRATION
   - web_contacts::DBTE_CONFIRM_NON_DELIVERY
@@ -79,3 +80,7 @@ removes:
   - web_contacts::DEGS_RETRY_NOTICE
   - web_contacts::DEGS_VERIFY_PERSON
   - web_contacts::DEGS_VIEW_CONTACT
+  - web_contacts::DEID_CONTACTS_ADMINISTRATOR
+  - web_contacts::DEID_PERSON
+  - web_contacts::DEID_WEB_FUN
+  - web_contacts::DEID_WEB_MAIL_CLIENT

@@ -9,11 +9,6 @@ envelope:
     accepted_by: [web_wallet_domain_owner]
 declaration:
   paths:
-    - path: command
-      command:
-        operation_identity: wallet.forget
-        normalization:
-          - {input: user, from: "web_contacts' own reference for the person"}
     - path: request_forget
       service:
         contract: web_wallet::DBSC_FORGET

@@ -11,18 +11,14 @@ declaration:
   workflow: web_wallet::DBWF_CLOSE_WALLETS
   grants:
     - grant: command
-      command:
-        actors: [web_wallet::DBAC_WALLET_OPERATOR]
-        authorization:
-          when: "actor.role == 'wallet operator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_wallet::DBAC_WALLET_OPERATOR], needs: [controls_the_address]}
       reason: "the wallets of a forgotten user close on their own (policy.forget); the wallet operator may close them by hand"
     - grant: event_settled
       event: {event: web_wallet::DBEV_SETTLED}
       reason: "nobody may use a wallet once its user is forgotten, and nobody has to ask for it"
+  refuses_with: Not authorized.
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
-      - {question: B-5, digest: aa991256682868592bd26c7036b104352e2c2d30b3c3144cd33118b6de0db7e4}
+      - {question: B-5, digest: a6333c3baa07fc2aae3eef2eb554dfdcfc678ac123d06807ff909ce24f293e56}
       - {question: O-6, digest: bf81f5ed615460acb701827de15a05b0735b4ee0c4abb6fdfdb2d7b6cdb6c1b5}

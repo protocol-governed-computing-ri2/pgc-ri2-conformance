@@ -8,7 +8,7 @@
 
 ### What the caller does
 
-1. `input.start` · The inbox page offers a form to send a message: to, subject and text. The person fills in the form and sends it. The request carries their name, the addresses, the subject and the text.
+1. `input.start` · The inbox page offers a form to send a message: to, subject and text. The person fills in the form and sends it. The request carries the addresses, the subject and the text.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | The name is not exactly `mailbox owner`. The service does not reach the mail server | “Not authorized.” |
+| `rule.permission` | The caller does not hold the role `mailbox owner`. The service does not reach the mail server | “Not authorized.” |
 | `rule.has_address` | To does not start with an email address. The service does not reach the mail server | “Enter at least one email address.” |
 
 ### What happens after the checks pass
@@ -35,7 +35,7 @@
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently with an empty inbox and an empty sent folder, under the name `mailbox owner`.
+1. `testing.defaults` · Each case starts independently with an empty inbox and an empty sent folder, and its caller holds the role `mailbox owner`.
 2. `testing.notation` · A dash (`–`) omits an entry. A rule name expects that refusal and its exact message. Every request adds one entry to the activity trail.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |

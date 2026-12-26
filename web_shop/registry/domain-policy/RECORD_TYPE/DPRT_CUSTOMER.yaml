@@ -18,6 +18,7 @@ declaration:
       required: false
       unique_within: service
       refuses_with: You have already joined the shop.
+      names_principal: true
     - {name: stage, type: text, role: lifecycle, required: true}
   lifecycle:
     states: [joined, forgotten]
@@ -29,4 +30,4 @@ declaration:
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: C-1, digest: 0b7b230056982cc061220f7d1b890763ee301cf5a6b98992e04ca4c3b1d4ca1d}
+      - {question: C-1, digest: 635f8365715360ce5e1d52aab6602151731488d5a9f85a3870d1f0c482d220b9}

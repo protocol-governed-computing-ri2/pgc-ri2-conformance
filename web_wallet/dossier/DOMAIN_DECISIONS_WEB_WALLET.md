@@ -33,7 +33,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: a445ca1afa0a302d829d1cb97de4fcfd9ce1262cc066bdf59d57035c297cfa4b
+  answer_digest: 4794c6cee157626330aaf81f62dd7d70cb0845c47c9c37f391eeaf03b3de7179
   designer_said: workflow.open_wallet: confirmed in the package, from the CR purpose.three_kinds, open_wallet/input.start, open_wallet/step.open, open_wallet/rule.valid_kind, policy.no_authority_from_ids, privacy.reference_in_identity, workflow.open_wallet, event.wallet_opened, open_wallet/user, open_wallet/kind, open_wallet/rule.permission, open_wallet/end.opened, open_wallet/step.find_user, open_wallet/end.user_unknown, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -49,7 +49,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: 606fb9aff0df2946b1c7fdfba114e9189aea6b18b5b9bdcf88c451d17a472d16
+  answer_digest: cb29033f311dad0dec83a3a16a4b08786dacae9c97ff29779aa681d7823234a2
   designer_said: workflow.open_eth_wallet: confirmed in the package, from the CR purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_eth_wallet, policy.no_authority_from_ids, open_eth_wallet/input.start, open_eth_wallet/user, open_eth_wallet/kind, open_eth_wallet/rule.permission, open_eth_wallet/rule.only_eth, open_eth_wallet/step.open, open_eth_wallet/end.opened, open_eth_wallet/step.find_user, open_eth_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -57,7 +57,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: 691f4e2f16af5e851b8e066be2db6026d957de79341573172c6a5484df554786
+  answer_digest: b9079cd55233ed2ac5e1306c3f6ea1c0d819d4121c144cbe4bb6d423a1bd8888
   designer_said: workflow.open_btc_wallet: confirmed in the package, from the CR purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_btc_wallet, policy.no_authority_from_ids, open_btc_wallet/input.start, open_btc_wallet/user, open_btc_wallet/kind, open_btc_wallet/rule.permission, open_btc_wallet/rule.only_btc, open_btc_wallet/step.open, open_btc_wallet/end.opened, open_btc_wallet/step.find_user, open_btc_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -65,7 +65,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: 3f9a35a841387f279ae3b6fd47507ae2e528bba0353ef6aa487532e702624c34
+  answer_digest: a7f88598c135f3ce3302830ed4ebfc4888904f47a4c9169df23c389d8ce9b16f
   designer_said: workflow.open_usd_wallet: confirmed in the package, from the CR purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_usd_wallet, policy.no_authority_from_ids, open_usd_wallet/input.start, open_usd_wallet/user, open_usd_wallet/kind, open_usd_wallet/rule.permission, open_usd_wallet/rule.only_usd, open_usd_wallet/step.open, open_usd_wallet/end.opened, open_usd_wallet/step.find_user, open_usd_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -89,7 +89,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: a37b3eebfd26b54110a3e0a039e7ec2436c8ffbfe16fa708526842b4c60984ea
+  answer_digest: 37a1e0f9cd149968723aa78c336d5fedbcef557e75b7d45296588b90bcbbd1fd
   designer_said: workflow.close_wallets: confirmed in the package, from the CR workflow.close_wallets, close_wallets/input.start, close_wallets/user, close_wallets/rule.permission, close_wallets/step.find_user, close_wallets/step.close, close_wallets/end.closed, close_wallets/end.no_forgotten_user, policy.forget, transition.close
   origin: designer_supplied
   confirmed_by: the owner
@@ -97,7 +97,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: P-3
   cr: 0
-  answer_digest: 3951d47a88c966ae07b696f1d63ef62ecb36aee955629621c18d165db0c67010
+  answer_digest: c6a7d7cf783d31a1b8f524d0eef622294a6bae1045d76dfafefed84dfe9a1cca
   designer_said: workflow.enroll_user (decision), workflow.open_wallet (decision), workflow.list_wallets (decision), workflow.open_eth_wallet (decision), workflow.open_btc_wallet (decision), workflow.open_usd_wallet (decision), workflow.list_my_wallets (decision), workflow.forget_user (decision), workflow.close_wallets (decision): confirmed in the package, from the CR enroll_user/input.start, enroll_user/contact_reference, enroll_user/rule.already_enrolled, enroll_user/step.create, enroll_user/end.enrolled, policy.no_authority_from_ids, policy.exact, policy.one_user, policy.retries, workflow.enroll_user, event.user_enrolled, enroll_user/rule.permission, policy.roles; list_wallets/input.start, list_wallets/step.list, policy.no_authority_from_ids, setting.list_size, workflow.list_wallets, event.wallets_listed, list_wallets/user, list_wallets/rule.permission, list_wallets/end.listed, policy.roles; purpose.three_kinds, open_wallet/input.start, open_wallet/step.open, open_wallet/rule.valid_kind, policy.no_authority_from_ids, privacy.reference_in_identity, workflow.open_wallet, event.wallet_opened, open_wallet/user, open_wallet/kind, open_wallet/rule.permission, open_wallet/end.opened, open_wallet/step.find_user, open_wallet/end.user_unknown, policy.roles; purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_btc_wallet, policy.no_authority_from_ids, open_btc_wallet/input.start, open_btc_wallet/user, open_btc_wallet/kind, open_btc_wallet/rule.permission, open_btc_wallet/rule.only_btc, open_btc_wallet/step.open, open_btc_wallet/end.opened, open_btc_wallet/step.find_user, open_btc_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles; purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_eth_wallet, policy.no_authority_from_ids, open_eth_wallet/input.start, open_eth_wallet/user, open_eth_wallet/kind, open_eth_wallet/rule.permission, open_eth_wallet/rule.only_eth, open_eth_wallet/step.open, open_eth_wallet/end.opened, open_eth_wallet/step.find_user, open_eth_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles; purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_usd_wallet, policy.no_authority_from_ids, open_usd_wallet/input.start, open_usd_wallet/user, open_usd_wallet/kind, open_usd_wallet/rule.permission, open_usd_wallet/rule.only_usd, open_usd_wallet/step.open, open_usd_wallet/end.opened, open_usd_wallet/step.find_user, open_usd_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles; workflow.close_wallets, close_wallets/input.start, close_wallets/user, close_wallets/rule.permission, close_wallets/step.find_user, close_wallets/step.close, close_wallets/end.closed, close_wallets/end.no_forgotten_user, policy.forget, transition.close; workflow.forget_user, forget_user/input.start, forget_user/user, forget_user/rule.permission, forget_user/step.delete, forget_user/step.wallets_stay, forget_user/step.reply, forget_user/end.forgotten, forget_user/end.not_enrolled, policy.forget, transition.forget, term.forget, policy.no_authority_from_ids, policy.roles, policy.settled; workflow.list_my_wallets, list_my_wallets/input.start, list_my_wallets/kind, list_my_wallets/rule.permission, list_my_wallets/step.list, list_my_wallets/end.listed, scope.person, privacy.own_wallets, privacy.reference_in_identity, policy.no_authority_from_ids, setting.list_size, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -161,39 +161,39 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: d14f13e5c0bd059adad4be8e9f9bb618526e4b0a11f8576ff664293d59548f96
-  designer_said: actor.web_contacts: confirmed in the package, from the CR actor.web_contacts, actor.wallet_operator, enroll_user/input.start, policy.roles
+  answer_digest: be35ab4008fadcfb2d289d255a954f8eb9bb530341b556236f26222c68b17f0a
+  designer_said: actor.web_contacts: confirmed in the package, from the CR actor.web_contacts, actor.wallet_operator, enroll_user/input.start, policy.roles, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 93a62434f8a096015d587f4486b7562b3056cd99e8fc56afe5aff476d7ef9ed6
-  designer_said: actor.wallet_operator: confirmed in the package, from the CR actor.wallet_operator, actor.web_contacts, enroll_user/input.start, policy.roles, policy.forget
+  answer_digest: 3854b4d8d66f47c6985d357db36bb7dd81462c6ae591c79774a00a6a703cf056
+  designer_said: actor.wallet_operator: confirmed in the package, from the CR actor.wallet_operator, actor.web_contacts, enroll_user/input.start, policy.roles, policy.forget, policy.sign_in, policy.trust_sign_in
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: 35956bdeca1751cda9fcfba816ec5dca32db75ec60e606a225edb4feb5c186b4
-  designer_said: actor.person: confirmed in the package, from the CR actor.person, scope.person, privacy.own_wallets, policy.roles
+  answer_digest: 509c998e8fe9f9c9ceaf11b304a62d450df759d560176b4af72dc49688f135d6
+  designer_said: actor.person: confirmed in the package, from the CR actor.person, scope.person, privacy.own_wallets, policy.roles, policy.sign_in, policy.trust_web_contacts
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-4
   cr: 0
-  answer_digest: f09d443ea2cade5cc8c32424d68af8a55f3ca0d70ed3f8a37c28ede2ed5d86f4
-  designer_said: actor.web_contacts (decision), actor.wallet_operator (decision), actor.person (decision): confirmed in the package, from the CR actor.person, scope.person, privacy.own_wallets, policy.roles; actor.wallet_operator, actor.web_contacts, enroll_user/input.start, policy.roles, policy.forget; actor.web_contacts, actor.wallet_operator, enroll_user/input.start, policy.roles
+  answer_digest: b9317741b0954f20e6894757fe2b1e10a91d1c4571dac0aebf51a99565ae4343
+  designer_said: actor.web_contacts (decision), actor.wallet_operator (decision), actor.person (decision): confirmed in the package, from the CR actor.person, scope.person, privacy.own_wallets, policy.roles, policy.sign_in, policy.trust_web_contacts; actor.wallet_operator, actor.web_contacts, enroll_user/input.start, policy.roles, policy.forget, policy.sign_in, policy.trust_sign_in; actor.web_contacts, actor.wallet_operator, enroll_user/input.start, policy.roles, policy.members, policy.trust_members
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: fc61ac2b0525d8d6fca5a1f61dd1289474ab03056f0896f7afe0872732d41726
+  answer_digest: 6f6a632db5b59c7b6bf33478e88d86ca04aa605d5225d0f713af08bfc2f33f72
   designer_said: workflow.enroll_user: confirmed in the package, from the CR enroll_user/input.start, enroll_user/contact_reference, enroll_user/rule.already_enrolled, enroll_user/step.create, enroll_user/end.enrolled, policy.no_authority_from_ids, policy.exact, policy.one_user, policy.retries, workflow.enroll_user, event.user_enrolled, enroll_user/rule.permission, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -201,7 +201,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: a0eb5532c8d46d9aff8b18c5d7031c015682b4203299a42c1a8377a3b5d95030
+  answer_digest: c834528c76703609e95fc0bf849dc59ba5c3219fd599a295999d4fe910f2cb05
   designer_said: workflow.open_wallet: confirmed in the package, from the CR purpose.three_kinds, open_wallet/input.start, open_wallet/step.open, open_wallet/rule.valid_kind, policy.no_authority_from_ids, privacy.reference_in_identity, workflow.open_wallet, event.wallet_opened, open_wallet/user, open_wallet/kind, open_wallet/rule.permission, open_wallet/end.opened, open_wallet/step.find_user, open_wallet/end.user_unknown, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -209,7 +209,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: b8b8e683dc53729e0d05b80e2e1ea776694847411b0542974d35ea4a57dbf15f
+  answer_digest: a0de6619e8966541838c89867af3ef59baa4457d160537553d6769d5f522b4fe
   designer_said: workflow.list_wallets: confirmed in the package, from the CR list_wallets/input.start, list_wallets/step.list, policy.no_authority_from_ids, setting.list_size, workflow.list_wallets, event.wallets_listed, list_wallets/user, list_wallets/rule.permission, list_wallets/end.listed, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -217,7 +217,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: db9f9501675d83110aeb9681f2f3201d039df49f2573a1d686085a5ec282d6ee
+  answer_digest: bf1b71f3bddb1c62839c0cde80307026cfa3b49d6168ce7d040a65a720727b98
   designer_said: workflow.open_eth_wallet: confirmed in the package, from the CR purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_eth_wallet, policy.no_authority_from_ids, open_eth_wallet/input.start, open_eth_wallet/user, open_eth_wallet/kind, open_eth_wallet/rule.permission, open_eth_wallet/rule.only_eth, open_eth_wallet/step.open, open_eth_wallet/end.opened, open_eth_wallet/step.find_user, open_eth_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -225,7 +225,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 9a5198704cfac68d9ff7c1b5d80e5ec7f1ded85a9126d2eb2e99534a75887021
+  answer_digest: f9f43524f682cdfb65fe1b21113a5af891fac1ba0c92b900afee0bdda4107276
   designer_said: workflow.open_btc_wallet: confirmed in the package, from the CR purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_btc_wallet, policy.no_authority_from_ids, open_btc_wallet/input.start, open_btc_wallet/user, open_btc_wallet/kind, open_btc_wallet/rule.permission, open_btc_wallet/rule.only_btc, open_btc_wallet/step.open, open_btc_wallet/end.opened, open_btc_wallet/step.find_user, open_btc_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -233,7 +233,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 131e57a5735d4431f17e0686ef8679df8587665281e06cb6d52eae56ea250190
+  answer_digest: f368743dbb2f0e88a5045321a08792d36d889c4565326124811cb271af069819
   designer_said: workflow.open_usd_wallet: confirmed in the package, from the CR purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_usd_wallet, policy.no_authority_from_ids, open_usd_wallet/input.start, open_usd_wallet/user, open_usd_wallet/kind, open_usd_wallet/rule.permission, open_usd_wallet/rule.only_usd, open_usd_wallet/step.open, open_usd_wallet/end.opened, open_usd_wallet/step.find_user, open_usd_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -241,7 +241,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 16217dbe8fb69f9c20f0bbcec1198b51f43dbaed8d72988e4122c7e4cd3b6a8e
+  answer_digest: 8042a3bcd0506e0b7a4029d5ef0f56d99a2b928bd2c60f699470e3934b021593
   designer_said: workflow.list_my_wallets: confirmed in the package, from the CR workflow.list_my_wallets, list_my_wallets/input.start, list_my_wallets/kind, list_my_wallets/rule.permission, list_my_wallets/step.list, list_my_wallets/end.listed, scope.person, privacy.own_wallets, privacy.reference_in_identity, policy.no_authority_from_ids, setting.list_size, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -249,7 +249,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 7c4946e0fc0b58bc6e49031fec6a73dfef818f4bc2fa0e5ad78c8119314a269d
+  answer_digest: 39bd37933847886085184a1f425769188023747630b1b46cf7605886894cfd21
   designer_said: workflow.forget_user: confirmed in the package, from the CR workflow.forget_user, forget_user/input.start, forget_user/user, forget_user/rule.permission, forget_user/step.delete, forget_user/step.wallets_stay, forget_user/step.reply, forget_user/end.forgotten, forget_user/end.not_enrolled, policy.forget, transition.forget, term.forget, policy.no_authority_from_ids, policy.roles, policy.settled
   origin: designer_supplied
   confirmed_by: the owner
@@ -257,7 +257,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: aa991256682868592bd26c7036b104352e2c2d30b3c3144cd33118b6de0db7e4
+  answer_digest: a6333c3baa07fc2aae3eef2eb554dfdcfc678ac123d06807ff909ce24f293e56
   designer_said: workflow.close_wallets: confirmed in the package, from the CR workflow.close_wallets, close_wallets/input.start, close_wallets/user, close_wallets/rule.permission, close_wallets/step.find_user, close_wallets/step.close, close_wallets/end.closed, close_wallets/end.no_forgotten_user, policy.forget, transition.close
   origin: designer_supplied
   confirmed_by: the owner
@@ -265,7 +265,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-5
   cr: 0
-  answer_digest: 08e10a2ac6ac094dc8c653b3cadd33faf3f6391acd16946cb0a1beddc1eedb68
+  answer_digest: 471685567042749d4291ef8afa691e458bfeeb012b54ff7151df4acf57de6a99
   designer_said: workflow.enroll_user (decision), workflow.open_wallet (decision), workflow.list_wallets (decision), workflow.open_eth_wallet (decision), workflow.open_btc_wallet (decision), workflow.open_usd_wallet (decision), workflow.list_my_wallets (decision), workflow.forget_user (decision), workflow.close_wallets (decision): confirmed in the package, from the CR enroll_user/input.start, enroll_user/contact_reference, enroll_user/rule.already_enrolled, enroll_user/step.create, enroll_user/end.enrolled, policy.no_authority_from_ids, policy.exact, policy.one_user, policy.retries, workflow.enroll_user, event.user_enrolled, enroll_user/rule.permission, policy.roles; list_wallets/input.start, list_wallets/step.list, policy.no_authority_from_ids, setting.list_size, workflow.list_wallets, event.wallets_listed, list_wallets/user, list_wallets/rule.permission, list_wallets/end.listed, policy.roles; purpose.three_kinds, open_wallet/input.start, open_wallet/step.open, open_wallet/rule.valid_kind, policy.no_authority_from_ids, privacy.reference_in_identity, workflow.open_wallet, event.wallet_opened, open_wallet/user, open_wallet/kind, open_wallet/rule.permission, open_wallet/end.opened, open_wallet/step.find_user, open_wallet/end.user_unknown, policy.roles; purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_btc_wallet, policy.no_authority_from_ids, open_btc_wallet/input.start, open_btc_wallet/user, open_btc_wallet/kind, open_btc_wallet/rule.permission, open_btc_wallet/rule.only_btc, open_btc_wallet/step.open, open_btc_wallet/end.opened, open_btc_wallet/step.find_user, open_btc_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles; purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_eth_wallet, policy.no_authority_from_ids, open_eth_wallet/input.start, open_eth_wallet/user, open_eth_wallet/kind, open_eth_wallet/rule.permission, open_eth_wallet/rule.only_eth, open_eth_wallet/step.open, open_eth_wallet/end.opened, open_eth_wallet/step.find_user, open_eth_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles; purpose.three_kinds, record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, workflow.open_usd_wallet, policy.no_authority_from_ids, open_usd_wallet/input.start, open_usd_wallet/user, open_usd_wallet/kind, open_usd_wallet/rule.permission, open_usd_wallet/rule.only_usd, open_usd_wallet/step.open, open_usd_wallet/end.opened, open_usd_wallet/step.find_user, open_usd_wallet/end.user_unknown, privacy.reference_in_identity, policy.roles; workflow.close_wallets, close_wallets/input.start, close_wallets/user, close_wallets/rule.permission, close_wallets/step.find_user, close_wallets/step.close, close_wallets/end.closed, close_wallets/end.no_forgotten_user, policy.forget, transition.close; workflow.forget_user, forget_user/input.start, forget_user/user, forget_user/rule.permission, forget_user/step.delete, forget_user/step.wallets_stay, forget_user/step.reply, forget_user/end.forgotten, forget_user/end.not_enrolled, policy.forget, transition.forget, term.forget, policy.no_authority_from_ids, policy.roles, policy.settled; workflow.list_my_wallets, list_my_wallets/input.start, list_my_wallets/kind, list_my_wallets/rule.permission, list_my_wallets/step.list, list_my_wallets/end.listed, scope.person, privacy.own_wallets, privacy.reference_in_identity, policy.no_authority_from_ids, setting.list_size, policy.roles
   origin: designer_supplied
   confirmed_by: the owner
@@ -387,6 +387,22 @@ CR answers they trace to.
   cr: 0
   answer_digest: dc9f2f6352bac88a09c7070171e3ff82dc20c61dc6fa5f6269dc4210e5b369c9
   designer_said: profile.federations: confirmed in the package, from the CR scope.authority, scope.federation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 0
+  answer_digest: 37563c44ab3606b680b0ca5e440f4f36b30a7b001cc0b902eef159b504a9fcaf
+  designer_said: separation.own_wallets: confirmed in the package, from the CR policy.own_record, open_wallet/rule.own_record, open_eth_wallet/rule.own_record, open_btc_wallet/rule.own_record, open_usd_wallet/rule.own_record, close_wallets/rule.own_record
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: B-9
+  cr: 0
+  answer_digest: 1e5f1a512788496617a8811a1d8ce56aecaf03642fd9cbea8554ddec33a9f822
+  designer_said: separation.own_wallets: confirmed in the package, from the CR policy.own_record, open_wallet/rule.own_record, open_eth_wallet/rule.own_record, open_btc_wallet/rule.own_record, open_usd_wallet/rule.own_record, close_wallets/rule.own_record
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -641,6 +657,14 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
+  answer_digest: c17a61178080dfd604e99311448120d58b3de0ee7cc226eab5493c5b6a80d9de
+  designer_said: open_wallet/case.own_wallet: confirmed in the package, from the CR open_wallet/case.own_wallet, open_wallet/rule.own_record, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 0
   answer_digest: 39d052b1841242418c8c20b252735f19d6da8dd3c84fd45cebca13da1a88411a
   designer_said: list_wallets/case.operator_lists: confirmed in the package, from the CR list_wallets/case.operator_lists, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation
   origin: designer_supplied
@@ -857,6 +881,14 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
+  answer_digest: 0f3ce213f4af5356217ee4bfc6e48a31d8b51c2df3b04d0014e56d7f63bd95f1
+  designer_said: close_wallets/case.own_wallets: confirmed in the package, from the CR close_wallets/case.own_wallets, close_wallets/rule.own_record, close_wallets/testing.defaults, close_wallets/testing.notation
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: change_request/package_to_ledger.py
+- question: O-5
+  cr: 0
   answer_digest: d9b50656f9f7960d0b723916bb87ab47513326806a518042944c0f5eed980a9b
   designer_said: close_wallets/case.only_operator: confirmed in the package, from the CR close_wallets/case.only_operator, close_wallets/testing.defaults, close_wallets/testing.notation
   origin: designer_supplied
@@ -873,8 +905,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 1d2a0c2c91e29906a578b216d6e7a8237792863774ccae2091d05fd05e70f081
-  designer_said: enroll_user/case.enrolls (decision), enroll_user/case.enrolled_once (decision), enroll_user/case.only_web_contacts (decision), open_wallet/case.another_wallet (decision), open_wallet/case.only_operator (decision), list_wallets/case.operator_lists (decision), list_wallets/case.only_operator (decision), open_wallet/case.unknown_kind (decision), open_eth_wallet/case.opens (decision), open_btc_wallet/case.opens (decision), open_usd_wallet/case.opens (decision), open_eth_wallet/case.only_operator (decision), open_btc_wallet/case.only_operator (decision), open_usd_wallet/case.only_operator (decision), open_eth_wallet/case.other_kind (decision), open_btc_wallet/case.other_kind (decision), open_usd_wallet/case.other_kind (decision), list_my_wallets/case.own_wallets (decision), list_my_wallets/case.no_wallet (decision), list_my_wallets/case.operator_refused (decision), forget_user/case.forgets (decision), list_my_wallets/case.forgotten (decision), forget_user/case.not_enrolled (decision), forget_user/case.only_web_contacts (decision), open_wallet/case.unknown_user (decision), open_eth_wallet/case.unknown_user (decision), open_btc_wallet/case.unknown_user (decision), open_usd_wallet/case.unknown_user (decision), open_wallet/case.unheld (decision), open_wallet/case.revoked (decision), close_wallets/case.none_left (decision), close_wallets/case.still_active (decision), close_wallets/case.only_operator (decision), close_wallets/case.none_opens_after (decision): confirmed in the package, from the CR close_wallets/case.none_left, close_wallets/testing.defaults, close_wallets/testing.notation; close_wallets/case.none_opens_after, close_wallets/testing.defaults, close_wallets/testing.notation, policy.forget; close_wallets/case.only_operator, close_wallets/testing.defaults, close_wallets/testing.notation; close_wallets/case.still_active, close_wallets/testing.defaults, close_wallets/testing.notation; enroll_user/case.enrolled_once, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; enroll_user/case.enrolls, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; enroll_user/case.only_web_contacts, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; forget_user/case.forgets, testing.references, forget_user/testing.defaults, forget_user/testing.notation; forget_user/case.not_enrolled, testing.references, forget_user/testing.defaults, forget_user/testing.notation, policy.settled; forget_user/case.only_web_contacts, testing.references, forget_user/testing.defaults, forget_user/testing.notation; list_my_wallets/case.forgotten, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.no_wallet, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.operator_refused, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.own_wallets, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_wallets/case.only_operator, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation; list_wallets/case.operator_lists, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation; open_btc_wallet/case.only_operator, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.opens, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.other_kind, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.unknown_user, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_eth_wallet/case.only_operator, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.opens, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.other_kind, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.unknown_user, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_usd_wallet/case.only_operator, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.opens, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.other_kind, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.unknown_user, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_wallet/case.another_wallet, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.only_operator, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.revoked, actor.wallet_operator; open_wallet/case.unheld, actor.wallet_operator; open_wallet/case.unknown_kind, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.unknown_user, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation
+  answer_digest: 58e678efeba05673cff66c45c19b3eb1cb22df470d76cc4c1d24f5e5286f0bdc
+  designer_said: enroll_user/case.enrolls (decision), enroll_user/case.enrolled_once (decision), enroll_user/case.only_web_contacts (decision), open_wallet/case.another_wallet (decision), open_wallet/case.only_operator (decision), open_wallet/case.own_wallet (decision), list_wallets/case.operator_lists (decision), list_wallets/case.only_operator (decision), open_wallet/case.unknown_kind (decision), open_eth_wallet/case.opens (decision), open_btc_wallet/case.opens (decision), open_usd_wallet/case.opens (decision), open_eth_wallet/case.only_operator (decision), open_btc_wallet/case.only_operator (decision), open_usd_wallet/case.only_operator (decision), open_eth_wallet/case.other_kind (decision), open_btc_wallet/case.other_kind (decision), open_usd_wallet/case.other_kind (decision), list_my_wallets/case.own_wallets (decision), list_my_wallets/case.no_wallet (decision), list_my_wallets/case.operator_refused (decision), forget_user/case.forgets (decision), list_my_wallets/case.forgotten (decision), forget_user/case.not_enrolled (decision), forget_user/case.only_web_contacts (decision), open_wallet/case.unknown_user (decision), open_eth_wallet/case.unknown_user (decision), open_btc_wallet/case.unknown_user (decision), open_usd_wallet/case.unknown_user (decision), open_wallet/case.unheld (decision), open_wallet/case.revoked (decision), close_wallets/case.none_left (decision), close_wallets/case.still_active (decision), close_wallets/case.own_wallets (decision), close_wallets/case.only_operator (decision), close_wallets/case.none_opens_after (decision): confirmed in the package, from the CR close_wallets/case.none_left, close_wallets/testing.defaults, close_wallets/testing.notation; close_wallets/case.none_opens_after, close_wallets/testing.defaults, close_wallets/testing.notation, policy.forget; close_wallets/case.only_operator, close_wallets/testing.defaults, close_wallets/testing.notation; close_wallets/case.own_wallets, close_wallets/rule.own_record, close_wallets/testing.defaults, close_wallets/testing.notation; close_wallets/case.still_active, close_wallets/testing.defaults, close_wallets/testing.notation; enroll_user/case.enrolled_once, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; enroll_user/case.enrolls, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; enroll_user/case.only_web_contacts, testing.references, enroll_user/testing.defaults, enroll_user/testing.notation; forget_user/case.forgets, testing.references, forget_user/testing.defaults, forget_user/testing.notation; forget_user/case.not_enrolled, testing.references, forget_user/testing.defaults, forget_user/testing.notation, policy.settled; forget_user/case.only_web_contacts, testing.references, forget_user/testing.defaults, forget_user/testing.notation; list_my_wallets/case.forgotten, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.no_wallet, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.operator_refused, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_my_wallets/case.own_wallets, testing.references, list_my_wallets/testing.defaults, list_my_wallets/testing.notation; list_wallets/case.only_operator, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation; list_wallets/case.operator_lists, testing.references, list_wallets/testing.defaults, list_wallets/testing.notation; open_btc_wallet/case.only_operator, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.opens, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.other_kind, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_btc_wallet/case.unknown_user, testing.references, open_btc_wallet/testing.defaults, open_btc_wallet/testing.notation; open_eth_wallet/case.only_operator, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.opens, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.other_kind, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_eth_wallet/case.unknown_user, testing.references, open_eth_wallet/testing.defaults, open_eth_wallet/testing.notation; open_usd_wallet/case.only_operator, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.opens, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.other_kind, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_usd_wallet/case.unknown_user, testing.references, open_usd_wallet/testing.defaults, open_usd_wallet/testing.notation; open_wallet/case.another_wallet, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.only_operator, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.own_wallet, open_wallet/rule.own_record, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.revoked, actor.wallet_operator; open_wallet/case.unheld, actor.wallet_operator; open_wallet/case.unknown_kind, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation; open_wallet/case.unknown_user, testing.references, open_wallet/testing.defaults, open_wallet/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: explicit
@@ -945,7 +977,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: 9b30335cbf67c1e5057d83877885e58fadcd543c28b731ee913ebcc8c6abb3cf
+  answer_digest: b75be43ca2abc2dd6e2c791461c81020f6b8a56981d75c1aa441b0e41fb56a97
   designer_said: lifecycle.user (decision), record.user (decision): confirmed in the package, from the CR record.user.contact_reference, transition.enroll, transition.forget, policy.forget; record.user.user_id, record.user.stage, record.user.contact_reference, policy.no_other_tie, purpose.user_id, privacy.reference_in_identity, policy.one_user, policy.keyed_addresses, policy.forget
   origin: designer_supplied
   confirmed_by: the owner
@@ -961,7 +993,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-1
   cr: 0
-  answer_digest: 9ea4a420a87f1d1010c661126bbd82de0d7ff3e7445bb9f79bfd064afd94b7a0
+  answer_digest: 39ff7708490d29b9e5ccb0967c104d82fd8b60b9cd282791c3bb7693ae572d0c
   designer_said: lifecycle.user (decision), record.user (decision), lifecycle.wallet (decision), record.wallet (decision): confirmed in the package, from the CR record.user.contact_reference, transition.enroll, transition.forget, policy.forget; record.user.user_id, record.user.stage, record.user.contact_reference, policy.no_other_tie, purpose.user_id, privacy.reference_in_identity, policy.one_user, policy.keyed_addresses, policy.forget; record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, purpose.three_kinds, policy.keyed_addresses, privacy.own_wallets, policy.forget; record.wallet.wallet_address, record.wallet.user, record.wallet.kind, record.wallet.stage, transition.open, transition.open_eth, transition.open_btc, transition.open_usd, transition.close, term.close
   origin: designer_supplied
   confirmed_by: the owner

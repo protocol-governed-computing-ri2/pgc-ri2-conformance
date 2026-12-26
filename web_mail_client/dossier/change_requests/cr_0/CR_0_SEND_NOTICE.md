@@ -38,7 +38,7 @@
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts with an empty inbox, under the name `web_contacts`.
+1. `testing.defaults` · Each case starts with an empty inbox, and web_contacts asks unless the case names another caller.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |

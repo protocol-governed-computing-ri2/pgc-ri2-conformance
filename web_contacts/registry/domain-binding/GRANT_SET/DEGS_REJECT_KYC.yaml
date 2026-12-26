@@ -11,14 +11,10 @@ declaration:
   workflow: web_contacts::DBWF_REJECT_KYC
   grants:
     - grant: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        authorization:
-          when: "actor.role == 'contacts administrator'"
-          refuses_with: Not authorized.
-          checked: before_the_entries
+      command: {actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR], needs: [controls_the_address]}
       reason: only the administrator runs KYC (workflow.reject_kyc)
+  refuses_with: Not authorized.
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: B-5, digest: 5243c7ea156efdc3d5091b2fa68a1e6c0045c77c448ce93cddd50c89cefda62f}
+      - {question: B-5, digest: 63b833d631b9628262a7590fb5f86183e87a092972ce5ba6285ac90acd9511a1}

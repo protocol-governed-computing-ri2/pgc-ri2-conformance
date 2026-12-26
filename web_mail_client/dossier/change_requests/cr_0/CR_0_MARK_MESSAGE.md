@@ -8,7 +8,7 @@
 
 ### What the caller does
 
-1. `input.start` · The person opens a message. The message page offers each mark the message does not have yet: read or unread, and flagged or unflagged. The person chooses a mark. The request carries their name, the message id and the mark.
+1. `input.start` · The person opens a message. The message page offers each mark the message does not have yet: read or unread, and flagged or unflagged. The person chooses a mark. The request carries the message id and the mark.
 
 | Field | Label | Kind | Required | If missing | If blank |
 | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@
 
 | Name | Refuse if | Exact message |
 | --- | --- | --- |
-| `rule.permission` | The name is not exactly `mailbox owner`. The service does not reach the mail server | “Not authorized.” |
+| `rule.permission` | The caller does not hold the role `mailbox owner`. The service does not reach the mail server | “Not authorized.” |
 | `rule.valid_message_id` | The message id is not valid. The service does not reach the mail server | “No such message.” |
 | `rule.valid_mark` | The mark is not one of the four | “Choose read, unread, flagged or unflagged.” |
 
@@ -36,7 +36,7 @@
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently with the inbox `testing.stand_in` describes, under the name `mailbox owner`.
+1. `testing.defaults` · Each case starts independently with the inbox `testing.stand_in` describes, and its caller holds the role `mailbox owner`.
 2. `testing.notation` · A rule name expects that refusal and its exact message. Every request adds one entry to the activity trail.
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |

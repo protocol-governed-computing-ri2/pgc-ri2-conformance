@@ -6,6 +6,8 @@ actor.web_contacts:
     - actor.wallet_operator
     - enroll_user/input.start
     - policy.roles
+    - policy.members
+    - policy.trust_members
   feeds:
     - B-4
   label: decision
@@ -14,7 +16,14 @@ actor.web_contacts:
     actor: web_contacts
     kind: member
     sample_name: web_contacts
-    identified_by: the name web_contacts, which the platform gives a request it relays from that member. The service reads that name and never grants it.
+    identified_by: a member's key
+    proves:
+      - holds the key
+    lasts: one message
+    trusts:
+      covers: only the member holds its key, and a platform that runs both members names each sender truthfully
+      looked_at: the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store
+      look_again: when somebody else runs the platform of a member
 actor.wallet_operator:
   kind: actor
   title: The wallet operator
@@ -24,6 +33,8 @@ actor.wallet_operator:
     - enroll_user/input.start
     - policy.roles
     - policy.forget
+    - policy.sign_in
+    - policy.trust_sign_in
   feeds:
     - B-4
   label: decision
@@ -32,7 +43,14 @@ actor.wallet_operator:
     actor: wallet operator
     kind: role
     sample_name: gomer.adams@omnibachi.org
-    identified_by: the sign-in name of a person who holds the role wallet operator, which the domain owner assigns and revokes. The platform takes the sign-in name on trust until login arrives.
+    identified_by: a mailed link
+    proves:
+      - controls the address
+    lasts: until the person signs out or the server stops
+    trusts:
+      covers: only the person opens mail sent to their address
+      looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+      look_again: when wallets hold money
 actor.person:
   kind: actor
   title: A person who holds wallets
@@ -41,6 +59,8 @@ actor.person:
     - scope.person
     - privacy.own_wallets
     - policy.roles
+    - policy.sign_in
+    - policy.trust_web_contacts
   feeds:
     - B-4
   label: decision
@@ -52,7 +72,38 @@ actor.person:
     signs_in_through:
       from: web_contacts
       service: pseudonym
-    identified_by: web_contacts' reference for them, which the platform gives in place of their sign-in name. The service reads that reference and never grants it.
+    identified_by: a sign-in through a member
+    proves:
+      - controls the address
+    lasts: one request. The platform asks web_contacts each time
+    trusts:
+      covers: web_contacts names the right person
+      looked_at: web_contacts proves an address with a mailed link, and one contact holds each address
+      look_again: when web_contacts changes how it knows people
+separation.own_wallets:
+  kind: separation
+  title: A wallet operator and their own wallets
+  from:
+    - policy.own_record
+    - open_wallet/rule.own_record
+    - open_eth_wallet/rule.own_record
+    - open_btc_wallet/rule.own_record
+    - open_usd_wallet/rule.own_record
+    - close_wallets/rule.own_record
+  feeds:
+    - B-9
+  label: decision
+  since: CR_0
+  value:
+    operations:
+      - open wallet
+      - open eth wallet
+      - open btc wallet
+      - open usd wallet
+      - close wallets
+    own_record: refused
+    refuses_with: You may not open or close a wallet of your own. Ask another wallet operator.
+    reason: nobody decides about their own money
 profile.domain:
   kind: domain
   title: What is the domain, and is it new?
@@ -596,6 +647,7 @@ record.user:
         required: false
         unique_within: the service
         refuses_with: This person is already enrolled.
+        names_principal: true
       stage:
         type: text
         role: lifecycle
@@ -769,6 +821,34 @@ open_wallet/case.only_operator:
       message: Not authorized.
     keeps: only a trail entry
     because: web_contacts never learns or uses a User_ID
+open_wallet/case.own_wallet:
+  kind: case
+  title: A wallet operator opens no wallet of their own
+  from:
+    - open_wallet/case.own_wallet
+    - open_wallet/rule.own_record
+    - testing.references
+    - open_wallet/testing.defaults
+    - open_wallet/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: open wallet
+    caller: wallet operator
+    known_as: a1f4e09c
+    after:
+      - enroll_user/case.enrolls
+    given: the user of enroll_user/case.enrolls, who is the wallet operator
+    request:
+      user: @enroll_user/case.enrolls
+      kind: ETH
+    then: refused
+    shows:
+      message: You may not open or close a wallet of your own. Ask another wallet operator.
+    keeps: only a trail entry
+    because: web_contacts gives the operator the reference that user holds
 list_wallets/case.operator_lists:
   kind: case
   title: The wallet operator lists the wallets
@@ -1438,6 +1518,32 @@ close_wallets/case.still_active:
       message: No forgotten user has this User_ID.
     keeps: only a trail entry
     because: only a forgotten user's wallets close
+close_wallets/case.own_wallets:
+  kind: case
+  title: A wallet operator closes no wallet of their own
+  from:
+    - close_wallets/case.own_wallets
+    - close_wallets/rule.own_record
+    - close_wallets/testing.defaults
+    - close_wallets/testing.notation
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: close wallets
+    caller: wallet operator
+    known_as: a1f4e09c
+    after:
+      - enroll_user/case.enrolls
+    given: the user of enroll_user/case.enrolls, who is the wallet operator
+    request:
+      user: @enroll_user/case.enrolls
+    then: refused
+    shows:
+      message: You may not open or close a wallet of your own. Ask another wallet operator.
+    keeps: only a trail entry
+    because: web_contacts gives the operator the reference that user holds
 close_wallets/case.only_operator:
   kind: case
   title: web_contacts cannot close wallets
@@ -1845,7 +1951,6 @@ workflow.enroll_user:
     authorization:
       actors:
         - web_contacts
-      when: actor.role == 'web_contacts'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet changes anything
@@ -1935,7 +2040,8 @@ workflow.open_wallet:
     authorization:
       actors:
         - wallet operator
-      when: actor.role == 'wallet operator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet changes anything
@@ -2014,7 +2120,8 @@ workflow.list_wallets:
     authorization:
       actors:
         - wallet operator
-      when: actor.role == 'wallet operator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet reads any wallet
@@ -2104,7 +2211,8 @@ workflow.open_eth_wallet:
     authorization:
       actors:
         - wallet operator
-      when: actor.role == 'wallet operator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet changes anything
@@ -2199,7 +2307,8 @@ workflow.open_btc_wallet:
     authorization:
       actors:
         - wallet operator
-      when: actor.role == 'wallet operator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet changes anything
@@ -2294,7 +2403,8 @@ workflow.open_usd_wallet:
     authorization:
       actors:
         - wallet operator
-      when: actor.role == 'wallet operator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet changes anything
@@ -2374,8 +2484,9 @@ workflow.list_my_wallets:
     authorization:
       actors:
         - person
+      needs:
+        - controls the address
       account: true
-      when: actor.role == 'person'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet reads any wallet
@@ -2455,7 +2566,6 @@ workflow.forget_user:
     authorization:
       actors:
         - web_contacts
-      when: actor.role == 'web_contacts'
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet changes anything
@@ -2536,7 +2646,8 @@ workflow.close_wallets:
     authorization:
       actors:
         - wallet operator
-      when: actor.role == 'wallet operator'
+      needs:
+        - controls the address
       refuses_with: Not authorized.
       keeps: the activity trail keeps every request, admitted or refused
       checked: before web_wallet changes anything
