@@ -1642,7 +1642,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "8fcee6d2d3b87adbe6eb72fd87104868d09a994967685002aa922d4a6e15c831",
+   "answer_sha256": "6db93d4e561efee0ab5e6c14f68bf25ad776590b69318d7e27b137e9cacf9452",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1765,8 +1765,8 @@
   {
    "cases_held": 47,
    "counts": true,
-   "record": "3657c65de981f730cdd4e4e5ca1b5680a93bde0cb8e62f3a8b8b3706542b1f9c",
-   "snapshot": "17fd56f53c4824c1d60c4d4fd810d0a94e2f0bb01e28faee9dce79c16ffcd445",
+   "record": "643e318a7b12ff2fd0ff4b777396aa8dfc2cad78927db8ec22ff35226e47340a",
+   "snapshot": "c7a14699161a1534fd6552656ad5e2ca662163dfd008bbf1da731e9370f6f830",
    "why": ""
   }
  ],

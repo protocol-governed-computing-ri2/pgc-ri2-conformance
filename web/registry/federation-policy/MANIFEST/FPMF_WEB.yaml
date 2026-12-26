@@ -12,16 +12,16 @@ declaration:
   members:
     - domain: web_contacts
       release: web_contacts.1@local_unsigned.0
-      seal: 0b05d37a20f9053b88b4da0afb9b4e6b0535c73f23fa23fa0df03c87a74614e7
+      seal: f427b5c5f7240fd7b7785f4a8abb7238e08eb0fda2de79c0e9d88541b672e9b9
     - domain: web_mail_client
       release: web_mail_client.0@local_unsigned.0
-      seal: f392edcd1bc7f31fc56c8825bf46aad887aa713d713ae192bae7969823b4ecba
+      seal: fe813b930a6f1fd505ea50d1788c1675e35a54ed3a78aae8706e6fe1aa6c5086
     - domain: web_wallet
       release: web_wallet.0@local_unsigned.0
-      seal: 7413f728f17c81d6dc460a3a53a480d98cf244a7d664c9a6db62733a54c058c8
+      seal: 983dcac7cbaa789d36636a4f0e92741a3333534e14fd7680243a33f6027dbf0a
     - domain: web_shop
       release: web_shop.0@local_unsigned.0
-      seal: 17fd56f53c4824c1d60c4d4fd810d0a94e2f0bb01e28faee9dce79c16ffcd445
+      seal: c7a14699161a1534fd6552656ad5e2ca662163dfd008bbf1da731e9370f6f830
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}

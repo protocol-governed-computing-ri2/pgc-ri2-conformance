@@ -28,8 +28,8 @@
     }
    ],
    "module": "d89c02281ef98b86bdbc0d353f926683a5e70bf9e92a2374fce76a9c3984757b",
-   "record": "25a41d1d1bcf22936e6e6c68f90314fe76c2e232e433489e22f63769db4fd15d",
-   "snapshot": "a1add055f86c7e70d0d3770a141d2169bf95f85b4112df4c44082144c7b1158a",
+   "record": "f50aa08568443100fc2b9dad50303b482ab42e067c67975ca68f873f957499db",
+   "snapshot": "e5f6834c50d28dc4059db0b448de5747e2661d2470af84389edeab5341001d70",
    "why": ""
   },
   {
@@ -57,8 +57,8 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "2c6df420babd712d32d03465b948309bc3606cfc2624341b32c8e2d96e638bb1",
-   "snapshot": "a1add055f86c7e70d0d3770a141d2169bf95f85b4112df4c44082144c7b1158a",
+   "record": "e2e7e70fa6972dc08e34c36752a926c91aa174889d18307f907dafeea9d28688",
+   "snapshot": "e5f6834c50d28dc4059db0b448de5747e2661d2470af84389edeab5341001d70",
    "why": ""
   }
  ],
@@ -286,7 +286,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_realization_binding",
-   "sha256": "ed7e1cb43656630144da81957aa97e8dc6335076671ce1f5b0bdb813a4c14f20"
+   "sha256": "1fa80805a88b6aa0e5224eab7adade557a60bad2a7c8bad62077c3bfc1d104b2"
   },
   {
    "answers": [
@@ -301,7 +301,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_realization_binding",
-   "sha256": "862d5c960cb380cc46e4bc661ae423832c5d05470fbbd1a7153d28a1527886aa"
+   "sha256": "64ff7d201d7ab799b5614a525f8814e4378f1d663684a957668db9addac6e6b8"
   },
   {
    "answers": [
@@ -455,7 +455,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "8fcee6d2d3b87adbe6eb72fd87104868d09a994967685002aa922d4a6e15c831",
+   "answer_sha256": "6db93d4e561efee0ab5e6c14f68bf25ad776590b69318d7e27b137e9cacf9452",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -620,8 +620,8 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "23090c85160677ef07251a4660a2d4c045c42e17c6babb75594824f5ead4aa0f",
-   "snapshot": "976817414dd56efcc133231de215314bc385f033f60edafcbdc716b602349a7d",
+   "record": "46558e0eb656edbfb3dee30220cd54e9ec480f880d5bb7775027187e97415198",
+   "snapshot": "a857509f4fd098338bf761553cfa451bd6125827723047771377b7247a296744",
    "why": ""
   }
  ],

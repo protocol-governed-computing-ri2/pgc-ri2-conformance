@@ -306,6 +306,8 @@ check "every condition has a planted defect that it refuses" "^([0-9]+) of \\1 c
   --defects $Q/PARITY_CASES.json $Q/BASELINE_CASES.json $Q/LEDGER_DEFECTS.json "$C"/*/verification/defects/*.json
 check "every proof a constitution cites is a test that exists" "^[0-9]+ proofs cited, 0 name no test" \
   python3 -I "$T/lanes/check_proofs.py" "$W" "$R/platform-policy/PLATFORM_CONSTITUTION"
+check "each premise of the uniqueness proof stands on a law or a test, and Lean checked the proof as it is" "premises of [0-9]+ proofs, 0 misses" \
+  python3 -I "$T/lanes/check_premises.py" "$W" "$K/COHERENCE_LAWS.md"
 check "the platform ledger's checker finds each planted ledger defect" "^[0-9]+ cases, 0 failed" \
   python3 -I "$T/tests/ledger_cases.py" "$K/PLATFORM_LEDGER_TEMPLATE.md" dossier/CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md dossier/PLATFORM_DECISIONS_LOCAL_UNSIGNED.md $Q/LEDGER_DEFECTS.json
 check "every artifact the platform's answers can give fits its kind definition" "^0 findings" \
@@ -317,7 +319,7 @@ stream_contacts() {
 section "web_contacts"
 check "CR_0's contracts read clean: every clause carries a permanent name" "clauses in 13 contracts" \
   python3 -I "$T/change_request/contract.py" "$CR"
-check "every name survives a new note, heading, message and refusal; a missing or doubled name is refused" "contract cases: 7 run, 0 failed" \
+check "every name survives a new note, heading, message and refusal; a missing or doubled name is refused" "contract cases: 8 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$D" register_contact rule.valid_names
 check "CR_0 checks clean: every clause feeds an element, and every case runs as its rules say" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CR" "$W" "$TMP/carry"
@@ -370,7 +372,7 @@ section "web_mail_client"
 CRM=$MD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md
 check "web_mail_client's contracts read clean: every clause carries a permanent name" "clauses in 6 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRM"
-check "every web_mail_client name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
+check "every web_mail_client name survives a new note, heading, message and refusal" "contract cases: 8 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$MD" mark_message rule.valid_mark
 check "web_mail_client's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
@@ -383,7 +385,7 @@ section "web_wallet"
 CRW=$WD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
 check "web_wallet's contracts read clean: every clause carries a permanent name" "clauses in 10 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRW"
-check "every web_wallet name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
+check "every web_wallet name survives a new note, heading, message and refusal" "contract cases: 8 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$WD" open_wallet rule.valid_kind
 check "web_wallet's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRW" "$W" "$TMP/carry_wallet"
@@ -423,7 +425,7 @@ section "web_shop"
 CRS=$SD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
 check "web_shop's contracts read clean: every clause carries a permanent name" "clauses in 14 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRS"
-check "every web_shop name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
+check "every web_shop name survives a new note, heading, message and refusal" "contract cases: 8 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$SD" add_item rule.has_title
 check "web_shop's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRS" "$W" "$TMP/carry_shop"
@@ -453,7 +455,7 @@ CRF=$FD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
 GAME=$INTO/snapshots/local_unsigned.0/web_fun/releases/0/binding
 check "web_fun's contracts read clean: every clause carries a permanent name" "clauses in 2 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRF"
-check "every web_fun name survives a new note, heading, message and refusal" "contract cases: 7 run, 0 failed" \
+check "every web_fun name survives a new note, heading, message and refusal" "contract cases: 8 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$FD" compute_sequence rule.valid_start
 check "web_fun's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRF" "$W" "$TMP/carry_fun"
@@ -536,6 +538,29 @@ federation_probe() {
 }
 check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
   "^serve takes both members" federation_probe
+# the runtime chooses in which order members take deliveries, how often it relays, and when it notices a
+# deadline. The same story has to leave the same records whatever it chooses
+varied_probe() {
+  local way at pids=''
+  one_way() {
+    local d=$TMP/varied/$1 m pid
+    mkdir -p "$d/data/platform/secrets"
+    for m in web_contacts web_mail_client web_wallet web_shop; do cp "$INTO/data/platform/secrets/$m.secret" "$d/data/platform/secrets/"; done
+    printf '%s\n' '{"inbox": []}' > "$d/mailbox.json"
+    "$X/stand-in" "$d/mailbox.json" --secrets "$d/data/web_mail_client/mailbox.secrets" > "$d/stand-in.log" 2>&1 &
+    pid=$!
+    for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
+    "$X/run-federation-scenario" "$FM" "$F/verification/SCENARIO_WEB.json" --data "$d/data" --evidence "$INTO/evidence" --fuel $FUEL --vary "$1" > "$d/out.txt" 2>&1
+    kill $pid
+  }
+  for way in plain turned repeated late; do one_way $way & pids="$pids $!"; done
+  wait $pids
+  for way in plain turned repeated late; do sed "s/^/$way: /" "$TMP/varied/$way/out.txt"; done
+  at=$(cat "$TMP"/varied/*/out.txt | grep '^final records: ')
+  [ "$(echo "$at" | wc -l | tr -d ' ')" = 4 ] && [ "$(echo "$at" | sort -u | wc -l | tr -d ' ')" = 1 ] && echo "four ways, one result"
+}
+check "the federation's story leaves the same records when members deliver in another order, twice or late, and a deadline is noticed days later (RT-5)" \
+  "^four ways, one result$" varied_probe
 # the recovery and privacy cases, each on a store of its own. SF-08, SF-09, SF-10 and SF-27 start on
 # manifest version 0 and upgrade to the head manifest. SF-20 accepts KYC, and
 # web_wallet enrolls the person, opens their three wallets, and the wallet notice makes them a wallet
@@ -663,10 +688,31 @@ web_probe() {
   curl -s -H "$P" "$U/view?domain=web_contacts&file=contacts" | grep -q "may not read this view" && n=$((n + 1)) && echo "a person may not read the view"
   # a link works once, and a forged one signs no one in
   curl -s "$U/signin?token=forged" | grep -q "expired or was used" && n=$((n + 1)) && echo "a forged link signs no one in"
+  # the page decides nothing: one request through the page, and the same request straight to the runtime,
+  # leave the same decision. The person's page hides List, and the runtime alone refuses it
+  same_decision() {
+    local cookie=$1 who=$2 role=$3 before=$d/before.txt
+    ls "$d/evidence" > "$before"
+    curl -s -H "$cookie" -X POST "$U/op" --data-urlencode operation=contacts.list > /dev/null
+    ls "$d/evidence" | grep -vxFf "$before" > "$d/new.txt"
+    rm -rf "$d/direct"
+    "$X/run" "$R" contacts.list --signed-in "$who" ${role:+--role "$role"} --data "$d/data" --evidence "$d/direct" --fuel $FUEL > "$d/direct.log" 2>&1
+    python3 -I -c 'import json, pathlib, sys
+def decided(files):
+    # a start first publishes again what an earlier commit owes, so only the decisions on this operation count
+    out = [json.loads(f.read_text()).get("determinative") for f in files]
+    return {json.dumps({k: v for k, v in d.items() if k != "run"}, sort_keys=True) for d in out
+            if d and any(e["element"] == "web_contacts::DBWF_LIST_CONTACTS" for e in d["closure"])}
+d = pathlib.Path(sys.argv[1])
+page, direct = decided(d / "evidence" / n for n in (d / "new.txt").read_text().split()), decided((d / "direct").glob("*.json"))
+sys.exit(0 if len(page) == 1 and page == direct and json.loads(*page)["consequence"] == sys.argv[2] else 1)' "$d" "$4"
+  }
+  same_decision "$P" centristuprising@gmail.com "" refused_by_rule && n=$((n + 1)) && echo "a request the page hides reaches the runtime, which refuses and records it as it does a direct one"
+  same_decision "$A" bachipeachy@gmail.com "contacts administrator" admitted && n=$((n + 1)) && echo "a request the page offers leaves the decision a direct one leaves"
   kill $pid $DOOR
-  echo "web: $n of 11"
+  echo "web: $n of 13"
 }
-check "a person registers through the pages, and only the administrator reads the contacts database" "^web: 11 of 11$" web_probe
+check "a person registers through the pages, only the administrator reads the contacts database, and the page decides nothing the runtime does not" "^web: 13 of 13$" web_probe
 
 }
 
@@ -782,6 +828,8 @@ check "each rule of the model has its rows and laws, and holds, or names what it
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 check "every evidence record this regression wrote holds only the fields the evidence content rule lists (EV-5)" "^[1-9][0-9]* records, 0 misses" \
   python3 -I "$T/evidence/check_records.py" "$W/pgc-ri2-platforms/registry" "$INTO/evidence"
+check "every decision this regression recorded follows again from its record and the sealed snapshot, and each planted alteration shows (SM-12)" "judged again, 0 misses; [1-9][0-9]* planted alterations, 0 escaped" \
+  python3 -I "$T/evidence/rejudge_records.py" "$INTO/snapshots" "$INTO/evidence" --plant
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" \
   --run-cases "$D/verification/RUN_CASES_WEB_CONTACTS.json" "$C/web_mail_client/verification/RUN_CASES_WEB_MAIL_CLIENT.json" "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" "$C/web_fun/verification/RUN_CASES_WEB_FUN.json" \

@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB
 
 identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-predecessor: `86a0e6b2148beb8b25210d700b076ccf13084c4799537f9d8ba541053aea9af6` · baseline `f363da0a810b6e9b30617b95069e315bfbd1f31abf2ce639af43a5944a59d962`
+predecessor: `86a0e6b2148beb8b25210d700b076ccf13084c4799537f9d8ba541053aea9af6` · baseline `ab5550f70ebdacb0f9190d13db9c6abeebc8ee38a4ca094470fc2abd0a3b0a1c`
 
 ### F-2 · members · Which domain releases does the federation compose?
 `many` · seeds `FPMF` · traces design 2a §7.1
