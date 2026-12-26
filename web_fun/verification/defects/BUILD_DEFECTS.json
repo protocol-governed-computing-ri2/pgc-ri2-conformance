@@ -28,5 +28,34 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.form: one_realization: web_fun::DBCC_WORK_OUT_THE_SEQUENCE has the form transform, and nothing realizes it"
+ },
+ {
+  "name": "X1: an append has no outcome for an answer that never came",
+  "law": "X1",
+  "rule": "safe_outside_effect",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": ", \"unknown\": \"append_unknown\"}",
+    "new": "}"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.effect.unknown: X1: web_fun::DBCS_APPEND_THE_RUN changes an outside system and is unsafe to repeat, and names no failing outcome for a change nobody can confirm"
+ },
+ {
+  "name": "a side effect that changes an outside system calls itself an observation",
+  "rule": "declared_effects",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"effect\": {\"external\": \"mutating\", \"reaches\": \"platform::PPOS_LOCAL_PLACE\",",
+    "new": "\"effect\": {\"external\": \"observing\", \"reaches\": \"platform::PPOS_LOCAL_PLACE\","
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.uses: a_door_reaches_it: web_fun::DBCS_APPEND_THE_RUN is observing platform::PPOS_LOCAL_PLACE, and uses no door that reaches it that way"
  }
 ]

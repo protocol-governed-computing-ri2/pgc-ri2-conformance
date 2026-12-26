@@ -20,18 +20,24 @@ declaration:
         outcome: settled
         inputs:
           - {input: forget_request, from: about}
-        when: {in: [asked, overdue]}
+        when:
+          in: [asked, overdue]
+          otherwise:
+            - {in: [settled], answer: no_longer_matters, reason: the administrator already settled the request by hand}
     - path: reply_web_shop_forget_settled
       reply:
         contract: web_shop::DBSC_FORGET
         outcome: settled
         inputs:
           - {input: forget_request, from: about}
-        when: {in: [asked, overdue]}
+        when:
+          in: [asked, overdue]
+          otherwise:
+            - {in: [settled], answer: no_longer_matters, reason: the administrator already settled the request by hand}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: B-6, digest: b924612b814e2d01cfd6395b02f7b6f42e53e90b7c283c9b15950a84a9e6cf86}
       - {question: O-1, digest: 5bcd871d5152d470ed5155272d5da38f0436b10f5f884399b5f406e7ab74de24}
-      - {question: O-6, digest: 166fb38633626dcfcb9b987764f54a1bc9fbea78efcd3915b56d28c0cde4d58e}
-      - {question: O-6, digest: eb6883874a28c54540b451380e507168c735572bd89fd8d1333ef160cd582b74}
+      - {question: O-6, digest: 731634134d01ee859bcd95477deff692a5cd25b1a3d5b732aec8ace60e8ed5fb}
+      - {question: O-6, digest: c74ef07a0f0a6b92ac33a306c9cf83c33315a7a0bba713103cd263860d843625}

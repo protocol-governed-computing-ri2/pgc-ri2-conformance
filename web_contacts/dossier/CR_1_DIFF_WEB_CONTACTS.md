@@ -1,7 +1,7 @@
 # CR_1_DIFF_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-predecessor: `34bd6b478aad823b111eb729b881ef51ef47dc18f77947b808dc8ada6a72170a` · baseline `35a36c8d191f69450418c5d5d9c754a1e7e3fac49e3d66dc09f2e30171a4ea6c`
+predecessor: `9d52f117eb13a0ee19e5c5c477ad1d2127f1649d8b83aadb373d67a17bda5424` · baseline `a13dabe0e7901be34cb95bb8e6f77d2a6cdf33f368ecb663dfe36ed35258d768`
 
 ### P-2 · problem · What functional problem does the domain solve, in the designer's own words?
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
@@ -2393,7 +2393,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
 
 ### O-6 · listens · Which operation does an event start?
 `many` · seeds `DPCN`, `DBTI` · traces `3a` §8
-fields: `operation`, the O-1 operation the answer starts; one of `event`, `request` or `reply`, what starts it; `from`, the member whose event, request or reply it is; `outcome`, for a reply, the reply's outcome; `inputs`, one for each input of the operation the answer fills, each with `input` and one of `carried`, `field`, `value` or `about`; `when`, for a join, the `carried` state or the record a reply is about, and the lifecycle states it must stand `in`; `holds` in CEL over `event`, the values the event carries, when the domain acts only on some of them; `refuses_with`, with `holds`; `reason`, why the domain lets the answer start the operation. An `event` is an O-4 event another operation announces, or with `from` an event another member of a federation publishes: each input then names `carried`, one of the C-1 states the event carries, and `field`, one of the fields O-4 says the event carries with that state, or none for the state's identifier, or `value`, a fixed text in place of `carried`. A `request` names a C-7 service the domain serves, with `from`, the member whose requests start the operation: each input then names `field`, one of the fields the service takes, or `value`, a fixed text. A `reply` names the C-7 service of the member `from` that the domain asked, with `outcome`, the reply's outcome: each input then names `about`, which takes the record the request was about, or `field`, one of the fields the reply gives; and `when` names only `in`, the lifecycle states that record must stand in. The event, request or reply grants no authority: the answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
+fields: `operation`, the O-1 operation the answer starts; one of `event`, `request` or `reply`, what starts it; `from`, the member whose event, request or reply it is; `outcome`, for a reply, the reply's outcome; `inputs`, one for each input of the operation the answer fills, each with `input` and one of `carried`, `field`, `value` or `about`; `when`, for a join, the `carried` state or the record a reply is about, and the lifecycle states it must stand `in`, and `otherwise`, for each other state the arrival can find the record in: the states `in`, the `answer`, `a later path starts it` or `it no longer matters`, and the `reason`; `holds` in CEL over `event`, the values the event carries, when the domain acts only on some of them; `refuses_with`, with `holds`; `reason`, why the domain lets the answer start the operation. An `event` is an O-4 event another operation announces, or with `from` an event another member of a federation publishes: each input then names `carried`, one of the C-1 states the event carries, and `field`, one of the fields O-4 says the event carries with that state, or none for the state's identifier, or `value`, a fixed text in place of `carried`. A `request` names a C-7 service the domain serves, with `from`, the member whose requests start the operation: each input then names `field`, one of the fields the service takes, or `value`, a fixed text. A `reply` names the C-7 service of the member `from` that the domain asked, with `outcome`, the reply's outcome: each input then names `about`, which takes the record the request was about, or `field`, one of the fields the reply gives; and `when` names only `in`, the lifecycle states that record must stand in. The event, request or reply grants no authority: the answer is the domain's standing policy, and the machine writes it as a row of the domain constitution
 ```yaml
 - operation: give address
   request: address
@@ -2419,6 +2419,15 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
   when:
     in:
       - awaiting notice
+    otherwise:
+      - in:
+          - notice failed
+        answer: it no longer matters
+        reason: the deadline already failed the notice, and the administrator may try it again
+      - in:
+          - forgotten
+        answer: it no longer matters
+        reason: the person is forgotten, so nobody is left to register
   reason: a person is registered once the notice reaches them
 - operation: fail notice
   reply: notice
@@ -2430,6 +2439,15 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
   when:
     in:
       - awaiting notice
+    otherwise:
+      - in:
+          - notice failed
+        answer: it no longer matters
+        reason: the deadline already failed the notice, and the administrator may try it again
+      - in:
+          - forgotten
+        answer: it no longer matters
+        reason: the person is forgotten, so nobody is left to register
   reason: the mail server refused the notice, so the administrator may retry it
 - operation: fail notice
   reply: notice
@@ -2441,6 +2459,15 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
   when:
     in:
       - awaiting notice
+    otherwise:
+      - in:
+          - notice failed
+        answer: it no longer matters
+        reason: the deadline already failed the notice, and the administrator may try it again
+      - in:
+          - forgotten
+        answer: it no longer matters
+        reason: the person is forgotten, so nobody is left to register
   reason: web_mail_client sent nothing, so the administrator may retry it
 - operation: fail notice
   reply: notice
@@ -2452,6 +2479,15 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
   when:
     in:
       - awaiting notice
+    otherwise:
+      - in:
+          - notice failed
+        answer: it no longer matters
+        reason: the deadline already failed the notice, and the administrator may try it again
+      - in:
+          - forgotten
+        answer: it no longer matters
+        reason: the person is forgotten, so nobody is left to register
   reason: web_mail_client refused the request, so nothing was sent
 - operation: mark notice uncertain
   reply: notice
@@ -2463,6 +2499,15 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
   when:
     in:
       - awaiting notice
+    otherwise:
+      - in:
+          - notice failed
+        answer: it no longer matters
+        reason: the deadline already failed the notice, and the administrator may try it again
+      - in:
+          - forgotten
+        answer: it no longer matters
+        reason: the person is forgotten, so nobody is left to register
   reason: the person may have the email, so nobody sends it again on their own
 - operation: give pseudonym
   request: pseudonym
@@ -2492,6 +2537,11 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
   when:
     in:
       - wallet notice pending
+    otherwise:
+      - in:
+          - forgotten
+        answer: it no longer matters
+        reason: the person is forgotten, so nobody is left to become a wallet holder
   reason: the person knows their wallets are open once the notice reaches them
 - operation: vouch for shopper
   request: shopper
@@ -2528,6 +2578,11 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
     in:
       - asked
       - overdue
+    otherwise:
+      - in:
+          - settled
+        answer: it no longer matters
+        reason: the administrator already settled the request by hand
   reason: web_wallet holds nothing that names the person any more, and a late answer still counts
 - operation: ask web_shop to forget
   event: contact forgotten
@@ -2546,6 +2601,11 @@ fields: `operation`, the O-1 operation the answer starts; one of `event`, `reque
     in:
       - asked
       - overdue
+    otherwise:
+      - in:
+          - settled
+        answer: it no longer matters
+        reason: the administrator already settled the request by hand
   reason: web_shop holds nothing that names the person any more, and a late answer still counts
 ```
 

@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BINDING
 name: web_shop.0@local_unsigned.0
-baseline: 74d51d7fbf0dfe941b866b354c135c777b3d2ad43641c4a613dac85d19211c7c
+baseline: 63269eb33a20abb039ab0d14c475d5fa74ca9ca340fb51c6696dbf5ca1790ed8
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_LOCAL_UNSIGNED
@@ -18,7 +18,7 @@ candidates:
   - {identity: web_shop::DEGS_PAY_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_PAY_ORDER.yaml, sha256: de67ddc6b9b3b1fd839354cf7171cb9ceb3c04f98487778391b4448711cc198b}
   - {identity: web_shop::DEGS_PICK_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_PICK_ORDER.yaml, sha256: a2a06f7a8a0f43a8cfff38bafde97eb667548bc90d1e27eea210238aa90c3a59}
   - {identity: web_shop::DEGS_PLACE_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_PLACE_ORDER.yaml, sha256: 06549a1476ac13e528ea8fb3d7ea0406471e0d2e841ea9e4d0f12418712c3130}
-  - {identity: web_shop::DEGS_SHIP_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_SHIP_ORDER.yaml, sha256: 7cb357386e5af55e2cdad476faa5143ff9be754b31a9e9c101cfa2bb9afcb9b9}
+  - {identity: web_shop::DEGS_SHIP_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_SHIP_ORDER.yaml, sha256: e850901e8f9dff79393e4d574628e3f464df2205609fdcf1f0ab578624e434f2}
   - {identity: web_shop::DEGS_VIEW_UNIT, file: ../registry/domain-binding/GRANT_SET/DEGS_VIEW_UNIT.yaml, sha256: cea9b43f7ecc482095c085aececd05b49cb5d39ccf275637009c4746f3b05b74}
   - {identity: web_shop::DEID_SHOPKEEPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPKEEPER.yaml, sha256: e99b4a6e33e20549413c84a27df157b9ede6b633b10eead807f3fc12ad371449}
   - {identity: web_shop::DEID_SHOPPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPPER.yaml, sha256: ec0170b1f193476ac559ca080e54c992aa6d1fee23436ceaa1dd9ba3d2dbb830}

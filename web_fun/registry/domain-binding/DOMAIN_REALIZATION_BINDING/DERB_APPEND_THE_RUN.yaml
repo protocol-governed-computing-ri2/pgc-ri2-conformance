@@ -10,11 +10,11 @@ envelope:
 declaration:
   capability: web_fun::DBCS_APPEND_THE_RUN
   component:
-    digest: 6933b76d4f278ec4b15a34ca07b071d94a581d5c1b0880545652d0d6fbd813fd
+    digest: d89c02281ef98b86bdbc0d353f926683a5e70bf9e92a2374fce76a9c3984757b
   basis:
-    check: 701eb19ed9a6b7b2a66496490b20974d3b55ef9c4f32f7a4a62f48ab4186277a
+    check: bf43ece927be8049432c52e6d6076d89cbb4fe6496a8dad272aa90fa8a8fa1ff
   place: result_log
-  base: 54503
+  base: 60199
   per_record: 0
   per_byte: 29
   provenance:

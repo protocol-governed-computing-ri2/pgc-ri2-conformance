@@ -224,6 +224,9 @@ effect.append_the_run:
     when_it_fails:
       outcome: sequence computed
       shows: Result not saved.
+    when_unknown:
+      outcome: sequence computed
+      shows: We can't tell whether the result was saved.
 event.sequence_computed:
   kind: event
   title: Sequence computed
@@ -258,6 +261,25 @@ compute_sequence/case.save_fails:
     then: sequence computed
     runs_from: the platform's request identity and result log checks, not the run cases
     because: Complete with case.seven's display plus the save failure note. One event, no saved result
+compute_sequence/case.save_unknown:
+  kind: scenario
+  title: Nobody can tell whether the result was saved
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.save_unknown
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    given: Force the result log to take the entry and give no answer
+    request:
+      start: "7"
+    then: sequence computed
+    runs_from: the component check of the append, not the run cases
+    because: Complete with case.seven's display plus the note that nobody can tell. One event
 compute_sequence/case.runs_twice:
   kind: scenario
   title: Contract case 28

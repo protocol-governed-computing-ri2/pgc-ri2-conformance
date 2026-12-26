@@ -21,6 +21,7 @@ declaration:
     asks: send
     external: mutating
     reaches: platform::PPOS_MAIL_SERVER
+    unknown: notice_uncertain
   determinism:
     captures: [outside]
   idempotent: false

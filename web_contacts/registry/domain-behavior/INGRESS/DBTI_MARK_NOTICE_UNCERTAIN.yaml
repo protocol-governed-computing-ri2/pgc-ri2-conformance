@@ -15,10 +15,18 @@ declaration:
         outcome: notice_uncertain
         inputs:
           - {input: contact, from: about}
-        when: {in: [awaiting_notice]}
+        when:
+          in: [awaiting_notice]
+          otherwise:
+            - in: [notice_failed]
+              answer: no_longer_matters
+              reason: "the deadline already failed the notice, and the administrator may try it again"
+            - in: [forgotten]
+              answer: no_longer_matters
+              reason: "the person is forgotten, so nobody is left to register"
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: B-6, digest: cda8a3239bc15af1f1a487c82fb0b3c1211b0db63a9efdfa80dcaf5e7cfc1c0c}
       - {question: O-1, digest: 89245c76f94a57d791238cb3967838b364c687fc671bf50760435694a7c386c1}
-      - {question: O-6, digest: 5c006154d472873075f3173242eef9be61cb3ab45cdc97834567bbe256e4c7bf}
+      - {question: O-6, digest: acc0ff4cf7dcc87a27f6210fed8b087225cbc10fbddf8111e171bfa6b46ada44}

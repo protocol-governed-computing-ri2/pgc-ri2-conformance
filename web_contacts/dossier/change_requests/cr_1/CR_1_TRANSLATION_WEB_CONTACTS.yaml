@@ -473,6 +473,156 @@ listener.pseudonym:
       - input: current email
         field: name
     reason: a person signs in once, and web_wallet sees them only under its own reference
+listener.notice_sent:
+  kind: listener
+  title: A sent notice completes the registration
+  from:
+    - policy.new_stages
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: complete registration
+    reply: notice
+    from: web_mail_client
+    outcome: notice sent
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - forgotten
+          answer: it no longer matters
+          reason: the person is forgotten, so nobody is left to register
+    reason: a person is registered once the notice reaches them
+listener.notice_not_sent:
+  kind: listener
+  title: A notice not sent fails
+  from:
+    - policy.new_stages
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    reply: notice
+    from: web_mail_client
+    outcome: notice not sent
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - forgotten
+          answer: it no longer matters
+          reason: the person is forgotten, so nobody is left to register
+    reason: the mail server refused the notice, so the administrator may retry it
+listener.no_address:
+  kind: listener
+  title: A notice with no address fails
+  from:
+    - policy.new_stages
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    reply: notice
+    from: web_mail_client
+    outcome: no address
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - forgotten
+          answer: it no longer matters
+          reason: the person is forgotten, so nobody is left to register
+    reason: web_mail_client sent nothing, so the administrator may retry it
+listener.notice_refused:
+  kind: listener
+  title: A refused notice fails
+  from:
+    - policy.new_stages
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: fail notice
+    reply: notice
+    from: web_mail_client
+    outcome: refused
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - forgotten
+          answer: it no longer matters
+          reason: the person is forgotten, so nobody is left to register
+    reason: web_mail_client refused the request, so nothing was sent
+listener.notice_uncertain:
+  kind: listener
+  title: A notice whose answer was lost is uncertain
+  from:
+    - policy.new_stages
+  feeds:
+    - O-6
+  label: decision
+  since: CR_0
+  value:
+    operation: mark notice uncertain
+    reply: notice
+    from: web_mail_client
+    outcome: notice uncertain
+    inputs:
+      - input: contact
+        about: true
+    when:
+      in:
+        - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - forgotten
+          answer: it no longer matters
+          reason: the person is forgotten, so nobody is left to register
+    reason: the person may have the email, so nobody sends it again on their own
 listener.user_enrolled:
   kind: listener
   title: web_wallet's enrollment starts the wallet notice
@@ -516,6 +666,11 @@ listener.wallet_notice_sent:
     when:
       in:
         - wallet notice pending
+      otherwise:
+        - in:
+            - forgotten
+          answer: it no longer matters
+          reason: the person is forgotten, so nobody is left to become a wallet holder
     reason: the person knows their wallets are open once the notice reaches them
 listener.shopper:
   kind: listener
@@ -596,6 +751,11 @@ listener.web_wallet_settled:
       in:
         - asked
         - overdue
+      otherwise:
+        - in:
+            - settled
+          answer: it no longer matters
+          reason: the administrator already settled the request by hand
     reason: web_wallet holds nothing that names the person any more, and a late answer still counts
 listener.forgotten_to_web_shop:
   kind: listener
@@ -636,6 +796,11 @@ listener.web_shop_settled:
       in:
         - asked
         - overdue
+      otherwise:
+        - in:
+            - settled
+          answer: it no longer matters
+          reason: the administrator already settled the request by hand
     reason: web_shop holds nothing that names the person any more, and a late answer still counts
 record.contact:
   kind: record

@@ -47,5 +47,20 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.intent.affects: M2: web_wallet::DBWF_OPEN_WALLET changes web_wallet::DPRT_WALLET, which belongs to another subdomain"
+ },
+ {
+  "name": "X2: a workflow that rests on records changes an outside system",
+  "law": "X2",
+  "rule": "outside_change_accounted",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        steps = named_steps(steps)\n        workflow = {**intent,",
+    "new": "        if name == \"enroll user\":\n            told = [outcome(\"told\", False, {}), outcome(\"lost\", True, {})]\n            files.append((\"COMPONENT_CONTRACT\", ident(\"DBCC\", \"tell\"), \"component_contract\", {\n                \"form\": \"side_effect\", \"inputs\": {\"contact_reference\": field(\"text\")}, \"blocks\": [\"write\"], \"outcomes\": told, \"provenance\": trace((\"O-1\", op))}))\n            files.append((\"SIDE_EFFECT\", ident(\"DBCS\", \"tell\"), \"side_effect\", {\n                \"realizes\": plain(ident(\"DBCC\", \"tell\")), \"inputs\": {\"contact_reference\": field(\"text\")}, \"outcomes\": told,\n                \"effect\": {\"external\": \"mutating\", \"reaches\": \"platform::PPOS_LOCAL_PLACE\", \"mode\": \"append_only\", \"unknown\": \"lost\"},\n                \"determinism\": \"deterministic\", \"idempotent\": False, \"uses\": [plain(baseline.serving(\"mutate_external\"))], \"provenance\": trace((\"O-1\", op))}))\n            steps.insert(0, {\"contract\": plain(ident(\"DBCC\", \"tell\")), \"inputs\": [{\"input\": \"contact_reference\", \"from\": \"request\", \"field\": \"contact_reference\"}],\n                             \"on\": [{\"outcome\": \"told\", \"next\": steps[0][\"step\"]}, {\"outcome\": \"lost\", \"next\": {\"end\": \"refused\"}}]})\n        steps = named_steps(steps)\n        workflow = {**intent,"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: X2: web_wallet::DBWF_ENROLL_USER changes an outside system and rests on records, so a second attempt could decide otherwise after the change. One run commits the decision, and its event starts the run that acts"
  }
 ]

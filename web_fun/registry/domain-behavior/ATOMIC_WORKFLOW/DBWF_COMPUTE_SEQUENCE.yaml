@@ -46,10 +46,11 @@ declaration:
       on:
         - {outcome: appended, next: {end: sequence_computed}}
         - {outcome: not_appended, next: {end: sequence_computed}}
+        - {outcome: append_unknown, next: {end: sequence_computed}}
   announces: [web_fun::DBEV_SEQUENCE_COMPUTED]
   provenance:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:
       - {question: O-1, digest: 369e39f0007a1e3a287863fcfa2196f1c22399543d1e73d15104a6a53c8f3c80}
-      - {question: C-3, digest: 5e8b1dfd3b78a0c707b1958057ed712a0d61c914f96b3896765df9f6f61cec41}
+      - {question: C-3, digest: 303743cd202d8d3a99b3d0fe04bedb940255069996413bb8e4693b4ebf3a5268}
       - {question: B-7, digest: 679ee831afe76c7a7032b659df79c3aa103a362863f7c55f471d9e5f0aeff090}

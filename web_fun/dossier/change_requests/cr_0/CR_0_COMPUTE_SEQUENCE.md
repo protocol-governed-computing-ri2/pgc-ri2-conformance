@@ -32,7 +32,7 @@
 2. `step.first` · Put the start in the list at step 0. It costs no step. At each point use the first matching row below, including just after the last allowed step.
 3. `step.next` · For `branch.even` and `branch.odd`, if the proposed number exceeds the limit, stop as `end.too_large`. Never round, wrap or include an out-of-range number. Otherwise append the new number, count one step and return to `branch.complete`. Tripling and adding 1 together count as one step.
 4. `step.graph` · Each of the four ends below is accepted. For a graph, plot the list in order, step number horizontally and value vertically. Join consecutive points and mark and label the largest value. A one-number list shows one marked point.
-5. `step.save` · Apply the parent's log and event rules. If saving the result fails, keep the same outcome and display the extra note “Result not saved.”
+5. `step.save` · Apply the parent's log and event rules. If saving the result fails, keep the same outcome and display the extra note “Result not saved.” If nobody can tell whether the result was saved, keep the same outcome and display the extra note “We can't tell whether the result was saved.”
 
 | Name | When | What to do |
 | --- | --- | --- |
@@ -83,6 +83,7 @@
 | `case.last_allowed_step` | – | Start 2, step budget `" 1 "` | Complete on the last allowed step. Show and save `2, 1`. Mark 2 |
 | `case.blank_budget` | – | Start 27, step budget `"   "` | Complete in 111 steps. Mark 9232 at step 77. Save budget 1000 |
 | `case.save_fails` | Force the result log append to fail | Start 7, step budget – | Complete with `case.seven`'s display plus the save failure note. One event, no saved result |
+| `case.save_unknown` | Force the result log to take the entry and give no answer | Start 7, step budget – | Complete with `case.seven`'s display plus the note that nobody can tell. One event |
 | `case.runs_twice` | Run `case.seven` first | Start 7, step budget – | Complete again. Two identical results, two trail entries and two events in total |
 | `case.stranger_first` | Use caller `someone else` | Start 0, step budget 0 | `rule.permission` |
 | `case.start_before_budget` | – | Start 0, step budget 0 | `rule.valid_start` |

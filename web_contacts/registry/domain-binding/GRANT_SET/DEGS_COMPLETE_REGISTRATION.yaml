@@ -18,4 +18,4 @@ declaration:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: B-5, digest: 89c90963056521a7ea5baaf6e0bcd517c2ac5f3d1e386f211e97f23ceb11fc7f}
-      - {question: O-6, digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8}
+      - {question: O-6, digest: ee41ee9687f397a9004f815a05cb6129daebc78b4824d487410ee6f3969f06b1}

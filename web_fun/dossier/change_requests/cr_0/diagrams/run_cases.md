@@ -5,6 +5,7 @@
 | Case | Given | Request | Then | Shows | Runs |
 | --- | --- | --- | --- | --- | --- |
 | compute_sequence/case.save_fails, Contract case 27 | Force the result log append to fail | start: 7 | sequence computed | — | package only |
+| compute_sequence/case.save_unknown, Nobody can tell whether the result was saved | Force the result log to take the entry and give no answer | start: 7 | sequence computed | — | package only |
 | compute_sequence/case.runs_twice, Contract case 28 | Run case 1 first | start: 7 | sequence computed | — | package only |
 | compute_sequence/case.same_identity, Contract case 31 | Run case 1 with identity A, then reuse A | start: 7, step budget: 1000 | sequence computed | — | package only |
 | compute_sequence/case.identity_reused, Contract case 32 | Run case 1 with identity A, then reuse A | start: 7, step budget: 5 | refused | — | package only |

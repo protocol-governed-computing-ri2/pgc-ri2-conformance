@@ -1169,7 +1169,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8
+  answer_digest: e740038cc21fd1b3542a1d2910c13c601d9f0d2b957731d031ac6adcd1c7495f
   designer_said: listener.notice_sent: confirmed in the package, from the CR workflow.complete_registration, policy.settles_once
   origin: designer_supplied
   confirmed_by: the owner
@@ -1177,7 +1177,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: 6366e15c5890c7a30c418dfff64824f95e9ffc294c1680824f3f18cf4e139c95
+  answer_digest: c3d9428937850411d5d3b986e89163fe1602b51f6bb162f0ea25abc4b272006b
   designer_said: listener.notice_not_sent: confirmed in the package, from the CR workflow.fail_notice, policy.settles_once
   origin: designer_supplied
   confirmed_by: the owner
@@ -1185,7 +1185,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: 511b9e39e88c49bc3429eec8676d5cad21511599a4c0983828bc4ab1e69987f6
+  answer_digest: 7dca1fccc906c427bf78345d47e96b5bb9d2df580d37dab1677d228e45649fe3
   designer_said: listener.no_address: confirmed in the package, from the CR workflow.fail_notice, policy.settles_once
   origin: designer_supplied
   confirmed_by: the owner
@@ -1193,7 +1193,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: 4c7a91bed2414bb98ad023067cbbb26d1cecda4e98d9007f1cd4472ec6edc9aa
+  answer_digest: 79470b1498109ab14240c8899584f80564897fea50bb3727261d3dc02bf6135b
   designer_said: listener.notice_refused: confirmed in the package, from the CR workflow.fail_notice, policy.settles_once
   origin: designer_supplied
   confirmed_by: the owner
@@ -1201,7 +1201,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: 5c006154d472873075f3173242eef9be61cb3ab45cdc97834567bbe256e4c7bf
+  answer_digest: 584667dcd2020daefeec0fd4624cb1da35e58df0abb44d057c9ab8401590c581
   designer_said: listener.notice_uncertain: confirmed in the package, from the CR workflow.mark_notice_uncertain, policy.settles_once
   origin: designer_supplied
   confirmed_by: the owner
@@ -1209,7 +1209,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: 129460cb735e5dc9967b4887c0bb68476edb42fc1ac0dc81cca42122aa14e39e
+  answer_digest: e31a8a868ed94e86944b5a6e1ee7f15af3e77bd4abb6e34177e80666a6e4619b
   designer_said: listener.address (decision), listener.registration (decision), listener.notice_sent (decision), listener.notice_not_sent (decision), listener.no_address (decision), listener.notice_refused (decision), listener.notice_uncertain (decision): confirmed in the package, from the CR workflow.complete_registration, policy.settles_once; workflow.fail_notice, policy.settles_once; workflow.give_address; workflow.mark_notice_uncertain, policy.settles_once; workflow.verify_person, policy.registration_service
   origin: designer_supplied
   confirmed_by: the owner
@@ -3297,40 +3297,40 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: b0ddedbc233ff1c1f759307a9eb1534b3b288f20c587f6d8ce436cf59b3098d8
-  designer_said: listener.notice_sent: confirmed in the package, from the CR workflow.complete_registration, policy.settles_once
+  answer_digest: ee41ee9687f397a9004f815a05cb6129daebc78b4824d487410ee6f3969f06b1
+  designer_said: listener.notice_sent: confirmed in the package, from the CR CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: 6366e15c5890c7a30c418dfff64824f95e9ffc294c1680824f3f18cf4e139c95
-  designer_said: listener.notice_not_sent: confirmed in the package, from the CR workflow.fail_notice, policy.settles_once
+  answer_digest: 5203bd3f5b9c320e17abba8d6fd263c829918291348262a0118f2c179f4085f5
+  designer_said: listener.notice_not_sent: confirmed in the package, from the CR CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: 511b9e39e88c49bc3429eec8676d5cad21511599a4c0983828bc4ab1e69987f6
-  designer_said: listener.no_address: confirmed in the package, from the CR workflow.fail_notice, policy.settles_once
+  answer_digest: 9971c9dfc076cdc341df0d134f0d659e520cc77eb0749f1e1d53745494e3df70
+  designer_said: listener.no_address: confirmed in the package, from the CR CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: 4c7a91bed2414bb98ad023067cbbb26d1cecda4e98d9007f1cd4472ec6edc9aa
-  designer_said: listener.notice_refused: confirmed in the package, from the CR workflow.fail_notice, policy.settles_once
+  answer_digest: 00247a3917ac46efef8789b518a723335b536ba9cb675449a4575f193f9615fb
+  designer_said: listener.notice_refused: confirmed in the package, from the CR CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: 5c006154d472873075f3173242eef9be61cb3ab45cdc97834567bbe256e4c7bf
-  designer_said: listener.notice_uncertain: confirmed in the package, from the CR workflow.mark_notice_uncertain, policy.settles_once
+  answer_digest: acc0ff4cf7dcc87a27f6210fed8b087225cbc10fbddf8111e171bfa6b46ada44
+  designer_said: listener.notice_uncertain: confirmed in the package, from the CR CR_1:policy.new_stages
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried
@@ -3353,7 +3353,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: 9bebe41938438b7b2d8e406986199813ec4d401167f6b4496859c7b85d745ebd
+  answer_digest: f6931442e0fe6c038a0b3d80f743e289b2f69d946a22ce78ab23420be8dd6b71
   designer_said: listener.wallet_notice_sent: confirmed in the package, from the CR CR_1:workflow.complete_wallet_notice, CR_1:policy.wallet_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -3385,7 +3385,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: 166fb38633626dcfcb9b987764f54a1bc9fbea78efcd3915b56d28c0cde4d58e
+  answer_digest: 731634134d01ee859bcd95477deff692a5cd25b1a3d5b732aec8ace60e8ed5fb
   designer_said: listener.web_wallet_settled: confirmed in the package, from the CR CR_1:settle_forget_request/input.start, CR_1:policy.forget_wait
   origin: designer_supplied
   confirmed_by: the owner
@@ -3401,7 +3401,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: eb6883874a28c54540b451380e507168c735572bd89fd8d1333ef160cd582b74
+  answer_digest: c74ef07a0f0a6b92ac33a306c9cf83c33315a7a0bba713103cd263860d843625
   designer_said: listener.web_shop_settled: confirmed in the package, from the CR CR_1:settle_forget_request/input.start, CR_1:policy.forget_wait
   origin: designer_supplied
   confirmed_by: the owner
@@ -3409,8 +3409,8 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 1
-  answer_digest: 026634b7a14fb5311d295fb7de49a4bf8c5872cdb7ee0792dcd47441072fe110
-  designer_said: listener.address (decision), listener.registration (decision), listener.notice_sent (decision), listener.notice_not_sent (decision), listener.no_address (decision), listener.notice_refused (decision), listener.notice_uncertain (decision), listener.pseudonym (decision), listener.user_enrolled (decision), listener.wallet_notice_sent (decision), listener.shopper (decision), listener.forgotten_to_web_wallet (decision), listener.late_enrollment (decision), listener.web_wallet_settled (decision), listener.forgotten_to_web_shop (decision), listener.web_shop_settled (decision): confirmed in the package, from the CR CR_1:ask_web_shop_to_forget/input.start, CR_1:event.contact_forgotten; CR_1:ask_web_wallet_to_forget/input.start, CR_1:event.contact_forgotten; CR_1:ask_web_wallet_to_forget/input.start, CR_1:policy.late_enrollment; CR_1:settle_forget_request/input.start, CR_1:policy.forget_wait; CR_1:workflow.complete_wallet_notice, CR_1:policy.wallet_notice; CR_1:workflow.give_pseudonym, CR_1:policy.pseudonym; CR_1:workflow.request_wallet_notice, CR_1:policy.wallet_replies; CR_1:workflow.vouch_for_shopper, CR_1:policy.shop_reaches; workflow.complete_registration, policy.settles_once; workflow.fail_notice, policy.settles_once; workflow.give_address; workflow.mark_notice_uncertain, policy.settles_once; workflow.verify_person, policy.registration_service
+  answer_digest: 3c83934eed4ee512a321afd4b228d9d2d31e0652415c8e5e0def7cb290e4313b
+  designer_said: listener.address (decision), listener.registration (decision), listener.notice_sent (decision), listener.notice_not_sent (decision), listener.no_address (decision), listener.notice_refused (decision), listener.notice_uncertain (decision), listener.pseudonym (decision), listener.user_enrolled (decision), listener.wallet_notice_sent (decision), listener.shopper (decision), listener.forgotten_to_web_wallet (decision), listener.late_enrollment (decision), listener.web_wallet_settled (decision), listener.forgotten_to_web_shop (decision), listener.web_shop_settled (decision): confirmed in the package, from the CR CR_1:ask_web_shop_to_forget/input.start, CR_1:event.contact_forgotten; CR_1:ask_web_wallet_to_forget/input.start, CR_1:event.contact_forgotten; CR_1:ask_web_wallet_to_forget/input.start, CR_1:policy.late_enrollment; CR_1:policy.new_stages; CR_1:settle_forget_request/input.start, CR_1:policy.forget_wait; CR_1:workflow.complete_wallet_notice, CR_1:policy.wallet_notice; CR_1:workflow.give_pseudonym, CR_1:policy.pseudonym; CR_1:workflow.request_wallet_notice, CR_1:policy.wallet_replies; CR_1:workflow.vouch_for_shopper, CR_1:policy.shop_reaches; workflow.give_address; workflow.verify_person, policy.registration_service
   origin: designer_supplied
   confirmed_by: the owner
   confirmation: carried

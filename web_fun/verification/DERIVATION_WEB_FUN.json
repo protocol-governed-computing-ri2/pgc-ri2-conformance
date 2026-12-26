@@ -15,20 +15,21 @@
    "input_sets": [
     "A completed run",
     "A start of one",
-    "The log refuses the entry"
+    "The log refuses the entry",
+    "The log takes the entry and gives no answer"
    ],
    "inspector_reads": [
     {
-     "answer_sha256": "bdf97b3078c5c56e32c84f8a27743eeb8a28177aad107191475caa9e33fff6a5",
+     "answer_sha256": "13fb76101d35f8d292d6cfa1d458ab02781fe8d2de9c8663d282e92f4f8f5740",
      "inputs": {
       "identity": "web_fun::DBCS_APPEND_THE_RUN"
      },
      "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
     }
    ],
-   "module": "6933b76d4f278ec4b15a34ca07b071d94a581d5c1b0880545652d0d6fbd813fd",
-   "record": "701eb19ed9a6b7b2a66496490b20974d3b55ef9c4f32f7a4a62f48ab4186277a",
-   "snapshot": "d49f002854006c4587e9c9895487150e92e5eb64b2818002f9a201165a70b4a1",
+   "module": "d89c02281ef98b86bdbc0d353f926683a5e70bf9e92a2374fce76a9c3984757b",
+   "record": "bf43ece927be8049432c52e6d6076d89cbb4fe6496a8dad272aa90fa8a8fa1ff",
+   "snapshot": "4fd7aa036ebbb8f015693264df72f26378773cfd78ec49caa23754d8d74105f0",
    "why": ""
   },
   {
@@ -56,14 +57,14 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "fe4165562305b87a50f158e8cac6577c06620b1ab78b1ae5a22d2d939ff393eb",
-   "snapshot": "d49f002854006c4587e9c9895487150e92e5eb64b2818002f9a201165a70b4a1",
+   "record": "b5bd2f4180849ae0392eddad6f10b18a149142a6903df507bd6cd0bdf81f721b",
+   "snapshot": "4fd7aa036ebbb8f015693264df72f26378773cfd78ec49caa23754d8d74105f0",
    "why": ""
   }
  ],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_FUN.md",
-  "sha256": "cacf3a0b6f805388983cbeec5ca17f99c51387276438f4d0414010967bdc262c"
+  "sha256": "526bd6fb3c5f9ef1cd3c9a5acc89c698d69c14b833da0f132838b332fe66440d"
  },
  "domain": "web_fun",
  "elements": [
@@ -89,7 +90,7 @@
      "question": "O-1"
     },
     {
-     "digest": "5e8b1dfd3b78a0c707b1958057ed712a0d61c914f96b3896765df9f6f61cec41",
+     "digest": "303743cd202d8d3a99b3d0fe04bedb940255069996413bb8e4693b4ebf3a5268",
      "question": "C-3"
     },
     {
@@ -103,12 +104,12 @@
    ],
    "identity": "web_fun::DBWF_COMPUTE_SEQUENCE",
    "kind": "atomic_workflow",
-   "sha256": "e0f0b0fbf473bf3f9dec6a24f93836b36b45e6070705e9de915c8a7421332dd1"
+   "sha256": "0adb86b0ed5ea9f02110f9d635a218f88be6eab39e4292a7b54aad0a556ebe04"
   },
   {
    "answers": [
     {
-     "digest": "5e8b1dfd3b78a0c707b1958057ed712a0d61c914f96b3896765df9f6f61cec41",
+     "digest": "303743cd202d8d3a99b3d0fe04bedb940255069996413bb8e4693b4ebf3a5268",
      "question": "C-3"
     },
     {
@@ -122,7 +123,7 @@
    ],
    "identity": "web_fun::DBCC_APPEND_THE_RUN",
    "kind": "component_contract",
-   "sha256": "6042eb119a5cdf1b9e2ff9020696b12a309a60a584b1e357292fda1398a544e3"
+   "sha256": "fbd6f2cabf1dd212b1feb33bf5eeb732fcdcce775aeed21b660099afc61966e1"
   },
   {
    "answers": [
@@ -226,7 +227,7 @@
   {
    "answers": [
     {
-     "digest": "5e8b1dfd3b78a0c707b1958057ed712a0d61c914f96b3896765df9f6f61cec41",
+     "digest": "303743cd202d8d3a99b3d0fe04bedb940255069996413bb8e4693b4ebf3a5268",
      "question": "C-3"
     },
     {
@@ -240,7 +241,7 @@
    ],
    "identity": "web_fun::DBCS_APPEND_THE_RUN",
    "kind": "side_effect",
-   "sha256": "ab924ddf9e9dfc32cfd7617b31502979e20733704b07037b6987acd93e8d268d"
+   "sha256": "e7ef2dcc25b822de6a128dadba642298b0429bc8c5e861ea21f00c522288765e"
   },
   {
    "answers": [
@@ -285,7 +286,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_realization_binding",
-   "sha256": "315c581ad45edb377a88fe5e08b6f29b73e4e9e6b65d03f60e5c98d7cf2d1912"
+   "sha256": "c9d4573ef1ea07cffa68f3f7ba32a2eaac03b4563286d33bd270af4b44c7fc5c"
   },
   {
    "answers": [
@@ -300,7 +301,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_realization_binding",
-   "sha256": "1463b2f3b8c2b5ad51da55faca9ffa71f4389d8398042444f8bb4902263b5405"
+   "sha256": "2bae23da07e9755d57bd3f75b3ea4cafd2ea4377ee3eda0f90562a9009585684"
   },
   {
    "answers": [
@@ -416,7 +417,7 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "9c8e7bc19e7c0d0ee39cf71ed72c42a7aec14d50a8a859c5b0f749b7ada66c3e",
+   "sha256": "a0adeb830418879c62ed13438bad598ec8ca78a8f0d32a8a550560ffe876da92",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
@@ -454,7 +455,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "28e7165f2ae477d52cbd147c01d8d1690257151daf879223838fd3faa2e82552",
+   "answer_sha256": "431d39c606c6ec65442fe40e2b563e5961af84edc11fef5709411c231ae50273",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -522,7 +523,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "2901d6b0767e1ccefd6c3ac80373d3040d7d88618aeef030c1e93bc3a864786f",
+   "answer_sha256": "a0f83d83fc776c79c767debe4fe7a3fd8fdcb2923ea059c90375ce3614971738",
    "inputs": {
     "identity": "platform::PPKD_INGRESS"
    },
@@ -550,7 +551,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "96900694c25a2c08196697da8df9153ba306cfedd099a3132bafc76d88954609",
+   "answer_sha256": "1d523a72a3aa1a4d3986dc8b5d0f888559b78513289337cdf35e28c83349f741",
    "inputs": {
     "identity": "platform::PPKD_SIDE_EFFECT"
    },
@@ -588,7 +589,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_FUN.md",
   "identity": "web_fun::DOMAIN_LEDGER_WEB_FUN",
-  "sha256": "6037a09e558e4661a599ea015869e03d03a378806dd5153ccbe34031aa5d70c6"
+  "sha256": "430bbdddfa1517841a196c54c638a0220b9608384109208572df917b668c94a4"
  },
  "measures": {
   "declaration": {
@@ -619,13 +620,13 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "6ffe4cd30c861c2c478ec8dd7506b61ccad7ea49cacea7be775e2ed80dee8371",
-   "snapshot": "1afc3abb229ba7e992d650c601836311f0b174caf471ddac3775aaf5111ca89d",
+   "record": "231353b2b6c05ce0d4541c79fa2201ed5f1f8a34ac0c4f81e34d5d4ad3ee1a56",
+   "snapshot": "ad07ed601215d2f3bdd9067895ba7924885243b2f3b414c8d838c311c8def449",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "f41993211e61af6285352c9da5b1f2ebeb4458ec1c77fce1115b750e0264b58b"
+  "sha256": "356e3d6991478ef96fc451cd73cf634e906aad142b0152992665fd1d070f74fb"
  }
 }

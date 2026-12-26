@@ -736,5 +736,20 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.steps: S13: a guard of web_contacts::DBWF_CHANGE_CONTACT_EMAIL compares the caller with current_email, which web_contacts::DPRT_CONTACT does not say names a person"
+ },
+ {
+  "name": "W2: a reply counts on a later path that its workflow lacks",
+  "law": "W2",
+  "rule": "no_lost_arrival",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lib/ledger.py",
+    "old": "\"it no longer matters\": \"no_longer_matters\"",
+    "new": "\"it no longer matters\": \"later_path\""
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.paths: W2: reply_notice_notice_sent of web_contacts::DBTI_COMPLETE_REGISTRATION can find its record in deleted, notice_failed, and answers for deleted, notice_failed, and no other path starts the workflow later"
  }
 ]

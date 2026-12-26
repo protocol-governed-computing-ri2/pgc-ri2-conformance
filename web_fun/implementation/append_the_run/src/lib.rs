@@ -16,21 +16,21 @@ pub extern "C" fn alloc(len: u32) -> u32 {
 /// The host passes canonical JSON in a live buffer returned by alloc.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn run(ptr: u32, len: u32) -> u64 {
-    let written = matches!(unsafe { mutate_external(ptr, len) }, 0 | 3);
+    // 0 written, 3 already there, 2 nobody can say, and 1 refused
+    let answer = unsafe { mutate_external(ptr, len) };
     let input = unsafe { std::slice::from_raw_parts(ptr as *const u8, len as usize) };
     let entry = std::str::from_utf8(input).unwrap();
-    let (outcome, fields) = if written {
+    let (outcome, fields) = if matches!(answer, 0 | 3) {
         ("appended", entry.to_owned())
     } else {
+        let (outcome, note) = if answer == 2 {
+            ("append_unknown", "We can't tell whether the result was saved.")
+        } else {
+            ("not_appended", "Result not saved.")
+        };
         // Canonical key order places save_note between largest_value and sequence.
-        (
-            "not_appended",
-            entry.replacen(
-                r#","sequence":"#,
-                r#","save_note":"Result not saved.","sequence":"#,
-                1,
-            ),
-        )
+        let note = format!(r#","save_note":"{note}","sequence":"#);
+        (outcome, entry.replacen(r#","sequence":"#, &note, 1))
     };
     let bytes = format!(r#"{{"outcome":"{outcome}","outputs":{fields}}}"#)
         .into_bytes()

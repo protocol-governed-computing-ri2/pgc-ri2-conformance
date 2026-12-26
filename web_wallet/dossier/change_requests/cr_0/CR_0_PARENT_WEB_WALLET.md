@@ -137,5 +137,5 @@
 ### Rules for every workflow
 
 1. `policy.no_authority_from_ids` · An identifier grants no authority. Each call still needs its own authorization. The service refuses a caller who may not start a workflow with “Not authorized.”
-2. `policy.retries` · A request may carry a request identity. When a request arrives again under the same identity, the platform repeats the first outcome, and changes nothing. A repeated enrollment therefore keeps one User_ID and opens one wallet of each kind. The platform refuses the same identity with other input.
+2. `policy.retries` · A request may carry a request identity. When a request arrives again under the same identity, the platform repeats the first outcome, and changes nothing. A repeated enrollment therefore keeps one User_ID and opens one wallet of each kind. The platform refuses the same identity with other input. The platform keeps an identity good for 30 days, and refuses a repeat that comes later.
 3. `testing.references` · A reference is an opaque value web_contacts gives. The cases use `a1f4e09c` for Bachi Peachy and `5c7d2e81` for Bachi, who holds no wallet, both from the cast in `pgc-ri2-conformance/cast/CAST.json`. No case names a person to web_wallet.

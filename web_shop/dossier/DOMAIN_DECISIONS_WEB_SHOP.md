@@ -1161,7 +1161,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: f0bd8d64f3e66aefe48bb4be69afb4211fccfa67f8b96ac81a522692c287f590
+  answer_digest: 509b0230533b1935cc0767b5d4ed3e5021f4329f3d5e7b207ce70067adae396e
   designer_said: listener.ship_when_paid: confirmed in the package, from the CR policy.order_events, policy.ship_waits_for_pick, event.order_paid, ship_order/input.start
   origin: designer_supplied
   confirmed_by: the owner
@@ -1169,7 +1169,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: fcd5a9bbaa0c6cbfb73c4b6873cf6d3c58fad50544170d7e51f19625b4af17f8
+  answer_digest: 107c1ce33283503e17ff494fd793751d76877af5d2117d8d30d2fa34e71396e0
   designer_said: listener.ship_when_picked: confirmed in the package, from the CR policy.order_events, policy.ship_waits_for_pick, event.order_picked, ship_order/input.start
   origin: designer_supplied
   confirmed_by: the owner
@@ -1185,7 +1185,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-6
   cr: 0
-  answer_digest: 89ed5376c9154ec462c961b67e5684d908f21c6f9b45b8b6483ee47f0d61eb48
+  answer_digest: a2321ba12d511a2c717a5bbcc8cb11e30bf3649465c2a344e80115e4463ff090
   designer_said: listener.ship_when_paid (decision), listener.ship_when_picked (decision), listener.forget_request (decision): confirmed in the package, from the CR policy.order_events, policy.ship_waits_for_pick, event.order_paid, ship_order/input.start; policy.order_events, policy.ship_waits_for_pick, event.order_picked, ship_order/input.start; workflow.forget_customer, forget_customer/input.start
   origin: designer_supplied
   confirmed_by: the owner

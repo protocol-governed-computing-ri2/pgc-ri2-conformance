@@ -175,5 +175,35 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.separations: G9: the separation WS-401 of web_shop::DPCN_WEB_SHOP names shopkeeper and shopkeeper, and each must be a role the domain declares, named once"
+ },
+ {
+  "name": "W2: a payment that comes before the pick has no answer",
+  "law": "W2",
+  "rule": "no_lost_arrival",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "rows = pol[\"when\"].get(\"otherwise\")",
+    "new": "rows = [o for o in pol[\"when\"].get(\"otherwise\") or [] if \"paid\" not in o[\"in\"]]"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.paths: W2: event_order_paid of web_shop::DBTI_SHIP_ORDER can find its record in paid, shipped, and answers for shipped"
+ },
+ {
+  "name": "W3: a shipped order ships itself again",
+  "law": "W3",
+  "rule": "circles_pause",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        policies = [pol for pol, _ in listens]\n",
+    "new": "        listens = [({**pol, \"event\": \"order shipped\"} if pol.get(\"event\") == \"order paid\" else pol, req) for pol, req in listens]\n        policies = [pol for pol, _ in listens]\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.capabilities: W3: web_shop::DBWF_SHIP_ORDER starts itself again through events and replies alone, and every circle passes through a deadline or a person"
  }
 ]

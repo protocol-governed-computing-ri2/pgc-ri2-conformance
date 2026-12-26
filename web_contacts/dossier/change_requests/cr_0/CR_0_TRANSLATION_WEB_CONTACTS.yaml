@@ -648,6 +648,15 @@ listener.notice_sent:
     when:
       in:
         - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - deleted
+          answer: it no longer matters
+          reason: the person's contact is deleted, so nobody is left to register
     reason: a person is registered once the notice reaches them
 listener.notice_not_sent:
   kind: listener
@@ -670,6 +679,15 @@ listener.notice_not_sent:
     when:
       in:
         - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - deleted
+          answer: it no longer matters
+          reason: the person's contact is deleted, so nobody is left to register
     reason: the mail server refused the notice, so the administrator may retry it
 listener.no_address:
   kind: listener
@@ -692,6 +710,15 @@ listener.no_address:
     when:
       in:
         - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - deleted
+          answer: it no longer matters
+          reason: the person's contact is deleted, so nobody is left to register
     reason: web_mail_client sent nothing, so the administrator may retry it
 listener.notice_refused:
   kind: listener
@@ -714,6 +741,15 @@ listener.notice_refused:
     when:
       in:
         - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - deleted
+          answer: it no longer matters
+          reason: the person's contact is deleted, so nobody is left to register
     reason: web_mail_client refused the request, so nothing was sent
 listener.notice_uncertain:
   kind: listener
@@ -736,6 +772,15 @@ listener.notice_uncertain:
     when:
       in:
         - awaiting notice
+      otherwise:
+        - in:
+            - notice failed
+          answer: it no longer matters
+          reason: the deadline already failed the notice, and the administrator may try it again
+        - in:
+            - deleted
+          answer: it no longer matters
+          reason: the person's contact is deleted, so nobody is left to register
     reason: the person may have the email, so nobody sends it again on their own
 record.contact:
   kind: record

@@ -106,7 +106,7 @@
 | `event.settled` | `workflow.forget_customer` | Once per customer forgotten | The customer's id, and no reference | Nobody |
 
 1. `policy.order_events` · The events of an order carry the order, so every event of one order meets the others in the order they happened.
-2. `policy.ship_waits_for_pick` · When an order is paid or picked, the shop looks at the order's stage, and ships it at once when it stands picked. A paid order waits for the warehouse, so the shop takes no step on its payment.
+2. `policy.ship_waits_for_pick` · When an order is paid or picked, the shop looks at the order's stage, and ships it at once when it stands picked. A paid order waits for the warehouse, so the shop takes no step on its payment, and the later pick ships it. An order that has already shipped needs nothing more.
 3. `policy.unpaid_waits` · When an order has stood ordered for `setting.payment_wait`, the shop expires it, and the order moves to cancelled. An order paid in time never expires. The shopkeeper may also expire an unpaid order by hand.
 4. `policy.own_orders` · The platform finds the customer by the reference the person signed in under, and makes them the owner of each order they place. They pay for, cancel and list only their own orders. For another person's order they hear “You have no such order.” A person who has not joined hears “Only a customer may do this. Join the shop first.”
 

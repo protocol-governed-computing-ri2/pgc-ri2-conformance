@@ -505,7 +505,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-3
   cr: 0
-  answer_digest: 5e8b1dfd3b78a0c707b1958057ed712a0d61c914f96b3896765df9f6f61cec41
+  answer_digest: 303743cd202d8d3a99b3d0fe04bedb940255069996413bb8e4693b4ebf3a5268
   designer_said: effect.append_the_run: confirmed in the package, from the CR purpose.keep_results, policy.no_records, policy.result_log, record.result_log.start, record.result_log.step_budget, record.result_log.sequence, record.result_log.largest_value, privacy.result_log, compute_sequence/step.save
   origin: designer_supplied
   confirmed_by: the owner
@@ -513,7 +513,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: C-3
   cr: 0
-  answer_digest: 4a3e3389598b0e03445b402515af67addfe387037b0e27d2d980c8243035cfdf
+  answer_digest: 75cf022a540925f25401bb6fff97e8fc867d1161946f74cc76dbac15a65fb26d
   designer_said: effect.append_the_run: confirmed in the package, from the CR purpose.keep_results, policy.no_records, policy.result_log, record.result_log.start, record.result_log.step_budget, record.result_log.sequence, record.result_log.largest_value, privacy.result_log, compute_sequence/step.save
   origin: designer_supplied
   confirmed_by: the owner

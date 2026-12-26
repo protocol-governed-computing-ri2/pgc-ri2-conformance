@@ -30,16 +30,25 @@ declaration:
         sequence: {holds: list, of: number, required: true}
         start: {holds: number, required: true}
         step_budget: {holds: text, required: true}
+    - outcome: append_unknown
+      failure: true
+      outputs:
+        largest_value: {holds: number, required: true}
+        save_note: {holds: text, required: true}
+        sequence: {holds: list, of: number, required: true}
+        start: {holds: number, required: true}
+        step_budget: {holds: text, required: true}
   effect:
     external: mutating
     mode: append_only
     reaches: platform::PPOS_LOCAL_PLACE
     removed_by: a person by hand
+    unknown: append_unknown
   determinism: deterministic
   idempotent: false
   uses: [platform::PBCS_MUTATE_EXTERNAL]
   provenance:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:
-      - {question: C-3, digest: 5e8b1dfd3b78a0c707b1958057ed712a0d61c914f96b3896765df9f6f61cec41}
+      - {question: C-3, digest: 303743cd202d8d3a99b3d0fe04bedb940255069996413bb8e4693b4ebf3a5268}
       - {question: P-3, digest: 837a8ebafe58072af439cc337876f31828eb881589c3abdfa6638fd8fffd366d}

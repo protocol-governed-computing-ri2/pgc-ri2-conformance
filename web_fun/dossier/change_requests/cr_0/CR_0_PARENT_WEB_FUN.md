@@ -49,7 +49,7 @@
 ### What we keep
 
 1. `policy.no_records` · There are no player or game records to look up or change. The result log is output for people. The game never reads it, even when someone tries the same number again.
-2. `policy.result_log` · Each result takes one entry in `data/web_fun/result_log`. Keep only the four fields below. A failed append leaves no entry for that run.
+2. `policy.result_log` · Each result takes one entry in `data/web_fun/result_log`. Keep only the four fields below. A failed append leaves no entry for that run. When a write starts and does not finish, nobody can tell whether the entry is whole, and the service says so.
 
 | Record or log | Field | What it holds |
 | --- | --- | --- |
@@ -65,7 +65,7 @@
 
 ### Rules for every workflow
 
-1. `policy.request_identity` · A caller may give a request an identity. No identity or a new one means a fresh request. Check a reused identity before anything else. Compare the caller, operation and entry text exactly, filling missing or empty entries with their defaults or empty text before comparison. For a match, repeat the first outcome and its plain values without running again. The platform keeps no list for a replay, so the sequence is not repeated. For a different request under that identity, refuse with “This request identity already names another request.” Neither adds to either log or announces an event.
+1. `policy.request_identity` · A caller may give a request an identity. No identity or a new one means a fresh request. Check a reused identity before anything else. Compare the caller, operation and entry text exactly, filling missing or empty entries with their defaults or empty text before comparison. For a match, repeat the first outcome and its plain values without running again. The platform keeps no list for a replay, so the sequence is not repeated. For a different request under that identity, refuse with “This request identity already names another request.” The platform keeps an identity good for 30 days. For a later repeat, refuse with “This request identity has expired. Send a new request.” None of these adds to either log or announces an event.
 2. `policy.role` · The collatz user is a role. The domain owner assigns it and revokes it, and a person acts in it only while they hold it. A caller who holds no role is refused, whatever name they give.
 3. `policy.check_order` · For fresh requests check permission first. A caller with no proven address, or without the role, has no permission. Next the platform rejects unexpected fields or entries of the wrong kind in its own words. Only requests passing these checks enter the workflow.
 4. `policy.first_refusal` · Check the child's remaining rules in order. Show only the first refusal. A refusal produces no calculation, result log entry or event.

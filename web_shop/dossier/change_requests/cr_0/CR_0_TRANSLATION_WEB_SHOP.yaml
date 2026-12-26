@@ -687,6 +687,15 @@ listener.ship_when_paid:
       carried: order
       in:
         - picked
+      otherwise:
+        - in:
+            - paid
+          answer: a later path starts it
+          reason: the warehouse has yet to pick the order, and its pick ships it
+        - in:
+            - shipped
+          answer: it no longer matters
+          reason: the order has already shipped
     reason: a picked order that is paid for needs nothing more to ship
 listener.ship_when_picked:
   kind: listener
@@ -710,6 +719,11 @@ listener.ship_when_picked:
       carried: order
       in:
         - picked
+      otherwise:
+        - in:
+            - shipped
+          answer: it no longer matters
+          reason: the order has already shipped
     reason: a picked order that is paid for needs nothing more to ship
 listener.forget_request:
   kind: listener
