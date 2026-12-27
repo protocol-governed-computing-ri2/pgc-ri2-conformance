@@ -1,12 +1,12 @@
 # CR_1_FULL_FEDERATION_LEDGER_WEB
 
 identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-merges: `2c920ec823a82fc1c834e20c62b3bc13e00153ded6fd1422e56c18454bb5a93e` · `539a8ba10dd59295f68ce2c44193fdaced73c723aab17287b3defefb41b352e5`
+merges: `42f944fa51ce4561e1c1b3eba6a3dfcf391b0cb7b4b6f1d72ec30122008459f8` · `7d0c5787c8765448a0a2c91150668c60e660e4b82acb191f01a9d3840c96c75a`
 
 ## F. Federation
 
 ### F-1 · federation · What is the federation, who stewards it, and which platform judges it?
-`value` · seeds `FPNP` · traces design 2a §2.3
+`value` · seeds `FPNP` · traces `2g` §4
 fields: `name`; `purpose`; `steward`, the role that proposes each manifest version; `platform`, the platform profile whose policy judges the manifest
 ```yaml
 name: web
@@ -16,7 +16,7 @@ platform: platform::PPNP_SIGNED_FEDERATED
 ```
 
 ### F-2 · members · Which domain releases does the federation compose?
-`many` · seeds `FPMF` · traces design 2a §7.1
+`many` · seeds `FPMF` · traces `2g` §5
 fields: `domain`; `release`, the release name, as `<domain>.<m>@<platform>.<n>`. The machine looks up the identity of its executable seal in the store: its binding, or its behavior when the release binds no component
 ```yaml
 - {domain: web_contacts, release: web_contacts.1@signed_federated.0}
@@ -26,14 +26,14 @@ fields: `domain`; `release`, the release name, as `<domain>.<m>@<platform>.<n>`.
 ```
 
 ### F-3 · subscriptions · Which published events does one member take from another?
-`many` · seeds `FPMF` · traces design 2a §7.1
+`many` · seeds `FPMF` · traces `2g` §5
 fields: `publisher`, a member that publishes the event; `event`, the event's word; `subscriber`, the member whose event path takes it. The relay copies each listed event, and nothing else
 ```yaml
 []
 ```
 
 ### F-4 · requests · Which services may one member ask of another?
-`many` · seeds `FPMF` · traces design 2a §7.4
+`many` · seeds `FPMF` · traces `2g` §7.3
 fields: `caller`, a member whose workflow requests or asks the service; `provider`, the member that serves it; `service`, the C-7 service of the provider. The relay carries only these queued requests and their replies, and a caller asks only these interactive services
 ```yaml
 - {caller: web_contacts, provider: web_mail_client, service: notice}
@@ -47,7 +47,7 @@ fields: `caller`, a member whose workflow requests or asks the service; `provide
 ```
 
 ### F-5 · duties · Which duties do the members owe together?
-`many` · seeds `FPCN` · traces design 2a §7.5
+`many` · seeds `FPCN` · traces `2g` §8
 fields: `duty`, its name; `rule`, one sentence: what each bound member must do; `concerns`, the class of data, kind of record or operation it is about; `covers`, one sentence: what that class covers; `action`, one of erase, keep, disclose, notify, withhold, perform or refrain; `recipient`, who learns something, for a duty to disclose, notify or withhold; `starts`, the `member` and its O-4 `event` that start the duty; `binds`, each member the duty binds, with the `service` of that member that takes the request and the reply outcome it `owes`; `within`, a whole number of seconds the bound members have; `exceptions`, the other duties that come before this one; `answers`, the actor of the starting member who answers for a missing reply; `reason`, why the members owe the duty. The starting member asks each bound member and joins the answers
 ```yaml
 - duty: forget a person

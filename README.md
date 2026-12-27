@@ -32,6 +32,15 @@ Each domain folder has the five folders that every RI-2 domain has:
 | `construction_proposals/` | What construction admits and seals | `tools/proposal/registry_to_proposal.py` |
 | `verification/` | The case requests and run cases; the scenario; the state cases (SW); the planted defects | The generators, and people for the rest |
 
+## The cast
+
+`CAST.json` lists every person the suite and the drive use, each with a first name and a last name.
+A person who needs no working mailbox gets an `@omnibachi.org` address. Each conformance scenario
+starts by assigning the cast's roles, so the tests drive the same path people use. One person owns
+every conformance domain and holds every role but one of each pair kept apart. RI-2 keeps no root
+account: each of the owner's runs records the owner and the role, and every separation applies to
+the owner too.
+
 ## Run the suite
 
 From the workspace root:

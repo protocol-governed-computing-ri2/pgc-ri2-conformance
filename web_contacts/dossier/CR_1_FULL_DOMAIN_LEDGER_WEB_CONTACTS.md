@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `aaf6aa92919eb644dd9b9ac2e0761d8f1a4a037b1481043cc4cf4ac0ef57bfe6` · `f636b14b1d160ce7ad0b90253bf9f3955962ae342dfa12570c7e691eeede9748`
+merges: `88a8c8edaeaeea535b50c27abcc8f4a9b469f9e7ac3f0f8034609d78db4ed616` · `418e7a02452f0a8930d38388828a4ba79a1872c9ea767560df0530130fe0d7f8`
 
 ## P. Problem
 
@@ -337,7 +337,7 @@ fields: `actor`; `kind`, one of `person` (any signed-in principal acting as them
 
 ### B-5 · authorization · Who may start each operation, and what must the platform know about them?
 `many` · seeds `DPCN`, `DEGS`, `DBTI` · traces `2e`, `6c` §5
-fields: `operation`; `actors`, each person and role that may command the operation, and each member whose request or reply starts it (O-6); `needs`, for an operation a person or a role may command, the facts about the caller that the platform must have proved, in the words of B-4's `proves`; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state operation checks (design 3b); `refuses_with`, `keeps`, `checked`, `reason`
+fields: `operation`; `actors`, each person and role that may command the operation, and each member whose request or reply starts it (O-6); `needs`, for an operation a person or a role may command, the facts about the caller that the platform must have proved, in the words of B-4's `proves`; `account`, true when the platform finds the caller's account by their name before the operation runs, so the operation reaches only the records that account owns; `on_record`, the inputs that name a record the caller's account must own; `guard` in CEL, over the caller's name or role and the record the operation names, which the state operation checks (`3f` §4); `refuses_with`, `keeps`, `checked`, `reason`
 ```yaml
 - operation: register contact
   actors:
@@ -704,7 +704,7 @@ fields: `subdomain`; `purpose`, one sentence: the part of the business it covers
 ```
 
 ### B-8 · federations · Which federations may compose the domain?
-`many` · seeds the domain profile · traces `2b` §10, `6c` §7, design 2a §7.2
+`many` · seeds the domain profile · traces `2b` §10, `6c` §7, `2g` §6
 fields: `federation`, the federation's name; `reason`, why the domain's authority lets it compose the domain. A federation's manifest may list the domain only when its sealed profile names that federation. `[]` means none may
 ```yaml
 - federation: web
@@ -3030,7 +3030,7 @@ fields: `operation`; `reaches`, an outside system the platform offers, such as a
 ## M. Asked by the machine
 
 ### C-7 · serves · Which requests does the domain serve for other members?
-`many` · seeds `DBSC`, `DPCN` · traces `2a` §7.4
+`many` · seeds `DBSC`, `DPCN` · traces `2g` §7.3
 fields: `service`, a word, named once in the domain; `takes`, each field a request holds, with its `type`; a field named `reference` holds the caller's own reference for the record its request is about; `replies`, each reply outcome, with the fields it `gives`, each with its `type`; `delivery`, `queued`, delivered at least once, retried and then parked, or `interactive`, which keeps its caller waiting; `reply_within`, a whole number of seconds a caller waits for a reply; `rule`, one sentence for the delivery class's rule, which the machine writes as a row of the domain constitution; `reason`, why the domain serves the request. An O-6 answer names which operation each request starts
 ```yaml
 - service: address

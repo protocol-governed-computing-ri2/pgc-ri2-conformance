@@ -1143,19 +1143,19 @@
  ],
  "generators": [
   {
-   "sha256": "78ff30078380f203dc5784815ccd48113eda7fa72026d9ff833c2dea350cd8c8",
+   "sha256": "df020d4280a9bb16cc03151156ecec7456ca3fe87dc2ffe410cdc5de0580fe5d",
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
-   "sha256": "c1ab8c31589f9970f5065c2ce698e0b8896aad8626030de7154befaf1d744e49",
+   "sha256": "f799e41f16bc7b11a9efad0ddcf4004ef6d66b05642b7810f235ac20c788c556",
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "bec7aea3a09757a6107bcfff14c89fc4043d2389cd56745c2a395467d15ec1f2",
+   "sha256": "056cd4467397aa2bf335b1ab47b1afca3ef3345f7c9fc736b3cd2ef1233c0255",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
-   "sha256": "74778cf3f76a6257b9535628d25f5b2158b98fef715cbab69acefe6a0686c5ca",
+   "sha256": "eaecf5e5c6977b325ba9e4b5d70139985b20ec9143dd7de65cc8f7f2c841b2bf",
    "tool": "tools/lanes/ledger_to_run_cases.py"
   }
  ],
@@ -1330,7 +1330,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md",
   "identity": "web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT",
-  "sha256": "a808efa5ba3b588901e8b6b577fffc1d5540195c51b222b1732d1ac6185fc45b"
+  "sha256": "faa687a1765c9c0d09590b862a891f05285a0cedffc1426077e109640d8fa77b"
  },
  "measures": {
   "declaration": {
@@ -1368,6 +1368,6 @@
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "7bf4154b533691c1e09bab619f17adab12f4c33a66679bcb242236fdc290d832"
+  "sha256": "d6a2608253d0fbd38a9fd4ebce829a1accfd7b6ea164d9c97134a799cf5d7eac"
  }
 }

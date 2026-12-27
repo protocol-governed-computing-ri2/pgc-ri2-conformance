@@ -238,7 +238,7 @@
   },
   {
    "case": "SW-23",
-   "about": "Two changes of email address on different contacts race, and both commit: the first commits on top of the second without running again (design 3b §7.1)",
+   "about": "Two changes of email address on different contacts race, and both commit: the first commits on top of the second without running again (`3f` §6)",
    "steps": [
     {"ready": "created"},
     {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},

@@ -395,7 +395,7 @@ check "construction refuses a request or event path with no grant, and a grant w
 check "the build refuses each planted breach of a ledger law in web_wallet's CR_0: subdomains and links" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WD $PL $W $WD/verification/defects/CR_DEFECTS.json"
 # the owner assigns and revokes the role in a store of its own; only the owner may, and only a role
-# the domain declares (design 2c §9.3)
+# the domain declares (`3g` §5)
 WW=$INTO/snapshots/signed_federated.0/web_wallet/releases/0/binding
 RD=$TMP/wallet_roles
 mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW" --data "$RD" > /dev/null 2>&1
@@ -433,7 +433,7 @@ check "web_shop's release 0 builds from CR_0: a wallet holder joins and owns the
 check "construction refuses each planted breach of an event path, a join or a deadline" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $SD $PL $W $SD/verification/defects/BUILD_DEFECTS.json"
 # the owner gives Isha the shopkeeper role; the warehouse role is kept apart from it, so the owner
-# cannot give her that too, and gives it to Liam (design 2c §9.3)
+# cannot give her that too, and gives it to Liam (`3g` §5)
 WS=$INTO/snapshots/signed_federated.0/web_shop/releases/0/binding
 SRD=$TMP/shop_roles
 mkdir -p "$SRD/platform/secrets" && cp "$INTO/data/platform/secrets/web_shop.secret" "$SRD/platform/secrets/" && "$X/activate" "$WS" --data "$SRD" > /dev/null 2>&1

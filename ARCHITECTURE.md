@@ -22,7 +22,7 @@ on running domains and their data.
   one a cast member makes while typing.
 - **web_contacts is the single source of people.** The other members know a person only by the reference
   web_contacts gives them, and ask it through a service contract.
-- **Records change only through the eight state operations** (design 3b, D104). A member domain
+- **Records change only through the eight state operations** (D104). A member domain
   holds no storage code.
 - **web_fun stands alone.** It is a domain of its own, outside the federation, and shows a game whose
   component logs to an outside file.
