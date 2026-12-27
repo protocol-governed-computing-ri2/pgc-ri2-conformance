@@ -42,7 +42,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-4  DPLT_HOLDS: M3: web_wallet::DPLT_HOLDS joins web_wallet::DPRT_USER, which sits in another subdomain; a relation across subdomains is a reference field"
+  "names": "C-4  DPRL_HOLDS: M3: web_wallet::DPRL_HOLDS joins web_wallet::DPRT_USER, which sits in another subdomain; a relation across subdomains is a reference field"
  },
  {
   "name": "S3: a link joins a record type the domain does not declare",
@@ -57,7 +57,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-4  DPLT_HOLDS: declaration.to: web_wallet::DPRT_PURSE matches no identity"
+  "names": "C-4  DPRL_HOLDS: declaration.to: web_wallet::DPRT_PURSE matches no identity"
  },
  {
   "name": "S3: a link states no cardinality",

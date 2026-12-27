@@ -1,7 +1,7 @@
 # CR_1_FULL_FEDERATION_LEDGER_WEB
 
 identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-merges: `2c920ec823a82fc1c834e20c62b3bc13e00153ded6fd1422e56c18454bb5a93e` · `5a2cc58afde0d66b8cb682ce85191b2f85176e5a4c59eb00cf436cd2c0352449`
+merges: `2c920ec823a82fc1c834e20c62b3bc13e00153ded6fd1422e56c18454bb5a93e` · `539a8ba10dd59295f68ce2c44193fdaced73c723aab17287b3defefb41b352e5`
 
 ## F. Federation
 

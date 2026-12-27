@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_BEHAVIOR
 name: web_mail_client.0@signed_federated.0
-baseline: e820443f799684a9fd4ed34ab7ff0e6661425ad39cc31d9c02514c8d8dbced90
+baseline: 469baa19b3e02e75fa75eac3850dbf6eac8cf0a29af8738d02f3989360814c6d
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED

@@ -425,7 +425,7 @@
    }
   ],
   "expect": "refused at stage 5, genesis seal: the cause is construction or a check",
-  "names": "PPKD_ACTOR.md · platform::PPCN_MODEL_RULES#typed_value (every field holds a value of its declared type) · declaration_value_misfits_contract declaration.fields: O1: the positions here are 1, 2, 1, 4, and 4 fields take each number from 1 to 4 once"
+  "names": "PPKD_ACTOR.md · platform::PPCN_MACHINE_BLOCK#MB-16 (every field holds a value of its declared type) · declaration_value_misfits_contract declaration.fields: O1: the positions here are 1, 2, 1, 4, and 4 fields take each number from 1 to 4 once"
  },
  {
   "name": "M5: a workflow leaves out a record type it reads",

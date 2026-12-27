@@ -1,7 +1,7 @@
 # CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS
 
 identity: `web_contacts::DOMAIN_LEDGER_WEB_CONTACTS` · template `platform::DOMAIN_LEDGER_TEMPLATE` · cr 1
-merges: `3f0e52b1f9718268ea02e1f617e68a359a029560d2fe4a39feda9e015f7681ee` · `f8e5efda5cacf1c5dc576598fbd9e0d42c05d8ce8220845445a9bb3e08edbcbd`
+merges: `aaf6aa92919eb644dd9b9ac2e0761d8f1a4a037b1481043cc4cf4ac0ef57bfe6` · `f636b14b1d160ce7ad0b90253bf9f3955962ae342dfa12570c7e691eeede9748`
 
 ## P. Problem
 
@@ -2978,7 +2978,7 @@ fields: `effect`, `by`, `after`, `writes`, each field with its `type` and what i
 ```
 
 ### C-4 · link · How does one thing the domain remembers link to another?
-`many` · seeds `DPLT` · traces `6c` §5 (its stores), `3a` §6.2
+`many` · seeds `DPRL` · traces `6c` §5 (its stores), `3a` §6.2
 fields: `link`; `from` and `to`, each a state C-1 declares; `cardinality`, one of one to one, one to many or many to many; `when_from_goes` and `when_to_goes`, each one of ends the link, removes the other or refuses; `subdomain`, the B-7 subdomain that owns it
 ```yaml
 []
