@@ -4,7 +4,7 @@ envelope:
   kind: domain_profile
   governance:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
-    governed_by: [platform::PPNP_LOCAL_UNSIGNED]
+    governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]
 declaration:

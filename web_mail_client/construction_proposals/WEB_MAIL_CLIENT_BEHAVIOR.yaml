@@ -1,10 +1,10 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_BEHAVIOR
-name: web_mail_client.0@local_unsigned.0
-baseline: 0c0d0be3bd50832ee32561582d94c21cf049f3897e826dd35e29d4669a6fcc90
+name: web_mail_client.0@signed_federated.0
+baseline: e820443f799684a9fd4ed34ab7ff0e6661425ad39cc31d9c02514c8d8dbced90
 proposed_by: forward_deployed_business_architect
 closure:
-  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web_mail_client::DBAC_MAILBOX_OWNER, file: ../registry/domain-behavior/ACTOR/DBAC_MAILBOX_OWNER.yaml, sha256: b0b7e1e71513d76baa105bb3fefdfff545336dc00feb7a03007047562a9eeb53}

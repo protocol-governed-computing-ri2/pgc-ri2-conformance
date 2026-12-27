@@ -1,8 +1,8 @@
 {
  "proposal": "WEB",
- "profile": "platform::PPNP_LOCAL_UNSIGNED",
+ "profile": "platform::PPNP_SIGNED_FEDERATED",
  "proposed_by": "federation_steward",
- "name": "web.0@local_unsigned.0",
+ "name": "web.0@signed_federated.0",
  "lists": "federation-policy",
  "cases": [
   {
@@ -16,13 +16,13 @@
     {
      "do": "replace",
      "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
-     "old": "release: web_mail_client.0@local_unsigned.0",
-     "new": "release: web_mail_client.7@local_unsigned.0"
+     "old": "release: web_mail_client.0@signed_federated.0",
+     "new": "release: web_mail_client.7@signed_federated.0"
     }
    ],
    "law": "F1",
    "rule": "pinned_members",
-   "expect": "F1: member web_mail_client: the store holds no seal named web_mail_client.7@local_unsigned.0:binding or web_mail_client.7@local_unsigned.0:behavior"
+   "expect": "F1: member web_mail_client: the store holds no seal named web_mail_client.7@signed_federated.0:binding or web_mail_client.7@signed_federated.0:behavior"
   },
   {
    "name": "F2: the manifest lists one domain twice",
@@ -31,7 +31,7 @@
      "do": "replace",
      "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
      "old": "    - domain: web_mail_client\n",
-     "new": "    - domain: web_contacts\n      release: web_contacts.0@local_unsigned.0\n      seal: ${web_contacts.0@local_unsigned.0:binding}\n    - domain: web_mail_client\n"
+     "new": "    - domain: web_contacts\n      release: web_contacts.0@signed_federated.0\n      seal: ${web_contacts.0@signed_federated.0:binding}\n    - domain: web_mail_client\n"
     }
    ],
    "law": "F2",
@@ -51,15 +51,15 @@
   },
   {
    "name": "F5: a later manifest version seals on the genesis, not on the version before it",
-   "release": "web.1@local_unsigned.0",
+   "release": "web.1@signed_federated.0",
    "steps": [],
    "law": "F5",
    "rule": "pinned_members",
-   "expect": "F5: web.1@local_unsigned.0 seals on version 0"
+   "expect": "F5: web.1@signed_federated.0 seals on version 0"
   },
   {
    "name": "F6 (SF-14): the manifest composes a federation its members have not accepted",
-   "release": "other_suite.0@local_unsigned.0",
+   "release": "other_suite.0@signed_federated.0",
    "steps": [
     {
      "do": "replace",

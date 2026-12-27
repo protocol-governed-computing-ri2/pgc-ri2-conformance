@@ -1,10 +1,10 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BINDING
-name: web_shop.0@local_unsigned.0
-baseline: 32c713ed29e40be016a5cc521b3cc90f1dfd391f12e8616aba3f486e0e3a4808
+name: web_shop.0@signed_federated.0
+baseline: 0cc8881f7d49774fad54bb4122711805bc04d5110dcf7bec2076eb8c5cab1c17
 proposed_by: forward_deployed_business_architect
 closure:
-  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web_shop::DEGS_ADD_ITEM, file: ../registry/domain-binding/GRANT_SET/DEGS_ADD_ITEM.yaml, sha256: 3e33a12329128ce24dcb660d140afceb7180f5ead7b33d6f32f67d539740410c}

@@ -1050,11 +1050,11 @@
    ],
    "file": "registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml",
    "governed_by": [
-    "platform::PPNP_LOCAL_UNSIGNED"
+    "platform::PPNP_SIGNED_FEDERATED"
    ],
    "identity": "web_wallet::DPAU_WEB_WALLET",
    "kind": "domain_authority",
-   "sha256": "e63dd7a1531d8ff87dccb985225717087bcc0e676368c526173f1b51c4f395ab"
+   "sha256": "bd12183afc682025367d53754e9a920170cfeb6b0ac6c960ef48ceb59d8ebd46"
   },
   {
    "answers": [
@@ -1188,11 +1188,11 @@
    ],
    "file": "registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml",
    "governed_by": [
-    "platform::PPNP_LOCAL_UNSIGNED"
+    "platform::PPNP_SIGNED_FEDERATED"
    ],
    "identity": "web_wallet::DPNP_WEB_WALLET",
    "kind": "domain_profile",
-   "sha256": "46859ef0814b3e6c638ca5b6aaac35195be2bed9c6ec1b921c7d01df080c24e8"
+   "sha256": "f3843907118d828d011793d524855cda53d667c24936ffac363e7ad4316ff2fa"
   },
   {
    "answers": [
@@ -1310,7 +1310,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "6db93d4e561efee0ab5e6c14f68bf25ad776590b69318d7e27b137e9cacf9452",
+   "answer_sha256": "6e05a854604c2117e87f4baa8d5f4cc9868ee65846ada3c4048ad2538f41c0e7",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1343,14 +1343,14 @@
    "read": "platform::PBRO_ARTIFACTS_BY_KIND"
   },
   {
-   "answer_sha256": "5d351b954b6666f6ed2379c2fe534ff21efe411c4c0cfd9010842b70dcc52b74",
+   "answer_sha256": "3923dcfc4e8a7a40f981fc0e08d9ecb192cc3550ae0a21af9e47eff67b2bd61e",
    "inputs": {
     "identity": "platform::PBCS_CONDITION_EVALUATOR"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "6e9707142e3d3b8f8cb9415901e4d4cb52a51211bf2d2b415df4a541be0b6196",
+   "answer_sha256": "a27cde344666df97f9b6732adbe52d871f67b14818be6d6648c02d63c3dcacfb",
    "inputs": {
     "identity": "platform::PBCS_KEYED_HASH"
    },
@@ -1454,8 +1454,8 @@
   {
    "cases_held": 36,
    "counts": true,
-   "record": "ca78f467a340917aacf2adc50e4ec722778c0e88066cafdb479725515bc3b0ea",
-   "snapshot": "983dcac7cbaa789d36636a4f0e92741a3333534e14fd7680243a33f6027dbf0a",
+   "record": "2c0044f0793451f48e7d933e22153ead9ec04fde637008d3284978bb96af5bc2",
+   "snapshot": "fdba39d6d8a3d434e7ba8482a0acadb0b7094fb6f828b7706af853d3483eee01",
    "why": ""
   }
  ],

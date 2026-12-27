@@ -50,6 +50,8 @@ class Launcher(unittest.TestCase):
             cast.parent.mkdir()
             cast.symlink_to(CAST)
             give_secret(root / "data")
+            # each tool finds the operator's public key beside the store it opens
+            (root / "data/keys").symlink_to(snapshots.parent / "data/keys", target_is_directory=True)
             (root / "evidence").mkdir()
 
             def launch():

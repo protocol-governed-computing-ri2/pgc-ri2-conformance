@@ -1363,11 +1363,11 @@
    ],
    "file": "registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml",
    "governed_by": [
-    "platform::PPNP_LOCAL_UNSIGNED"
+    "platform::PPNP_SIGNED_FEDERATED"
    ],
    "identity": "web_shop::DPAU_WEB_SHOP",
    "kind": "domain_authority",
-   "sha256": "f92f4439ff517bdbef86a17cd0a1607f63b212173a4fcdd308f018dd13fbb68a"
+   "sha256": "1731e42cbba383831e17ebe3404f79aeee946adf28795609c130821093799a20"
   },
   {
    "answers": [
@@ -1505,11 +1505,11 @@
    ],
    "file": "registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml",
    "governed_by": [
-    "platform::PPNP_LOCAL_UNSIGNED"
+    "platform::PPNP_SIGNED_FEDERATED"
    ],
    "identity": "web_shop::DPNP_WEB_SHOP",
    "kind": "domain_profile",
-   "sha256": "014f7424ae93703d1ab3c25769ad590b81dff22f7399605ea52e065d42e176db"
+   "sha256": "bd94b822be8714f9fb54e532d211e5f2ab63bfa656cac2a8b7859ab8d37ac568"
   },
   {
    "answers": [
@@ -1642,7 +1642,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "6db93d4e561efee0ab5e6c14f68bf25ad776590b69318d7e27b137e9cacf9452",
+   "answer_sha256": "6e05a854604c2117e87f4baa8d5f4cc9868ee65846ada3c4048ad2538f41c0e7",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1765,8 +1765,8 @@
   {
    "cases_held": 47,
    "counts": true,
-   "record": "643e318a7b12ff2fd0ff4b777396aa8dfc2cad78927db8ec22ff35226e47340a",
-   "snapshot": "c7a14699161a1534fd6552656ad5e2ca662163dfd008bbf1da731e9370f6f830",
+   "record": "cc51a8e3f61c377a03b1b595264cad54bd22ba1c59348da865058d1335dab984",
+   "snapshot": "38c5741922c98bab8d9a8be5604f3bdf106e6c75c2630bf23ebf71e2804f4695",
    "why": ""
   }
  ],

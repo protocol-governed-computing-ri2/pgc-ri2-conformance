@@ -1,10 +1,10 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_BEHAVIOR
-name: web_fun.0@local_unsigned.0
-baseline: 802cb210c734d8dc9acfacca6a0db780addef8ba716ae25eba4208efc9d4f436
+name: web_fun.0@signed_federated.0
+baseline: 41f91d2c9b8037d7b426f68c62241d03d60e653156c4f8afc8e3eda5dab6c665
 proposed_by: forward_deployed_business_architect
 closure:
-  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web_fun::DBAC_COLLATZ_USER, file: ../registry/domain-behavior/ACTOR/DBAC_COLLATZ_USER.yaml, sha256: 2993b70a8904cf04a19e3ea5ad376cecf68a70c4695de262baf595902de41e22}

@@ -1,10 +1,10 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BEHAVIOR
-name: web_shop.0@local_unsigned.0
-baseline: 3b5382236c140a1b328d5cbe04afcc1305ab61c698a2eb9ff412c7ba9cb666c0
+name: web_shop.0@signed_federated.0
+baseline: c8a4570a5f00dac04f638b9d00bf4820410ac5e91740693ac52a162e02fe54e0
 proposed_by: forward_deployed_business_architect
 closure:
-  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web_shop::DBAC_SHOPKEEPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPKEEPER.yaml, sha256: 44c7f7be772e9f31641c60e9731ad3e3bc418b4aea3eca7a3314b3e6fed71808}

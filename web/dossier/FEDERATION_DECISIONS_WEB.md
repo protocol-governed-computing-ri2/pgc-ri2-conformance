@@ -125,4 +125,52 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: F-1
+  cr: 0
+  answer_digest: dec09318426b1fa843bd9ddb44e09daf2f25c570d7732898b21f885e0a95af16
+  designer_said: '"start part 1 of the final baseline finish in one sweep", whose item 3 moves the federation to signed_federated; the members and their releases stay as they were'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-2
+  cr: 0
+  answer_digest: 2224bf7e7f68ab6f6319ee44d78d4d8f09f8cdbea9e230201a8910419d67f0ad
+  designer_said: '"start part 1 of the final baseline finish in one sweep", whose item 3 moves the federation to signed_federated; the members and their releases stay as they were'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-2
+  cr: 0
+  answer_digest: 2f6e6dc9286549bc14c2c4b156d868883ba90f50f69042b4c9af11a21026ad3c
+  designer_said: '"start part 1 of the final baseline finish in one sweep", whose item 3 moves the federation to signed_federated; the members and their releases stay as they were'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-2
+  cr: 1
+  answer_digest: 34a748fe3d5781f49b66a6ded84fbd0c046b7d23d630d1cff3aae818ca5ea270
+  designer_said: '"start part 1 of the final baseline finish in one sweep", whose item 3 moves the federation to signed_federated; the members and their releases stay as they were'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-2
+  cr: 1
+  answer_digest: fa113c5fb81a9c4cdef67c4b1a33da1dd7933806d630cacb4d569b9c3bcf0da1
+  designer_said: '"start part 1 of the final baseline finish in one sweep", whose item 3 moves the federation to signed_federated; the members and their releases stay as they were'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: F-2
+  cr: 1
+  answer_digest: 010ecbf1c4290020518454e5ad2e11095e56d7a47a0f4dae6e830516c914a816
+  designer_said: '"start part 1 of the final baseline finish in one sweep", whose item 3 moves the federation to signed_federated; the members and their releases stay as they were'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

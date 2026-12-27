@@ -2492,11 +2492,11 @@
    ],
    "file": "registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_CONTACTS.yaml",
    "governed_by": [
-    "platform::PPNP_LOCAL_UNSIGNED"
+    "platform::PPNP_SIGNED_FEDERATED"
    ],
    "identity": "web_contacts::DPAU_WEB_CONTACTS",
    "kind": "domain_authority",
-   "sha256": "31fa3c1b2ad960bee4cdbc6da127fe38705d6f3fac499316620578b84ef4b847"
+   "sha256": "862884377f76bfd7b30fbf8f02ce08d593ef8d8ee16c10ab3cc796901ad7532b"
   },
   {
    "answers": [
@@ -2770,11 +2770,11 @@
    ],
    "file": "registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml",
    "governed_by": [
-    "platform::PPNP_LOCAL_UNSIGNED"
+    "platform::PPNP_SIGNED_FEDERATED"
    ],
    "identity": "web_contacts::DPNP_WEB_CONTACTS",
    "kind": "domain_profile",
-   "sha256": "00a7c8b7d172a511c817b3d3c1df6801afc223b56ccb8d0466bed655f49e0042"
+   "sha256": "adfb683548681043114bf12d7ee7266a93b414c1ad3aaf610304eab0ab06c06b"
   },
   {
    "answers": [
@@ -2877,7 +2877,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "6db93d4e561efee0ab5e6c14f68bf25ad776590b69318d7e27b137e9cacf9452",
+   "answer_sha256": "6e05a854604c2117e87f4baa8d5f4cc9868ee65846ada3c4048ad2538f41c0e7",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -2969,7 +2969,7 @@
  "ledger": {
   "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "f30616e237b5b266076aedd75e207a795128aa224329bbf27f668521e989985d"
+  "sha256": "cd7fffa540675780df846c7353dca6aa4e20ec0303817e549982ea0687c41902"
  },
  "measures": {
   "declaration": {
@@ -3000,8 +3000,8 @@
   {
    "cases_held": 90,
    "counts": true,
-   "record": "4d42e5f794bd54a0739687183bc81e1af2a63480d83352b01674624217bc02cd",
-   "snapshot": "f427b5c5f7240fd7b7785f4a8abb7238e08eb0fda2de79c0e9d88541b672e9b9",
+   "record": "86d4f5ad9f00c057c6c649563c141f17b7b7627920d570f3b61f6396e927cbd3",
+   "snapshot": "ffb04f6c578b3d8ee746ceb8891259214589225e71d2a7ba2a3f1403409f3503",
    "why": ""
   }
  ],

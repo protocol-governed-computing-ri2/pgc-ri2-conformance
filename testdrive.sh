@@ -39,10 +39,10 @@ GUIDE=$W/pgc-ri2-conformance/testdrive.txt
 PORT=7879
 FM=$STORE/federations/web/releases/1/manifest
 RELEASES=(
-  "$STORE/local_unsigned.0/web_contacts/releases/1/binding"
-  "$STORE/local_unsigned.0/web_mail_client/releases/0/binding"
-  "$STORE/local_unsigned.0/web_wallet/releases/0/binding"
-  "$STORE/local_unsigned.0/web_shop/releases/0/binding"
+  "$STORE/signed_federated.0/web_contacts/releases/1/binding"
+  "$STORE/signed_federated.0/web_mail_client/releases/0/binding"
+  "$STORE/signed_federated.0/web_wallet/releases/0/binding"
+  "$STORE/signed_federated.0/web_shop/releases/0/binding"
 )
 
 SEED=$W/data/federations/web

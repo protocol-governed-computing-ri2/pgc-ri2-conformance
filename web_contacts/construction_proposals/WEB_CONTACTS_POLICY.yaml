@@ -1,14 +1,14 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
-name: web_contacts.1@local_unsigned.0
-baseline: 3468f341d31a4c31fde45f0f009969ef19e10c4707e1d477846092baad3f90c7
+name: web_contacts.1@signed_federated.0
+baseline: f75661a12ce5105c5df56dee72b353b32a2eb4f495aa4a7f4cf8e80842394acf
 proposed_by: forward_deployed_business_architect
 closure:
-  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: da4c7db84490d2ed3459ecdf0093aec3679dc5d5e60a708a8b3ed82615486d6e}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 00a7c8b7d172a511c817b3d3c1df6801afc223b56ccb8d0466bed655f49e0042}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: adfb683548681043114bf12d7ee7266a93b414c1ad3aaf610304eab0ab06c06b}
   - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: 61749a1e021fb4a5b40cf68db43cb99c934a9e9c3c4a3a67e27037dd7ffb72e4}
   - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: 0f9733ce2d09fb5adef928feec7059030d007371b3aaaecf6e38188a001df54b}
 removes:

@@ -4,7 +4,7 @@ envelope:
   kind: domain_profile
   governance:
     authority: web_shop::DPAU_WEB_SHOP
-    governed_by: [platform::PPNP_LOCAL_UNSIGNED]
+    governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_shop_domain_owner]
 declaration:

@@ -7,7 +7,7 @@
 set -eu
 W=$(cd "$(dirname "$0")/../.." && pwd)
 X=$W/pgc-ri2-execution/target/release
-B=$W/snapshots/local_unsigned.0/web_fun/releases/0/binding
+B=$W/snapshots/signed_federated.0/web_fun/releases/0/binding
 OWNER=bachipeachy@gmail.com
 PORT=${PORT:-7880}
 if [ ! -f "$B/root.json" ] || [ ! -x "$X/serve" ] || [ ! -x "$X/ready" ] || [ ! -x "$X/activate" ] || [ ! -x "$X/roles" ] || [ ! -x "$X/stand-in" ]; then

@@ -11,15 +11,15 @@ fields: `name`; `purpose`; `steward`, the role that proposes each manifest versi
 name: web
 purpose: RI-2's web domains, composed under their own authorities, so service requests between members run on real releases and their stores.
 steward: federation_steward
-platform: platform::PPNP_LOCAL_UNSIGNED
+platform: platform::PPNP_SIGNED_FEDERATED
 ```
 
 ### F-2 · members · Which domain releases does the federation compose?
 `many` · seeds `FPMF` · traces design 2a §7.1
 fields: `domain`; `release`, the release name, as `<domain>.<m>@<platform>.<n>`. The machine looks up the identity of its executable seal in the store: its binding, or its behavior when the release binds no component
 ```yaml
-- {domain: web_contacts, release: web_contacts.0@local_unsigned.0}
-- {domain: web_mail_client, release: web_mail_client.0@local_unsigned.0}
+- {domain: web_contacts, release: web_contacts.0@signed_federated.0}
+- {domain: web_mail_client, release: web_mail_client.0@signed_federated.0}
 ```
 
 ### F-3 · subscriptions · Which published events does one member take from another?

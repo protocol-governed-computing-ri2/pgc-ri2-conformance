@@ -49,8 +49,8 @@ T=$W/pgc-ri2-transformation/tools
 P=$D/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
 python3 -I "$T/change_request/contract.py" "$P"
 python3 -I "$T/change_request/check_cr.py" "$P" "$W" "$W/data/web_fun_carry"
-python3 -I "$T/build.py" domain "$D" --platform "$W/pgc-ri2-platforms/platforms/local_unsigned" --workspace "$W"
-python3 -I "$D/verification/check_game.py" "$W/pgc-ri2-execution/target/release" "$W/snapshots/local_unsigned.0/web_fun/releases/0/binding"
+python3 -I "$T/build.py" domain "$D" --platform "$W/pgc-ri2-platforms/platforms/signed_federated" --workspace "$W"
+python3 -I "$D/verification/check_game.py" "$W/pgc-ri2-execution/target/release" "$W/snapshots/signed_federated.0/web_fun/releases/0/binding"
 ```
 
 The build runs 28 run cases, the planted loop among them. Four cases need a failed write or a

@@ -1,7 +1,7 @@
 # CR_1_FULL_FEDERATION_LEDGER_WEB
 
 identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-merges: `86a0e6b2148beb8b25210d700b076ccf13084c4799537f9d8ba541053aea9af6` · `2dce59cfc2208548e6798ff90164bd40ce84a0b5ccf31450cdd68e68681dfef8`
+merges: `2c920ec823a82fc1c834e20c62b3bc13e00153ded6fd1422e56c18454bb5a93e` · `5a2cc58afde0d66b8cb682ce85191b2f85176e5a4c59eb00cf436cd2c0352449`
 
 ## F. Federation
 
@@ -12,17 +12,17 @@ fields: `name`; `purpose`; `steward`, the role that proposes each manifest versi
 name: web
 purpose: RI-2's web domains, composed under their own authorities, so service requests between members run on real releases and their stores.
 steward: federation_steward
-platform: platform::PPNP_LOCAL_UNSIGNED
+platform: platform::PPNP_SIGNED_FEDERATED
 ```
 
 ### F-2 · members · Which domain releases does the federation compose?
 `many` · seeds `FPMF` · traces design 2a §7.1
 fields: `domain`; `release`, the release name, as `<domain>.<m>@<platform>.<n>`. The machine looks up the identity of its executable seal in the store: its binding, or its behavior when the release binds no component
 ```yaml
-- {domain: web_contacts, release: web_contacts.1@local_unsigned.0}
-- {domain: web_mail_client, release: web_mail_client.0@local_unsigned.0}
-- {domain: web_wallet, release: web_wallet.0@local_unsigned.0}
-- {domain: web_shop, release: web_shop.0@local_unsigned.0}
+- {domain: web_contacts, release: web_contacts.1@signed_federated.0}
+- {domain: web_mail_client, release: web_mail_client.0@signed_federated.0}
+- {domain: web_wallet, release: web_wallet.0@signed_federated.0}
+- {domain: web_shop, release: web_shop.0@signed_federated.0}
 ```
 
 ### F-3 · subscriptions · Which published events does one member take from another?

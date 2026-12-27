@@ -644,7 +644,7 @@
     "do": "replace",
     "file": "tools/lanes/ledger_to_models.py",
     "old": "envelope(sub, \"subdomain\", authority, profile, owner)",
-    "new": "envelope(sub, \"subdomain\", authority, \"platform::PPNP_LOCAL_UNSIGNED\", owner)"
+    "new": "envelope(sub, \"subdomain\", authority, \"platform::PPNP_SIGNED_FEDERATED\", owner)"
    }
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check",

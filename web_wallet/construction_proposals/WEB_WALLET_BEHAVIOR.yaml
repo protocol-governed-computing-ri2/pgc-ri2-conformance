@@ -1,10 +1,10 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_BEHAVIOR
-name: web_wallet.0@local_unsigned.0
-baseline: eaf21656924cb19463b0a3c3b9920567643ec625bbffee31dc77ee93be33122e
+name: web_wallet.0@signed_federated.0
+baseline: 8eaa6eb22dc6bcda481d832dcb497233d8b7426a8a36c672cabd18907c26d6df
 proposed_by: forward_deployed_business_architect
 closure:
-  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web_wallet::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 3ec1413e75d64d2012110238ffd290f03fbe90dd7b93ca6a0c28d4e29ae5c41e}

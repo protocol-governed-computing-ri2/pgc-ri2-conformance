@@ -1,10 +1,10 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_BINDING
-name: web_wallet.0@local_unsigned.0
-baseline: f518ee6cc6346ea5f2a54e0e9301328415a32166e8c917141e4084c6ef48967d
+name: web_wallet.0@signed_federated.0
+baseline: 384070485d3b00b863bca7d272aa79aae93c57d33baff03feba4aad79434c0a0
 proposed_by: forward_deployed_business_architect
 closure:
-  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web_wallet::DEGS_CLOSE_WALLETS, file: ../registry/domain-binding/GRANT_SET/DEGS_CLOSE_WALLETS.yaml, sha256: 1f7ab573350adeed150f4c2e108b94196536890157a3347be5e0abd1647f2511}

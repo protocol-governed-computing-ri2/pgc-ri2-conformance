@@ -1,10 +1,10 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BEHAVIOR
-name: web_contacts.1@local_unsigned.0
-baseline: 135cbc295e824db61d399454f8fd216e5da0098bdc50f291e38c6f824d6d4986
+name: web_contacts.1@signed_federated.0
+baseline: b00a3bd76b6bd08ac7f4f025b1f7d2b36db11dc5a739dca45269a2da3614abf9
 proposed_by: forward_deployed_business_architect
 closure:
-  claimed_profile: platform::PPNP_LOCAL_UNSIGNED
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web_contacts::DBAC_CONTACTS_ADMINISTRATOR, file: ../registry/domain-behavior/ACTOR/DBAC_CONTACTS_ADMINISTRATOR.yaml, sha256: 9d29af668e7ccbe0d6656d4db54a07b056987d418a0f331f98272d5d0ecc33ec}

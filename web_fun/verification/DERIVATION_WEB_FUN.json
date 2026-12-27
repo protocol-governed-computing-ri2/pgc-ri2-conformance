@@ -28,8 +28,8 @@
     }
    ],
    "module": "d89c02281ef98b86bdbc0d353f926683a5e70bf9e92a2374fce76a9c3984757b",
-   "record": "f50aa08568443100fc2b9dad50303b482ab42e067c67975ca68f873f957499db",
-   "snapshot": "e5f6834c50d28dc4059db0b448de5747e2661d2470af84389edeab5341001d70",
+   "record": "ddac6f8dace056f090b082c03c044c425af000b158bb97d3b31cde75a0544486",
+   "snapshot": "080945457036ec3d705a7caf2e2e857f6aa2f78b67a051bb220193d8261008a8",
    "why": ""
   },
   {
@@ -57,8 +57,8 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "e2e7e70fa6972dc08e34c36752a926c91aa174889d18307f907dafeea9d28688",
-   "snapshot": "e5f6834c50d28dc4059db0b448de5747e2661d2470af84389edeab5341001d70",
+   "record": "667b1e6f548e5bd1dd354b6dd8962f204a36de96307a5756373eb205cb6a7382",
+   "snapshot": "080945457036ec3d705a7caf2e2e857f6aa2f78b67a051bb220193d8261008a8",
    "why": ""
   }
  ],
@@ -286,7 +286,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_realization_binding",
-   "sha256": "1fa80805a88b6aa0e5224eab7adade557a60bad2a7c8bad62077c3bfc1d104b2"
+   "sha256": "84974cddac30dec8f1018600c10a15cf410c20471d24627a718cadc6436139b9"
   },
   {
    "answers": [
@@ -301,7 +301,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_realization_binding",
-   "sha256": "64ff7d201d7ab799b5614a525f8814e4378f1d663684a957668db9addac6e6b8"
+   "sha256": "a9e36ecd4b7c4b4db0d69a2ade88efaedc9a02a4284f965800b07c099a1ad7ea"
   },
   {
    "answers": [
@@ -327,11 +327,11 @@
    ],
    "file": "registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_FUN.yaml",
    "governed_by": [
-    "platform::PPNP_LOCAL_UNSIGNED"
+    "platform::PPNP_SIGNED_FEDERATED"
    ],
    "identity": "web_fun::DPAU_WEB_FUN",
    "kind": "domain_authority",
-   "sha256": "6a2cf1335ead3d87a4573c410873f85b473a86122343a1f8cf273666ccad3b50"
+   "sha256": "ebb41a8da09d10c999a6ebc816b19a184609e2a10a0875e13b0257e228bda898"
   },
   {
    "answers": [
@@ -385,11 +385,11 @@
    ],
    "file": "registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_FUN.yaml",
    "governed_by": [
-    "platform::PPNP_LOCAL_UNSIGNED"
+    "platform::PPNP_SIGNED_FEDERATED"
    ],
    "identity": "web_fun::DPNP_WEB_FUN",
    "kind": "domain_profile",
-   "sha256": "a50bebfcf8cd6fc72e8f0959a4a39d916310521f99bc41643f54c0827f8bdb93"
+   "sha256": "73ba6f262d2a5e97f98ed745fab702e8bef3006338c7ebe5ef57800ab6f75d51"
   },
   {
    "answers": [
@@ -455,7 +455,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "6db93d4e561efee0ab5e6c14f68bf25ad776590b69318d7e27b137e9cacf9452",
+   "answer_sha256": "6e05a854604c2117e87f4baa8d5f4cc9868ee65846ada3c4048ad2538f41c0e7",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -488,21 +488,21 @@
    "read": "platform::PBRO_ARTIFACTS_BY_KIND"
   },
   {
-   "answer_sha256": "5d351b954b6666f6ed2379c2fe534ff21efe411c4c0cfd9010842b70dcc52b74",
+   "answer_sha256": "3923dcfc4e8a7a40f981fc0e08d9ecb192cc3550ae0a21af9e47eff67b2bd61e",
    "inputs": {
     "identity": "platform::PBCS_CONDITION_EVALUATOR"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "6e9707142e3d3b8f8cb9415901e4d4cb52a51211bf2d2b415df4a541be0b6196",
+   "answer_sha256": "a27cde344666df97f9b6732adbe52d871f67b14818be6d6648c02d63c3dcacfb",
    "inputs": {
     "identity": "platform::PBCS_KEYED_HASH"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "def8396e88d402cd6491c13a9c101acaf080664410761365784b415c05537fe0",
+   "answer_sha256": "c01212d47f10cd97de57aa2d80afdc5d43cde039853405d4ca8fa416dac0a0f0",
    "inputs": {
     "identity": "platform::PBCS_MUTATE_EXTERNAL"
    },
@@ -620,8 +620,8 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "46558e0eb656edbfb3dee30220cd54e9ec480f880d5bb7775027187e97415198",
-   "snapshot": "a857509f4fd098338bf761553cfa451bd6125827723047771377b7247a296744",
+   "record": "58d5403c2d49caf3b21a9a5acd4487e81735502135d667980b077c0ea65a7e44",
+   "snapshot": "c9531e4fc96fb09bb015f2ad6b4f938e6efd20c2b45cf71d1185af7d59f194ed",
    "why": ""
   }
  ],
