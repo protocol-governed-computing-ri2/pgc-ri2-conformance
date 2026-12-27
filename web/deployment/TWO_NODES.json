@@ -1,0 +1,37 @@
+{
+  "deployment": "web_on_two_nodes",
+  "about": "Two nodes, each with its own data and evidence. Both link addresses name this machine, so both nodes can run here. To use two machines, give each link the address its machine has on the network.",
+  "manifest": "web.1@signed_federated.0:manifest",
+  "nodes": {
+    "front": {
+      "roles": ["boundary", "worker", "evidence_store", "signer"],
+      "members": ["web_contacts", "web_mail_client"],
+      "link": "127.0.0.1:7981",
+      "store": "../../../snapshots",
+      "data": "../../../data/nodes/front",
+      "evidence": "../../../data/nodes/front/evidence",
+      "fuel": 1000000,
+      "pages": {
+        "address": "127.0.0.1:7879",
+        "signin_mail": "../../../data/nodes/front/platform/signin.secrets",
+        "outbox": "../../../data/nodes/front/signin_sent.json",
+        "guide": "../../testdrive.txt"
+      }
+    },
+    "back": {
+      "roles": ["boundary", "worker", "evidence_store"],
+      "members": ["web_wallet", "web_shop"],
+      "link": "127.0.0.1:7982",
+      "store": "../../../snapshots",
+      "data": "../../../data/nodes/back",
+      "evidence": "../../../data/nodes/back/evidence",
+      "fuel": 1000000,
+      "pages": {
+        "address": "127.0.0.1:7880",
+        "signin_mail": "../../../data/nodes/back/platform/signin.secrets",
+        "outbox": "../../../data/nodes/back/signin_sent.json",
+        "guide": "../../testdrive.txt"
+      }
+    }
+  }
+}

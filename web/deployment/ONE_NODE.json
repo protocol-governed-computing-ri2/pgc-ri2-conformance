@@ -1,0 +1,21 @@
+{
+  "deployment": "web_on_one_node",
+  "about": "The default: one node runs every member. Each path is relative to this file.",
+  "manifest": "web.1@signed_federated.0:manifest",
+  "nodes": {
+    "home": {
+      "roles": ["boundary", "worker", "evidence_store", "signer"],
+      "members": ["web_contacts", "web_mail_client", "web_wallet", "web_shop"],
+      "store": "../../../snapshots",
+      "data": "../../../data/drive",
+      "evidence": "../../../evidence",
+      "fuel": 1000000,
+      "pages": {
+        "address": "127.0.0.1:7879",
+        "signin_mail": "../../../data/drive/platform/signin.secrets",
+        "outbox": "../../../data/drive/signin_sent.json",
+        "guide": "../../testdrive.txt"
+      }
+    }
+  }
+}

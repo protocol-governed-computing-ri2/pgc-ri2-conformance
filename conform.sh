@@ -571,9 +571,15 @@ check "the members' recovery, privacy, enrollment and role cases hold, and each 
   python3 -I "$T/evidence/run_federation_cases.py" "$FM" "$F/verification/CASES_WEB.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_cases" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
   --secrets "$INTO/data/platform/secrets" --earlier "$FM0"
-# the link: each member in a serve process of its own, with its own store and link key, over HTTP.
+# one command starts each node from a deployment file. The federation's story runs through the pages, first with
+# every member on one node and then on two, and only the deployment file differs (D202)
+check "the federation's story leaves the same records on one node and on two, with only the deployment file changed" \
+  "^2 deployments, 0 failed" \
+  python3 -I "$T/evidence/run_deployment.py" "$F/verification/SCENARIO_WEB.json" "$F/deployment/ONE_NODE.json" "$F/deployment/TWO_NODES.json" \
+  --store "$INTO/snapshots" --work "$TMP/deployment" --workspace "$W" --secrets "$INTO/data/platform/secrets" --same-as "$INTO/data/federations/web" --port 7940
+# the link: each member on a node of its own, with its own store and key pair, over the encrypted link.
 # SF-01 to SF-04 hold as on one platform, and each member refuses a forged post (SF-13, SF-18)
-check "the pair runs as two serve processes over the link: SF-01 to SF-04 hold as on one platform, and each member refuses a forged post (SF-13, SF-18)" "cases, 0 failed" \
+check "each member runs on its own node over the encrypted link: SF-01 to SF-04 hold as on one platform, and each member refuses a forged post (SF-13, SF-18)" "cases, 0 failed" \
   python3 -I "$T/evidence/run_federation_link.py" "$FM" "$F/verification/CASES_WEB.json" --store "$INTO/snapshots" \
   --work "$TMP/federation_link" --evidence "$INTO/evidence" --fuel $FUEL --workspace "$W" --token "$INTO/data/platform/operator.token" \
   --secrets "$INTO/data/platform/secrets" --port 7980

@@ -10,9 +10,9 @@
 # data/federations/web/, with the ten people of the cast registered, their KYC decided, wallets
 # opened, shop stock and orders. A drive keeps every change people make, until --fresh or --empty.
 #
-# One serve process runs the four members manifest version 1 pins, at http://127.0.0.1:7879/
-# (D139). Between requests it relays and delivers, so a registration completes and KYC opens the
-# wallets on their own. The stores live in data/drive/. Ctrl-C stops everything.
+# One node runs the four members manifest version 1 pins, at http://127.0.0.1:7879/, as the default
+# deployment file, web/deployment/ONE_NODE.json, says (D202). Between requests it relays and delivers,
+# so a registration completes and KYC opens the wallets on their own. The stores live in data/drive/. Ctrl-C stops everything.
 #
 # Mail. By default a stand-in mail server serves the mailbox owner's inbox, which starts with three
 # letters from the cast. Mail sent to the mailbox's own address lands in its inbox, and every
@@ -147,8 +147,17 @@ rm -f "$SIGNIN_SECRETS"
 PIDS+=($!)
 for _ in $(seq 1 50); do [ -s "$SIGNIN_SECRETS" ] && break; sleep 0.1; done
 [ -s "$SIGNIN_SECRETS" ] || { echo "testdrive.sh: the sign-in door failed to start; see $DATA/signin.log" >&2; stop 1; }
-"$X/serve" "${RELEASES[@]}" --data "$DATA" --evidence "$EVIDENCE" --fuel 1000000 --port $PORT --federation "$FM" --guide "$GUIDE" \
-  --signin-mail "$SIGNIN_SECRETS" --outbox "$DATA/signin_sent.json" > "$DATA/serve.log" 2>&1 &
+# the default deployment, with the folders this drive uses
+python3 -I - "$W/pgc-ri2-conformance/web/deployment/ONE_NODE.json" "$DATA/deployment.json" "$STORE" "$DATA" "$EVIDENCE" "$GUIDE" <<'PLACE' || stop 1
+import json, os, sys
+given, placed, store, data, evidence, guide = sys.argv[1], sys.argv[2], *map(os.path.abspath, sys.argv[3:])
+d = json.load(open(given))
+node = d["nodes"]["home"]
+node.update(store=store, data=data, evidence=evidence)
+node["pages"].update(signin_mail=data + "/platform/signin.secrets", outbox=data + "/signin_sent.json", guide=guide)
+json.dump(d, open(placed, "w"), indent=2)
+PLACE
+"$X/serve" --deployment "$DATA/deployment.json" --node home > "$DATA/serve.log" 2>&1 &
 PIDS+=($!)
 server=$!
 started=no

@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_BINDING
 name: web_mail_client.0@signed_federated.0
-baseline: 83f689e14a57a9bc054b8a8bd54aeca7911135330700d1517e8a42dc2f4fa5da
+baseline: a7d4843b05de9d9e64a13e059eaa58dd2c322205652554316b30270efa7a0a4e
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
@@ -14,8 +14,8 @@ candidates:
   - {identity: web_mail_client::DEGS_SEND_NOTICE, file: ../registry/domain-binding/GRANT_SET/DEGS_SEND_NOTICE.yaml, sha256: 817bb00586e12bd03e3d27aefb87ac02676eeff2feca2492b5e3e012084c830a}
   - {identity: web_mail_client::DEID_MAILBOX_OWNER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_MAILBOX_OWNER.yaml, sha256: 6221d57cbf55ac72a70f34a5e3d27ac98d8660280d70f378010f414c21c51c1d}
   - {identity: web_mail_client::DEID_WEB_CONTACTS, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_CONTACTS.yaml, sha256: d626968bd681353bd915c3f0d4aefc68eeb941096516f31652456110c2124a9c}
-  - {identity: web_mail_client::DERB_LIST_INBOX, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_LIST_INBOX.yaml, sha256: 8e6ab1a0e3e5ee6f91fc0b66211c1160d4eee0f00fc21b7013739064f2b75f31}
-  - {identity: web_mail_client::DERB_MARK_MESSAGE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_MARK_MESSAGE.yaml, sha256: 639061b6275c6c1fc1a0f234bea9e0b9f3844b2c753101be65e97ffbec8239d8}
-  - {identity: web_mail_client::DERB_OPEN_MESSAGE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_OPEN_MESSAGE.yaml, sha256: a7567e75eb17891960e0fb3e2f974b2cebd68d56eaad477fc19d8a0eb5bc0851}
-  - {identity: web_mail_client::DERB_SEND_MESSAGE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_SEND_MESSAGE.yaml, sha256: a6218c6e8da58c9a428808f6eca30c1379b57209e3cf91e82b407590db1b1dde}
-  - {identity: web_mail_client::DERB_SEND_NOTICE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_SEND_NOTICE.yaml, sha256: 25f46f6a455bff668b6bdb4da50bf5b17084b42c7f758fa1b5fce3eff81520fb}
+  - {identity: web_mail_client::DERB_LIST_INBOX, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_LIST_INBOX.yaml, sha256: 289234530a9722dc917f27bf4b426154c296d2cbd1e0a3b624c3f3fbeb4207d6}
+  - {identity: web_mail_client::DERB_MARK_MESSAGE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_MARK_MESSAGE.yaml, sha256: 7b9c3f4203dad43213f48ccf24fc46beedf2fe137979062579e9783c3bfdc50e}
+  - {identity: web_mail_client::DERB_OPEN_MESSAGE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_OPEN_MESSAGE.yaml, sha256: 95e2c7d73979e1ab13551975f3919167bf0a0e5f68e75ad2954a827ae5fa2b60}
+  - {identity: web_mail_client::DERB_SEND_MESSAGE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_SEND_MESSAGE.yaml, sha256: ceb22f7f9062c15c9e74d20bebcde336865dbd313e3f9c180df037b7915dd7a3}
+  - {identity: web_mail_client::DERB_SEND_NOTICE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_SEND_NOTICE.yaml, sha256: 07a5d3fd312695c3b1c4ce44f9203e77040a8196d6073376e4c330affc82dda8}
