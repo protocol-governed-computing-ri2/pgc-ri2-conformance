@@ -1,0 +1,45 @@
+# tools/release/build_packages.py in pgc-ri2-transformation builds this package.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgc-ri2-conformance"
+version = "12.0.0"
+description = "RI-2 conformance systems: five domains, one federation, their cases and the demo"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Bhash Ganti", email = "bachipeachy@gmail.com" }]
+keywords = ["protocol-governed-computing", "pgc", "conformance", "federation"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://omnibachi.org/"
+Repository = "https://github.com/protocol-governed-computing-ri2/pgc-ri2-conformance"
+Standard = "https://doi.org/10.5281/zenodo.25702150"
+
+[tool.setuptools]
+packages = ["pgc_ri2_conformance"]
+package-dir = { "pgc_ri2_conformance" = "." }
+
+[tool.setuptools.package-data]
+pgc_ri2_conformance = [
+  "cast/*",
+  "web/**/*",
+  "web_contacts/**/*",
+  "web_fun/**/*",
+  "web_mail_client/**/*",
+  "web_shop/**/*",
+  "web_wallet/**/*",
+  "earlier/**/*",
+  "components/*",
+  "testdrive.sh",
+  "testdrive.txt",
+]
