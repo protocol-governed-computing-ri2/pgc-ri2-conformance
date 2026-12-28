@@ -19,49 +19,49 @@ empty store. The requests under `given` are the requests of the cases the run ca
 
 ```yaml
 - case: 1
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {page: ""}
   changes: []
 - case: 2
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {page: ""}
   changes: []
 - case: 3
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {page: "2"}
   changes: []
 - case: 4
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {page: "two"}
   changes: []
 - case: 5
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {page: "0"}
   changes: []
 - case: 6
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {page: " 1 "}
   changes: []
 - case: 7
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {page: ""}
   changes: []
 - case: 8
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {page: ""}
@@ -72,37 +72,37 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {page: ""}
   changes: []
 - case: 10
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "2"}
   changes: []
 - case: 11
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "7"}
   changes: []
 - case: 12
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "two"}
   changes: []
 - case: 13
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "01"}
   changes: []
 - case: 14
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "1"}
   changes: []
 - case: 15
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "1"}
@@ -113,55 +113,55 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {message: "1"}
   changes: []
 - case: 17
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "2", mark: "read"}
   changes: []
 - case: 18
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "1", mark: "read"}
   changes: []
 - case: 19
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "2", mark: "flagged"}
   changes: []
 - case: 20
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "1", mark: "unread"}
   changes: []
 - case: 21
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "7", mark: "read"}
   changes: []
 - case: 22
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "two", mark: "read"}
   changes: []
 - case: 23
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "1", mark: "starred"}
   changes: []
 - case: 24
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "1", mark: "read"}
   changes: []
 - case: 25
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {message: "1", mark: "read"}
@@ -172,43 +172,43 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {message: "1", mark: "read"}
   changes: []
 - case: 27
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {to: "friend@example.org", subject: "Hello", text: "See you soon."}
   changes: []
 - case: 28
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {to: "friend@example.org, other@example.org", subject: "Hello", text: "See you soon."}
   changes: []
 - case: 29
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {to: "friend@example.org", subject: "", text: ""}
   changes: []
 - case: 30
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {to: "nobody", subject: "Hello", text: ""}
   changes: []
 - case: 31
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {to: "", subject: "Hello", text: ""}
   changes: []
 - case: 32
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {to: "friend@example.org", subject: "Hello", text: ""}
   changes: []
 - case: 33
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {to: "friend@example.org", subject: "Hello", text: ""}
@@ -224,7 +224,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {reference: "9e1c47b2"}
   changes: []
 - case: 36
-  caller: "fakepeachy@gmail.com"
+  caller: "bachi.peachy@omnibachi.org"
   acting_as: "mailbox owner"
   given: []
   request: {reference: "9e1c47b2"}

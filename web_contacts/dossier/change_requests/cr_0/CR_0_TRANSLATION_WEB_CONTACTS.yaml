@@ -13,7 +13,7 @@ actor.person:
   value:
     actor: person
     kind: person
-    sample_name: fakepeachy@gmail.com
+    sample_name: bachi.peachy@omnibachi.org
     identified_by: a mailed link
     proves:
       - controls the address
@@ -38,7 +38,7 @@ actor.contacts_administrator:
   value:
     actor: contacts administrator
     kind: role
-    sample_name: bachipeachy@gmail.com
+    sample_name: owner@omnibachi.org
     identified_by: a mailed link
     proves:
       - controls the address
@@ -273,7 +273,7 @@ profile.authority:
   value:
     authority:
       basis: web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
-      owner: bachipeachy@gmail.com
+      owner: owner@omnibachi.org
 profile.depends_on:
   kind: depends_on
   title: Which other domains does it read?
@@ -978,12 +978,12 @@ register_contact/case.wants_wallet:
     request:
       first name: Bachi
       last name: Peachy
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
       web wallet: true
     then: contact registered
     shows:
       message: Thank you for registering. We will send another email after a wallet is set up.
-    keeps: a contact at registered, with web wallet Yes and registration email fakepeachy@gmail.com, and a trail entry
+    keeps: a contact at registered, with web wallet Yes and registration email bachi.peachy@omnibachi.org, and a trail entry
     because: no contact uses the address; the event carries web wallet Yes, which slice 2's KYC review hears
 register_contact/case.wallet_left_out:
   kind: case
@@ -1026,11 +1026,11 @@ register_contact/case.one_name:
   value:
     when: register contact
     caller: person
-    signed_in_as: centristuprising@gmail.com
+    signed_in_as: bachi@omnibachi.org
     given: no contacts
     request:
       first name: Bachi
-      current email: centristuprising@gmail.com
+      current email: bachi@omnibachi.org
       web wallet: true
     then: contact registered
     shows:
@@ -1057,7 +1057,7 @@ register_contact/case.already_registered:
     given: the contact of register_contact/case.wants_wallet
     request:
       first name: Bachi
-      current email: " FakePeachy@Gmail.com "
+      current email: " Bachi.Peachy@Omnibachi.org "
     then: refused, email already registered
     shows:
       message: This email address is already registered. Please log in.
@@ -1204,12 +1204,12 @@ register_contact/case.administrator_registers:
   value:
     when: register contact
     caller: person
-    signed_in_as: bachipeachy@gmail.com
+    signed_in_as: owner@omnibachi.org
     given: no contacts
     request:
       first name: Bhash
       last name: Ganti
-      current email: bachipeachy@gmail.com
+      current email: owner@omnibachi.org
       web wallet: true
     then: contact registered
     shows:
@@ -1236,7 +1236,7 @@ view_contact/case.own_contact:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact viewed
     keeps: a trail entry
     because: the contact's current email is the caller's
@@ -1255,7 +1255,7 @@ view_contact/case.another_contact:
   since: CR_0
   value:
     when: view contact
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - register_contact/case.wallet_left_out
@@ -1287,7 +1287,7 @@ view_contact/case.unnamed_caller:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Not authorized.
@@ -1330,7 +1330,7 @@ list_contacts/case.person_may_not_list:
   since: CR_0
   value:
     when: list contacts
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
@@ -1362,10 +1362,10 @@ change_contact_email/case.changes_email:
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
-      current email: fakepeachy+new@gmail.com
+      contact: bachi.peachy@omnibachi.org
+      current email: bachi.peachy+new@omnibachi.org
     then: contact email changed
-    keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
+    keeps: the contact with current email bachi.peachy+new@omnibachi.org and registration email bachi.peachy@omnibachi.org, and a trail entry
     because: no contact uses the new address
 change_contact_email/case.email_taken:
   kind: case
@@ -1390,7 +1390,7 @@ change_contact_email/case.email_taken:
       - complete_registration/case.notice_sent
     given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
       current email: gomer.adams@omnibachi.org
     then: refused, email already registered
     shows:
@@ -1413,14 +1413,14 @@ change_contact_email/case.invalid_email:
   since: CR_0
   value:
     when: change contact email
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
-      current email: fakepeachy@gmail
+      contact: bachi.peachy@omnibachi.org
+      current email: bachi.peachy@omnibachi
     then: refused
     shows:
       message: Please check your current email.
@@ -1446,8 +1446,8 @@ change_contact_email/case.unnamed_caller:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      contact: fakepeachy@gmail.com
-      current email: fakepeachy+new@gmail.com
+      contact: bachi.peachy@omnibachi.org
+      current email: bachi.peachy+new@omnibachi.org
     then: refused
     shows:
       message: Not authorized.
@@ -1477,7 +1477,7 @@ register_contact/case.registration_email_stays_taken:
     request:
       first name: Bachi
       last name: Peachy
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: refused, email already registered
     shows:
       message: This email address is already registered. Please log in.
@@ -1505,7 +1505,7 @@ forget_contact/case.person_forgets:
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is deleted.
@@ -1531,7 +1531,7 @@ forget_contact/case.unnamed_caller:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Not authorized.
@@ -1561,7 +1561,7 @@ register_contact/case.address_free_after_forget:
     request:
       first name: Bachi
       last name: Peachy
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
       web wallet: true
     then: contact registered
     shows:
@@ -1617,7 +1617,7 @@ verify_person/case.registered:
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: person verified
     keeps: a trail entry
     because: a registered contact has the address
@@ -1656,12 +1656,12 @@ verify_person/case.only_web_fun:
   since: CR_0
   value:
     when: verify person
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Not authorized.
@@ -1748,7 +1748,7 @@ complete_registration/case.person_may_not_complete:
   since: CR_0
   value:
     when: complete registration
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet, awaiting notice
@@ -1847,7 +1847,7 @@ retry_notice/case.administrator_retries:
       - fail_notice/case.notice_not_sent
     given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: notice retried
     shows:
       message: The notice is on its way again.
@@ -1867,13 +1867,13 @@ retry_notice/case.person_may_not_retry:
   since: CR_0
   value:
     when: retry notice
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - fail_notice/case.notice_not_sent
     given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Not authorized.
@@ -1898,7 +1898,7 @@ retry_notice/case.pending_not_retried:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet, awaiting notice
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: refused, notice not failed
     shows:
       message: Only a failed notice is retried.
@@ -1924,7 +1924,7 @@ confirm_non_delivery/case.administrator_confirms:
       - mark_notice_uncertain/case.answer_lost
     given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: non-delivery confirmed
     keeps: the contact at notice failed, and a trail entry
     because: the administrator checked with the person
@@ -1942,13 +1942,13 @@ confirm_non_delivery/case.person_may_not_confirm:
   since: CR_0
   value:
     when: confirm non-delivery
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - mark_notice_uncertain/case.answer_lost
     given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Not authorized.
@@ -2041,7 +2041,7 @@ verify_person/case.notice_waits:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet, awaiting notice
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: person verified
     keeps: a trail entry
     because: the answer is not registered while the notice waits
@@ -2088,7 +2088,7 @@ forget_contact/case.notice_waits:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet, awaiting notice
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is deleted.
@@ -2114,7 +2114,7 @@ forget_contact/case.notice_failed:
       - fail_notice/case.notice_not_sent
     given: the contact of register_contact/case.wants_wallet, at notice failed as in fail_notice/case.notice_not_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is deleted.
@@ -2140,7 +2140,7 @@ forget_contact/case.notice_uncertain:
       - mark_notice_uncertain/case.answer_lost
     given: the contact of register_contact/case.wants_wallet, at notice uncertain as in mark_notice_uncertain/case.answer_lost
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is deleted.
@@ -2188,9 +2188,9 @@ forget_contact/case.changed_email:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
       - change_contact_email/case.changes_email
-    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email fakepeachy+new@gmail.com as in change_contact_email/case.changes_email
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email bachi.peachy+new@omnibachi.org as in change_contact_email/case.changes_email
     request:
-      contact: fakepeachy+new@gmail.com
+      contact: bachi.peachy+new@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is deleted.
@@ -2218,11 +2218,11 @@ register_contact/case.inherits_nothing:
     given: the contact of register_contact/case.wants_wallet, which changed its email as in change_contact_email/case.changes_email and was forgotten as in forget_contact/case.changed_email
     request:
       first name: Liam
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: contact registered
     shows:
       message: Thank you for registering.
-    keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
+    keeps: a new contact at awaiting notice, with a new contact id and registration email bachi.peachy@omnibachi.org
     because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
 register_contact/case.taken_address_of_another:
   kind: case
@@ -2247,7 +2247,7 @@ register_contact/case.taken_address_of_another:
     request:
       first name: Isha
       last name: Adams
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Sign in with the email address you want to register.
@@ -2274,7 +2274,7 @@ register_contact/case.free_address_of_another:
     request:
       first name: Isha
       last name: Adams
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Sign in with the email address you want to register.

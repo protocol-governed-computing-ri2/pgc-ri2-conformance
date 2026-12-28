@@ -28,7 +28,7 @@
 9. `scope.subdomains` · web_wallet has two subdomains. The identity subdomain keeps the users: each User_ID and its contact reference. The wallet subdomain keeps the wallets. Each runs its own workflows, and changes only its own records.
 10. `scope.person` · A person signs in once. When they open web_wallet's pages, the platform asks web_contacts for web_wallet's reference for them, and web_wallet sees them only under that reference. web_wallet never learns their name or email address. A person lists their own wallets, and never reaches another person's wallet.
 11. `scope.later` · This change leaves out personal profiles, KYC and its evidence, which web_contacts keeps; a wallet address worked out from a key, holding keys, balances and transactions, so until then each wallet's address is an opaque account number that no ether, bitcoin or dollar can reach; what a closed wallet does with money, which waits until wallets hold money; a pseudonymous identity for any domain but web_wallet; paying web_shop from a wallet; telling web_contacts that the wallets opened, and the wallet notice; and a person opening another wallet themselves. Nothing waits on a decision.
-12. `scope.owner_principal` · Bhash Ganti, `bachipeachy@gmail.com`, owns web_wallet. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
+12. `scope.owner_principal` · Bhash Ganti, `owner@omnibachi.org`, owns web_wallet. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
 
 | Name | Later change | What it does |
 | --- | --- | --- |

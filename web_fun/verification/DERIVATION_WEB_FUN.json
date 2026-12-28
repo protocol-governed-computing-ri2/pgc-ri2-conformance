@@ -28,8 +28,8 @@
     }
    ],
    "module": "d89c02281ef98b86bdbc0d353f926683a5e70bf9e92a2374fce76a9c3984757b",
-   "record": "e5843b3a977e9e3ae72f54018452b45ba988382592a7dc545ae48386c318f332",
-   "snapshot": "a57fd8670938dc621fea9d5cdd7d824d3a037ca66a3459b47aac8628859cb4a7",
+   "record": "23cefc7124869888392d59c374bd5e37ecf9256358c8871d61c5f89833e50970",
+   "snapshot": "4d08f6d78a0e958a9da05de221883a8d7de03bfd4f8d36fea10c41c6be8fd8f7",
    "why": ""
   },
   {
@@ -57,14 +57,14 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "f118a8fc6735ec828d16346670c0538539f07b9b34bc3933b39cdaca29fffd37",
-   "snapshot": "a57fd8670938dc621fea9d5cdd7d824d3a037ca66a3459b47aac8628859cb4a7",
+   "record": "e66b3e1aed103e426d1cd5672a97ed8184b97793510c1dd2a0ddbf3bcd6ea2cb",
+   "snapshot": "4d08f6d78a0e958a9da05de221883a8d7de03bfd4f8d36fea10c41c6be8fd8f7",
    "why": ""
   }
  ],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_FUN.md",
-  "sha256": "c0f785823f3452f5359b8d918597704caee9eb646dce866b0b3494917aa183c6"
+  "sha256": "76128615e0cf768462539b48781528f420ab9bf75390b7e49a431b86a77eccb7"
  },
  "domain": "web_fun",
  "elements": [
@@ -286,7 +286,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_realization_binding",
-   "sha256": "cb4bac0b9bc6f8624c90f5d74c560da2ca17f70882785fea544b9863cd319aa3"
+   "sha256": "a6378ea0764c02100c9da6d74cc0746ae424b3b3acec9bfd03e88a142074b805"
   },
   {
    "answers": [
@@ -301,7 +301,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_realization_binding",
-   "sha256": "9d6dc307199991a6bb762ce9f48243562a78fad6f194c18c4239044892609d64"
+   "sha256": "ba072714707e51d545f0fdd4dd2d90b25717f41627c7a8cd3c83d9b2d21ab777"
   },
   {
    "answers": [
@@ -321,7 +321,7 @@
   {
    "answers": [
     {
-     "digest": "c4f9389889273405cf57d95b4ca9e443eb5e3b580b4f98c6970cef074156ae7f",
+     "digest": "b531baf9358473b01903931a84d871d54098a5195d3e59a6ea9fcd86e8570e08",
      "question": "B-2"
     }
    ],
@@ -331,7 +331,7 @@
    ],
    "identity": "web_fun::DPAU_WEB_FUN",
    "kind": "domain_authority",
-   "sha256": "5858f35491d6d69c388dd2c89bdfc018cf58303649dd5241c8c786f3b8d25420"
+   "sha256": "2ca9ef282b6914f640c2e9aebe54fe331908bc80bd7fe99d3e3c79f227148215"
   },
   {
    "answers": [
@@ -371,7 +371,7 @@
      "question": "B-1"
     },
     {
-     "digest": "c4f9389889273405cf57d95b4ca9e443eb5e3b580b4f98c6970cef074156ae7f",
+     "digest": "b531baf9358473b01903931a84d871d54098a5195d3e59a6ea9fcd86e8570e08",
      "question": "B-2"
     },
     {
@@ -389,7 +389,7 @@
    ],
    "identity": "web_fun::DPNP_WEB_FUN",
    "kind": "domain_profile",
-   "sha256": "73ba6f262d2a5e97f98ed745fab702e8bef3006338c7ebe5ef57800ab6f75d51"
+   "sha256": "0e53d9921b68bd2ca05e90a922bccf2c5bf14f0b3d2d2a8366e1bbca12631125"
   },
   {
    "answers": [
@@ -589,7 +589,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_FUN.md",
   "identity": "web_fun::DOMAIN_LEDGER_WEB_FUN",
-  "sha256": "8f6227b200c7cfb51348403e0d8a684a5bb47b7e66d9b86de9789a2dbf61dba6"
+  "sha256": "cf31a77c0dadff39e7b4627f065377e02713f2e27c5169b5074672e6b212f69d"
  },
  "measures": {
   "declaration": {
@@ -620,8 +620,8 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "0cfdd543ebf370af51b71140716269894ea2bb2a529a00b6ca873cb6ff6ea732",
-   "snapshot": "13113aac0d8d67dfe8cfa39820938956feeb6dd12d478cef9eb008bc1d9e0e00",
+   "record": "9b44090b3e8a891662d3cf8cf44dd003e5d5589266f98326e516580ca40b2b6c",
+   "snapshot": "f1a3d97a326fb15fa59e3e801d83d1088649d24d6e4fcf134203ea7e25b8bd59",
    "why": ""
   }
  ],

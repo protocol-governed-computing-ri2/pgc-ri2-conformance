@@ -166,7 +166,7 @@ profile.authority:
   value:
     authority:
       basis: web_fun keeps the Collatz runs its users ask for, so its owner decides every change to its rules.
-      owner: bachipeachy@gmail.com
+      owner: owner@omnibachi.org
 profile.application_support:
   kind: application_support
   title: Result log

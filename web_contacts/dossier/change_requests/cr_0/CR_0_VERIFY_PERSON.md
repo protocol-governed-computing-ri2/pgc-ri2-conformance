@@ -37,8 +37,8 @@
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.registered` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | `fakepeachy@gmail.com` | Registered |
-| `case.notice_waits` | Bachi Peachy registered, awaiting notice | `fakepeachy@gmail.com` | Not registered |
+| `case.registered` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | `bachi.peachy@omnibachi.org` | Registered |
+| `case.notice_waits` | Bachi Peachy registered, awaiting notice | `bachi.peachy@omnibachi.org` | Not registered |
 | `case.not_registered` | – | web_fun verifies `liam.adams@omnibachi.org` | `end.verified`: not registered |
-| `case.only_web_fun` | Bachi Peachy registered | Bachi Peachy verifies `fakepeachy@gmail.com` | `rule.permission` |
+| `case.only_web_fun` | Bachi Peachy registered | Bachi Peachy verifies `bachi.peachy@omnibachi.org` | `rule.permission` |
 | `case.blank_address` | Bachi Peachy registered | web_fun verifies an address of spaces only | `end.verified`: not registered |

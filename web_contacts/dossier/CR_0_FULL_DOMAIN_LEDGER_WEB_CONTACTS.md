@@ -167,7 +167,7 @@ answers: `authority`, with its `basis` and optionally its `owner`, the principal
 ```yaml
 authority:
   basis: web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
-  owner: bachipeachy@gmail.com
+  owner: owner@omnibachi.org
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
@@ -937,12 +937,12 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   request:
     first name: Bachi
     last name: Peachy
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
     web wallet: true
   then: contact registered
   shows:
     message: Thank you for registering. We will send another email after a wallet is set up.
-  keeps: a contact at registered, with web wallet Yes and registration email fakepeachy@gmail.com, and a trail entry
+  keeps: a contact at registered, with web wallet Yes and registration email bachi.peachy@omnibachi.org, and a trail entry
   because: no contact uses the address; the event carries web wallet Yes, which slice 2's KYC review hears
 - when: register contact
   caller: person
@@ -959,11 +959,11 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: web wallet left out means No
 - when: register contact
   caller: person
-  signed_in_as: centristuprising@gmail.com
+  signed_in_as: bachi@omnibachi.org
   given: no contacts
   request:
     first name: Bachi
-    current email: centristuprising@gmail.com
+    current email: bachi@omnibachi.org
     web wallet: true
   then: contact registered
   shows:
@@ -975,7 +975,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   given: the contact of register_contact/case.wants_wallet
   request:
     first name: Bachi
-    current email: " FakePeachy@Gmail.com "
+    current email: " Bachi.Peachy@Omnibachi.org "
   then: refused, email already registered
   shows:
     message: This email address is already registered. Please log in.
@@ -1044,12 +1044,12 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: a person signs in before they start anything (S0, policy.sign_in)
 - when: register contact
   caller: person
-  signed_in_as: bachipeachy@gmail.com
+  signed_in_as: owner@omnibachi.org
   given: no contacts
   request:
     first name: Bhash
     last name: Ganti
-    current email: bachipeachy@gmail.com
+    current email: owner@omnibachi.org
     web wallet: true
   then: contact registered
   shows:
@@ -1060,12 +1060,12 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: contact viewed
   keeps: a trail entry
   because: the contact's current email is the caller's
 - when: view contact
-  caller: fakepeachy@gmail.com
+  caller: bachi.peachy@omnibachi.org
   given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
   request:
     contact: gomer.adams@omnibachi.org
@@ -1078,7 +1078,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
@@ -1092,7 +1092,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   keeps: a trail entry
   because: with no stage given, the list holds every contact
 - when: list contacts
-  caller: fakepeachy@gmail.com
+  caller: bachi.peachy@omnibachi.org
   given: the contact of register_contact/case.wants_wallet
   request: {}
   then: refused
@@ -1104,16 +1104,16 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: fakepeachy@gmail.com
-    current email: fakepeachy+new@gmail.com
+    contact: bachi.peachy@omnibachi.org
+    current email: bachi.peachy+new@omnibachi.org
   then: contact email changed
-  keeps: the contact with current email fakepeachy+new@gmail.com and registration email fakepeachy@gmail.com, and a trail entry
+  keeps: the contact with current email bachi.peachy+new@omnibachi.org and registration email bachi.peachy@omnibachi.org, and a trail entry
   because: no contact uses the new address
 - when: change contact email
   caller: person
   given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
     current email: gomer.adams@omnibachi.org
   then: refused, email already registered
   shows:
@@ -1121,11 +1121,11 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   keeps: only a trail entry
   because: Gomer's contact uses the address
 - when: change contact email
-  caller: fakepeachy@gmail.com
+  caller: bachi.peachy@omnibachi.org
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: fakepeachy@gmail.com
-    current email: fakepeachy@gmail
+    contact: bachi.peachy@omnibachi.org
+    current email: bachi.peachy@omnibachi
   then: refused
   shows:
     message: Please check your current email.
@@ -1135,8 +1135,8 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: fakepeachy@gmail.com
-    current email: fakepeachy+new@gmail.com
+    contact: bachi.peachy@omnibachi.org
+    current email: bachi.peachy+new@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
@@ -1148,7 +1148,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   request:
     first name: Bachi
     last name: Peachy
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
   then: refused, email already registered
   shows:
     message: This email address is already registered. Please log in.
@@ -1158,7 +1158,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -1168,7 +1168,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
@@ -1180,7 +1180,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   request:
     first name: Bachi
     last name: Peachy
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
     web wallet: true
   then: contact registered
   shows:
@@ -1201,7 +1201,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: web_fun
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
   then: person verified
   keeps: a trail entry
   because: a registered contact has the address
@@ -1214,10 +1214,10 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   keeps: a trail entry
   because: the answer is not registered, and the member refuses Liam
 - when: verify person
-  caller: fakepeachy@gmail.com
+  caller: bachi.peachy@omnibachi.org
   given: the contact of register_contact/case.wants_wallet
   request:
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
@@ -1248,7 +1248,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   keeps: the contact at registered, and a trail entry
   because: the notice reached the person
 - when: complete registration
-  caller: fakepeachy@gmail.com
+  caller: bachi.peachy@omnibachi.org
   given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
     contact: @register_contact/case.wants_wallet
@@ -1287,17 +1287,17 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: notice retried
   shows:
     message: The notice is on its way again.
   keeps: the contact at awaiting notice, a new notice request, and a trail entry
   because: a failed notice may be sent again
 - when: retry notice
-  caller: fakepeachy@gmail.com
+  caller: bachi.peachy@omnibachi.org
   given: the contact of register_contact/case.wants_wallet, whose notice failed as in fail_notice/case.notice_not_sent
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
@@ -1307,7 +1307,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: refused, notice not failed
   shows:
     message: Only a failed notice is retried.
@@ -1317,15 +1317,15 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: non-delivery confirmed
   keeps: the contact at notice failed, and a trail entry
   because: the administrator checked with the person
 - when: confirm non-delivery
-  caller: fakepeachy@gmail.com
+  caller: bachi.peachy@omnibachi.org
   given: the contact of register_contact/case.wants_wallet, whose notice is uncertain as in mark_notice_uncertain/case.answer_lost
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
@@ -1361,7 +1361,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: web_fun
   given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
   then: person verified
   keeps: a trail entry
   because: the answer is not registered while the notice waits
@@ -1379,7 +1379,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: person
   given: the contact of register_contact/case.wants_wallet, awaiting notice
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -1389,7 +1389,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, at notice failed as in fail_notice/case.notice_not_sent
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -1399,7 +1399,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   caller: contacts administrator
   given: the contact of register_contact/case.wants_wallet, at notice uncertain as in mark_notice_uncertain/case.answer_lost
   request:
-    contact: fakepeachy@gmail.com
+    contact: bachi.peachy@omnibachi.org
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -1415,9 +1415,9 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the contact is deleted, so no notice is pending for it
 - when: forget contact
   caller: contacts administrator
-  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email fakepeachy+new@gmail.com as in change_contact_email/case.changes_email
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email bachi.peachy+new@omnibachi.org as in change_contact_email/case.changes_email
   request:
-    contact: fakepeachy+new@gmail.com
+    contact: bachi.peachy+new@omnibachi.org
   then: contact forgotten
   shows:
     message: The contact is deleted.
@@ -1428,11 +1428,11 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   given: the contact of register_contact/case.wants_wallet, which changed its email as in change_contact_email/case.changes_email and was forgotten as in forget_contact/case.changed_email
   request:
     first name: Liam
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
   then: contact registered
   shows:
     message: Thank you for registering.
-  keeps: a new contact at awaiting notice, with a new contact id and registration email fakepeachy@gmail.com
+  keeps: a new contact at awaiting notice, with a new contact id and registration email bachi.peachy@omnibachi.org
   because: forgetting erased the old contact's registration email, so the address is free and the new contact starts empty
 - when: register contact
   caller: person
@@ -1441,7 +1441,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   request:
     first name: Isha
     last name: Adams
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
   then: refused
   shows:
     message: Sign in with the email address you want to register.
@@ -1454,7 +1454,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   request:
     first name: Isha
     last name: Adams
-    current email: fakepeachy@gmail.com
+    current email: bachi.peachy@omnibachi.org
   then: refused
   shows:
     message: Sign in with the email address you want to register.

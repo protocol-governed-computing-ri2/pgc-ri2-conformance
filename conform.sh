@@ -399,7 +399,7 @@ check "the build refuses each planted breach of a ledger law in web_wallet's CR_
 WW=$INTO/snapshots/signed_federated.0/web_wallet/releases/0/binding
 RD=$TMP/wallet_roles
 mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW" --data "$RD" > /dev/null 2>&1
-OWNER=bachipeachy@gmail.com
+OWNER=owner@omnibachi.org
 GOMER=gomer.adams@omnibachi.org
 held_run() { "$X/run" "$WW" wallet.list --signed-in "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL; }
 check "only web_wallet's owner assigns a role" "Only the owner of web_wallet assigns or revokes its roles" \
@@ -437,10 +437,10 @@ check "construction refuses each planted breach of an event path, a join or a de
 WS=$INTO/snapshots/signed_federated.0/web_shop/releases/0/binding
 SRD=$TMP/shop_roles
 mkdir -p "$SRD/platform/secrets" && cp "$INTO/data/platform/secrets/web_shop.secret" "$SRD/platform/secrets/" && "$X/activate" "$WS" --data "$SRD" > /dev/null 2>&1
-shop_role() { "$X/roles" "$1" "$WS" --data "$SRD" --evidence "$INTO/evidence" --by bachipeachy@gmail.com "$2" "$3"; }
+shop_role() { "$X/roles" "$1" "$WS" --data "$SRD" --evidence "$INTO/evidence" --by owner@omnibachi.org "$2" "$3"; }
 check "the owner gives Isha the shopkeeper role" "shopkeeper is assigned" shop_role assign isha.adams@omnibachi.org shopkeeper
 check "the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper" "keeps apart from warehouse" \
-  bash -c "'$X/roles' assign '$WS' --data '$SRD' --evidence '$INTO/evidence' --by bachipeachy@gmail.com isha.adams@omnibachi.org warehouse; [ \$? -eq 1 ]"
+  bash -c "'$X/roles' assign '$WS' --data '$SRD' --evidence '$INTO/evidence' --by owner@omnibachi.org isha.adams@omnibachi.org warehouse; [ \$? -eq 1 ]"
 check "the owner gives Liam the warehouse role" "warehouse is assigned" shop_role assign liam.adams@omnibachi.org warehouse
 check "the owner cannot give one person both roles web_shop keeps apart, and that person commands nothing in the second (G9)" "cases, 0 failed" \
   python3 -I "$T/tests/runtime_cases.py" "$X/run-state-cases" "$WS" "$SD/verification/defects/RUNTIME_DEFECTS.json" --evidence "$INTO/evidence" --fuel $FUEL
@@ -506,7 +506,7 @@ check "construction refuses each planted federation defect (F1 to F3, F5 to F10)
 check "each start refuses a breach of a promise the platform makes about its roles: the signing key, evidence, connections and links" "^[0-9]+ cases, 0 failed" \
   python3 -I "$T/tests/promise_cases.py" "$X" "$SNAP" "$FM0" --data "$INTO/data"
 check "run refuses a release the manifest does not pin" "pins no member whose seal is" \
-  bash -c "$X/run $SNAP contacts.list --signed-in bachipeachy@gmail.com --role 'contacts administrator' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM 2>&1; true"
+  bash -c "$X/run $SNAP contacts.list --signed-in owner@omnibachi.org --role 'contacts administrator' --data $TMP/federation_refused --evidence $INTO/evidence --fuel $FUEL --federation $FM 2>&1; true"
 # one registration across the pair: the request, the ask for the address, the send on the stand-in
 # mail server, and the reply that completes the registration. Then serve takes both members and the manifest
 federation_probe() {
@@ -597,8 +597,8 @@ front_door() {
   sp=$!
   for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
   for r in "$WC1" "$MC1" "$WW1" "$WS1"; do "$X/activate" "$r" --data "$d/data" > /dev/null 2>&1; done
-  give() { "$X/roles" assign "$1" --data "$d/data" --evidence "$INTO/evidence" --by bachipeachy@gmail.com "$2" "$3" > /dev/null; }
-  give "$WC1" bachipeachy@gmail.com "contacts administrator"
+  give() { "$X/roles" assign "$1" --data "$d/data" --evidence "$INTO/evidence" --by owner@omnibachi.org "$2" "$3" > /dev/null; }
+  give "$WC1" owner@omnibachi.org "contacts administrator"
   give "$WW1" gomer.adams@omnibachi.org "wallet operator"
   give "$WS1" isha.adams@omnibachi.org shopkeeper
   give "$WS1" liam.adams@omnibachi.org warehouse
@@ -608,20 +608,20 @@ front_door() {
   pid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
   # each person signs in by a link the door mails them; staff then act in the roles the owner gave them
-  P=$(signin "$U" "$d/door/signin_sent.json" fakepeachy@gmail.com)
-  Q=$(signin "$U" "$d/door/signin_sent.json" centristuprising@gmail.com)
-  A=$(signin "$U" "$d/door/signin_sent.json" bachipeachy@gmail.com)
+  P=$(signin "$U" "$d/door/signin_sent.json" bachi.peachy@omnibachi.org)
+  Q=$(signin "$U" "$d/door/signin_sent.json" bachi@omnibachi.org)
+  A=$(signin "$U" "$d/door/signin_sent.json" owner@omnibachi.org)
   O=$(signin "$U" "$d/door/signin_sent.json" gomer.adams@omnibachi.org)
   K=$(signin "$U" "$d/door/signin_sent.json" isha.adams@omnibachi.org)
   H=$(signin "$U" "$d/door/signin_sent.json" liam.adams@omnibachi.org)
   txt() { sed 's/<[^>]*>/ /g' | tr -s ' \n' ' '; }
   curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
-    --data-urlencode in.current_email=fakepeachy@gmail.com --data-urlencode in.web_wallet=true | txt | grep -q "Thank you for registering" && n=$((n + 1)) && echo "a person registers through the one server"
+    --data-urlencode in.current_email=bachi.peachy@omnibachi.org --data-urlencode in.web_wallet=true | txt | grep -q "Thank you for registering" && n=$((n + 1)) && echo "a person registers through the one server"
   curl -s -H "$Q" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
-    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true > /dev/null
+    --data-urlencode in.current_email=bachi@omnibachi.org --data-urlencode in.web_wallet=true > /dev/null
   for _ in $(seq 1 100); do [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && break; sleep 0.2; done
   [ "$(grep -c 'DBWF_COMPLETE_REGISTRATION: registration_completed' "$d/serve.log")" -ge 2 ] && n=$((n + 1)) && echo "the one server relays the notices and completes both registrations"
-  curl -s -H "$A" -X POST "$U/op" --data-urlencode operation=contacts.accept_kyc --data-urlencode in.contact=fakepeachy@gmail.com \
+  curl -s -H "$A" -X POST "$U/op" --data-urlencode operation=contacts.accept_kyc --data-urlencode in.contact=bachi.peachy@omnibachi.org \
     --data-urlencode "in.kyc_grounds=passport checked" | txt | grep -q "Acting as contacts administrator.*KYC is accepted" && n=$((n + 1)) && echo "Bhash, acting as the contacts administrator, accepts KYC for the first person"
   for _ in $(seq 1 100); do grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && break; sleep 0.2; done
   grep -q usd_wallet_opened "$d/serve.log" && grep -q btc_wallet_opened "$d/serve.log" && grep -q eth_wallet_opened "$d/serve.log" && n=$((n + 1)) && echo "web_wallet enrolls the person and opens three wallets"
@@ -631,7 +631,7 @@ front_door() {
   curl -s -H "$Q" -X POST "$U/op" --data-urlencode operation=wallet.my_wallets | txt | grep -q "Not authorized" && n=$((n + 1)) && echo "a person with no wallet is refused"
   curl -s -H "$P" "$U/domain?ns=web_wallet" | txt | grep -q "My wallets" && n=$((n + 1)) && echo "web_wallet's page offers the person My wallets"
   curl -s -H "$O" -X POST "$U/op" --data-urlencode operation=wallet.list | txt | grep -q "Records 3" && n=$((n + 1)) && echo "the wallet operator sees every wallet"
-  grep -rq fakepeachy "$d/data/web_wallet" || { n=$((n + 1)); echo "web_wallet's store holds no email address"; }
+  grep -rq bachi.peachy "$d/data/web_wallet" || { n=$((n + 1)); echo "web_wallet's store holds no email address"; }
   ask() { local who=$1 op=$2; shift 2; curl -s -H "$who" -X POST "$U/op" --data-urlencode "operation=$op" "$@" | txt; }
   for _ in $(seq 1 100); do grep -q 'DBWF_COMPLETE_WALLET_NOTICE: wallet_notice_sent' "$d/serve.log" && break; sleep 0.2; done
   ask "$K" shop.add_item --data-urlencode in.title=Teapot --data-urlencode in.price=2400 | grep -q "The item is listed" &&
@@ -643,9 +643,9 @@ front_door() {
     ask "$H" shop.pick_order --data-urlencode in.order=1 | grep -q "The order is picked" && n=$((n + 1)) && echo "the person orders and pays, and the warehouse picks"
   for _ in $(seq 1 50); do ask "$P" shop.my_orders | grep -q shipped && break; sleep 0.2; done
   ask "$P" shop.my_orders | grep -q shipped && n=$((n + 1)) && echo "the shop ships the order, and the person sees it in My orders"
-  grep -rq fakepeachy "$d/data/web_shop" || { n=$((n + 1)); echo "web_shop's store holds no email address"; }
+  grep -rq bachi.peachy "$d/data/web_shop" || { n=$((n + 1)); echo "web_shop's store holds no email address"; }
   # each holding sits under the member's own reference for the person, never their sign-in name
-  python3 -I "$T/evidence/show_store.py" "$d"/data/*/ | grep -Eq "bachipeachy|gomer|isha|liam" || { n=$((n + 1)); echo "no store keeps a staff member's sign-in name"; }
+  python3 -I "$T/evidence/show_store.py" "$d"/data/*/ | grep -Eq "owner@omnibachi|gomer|isha|liam" || { n=$((n + 1)); echo "no store keeps a staff member's sign-in name"; }
   # the owner manages every holding on one page, and the platform still checks each change (D154)
   people() { local who=$1; shift; curl -s -H "$who" -X POST "$U/people" "$@" | txt; }
   curl -s -H "$A" "$U/" | grep -q 'href="/people">People and roles<' && n=$((n + 1)) && echo "the owner's pages link to People and roles"
@@ -674,23 +674,22 @@ web_probe() {
   # the server changes no store, so it refuses one that activation has not brought in line (decision 7)
   "$X/serve" "$R" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port 2>&1 | grep -q "is not ready" && n=$((n + 1)) && echo "the server refuses a store no activation readied"
   "$X/activate" "$R" --data "$d/data" > "$d/activate.log" 2>&1
-  "$X/roles" assign "$R" --data "$d/data" --evidence "$d/evidence" --by bachipeachy@gmail.com bachipeachy@gmail.com "contacts administrator" > /dev/null
+  "$X/roles" assign "$R" --data "$d/data" --evidence "$d/evidence" --by owner@omnibachi.org owner@omnibachi.org "contacts administrator" > /dev/null
   signin_door "$d/door"
   "$X/serve" "$R" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port --signin-mail "$d/door/signin.secrets" > "$d/serve.log" 2>&1 &
   pid=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "$U/" && break; sleep 0.1; done
-  P=$(signin "$U" "$d/door/signin_sent.json" centristuprising@gmail.com)
-  A=$(signin "$U" "$d/door/signin_sent.json" bachipeachy@gmail.com)
+  P=$(signin "$U" "$d/door/signin_sent.json" bachi@omnibachi.org)
+  A=$(signin "$U" "$d/door/signin_sent.json" owner@omnibachi.org)
   curl -s "$U/" | grep -q 'href="/domain?ns=web_contacts">Web contacts<' && n=$((n + 1)) && echo "the splash page lists each domain the server serves"
   curl -s "$U/$C" | grep -q "Sign in" && n=$((n + 1)) && echo "a stranger is asked to sign in"
   curl -s -H "$P" "$U/$C" | grep -q ">Register<" && n=$((n + 1)) && echo "a person's page offers Register"
   curl -s -H "$P" "$U/$C" | grep -q ">List<" || { n=$((n + 1)); echo "a person's page offers no List"; }
   curl -s -H "$P" "$U/op?name=contacts.register" | grep -q '<select name="in.web_wallet"><option value="false" selected>No' && n=$((n + 1)) && echo "the web wallet entry is a Yes/No choice set to No"
-  # a person who wants a wallet has a Gmail mailbox, which can receive the notices (the cast's rule)
   curl -s -H "$P" -X POST "$U/op" --data-urlencode operation=contacts.register --data-urlencode in.first_name=Bachi \
-    --data-urlencode in.current_email=centristuprising@gmail.com --data-urlencode in.web_wallet=true \
+    --data-urlencode in.current_email=bachi@omnibachi.org --data-urlencode in.web_wallet=true \
     | grep -q "Thank you for registering. We will send another email after a wallet is set up." && n=$((n + 1)) && echo "the form registers Bachi, with the wallet message"
-  curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" | grep -q "centristuprising@gmail.com" && n=$((n + 1)) && echo "the administrator's view holds Bachi"
+  curl -s -H "$A" "$U/view?domain=web_contacts&file=contacts" | grep -q "bachi@omnibachi.org" && n=$((n + 1)) && echo "the administrator's view holds Bachi"
   curl -s -H "$A" "$U/$C" | grep -q ">List<" && n=$((n + 1)) && echo "the administrator's page offers List, in the role the owner gave them"
   curl -s -H "$P" "$U/view?domain=web_contacts&file=contacts" | grep -q "may not read this view" && n=$((n + 1)) && echo "a person may not read the view"
   # a link works once, and a forged one signs no one in
@@ -716,8 +715,8 @@ d = pathlib.Path(sys.argv[1])
 page, direct = decided(d / "evidence" / n for n in (d / "new.txt").read_text().split()), decided(d / "evidence" / n for n in (d / "direct.txt").read_text().split())
 sys.exit(0 if len(page) == 1 and page == direct and json.loads(*page)["consequence"] == sys.argv[2] else 1)' "$d" "$4"
   }
-  same_decision "$P" centristuprising@gmail.com "" refused_by_rule && n=$((n + 1)) && echo "a request the page hides reaches the runtime, which refuses and records it as it does a direct one"
-  same_decision "$A" bachipeachy@gmail.com "contacts administrator" admitted && n=$((n + 1)) && echo "a request the page offers leaves the decision a direct one leaves"
+  same_decision "$P" bachi@omnibachi.org "" refused_by_rule && n=$((n + 1)) && echo "a request the page hides reaches the runtime, which refuses and records it as it does a direct one"
+  same_decision "$A" owner@omnibachi.org "contacts administrator" admitted && n=$((n + 1)) && echo "a request the page offers leaves the decision a direct one leaves"
   kill $pid $DOOR
   echo "web: $n of 13"
 }
@@ -749,7 +748,7 @@ check "TEST_CR_1 builds release 1 on release 0, the same as a build from scratch
 RS=$RT/into/snapshots/signed_federated.0/web_contacts/releases
 R1S=""
 for l in binding behavior policy; do if [ -d "$RS/1/$l" ]; then R1S=$RS/1/$l; break; fi; done
-LISTS=(contacts.list --signed-in bachipeachy@gmail.com --role "contacts administrator" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL)
+LISTS=(contacts.list --signed-in owner@omnibachi.org --role "contacts administrator" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL)
 mkdir -p "$RT/data/platform/secrets"
 cp "$RT/into/data/platform/secrets/web_contacts.secret" "$RT/data/platform/secrets/"
 check "the scenario fills release 0's store" "every operation exercised" "$X/run-scenario" "$RS/0/binding" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$RT/data" --evidence "$RT/evidence" --fuel $FUEL
@@ -785,7 +784,7 @@ R2S=""
 for l in binding behavior policy; do if [ -d "$RS/2/$l" ]; then R2S=$RS/2/$l; break; fi; done
 cp -R "$RT/data" "$RT/noted"
 check "the administrator adds a note at release 1, in a copy of the store" "note_added" \
-  "$X/run" "$R1S" contacts.add_note --signed-in bachipeachy@gmail.com --role "contacts administrator" --data "$RT/noted" --evidence "$RT/evidence" --fuel $FUEL "text=Call back on Monday."
+  "$X/run" "$R1S" contacts.add_note --signed-in owner@omnibachi.org --role "contacts administrator" --data "$RT/noted" --evidence "$RT/evidence" --fuel $FUEL "text=Call back on Monday."
 check "readiness at release 2 refuses to retire the note while one remains" "1 of its records remain" bash -c "$X/ready $R2S --data $RT/noted 2>&1; true"
 check "readiness at release 2 reports DELETE_RECORD_TYPE on the note" "note: activation gives retired" "$X/ready" "$R2S" --data "$RT/data"
 EXPECT2=$("$X/ready" "$R2S" --data "$RT/data" | sed -n 's/^activate with //p')

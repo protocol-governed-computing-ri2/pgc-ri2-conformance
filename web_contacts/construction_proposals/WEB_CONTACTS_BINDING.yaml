@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BINDING
 name: web_contacts.1@signed_federated.0
-baseline: 9dd5ed958ce0576adbaf2466e55531c6efcace4c502364cec1f83c03ad602e26
+baseline: 68feef02ac1ceba8c31c85287d4d6867929fb1edee7fb7a6e51047efca0f97a5
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED

@@ -16,5 +16,5 @@
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.kyc_accepted` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | A member verifies `fakepeachy@gmail.com` | Registered |
-| `case.kyc_rejected` | Bachi Peachy at KYC rejected as in `reject_kyc/case.administrator_rejects` | A member verifies `fakepeachy@gmail.com` | Registered |
+| `case.kyc_accepted` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | A member verifies `bachi.peachy@omnibachi.org` | Registered |
+| `case.kyc_rejected` | Bachi Peachy at KYC rejected as in `reject_kyc/case.administrator_rejects` | A member verifies `bachi.peachy@omnibachi.org` | Registered |

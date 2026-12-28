@@ -11,12 +11,12 @@
     },
     {
      "assign": "shopkeeper",
-     "by": "bachipeachy@gmail.com",
+     "by": "owner@omnibachi.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
      "assign": "warehouse",
-     "by": "bachipeachy@gmail.com",
+     "by": "owner@omnibachi.org",
      "principal": "isha.adams@omnibachi.org",
      "expect": "refused"
     },

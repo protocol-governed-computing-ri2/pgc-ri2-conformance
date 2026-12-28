@@ -13,8 +13,8 @@ declaration:
   jurisdiction:
     subjects: [domain_profile, domain_constitution, actor, atomic_workflow, component_contract, transform, side_effect, event, domain_realization_binding, domain_identification, domain_evidence_obligation, grant_set, ingress, egress, service_contract, subdomain, record_type, relation_type]
     decisions: [accept_domain_policy_change, accept_domain_behavior_change, accept_federation]
-  owner: bachipeachy@gmail.com
+  owner: owner@omnibachi.org
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
-      - {question: B-2, digest: 254f68f87b157c8e8697fe7be9e60f98e177dd9e5043d05cd203f3860317a4d0}
+      - {question: B-2, digest: d92754768fad6ff9b9f6c94c90633f9d93af822847926ab9609996773de6b1b4}

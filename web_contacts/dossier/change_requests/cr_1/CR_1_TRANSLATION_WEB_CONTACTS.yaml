@@ -942,7 +942,7 @@ forget_contact/case.person_forgets:
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is forgotten.
@@ -999,7 +999,7 @@ forget_contact/case.notice_waits:
       - register_contact/case.wants_wallet
     given: the contact of register_contact/case.wants_wallet, awaiting notice
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is forgotten.
@@ -1028,7 +1028,7 @@ forget_contact/case.notice_failed:
       - fail_notice/case.notice_not_sent
     given: the contact of register_contact/case.wants_wallet, at notice failed as in fail_notice/case.notice_not_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is forgotten.
@@ -1057,7 +1057,7 @@ forget_contact/case.notice_uncertain:
       - mark_notice_uncertain/case.answer_lost
     given: the contact of register_contact/case.wants_wallet, at notice uncertain as in mark_notice_uncertain/case.answer_lost
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is forgotten.
@@ -1106,9 +1106,9 @@ forget_contact/case.changed_email:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
       - change_contact_email/case.changes_email
-    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email fakepeachy+new@gmail.com as in change_contact_email/case.changes_email
+    given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email bachi.peachy+new@omnibachi.org as in change_contact_email/case.changes_email
     request:
-      contact: fakepeachy+new@gmail.com
+      contact: bachi.peachy+new@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is forgotten.
@@ -1137,7 +1137,7 @@ accept_kyc/case.administrator_accepts:
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
       KYC grounds: passport checked
     then: KYC accepted
     shows:
@@ -1158,13 +1158,13 @@ accept_kyc/case.person_may_not_accept:
   since: CR_1
   value:
     when: accept KYC
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
       KYC grounds: passport checked
     then: refused
     shows:
@@ -1191,7 +1191,7 @@ accept_kyc/case.own_kyc:
       - register_contact/case.administrator_registers
     given: the contact of register_contact/case.administrator_registers, which is the administrator's own
     request:
-      contact: bachipeachy@gmail.com
+      contact: owner@omnibachi.org
       KYC grounds: passport checked
     then: refused
     shows:
@@ -1219,7 +1219,7 @@ forget_contact/case.kyc_accepted:
       - accept_kyc/case.administrator_accepts
     given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is forgotten.
@@ -1248,7 +1248,7 @@ verify_person/case.kyc_accepted:
       - accept_kyc/case.administrator_accepts
     given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: person verified
     keeps: a trail entry
     because: KYC accepted counts as registered
@@ -1272,7 +1272,7 @@ reject_kyc/case.administrator_rejects:
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
       KYC grounds: document expired
     then: KYC rejected
     shows:
@@ -1293,13 +1293,13 @@ reject_kyc/case.person_may_not_reject:
   since: CR_1
   value:
     when: reject KYC
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
       KYC grounds: document expired
     then: refused
     shows:
@@ -1326,7 +1326,7 @@ reject_kyc/case.own_kyc:
       - register_contact/case.administrator_registers
     given: the contact of register_contact/case.administrator_registers, which is the administrator's own
     request:
-      contact: bachipeachy@gmail.com
+      contact: owner@omnibachi.org
       KYC grounds: passport checked
     then: refused
     shows:
@@ -1353,7 +1353,7 @@ verify_person/case.kyc_rejected:
       - reject_kyc/case.administrator_rejects
     given: the contact of register_contact/case.wants_wallet, at KYC rejected as in reject_kyc/case.administrator_rejects
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: person verified
     keeps: a trail entry
     because: KYC rejected counts as registered
@@ -1378,7 +1378,7 @@ forget_contact/case.kyc_rejected:
       - reject_kyc/case.administrator_rejects
     given: the contact of register_contact/case.wants_wallet, at KYC rejected as in reject_kyc/case.administrator_rejects
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is forgotten.
@@ -1407,7 +1407,7 @@ give_pseudonym/case.kyc_accepted:
       - accept_kyc/case.administrator_accepts
     given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: pseudonym given
     keeps: a trail entry
     because: a contact at KYC accepted has the address
@@ -1424,14 +1424,14 @@ give_pseudonym/case.person_may_not_ask:
   since: CR_1
   value:
     when: give pseudonym
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
       - accept_kyc/case.administrator_accepts
     given: the contact of register_contact/case.wants_wallet, at KYC accepted as in accept_kyc/case.administrator_accepts
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Not authorized.
@@ -1474,7 +1474,7 @@ request_wallet_notice/case.person_may_not_request:
   since: CR_1
   value:
     when: request wallet notice
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
@@ -1525,7 +1525,7 @@ complete_wallet_notice/case.person_may_not_complete:
   since: CR_1
   value:
     when: complete wallet notice
-    caller: fakepeachy@gmail.com
+    caller: bachi.peachy@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
@@ -1586,7 +1586,7 @@ give_pseudonym/case.wallet_holder:
       - complete_wallet_notice/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: pseudonym given
     keeps: a trail entry
     because: a wallet holder has the address
@@ -1613,7 +1613,7 @@ forget_contact/case.wallet_holder:
       - complete_wallet_notice/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
     request:
-      contact: fakepeachy@gmail.com
+      contact: bachi.peachy@omnibachi.org
     then: contact forgotten
     shows:
       message: The contact is forgotten.
@@ -1644,7 +1644,7 @@ vouch_for_shopper/case.wallet_holder:
       - complete_wallet_notice/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: shopper vouched for
     keeps: a trail entry
     because: a wallet holder has the address
@@ -1670,7 +1670,7 @@ vouch_for_shopper/case.only_web_shop:
       - complete_wallet_notice/case.notice_sent
     given: the contact of register_contact/case.wants_wallet, a wallet holder as in complete_wallet_notice/case.notice_sent
     request:
-      current email: fakepeachy@gmail.com
+      current email: bachi.peachy@omnibachi.org
     then: refused
     shows:
       message: Not authorized.

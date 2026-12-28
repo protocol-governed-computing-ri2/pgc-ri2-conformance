@@ -10,7 +10,7 @@
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_WALLET.md",
-  "sha256": "d8021b780d26cc7f14ae8591e106ca5beca77b42cd4d85c49c3d353dc17fe819"
+  "sha256": "24eb39e9a6f12ed5614bf7bc62cee81c71089288e46d339086eae26c2841c39b"
  },
  "domain": "web_wallet",
  "elements": [
@@ -1044,7 +1044,7 @@
   {
    "answers": [
     {
-     "digest": "98eec7b13e1099c73b0846ad6d96601ae7eb58bf967323e5cb4d843d9db49aee",
+     "digest": "45c08b21579752d0f8e89bdbad9c4d3d0504db6d4f89771e0e3738d2149d0a72",
      "question": "B-2"
     }
    ],
@@ -1054,7 +1054,7 @@
    ],
    "identity": "web_wallet::DPAU_WEB_WALLET",
    "kind": "domain_authority",
-   "sha256": "b2c13f33e1cc70044ba60b95c364e2265d81672fbe39a159c7f7f72945fd469c"
+   "sha256": "4e9075fbb6c2a1398bb8e9ca6ff7151622e3fa52ce828a829f5df07497bf1e6a"
   },
   {
    "answers": [
@@ -1174,7 +1174,7 @@
      "question": "B-1"
     },
     {
-     "digest": "98eec7b13e1099c73b0846ad6d96601ae7eb58bf967323e5cb4d843d9db49aee",
+     "digest": "45c08b21579752d0f8e89bdbad9c4d3d0504db6d4f89771e0e3738d2149d0a72",
      "question": "B-2"
     },
     {
@@ -1192,7 +1192,7 @@
    ],
    "identity": "web_wallet::DPNP_WEB_WALLET",
    "kind": "domain_profile",
-   "sha256": "f3843907118d828d011793d524855cda53d667c24936ffac363e7ad4316ff2fa"
+   "sha256": "dcaf4306f95bbe82759a6135487e7fd94c3df3d9e4b04a22fef046a4a7d78873"
   },
   {
    "answers": [
@@ -1423,7 +1423,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_WALLET.md",
   "identity": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
-  "sha256": "7fc0d929fdb1b9024203f776a1d54d88dc659cf583b098562e493c83aef82aab"
+  "sha256": "90695812570c30114657770a9b800cf5fdab1de44e4b28a7ee52c8ce4d72fa16"
  },
  "measures": {
   "declaration": {
@@ -1454,8 +1454,8 @@
   {
    "cases_held": 36,
    "counts": true,
-   "record": "407df34557ca6d1c2a3badc1ad89fc90a7d9c2b1883df342b99f06dc5029844c",
-   "snapshot": "795cdc3a27d43e37599487be07562c51c0823ae4c8916688066a1ba37bfe5166",
+   "record": "c6c2baa6509c5b05e652375776fc87734acce559af9932439c0a79e3754553bb",
+   "snapshot": "63c0e38e2a5e60618ea1e2850da96eb7d1d53349028a15ebda96abad1f7361cb",
    "why": ""
   }
  ],

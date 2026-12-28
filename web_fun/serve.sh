@@ -8,7 +8,7 @@ set -eu
 W=$(cd "$(dirname "$0")/../.." && pwd)
 X=$W/pgc-ri2-execution/target/release
 B=$W/snapshots/signed_federated.0/web_fun/releases/0/binding
-OWNER=bachipeachy@gmail.com
+OWNER=owner@omnibachi.org
 PORT=${PORT:-7880}
 if [ ! -f "$B/root.json" ] || [ ! -x "$X/serve" ] || [ ! -x "$X/ready" ] || [ ! -x "$X/activate" ] || [ ! -x "$X/roles" ] || [ ! -x "$X/stand-in" ]; then
   echo "Build web_fun first. See pgc-ri2-conformance/web_fun/README.md." >&2

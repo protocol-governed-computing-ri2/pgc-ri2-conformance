@@ -48,18 +48,18 @@
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.wants_wallet` | – | Bachi Peachy: Bachi, Peachy, `fakepeachy@gmail.com`, web wallet Yes | `end.registered_with_wallet`. The event carries web wallet Yes |
+| `case.wants_wallet` | – | Bachi Peachy: Bachi, Peachy, `bachi.peachy@omnibachi.org`, web wallet Yes | `end.registered_with_wallet`. The event carries web wallet Yes |
 | `case.wallet_left_out` | – | Gomer, signed in with their own address: Gomer, Adams, `gomer.adams@omnibachi.org` | `end.registered`, with web wallet No |
-| `case.one_name` | – | Bachi, signed in with their own address: Bachi, `centristuprising@gmail.com`, web wallet Yes | `end.registered_with_wallet` |
-| `case.already_registered` | Bachi Peachy registered | Bachi Peachy again: Bachi, `" FakePeachy@Gmail.com "` | `rule.already_registered` |
+| `case.one_name` | – | Bachi, signed in with their own address: Bachi, `bachi@omnibachi.org`, web wallet Yes | `end.registered_with_wallet` |
+| `case.already_registered` | Bachi Peachy registered | Bachi Peachy again: Bachi, `" Bachi.Peachy@Omnibachi.org "` | `rule.already_registered` |
 | `case.first_name_required` | – | Isha: a first name of spaces only, `isha.adams@omnibachi.org` | `rule.required_entries` |
 | `case.invalid_email` | – | Isha: Isha, Adams, `isha.adams@omnibachi` | `rule.valid_email` |
 | `case.name_symbols` | – | Liam: `L<iam>`, Adams, `liam.adams@omnibachi.org` | `rule.valid_names` |
 | `case.wants_no_wallet` | – | Liam, signed in with their own address: Liam, Adams, `liam.adams@omnibachi.org`, web wallet No | `end.registered` |
 | `case.unnamed_caller` | – | A caller who proves no address registers Liam | `rule.permission` |
-| `case.administrator_registers` | – | Bhash Ganti, the administrator, signed in as a person with their own address: Bhash, Ganti, `bachipeachy@gmail.com`, web wallet Yes | `end.registered_with_wallet` |
-| `case.registration_email_stays_taken` | Bachi Peachy registered, completed as in `complete_registration/case.notice_sent`, and changed her current email as in `change_contact_email/case.changes_email` | Bachi Peachy, signed in with the old address: Bachi, Peachy, `fakepeachy@gmail.com` | `rule.already_registered`. The registration email stays taken |
-| `case.address_free_after_forget` | Bachi Peachy registered, completed and forgotten as in `forget_contact/case.person_forgets` | Bachi Peachy with `fakepeachy@gmail.com`, web wallet Yes | `end.registered_with_wallet`, with a new contact id |
-| `case.inherits_nothing` | Bachi Peachy changed her email and was forgotten as in `forget_contact/case.changed_email` | Liam, who now signs in with `fakepeachy@gmail.com`: Liam, the same address | `end.registered`, with a new contact id |
-| `case.taken_address_of_another` | Bachi Peachy registered | Isha Adams, signed in with `isha.adams@omnibachi.org`: Isha, Adams, `fakepeachy@gmail.com` | `rule.own_address`. The answer does not say that the address is registered |
-| `case.free_address_of_another` | – | Isha Adams, signed in with `isha.adams@omnibachi.org`: Isha, Adams, `fakepeachy@gmail.com` | `rule.own_address`, word for word the answer of the case above |
+| `case.administrator_registers` | – | Bhash Ganti, the administrator, signed in as a person with their own address: Bhash, Ganti, `owner@omnibachi.org`, web wallet Yes | `end.registered_with_wallet` |
+| `case.registration_email_stays_taken` | Bachi Peachy registered, completed as in `complete_registration/case.notice_sent`, and changed her current email as in `change_contact_email/case.changes_email` | Bachi Peachy, signed in with the old address: Bachi, Peachy, `bachi.peachy@omnibachi.org` | `rule.already_registered`. The registration email stays taken |
+| `case.address_free_after_forget` | Bachi Peachy registered, completed and forgotten as in `forget_contact/case.person_forgets` | Bachi Peachy with `bachi.peachy@omnibachi.org`, web wallet Yes | `end.registered_with_wallet`, with a new contact id |
+| `case.inherits_nothing` | Bachi Peachy changed her email and was forgotten as in `forget_contact/case.changed_email` | Liam, who now signs in with `bachi.peachy@omnibachi.org`: Liam, the same address | `end.registered`, with a new contact id |
+| `case.taken_address_of_another` | Bachi Peachy registered | Isha Adams, signed in with `isha.adams@omnibachi.org`: Isha, Adams, `bachi.peachy@omnibachi.org` | `rule.own_address`. The answer does not say that the address is registered |
+| `case.free_address_of_another` | – | Isha Adams, signed in with `isha.adams@omnibachi.org`: Isha, Adams, `bachi.peachy@omnibachi.org` | `rule.own_address`, word for word the answer of the case above |

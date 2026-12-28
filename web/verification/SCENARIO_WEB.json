@@ -5,63 +5,63 @@
   {
    "assign": "contacts administrator",
    "domain": "web_contacts",
-   "principal": "bachipeachy@gmail.com",
-   "by": "bachipeachy@gmail.com"
+   "principal": "owner@omnibachi.org",
+   "by": "owner@omnibachi.org"
   },
   {
    "assign": "contacts administrator",
    "domain": "web_contacts",
    "principal": "isha.adams@omnibachi.org",
-   "by": "bachipeachy@gmail.com"
+   "by": "owner@omnibachi.org"
   },
   {
    "assign": "mailbox owner",
    "domain": "web_mail_client",
-   "principal": "bachipeachy@gmail.com",
-   "by": "bachipeachy@gmail.com"
+   "principal": "owner@omnibachi.org",
+   "by": "owner@omnibachi.org"
   },
   {
    "assign": "mailbox owner",
    "domain": "web_mail_client",
-   "principal": "fakepeachy@gmail.com",
-   "by": "bachipeachy@gmail.com"
+   "principal": "bachi.peachy@omnibachi.org",
+   "by": "owner@omnibachi.org"
   },
   {
    "assign": "wallet operator",
    "domain": "web_wallet",
-   "principal": "bachipeachy@gmail.com",
-   "by": "bachipeachy@gmail.com"
+   "principal": "owner@omnibachi.org",
+   "by": "owner@omnibachi.org"
   },
   {
    "assign": "wallet operator",
    "domain": "web_wallet",
    "principal": "gomer.adams@omnibachi.org",
-   "by": "bachipeachy@gmail.com"
+   "by": "owner@omnibachi.org"
   },
   {
    "assign": "shopkeeper",
    "domain": "web_shop",
-   "principal": "bachipeachy@gmail.com",
-   "by": "bachipeachy@gmail.com"
+   "principal": "owner@omnibachi.org",
+   "by": "owner@omnibachi.org"
   },
   {
    "assign": "shopkeeper",
    "domain": "web_shop",
    "principal": "isha.adams@omnibachi.org",
-   "by": "bachipeachy@gmail.com"
+   "by": "owner@omnibachi.org"
   },
   {
    "assign": "warehouse",
    "domain": "web_shop",
    "principal": "liam.adams@omnibachi.org",
-   "by": "bachipeachy@gmail.com"
+   "by": "owner@omnibachi.org"
   },
   {
-   "caller": "fakepeachy@gmail.com",
+   "caller": "bachi.peachy@omnibachi.org",
    "domain": "web_contacts",
    "operation": "contacts.register",
    "request": {
-    "current_email": "fakepeachy@gmail.com",
+    "current_email": "bachi.peachy@omnibachi.org",
     "first_name": "Bachi",
     "last_name": "Peachy",
     "web_wallet": true
@@ -80,11 +80,11 @@
    ]
   },
   {
-   "caller": "bachipeachy@gmail.com",
+   "caller": "owner@omnibachi.org",
    "domain": "web_contacts",
    "operation": "contacts.register",
    "request": {
-    "current_email": "bachipeachy@gmail.com",
+    "current_email": "owner@omnibachi.org",
     "first_name": "Bhash",
     "last_name": "Ganti",
     "web_wallet": true
@@ -103,11 +103,11 @@
    ]
   },
   {
-   "caller": "centristuprising@gmail.com",
+   "caller": "bachi@omnibachi.org",
    "domain": "web_contacts",
    "operation": "contacts.register",
    "request": {
-    "current_email": "centristuprising@gmail.com",
+    "current_email": "bachi@omnibachi.org",
     "first_name": "Bachi",
     "web_wallet": true
    },
@@ -286,11 +286,11 @@
    ]
   },
   {
-   "caller": "bachipeachy@gmail.com",
+   "caller": "owner@omnibachi.org",
    "domain": "web_contacts",
    "operation": "contacts.accept_kyc",
    "request": {
-    "contact": "fakepeachy@gmail.com",
+    "contact": "bachi.peachy@omnibachi.org",
     "kyc_grounds": "passport checked"
    },
    "expect": "kyc_accepted",
@@ -327,11 +327,11 @@
    "role": "contacts administrator"
   },
   {
-   "caller": "bachipeachy@gmail.com",
+   "caller": "owner@omnibachi.org",
    "domain": "web_contacts",
    "operation": "contacts.accept_kyc",
    "request": {
-    "contact": "bachipeachy@gmail.com",
+    "contact": "owner@omnibachi.org",
     "kyc_grounds": "passport checked"
    },
    "expect": "refused",
@@ -343,7 +343,7 @@
    "domain": "web_contacts",
    "operation": "contacts.accept_kyc",
    "request": {
-    "contact": "bachipeachy@gmail.com",
+    "contact": "owner@omnibachi.org",
     "kyc_grounds": "passport checked"
    },
    "expect": "kyc_accepted",
@@ -380,11 +380,11 @@
    "role": "contacts administrator"
   },
   {
-   "caller": "bachipeachy@gmail.com",
+   "caller": "owner@omnibachi.org",
    "domain": "web_contacts",
    "operation": "contacts.accept_kyc",
    "request": {
-    "contact": "centristuprising@gmail.com",
+    "contact": "bachi@omnibachi.org",
     "kyc_grounds": "passport checked"
    },
    "expect": "kyc_accepted",
@@ -432,7 +432,7 @@
    "then": []
   },
   {
-   "caller": "bachipeachy@gmail.com",
+   "caller": "owner@omnibachi.org",
    "role": "contacts administrator",
    "domain": "web_contacts",
    "operation": "contacts.reject_kyc",
@@ -444,7 +444,7 @@
    "then": []
   },
   {
-   "caller": "bachipeachy@gmail.com",
+   "caller": "owner@omnibachi.org",
    "role": "contacts administrator",
    "domain": "web_contacts",
    "operation": "contacts.forget",
@@ -480,7 +480,7 @@
    },
    "expect": "item_added",
    "then": [],
-   "caller": "bachipeachy@gmail.com",
+   "caller": "owner@omnibachi.org",
    "role": "shopkeeper",
    "as": "teapot"
   },
@@ -581,7 +581,7 @@
    "request": {},
    "expect": "shop_joined",
    "then": [],
-   "signed_in": "fakepeachy@gmail.com"
+   "signed_in": "bachi.peachy@omnibachi.org"
   },
   {
    "domain": "web_shop",
@@ -591,7 +591,7 @@
    },
    "expect": "order_placed",
    "then": [],
-   "signed_in": "fakepeachy@gmail.com",
+   "signed_in": "bachi.peachy@omnibachi.org",
    "as": "order1"
   },
   {
@@ -602,7 +602,7 @@
    },
    "expect": "order_paid",
    "then": [],
-   "signed_in": "fakepeachy@gmail.com"
+   "signed_in": "bachi.peachy@omnibachi.org"
   },
   {
    "domain": "web_shop",
@@ -612,7 +612,7 @@
    },
    "expect": "order_placed",
    "then": [],
-   "signed_in": "fakepeachy@gmail.com",
+   "signed_in": "bachi.peachy@omnibachi.org",
    "as": "order2"
   },
   {
@@ -621,7 +621,7 @@
    "request": {},
    "expect": "shop_joined",
    "then": [],
-   "signed_in": "centristuprising@gmail.com"
+   "signed_in": "bachi@omnibachi.org"
   },
   {
    "domain": "web_shop",
@@ -631,7 +631,7 @@
    },
    "expect": "order_placed",
    "then": [],
-   "signed_in": "centristuprising@gmail.com",
+   "signed_in": "bachi@omnibachi.org",
    "as": "order3"
   },
   {
@@ -653,7 +653,7 @@
    },
    "expect": "order_paid",
    "then": [],
-   "signed_in": "centristuprising@gmail.com"
+   "signed_in": "bachi@omnibachi.org"
   }
  ]
 }

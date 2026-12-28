@@ -25,7 +25,7 @@
 7. `scope.federation` · The `web` federation may compose web_shop. Its manifest lets web_shop ask web_contacts to vouch for a signed-in person, and lets web_contacts ask web_shop to forget one. No other federation may compose web_shop.
 8. `scope.subdomain` · web_shop has one subdomain, `shop`, which keeps the catalog, the shelf, the customers and their orders.
 9. `scope.later` · This change leaves out real payment, which a later change takes from the customer's wallet once wallets hold money; accounts and carts; an order of several units, refunds and returns; picking before payment; prices that change, and stock counted as a number; and a list of the units for sale, so a shopper orders by the unit's id. Nothing waits on a decision.
-10. `scope.owner_principal` · Bhash Ganti, `bachipeachy@gmail.com`, owns web_shop. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
+10. `scope.owner_principal` · Bhash Ganti, `owner@omnibachi.org`, owns web_shop. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
 
 | Name | Later change | What it does |
 | --- | --- | --- |

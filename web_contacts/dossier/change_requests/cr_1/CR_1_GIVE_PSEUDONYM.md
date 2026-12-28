@@ -34,6 +34,6 @@
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.kyc_accepted` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | web_wallet asks for its reference for `fakepeachy@gmail.com` | Pseudonym given |
+| `case.kyc_accepted` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | web_wallet asks for its reference for `bachi.peachy@omnibachi.org` | Pseudonym given |
 | `case.person_may_not_ask` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | Bachi Peachy asks for a pseudonym herself | `rule.permission` |
-| `case.wallet_holder` | Bachi Peachy a wallet holder as in `complete_wallet_notice/case.notice_sent` | web_wallet asks for its reference for `fakepeachy@gmail.com` | Pseudonym given |
+| `case.wallet_holder` | Bachi Peachy a wallet holder as in `complete_wallet_notice/case.notice_sent` | web_wallet asks for its reference for `bachi.peachy@omnibachi.org` | Pseudonym given |

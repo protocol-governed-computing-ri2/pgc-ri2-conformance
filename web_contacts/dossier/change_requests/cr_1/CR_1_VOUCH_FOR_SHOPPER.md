@@ -34,5 +34,5 @@
 
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
-| `case.wallet_holder` | Bachi Peachy a wallet holder as in `complete_wallet_notice/case.notice_sent` | web_shop asks about `fakepeachy@gmail.com` | Shopper vouched for |
+| `case.wallet_holder` | Bachi Peachy a wallet holder as in `complete_wallet_notice/case.notice_sent` | web_shop asks about `bachi.peachy@omnibachi.org` | Shopper vouched for |
 | `case.only_web_shop` | Bachi Peachy a wallet holder as in `complete_wallet_notice/case.notice_sent` | web_wallet asks the same | `rule.permission` |

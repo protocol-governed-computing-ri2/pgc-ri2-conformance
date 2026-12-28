@@ -5,12 +5,12 @@
   "against_a_planted_defect": 0,
   "file": "RUN_CASES_WEB_CONTACTS.json",
   "run_cases": 90,
-  "sha256": "eac8d94d7725d854240f767c661ad1b1c4c08df0329f2e952f434a2a15a7785b"
+  "sha256": "1b4d18ac8b30060422e3c62b7a90cf08bfb623a5f84ae784660c593181a03cac"
  },
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_CONTACTS.md",
-  "sha256": "d81f8cf2945196b854dfc9ed09a463458cc681c327e140b019b9533b67c9291d"
+  "sha256": "3be7a0fa93c25f03944ea67cb49180c960b1f2947b48cc96ca4c0ed91c112c02"
  },
  "domain": "web_contacts",
  "elements": [
@@ -2486,7 +2486,7 @@
   {
    "answers": [
     {
-     "digest": "446f8e467e4699b4e0011f74383b994b8d9664aeb06d3dc4bc8b936920faf898",
+     "digest": "5768ac85db5911d8e0b331088947185ecb9063513c04bd9d94d040fdb5e56496",
      "question": "B-2"
     }
    ],
@@ -2496,7 +2496,7 @@
    ],
    "identity": "web_contacts::DPAU_WEB_CONTACTS",
    "kind": "domain_authority",
-   "sha256": "82870e3e42a021a8ab608240bc903449bd4e2dbc53a231adc59f0cee48d2c499"
+   "sha256": "2efc86e293654d5091c2bf5dd4df2892c16e9723ae2c2024855ba4a7877c7e8d"
   },
   {
    "answers": [
@@ -2756,7 +2756,7 @@
      "question": "B-1"
     },
     {
-     "digest": "446f8e467e4699b4e0011f74383b994b8d9664aeb06d3dc4bc8b936920faf898",
+     "digest": "5768ac85db5911d8e0b331088947185ecb9063513c04bd9d94d040fdb5e56496",
      "question": "B-2"
     },
     {
@@ -2774,7 +2774,7 @@
    ],
    "identity": "web_contacts::DPNP_WEB_CONTACTS",
    "kind": "domain_profile",
-   "sha256": "adfb683548681043114bf12d7ee7266a93b414c1ad3aaf610304eab0ab06c06b"
+   "sha256": "7c9dcac118ceeb0371d40034d3845f3490fda64a01c77915088e8adcb34f48c7"
   },
   {
    "answers": [
@@ -2969,7 +2969,7 @@
  "ledger": {
   "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "132668edca908474f085850cf8a3270e80a077a7d7de5ce0510f817d908bec66"
+  "sha256": "a802ff41dbef7354dc8dba53f1282105009fc2905a57958fae8aeaf38da596da"
  },
  "measures": {
   "declaration": {
@@ -3000,8 +3000,8 @@
   {
    "cases_held": 90,
    "counts": true,
-   "record": "01bc9661b16d1b7b09e901de598bbc7591c801eb5c8bb2e3388f04fdb13c5e80",
-   "snapshot": "6ec78b6566f0e1c109f2244318894ccf60682a0135df90a018c8a34eea610787",
+   "record": "f94b0ca59b47300fcd881d54d7464e1c66eea4862d9d7963daa11a6f97ce4256",
+   "snapshot": "4ae620fe5cab14ffa5dd428fde94d5877e4d668af0fcce7d701616334d64fc11",
    "why": ""
   }
  ],

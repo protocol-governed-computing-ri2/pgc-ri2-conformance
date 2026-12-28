@@ -44,4 +44,4 @@
 | --- | --- | --- | --- |
 | `case.no_address` | web_contacts gives no address | Reference `9e1c47b2` | `end.no_address`: nothing is sent |
 | `case.only_web_contacts` | An empty inbox | Name `mailbox owner`, reference `9e1c47b2` | `rule.permission` |
-| `case.address_given` | web_contacts gives `fakepeachy@gmail.com` for `9e1c47b2`. This case runs in the `web` federation | Reference `9e1c47b2` | `end.notice_sent`: the reply says notice sent, and holds no address |
+| `case.address_given` | web_contacts gives `bachi.peachy@omnibachi.org` for `9e1c47b2`. This case runs in the `web` federation | Reference `9e1c47b2` | `end.notice_sent`: the reply says notice sent, and holds no address |

@@ -18,7 +18,7 @@
 4. `scope.domain` · The domain is `web_fun`, a collection of games. Its owner decides the business rules. Each game has its own subdomain. The only one in CR_0 is `term.collatz_conjecture`.
 5. `scope.alone` · CR_0 stands alone. It joins no federation, calls no other domain and requires no account or membership in `web_contacts`.
 6. `scope.approval` · The workflow becomes available only after the owner approves this parent and its child.
-7. `scope.owner_principal` · web_fun is an authority of its own. Bhash Ganti, `bachipeachy@gmail.com`, owns it. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
+7. `scope.owner_principal` · web_fun is an authority of its own. Bhash Ganti, `owner@omnibachi.org`, owns it. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
 
 ### Terms
 

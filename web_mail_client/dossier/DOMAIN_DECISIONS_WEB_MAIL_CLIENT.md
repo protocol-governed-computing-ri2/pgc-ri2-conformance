@@ -113,7 +113,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-2
   cr: 0
-  answer_digest: d34af7ce52b9dd642ca45b8086732674d8016f1881a19edcef8e14b3b6c24046
+  answer_digest: 219b1b62724d9905fd97abb37fdda00e87be5ebb23d638691d1dbd00c33cf550
   designer_said: profile.authority: confirmed in the package, from the CR scope.authority, scope.owner_principal
   origin: designer_supplied
   confirmed_by: the owner

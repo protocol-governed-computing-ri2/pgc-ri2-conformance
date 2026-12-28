@@ -94,7 +94,7 @@ done
 
 # the owner, Bhash Ganti, gives each cast person the roles the cast lists, once per domain: a drive
 # that resumes keeps every holding the owner changed since. A role belongs to the domain that declares it
-OWNER=bachipeachy@gmail.com
+OWNER=owner@omnibachi.org
 for r in "${RELEASES[@]}"; do
   ns=$(basename "$(dirname "$(dirname "$(dirname "$r")")")")
   [ -f "$DATA/$ns/roles.given" ] && continue
@@ -175,7 +175,7 @@ cat <<EOF
 
 The web federation is up at http://127.0.0.1:$PORT/. Sign in with an email address: the server mails
 a one-time link, and on this drive the link waits in the outbox, http://127.0.0.1:$PORT/outbox. Each person acts
-in every role the owner gave them, as the cast lists them: bachipeachy@gmail.com holds every role
+in every role the owner gave them, as the cast lists them: owner@omnibachi.org holds every role
 but the warehouse, which web_shop keeps apart from the shopkeeper and liam.adams@omnibachi.org holds.
 
 $MAIL_NOTE

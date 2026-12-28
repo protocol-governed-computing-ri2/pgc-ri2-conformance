@@ -4,7 +4,7 @@
   {
    "name": "a notice is sent",
    "inputs": {
-    "to": "fakepeachy@gmail.com",
+    "to": "bachi.peachy@omnibachi.org",
     "subject": "Thank you for registering",
     "text": "Thank you for registering with web_contacts."
    },
@@ -20,7 +20,7 @@
   {
    "name": "the password is refused",
    "inputs": {
-    "to": "fakepeachy@gmail.com",
+    "to": "bachi.peachy@omnibachi.org",
     "subject": "Thank you for registering",
     "text": "Thank you for registering with web_contacts."
    },
@@ -37,7 +37,7 @@
   {
    "name": "the server is closed",
    "inputs": {
-    "to": "fakepeachy@gmail.com",
+    "to": "bachi.peachy@omnibachi.org",
     "subject": "Thank you for registering",
     "text": "Thank you for registering with web_contacts."
    },

@@ -2,8 +2,8 @@
  "domain": "web_shop",
  "about": "The owner gives Isha the shopkeeper role and Liam the warehouse role. Two wallet holders join the shop, and a person with no wallet cannot. A teapot sells four units. The first customer's order ships at once when it is picked, and their second waits for payment before the warehouse may pick it. The second customer reaches neither order. They leave two orders unpaid, and the hour expires both, so the units sell again. The shopkeeper frees one more by hand, and a second hour expires nothing. web_contacts then asks the shop to forget the second customer, who may order nothing more. Every refusal shows once.",
  "steps": [
-  {"assign": "shopkeeper", "by": "bachipeachy@gmail.com", "principal": "isha.adams@omnibachi.org"},
-  {"assign": "warehouse", "by": "bachipeachy@gmail.com", "principal": "liam.adams@omnibachi.org"},
+  {"assign": "shopkeeper", "by": "owner@omnibachi.org", "principal": "isha.adams@omnibachi.org"},
+  {"assign": "warehouse", "by": "owner@omnibachi.org", "principal": "liam.adams@omnibachi.org"},
   {"caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "operation": "shop.add_item", "request": {"title": "Teapot", "price": "2400"}, "expect": "item_added", "as": "teapot"},
   {"caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "operation": "shop.add_item", "request": {"title": "Teapot", "price": "3000"}, "expect": "refused_title_in_use"},
   {"caller": "isha.adams@omnibachi.org", "role": "shopkeeper", "operation": "shop.add_item", "request": {"title": "Mug", "price": "cheap"}, "expect": "refused"},

@@ -73,7 +73,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-2
   cr: 0
-  answer_digest: c4f9389889273405cf57d95b4ca9e443eb5e3b580b4f98c6970cef074156ae7f
+  answer_digest: b531baf9358473b01903931a84d871d54098a5195d3e59a6ea9fcd86e8570e08
   designer_said: profile.authority: confirmed in the package, from the CR scope.domain, term.collatz_conjecture, scope.alone, scope.owner_principal
   origin: pgc_constraint
   confirmed_by: the owner

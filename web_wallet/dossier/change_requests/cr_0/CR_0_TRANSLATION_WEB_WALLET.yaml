@@ -183,7 +183,7 @@ profile.authority:
   value:
     authority:
       basis: web_wallet keeps people's financial identities, so its owner decides every change to its rules.
-      owner: bachipeachy@gmail.com
+      owner: owner@omnibachi.org
 profile.depends_on:
   kind: depends_on
   title: Which other domains does it read?

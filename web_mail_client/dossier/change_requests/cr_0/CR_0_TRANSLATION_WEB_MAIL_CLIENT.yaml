@@ -14,7 +14,7 @@ actor.mailbox_owner:
   value:
     actor: mailbox owner
     kind: role
-    sample_name: fakepeachy@gmail.com
+    sample_name: bachi.peachy@omnibachi.org
     identified_by: a mailed link
     proves:
       - controls the address
@@ -174,7 +174,7 @@ profile.authority:
   value:
     authority:
       basis: web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
-      owner: bachipeachy@gmail.com
+      owner: owner@omnibachi.org
 profile.depends_on:
   kind: depends_on
   title: Which other domains does it read?

@@ -7,9 +7,9 @@ closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: 50cf6b473572eb55cc806b006ed17f196304cd73f420708b6b033d242fe7e18d}
+  - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: 82c37059211f9b06e052d2e5e7dcd646ba2f90d89d21aabf855517fdf8f8cb33}
   - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: 5c0bc15b8a68d3c613de91aa4b709f2b15432ad6125b673d232c886a12b67469}
-  - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: bd94b822be8714f9fb54e532d211e5f2ab63bfa656cac2a8b7859ab8d37ac568}
+  - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: a531f1faf554daa5fe91d5dcfe3f890176fe8f6a2d2d239e00d04ad02f5c2a14}
   - {identity: web_shop::DPRT_CUSTOMER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CUSTOMER.yaml, sha256: faf73264c51883b0550c5906c9a7ac42351f75986c32525049d374eea2851119}
   - {identity: web_shop::DPRT_ITEM, file: ../registry/domain-policy/RECORD_TYPE/DPRT_ITEM.yaml, sha256: 536057ca8e11722c54b94d228e8d3bd03e4a36a6805e3672f25b56a1555f3e1d}
   - {identity: web_shop::DPRT_ORDER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_ORDER.yaml, sha256: 9aec3474daef6afbf3c3e2958c782f9f2196fbebe77f9e5e61a23ad71cca1752}

@@ -177,7 +177,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: B-2
   cr: 0
-  answer_digest: 446f8e467e4699b4e0011f74383b994b8d9664aeb06d3dc4bc8b936920faf898
+  answer_digest: 5768ac85db5911d8e0b331088947185ecb9063513c04bd9d94d040fdb5e56496
   designer_said: profile.authority: confirmed in the package, from the CR scope.authority, scope.owner_principal
   origin: designer_supplied
   confirmed_by: the owner
@@ -793,7 +793,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 339c58f5bf24ebc4a517f44e5ee9fa844adf1dea528a108289b4e75f50d4efe6
+  answer_digest: cec550be66bda2ba4f263b35a7c279d735e009f16e5ce59527429c274076e8b8
   designer_said: register_contact/case.wants_wallet: confirmed in the package, from the CR register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -809,7 +809,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 8dda581a545d301e1bcdd1ba3e03fafdd4987930d4e146cbcc0902e4e0d547f2
+  answer_digest: 68f0519f38096df79f1ba72f24dbf48ad94ce4aa38669a1a0f68f4bb982aef4f
   designer_said: register_contact/case.one_name: confirmed in the package, from the CR register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -817,7 +817,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: ee67bb3deb1e67eb66fd53b96257fd86b420311c0b045f2052a7915bdcbaf8c6
+  answer_digest: df2a850f47e97554bfdc94f88d89b9900e060b6c9b6eae4e9b8af857ee0af7e4
   designer_said: register_contact/case.already_registered: confirmed in the package, from the CR register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -865,7 +865,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: e6f057417ddfde219b245955fcc85fc39ebb8876726b2cf4cdfdd5c243764294
+  answer_digest: 4ddb5b274b04c7de649c63734a674045f6f2a307914c1a9ffe0801eef8948f36
   designer_said: register_contact/case.administrator_registers: confirmed in the package, from the CR register_contact/case.administrator_registers, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -873,7 +873,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: da85d2d16030e4a99298ddbaa89a1ffd5a6cea6ece74a9517ecd54c9d7b656fa
+  answer_digest: 9dec70604858b50741b2a08f4914f2737c7a3a8eb992a7de80d05d114291bf3a
   designer_said: view_contact/case.own_contact: confirmed in the package, from the CR view_contact/case.own_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -881,7 +881,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 16c1545ccc2675958ec13e4af43970724855f099514e7c87a9a46777a2754a67
+  answer_digest: c3e7124b25d7f1e4f11c7727b72abf925119d30debcf8299b3ca1dfdf4cf529f
   designer_said: view_contact/case.another_contact: confirmed in the package, from the CR view_contact/case.another_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -889,7 +889,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 1daf25f28ee77a35ec7c34325da0d487bea216b9982ed6515daf141b33062cc4
+  answer_digest: cfd44ad5f9bfe79a6f0e3a6c89288c2f7fd757ad5c38a06ed5acfe78d3c4c487
   designer_said: view_contact/case.unnamed_caller: confirmed in the package, from the CR view_contact/case.unnamed_caller, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -905,7 +905,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 5eb9fdac43e66165330df821248cafe744903049241162b7b04abc8222e16cbb
+  answer_digest: 48396ae07be83870907b5a10b408ecbfceecfa6d536569b503637a098de639b7
   designer_said: list_contacts/case.person_may_not_list: confirmed in the package, from the CR list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -913,7 +913,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 44829eb5adeb7fe86080d96b2d932c9fffbf387d6f6701764e67c1fa9fbb82f2
+  answer_digest: d6652a53937c207b3a930090451941c9b2f78bcd8ff16eca9b654f3dbed55097
   designer_said: change_contact_email/case.changes_email: confirmed in the package, from the CR change_contact_email/case.changes_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -921,7 +921,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: b00b64b8581557f6d6f9227c5bd4023038a72e82cdea8c4fd8bfa8ae9ebe4968
+  answer_digest: cc95e27f68d6aa8048b7e5ce07cad5dc0fb27e09e9dfe99817d016017f040036
   designer_said: change_contact_email/case.email_taken: confirmed in the package, from the CR change_contact_email/case.email_taken, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -929,7 +929,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: c379e861ec6d7f6f493ac5125d5d4bd1f0389768721f6751ee051cdb2674e066
+  answer_digest: 4fee81ecf39ea6e52530ac70b15b79d9c538b49ac1bee2dd847a70bc66f360c8
   designer_said: change_contact_email/case.invalid_email: confirmed in the package, from the CR change_contact_email/case.invalid_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -937,7 +937,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 28c36fa85ee35cfcc66b9c51d3e4953e93fd5175e464337d129e16407683056f
+  answer_digest: abf46897fd8ef3403df06a00c63c56bf4bcdc4f05cd5d012dcdab0b4c0156731
   designer_said: change_contact_email/case.unnamed_caller: confirmed in the package, from the CR change_contact_email/case.unnamed_caller, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -945,7 +945,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 1b02ed9cddbf969c329c957ae655415f4016cdecb6289dcd6686929d14cdc0f7
+  answer_digest: eb428cb89162c2b2519c04788c79c02032e1e1f60f52e74198081967a64d84f7
   designer_said: register_contact/case.registration_email_stays_taken: confirmed in the package, from the CR register_contact/case.registration_email_stays_taken, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -953,7 +953,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 1a7c1e77cadecea02f33f682ec71ba3ef2bfcf8c314d36e86a9d55f251a9303a
+  answer_digest: 37e046ef4af022820af25ef67298d52bbd168f304d7c1b466560b7496d435ac6
   designer_said: forget_contact/case.person_forgets: confirmed in the package, from the CR forget_contact/case.person_forgets, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, testing.after_notice, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -961,7 +961,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: cd13681ed0465ab53780ef716df5f5501df9250e71daa6629a9ceaf3a2011f0a
+  answer_digest: ffce7fdd3641dc3ac8bbc2ea3970de2412f0bc21903748f670c6db3cf00fba1b
   designer_said: forget_contact/case.unnamed_caller: confirmed in the package, from the CR forget_contact/case.unnamed_caller, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -969,7 +969,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 4b04ee3cfd3c96bdaf10cfa1d2fc2074432c175aca5314f5511f10169b1bc9eb
+  answer_digest: 1438d0d0001ae63597c9a5033ba2d18741a72dd4f679a18a5dbfbb7f2bd87ef5
   designer_said: register_contact/case.address_free_after_forget: confirmed in the package, from the CR register_contact/case.address_free_after_forget, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -985,7 +985,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 345729db640b2d08d69498496043f07092c1bd71efd6bc9d33b0ee816daec570
+  answer_digest: ad9f499130ce5a8e95e0c8510e9e627dffd8387c9eeb880c50135ca153c1a859
   designer_said: verify_person/case.registered: confirmed in the package, from the CR verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -1001,7 +1001,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 36e1a8d5ad5fc9431630418d9faac2c6b0672c22313d2a5c61090a620ba17e25
+  answer_digest: 17c93525bf33b560225484436403d2b29b7b720c082c703a827d7a88ed942904
   designer_said: verify_person/case.only_web_fun: confirmed in the package, from the CR verify_person/case.only_web_fun, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -1033,7 +1033,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: c5964292577afa2ab5bd002e3e44fcf022962b047324d314017bec6b0905c1c4
+  answer_digest: d244e224e96c07a4872f8930d93c036b0d7271d0ad1475f58e0695ab2fdd8355
   designer_said: complete_registration/case.person_may_not_complete: confirmed in the package, from the CR complete_registration/case.person_may_not_complete, testing.after_notice, complete_registration/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -1065,7 +1065,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: a9af801375c01c0fc17b003379b831652cce872d8fc1f1d438917ea0eec8d124
+  answer_digest: bab6162651b053b12a50b1a2ff87327ed96b774a8aaea64787ddf73ea164530c
   designer_said: retry_notice/case.administrator_retries: confirmed in the package, from the CR retry_notice/case.administrator_retries, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1073,7 +1073,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 0a8b7a4b90d21caebf79ebc5fc29dddf0b6ba4e6eb168dbd9b97d4a2ea7e6539
+  answer_digest: 2732a107fd0048c83e84d550747c9d57f191bd172241f92c1d58ad12eb445974
   designer_said: retry_notice/case.person_may_not_retry: confirmed in the package, from the CR retry_notice/case.person_may_not_retry, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1081,7 +1081,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 78be18222c7d6018d7d7c09c9b9ca5d670c0ec050d66c485d7ec60eeb7174e60
+  answer_digest: 11fc44237f6c71f8fc813ab19a5fc34636ac84858db6e285e941243b86814308
   designer_said: retry_notice/case.pending_not_retried: confirmed in the package, from the CR retry_notice/case.pending_not_retried, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1089,7 +1089,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 13d4c5d9445237c6b25f8abc0386228d726670694092cc44fb71194001bdcc0f
+  answer_digest: 48e736de375a2aa548526cb682e60f37d0a38eae7099feeb29158eb5c6a1d0dc
   designer_said: confirm_non_delivery/case.administrator_confirms: confirmed in the package, from the CR confirm_non_delivery/case.administrator_confirms, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1097,7 +1097,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 0d75ec15efdd7639815f53455d506bfac227db1bcec82b00f0817299f71c5dc7
+  answer_digest: 81f89192e67f910653fcd6ba639b3a6c8759a82fbd387381bea49acc1e18d1bd
   designer_said: confirm_non_delivery/case.person_may_not_confirm: confirmed in the package, from the CR confirm_non_delivery/case.person_may_not_confirm, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1129,7 +1129,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 83f034735182343b8e9300d222f731348da4e7357e71d3d0d33ec8c58f87f5e5
+  answer_digest: ff35dfb7b3153c150ee2af24f724ee6fb3e6ac2101654068d169e4bed57f473c
   designer_said: verify_person/case.notice_waits: confirmed in the package, from the CR verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -1145,7 +1145,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: f6136315afca062f68e2d2974e93c9852e676825b6dd9bd50eb5e581d514887b
+  answer_digest: 69ed041cb693c65f86cb13786f0a58c624c256ed6176967545cec4977c783464
   designer_said: forget_contact/case.notice_waits: confirmed in the package, from the CR forget_contact/case.notice_waits, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1153,7 +1153,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 50b74a106b5af9013413a44f145bc8c44eba237a37cefeeb32e189cdbb1b0114
+  answer_digest: 1302137175df5bcb783d6bc9f5458ca7df1b59a82b0cab7d05310c0c8fee8d87
   designer_said: forget_contact/case.notice_failed: confirmed in the package, from the CR forget_contact/case.notice_failed, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1161,7 +1161,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 48464708581ecdda62e9bb525b96765d5c70b31ac802a4d7c57b8586061c802d
+  answer_digest: 02ea1d9f139f824fc0a45eeb9370b0b79bc1a6a7a4f16bbf2ad9020b6eba355c
   designer_said: forget_contact/case.notice_uncertain: confirmed in the package, from the CR forget_contact/case.notice_uncertain, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1177,7 +1177,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 1f7f974aee5775e8e0c5b2649801fa3f3015840d16372cfd95a0e9cb3782554c
+  answer_digest: 1cad3ad259eaf57f02a92725b200aa17e76e6a5c394fed6a74f1a9be111f05ab
   designer_said: forget_contact/case.changed_email: confirmed in the package, from the CR forget_contact/case.changed_email, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -1185,7 +1185,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: fb38376fa054d38aee2d91fa1d3f437737c3369618c8f2a74df196b1cbb2db60
+  answer_digest: 3c1639850856b45f94685b929d26a734ec381be6a08caccab8690423bde03154
   designer_said: register_contact/case.inherits_nothing: confirmed in the package, from the CR register_contact/case.inherits_nothing, testing.after_notice, register_contact/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -1193,7 +1193,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: b70264d89de5d907585388ae4289e586a9e4f7a8b9ac7a6592c06154a7b0a0c9
+  answer_digest: 4074a9bffb5065719b2da793edd218ab0972db8a70abfbe10a9c549fa96fe22a
   designer_said: register_contact/case.taken_address_of_another: confirmed in the package, from the CR register_contact/case.taken_address_of_another, register_contact/rule.own_address, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -1201,7 +1201,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: f14eee33c59a83fc39de9763cd0a2a4fa2845052991130a1891d41b94bd28f22
+  answer_digest: bf21b4eaac07251968e150c05d14b215d22a335762818c9eb6d142cb2e72db58
   designer_said: register_contact/case.free_address_of_another: confirmed in the package, from the CR register_contact/case.free_address_of_another, register_contact/rule.own_address, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -1209,7 +1209,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 0
-  answer_digest: 2eebbe6028aa4f9fcf96ced6b5fad6fe5ff5c74a62f5960006468e03feaccabe
+  answer_digest: cdad042d374df0069b8ad957e985b33768998983645cc02f76e4eb91e2f8f161
   designer_said: register_contact/case.wants_wallet (decision), register_contact/case.wallet_left_out (decision), register_contact/case.one_name (decision), register_contact/case.already_registered (decision), register_contact/case.first_name_required (decision), register_contact/case.invalid_email (decision), register_contact/case.name_symbols (decision), register_contact/case.wants_no_wallet (decision), register_contact/case.unnamed_caller (decision), register_contact/case.administrator_registers (decision), view_contact/case.own_contact (decision), view_contact/case.another_contact (decision), view_contact/case.unnamed_caller (decision), list_contacts/case.administrator_lists (decision), list_contacts/case.person_may_not_list (decision), change_contact_email/case.changes_email (decision), change_contact_email/case.email_taken (decision), change_contact_email/case.invalid_email (decision), change_contact_email/case.unnamed_caller (decision), register_contact/case.registration_email_stays_taken (decision), forget_contact/case.person_forgets (decision), forget_contact/case.unnamed_caller (decision), register_contact/case.address_free_after_forget (decision), forget_contact/case.administrator_forgets (decision), verify_person/case.registered (decision), verify_person/case.not_registered (decision), verify_person/case.only_web_fun (decision), verify_person/case.blank_address (decision), complete_registration/case.notice_sent (decision), complete_registration/case.gomer_notice_sent (decision), complete_registration/case.person_may_not_complete (decision), fail_notice/case.notice_not_sent (decision), fail_notice/case.administrator_may_not_fail (decision), mark_notice_uncertain/case.answer_lost (decision), retry_notice/case.administrator_retries (decision), retry_notice/case.person_may_not_retry (decision), retry_notice/case.pending_not_retried (decision), confirm_non_delivery/case.administrator_confirms (decision), confirm_non_delivery/case.person_may_not_confirm (decision), give_address/case.pending_notice (decision), give_address/case.notice_settled (decision), give_address/case.administrator_may_not_ask (decision), verify_person/case.notice_waits (decision), mark_notice_uncertain/case.administrator_may_not_mark (decision), forget_contact/case.notice_waits (decision), forget_contact/case.notice_failed (decision), forget_contact/case.notice_uncertain (decision), give_address/case.forgotten_person (decision), forget_contact/case.changed_email (decision), register_contact/case.inherits_nothing (decision), register_contact/case.taken_address_of_another (decision), register_contact/case.free_address_of_another (decision): confirmed in the package, from the CR change_contact_email/case.changes_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.email_taken, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.invalid_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.unnamed_caller, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, policy.found_by_email; complete_registration/case.gomer_notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.person_may_not_complete, testing.after_notice, complete_registration/testing.defaults; confirm_non_delivery/case.administrator_confirms, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; confirm_non_delivery/case.person_may_not_confirm, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; fail_notice/case.administrator_may_not_fail, testing.after_notice, fail_notice/testing.defaults; fail_notice/case.notice_not_sent, testing.after_notice, fail_notice/testing.defaults; forget_contact/case.administrator_forgets, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, testing.after_notice, policy.found_by_email; forget_contact/case.changed_email, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_failed, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_uncertain, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.notice_waits, testing.after_notice, forget_contact/testing.defaults, policy.found_by_email; forget_contact/case.person_forgets, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, testing.after_notice, policy.found_by_email; forget_contact/case.unnamed_caller, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, policy.found_by_email; give_address/case.administrator_may_not_ask, testing.after_notice, give_address/testing.defaults; give_address/case.forgotten_person, testing.after_notice, give_address/testing.defaults; give_address/case.notice_settled, testing.after_notice, give_address/testing.defaults; give_address/case.pending_notice, testing.after_notice, give_address/testing.defaults; list_contacts/case.administrator_lists, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; mark_notice_uncertain/case.administrator_may_not_mark, testing.after_notice, mark_notice_uncertain/testing.defaults; mark_notice_uncertain/case.answer_lost, testing.after_notice, mark_notice_uncertain/testing.defaults; register_contact/case.address_free_after_forget, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.administrator_registers, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.first_name_required, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.free_address_of_another, register_contact/rule.own_address, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.inherits_nothing, testing.after_notice, register_contact/testing.defaults; register_contact/case.invalid_email, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.name_symbols, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.registration_email_stays_taken, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.taken_address_of_another, register_contact/rule.own_address, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wallet_left_out, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_no_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; retry_notice/case.administrator_retries, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.pending_not_retried, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.person_may_not_retry, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults; verify_person/case.only_web_fun, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice; view_contact/case.another_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.own_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.unnamed_caller, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2633,7 +2633,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 339c58f5bf24ebc4a517f44e5ee9fa844adf1dea528a108289b4e75f50d4efe6
+  answer_digest: cec550be66bda2ba4f263b35a7c279d735e009f16e5ce59527429c274076e8b8
   designer_said: register_contact/case.wants_wallet: confirmed in the package, from the CR register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -2649,7 +2649,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 8dda581a545d301e1bcdd1ba3e03fafdd4987930d4e146cbcc0902e4e0d547f2
+  answer_digest: 68f0519f38096df79f1ba72f24dbf48ad94ce4aa38669a1a0f68f4bb982aef4f
   designer_said: register_contact/case.one_name: confirmed in the package, from the CR register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -2657,7 +2657,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: ee67bb3deb1e67eb66fd53b96257fd86b420311c0b045f2052a7915bdcbaf8c6
+  answer_digest: df2a850f47e97554bfdc94f88d89b9900e060b6c9b6eae4e9b8af857ee0af7e4
   designer_said: register_contact/case.already_registered: confirmed in the package, from the CR register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -2705,7 +2705,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: e6f057417ddfde219b245955fcc85fc39ebb8876726b2cf4cdfdd5c243764294
+  answer_digest: 4ddb5b274b04c7de649c63734a674045f6f2a307914c1a9ffe0801eef8948f36
   designer_said: register_contact/case.administrator_registers: confirmed in the package, from the CR register_contact/case.administrator_registers, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -2713,7 +2713,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: da85d2d16030e4a99298ddbaa89a1ffd5a6cea6ece74a9517ecd54c9d7b656fa
+  answer_digest: 9dec70604858b50741b2a08f4914f2737c7a3a8eb992a7de80d05d114291bf3a
   designer_said: view_contact/case.own_contact: confirmed in the package, from the CR view_contact/case.own_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2721,7 +2721,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 16c1545ccc2675958ec13e4af43970724855f099514e7c87a9a46777a2754a67
+  answer_digest: c3e7124b25d7f1e4f11c7727b72abf925119d30debcf8299b3ca1dfdf4cf529f
   designer_said: view_contact/case.another_contact: confirmed in the package, from the CR view_contact/case.another_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2729,7 +2729,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 1daf25f28ee77a35ec7c34325da0d487bea216b9982ed6515daf141b33062cc4
+  answer_digest: cfd44ad5f9bfe79a6f0e3a6c89288c2f7fd757ad5c38a06ed5acfe78d3c4c487
   designer_said: view_contact/case.unnamed_caller: confirmed in the package, from the CR view_contact/case.unnamed_caller, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2745,7 +2745,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 5eb9fdac43e66165330df821248cafe744903049241162b7b04abc8222e16cbb
+  answer_digest: 48396ae07be83870907b5a10b408ecbfceecfa6d536569b503637a098de639b7
   designer_said: list_contacts/case.person_may_not_list: confirmed in the package, from the CR list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -2753,7 +2753,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 44829eb5adeb7fe86080d96b2d932c9fffbf387d6f6701764e67c1fa9fbb82f2
+  answer_digest: d6652a53937c207b3a930090451941c9b2f78bcd8ff16eca9b654f3dbed55097
   designer_said: change_contact_email/case.changes_email: confirmed in the package, from the CR change_contact_email/case.changes_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2761,7 +2761,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: b00b64b8581557f6d6f9227c5bd4023038a72e82cdea8c4fd8bfa8ae9ebe4968
+  answer_digest: cc95e27f68d6aa8048b7e5ce07cad5dc0fb27e09e9dfe99817d016017f040036
   designer_said: change_contact_email/case.email_taken: confirmed in the package, from the CR change_contact_email/case.email_taken, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2769,7 +2769,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: c379e861ec6d7f6f493ac5125d5d4bd1f0389768721f6751ee051cdb2674e066
+  answer_digest: 4fee81ecf39ea6e52530ac70b15b79d9c538b49ac1bee2dd847a70bc66f360c8
   designer_said: change_contact_email/case.invalid_email: confirmed in the package, from the CR change_contact_email/case.invalid_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2777,7 +2777,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 28c36fa85ee35cfcc66b9c51d3e4953e93fd5175e464337d129e16407683056f
+  answer_digest: abf46897fd8ef3403df06a00c63c56bf4bcdc4f05cd5d012dcdab0b4c0156731
   designer_said: change_contact_email/case.unnamed_caller: confirmed in the package, from the CR change_contact_email/case.unnamed_caller, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2785,7 +2785,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 1b02ed9cddbf969c329c957ae655415f4016cdecb6289dcd6686929d14cdc0f7
+  answer_digest: eb428cb89162c2b2519c04788c79c02032e1e1f60f52e74198081967a64d84f7
   designer_said: register_contact/case.registration_email_stays_taken: confirmed in the package, from the CR register_contact/case.registration_email_stays_taken, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -2793,7 +2793,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: f28e2de6ea61d2973a20ec0fe40383ee293961f700531299d39a7abf99a92875
+  answer_digest: 6d93eef2a9280310e6b963c8b40cf954344caea2885ced322cc6c4c59fa7633e
   designer_said: forget_contact/case.person_forgets: confirmed in the package, from the CR CR_1:workflow.forget_contact, CR_1:forget_contact/case.person_forgets, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -2801,7 +2801,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: cd13681ed0465ab53780ef716df5f5501df9250e71daa6629a9ceaf3a2011f0a
+  answer_digest: ffce7fdd3641dc3ac8bbc2ea3970de2412f0bc21903748f670c6db3cf00fba1b
   designer_said: forget_contact/case.unnamed_caller: confirmed in the package, from the CR forget_contact/case.unnamed_caller, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2809,7 +2809,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 4b04ee3cfd3c96bdaf10cfa1d2fc2074432c175aca5314f5511f10169b1bc9eb
+  answer_digest: 1438d0d0001ae63597c9a5033ba2d18741a72dd4f679a18a5dbfbb7f2bd87ef5
   designer_said: register_contact/case.address_free_after_forget: confirmed in the package, from the CR register_contact/case.address_free_after_forget, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -2825,7 +2825,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 345729db640b2d08d69498496043f07092c1bd71efd6bc9d33b0ee816daec570
+  answer_digest: ad9f499130ce5a8e95e0c8510e9e627dffd8387c9eeb880c50135ca153c1a859
   designer_said: verify_person/case.registered: confirmed in the package, from the CR verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice
   origin: designer_supplied
   confirmed_by: the owner
@@ -2841,7 +2841,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 36e1a8d5ad5fc9431630418d9faac2c6b0672c22313d2a5c61090a620ba17e25
+  answer_digest: 17c93525bf33b560225484436403d2b29b7b720c082c703a827d7a88ed942904
   designer_said: verify_person/case.only_web_fun: confirmed in the package, from the CR verify_person/case.only_web_fun, testing.cast, verify_person/testing.defaults, verify_person/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -2873,7 +2873,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: c5964292577afa2ab5bd002e3e44fcf022962b047324d314017bec6b0905c1c4
+  answer_digest: d244e224e96c07a4872f8930d93c036b0d7271d0ad1475f58e0695ab2fdd8355
   designer_said: complete_registration/case.person_may_not_complete: confirmed in the package, from the CR complete_registration/case.person_may_not_complete, testing.after_notice, complete_registration/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -2905,7 +2905,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: a9af801375c01c0fc17b003379b831652cce872d8fc1f1d438917ea0eec8d124
+  answer_digest: bab6162651b053b12a50b1a2ff87327ed96b774a8aaea64787ddf73ea164530c
   designer_said: retry_notice/case.administrator_retries: confirmed in the package, from the CR retry_notice/case.administrator_retries, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2913,7 +2913,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 0a8b7a4b90d21caebf79ebc5fc29dddf0b6ba4e6eb168dbd9b97d4a2ea7e6539
+  answer_digest: 2732a107fd0048c83e84d550747c9d57f191bd172241f92c1d58ad12eb445974
   designer_said: retry_notice/case.person_may_not_retry: confirmed in the package, from the CR retry_notice/case.person_may_not_retry, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2921,7 +2921,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 78be18222c7d6018d7d7c09c9b9ca5d670c0ec050d66c485d7ec60eeb7174e60
+  answer_digest: 11fc44237f6c71f8fc813ab19a5fc34636ac84858db6e285e941243b86814308
   designer_said: retry_notice/case.pending_not_retried: confirmed in the package, from the CR retry_notice/case.pending_not_retried, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2929,7 +2929,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 13d4c5d9445237c6b25f8abc0386228d726670694092cc44fb71194001bdcc0f
+  answer_digest: 48e736de375a2aa548526cb682e60f37d0a38eae7099feeb29158eb5c6a1d0dc
   designer_said: confirm_non_delivery/case.administrator_confirms: confirmed in the package, from the CR confirm_non_delivery/case.administrator_confirms, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2937,7 +2937,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 0d75ec15efdd7639815f53455d506bfac227db1bcec82b00f0817299f71c5dc7
+  answer_digest: 81f89192e67f910653fcd6ba639b3a6c8759a82fbd387381bea49acc1e18d1bd
   designer_said: confirm_non_delivery/case.person_may_not_confirm: confirmed in the package, from the CR confirm_non_delivery/case.person_may_not_confirm, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner
@@ -2969,7 +2969,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 83f034735182343b8e9300d222f731348da4e7357e71d3d0d33ec8c58f87f5e5
+  answer_digest: ff35dfb7b3153c150ee2af24f724ee6fb3e6ac2101654068d169e4bed57f473c
   designer_said: verify_person/case.notice_waits: confirmed in the package, from the CR verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -2985,7 +2985,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: af27e4ea58a80fef9f501dc5c07341a63ab9bffbce2306135d759907e16e6037
+  answer_digest: 570f4b2d67b63ddd48fa185667c2f012b7eeff1b5cc63aba4f05e46613a710a0
   designer_said: forget_contact/case.notice_waits: confirmed in the package, from the CR CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_waits, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -2993,7 +2993,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: eafaec891c11df2c1e382fb4b0ba27b7846ecb8bfaa316c2fa01bb373d39df64
+  answer_digest: 0fe3f12a0a98ada6a8bb5923f406eed9876f6d004de1c897e0523b7d5c250202
   designer_said: forget_contact/case.notice_failed: confirmed in the package, from the CR CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_failed, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3001,7 +3001,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: dd5ed28cbea494dc7f3bd557829187d7fdff6b8fca6b8add6e3dd3cb17750108
+  answer_digest: 4be1a07961f5cac0d109fee4588ffef804d2364ae49cb03241e236be5ca3db0b
   designer_said: forget_contact/case.notice_uncertain: confirmed in the package, from the CR CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_uncertain, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3017,7 +3017,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: c580254207ab8b3f37abf8c7fae2ad72669ed758a1bc6613c9b3d9180a57c8fe
+  answer_digest: 5a14aeadbd054eccac00f265445516e7a1bfe478904bae912a02c2f0f2004829
   designer_said: forget_contact/case.changed_email: confirmed in the package, from the CR CR_1:workflow.forget_contact, CR_1:forget_contact/case.changed_email, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3025,7 +3025,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: fb38376fa054d38aee2d91fa1d3f437737c3369618c8f2a74df196b1cbb2db60
+  answer_digest: 3c1639850856b45f94685b929d26a734ec381be6a08caccab8690423bde03154
   designer_said: register_contact/case.inherits_nothing: confirmed in the package, from the CR register_contact/case.inherits_nothing, testing.after_notice, register_contact/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3033,7 +3033,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: b70264d89de5d907585388ae4289e586a9e4f7a8b9ac7a6592c06154a7b0a0c9
+  answer_digest: 4074a9bffb5065719b2da793edd218ab0972db8a70abfbe10a9c549fa96fe22a
   designer_said: register_contact/case.taken_address_of_another: confirmed in the package, from the CR register_contact/case.taken_address_of_another, register_contact/rule.own_address, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -3041,7 +3041,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: f14eee33c59a83fc39de9763cd0a2a4fa2845052991130a1891d41b94bd28f22
+  answer_digest: bf21b4eaac07251968e150c05d14b215d22a335762818c9eb6d142cb2e72db58
   designer_said: register_contact/case.free_address_of_another: confirmed in the package, from the CR register_contact/case.free_address_of_another, register_contact/rule.own_address, testing.cast, register_contact/testing.defaults, register_contact/testing.notation
   origin: designer_supplied
   confirmed_by: the owner
@@ -3049,7 +3049,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 116c40cfc4d25abb2c71ffee7b3e45c575e97928248484242a85ee39a72ed281
+  answer_digest: b133b2af79e48764cffa54d7ed87b0b717d36335627f1e027c480655b74e1bcd
   designer_said: accept_kyc/case.administrator_accepts: confirmed in the package, from the CR CR_1:accept_kyc/case.administrator_accepts, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3057,7 +3057,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: ff19439723b107debdd2a9592f9eeb5f565269faafd9c5aa99b12416e92ed8dc
+  answer_digest: 8cea41db4005c9f2a0a89630701a5f60c56828078d30f42179612ddd42653a95
   designer_said: accept_kyc/case.person_may_not_accept: confirmed in the package, from the CR CR_1:accept_kyc/case.person_may_not_accept, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3065,7 +3065,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 459f93431756ed955d3472646e88e6dba89f0b8f7ae0432f62123815e5e9da66
+  answer_digest: 8e25222c446a95665ed1eccf82f4704b2f26eed5612913a4c7a260b69da80a8b
   designer_said: accept_kyc/case.own_kyc: confirmed in the package, from the CR CR_1:accept_kyc/case.own_kyc, CR_1:accept_kyc/rule.own_record, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3073,7 +3073,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 63273af3c52868f876f88a23e73a9835fc04094c5f56d44db7a2af9d820e7264
+  answer_digest: 21c52d0307c07efd45a65d5dc238d046aed1aac353a317044d77ababfad0e827
   designer_said: forget_contact/case.kyc_accepted: confirmed in the package, from the CR CR_1:forget_contact/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact
   origin: designer_supplied
   confirmed_by: the owner
@@ -3081,7 +3081,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 7bbba9ec01f0eba6cfaf58787ff9a581203f912494efb9da96a26b2af4b578b1
+  answer_digest: 47c5d5d51b1af4568ac2aa27a48aa5572cd0d32883393355b4c0117e6c6d572c
   designer_said: verify_person/case.kyc_accepted: confirmed in the package, from the CR CR_1:verify_person/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3089,7 +3089,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 5d933f13fabd97fcd02f805184681ecbb66d5c9c4845f6e807932b77e184eeae
+  answer_digest: 0b2e2851598d4f618197a7174ef88757798b7d1d0bb637ea896b5085c2de813f
   designer_said: reject_kyc/case.administrator_rejects: confirmed in the package, from the CR CR_1:reject_kyc/case.administrator_rejects, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3097,7 +3097,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: dbf91e409db1239af48f119a2a3f8d5e2e5e999544b20e5a4ee01ece1bfb3799
+  answer_digest: 003ba4357c4548dbc9fb6dcf4f3165eb8e04caf2dbd2b3a85b73caf1e8db59c9
   designer_said: reject_kyc/case.person_may_not_reject: confirmed in the package, from the CR CR_1:reject_kyc/case.person_may_not_reject, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3105,7 +3105,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: f195fb8bb0dce771ee3a82cb8f78a1c6293660526403032d6680b27ae0714e43
+  answer_digest: f6b0e55f502497943bba03a7b6c369034aaa18aec100c2f6bb00a3b8072da342
   designer_said: reject_kyc/case.own_kyc: confirmed in the package, from the CR CR_1:reject_kyc/case.own_kyc, CR_1:reject_kyc/rule.own_record, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc
   origin: designer_supplied
   confirmed_by: the owner
@@ -3113,7 +3113,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: d69e7536361a85fb4e4c81c2f802c1d938e252ff0b77528491a69ec2bd592340
+  answer_digest: dcd9b5819b58fef70610de9c7b8717fcbd2bd799e5a78f6a7fafe87145438e2a
   designer_said: verify_person/case.kyc_rejected: confirmed in the package, from the CR CR_1:verify_person/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3121,7 +3121,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 9148ad9b3df32b3a85f23e5f35859ab2a7a7044b47f8ebb7d449b5916b9aba12
+  answer_digest: 383bd15df019c82597e8a43f0ea4d43c82b586e568b2203149dd901fb73b858b
   designer_said: forget_contact/case.kyc_rejected: confirmed in the package, from the CR CR_1:forget_contact/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact
   origin: designer_supplied
   confirmed_by: the owner
@@ -3129,7 +3129,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 6a83be058bdfc39b8b1ca6149be95dcaf0928e85e57e1e33d63f73fe02c53309
+  answer_digest: 4a3b494f2586b88be64f9c6305cbf425612b5a1bd5d5d84284d308526f4481d3
   designer_said: give_pseudonym/case.kyc_accepted: confirmed in the package, from the CR CR_1:give_pseudonym/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3137,7 +3137,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 75e23b393d633562cbc873b27eaa0cf773133a86e1516d713aaa6e0af27dbe43
+  answer_digest: 5c618bedb2e37aa1844c98b4a5331f18d0d3df52b8064975056cb80d9addc553
   designer_said: give_pseudonym/case.person_may_not_ask: confirmed in the package, from the CR CR_1:give_pseudonym/case.person_may_not_ask, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3153,7 +3153,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 4f295ee5ac0fc65dde9a5e6df363274b56cbaec56d26a13fdd6e4ad467ed4f54
+  answer_digest: 005ee6ba3662e9f749b5c435203e9c1bb5f02f0e99bf902e823385c839614aaa
   designer_said: request_wallet_notice/case.person_may_not_request: confirmed in the package, from the CR CR_1:request_wallet_notice/case.person_may_not_request, CR_1:testing.after_kyc, CR_1:request_wallet_notice/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3169,7 +3169,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: ae341a14b54b56b22ded245791f2f8e79dd7bf028f766d93f9373c2f4d140759
+  answer_digest: bc74c60d67960d674b4f570babe0f9753a87261c82bae94a4d858bb438fa2ed3
   designer_said: complete_wallet_notice/case.person_may_not_complete: confirmed in the package, from the CR CR_1:complete_wallet_notice/case.person_may_not_complete, CR_1:testing.after_kyc, CR_1:complete_wallet_notice/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3185,7 +3185,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 91b809abd2d994442bca516f0612e628dd5d38893a36cfe5c153aa7985203837
+  answer_digest: 477a01f7135aed6087cc16a8234ceba37e758d9e58bcaa76e03f605a4e10870f
   designer_said: give_pseudonym/case.wallet_holder: confirmed in the package, from the CR CR_1:give_pseudonym/case.wallet_holder, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3193,7 +3193,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 3a49082738456690693e0b8d44c1a036f675ea82e9f37aa2de9fa52a26d7cbe2
+  answer_digest: 2935d642b4b2dafeb53c569a697bdbe9394dd144015bfe5b93bce2aff12229b4
   designer_said: forget_contact/case.wallet_holder: confirmed in the package, from the CR CR_1:forget_contact/case.wallet_holder, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact
   origin: designer_supplied
   confirmed_by: the owner
@@ -3201,7 +3201,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 862dd20f8f8471f8eab87da54f8b8b61c7e10009b38d1af790633476573ebd95
+  answer_digest: 9ef9fd0d13070a3b0a44e5853ef3d6d451b5bee4381f9f121c8a9af4bdb7ef25
   designer_said: vouch_for_shopper/case.wallet_holder: confirmed in the package, from the CR CR_1:vouch_for_shopper/case.wallet_holder, CR_1:testing.after_kyc, CR_1:vouch_for_shopper/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3209,7 +3209,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: d1efe0c5256546ab110e7e946a7fc78f0741e34d2e2d32d8f824ea0a2c651bfe
+  answer_digest: 9d493e0b8b6993b1e9521c36a4cdf3554e342676f7af2040927349597ba47bef
   designer_said: vouch_for_shopper/case.only_web_shop: confirmed in the package, from the CR CR_1:vouch_for_shopper/case.only_web_shop, CR_1:testing.after_kyc, CR_1:vouch_for_shopper/testing.defaults
   origin: designer_supplied
   confirmed_by: the owner
@@ -3353,7 +3353,7 @@ CR answers they trace to.
   worker: change_request/package_to_ledger.py
 - question: O-5
   cr: 1
-  answer_digest: 7a569bd7487a036eff554b6792960860872fe53a8b77631d0bc7484086574346
+  answer_digest: 7060e01315d771de842abe9a2a737cd294736f337f50e8552d622c001e03c06f
   designer_said: register_contact/case.wants_wallet (decision), register_contact/case.wallet_left_out (decision), register_contact/case.one_name (decision), register_contact/case.already_registered (decision), register_contact/case.first_name_required (decision), register_contact/case.invalid_email (decision), register_contact/case.name_symbols (decision), register_contact/case.wants_no_wallet (decision), register_contact/case.unnamed_caller (decision), register_contact/case.administrator_registers (decision), view_contact/case.own_contact (decision), view_contact/case.another_contact (decision), view_contact/case.unnamed_caller (decision), list_contacts/case.administrator_lists (decision), list_contacts/case.person_may_not_list (decision), change_contact_email/case.changes_email (decision), change_contact_email/case.email_taken (decision), change_contact_email/case.invalid_email (decision), change_contact_email/case.unnamed_caller (decision), register_contact/case.registration_email_stays_taken (decision), forget_contact/case.person_forgets (decision), forget_contact/case.unnamed_caller (decision), register_contact/case.address_free_after_forget (decision), forget_contact/case.administrator_forgets (decision), verify_person/case.registered (decision), verify_person/case.not_registered (decision), verify_person/case.only_web_fun (decision), verify_person/case.blank_address (decision), complete_registration/case.notice_sent (decision), complete_registration/case.gomer_notice_sent (decision), complete_registration/case.person_may_not_complete (decision), fail_notice/case.notice_not_sent (decision), fail_notice/case.administrator_may_not_fail (decision), mark_notice_uncertain/case.answer_lost (decision), retry_notice/case.administrator_retries (decision), retry_notice/case.person_may_not_retry (decision), retry_notice/case.pending_not_retried (decision), confirm_non_delivery/case.administrator_confirms (decision), confirm_non_delivery/case.person_may_not_confirm (decision), give_address/case.pending_notice (decision), give_address/case.notice_settled (decision), give_address/case.administrator_may_not_ask (decision), verify_person/case.notice_waits (decision), mark_notice_uncertain/case.administrator_may_not_mark (decision), forget_contact/case.notice_waits (decision), forget_contact/case.notice_failed (decision), forget_contact/case.notice_uncertain (decision), give_address/case.forgotten_person (decision), forget_contact/case.changed_email (decision), register_contact/case.inherits_nothing (decision), register_contact/case.taken_address_of_another (decision), register_contact/case.free_address_of_another (decision), accept_kyc/case.administrator_accepts (decision), accept_kyc/case.person_may_not_accept (decision), accept_kyc/case.own_kyc (decision), forget_contact/case.kyc_accepted (decision), verify_person/case.kyc_accepted (decision), reject_kyc/case.administrator_rejects (decision), reject_kyc/case.person_may_not_reject (decision), reject_kyc/case.own_kyc (decision), verify_person/case.kyc_rejected (decision), forget_contact/case.kyc_rejected (decision), give_pseudonym/case.kyc_accepted (decision), give_pseudonym/case.person_may_not_ask (decision), request_wallet_notice/case.user_enrolled (decision), request_wallet_notice/case.person_may_not_request (decision), complete_wallet_notice/case.notice_sent (decision), complete_wallet_notice/case.person_may_not_complete (decision), give_address/case.wallet_notice_pending (decision), give_pseudonym/case.wallet_holder (decision), forget_contact/case.wallet_holder (decision), vouch_for_shopper/case.wallet_holder (decision), vouch_for_shopper/case.only_web_shop (decision), ask_web_wallet_to_forget/case.asks_again (decision), ask_web_wallet_to_forget/case.still_registered (decision), ask_web_wallet_to_forget/case.other_member (decision), ask_web_wallet_to_forget/case.person_may_not_ask (decision), ask_web_shop_to_forget/case.asks_again (decision), ask_web_shop_to_forget/case.still_registered (decision), ask_web_shop_to_forget/case.other_member (decision), ask_web_shop_to_forget/case.person_may_not_ask (decision), settle_forget_request/case.settles (decision), settle_forget_request/case.settles_overdue (decision), settle_forget_request/case.settled_once (decision), settle_forget_request/case.person_may_not_settle (decision), mark_forget_request_overdue/case.marks (decision), mark_forget_request_overdue/case.already_settled (decision), mark_forget_request_overdue/case.person_may_not_mark (decision), list_forget_requests/case.administrator_lists (decision), list_forget_requests/case.person_may_not_list (decision): confirmed in the package, from the CR CR_1:accept_kyc/case.administrator_accepts, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc; CR_1:accept_kyc/case.own_kyc, CR_1:accept_kyc/rule.own_record, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc; CR_1:accept_kyc/case.person_may_not_accept, CR_1:testing.after_kyc, CR_1:accept_kyc/testing.defaults, CR_1:workflow.accept_kyc; CR_1:ask_web_shop_to_forget/case.asks_again, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.other_member, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.person_may_not_ask, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_shop_to_forget/case.still_registered, CR_1:ask_web_shop_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.asks_again, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.other_member, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.person_may_not_ask, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:ask_web_wallet_to_forget/case.still_registered, CR_1:ask_web_wallet_to_forget/testing.defaults, CR_1:testing.after_kyc; CR_1:complete_wallet_notice/case.notice_sent, CR_1:testing.after_kyc, CR_1:complete_wallet_notice/testing.defaults; CR_1:complete_wallet_notice/case.person_may_not_complete, CR_1:testing.after_kyc, CR_1:complete_wallet_notice/testing.defaults; CR_1:forget_contact/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:forget_contact/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:forget_contact/case.wallet_holder, CR_1:testing.after_kyc, CR_1:forget_contact/testing.defaults, CR_1:workflow.forget_contact; CR_1:give_address/case.wallet_notice_pending, CR_1:testing.after_kyc, CR_1:give_address/testing.defaults; CR_1:give_pseudonym/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:give_pseudonym/case.person_may_not_ask, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:give_pseudonym/case.wallet_holder, CR_1:testing.after_kyc, CR_1:give_pseudonym/testing.defaults; CR_1:list_forget_requests/case.administrator_lists, CR_1:list_forget_requests/testing.defaults, CR_1:testing.after_kyc; CR_1:list_forget_requests/case.person_may_not_list, CR_1:list_forget_requests/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.already_settled, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.marks, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:mark_forget_request_overdue/case.person_may_not_mark, CR_1:mark_forget_request_overdue/testing.defaults, CR_1:testing.after_kyc; CR_1:policy.forget_frees; CR_1:reject_kyc/case.administrator_rejects, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc; CR_1:reject_kyc/case.own_kyc, CR_1:reject_kyc/rule.own_record, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc; CR_1:reject_kyc/case.person_may_not_reject, CR_1:testing.after_kyc, CR_1:reject_kyc/testing.defaults, CR_1:workflow.reject_kyc; CR_1:request_wallet_notice/case.person_may_not_request, CR_1:testing.after_kyc, CR_1:request_wallet_notice/testing.defaults; CR_1:request_wallet_notice/case.user_enrolled, CR_1:testing.after_kyc, CR_1:request_wallet_notice/testing.defaults; CR_1:settle_forget_request/case.person_may_not_settle, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settled_once, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settles, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:settle_forget_request/case.settles_overdue, CR_1:settle_forget_request/testing.defaults, CR_1:testing.after_kyc; CR_1:verify_person/case.kyc_accepted, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults; CR_1:verify_person/case.kyc_rejected, CR_1:testing.after_kyc, CR_1:verify_person/testing.defaults; CR_1:vouch_for_shopper/case.only_web_shop, CR_1:testing.after_kyc, CR_1:vouch_for_shopper/testing.defaults; CR_1:vouch_for_shopper/case.wallet_holder, CR_1:testing.after_kyc, CR_1:vouch_for_shopper/testing.defaults; CR_1:workflow.forget_contact, CR_1:forget_contact/case.administrator_forgets, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.changed_email, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_failed, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_uncertain, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.notice_waits, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; CR_1:workflow.forget_contact, CR_1:forget_contact/case.person_forgets, CR_1:forget_contact/testing.defaults, CR_1:testing.after_kyc; change_contact_email/case.changes_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.email_taken, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.invalid_email, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, testing.after_notice, policy.found_by_email; change_contact_email/case.unnamed_caller, testing.cast, change_contact_email/testing.defaults, change_contact_email/testing.notation, policy.found_by_email; complete_registration/case.gomer_notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.notice_sent, testing.after_notice, complete_registration/testing.defaults; complete_registration/case.person_may_not_complete, testing.after_notice, complete_registration/testing.defaults; confirm_non_delivery/case.administrator_confirms, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; confirm_non_delivery/case.person_may_not_confirm, testing.after_notice, confirm_non_delivery/testing.defaults, policy.found_by_email; fail_notice/case.administrator_may_not_fail, testing.after_notice, fail_notice/testing.defaults; fail_notice/case.notice_not_sent, testing.after_notice, fail_notice/testing.defaults; forget_contact/case.unnamed_caller, testing.cast, forget_contact/testing.defaults, forget_contact/testing.notation, policy.found_by_email; give_address/case.administrator_may_not_ask, testing.after_notice, give_address/testing.defaults; give_address/case.notice_settled, testing.after_notice, give_address/testing.defaults; give_address/case.pending_notice, testing.after_notice, give_address/testing.defaults; list_contacts/case.administrator_lists, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; list_contacts/case.person_may_not_list, testing.cast, list_contacts/testing.defaults, list_contacts/testing.notation; mark_notice_uncertain/case.administrator_may_not_mark, testing.after_notice, mark_notice_uncertain/testing.defaults; mark_notice_uncertain/case.answer_lost, testing.after_notice, mark_notice_uncertain/testing.defaults; register_contact/case.address_free_after_forget, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.administrator_registers, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.already_registered, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.first_name_required, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.free_address_of_another, register_contact/rule.own_address, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.inherits_nothing, testing.after_notice, register_contact/testing.defaults; register_contact/case.invalid_email, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.name_symbols, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.one_name, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.registration_email_stays_taken, testing.cast, register_contact/testing.defaults, register_contact/testing.notation, testing.after_notice; register_contact/case.taken_address_of_another, register_contact/rule.own_address, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.unnamed_caller, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wallet_left_out, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_no_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; register_contact/case.wants_wallet, testing.cast, register_contact/testing.defaults, register_contact/testing.notation; retry_notice/case.administrator_retries, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.pending_not_retried, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; retry_notice/case.person_may_not_retry, testing.after_notice, retry_notice/testing.defaults, policy.found_by_email; verify_person/case.blank_address, verify_person/step.answer, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.not_registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.notice_waits, testing.after_notice, verify_person/testing.defaults; verify_person/case.only_web_fun, testing.cast, verify_person/testing.defaults, verify_person/testing.notation; verify_person/case.registered, testing.cast, verify_person/testing.defaults, verify_person/testing.notation, testing.after_notice; view_contact/case.another_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.own_contact, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email; view_contact/case.unnamed_caller, testing.cast, view_contact/testing.defaults, view_contact/testing.notation, policy.found_by_email
   origin: designer_supplied
   confirmed_by: the owner

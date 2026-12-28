@@ -2,7 +2,7 @@
  "domain": "web_fun",
  "about": "The owner gives Liam the collatz user role, and he plays three games. Two reach 1, so the result log keeps them, and one runs out of its step budget. Isha, who does not hold the role, may not play.",
  "steps": [
-  {"assign": "collatz user", "by": "bachipeachy@gmail.com", "principal": "liam.adams@omnibachi.org"},
+  {"assign": "collatz user", "by": "owner@omnibachi.org", "principal": "liam.adams@omnibachi.org"},
   {"caller": "liam.adams@omnibachi.org", "role": "collatz user", "operation": "collatz.sequence", "request": {"start": "7"}, "expect": "sequence_computed"},
   {"caller": "liam.adams@omnibachi.org", "role": "collatz user", "operation": "collatz.sequence", "request": {"start": "27", "step_budget": "50"}, "expect": "stopped_by_the_step_budget"},
   {"caller": "liam.adams@omnibachi.org", "role": "collatz user", "operation": "collatz.sequence", "request": {"start": "27"}, "expect": "sequence_computed"},

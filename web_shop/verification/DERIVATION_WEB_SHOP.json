@@ -10,7 +10,7 @@
  "component_checks": [],
  "decisions": {
   "file": "DOMAIN_DECISIONS_WEB_SHOP.md",
-  "sha256": "5d73e719652008e9314abb9d178b87ece747409f5afe696e1f5bf392681818d8"
+  "sha256": "b15b3ad4b529641ffe691148caeb5992193b72cefea990001029dd8d71649ce1"
  },
  "domain": "web_shop",
  "elements": [
@@ -1357,7 +1357,7 @@
   {
    "answers": [
     {
-     "digest": "254f68f87b157c8e8697fe7be9e60f98e177dd9e5043d05cd203f3860317a4d0",
+     "digest": "d92754768fad6ff9b9f6c94c90633f9d93af822847926ab9609996773de6b1b4",
      "question": "B-2"
     }
    ],
@@ -1367,7 +1367,7 @@
    ],
    "identity": "web_shop::DPAU_WEB_SHOP",
    "kind": "domain_authority",
-   "sha256": "50cf6b473572eb55cc806b006ed17f196304cd73f420708b6b033d242fe7e18d"
+   "sha256": "82c37059211f9b06e052d2e5e7dcd646ba2f90d89d21aabf855517fdf8f8cb33"
   },
   {
    "answers": [
@@ -1491,7 +1491,7 @@
      "question": "B-1"
     },
     {
-     "digest": "254f68f87b157c8e8697fe7be9e60f98e177dd9e5043d05cd203f3860317a4d0",
+     "digest": "d92754768fad6ff9b9f6c94c90633f9d93af822847926ab9609996773de6b1b4",
      "question": "B-2"
     },
     {
@@ -1509,7 +1509,7 @@
    ],
    "identity": "web_shop::DPNP_WEB_SHOP",
    "kind": "domain_profile",
-   "sha256": "bd94b822be8714f9fb54e532d211e5f2ab63bfa656cac2a8b7859ab8d37ac568"
+   "sha256": "a531f1faf554daa5fe91d5dcfe3f890176fe8f6a2d2d239e00d04ad02f5c2a14"
   },
   {
    "answers": [
@@ -1734,7 +1734,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_SHOP.md",
   "identity": "web_shop::DOMAIN_LEDGER_WEB_SHOP",
-  "sha256": "efe47457464a4501a26125f049bd8f9dd98f50ec7ef21048bb6cfe8449162285"
+  "sha256": "3ef96adf08c0128d565f3b5da41c41a570b6d5f303fd8b3c256a597d4044cb87"
  },
  "measures": {
   "declaration": {
@@ -1765,8 +1765,8 @@
   {
    "cases_held": 47,
    "counts": true,
-   "record": "577f40ca9d8868f533081fc0df2844c0873b993025239016a0ecee3936e6c329",
-   "snapshot": "502e23ec3140db86121cbcf2790f274a86994f31b00cc60352521fff9190143a",
+   "record": "286c2a7d9ca41c67a0059143b83b21ee49d67f5be57476361011eef4d73887a5",
+   "snapshot": "588f4278ea041d642f306f22fbac13b8dece9bb1c074496526d22283192369f2",
    "why": ""
   }
  ],

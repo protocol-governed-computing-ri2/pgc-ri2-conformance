@@ -25,6 +25,6 @@ declaration:
       - {question: P-1, digest: 784755e69bf0333d7917c638fce57d7130f35482162727304e9b5c2a4c711c64}
       - {question: P-2, digest: 98cdcb238e0f05b176113109575995a4ed91b3ced05dab408501c52131441d50}
       - {question: B-1, digest: 18f4239b09843954106d4e2aeb7a0390d3850e26f9bb49e48bfcdd865009e41b}
-      - {question: B-2, digest: 98eec7b13e1099c73b0846ad6d96601ae7eb58bf967323e5cb4d843d9db49aee}
+      - {question: B-2, digest: 45c08b21579752d0f8e89bdbad9c4d3d0504db6d4f89771e0e3738d2149d0a72}
       - {question: B-8, digest: dc9f2f6352bac88a09c7070171e3ff82dc20c61dc6fa5f6269dc4210e5b369c9}
       - {question: C-5, digest: 51d893cfda8aaf6ab04e3614f91cf86004adbbd81a9c3c315587868b794278a1}

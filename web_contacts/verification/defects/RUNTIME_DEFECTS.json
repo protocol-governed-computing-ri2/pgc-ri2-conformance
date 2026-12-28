@@ -9,10 +9,10 @@
      "ready": "created"
     },
     {
-     "caller": "fakepeachy@gmail.com",
+     "caller": "bachi.peachy@omnibachi.org",
      "operation": "contacts.register",
      "request": {
-      "current_email": "fakepeachy@gmail.com",
+      "current_email": "bachi.peachy@omnibachi.org",
       "first_name": "Bachi",
       "web_wallet": false
      },
@@ -77,10 +77,10 @@
      "of": "contacts.db"
     },
     {
-     "caller": "fakepeachy@gmail.com",
+     "caller": "bachi.peachy@omnibachi.org",
      "operation": "contacts.register",
      "request": {
-      "current_email": "fakepeachy@gmail.com",
+      "current_email": "bachi.peachy@omnibachi.org",
       "first_name": "Bachi",
       "web_wallet": false
      },
@@ -109,10 +109,10 @@
      "ready": "created"
     },
     {
-     "caller": "fakepeachy@gmail.com",
+     "caller": "bachi.peachy@omnibachi.org",
      "operation": "contacts.register",
      "request": {
-      "current_email": "fakepeachy@gmail.com",
+      "current_email": "bachi.peachy@omnibachi.org",
       "first_name": "Bachi",
       "web_wallet": false
      },
@@ -142,7 +142,7 @@
      "caller": "liam.adams@omnibachi.org",
      "operation": "contacts.change_email",
      "request": {
-      "contact": "fakepeachy@gmail.com",
+      "contact": "bachi.peachy@omnibachi.org",
       "current_email": "mine@omnibachi.org"
      },
      "expect": "refused",
@@ -165,10 +165,10 @@
      "ready": "created"
     },
     {
-     "caller": "fakepeachy@gmail.com",
+     "caller": "bachi.peachy@omnibachi.org",
      "operation": "contacts.register",
      "request": {
-      "current_email": "fakepeachy@gmail.com",
+      "current_email": "bachi.peachy@omnibachi.org",
       "first_name": "Bachi",
       "web_wallet": false
      },

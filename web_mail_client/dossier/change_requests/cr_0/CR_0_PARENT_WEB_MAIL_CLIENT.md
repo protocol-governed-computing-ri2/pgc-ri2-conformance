@@ -27,7 +27,7 @@
 8. `scope.mail_server` · Gmail, the mail server, keeps the messages and their marks, checks the app password and answers each request. It never receives a request the service has not admitted.
 9. `scope.later` · This change leaves out several people or several mailboxes; folders other than the inbox, and moving or deleting messages; marks other than read and flagged, and marking several messages at once; copies, blind copies, attachments, HTML display, replies, forwards and drafts; search, sorting and threads; sending a notice again, since web_contacts decides when to ask again, under its own rules; a forget request from web_contacts, since web_mail_client keeps nothing about a person, so it has nothing to forget; and the `web` federation's manifest, which its steward writes. Nothing waits on a decision.
 10. `scope.address_service` · web_contacts' address service answers `address given`, with the field `current email`; `refused, notice not pending`; or `refused`. web_contacts' CR_0 states the same answers.
-11. `scope.owner_principal` · Bhash Ganti, `bachipeachy@gmail.com`, owns web_mail_client. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
+11. `scope.owner_principal` · Bhash Ganti, `owner@omnibachi.org`, owns web_mail_client. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
 
 ### Terms
 
@@ -59,7 +59,7 @@
 
 | Name | How we recognize them | What they do | What they may never do |
 | --- | --- | --- | --- |
-| `actor.mailbox_owner` | A role. A person of the staff, by the email address they prove with a sign-in link, who acts as `mailbox owner` while they hold the role. The cases use Bachi Peachy, `fakepeachy@gmail.com`, from the cast | Sets up the mailbox once, at first start; lists the inbox; opens, marks and sends messages | Use the service under any other name |
+| `actor.mailbox_owner` | A role. A person of the staff, by the email address they prove with a sign-in link, who acts as `mailbox owner` while they hold the role. The cases use Bachi Peachy, `bachi.peachy@omnibachi.org`, from the cast | Sets up the mailbox once, at first start; lists the inbox; opens, marks and sends messages | Use the service under any other name |
 | `actor.web_contacts` | A member. By its key, as `policy.members` says | Asks for a notice to a registered person, naming the person by its own reference. Gives the person's address when web_mail_client asks for it | Send any other message, or read the inbox |
 
 1. `policy.roles` · The mailbox owner is a role. The domain owner assigns it and revokes it, and a person acts in it only while they hold it. Each workflow admits its caller by the kind of actor they act as: the mailbox owner by role, and web_contacts as a member.

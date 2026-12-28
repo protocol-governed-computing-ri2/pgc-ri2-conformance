@@ -191,7 +191,7 @@ answers: `authority`, with its `basis` and optionally its `owner`, the principal
 ```yaml
 authority:
   basis: The shop takes customers' orders, so its owner decides every change to its rules.
-  owner: bachipeachy@gmail.com
+  owner: owner@omnibachi.org
 ```
 
 ### B-3 · depends_on · Which other domains does it read, through what they declare?
