@@ -1,0 +1,36 @@
+{
+ "domain": "web_shop",
+ "cases": [
+  {
+   "name": "G9: the owner gives the shopkeeper the warehouse role too",
+   "law": "G9",
+   "expect": "refused",
+   "steps": [
+    {
+     "ready": "created"
+    },
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org",
+     "expect": "refused"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "role": "warehouse",
+     "operation": "shop.list_orders",
+     "request": {
+      "stage": ""
+     },
+     "expect": "refused",
+     "refused_by": "web_shop::DEGS_LIST_ORDERS#role"
+    }
+   ]
+  }
+ ]
+}

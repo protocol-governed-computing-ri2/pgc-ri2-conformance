@@ -1,0 +1,291 @@
+{
+ "proposal": "WEB",
+ "profile": "platform::PPNP_SIGNED_FEDERATED",
+ "proposed_by": "federation_steward",
+ "name": "web.0@signed_federated.0",
+ "lists": "federation-policy",
+ "cases": [
+  {
+   "name": "the generated manifest",
+   "steps": [],
+   "expect": null
+  },
+  {
+   "name": "F1: a member names a release the store does not hold",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "release: web_mail_client.0@signed_federated.0",
+     "new": "release: web_mail_client.7@signed_federated.0"
+    }
+   ],
+   "law": "F1",
+   "rule": "pinned_members",
+   "expect": "F1: member web_mail_client: the store holds no seal named web_mail_client.7@signed_federated.0:binding or web_mail_client.7@signed_federated.0:behavior"
+  },
+  {
+   "name": "F2: the manifest lists one domain twice",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "    - domain: web_mail_client\n",
+     "new": "    - domain: web_contacts\n      release: web_contacts.0@signed_federated.0\n      seal: ${web_contacts.0@signed_federated.0:binding}\n    - domain: web_mail_client\n"
+    }
+   ],
+   "law": "F2",
+   "rule": "declaration_value_misfits_contract",
+   "expect": "declaration.members: domain 'web_contacts' appears more than once"
+  },
+  {
+   "name": "a federation with no manifest",
+   "steps": [
+    {
+     "do": "delete",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml"
+    }
+   ],
+   "rule": "relation_count_wrong",
+   "expect": "its federation composition holds 0 manifest artifacts, and the vocabulary asks for one"
+  },
+  {
+   "name": "F5: a later manifest version seals on the genesis, not on the version before it",
+   "release": "web.1@signed_federated.0",
+   "steps": [],
+   "law": "F5",
+   "rule": "pinned_members",
+   "expect": "F5: web.1@signed_federated.0 seals on version 0"
+  },
+  {
+   "name": "F6 (SF-14): the manifest composes a federation its members have not accepted",
+   "release": "other_suite.0@signed_federated.0",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_PROFILE/FPNP_WEB.yaml",
+     "old": "federation: web\n",
+     "new": "federation: other_suite\n"
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_PROFILE/FPNP_WEB.yaml",
+     "old": "web::FPNP_WEB",
+     "new": "other_suite::FPNP_OTHER_SUITE",
+     "all": true
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "web::FPCN_WEB",
+     "new": "other_suite::FPCN_OTHER_SUITE",
+     "all": true
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "web::FPNP_WEB",
+     "new": "other_suite::FPNP_OTHER_SUITE",
+     "all": true
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "web::FPMF_WEB",
+     "new": "other_suite::FPMF_OTHER_SUITE",
+     "all": true
+    },
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "web::FPNP_WEB",
+     "new": "other_suite::FPNP_OTHER_SUITE",
+     "all": true
+    }
+   ],
+   "law": "F6",
+   "rule": "accepted_membership",
+   "expect": "F6: member web_contacts does not accept other_suite::FPNP_OTHER_SUITE: its sealed profile names no such federation"
+  },
+  {
+   "name": "F7: a permit names a caller that is no member",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "caller: web_contacts,",
+     "new": "caller: web_stranger,"
+    }
+   ],
+   "law": "F7",
+   "rule": "permitted_crossing",
+   "expect": "F7: the manifest lets web_stranger ask web_mail_client::DBSC_NOTICE, and web_stranger or web_mail_client is no member"
+  },
+  {
+   "name": "F7: a permit names a service its provider does not serve",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "contract: web_contacts::DBSC_ADDRESS",
+     "new": "contract: web_contacts::DBSC_PHONE"
+    }
+   ],
+   "law": "F7",
+   "rule": "permitted_crossing",
+   "expect": "F7: the manifest lets web_mail_client ask web_contacts::DBSC_PHONE, and the seal of web_contacts holds no such service contract"
+  },
+  {
+   "name": "F8: a member asks a service the manifest does not permit",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "    - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}\n",
+     "new": ""
+    }
+   ],
+   "law": "F8",
+   "rule": "permitted_crossing",
+   "expect": "F8: web_mail_client requests or asks web_contacts::DBSC_ADDRESS, and the manifest permits no such request"
+  },
+  {
+   "name": "F8: a member requests a service the manifest does not permit",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "    - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}\n",
+     "new": ""
+    }
+   ],
+   "law": "F8",
+   "rule": "permitted_crossing",
+   "expect": "F8: web_contacts requests or asks web_mail_client::DBSC_NOTICE, and the manifest permits no such request"
+  },
+  {
+   "name": "F3: the manifest lets a member take an event its publisher does not publish",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "  requests:\n",
+     "new": "  subscriptions:\n    - {publisher: web_contacts, event: web_contacts::DBEV_REGISTRATION_COMPLETED, subscriber: web_wallet}\n  requests:\n"
+    }
+   ],
+   "law": "F3",
+   "rule": "permitted_crossing",
+   "expect": "F3: web_wallet subscribes to web_contacts::DBEV_REGISTRATION_COMPLETED, which web_contacts's seal does not publish"
+  },
+  {
+   "name": "F3: a subscription names a subscriber that is no member",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "  requests:\n",
+     "new": "  subscriptions:\n    - {publisher: web_contacts, event: web_contacts::DBEV_REGISTRATION_COMPLETED, subscriber: web_stranger}\n  requests:\n"
+    }
+   ],
+   "law": "F3",
+   "rule": "permitted_crossing",
+   "expect": "F3: the subscription to web_contacts::DBEV_REGISTRATION_COMPLETED names web_contacts and web_stranger, and the manifest lists no such member"
+  },
+  {
+   "name": "F9: a duty starts on an event its member does not announce",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "event: web_contacts::DBEV_CONTACT_FORGOTTEN}",
+     "new": "event: web_contacts::DBEV_CONTACT_ERASED}"
+    }
+   ],
+   "law": "F9",
+   "rule": "duty_discharged",
+   "expect": "F9: forget_a_person: it starts on web_contacts::DBEV_CONTACT_ERASED, which the seal of web_contacts does not hold"
+  },
+  {
+   "name": "F9: a duty binds a member through a reply its service never gives",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "        - {member: web_wallet, contract: web_wallet::DBSC_FORGET, owes: settled}\n",
+     "new": "        - {member: web_wallet, contract: web_wallet::DBSC_FORGET, owes: erased}\n"
+    }
+   ],
+   "law": "F9",
+   "rule": "duty_discharged",
+   "expect": "F9: forget_a_person: web_wallet owes the reply erased, and web_wallet::DBSC_FORGET is no queued service of its seal that gives it"
+  },
+  {
+   "name": "F9: a duty binds a member that no workflow asks",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n",
+     "new": "        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n        - {member: web_mail_client, contract: web_mail_client::DBSC_NOTICE, owes: sent}\n"
+    }
+   ],
+   "law": "F9",
+   "rule": "duty_discharged",
+   "expect": "F9: forget_a_person: no workflow of web_contacts hears web_contacts::DBEV_CONTACT_FORGOTTEN and requests web_mail_client::DBSC_NOTICE"
+  },
+  {
+   "name": "F9: the member that joins the answers waits longer than the duty allows",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "within: 86400",
+     "new": "within: 3600"
+    }
+   ],
+   "law": "F9",
+   "rule": "duty_discharged",
+   "expect": "F9: forget_a_person: web_contacts sets no deadline within 3600 seconds for the answer of web_shop"
+  },
+  {
+   "name": "F9: a duty names an actor its member does not declare to answer for a missing reply",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "answers: contacts_administrator",
+     "new": "answers: shopkeeper"
+    }
+   ],
+   "law": "F9",
+   "rule": "duty_discharged",
+   "expect": "F9: forget_a_person: web_contacts::DBAC_SHOPKEEPER answers for a missing reply, and the seal of web_contacts declares no such actor"
+  },
+  {
+   "name": "F10: two duties order one member to erase and to keep the same thing",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "  provenance:\n",
+     "new": "    - duty: keep_a_person\n      rule: \"When web_contacts forgets a person, web_shop keeps the link on the orders it still owes.\"\n      concerns: link_to_a_person\n      covers: \"each field that ties a member's record to the person it is about\"\n      action: keep\n      starts: {member: web_contacts, event: web_contacts::DBEV_CONTACT_FORGOTTEN}\n      binds:\n        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n      within: 86400\n      exceptions: []\n      answers: contacts_administrator\n      reason: \"A planted duty that opposes the first.\"\n  provenance:\n"
+    }
+   ],
+   "law": "F10",
+   "rule": "duties_hold_together",
+   "expect": "binds one member to forget_a_person and to its opposite over link_to_a_person, and neither duty names the other as an exception"
+  },
+  {
+   "name": "a duty that opposes another names it as an exception",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
+     "old": "  provenance:\n",
+     "new": "    - duty: keep_a_person\n      rule: \"When web_contacts forgets a person, web_shop keeps the link on the orders it still owes.\"\n      concerns: link_to_a_person\n      covers: \"each field that ties a member's record to the person it is about\"\n      action: keep\n      starts: {member: web_contacts, event: web_contacts::DBEV_CONTACT_FORGOTTEN}\n      binds:\n        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n      within: 86400\n      exceptions: [forget_a_person]\n      answers: contacts_administrator\n      reason: \"A planted duty that opposes the first.\"\n  provenance:\n"
+    }
+   ],
+   "expect": null
+  }
+ ]
+}

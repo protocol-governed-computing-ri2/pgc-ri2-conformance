@@ -1,0 +1,244 @@
+{
+ "component": "web_mail_client::DBCS_MARK_MESSAGE",
+ "input_sets": [
+  {
+   "name": "an unread message is marked read",
+   "inputs": {
+    "message": "2",
+    "mark": "read"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "message_marked",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": true,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "a read message marked read changes nothing",
+   "inputs": {
+    "message": "1",
+    "mark": "read"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "no_change",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "a message is flagged and stays unread",
+   "inputs": {
+    "message": "2",
+    "mark": "flagged"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "message_marked",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": true
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "a read message is marked unread",
+   "inputs": {
+    "message": "1",
+    "mark": "unread"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "message_marked",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": false,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "a message the inbox lacks",
+   "inputs": {
+    "message": "7",
+    "mark": "read"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "not_marked",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "the password is refused",
+   "inputs": {
+    "message": "1",
+    "mark": "read"
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "rejects"
+   },
+   "expect": "not_marked"
+  },
+  {
+   "name": "the server is closed",
+   "inputs": {
+    "message": "1",
+    "mark": "read"
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "closed"
+   },
+   "expect": "not_marked"
+  }
+ ]
+}

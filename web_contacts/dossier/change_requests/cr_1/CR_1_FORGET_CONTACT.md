@@ -1,0 +1,35 @@
+# CR_1 · Forget contact
+
+## Non-authoritative
+
+> A forget now reaches every member that keeps a record about the person.
+
+## Authoritative
+
+### What the caller does
+
+1. `step.every_stage` · This amends CR_0's forget: it forgets a contact at every stage but forgotten, the four new stages too.
+
+### What happens after the checks pass
+
+1. `step.erase` · This amends CR_0's `step.delete`: web_contacts erases the contact as `policy.forget_frees` says, moves it to forgotten and announces `event.contact_forgotten`. The requests to the members start from that event, each in a run of its own.
+
+| Name | Outcome | What the caller sees | What changes |
+| --- | --- | --- | --- |
+| `end.forgotten` | Contact forgotten | “The contact is forgotten.” | The contact moves to forgotten without any personal detail. web_contacts then asks web_wallet and web_shop to forget the person |
+
+### Test cases
+
+1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
+
+| Name | Setup or earlier requests | Entries | Expected result and visible effects |
+| --- | --- | --- | --- |
+| `case.kyc_accepted` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | Bachi Peachy asks to be forgotten | `end.forgotten` |
+| `case.kyc_rejected` | Bachi Peachy at KYC rejected as in `reject_kyc/case.administrator_rejects` | Bachi Peachy asks to be forgotten | `end.forgotten` |
+| `case.wallet_holder` | Bachi Peachy a wallet holder as in `complete_wallet_notice/case.notice_sent` | Bachi Peachy asks to be forgotten | `end.forgotten` |
+| `case.person_forgets` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | Bachi Peachy asks to be forgotten | `end.forgotten`; one forget request to each member |
+| `case.administrator_forgets` | Gomer registered and completed as in `complete_registration/case.gomer_notice_sent` | The administrator forgets Gomer | `end.forgotten` |
+| `case.notice_waits` | Bachi Peachy registered, awaiting notice | Bachi Peachy asks to be forgotten | `end.forgotten` |
+| `case.notice_failed` | Bachi Peachy's notice failed as in `fail_notice/case.notice_not_sent` | The administrator forgets her | `end.forgotten` |
+| `case.notice_uncertain` | Bachi Peachy's notice is uncertain as in `mark_notice_uncertain/case.answer_lost` | The administrator forgets her | `end.forgotten` |
+| `case.changed_email` | Bachi Peachy registered, completed, then changed her email to `bachi.peachy+new@omnibachi.org` | The administrator forgets her | `end.forgotten` |

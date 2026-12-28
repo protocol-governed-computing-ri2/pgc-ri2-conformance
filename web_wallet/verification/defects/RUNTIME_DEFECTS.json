@@ -1,0 +1,90 @@
+{
+ "domain": "web_wallet",
+ "cases": [
+  {
+   "name": "a wallet operator opens a wallet for somebody else",
+   "expect": null,
+   "steps": [
+    {
+     "ready": "created"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "web_contacts",
+     "path": "request_enroll",
+     "operation": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "as": "user"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "role": "wallet operator",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@user",
+      "kind": "ETH"
+     },
+     "known_as": "5bd0c7f2",
+     "expect": "wallet_opened"
+    }
+   ],
+   "store": {
+    "records": {
+     "user": 1,
+     "wallet": 4
+    }
+   }
+  },
+  {
+   "name": "G8: a wallet operator opens a wallet for themselves",
+   "law": "G8",
+   "expect": "refused",
+   "steps": [
+    {
+     "ready": "created"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "web_contacts",
+     "path": "request_enroll",
+     "operation": "wallet.enroll",
+     "request": {
+      "contact_reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "as": "user"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "role": "wallet operator",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@user",
+      "kind": "ETH"
+     },
+     "known_as": "a1f4e09c",
+     "expect": "refused",
+     "refused_by": "web_wallet::DPCN_WEB_WALLET#WW-401",
+     "unchanged": true
+    }
+   ],
+   "store": {
+    "records": {
+     "user": 1,
+     "wallet": 3
+    }
+   }
+  }
+ ]
+}

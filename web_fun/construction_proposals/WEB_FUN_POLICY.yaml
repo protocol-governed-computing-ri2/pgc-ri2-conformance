@@ -1,0 +1,13 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_FUN_POLICY
+name: web_fun.0@signed_federated.0
+baseline: b282e99a7f2bf71935785b1f4bc288d079c5fea0424b9db50141357a1a9724bb
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
+  policy:
+candidates:
+  - {identity: web_fun::DPAU_WEB_FUN, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_FUN.yaml, sha256: 2ca9ef282b6914f640c2e9aebe54fe331908bc80bd7fe99d3e3c79f227148215}
+  - {identity: web_fun::DPCN_WEB_FUN, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_FUN.yaml, sha256: ffe53925935b7d1cffc4ffa99fccb47dc36b85e0dc5c9cfb242e6ab8ca940bab}
+  - {identity: web_fun::DPNP_WEB_FUN, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_FUN.yaml, sha256: 0e53d9921b68bd2ca05e90a922bccf2c5bf14f0b3d2d2a8366e1bbca12631125}
+  - {identity: web_fun::DPSD_COLLATZ_CONJECTURE, file: ../registry/domain-policy/SUBDOMAIN/DPSD_COLLATZ_CONJECTURE.yaml, sha256: a5622c9bd6f55e3fa81873d12e4b0723dcd42b87362e97674ba8716242d24bdb}

@@ -1,0 +1,1201 @@
+actor.collatz_user:
+  kind: actor
+  title: Collatz user
+  from:
+    - actor.collatz_user
+    - term.name
+    - policy.role
+    - policy.sign_in
+    - policy.trust_sign_in
+  feeds:
+    - B-4
+  label: decision
+  since: CR_0
+  value:
+    actor: collatz user
+    kind: role
+    sample_name: liam.adams@omnibachi.org
+    identified_by: a mailed link
+    proves:
+      - controls the address
+    lasts: until the person signs out or the server stops
+    trusts:
+      covers: only the person opens mail sent to their address
+      looked_at: the link works once, within 15 minutes, and the browser keeps only the session's random identifier
+      look_again: when a game keeps something about its player
+binding.work_out_the_sequence:
+  kind: binding
+  title: work out the sequence
+  from:
+    - policy.result_log
+    - compute_sequence/input.start
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    capability: work out the sequence
+    place: local
+binding.append_the_run:
+  kind: binding
+  title: append the run
+  from:
+    - policy.result_log
+    - compute_sequence/input.start
+  feeds:
+    - M-1
+  label: platform constraint
+  since: CR_0
+  value:
+    capability: append the run
+    place: result_log
+computation.work_out_the_sequence:
+  kind: computation
+  title: work out the sequence
+  from:
+    - purpose.collatz_step
+    - purpose.play
+    - record.result_log.start
+    - record.result_log.step_budget
+    - record.result_log.sequence
+    - record.result_log.largest_value
+    - compute_sequence/step_budget
+    - compute_sequence/input.positive_integer
+    - compute_sequence/step.limit
+    - compute_sequence/step.first
+    - compute_sequence/branch.complete
+    - compute_sequence/branch.loop
+    - compute_sequence/branch.budget
+    - compute_sequence/branch.even
+    - compute_sequence/branch.odd
+    - compute_sequence/step.next
+  feeds:
+    - C-2
+  label: decision
+  since: CR_0
+  value:
+    value:
+      - start
+      - step budget
+      - sequence
+      - largest value
+    types:
+      start: whole_number
+      step budget: text
+      sequence: list of whole_number
+      largest value: whole_number
+    by: work out the sequence
+    from:
+      - start
+      - step budget
+    reads_only: its inputs
+    budget:
+      default_steps: 1000
+      request_may_set: true
+      maximum_steps: unlimited
+    outcomes:
+      - reaches 1
+      - step budget runs out
+      - loop detected
+      - number too large
+    algorithm:
+      - Use only the two entries with the default applied. The largest allowed sequence value is 9007199254740991. If the start exceeds it, stop as Too large before putting anything in the list.
+      - Put the start in the list at step 0. It costs no step. At each point use the first matching row below, including just after the last allowed step.
+      - In order = 1 · When = The current number is 1 · What to do = Finish as Complete
+      - In order = 2 · When = The current number has appeared earlier in this run · What to do = Stop as Loop
+      - In order = 3 · When = The number of steps taken equals the budget · What to do = Stop as Budget
+      - In order = 4 · When = The current number is even · What to do = Halve it
+      - In order = 5 · When = The current number is odd · What to do = Triple it and add 1
+      - For rows 4 and 5, if the proposed number exceeds the limit, stop as Too large. Never round, wrap or include an out-of-range number. Otherwise append the new number, count one step and return to row 1. Tripling and adding 1 together count as one step.
+profile.domain:
+  kind: domain
+  title: Web fun
+  from:
+    - scope.domain
+    - term.collatz_conjecture
+    - scope.approval
+  feeds:
+    - P-1
+  label: decision
+  since: CR_0
+  value:
+    change: new
+    name: web_fun
+profile.problem:
+  kind: problem
+  title: Play the Collatz game
+  from:
+    - purpose.collatz_step
+    - purpose.play
+    - purpose.keep_results
+    - scope.alone
+    - scope.later
+  feeds:
+    - P-2
+  label: decision
+  since: CR_0
+  value:
+    statement: One Collatz step. Halve the current number if it is even. If it is odd, triple it and add 1. Both operations on an odd number together count as one step. Playing the game. The player enters a positive whole number on a simple web page and sees its sequence. The step budget is the most steps a run may take. The service repeats the step in a loop. It must never use recursion or run forever. Keeping results. For each run that reaches 1, the service tries to append the start and its sequence to the result log described in section 2. A person cleans up the log by hand.
+    leaves_out:
+      - Federation, accounts and contact verification
+      - Proving the conjecture
+profile.owner:
+  kind: owner
+  title: Owner
+  from:
+    - scope.domain
+    - term.collatz_conjecture
+  feeds:
+    - B-1
+  label: decision
+  since: CR_0
+  value:
+    owner: the web_fun domain owner
+profile.authority:
+  kind: authority_claim
+  title: Platform authority
+  from:
+    - scope.domain
+    - term.collatz_conjecture
+    - scope.alone
+    - scope.owner_principal
+  feeds:
+    - B-2
+  label: platform constraint
+  since: CR_0
+  value:
+    authority:
+      basis: web_fun keeps the Collatz runs its users ask for, so its owner decides every change to its rules.
+      owner: owner@omnibachi.org
+profile.application_support:
+  kind: application_support
+  title: Result log
+  from:
+    - purpose.keep_results
+    - policy.no_records
+    - policy.result_log
+    - privacy.result_log
+  feeds:
+    - P-5
+  label: decision
+  since: CR_0
+  value:
+    need: Review results locally
+    keeps: Completed sequences
+    reviewed_by: anyone with file access
+    removed_by: a person by hand
+effect.append_the_run:
+  kind: effect
+  title: append the run
+  from:
+    - purpose.keep_results
+    - policy.no_records
+    - policy.result_log
+    - record.result_log.start
+    - record.result_log.step_budget
+    - record.result_log.sequence
+    - record.result_log.largest_value
+    - privacy.result_log
+    - compute_sequence/step.save
+  feeds:
+    - C-3
+  label: decision
+  since: CR_0
+  value:
+    effect: append to the result log
+    by: append the run
+    after: sequence computed
+    writes:
+      start:
+        type: whole_number
+        means: The starting whole number used
+      step budget:
+        type: text
+        means: The whole number of steps allowed, including the default when used
+      sequence:
+        type: list of whole_number
+        means: The ordered list of whole numbers from the start through 1
+      largest value:
+        type: whole_number
+        means: The greatest number in that list, including the start
+    reads: nothing
+    mode: append only, repeats included
+    removed_by: a person by hand
+    when_it_fails:
+      outcome: sequence computed
+      shows: Result not saved.
+    when_unknown:
+      outcome: sequence computed
+      shows: We can't tell whether the result was saved.
+event.sequence_computed:
+  kind: event
+  title: Sequence computed
+  from:
+    - event.sequence_computed
+  feeds:
+    - O-4
+  label: decision
+  since: CR_0
+  value:
+    operation: compute sequence
+    event: sequence computed
+    meaning: The sequence reached 1, whether or not the result was saved
+    carries: []
+    published: false
+compute_sequence/case.save_fails:
+  kind: scenario
+  title: Contract case 27
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.save_fails
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    given: Force the result log append to fail
+    request:
+      start: "7"
+    then: sequence computed
+    runs_from: the platform's request identity and result log checks, not the run cases
+    because: Complete with case.seven's display plus the save failure note. One event, no saved result
+compute_sequence/case.save_unknown:
+  kind: scenario
+  title: Nobody can tell whether the result was saved
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.save_unknown
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    given: Force the result log to take the entry and give no answer
+    request:
+      start: "7"
+    then: sequence computed
+    runs_from: the component check of the append, not the run cases
+    because: Complete with case.seven's display plus the note that nobody can tell. One event
+compute_sequence/case.runs_twice:
+  kind: scenario
+  title: Contract case 28
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.runs_twice
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    given: Run case 1 first
+    request:
+      start: "7"
+    then: sequence computed
+    runs_from: the platform's request identity and result log checks, not the run cases
+    because: Complete again. Two identical results, two trail entries and two events in total
+compute_sequence/case.same_identity:
+  kind: scenario
+  title: Contract case 31
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.same_identity
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    given: Run case 1 with identity A, then reuse A
+    request:
+      start: "7"
+      step budget: "1000"
+    then: sequence computed
+    runs_from: the platform's request identity and result log checks, not the run cases
+    because: Repeat case.seven's outcome and its plain values, without running again. The binding keeps no list, so the sequence is not repeated. One result, one trail entry and one event in total
+compute_sequence/case.identity_reused:
+  kind: scenario
+  title: Contract case 32
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.identity_reused
+  feeds: []
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    given: Run case 1 with identity A, then reuse A
+    request:
+      start: "7"
+      step budget: "5"
+    then: refused
+    runs_from: the platform's request identity and result log checks, not the run cases
+    because: Parent's identity refusal. One result, one trail entry and one event in total
+compute_sequence/case.seven:
+  kind: run_case
+  title: Contract case 1
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.seven
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "7"
+    then: sequence computed
+    shows:
+      note: Complete in 16 steps. Save budget 1000. Mark 52 at step 5. Show and save `7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1`
+    keeps: the run, appended to the result log
+    because: Contract case 1. Complete in 16 steps. Save budget 1000. Mark 52 at step 5. Show and save `7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1`
+    gives:
+      - 7
+      - 22
+      - 11
+      - 34
+      - 17
+      - 52
+      - 26
+      - 13
+      - 40
+      - 20
+      - 10
+      - 5
+      - 16
+      - 8
+      - 4
+      - 2
+      - 1
+compute_sequence/case.zero:
+  kind: run_case
+  title: Contract case 2
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.zero
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "0"
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 2. Rule 2
+compute_sequence/case.budget_reached:
+  kind: run_case
+  title: Contract case 3
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.budget_reached
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "27"
+      step budget: "50"
+    then: stopped by the step budget
+    shows:
+      note: Budget. Last 566. Plot 51 points and mark 1780 at step 38
+    keeps: only a trail entry
+    because: Contract case 3. Budget. Last 566. Plot 51 points and mark 1780 at step 38
+compute_sequence/case.one:
+  kind: run_case
+  title: Contract case 4
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.one
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "1"
+    then: sequence computed
+    shows:
+      note: Complete in zero steps. Show and save `1`. Mark 1
+    keeps: the run, appended to the result log
+    because: Contract case 4. Complete in zero steps. Show and save `1`. Mark 1
+    gives:
+      - 1
+compute_sequence/case.negative:
+  kind: run_case
+  title: Contract case 5
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.negative
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "-3"
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 5. Rule 2
+compute_sequence/case.fraction:
+  kind: run_case
+  title: Contract case 6
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.fraction
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: 7.5
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 6. Rule 2
+compute_sequence/case.letters:
+  kind: run_case
+  title: Contract case 7
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.letters
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: abc
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 7. Rule 2
+compute_sequence/case.empty_start:
+  kind: run_case
+  title: Contract case 8
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.empty_start
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: ""
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 8. Rule 2
+compute_sequence/case.loop:
+  kind: run_case
+  title: Contract case 9
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.loop
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "7"
+    then: stopped by a loop
+    shows:
+      note: Loop. For this test only, force the first step to return the start again
+    keeps: only a trail entry
+    because: Contract case 9. Loop. For this test only, force the first step to return the start again
+    given: the first step returns to the start
+compute_sequence/case.budget_zero:
+  kind: run_case
+  title: Contract case 10
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.budget_zero
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "7"
+      step budget: "0"
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 10. Rule 3
+compute_sequence/case.budget_negative:
+  kind: run_case
+  title: Contract case 11
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.budget_negative
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "7"
+      step budget: "-5"
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 11. Rule 3
+compute_sequence/case.budget_fraction:
+  kind: run_case
+  title: Contract case 12
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.budget_fraction
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "7"
+      step budget: 7.5
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 12. Rule 3
+compute_sequence/case.budget_letters:
+  kind: run_case
+  title: Contract case 13
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.budget_letters
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "7"
+      step budget: abc
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 13. Rule 3
+compute_sequence/case.spaces_around:
+  kind: run_case
+  title: Contract case 14
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.spaces_around
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: " 7 "
+    then: sequence computed
+    shows:
+      note: Complete as in case 1. Save start 7
+    keeps: the run, appended to the result log
+    because: Contract case 14. Complete as in case 1. Save start 7
+    gives:
+      - 7
+      - 22
+      - 11
+      - 34
+      - 17
+      - 52
+      - 26
+      - 13
+      - 40
+      - 20
+      - 10
+      - 5
+      - 16
+      - 8
+      - 4
+      - 2
+      - 1
+compute_sequence/case.leading_zero:
+  kind: run_case
+  title: Contract case 15
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.leading_zero
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: 007
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 15. Rule 2
+compute_sequence/case.plus_sign:
+  kind: run_case
+  title: Contract case 16
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.plus_sign
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: +7
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 16. Rule 2
+compute_sequence/case.comma:
+  kind: run_case
+  title: Contract case 17
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.comma
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: 7,000
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 17. Rule 2
+compute_sequence/case.exponent:
+  kind: run_case
+  title: Contract case 18
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.exponent
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: 1e3
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 18. Rule 2
+compute_sequence/case.too_large_first_step:
+  kind: run_case
+  title: Contract case 19
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.too_large_first_step
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "9007199254740991"
+    then: stopped, number too large
+    shows:
+      note: Too large on the first step. Last 9007199254740991
+    keeps: only a trail entry
+    because: Contract case 19. Too large on the first step. Last 9007199254740991
+compute_sequence/case.too_large_start:
+  kind: run_case
+  title: Contract case 20
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.too_large_start
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "100000000000000000000"
+    then: stopped, number too large
+    shows:
+      note: Too large before the first step. No last number
+    keeps: only a trail entry
+    because: Contract case 20. Too large before the first step. No last number
+compute_sequence/case.stranger:
+  kind: run_case
+  title: Contract case 21
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.stranger
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: someone else
+    request:
+      start: "7"
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: nothing
+    because: Contract case 21. Rule 1
+compute_sequence/case.no_name:
+  kind: run_case
+  title: Contract case 22
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.no_name
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: ""
+    request:
+      start: "7"
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: nothing
+    because: Contract case 22. Rule 1
+compute_sequence/case.wrong_case:
+  kind: run_case
+  title: Contract case 23
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.wrong_case
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: Collatz User
+    request:
+      start: "7"
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: nothing
+    because: Contract case 23. Rule 1
+compute_sequence/case.spaces_in_name:
+  kind: run_case
+  title: Contract case 24
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.spaces_in_name
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: " collatz user "
+    request:
+      start: "7"
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: nothing
+    because: Contract case 24. Rule 1
+compute_sequence/case.last_allowed_step:
+  kind: run_case
+  title: Contract case 25
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.last_allowed_step
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "2"
+      step budget: " 1 "
+    then: sequence computed
+    shows:
+      note: Complete on the last allowed step. Show and save `2, 1`. Mark 2
+    keeps: the run, appended to the result log
+    because: Contract case 25. Complete on the last allowed step. Show and save `2, 1`. Mark 2
+    gives:
+      - 2
+      - 1
+compute_sequence/case.blank_budget:
+  kind: run_case
+  title: Contract case 26
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.blank_budget
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "27"
+      step budget: "   "
+    then: sequence computed
+    shows:
+      note: Complete in 111 steps. Mark 9232 at step 77. Save budget 1000
+    keeps: the run, appended to the result log
+    because: Contract case 26. Complete in 111 steps. Mark 9232 at step 77. Save budget 1000
+compute_sequence/case.stranger_first:
+  kind: run_case
+  title: Contract case 29
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.stranger_first
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: someone else
+    request:
+      start: "0"
+      step budget: "0"
+    then: refused
+    shows:
+      message: Not authorized.
+    keeps: nothing
+    because: Contract case 29. Rule 1
+compute_sequence/case.start_before_budget:
+  kind: run_case
+  title: Contract case 30
+  from:
+    - compute_sequence/testing.defaults
+    - compute_sequence/testing.notation
+    - compute_sequence/case.start_before_budget
+  feeds:
+    - O-5
+  label: decision
+  since: CR_0
+  value:
+    when: compute sequence
+    caller: collatz user
+    request:
+      start: "0"
+      step budget: "0"
+    then: refused
+    shows:
+      message: Enter a positive integer.
+    keeps: only a trail entry
+    because: Contract case 30. Rule 2
+request.activity_trail:
+  kind: request_record
+  title: Activity trail
+  from:
+    - privacy.activity_trail
+    - policy.request_identity
+    - policy.check_order
+    - policy.first_refusal
+  feeds:
+    - C-5
+  label: decision
+  since: CR_0
+  value:
+    record: activity trail
+    holds: The platform keeps a separate, append-only activity trail. Each request that enters the workflow leaves one entry, even if an input rule refuses it. Record the time, fingerprints of the caller and request, the operation, rule decisions, outcome and event if any. Keep the name, entries and sequence out of the trail. The game offers no way to browse either log.
+    leaves_out: names, submitted entries and sequences
+    reviewed_by: platform operator
+    removed_by: nobody
+    atomic_with:
+      - compute sequence
+    platform_records: Requests refused before the workflow starts
+compute_sequence/rule.valid_start:
+  kind: rule
+  title: Start
+  from:
+    - compute_sequence/input.positive_integer
+    - compute_sequence/rule.valid_start
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: compute sequence
+    holds: start.matches('^ *[1-9][0-9]* *$')
+    refuses_with: Enter a positive integer.
+    reason: For the two entries only, ignore ordinary spaces at either end. Empty text after this is blank. A positive integer here uses just digits `0` through `9` and starts with `1` through `9`. The player may set any positive step budget, with no upper limit.
+compute_sequence/rule.valid_budget:
+  kind: rule
+  title: Step budget
+  from:
+    - compute_sequence/input.positive_integer
+    - compute_sequence/rule.valid_budget
+  feeds:
+    - O-2
+  label: decision
+  since: CR_0
+  value:
+    applies_to: compute sequence
+    holds: step_budget.matches('^ *$') || step_budget.matches('^ *[1-9][0-9]* *$')
+    refuses_with: Enter a positive integer.
+    reason: For the two entries only, ignore ordinary spaces at either end. Empty text after this is blank. A positive integer here uses just digits `0` through `9` and starts with `1` through `9`. The player may set any positive step budget, with no upper limit.
+subdomain.collatz_conjecture:
+  kind: subdomain
+  title: Collatz conjecture
+  from:
+    - scope.domain
+    - term.collatz_conjecture
+    - workflow.compute_sequence
+  feeds:
+    - B-7
+  label: decision
+  since: CR_0
+  value:
+    subdomain: collatz_conjecture
+    purpose: Follows the Collatz rule within the player's step budget
+term.start:
+  kind: term
+  title: start
+  from:
+    - record.result_log.start
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: start
+    means: The starting whole number used
+term.step_budget:
+  kind: term
+  title: step budget
+  from:
+    - record.result_log.step_budget
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: step budget
+    means: The whole number of steps allowed, including the default when used
+term.sequence:
+  kind: term
+  title: sequence
+  from:
+    - record.result_log.sequence
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: sequence
+    means: The ordered list of whole numbers from the start through 1
+term.largest_value:
+  kind: term
+  title: largest value
+  from:
+    - record.result_log.largest_value
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: largest value
+    means: The greatest number in that list, including the start
+term.name:
+  kind: term
+  title: Name
+  from:
+    - actor.collatz_user
+    - term.name
+  feeds:
+    - T-1
+  label: decision
+  since: CR_0
+  value:
+    term: name
+    means: The name the platform knows a caller by, the email address they signed in with
+workflow.compute_sequence:
+  kind: workflow
+  title: Compute sequence
+  from:
+    - actor.collatz_user
+    - term.name
+    - workflow.compute_sequence
+    - term.collatz_conjecture
+    - policy.check_order
+    - policy.first_refusal
+    - compute_sequence/input.start
+    - compute_sequence/input.retry
+    - compute_sequence/start
+    - compute_sequence/step_budget
+    - compute_sequence/rule.permission
+    - compute_sequence/step.graph
+    - compute_sequence/step.save
+    - compute_sequence/end.complete
+    - compute_sequence/end.budget
+    - compute_sequence/end.loop
+    - compute_sequence/end.too_large
+    - policy.role
+    - policy.sign_in
+  feeds:
+    - P-3
+    - B-5
+    - B-6
+    - O-1
+  label: decision
+  since: CR_0
+  value:
+    operation: compute sequence
+    subdomain: collatz_conjecture
+    does: compute
+    inputs:
+      start:
+        type: text
+        required: true
+      step budget:
+        type: text
+        required: false
+        when_empty: "1000"
+    outcomes:
+      - sequence computed
+      - stopped by the step budget
+      - stopped by a loop
+      - stopped, number too large
+      - refused
+    ends:
+      reaches 1: append the run, then sequence computed
+      step budget runs out: stopped by the step budget
+      loop detected: stopped by a loop
+      number too large: stopped, number too large
+    routes: []
+    announces:
+      - event.sequence_computed
+    trigger:
+      intent: compute sequence
+    authorization:
+      actors:
+        - collatz user
+      needs:
+        - controls the address
+      refuses_with: Not authorized.
+      checked: before the entries
+      keeps: nothing
+      reason: only a person who holds the role collatz user plays, once they prove their address (policy.role, policy.sign_in)
+    public:
+      public_name: collatz.sequence
+      result_classes:
+        sequence computed: accepted
+        stopped by the step budget: accepted
+        stopped by a loop: accepted
+        stopped, number too large: accepted
+        refused: refused
+      says:
+        stopped by a loop: Loop detected.
+        stopped, number too large: Number too large to continue.
+    interface:
+      through: a local web page
+      enters:
+        name: the email address the player signed in with
+        start: required
+        step budget: optional, default 1000
+      sees:
+        sequence computed: The full sequence and its graph
+        stopped by the step budget: “The step budget of {budget} was reached.” Substitute the budget used. Show the last number and the graph so far.
+        stopped by a loop: “Loop detected.”
+        stopped, number too large: “Number too large to continue.” Show the last number only if the list has one.
+        save note: Result not saved.
+        sequence: Values in step order
+        largest value: Label the highest point
+        step budget: Steps allowed
+        start: The starting value
+      updates: nothing

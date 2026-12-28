@@ -1,0 +1,121 @@
+{
+ "component": "web_mail_client::DBCS_LIST_INBOX",
+ "input_sets": [
+  {
+   "name": "a page of two messages",
+   "inputs": {
+    "page": "1"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "inbox_listed",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "a page that is no number",
+   "inputs": {
+    "page": "two"
+   },
+   "mailbox": {
+    "inbox": []
+   },
+   "expect": "no_such_page"
+  },
+  {
+   "name": "a page past the last message",
+   "inputs": {
+    "page": "2"
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "no_such_page",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "the password is refused",
+   "inputs": {
+    "page": "1"
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "rejects"
+   },
+   "expect": "mailbox_refused_the_password"
+  },
+  {
+   "name": "the server is closed",
+   "inputs": {
+    "page": "1"
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "closed"
+   },
+   "expect": "mail_server_did_not_answer"
+  }
+ ]
+}

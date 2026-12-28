@@ -1,0 +1,27 @@
+{
+  "component": "web_fun::DBCS_APPEND_THE_RUN",
+  "input_sets": [
+    {
+      "name": "A start of one",
+      "inputs": {"start":1,"step_budget":"1000","sequence":[1],"largest_value":1},
+      "expect": "appended"
+    },
+    {
+      "name": "A completed run",
+      "inputs": {"start":7,"step_budget":"1000","sequence":[7,22,11,34,17,52,26,13,40,20,10,5,16,8,4,2,1],"largest_value":52},
+      "expect": "appended"
+    },
+    {
+      "name": "The log refuses the entry",
+      "inputs": {"start":7,"step_budget":"1000","sequence":[7,22,11,34,17,52,26,13,40,20,10,5,16,8,4,2,1],"largest_value":52},
+      "place": "refuses",
+      "expect": "not_appended"
+    },
+    {
+      "name": "The log takes the entry and gives no answer",
+      "inputs": {"start":7,"step_budget":"1000","sequence":[7,22,11,34,17,52,26,13,40,20,10,5,16,8,4,2,1],"largest_value":52},
+      "place": "loses_the_answer",
+      "expect": "append_unknown"
+    }
+  ]
+}

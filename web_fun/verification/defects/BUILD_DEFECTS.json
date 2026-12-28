@@ -1,0 +1,61 @@
+[
+ {
+  "name": "B1: a binding gives its component no base fuel",
+  "law": "B1",
+  "rule": "stated_fitness",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    return {\"base\": max([1] + [r[\"fuel\"] for r in runs] + beyond),",
+    "new": "    return {\"base\": 0,"
+   }
+  ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "declaration.base: B1: web_fun::DERB_APPEND_THE_RUN gives its component a base of 0 fuel and rates of 0 and 29, and a run needs a base of at least one and rates of at least zero"
+ },
+ {
+  "name": "a component contract that nothing realizes",
+  "rule": "one_effective_realization",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    write_files(files, registry, led_id, authority, profile, owner, Kinds.from_baseline(baseline))",
+    "new": "    write_files([x for x in files if x[2] != \"transform\"], registry, led_id, authority, profile, owner, Kinds.from_baseline(baseline))",
+    "all": true
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.form: one_realization: web_fun::DBCC_WORK_OUT_THE_SEQUENCE has the form transform, and nothing realizes it"
+ },
+ {
+  "name": "X1: an append has no outcome for an answer that never came",
+  "law": "X1",
+  "rule": "safe_outside_effect",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": ", \"unknown\": \"append_unknown\"}",
+    "new": "}"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.effect.unknown: X1: web_fun::DBCS_APPEND_THE_RUN changes an outside system and is unsafe to repeat, and names no failing outcome for a change nobody can confirm"
+ },
+ {
+  "name": "a side effect that changes an outside system calls itself an observation",
+  "rule": "declared_effects",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"effect\": {\"external\": \"mutating\", \"reaches\": \"platform::PPOS_LOCAL_PLACE\",",
+    "new": "\"effect\": {\"external\": \"observing\", \"reaches\": \"platform::PPOS_LOCAL_PLACE\","
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.uses: a_door_reaches_it: web_fun::DBCS_APPEND_THE_RUN is observing platform::PPOS_LOCAL_PLACE, and uses no door that reaches it that way"
+ }
+]

@@ -1,0 +1,230 @@
+[
+ {
+  "name": "T1: two paths of one workflow take the same event",
+  "law": "T1",
+  "rule": "path_fills_inputs",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"event\": plain(f\"{pol.get('from') or ns}::DBEV_{word(pol['event']).upper()}\"),",
+    "new": "            \"event\": plain(f\"{pol.get('from') or ns}::DBEV_{word(pol['event']).upper().replace('ORDER_PAID', 'ORDER_PICKED')}\"),"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "g = {\"event\": {\"event\": plain(f\"{pol.get('from') or ns}::DBEV_{word(pol['event']).upper()}\")}}",
+    "new": "g = {\"event\": {\"event\": plain(f\"{pol.get('from') or ns}::DBEV_{word(pol['event']).upper().replace('ORDER_PAID', 'ORDER_PICKED')}\")}}"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.paths: T1: web_shop::DBTI_SHIP_ORDER holds two paths that take the same event, request, reply or deadline, and only one of them would hear it"
+ },
+ {
+  "name": "T2: an event path takes a record its event does not carry",
+  "law": "T2",
+  "rule": "path_fills_inputs",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"carried\": plain(word(m[\"carried\"])),",
+    "new": "\"carried\": \"nothing\","
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.paths: T2: web_shop::DBTI_SHIP_ORDER takes an input from web_shop::DBEV_ORDER_PAID that the event does not carry"
+ },
+ {
+  "name": "C1: an event path fills its workflow's key from no carried record",
+  "law": "C1",
+  "rule": "path_fills_inputs",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            return {\"input\": plain(word(m[\"input\"])), \"carried\"",
+    "new": "            return {\"input\": \"unit_ref\", \"carried\""
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.ingress: C1: web_shop::DBWF_SHIP_ORDER starts on web_shop::DBEV_ORDER_PAID and fills its key from no record the event carries of the type the key takes"
+ },
+ {
+  "name": "W1: a join waits on a record its event does not carry",
+  "law": "W1",
+  "rule": "coherent_wait",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"carried\": plain(word(pol[\"when\"][\"carried\"]))",
+    "new": "\"carried\": \"nothing\""
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.ingress: W1: web_shop::DBWF_SHIP_ORDER joins on a record its event does not carry, a state its lifecycle lacks, or a record type it neither reads nor changes"
+ },
+ {
+  "name": "K10: a change to every record of one owner names a field that does not hold the owner",
+  "law": "K10",
+  "rule": "named_key",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            if change.get(\"every\") is not None:\n                one[\"every\"] = plain(word(change[\"every\"]))\n",
+    "new": "            if op[\"operation\"] == \"cancel order\":\n                one[\"every\"] = plain(\"unit\")\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.intent.key: K10: web_shop::DBWF_CANCEL_ORDER changes every web_shop::DPRT_ORDER by unit, which is no required field of it that holds the record its key names"
+ },
+ {
+  "name": "K10: an event carries one of the records that a change to every record of one owner moves",
+  "law": "K10",
+  "rule": "named_key",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            if change.get(\"every\") is not None:\n                one[\"every\"] = plain(word(change[\"every\"]))\n",
+    "new": "            if op[\"operation\"] == \"pay order\":\n                one[\"every\"] = plain(\"unit\")\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.intent.affects: K10: web_shop::DBWF_PAY_ORDER changes every web_shop::DPRT_ORDER of one owner, so no event carries one of them and no request is about one"
+ },
+ {
+  "name": "D1: a deadline waits for no time",
+  "law": "D1",
+  "rule": "coherent_wait",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"after\": pol[\"after\"],",
+    "new": "\"after\": 0,"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.ingress: D1: web_shop::DBWF_EXPIRE_ORDER waits in a state its record type lacks or cannot leave, for no time, or without its key taking the record"
+ },
+ {
+  "name": "an order that frees its unit once it ships",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"ordered\", \"paid\", \"picked\"]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "S11: a new order does not hold its unit",
+  "law": "S11",
+  "rule": "invariants_hold",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"paid\", \"picked\", \"shipped\"]"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.fields: S11: a new record starts in a state that does not hold its unit"
+ },
+ {
+  "name": "S11: a paid order does not hold its unit",
+  "law": "S11",
+  "rule": "invariants_hold",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"ordered\"]"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.fields: S11: a live record, in a state that is not final, does not hold its unit"
+ },
+ {
+  "name": "S11: an order takes its unit back when it is picked",
+  "law": "S11",
+  "rule": "invariants_hold",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"ordered\", \"picked\", \"shipped\"]"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.fields: S11: a move leads from a state that freed unit to one that holds it"
+ },
+ {
+  "name": "S11: a unit is held in a state no order has",
+  "law": "S11",
+  "rule": "invariants_hold",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "field[\"held_in\"] = words(f[\"held_in\"])",
+    "new": "field[\"held_in\"] = [\"ordered\", \"paid\", \"picked\", \"shipped\", \"lost\"]"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.fields: S11: unit names in held_in a state the lifecycle does not declare, or is unique within nothing"
+ },
+ {
+  "name": "G9: a separation names one role twice",
+  "law": "G9",
+  "rule": "roles_kept_apart",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "for r in sep[\"roles\"]]",
+    "new": "for r in sep[\"roles\"][:1] * 2]"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.separations: G9: the separation WS-401 of web_shop::DPCN_WEB_SHOP names shopkeeper and shopkeeper, and each must be a role the domain declares, named once"
+ },
+ {
+  "name": "W2: a payment that comes before the pick has no answer",
+  "law": "W2",
+  "rule": "no_lost_arrival",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "rows = pol[\"when\"].get(\"otherwise\")",
+    "new": "rows = [o for o in pol[\"when\"].get(\"otherwise\") or [] if \"paid\" not in o[\"in\"]]"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.paths: W2: event_order_paid of web_shop::DBTI_SHIP_ORDER can find its record in paid, shipped, and answers for shipped"
+ },
+ {
+  "name": "W3: a shipped order ships itself again",
+  "law": "W3",
+  "rule": "circles_pause",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        policies = [pol for pol, _ in listens]\n",
+    "new": "        listens = [({**pol, \"event\": \"order shipped\"} if pol.get(\"event\") == \"order paid\" else pol, req) for pol, req in listens]\n        policies = [pol for pol, _ in listens]\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.capabilities: W3: web_shop::DBWF_SHIP_ORDER starts itself again through events and replies alone, and every circle passes through a deadline or a person"
+ }
+]
