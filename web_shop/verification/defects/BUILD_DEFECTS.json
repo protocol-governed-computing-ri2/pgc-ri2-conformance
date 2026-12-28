@@ -1,5 +1,26 @@
 [
  {
+  "name": "T1: two paths of one workflow take the same event",
+  "law": "T1",
+  "rule": "path_fills_inputs",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "            \"event\": plain(f\"{pol.get('from') or ns}::DBEV_{word(pol['event']).upper()}\"),",
+    "new": "            \"event\": plain(f\"{pol.get('from') or ns}::DBEV_{word(pol['event']).upper().replace('ORDER_PAID', 'ORDER_PICKED')}\"),"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "g = {\"event\": {\"event\": plain(f\"{pol.get('from') or ns}::DBEV_{word(pol['event']).upper()}\")}}",
+    "new": "g = {\"event\": {\"event\": plain(f\"{pol.get('from') or ns}::DBEV_{word(pol['event']).upper().replace('ORDER_PAID', 'ORDER_PICKED')}\")}}"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.paths: T1: web_shop::DBTI_SHIP_ORDER holds two paths that take the same event, request, reply or deadline, and only one of them would hear it"
+ },
+ {
   "name": "T2: an event path takes a record its event does not carry",
   "law": "T2",
   "rule": "path_fills_inputs",

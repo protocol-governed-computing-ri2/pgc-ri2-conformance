@@ -28,8 +28,8 @@
     }
    ],
    "module": "d89c02281ef98b86bdbc0d353f926683a5e70bf9e92a2374fce76a9c3984757b",
-   "record": "df221a27ab1c4b389d33b7d3f30ab43b8e7a43b2016daade7acabe89355c8c56",
-   "snapshot": "1297dcfb5b0cf685f2553428881856912f5fdc8bd49cbfbbf7f6a08d0ef18490",
+   "record": "e5843b3a977e9e3ae72f54018452b45ba988382592a7dc545ae48386c318f332",
+   "snapshot": "a57fd8670938dc621fea9d5cdd7d824d3a037ca66a3459b47aac8628859cb4a7",
    "why": ""
   },
   {
@@ -57,8 +57,8 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "748e5be4144b306078160cde6aed05a4899e31212ef5b69eba599c5a2af0b761",
-   "snapshot": "1297dcfb5b0cf685f2553428881856912f5fdc8bd49cbfbbf7f6a08d0ef18490",
+   "record": "f118a8fc6735ec828d16346670c0538539f07b9b34bc3933b39cdaca29fffd37",
+   "snapshot": "a57fd8670938dc621fea9d5cdd7d824d3a037ca66a3459b47aac8628859cb4a7",
    "why": ""
   }
  ],
@@ -286,7 +286,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_realization_binding",
-   "sha256": "2dc7a7edcceacf6b8dab30be3ab99c74ffa66d65c7fa3c442057ae38644460c7"
+   "sha256": "cb4bac0b9bc6f8624c90f5d74c560da2ca17f70882785fea544b9863cd319aa3"
   },
   {
    "answers": [
@@ -301,7 +301,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_realization_binding",
-   "sha256": "f40fb5b79a79003a1dda69c3f910eae259b4ad6d028d736af1f3f8b7659e75ef"
+   "sha256": "9d6dc307199991a6bb762ce9f48243562a78fad6f194c18c4239044892609d64"
   },
   {
    "answers": [
@@ -455,7 +455,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "09c12fc8977947da7bcc9d35557b75b3bcbe63915dc1694f2cdd8a45583b292e",
+   "answer_sha256": "1dd2e200d76e39ba479b996c5df518a22105efb38f36195e2e5f99d98e386d80",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -523,7 +523,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "a0f83d83fc776c79c767debe4fe7a3fd8fdcb2923ea059c90375ce3614971738",
+   "answer_sha256": "11fb33d22ec13ab21016db59930f5d51051ac7599a96a54ac9bd87ef00a3d3cf",
    "inputs": {
     "identity": "platform::PPKD_INGRESS"
    },
@@ -620,8 +620,8 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "e9623df01adb70f4d9b0f882fe48d90fd0e4c44f4056efbf24c031fa7783ed49",
-   "snapshot": "b3659957a5759b836bbbbacc21242f2bd780a8fdd5c34984e9604d1fde26ea13",
+   "record": "0cfdd543ebf370af51b71140716269894ea2bb2a529a00b6ca873cb6ff6ea732",
+   "snapshot": "13113aac0d8d67dfe8cfa39820938956feeb6dd12d478cef9eb008bc1d9e0e00",
    "why": ""
   }
  ],

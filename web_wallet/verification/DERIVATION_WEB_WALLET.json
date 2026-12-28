@@ -1310,7 +1310,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "09c12fc8977947da7bcc9d35557b75b3bcbe63915dc1694f2cdd8a45583b292e",
+   "answer_sha256": "1dd2e200d76e39ba479b996c5df518a22105efb38f36195e2e5f99d98e386d80",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1371,7 +1371,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "a0f83d83fc776c79c767debe4fe7a3fd8fdcb2923ea059c90375ce3614971738",
+   "answer_sha256": "11fb33d22ec13ab21016db59930f5d51051ac7599a96a54ac9bd87ef00a3d3cf",
    "inputs": {
     "identity": "platform::PPKD_INGRESS"
    },
@@ -1454,8 +1454,8 @@
   {
    "cases_held": 36,
    "counts": true,
-   "record": "789c38a72bc82eb20b2c639fc98a15d1e8c68fbafcf47159631532c322e3cc39",
-   "snapshot": "4c100287982a1cb86b92f837ed46a57c836cbe3ef2a0e4ec2b57b1e579aa5971",
+   "record": "407df34557ca6d1c2a3badc1ad89fc90a7d9c2b1883df342b99f06dc5029844c",
+   "snapshot": "795cdc3a27d43e37599487be07562c51c0823ae4c8916688066a1ba37bfe5166",
    "why": ""
   }
  ],
