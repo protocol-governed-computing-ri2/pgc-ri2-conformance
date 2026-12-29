@@ -5,7 +5,7 @@
   "against_a_planted_defect": 0,
   "file": "RUN_CASES_WEB_CONTACTS.json",
   "run_cases": 114,
-  "sha256": "a01bdf7c7f9ddd929dd8288cf60c16a221f37ddab70714c87d85084114ad4ef0"
+  "sha256": "c6b14e970a9491d7a849f01d53dc14589271f3dd716219abfafe05036c076e10"
  },
  "component_checks": [],
  "decisions": {
@@ -250,7 +250,7 @@
    ],
    "identity": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL",
    "kind": "atomic_workflow",
-   "sha256": "bcba08f2748ad8a61fd073c287b55546f68f292fe38c15b6e880f1b330a9e3b2"
+   "sha256": "9143f10efcc6b132d2cb4a7c829ae782f39ca4a9ac819efccd23520c580912c7"
   },
   {
    "answers": [
@@ -1447,11 +1447,11 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "02d7cad3215db8602d8bca18fd31b34907484a636a116f16f7d85245db8931a3",
+   "sha256": "4f94eebf3b22204033bf2f0b8590ebd40878be130e78f9b60697dbd4a24ffe8b",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
-   "sha256": "5127fcf6e8d21610b5fda08d43b89685e3552775b91e1e7747991f35e480d95c",
+   "sha256": "010091f64f6e75cdce4de391f5137046a52ad5110ff64737248f0c4480e659d7",
    "tool": "tools/lanes/ledger_to_run_cases.py"
   }
  ],
@@ -1492,7 +1492,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "2ef46a47c1e75c2b0eb497e65c3ce8c563f1893ae37ad87b95968de141923ba7",
+   "answer_sha256": "5a866da44b47bdf4f775aafe8a864f6e7e4ecf5667375d8220cfd1a4057f3932",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -1584,7 +1584,7 @@
  "ledger": {
   "file": "CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md",
   "identity": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
-  "sha256": "759e7680bf5206023907fa3ad58694f7fe5f898e07513d778463ea08567f4633"
+  "sha256": "37fadc3fd96ce7f84999309f446f52b395261644b2008b835a8d195c145f3c87"
  },
  "measures": {
   "declaration": {
@@ -1615,8 +1615,8 @@
   {
    "cases_held": 114,
    "counts": true,
-   "record": "682d245e9e514852f4b42cb1fcca5c259b1525c128cca7c3fc79442074dac269",
-   "snapshot": "6087557131e8882b9ee69fd6c9390d41794027343e43310088c1f75ac9f68e34",
+   "record": "3ee36dba66b8aac75fb99e3dffb6e7ce01457b7742b28b6f3d68397ead8b03bf",
+   "snapshot": "6d61e3dd40e2bb023f1211c896e3833d79d3983106eb89e3333181ebd944d6b7",
    "why": ""
   }
  ],

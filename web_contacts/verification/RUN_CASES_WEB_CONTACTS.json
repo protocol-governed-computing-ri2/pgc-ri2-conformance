@@ -1722,7 +1722,7 @@
     "waiting_email": "bachi.peachy+new@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard/update_contact",
+   "stops_at": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard/read_contact",
    "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
   },
   {

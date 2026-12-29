@@ -214,5 +214,35 @@
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
   "names": "O-1, C-1  K8: register contact: refused, email already registered is never reached, because the identity it refuses on holds the identity of another refusal, which answers first"
+ },
+ {
+  "name": "K14: a rule calls a function the engine does not have",
+  "law": "K14",
+  "project": "the web_contacts domain owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
+    "old": " && !blank_inside(waiting_email)",
+    "new": " && !contains(waiting_email, ' ')"
+   }
+  ],
+  "expect": "refused at stage 1, declare: the cause is the designer's ledger",
+  "names": "O-2  the engine cannot evaluate the rule: unknown function contains"
+ },
+ {
+  "name": "K14: a rule matches a pattern outside the subset",
+  "law": "K14",
+  "project": "the web_contacts domain owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
+    "old": " && !blank_inside(waiting_email)",
+    "new": " && waiting_email.matches('(org|net) *$')"
+   }
+  ],
+  "expect": "refused at stage 1, declare: the cause is the designer's ledger",
+  "names": "O-2  the engine cannot evaluate the rule: the pattern '(org|net) *$' uses '(', which the pattern subset leaves out"
  }
 ]

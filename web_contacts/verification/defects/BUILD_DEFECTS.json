@@ -889,5 +889,62 @@
   ],
   "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
   "names": "declaration.disclosures: P5: the disclosure WC-501 of web_contacts::DPCN_WEB_CONTACTS names neither protected classes nor one outcome of one operation, or it names no row of its constitution"
+ },
+ {
+  "name": "G10: a workflow checks a caller's entries before it asks whose contact it is",
+  "law": "G10",
+  "rule": "known_well_enough",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    whose = ahead and ",
+    "new": "    whose = False and ahead and "
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: G10: web_contacts::DBWF_CHANGE_CONTACT_EMAIL runs check_change_contact_email before it asks whose record it is, so a stranger hears about the entries they sent"
+ },
+ {
+  "name": "K14: a sealed rule calls a function the engine lacks, on a branch no case reaches",
+  "rule": "condition_has_no_home",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "\"check\": text(rule[\"holds\"])",
+    "new": "\"check\": text(rule[\"holds\"] + \" && (true || contains('a', 'a'))\")"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.conditions: K14: the engine cannot evaluate register_contact_rule_1 of web_contacts::DPCN_WEB_CONTACTS, which says first_name.matches('[^ ]') && current_email.matches('[^ ]') && (true || contains('a', 'a'))"
+ },
+ {
+  "name": "K14: a sealed rule matches a pattern outside the subset, on a branch no case reaches",
+  "rule": "condition_has_no_home",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "\"check\": text(rule[\"holds\"])",
+    "new": "\"check\": text(rule[\"holds\"] + \" && (true || 'a'.matches('(a|b)'))\")"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.conditions: K14: the engine cannot evaluate register_contact_rule_1 of web_contacts::DPCN_WEB_CONTACTS, which says first_name.matches('[^ ]') && current_email.matches('[^ ]') && (true || 'a'.matches('(a|b)'))"
+ },
+ {
+  "name": "K14: a sealed rule reads an entry its workflow does not take, on a branch no case reaches",
+  "rule": "condition_has_no_home",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_policy.py",
+    "old": "\"check\": text(rule[\"holds\"])",
+    "new": "\"check\": text(rule[\"holds\"] + \" && (true || nickname == 'a')\")"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.intent: K14: the engine cannot evaluate register_contact_rule_1 over the entries of web_contacts::DBWF_REGISTER_CONTACT, which says first_name.matches('[^ ]') && current_email.matches('[^ ]') && (true || nickname == 'a')"
  }
 ]

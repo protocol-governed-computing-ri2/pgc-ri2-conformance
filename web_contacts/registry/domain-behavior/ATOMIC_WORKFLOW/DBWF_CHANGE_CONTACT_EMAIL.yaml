@@ -35,6 +35,15 @@ declaration:
     - {outcome: refused_wrong_stage, result_class: refused, says: You cannot change your email at this stage.}
     - {outcome: refused, result_class: refused, says: Not authorized.}
   steps:
+    - step: read_contact
+      state: platform::PBSW_READ_RECORD
+      record_type: web_contacts::DPRT_CONTACT
+      guard:
+        - {field: current_email, equals: caller}
+      visible: []
+      on:
+        - {outcome: found, next: check_change_contact_email}
+        - {outcome: [listed, not_found, refused], next: {end: refused}}
     - step: check_change_contact_email
       check: platform::PBCS_CONDITION_EVALUATOR
       on:

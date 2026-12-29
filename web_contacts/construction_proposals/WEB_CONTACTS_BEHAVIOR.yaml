@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_BEHAVIOR
 name: web_contacts.1@signed_federated.0
-baseline: 44aa1babd94babee2c63eb57d0a73dce96d221bbce468d6352b76da079aa45b2
+baseline: 8913a516cdc11ffdca70462b103725886a1afadbdd85b7d020f513273269248a
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
@@ -20,7 +20,7 @@ candidates:
   - {identity: web_contacts::DBWF_ACCEPT_KYC, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ACCEPT_KYC.yaml, sha256: 113879fee53a660e8b7b44f009486dba5520914f42ddd581b5f35dceda223b8e}
   - {identity: web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ASK_WEB_SHOP_TO_FORGET.yaml, sha256: a5cea58df99180ed6fb352731442cc51e0a1e272dff0d76d9ef905685ee6619e}
   - {identity: web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ASK_WEB_WALLET_TO_FORGET.yaml, sha256: 9c13329ac54371a68e483dd1bc8b5e33fb476a30b5be4ec039a2113300c991ee}
-  - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: bcba08f2748ad8a61fd073c287b55546f68f292fe38c15b6e880f1b330a9e3b2}
+  - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: 9143f10efcc6b132d2cb4a7c829ae782f39ca4a9ac819efccd23520c580912c7}
   - {identity: web_contacts::DBWF_COMPLETE_REGISTRATION, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPLETE_REGISTRATION.yaml, sha256: 0bc5e2fc35e073e7533ad2a237bd6ad9f3142fcfa88d7dba867d3999d16e261a}
   - {identity: web_contacts::DBWF_COMPLETE_WALLET_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPLETE_WALLET_NOTICE.yaml, sha256: 2f38a79cf9e028a296186238b25f38509ea00e37df7ff2780b125d6e58992ed8}
   - {identity: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CONFIRM_CONTACT_EMAIL.yaml, sha256: 9151eba853bcf2636ee4252fd9186994cf20ea34d45598143fd2b95fd54c4a10}

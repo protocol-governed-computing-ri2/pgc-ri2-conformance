@@ -154,7 +154,7 @@
       "waiting_email": "mine@omnibachi.org"
      },
      "expect": "refused",
-     "refused_by": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard/update_contact",
+     "refused_by": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard/read_contact",
      "unchanged": true
     }
    ],

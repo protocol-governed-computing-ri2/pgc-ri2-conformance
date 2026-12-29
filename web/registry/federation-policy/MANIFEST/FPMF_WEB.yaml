@@ -12,16 +12,16 @@ declaration:
   members:
     - domain: web_contacts
       release: web_contacts.1@signed_federated.0
-      seal: 6087557131e8882b9ee69fd6c9390d41794027343e43310088c1f75ac9f68e34
+      seal: 6d61e3dd40e2bb023f1211c896e3833d79d3983106eb89e3333181ebd944d6b7
     - domain: web_mail_client
       release: web_mail_client.0@signed_federated.0
-      seal: 1ba79268d19035794731e033c51b0379686f5e36293aea99471ba6682c45ce74
+      seal: 0e8660bfacdd05f71324bf73c739cc39e360013ce8ab06ed5b3016a8bc839e39
     - domain: web_wallet
       release: web_wallet.0@signed_federated.0
-      seal: 9d3d6dfede5f4b85f9b18e050fe03812e6b9dda53d904b76c9e665ab014cd8b8
+      seal: d86583c4e141564538411058e40cf87d4889fa0a95b050a47723db330e31c8ca
     - domain: web_shop
       release: web_shop.0@signed_federated.0
-      seal: dd1d23c608d20e5847e425e6e4d01b612fba6821a674d703933f66a73e5847d8
+      seal: 8cbfc23256eac30898f90163d7402e91bb900fc43cfae2004ff711c750d1ed83
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}
