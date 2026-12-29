@@ -7,6 +7,16 @@
 > unsolved. Starting at 12, it takes nine steps to reach 1: `12, 6, 3, 10, 5, 16, 8, 4, 2, 1`.
 >
 > Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
+>
+> ## Problem statement · What is the game for?
+>
+> 1. **One Collatz step.** Halve the current number if it is even. If it is odd, triple it and add 1.
+>    Both operations on an odd number together count as one step.
+> 2. **Playing the game.** The player enters a positive whole number on a simple web page and sees
+>    its sequence. The step budget is the most steps a run may take. The service repeats the step
+>    in a loop. It must never use recursion or run forever.
+> 3. **Keeping results.** For each run that reaches 1, the service tries to append the start and its
+>    sequence to the result log. A person cleans up the log by hand.
 
 ## Authoritative
 
