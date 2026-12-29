@@ -324,6 +324,8 @@ check "CR_0's contracts read clean: every clause carries a permanent name" "clau
   python3 -I "$T/change_request/contract.py" "$CR"
 check "every name survives a new note, heading, message and refusal; a missing or doubled name is refused" "contract cases: 8 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$D" register_contact rule.valid_names
+check "each short translation gives the package its owner approved, one edit reaches every operation it should, and each mistake is refused" "^translation cases: [0-9]+ run, 0 failed" \
+  python3 -I "$T/tests/translation_cases.py" "$C"
 check "CR_0 checks clean: every clause feeds an element, and every case runs as its rules say" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CR" "$W" "$TMP/carry"
 CR1=$D/dossier/change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md
