@@ -16,24 +16,42 @@ declaration:
     key: order
     affects:
       - {target: web_shop::DPRT_ORDER, change: cancelled, from: ordered, to: cancelled}
-  ingress: web_shop::DBTI_CANCEL_ORDER
-  egress: web_shop::DBTE_CANCEL_ORDER
-  outcomes: [order_cancelled, refused_order_unknown, refused_not_awaiting_payment, refused]
+  operation_identity: shop.cancel_order
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_SHOPPER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: order, from: "the order's id"}
+        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
+      reason: a customer may cancel their own order until they pay
+  refuses_with: Only a customer may do this. Join the shop first.
+  outcomes:
+    - {outcome: order_cancelled, result_class: accepted, says: The order is cancelled.}
+    - {outcome: refused_order_unknown, result_class: refused, says: You have no such order.}
+    - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_order
-      inputs: []
+      state: platform::PBSW_UPDATE_RECORD
+      record_type: web_shop::DPRT_ORDER
       on:
         - {outcome: updated, next: {end: order_cancelled}}
         - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_awaiting_payment}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_UPDATE_RECORD
-      record_type: web_shop::DPRT_ORDER
-  announces: [web_shop::DBEV_ORDER_CANCELLED]
+        - {outcome: [duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: order_cancelled
+    meaning: "A customer ended their unpaid order, and its unit may be ordered again."
+    subject: order
+    carries:
+      order: {holds: reference, of: web_shop::DPRT_ORDER, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: 582dd796937b6fc77b6d6b409d47ab38e35851138cbceb5cf5e1a339941244f7}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 29ef1108d8f0ce4edb77638dc41c48be645966be05636f770138dc5c41b8af11}
+      - {question: B-6, digest: 4a08f27fd3bc22973c04982c7a526fdd7220585dbfdebe3f344ec5403d9ae1ec}
+      - {question: O-4, digest: a0bab7f667a94f84b8511985da505b82310a4bfa277d47257e0970ce7bb85665}

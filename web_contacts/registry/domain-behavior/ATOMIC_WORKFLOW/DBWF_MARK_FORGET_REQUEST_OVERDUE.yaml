@@ -16,24 +16,48 @@ declaration:
     key: forget_request
     affects:
       - {target: web_contacts::DPRT_FORGET_REQUEST, change: overdue, from: asked, to: overdue}
-  ingress: web_contacts::DBTI_MARK_FORGET_REQUEST_OVERDUE
-  egress: web_contacts::DBTE_MARK_FORGET_REQUEST_OVERDUE
-  outcomes: [forget_request_overdue, refused_not_waiting, refused]
+  operation_identity: contacts.mark_forget_request_overdue
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: forget_request, from: "the forget request's id"}
+      reason: "a request that waits too long becomes overdue on its own; the administrator may mark one sooner (policy.forget_wait)"
+    - path: deadline_forget_request_asked
+      deadline:
+        record: web_contacts::DPRT_FORGET_REQUEST
+        state: asked
+        after: 86400
+        inputs:
+          - {input: forget_request, from: record}
+      reason: "a missing answer must show, so the contacts administrator follows it up"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: forget_request_overdue, result_class: accepted, says: The forget request is overdue.}
+    - {outcome: refused_not_waiting, result_class: refused, says: This forget request waits for no answer.}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_forget_request
-      inputs: []
-      on:
-        - {outcome: updated, next: {end: forget_request_overdue}}
-        - {outcome: not_found, next: {end: refused_not_waiting}}
-        - {outcome: out_of_state, next: {end: refused_not_waiting}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_FORGET_REQUEST
-  announces: [web_contacts::DBEV_FORGET_REQUEST_OVERDUE]
+      on:
+        - {outcome: updated, next: {end: forget_request_overdue}}
+        - {outcome: [not_found, out_of_state], next: {end: refused_not_waiting}}
+        - {outcome: [duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: forget_request_overdue
+    meaning: "A member did not settle a forget request in time, and the contacts administrator answers for it."
+    subject: forget_request
+    carries:
+      forget_request: {holds: reference, of: web_contacts::DPRT_FORGET_REQUEST, required: true}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: 34a47a61c66d06db504dadcd6b418059b4b220d3747c05b8cef9f4374dc811a9}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: c7c8e3b0a4b2b901aced10cabee7d33ae1f8ff56f28a919b764c2c453cd2cb5e}
+      - {question: B-6, digest: 4b1e2d2049fb37512045037db19244a20072813e0fb9a99f12a1c9f146e40f32}
+      - {question: O-4, digest: ab32fc2e75a8b9a01cfad50a2650af5073e3280b4b774e861bea5beba5397d2d}
+      - {question: O-7, digest: 77a853fb633c959c9dbf90ae4677da81cd4aa087411ce87c47d991edc5ea5225}

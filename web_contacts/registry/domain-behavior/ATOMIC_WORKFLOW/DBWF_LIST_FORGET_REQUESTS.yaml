@@ -14,27 +14,42 @@ declaration:
     inputs:
       member: {holds: text, required: false, when_empty: ""}
     reads: [web_contacts::DPRT_FORGET_REQUEST]
-  ingress: web_contacts::DBTI_LIST_FORGET_REQUESTS
-  egress: web_contacts::DBTE_LIST_FORGET_REQUESTS
-  outcomes: [forget_requests_listed, refused]
+  operation_identity: contacts.list_forget_requests
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: member, from: "the member whose requests to list, or nothing for every member"}
+      reason: only the contacts administrator answers for a missing reply
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: forget_requests_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: records, to: the records}
   steps:
     - step: read_forget_request
-      inputs:
-        - {input: member, from: request, field: member}
-      on:
-        - {outcome: found, next: {end: forget_requests_listed}}
-        - {outcome: listed, next: {end: forget_requests_listed}}
-        - {outcome: not_found, next: {end: forget_requests_listed}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_FORGET_REQUEST
+      inputs:
+        - {input: member, from: request, field: member}
       visible: [contact, member, stage]
       at_most: 100
       states: [asked, overdue]
       when_none: lists_every_record
-  announces: [web_contacts::DBEV_FORGET_REQUESTS_LISTED]
+      on:
+        - {outcome: [found, listed, not_found], next: {end: forget_requests_listed}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: forget_requests_listed
+    carries: {}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: b33b0cae187ad323b0156e6fdad87fe544af5d6acfd9c3986e95d820cc7a9ab1}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: fc862035529ae241d9f81986e449c61c25fdfa6c62fced86e79ca4c00fb4ac0a}
+      - {question: B-6, digest: 02c5bb14b117e475b4ab89f19207b738486d9befb34282b6be62001f63206304}
+      - {question: O-4, digest: 0c59e7cc3d3a597b46e81ff43813602b7c3e2fec5f4c5a06e92117270c48644a}

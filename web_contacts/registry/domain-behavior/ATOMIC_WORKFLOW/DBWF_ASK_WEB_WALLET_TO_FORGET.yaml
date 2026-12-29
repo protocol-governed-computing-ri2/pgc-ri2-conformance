@@ -17,40 +17,67 @@ declaration:
     reads: [web_contacts::DPRT_CONTACT]
     affects:
       - {target: web_contacts::DPRT_FORGET_REQUEST, change: created, to: asked}
-  ingress: web_contacts::DBTI_ASK_WEB_WALLET_TO_FORGET
-  egress: web_contacts::DBTE_ASK_WEB_WALLET_TO_FORGET
-  outcomes: [web_wallet_asked, refused_not_forgotten, refused]
+  operation_identity: contacts.ask_web_wallet_to_forget
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: contact, from: the contact id of a forgotten contact}
+          - {input: member, from: "the member asked, web_wallet when the entry is empty"}
+      reason: "web_contacts asks web_wallet on its own when it forgets a person; the administrator may ask again when no answer comes (policy.who_answers)"
+    - path: event_contact_forgotten
+      event:
+        event: "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
+        inputs:
+          - {input: contact, carried: contact}
+      reason: "web_wallet keeps a record under web_contacts' reference for the person, so it must forget them too"
+    - path: reply_enroll_user_enrolled
+      reply:
+        contract: web_wallet::DBSC_ENROLL
+        outcome: user_enrolled
+        inputs:
+          - {input: contact, from: about}
+        when: {in: [forgotten]}
+      reason: "web_wallet enrolled a person web_contacts had already forgotten, so it must forget them again"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: web_wallet_asked, result_class: accepted, says: web_wallet is asked to forget this person.}
+    - {outcome: refused_not_forgotten, result_class: refused, says: No forgotten contact has this id.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: check_ask_web_wallet_to_forget
-      contract: web_contacts::DBCC_CHECK_ASK_WEB_WALLET_TO_FORGET
-      inputs:
-        - {input: contact, from: request, field: contact}
-        - {input: member, from: request, field: member}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: read_contact}
         - {outcome: refused, next: {end: refused}}
     - step: read_contact
-      inputs: []
-      on:
-        - {outcome: found, next: create_forget_request}
-        - {outcome: listed, next: {end: refused}}
-        - {outcome: not_found, next: {end: refused_not_forgotten}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
       visible: []
       states: [forgotten]
+      on:
+        - {outcome: found, next: create_forget_request}
+        - {outcome: [listed, refused], next: {end: refused}}
+        - {outcome: not_found, next: {end: refused_not_forgotten}}
     - step: create_forget_request
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_contacts::DPRT_FORGET_REQUEST
       inputs:
         - {input: contact, from: request, field: contact}
         - {input: member, from: request, field: member}
       on:
         - {outcome: created, next: {end: web_wallet_asked}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_contacts::DPRT_FORGET_REQUEST
-  announces: [web_contacts::DBEV_WEB_WALLET_ASKED]
+        - {outcome: [duplicate, refused], next: {end: refused}}
+  announces:
+    event: web_wallet_asked
+    meaning: "web_contacts asked web_wallet to forget a person, and waits for its answer."
+    subject: forget_request
+    carries:
+      forget_request: {holds: reference, of: web_contacts::DPRT_FORGET_REQUEST, required: true}
   requests:
     - contract: web_wallet::DBSC_FORGET
       on: web_wallet_asked
@@ -62,3 +89,9 @@ declaration:
     answers:
       - {question: O-1, digest: 965fb9b6270fc1aec99c0bf30a0a12d0dbe839c02c37edb5eff32b9e9e0656e6}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: a7b637ad11d78c048cfab97803370df1644a2bd695a2f350faa1ab3c2d610bd3}
+      - {question: B-6, digest: f4298ea3e86c8dabeb9ac5ec45498b84202e515fc0ea522025e2cb0fa5054b48}
+      - {question: O-2, digest: 972f1faf32d87c6de152524597cdb197b19634d788f2e3a6d42ac53ecba15dbb}
+      - {question: O-4, digest: c5a30f3dd5ffe54254b94a7ec84f937feb48f325b9a089c98bf7b65c9b2a5733}
+      - {question: O-6, digest: b62d15f09b670565ec394359dbf24f88b0848983d7bfb1d0509f0ea996caa8a2}
+      - {question: O-6, digest: b547c92ce796970ff981937e3a90a80a61eed5ab034925dfed0ab74dd581dd95}

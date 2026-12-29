@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
 name: web_contacts.1@signed_federated.0
-baseline: f5fb1bb506f08dcf033f4a3bc46833c3e408af26d8cf539b3549eca1824e91ca
+baseline: 1312f5f78d88c3bd1347fa4c2a5a1e5b2c5735129aab40dad4854c1e67a32694
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
@@ -16,46 +16,8 @@ removes:
   - web_contacts::DBAC_PERSON
   - web_contacts::DBAC_WEB_FUN
   - web_contacts::DBAC_WEB_MAIL_CLIENT
-  - web_contacts::DBCC_CHECK_CHANGE_CONTACT_EMAIL
-  - web_contacts::DBCC_CHECK_REGISTER_CONTACT
-  - web_contacts::DBEV_ADDRESS_GIVEN
-  - web_contacts::DBEV_CONTACTS_LISTED
-  - web_contacts::DBEV_CONTACT_EMAIL_CHANGED
-  - web_contacts::DBEV_CONTACT_FORGOTTEN
-  - web_contacts::DBEV_CONTACT_REGISTERED
-  - web_contacts::DBEV_CONTACT_VIEWED
-  - web_contacts::DBEV_NON_DELIVERY_CONFIRMED
-  - web_contacts::DBEV_NOTICE_FAILED
-  - web_contacts::DBEV_NOTICE_RETRIED
-  - web_contacts::DBEV_NOTICE_UNCERTAIN
-  - web_contacts::DBEV_PERSON_VERIFIED
-  - web_contacts::DBEV_REGISTRATION_COMPLETED
   - web_contacts::DBSC_ADDRESS
   - web_contacts::DBSC_REGISTRATION
-  - web_contacts::DBTE_CHANGE_CONTACT_EMAIL
-  - web_contacts::DBTE_COMPLETE_REGISTRATION
-  - web_contacts::DBTE_CONFIRM_NON_DELIVERY
-  - web_contacts::DBTE_FAIL_NOTICE
-  - web_contacts::DBTE_FORGET_CONTACT
-  - web_contacts::DBTE_GIVE_ADDRESS
-  - web_contacts::DBTE_LIST_CONTACTS
-  - web_contacts::DBTE_MARK_NOTICE_UNCERTAIN
-  - web_contacts::DBTE_REGISTER_CONTACT
-  - web_contacts::DBTE_RETRY_NOTICE
-  - web_contacts::DBTE_VERIFY_PERSON
-  - web_contacts::DBTE_VIEW_CONTACT
-  - web_contacts::DBTI_CHANGE_CONTACT_EMAIL
-  - web_contacts::DBTI_COMPLETE_REGISTRATION
-  - web_contacts::DBTI_CONFIRM_NON_DELIVERY
-  - web_contacts::DBTI_FAIL_NOTICE
-  - web_contacts::DBTI_FORGET_CONTACT
-  - web_contacts::DBTI_GIVE_ADDRESS
-  - web_contacts::DBTI_LIST_CONTACTS
-  - web_contacts::DBTI_MARK_NOTICE_UNCERTAIN
-  - web_contacts::DBTI_REGISTER_CONTACT
-  - web_contacts::DBTI_RETRY_NOTICE
-  - web_contacts::DBTI_VERIFY_PERSON
-  - web_contacts::DBTI_VIEW_CONTACT
   - web_contacts::DBWF_CHANGE_CONTACT_EMAIL
   - web_contacts::DBWF_COMPLETE_REGISTRATION
   - web_contacts::DBWF_CONFIRM_NON_DELIVERY
@@ -68,18 +30,6 @@ removes:
   - web_contacts::DBWF_RETRY_NOTICE
   - web_contacts::DBWF_VERIFY_PERSON
   - web_contacts::DBWF_VIEW_CONTACT
-  - web_contacts::DEGS_CHANGE_CONTACT_EMAIL
-  - web_contacts::DEGS_COMPLETE_REGISTRATION
-  - web_contacts::DEGS_CONFIRM_NON_DELIVERY
-  - web_contacts::DEGS_FAIL_NOTICE
-  - web_contacts::DEGS_FORGET_CONTACT
-  - web_contacts::DEGS_GIVE_ADDRESS
-  - web_contacts::DEGS_LIST_CONTACTS
-  - web_contacts::DEGS_MARK_NOTICE_UNCERTAIN
-  - web_contacts::DEGS_REGISTER_CONTACT
-  - web_contacts::DEGS_RETRY_NOTICE
-  - web_contacts::DEGS_VERIFY_PERSON
-  - web_contacts::DEGS_VIEW_CONTACT
   - web_contacts::DEID_CONTACTS_ADMINISTRATOR
   - web_contacts::DEID_PERSON
   - web_contacts::DEID_WEB_FUN

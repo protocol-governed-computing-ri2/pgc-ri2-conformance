@@ -57,5 +57,36 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "names": "declaration.uses: a_door_reaches_it: web_fun::DBCS_APPEND_THE_RUN is observing platform::PPOS_LOCAL_PLACE, and uses no door that reaches it that way"
+ },
+ {
+  "name": "A1: two workflows share one component contract",
+  "law": "A1",
+  "rule": "relation_count_wrong",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    write_files(files, registry, led_id, authority, profile, owner, Kinds.from_baseline(baseline))",
+    "new": "    write_files(files + [(f, i + \"_AGAIN\", k, x) for f, i, k, x in files if k == \"atomic_workflow\"], registry, led_id, authority, profile, owner, Kinds.from_baseline(baseline))",
+    "all": true
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "envelope.identity: 2 atomic_workflow artifacts name it in steps.contract, and the kind definition asks for exactly one: web_fun::DBWF_COMPUTE_SEQUENCE, web_fun::DBWF_COMPUTE_SEQUENCE_AGAIN"
+ },
+ {
+  "name": "N1: a transform's name differs from its contract's",
+  "law": "N1",
+  "rule": "name_mirrors_its_reference",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    dbct, dbcs = ident(\"DBCT\", comp[\"by\"]),",
+    "new": "    dbct, dbcs = ident(\"DBCT\", comp[\"by\"] + \" twice\"),"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "envelope.identity: N1: web_fun::DBCT_WORK_OUT_THE_SEQUENCE_TWICE realizes contract web_fun::DBCC_WORK_OUT_THE_SEQUENCE, so its name ends in WORK_OUT_THE_SEQUENCE"
  }
 ]

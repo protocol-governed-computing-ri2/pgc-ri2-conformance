@@ -16,32 +16,53 @@ declaration:
     reads: [web_shop::DPRT_UNIT]
     affects:
       - {target: web_shop::DPRT_ORDER, change: created, to: ordered}
-  ingress: web_shop::DBTI_PLACE_ORDER
-  egress: web_shop::DBTE_PLACE_ORDER
-  outcomes: [order_placed, refused_unit_not_stocked, refused_unit_already_ordered, refused]
+  operation_identity: shop.place_order
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_SHOPPER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: unit, from: "the unit's id"}
+        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
+      reason: "only a customer orders, and the order is theirs alone"
+  refuses_with: Only a customer may do this. Join the shop first.
+  outcomes:
+    - {outcome: order_placed, result_class: accepted, says: The unit is ordered for you.}
+    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
+    - {outcome: refused_unit_already_ordered, result_class: refused, says: This unit is already ordered.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: read_unit
-      inputs: []
-      on:
-        - {outcome: found, next: create_order}
-        - {outcome: listed, next: {end: refused}}
-        - {outcome: not_found, next: {end: refused_unit_not_stocked}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPRT_UNIT
       visible: []
+      on:
+        - {outcome: found, next: create_order}
+        - {outcome: [listed, refused], next: {end: refused}}
+        - {outcome: not_found, next: {end: refused_unit_not_stocked}}
     - step: create_order
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_shop::DPRT_ORDER
       inputs:
         - {input: unit, from: request, field: unit}
       on:
         - {outcome: created, next: {end: order_placed}}
         - {outcome: duplicate, next: {end: refused_unit_already_ordered}}
         - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_shop::DPRT_ORDER
-  announces: [web_shop::DBEV_ORDER_PLACED]
+  announces:
+    event: order_placed
+    meaning: "A customer ordered a unit, and the order waits for payment."
+    subject: order
+    carries:
+      order: {holds: reference, of: web_shop::DPRT_ORDER, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: 651d26f7b8fd72be98ed35b39eff3d24724e4eea27d5131866913f3e194dd600}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 51de8fb73bf93f6bff950bc7c8d212dbb57c474f0484183f4aafac3256ca55d0}
+      - {question: B-6, digest: 8ad4a468c0e952fc62358db60482d30d77a117c6b19c0cfaf816d4e836a8b519}
+      - {question: O-4, digest: d40356629248fe4b9c411c2e7e476e9ef108a7d0cf88358c6859c937cd0d7949}

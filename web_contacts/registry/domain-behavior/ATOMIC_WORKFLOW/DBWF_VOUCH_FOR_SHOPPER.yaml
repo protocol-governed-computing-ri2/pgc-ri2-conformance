@@ -14,27 +14,45 @@ declaration:
     inputs:
       current_email: {holds: text, required: true}
     reads: [web_contacts::DPRT_CONTACT]
-  ingress: web_contacts::DBTI_VOUCH_FOR_SHOPPER
-  egress: web_contacts::DBTE_VOUCH_FOR_SHOPPER
-  outcomes: [shopper_vouched_for, refused]
+  operation_identity: contacts.vouch_for_shopper
+  starts:
+    - path: request_shopper
+      service:
+        contract: web_contacts::DBSC_SHOPPER
+        from: web_contacts::DBAC_WEB_SHOP
+        inputs:
+          - {input: current_email, field: name}
+      reason: "a person signs in once, and web_shop sees them only under its own reference"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: shopper_vouched_for, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: records, to: the records}
+    - {output: reference, to: the reference}
   steps:
     - step: read_contact
-      inputs:
-        - {input: current_email, from: request, field: current_email}
-      on:
-        - {outcome: found, next: {end: shopper_vouched_for}}
-        - {outcome: listed, next: {end: shopper_vouched_for}}
-        - {outcome: not_found, next: {end: shopper_vouched_for}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
+      inputs:
+        - {input: current_email, from: request, field: current_email}
       visible: []
       at_most: 1
       states: [wallet_holder]
       when_none: lists_nothing
-  announces: [web_contacts::DBEV_SHOPPER_VOUCHED_FOR]
+      on:
+        - {outcome: [found, listed, not_found], next: {end: shopper_vouched_for}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: shopper_vouched_for
+    meaning: "web_contacts gave web_shop its reference for a wallet holder, or nothing."
+    carries: {}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: c68062c2e49fbd1d6851aece355d28c19cc4bcaf074596c1c4f0edd356ed98c4}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: d018c2162a48aa2e4fe8cac7a732faa6f04419ed0aa7d3557f46f05a02910995}
+      - {question: B-6, digest: 15c747519876a3adc40466f5820b055bb2642b10bb1dd8d4f14a532a8981f34a}
+      - {question: O-4, digest: 0f3f50a5e6593027d592e621529ea136969b9ce4c09cd2884807a96f670bbdd6}
+      - {question: O-6, digest: c2e7ac53362a9140ddc75e5109c8f9d29d3659b5afd97dca7f0f576d0068df1a}

@@ -14,28 +14,44 @@ declaration:
     inputs:
       current_email: {holds: text, required: true}
     reads: [web_contacts::DPRT_CONTACT]
-  ingress: web_contacts::DBTI_VERIFY_PERSON
-  egress: web_contacts::DBTE_VERIFY_PERSON
-  outcomes: [person_verified, refused]
+  operation_identity: contacts.verify
+  starts:
+    - path: request_registration
+      service:
+        contract: web_contacts::DBSC_REGISTRATION
+        from: web_contacts::DBAC_WEB_FUN
+        inputs:
+          - {input: current_email, field: current_email}
+      reason: "web_fun serves only a registered person, and web_contacts alone knows who is registered"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: person_verified, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: registered, to: the registered}
   steps:
     - step: read_contact
-      inputs:
-        - {input: current_email, from: request, field: current_email}
-      on:
-        - {outcome: found, next: {end: person_verified}}
-        - {outcome: listed, next: {end: person_verified}}
-        - {outcome: not_found, next: {end: person_verified}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
+      inputs:
+        - {input: current_email, from: request, field: current_email}
       visible: []
       at_most: 1
       answers: registered
       states: [registered, kyc_accepted, kyc_rejected, wallet_notice_pending, wallet_holder]
       when_none: lists_nothing
-  announces: [web_contacts::DBEV_PERSON_VERIFIED]
+      on:
+        - {outcome: [found, listed, not_found], next: {end: person_verified}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: person_verified
+    carries: {}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: 3062cf576c673dafbaf1f7c59943e059d758acff13026972ccd7d1f1d2b4502d}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 61ffe10aa4e07555d901bcb5f0af782f2699c6ef71c5c5831494a075a93f3c41}
+      - {question: B-6, digest: 69781558efff0e5a4c4c9b36137895d97125509ce0beaaca8234cefafaed2c35}
+      - {question: O-4, digest: 8f57cf80aa0d36c5a2e127a3eca967ccd39f2c0d8e08af1befe1a3693c7c4d19}
+      - {question: O-6, digest: 60195de73b71c30ff8b95883d39ee6cc171875c5d7525b94efa02bf2ce9a5b09}

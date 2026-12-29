@@ -19,22 +19,40 @@ declaration:
       web_wallet: {holds: yes_no, required: false, when_empty: false}
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: created, to: awaiting_notice}
-  ingress: web_contacts::DBTI_REGISTER_CONTACT
-  egress: web_contacts::DBTE_REGISTER_CONTACT
-  outcomes: [contact_registered, refused_email_already_registered, refused]
+  operation_identity: contacts.register
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_PERSON]
+        needs: [controls_the_address]
+        normalization:
+          - {input: first_name, from: "the person's first name"}
+          - {input: middle_name, from: "the person's middle name"}
+          - {input: last_name, from: "the person's last name"}
+          - {input: current_email, from: the email address the person registers from}
+          - {input: web_wallet, from: true when the person wants a wallet}
+      reason: "any person may register the address they signed in with. A caller who proves no address, asks in a role, is another member or enters another address gets status S0 (actor.contacts_administrator, policy.sign_in)"
+  refuses_with: Sign in with the email address you want to register.
+  outcomes:
+    - outcome: contact_registered
+      result_class: accepted
+      says: Thank you for registering.
+      adds: {when: "web_wallet == true", words: We will send another email after a wallet is set up.}
+    - outcome: refused_email_already_registered
+      result_class: refused
+      says: This email address is already registered. Please log in.
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: check_register_contact
-      contract: web_contacts::DBCC_CHECK_REGISTER_CONTACT
-      inputs:
-        - {input: first_name, from: request, field: first_name}
-        - {input: middle_name, from: request, field: middle_name}
-        - {input: last_name, from: request, field: last_name}
-        - {input: current_email, from: request, field: current_email}
-        - {input: web_wallet, from: request, field: web_wallet}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: create_contact}
         - {outcome: refused, next: {end: refused}}
     - step: create_contact
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_contacts::DPRT_CONTACT
       inputs:
         - {input: first_name, from: request, field: first_name}
         - {input: middle_name, from: request, field: middle_name}
@@ -42,15 +60,17 @@ declaration:
         - {input: current_email, from: request, field: current_email}
         - {input: web_wallet, from: request, field: web_wallet}
         - {input: registration_email, from: request, field: current_email}
+      guard:
+        - {field: current_email, equals: caller}
       on:
         - {outcome: created, next: {end: contact_registered}}
         - {outcome: duplicate, next: {end: refused_email_already_registered}}
         - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_contacts::DPRT_CONTACT
-      guard:
-        - {field: current_email, equals: caller}
-  announces: [web_contacts::DBEV_CONTACT_REGISTERED]
+  announces:
+    event: contact_registered
+    subject: contact
+    carries:
+      contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true, with: [web_wallet]}
   requests:
     - contract: web_mail_client::DBSC_NOTICE
       on: contact_registered
@@ -62,3 +82,9 @@ declaration:
     answers:
       - {question: O-1, digest: 9b385c84be55c2a49fdb3d3c2fc8f3260ced92eedebd57eecde08788553eece6}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: e40e47fd91cb0db0b6d30f82d1fd285e2945e49d5a91409cb46629e9fe190959}
+      - {question: B-6, digest: 9be4b51f98ce2be33651801d9422aa6af834a1974bf1715dbad6499610fca66f}
+      - {question: O-2, digest: 113726ded97ca3d08dacebf069075ca2d39ac054baeb2dd981f911796206a696}
+      - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
+      - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}
+      - {question: O-4, digest: fd46cbbce63f088f879e047df15fb55dbe4fc08518444f0fe5e4efebc74589a9}

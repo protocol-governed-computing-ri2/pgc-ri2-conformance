@@ -14,23 +14,40 @@ declaration:
     inputs:
       unit: {holds: reference, of: web_shop::DPRT_UNIT, required: true}
     reads: [web_shop::DPRT_UNIT]
-  ingress: web_shop::DBTI_VIEW_UNIT
-  egress: web_shop::DBTE_VIEW_UNIT
-  outcomes: [unit_viewed, refused_unit_not_stocked, refused]
+  operation_identity: shop.view_unit
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_SHOPKEEPER, web_shop::DBAC_SHOPPER, web_shop::DBAC_WAREHOUSE]
+        needs: [controls_the_address]
+        normalization:
+          - {input: unit, from: "the unit's id"}
+      reason: "the shopkeeper, the warehouse and every shopper web_contacts vouches for may see a unit"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: unit_viewed, result_class: accepted}
+    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: record, to: the record}
   steps:
     - step: read_unit
-      inputs: []
-      on:
-        - {outcome: found, next: {end: unit_viewed}}
-        - {outcome: listed, next: {end: unit_viewed}}
-        - {outcome: not_found, next: {end: refused_unit_not_stocked}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPRT_UNIT
       visible: [item, barcode]
-  announces: [web_shop::DBEV_UNIT_VIEWED]
+      on:
+        - {outcome: [found, listed], next: {end: unit_viewed}}
+        - {outcome: not_found, next: {end: refused_unit_not_stocked}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: unit_viewed
+    meaning: "Someone looked at a unit, and nothing changed."
+    carries: {}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: ead9c8892f3065fd9258939e803f00f2586bc47e635a9db72b29de66c8e8c06b}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 42d4d979806b65e3699c7aabc8f06d7077ff1d5b96f8c32e31075a4431f67974}
+      - {question: B-6, digest: 1555999dfe432d0e8b09eb645ad675ab7e5d149e98d146acb2db713411799384}
+      - {question: O-4, digest: d56f5e26803602914c4d2f349878252bd975462e3ba664d68abb08ccc67cc1c9}

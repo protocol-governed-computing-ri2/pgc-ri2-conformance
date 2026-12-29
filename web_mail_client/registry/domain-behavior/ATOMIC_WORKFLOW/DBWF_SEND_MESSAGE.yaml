@@ -15,31 +15,50 @@ declaration:
       subject: {holds: text, required: false, when_empty: ""}
       text: {holds: text, required: false, when_empty: ""}
       to: {holds: text, required: true}
-  ingress: web_mail_client::DBTI_SEND_MESSAGE
-  egress: web_mail_client::DBTE_SEND_MESSAGE
-  outcomes: [message_sent, not_sent, outcome_unknown, refused]
+  operation_identity: web_mail_client.send_message
+  starts:
+    - path: command
+      command:
+        actors: [web_mail_client::DBAC_MAILBOX_OWNER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: to, from: "one or more email addresses, separated by commas"}
+          - {input: subject, from: the subject}
+          - {input: text, from: "the message's plain text"}
+      reason: only the mailbox owner sends from the mailbox
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: message_sent, result_class: accepted}
+    - {outcome: not_sent, result_class: refused, says: The message was not sent.}
+    - outcome: outcome_unknown
+      result_class: unavailable
+      says: "The mail server's answer does not say whether it took the request."
+    - {outcome: refused, result_class: refused}
   steps:
     - step: check_send_message
-      contract: web_mail_client::DBCC_CHECK_SEND_MESSAGE
-      inputs:
-        - {input: to, from: request, field: to}
-        - {input: subject, from: request, field: subject}
-        - {input: text, from: request, field: text}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: send_message}
         - {outcome: refused, next: {end: refused}}
     - step: send_message
       contract: web_mail_client::DBCC_SEND_MESSAGE
       inputs:
-        - {input: to, from: check_send_message, field: to}
-        - {input: subject, from: check_send_message, field: subject}
-        - {input: text, from: check_send_message, field: text}
+        - {input: to, from: request, field: to}
+        - {input: subject, from: request, field: subject}
+        - {input: text, from: request, field: text}
       on:
         - {outcome: message_sent, next: {end: message_sent}}
         - {outcome: not_sent, next: {end: not_sent}}
         - {outcome: outcome_unknown, next: {end: outcome_unknown}}
-  announces: [web_mail_client::DBEV_MESSAGE_SENT]
+  announces:
+    event: message_sent
+    meaning: "The person sent a message from their mailbox, through the mail server."
+    carries: {}
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
       - {question: O-1, digest: d98773e5cfd3ec81f3a1074066ca3bf71e73c1f34087f838473ad1dd95ede9c0}
+      - {question: B-5, digest: 15754642f5293fcc556122776f721451d60ea00abbccfb82d353864711f51c3b}
+      - {question: B-6, digest: 84282cb8e54f9540ca2cea9ab726e733502ccad7af30eda5700094414f595b9c}
+      - {question: O-2, digest: 09e059c6f4adb13b5b757a37fc99e952fa8584b650374344f6eaa9b531a0a690}
+      - {question: O-4, digest: 091a9902d6c65d3c86e2b5441e0f13af01ee7fe0e1aa92c1b885cf513e63c69d}

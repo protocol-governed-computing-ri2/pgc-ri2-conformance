@@ -17,23 +17,35 @@ declaration:
     key: contact
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: KYC accepted, from: registered, to: kyc_accepted}
-  ingress: web_contacts::DBTI_ACCEPT_KYC
-  egress: web_contacts::DBTE_ACCEPT_KYC
-  outcomes: [kyc_accepted, refused]
+  operation_identity: contacts.accept_kyc
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: contact, from: "the contact's current email address"}
+          - {input: kyc_grounds, from: a short note of what the KYC review checked}
+      reason: only the administrator runs KYC (workflow.accept_kyc)
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: kyc_accepted, result_class: accepted, says: "KYC is accepted. web_wallet opens the person's wallets."}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_contact
+      state: platform::PBSW_UPDATE_RECORD
+      record_type: web_contacts::DPRT_CONTACT
       inputs:
         - {input: kyc_grounds, from: request, field: kyc_grounds}
       on:
         - {outcome: updated, next: {end: kyc_accepted}}
-        - {outcome: not_found, next: {end: refused}}
-        - {outcome: out_of_state, next: {end: refused}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_UPDATE_RECORD
-      record_type: web_contacts::DPRT_CONTACT
-  announces: [web_contacts::DBEV_KYC_ACCEPTED]
+        - {outcome: [not_found, out_of_state, duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: kyc_accepted
+    meaning: "The administrator accepted a person's KYC, and web_wallet is asked to enroll them."
+    subject: contact
+    carries:
+      contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
   requests:
     - contract: web_wallet::DBSC_ENROLL
       on: kyc_accepted
@@ -45,3 +57,6 @@ declaration:
     answers:
       - {question: O-1, digest: a0e2dd6acae58e8e66b416df046d99b1ec0e31c86adce0f2902e3cfb09bab29e}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: a8b18428aae27b0e36e113c2e185f5de8571cf9e8916edfa23826aff062b3998}
+      - {question: B-6, digest: 2db55e3f1908275c8f0f460eb06acd3a659cf821a174e6747b8b25cd65ae089f}
+      - {question: O-4, digest: 748e77e9eee7a46cc1f41517d5c294ffc53500684a2e4e13bf2bf91ad5e23f17}

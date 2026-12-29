@@ -14,27 +14,43 @@ declaration:
     inputs:
       user: {holds: reference, of: web_wallet::DPRT_USER, required: false, when_empty: ""}
     reads: [web_wallet::DPRT_WALLET]
-  ingress: web_wallet::DBTI_LIST_WALLETS
-  egress: web_wallet::DBTE_LIST_WALLETS
-  outcomes: [wallets_listed, refused]
+  operation_identity: wallet.list
+  starts:
+    - path: command
+      command:
+        actors: [web_wallet::DBAC_WALLET_OPERATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: user, from: "the User_ID whose wallets to list, or nothing for every wallet"}
+      reason: only the wallet operator sees the wallets
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: wallets_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: records, to: the records}
   steps:
     - step: read_wallet
-      inputs:
-        - {input: user, from: request, field: user}
-      on:
-        - {outcome: found, next: {end: wallets_listed}}
-        - {outcome: listed, next: {end: wallets_listed}}
-        - {outcome: not_found, next: {end: wallets_listed}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_wallet::DPRT_WALLET
+      inputs:
+        - {input: user, from: request, field: user}
       visible: [user, kind, stage]
       at_most: 100
       states: [open]
       when_none: lists_every_record
-  announces: [web_wallet::DBEV_WALLETS_LISTED]
+      on:
+        - {outcome: [found, listed, not_found], next: {end: wallets_listed}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: wallets_listed
+    meaning: "The wallet operator looked at the wallets, and nothing changed."
+    carries: {}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
       - {question: O-1, digest: b1f74cb080e77f286f42b5a94d97f61c7cac8d75b68570800bd616c2294f1ba1}
       - {question: B-7, digest: de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a}
+      - {question: B-5, digest: a0de6619e8966541838c89867af3ef59baa4457d160537553d6769d5f522b4fe}
+      - {question: B-6, digest: ed01d0412c9abdc24aeba609679b021ee207757b09ea466db566e0698db9542b}
+      - {question: O-4, digest: 6d715e6c51e63a4d43b362c290a54db2452fac9103934090feeef1d258e16f77}

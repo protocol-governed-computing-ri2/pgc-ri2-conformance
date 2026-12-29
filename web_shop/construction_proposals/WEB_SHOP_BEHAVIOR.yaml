@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BEHAVIOR
 name: web_shop.0@signed_federated.0
-baseline: 56cdd8be2abf0763db3e7fe28335293d1d68545e5ec25cecbaff0dc19f3f6d24
+baseline: a0e634381a1a6efd087b1c9af48401b99d73d7d55ea78e583337374a9c3877d8
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
@@ -11,58 +11,17 @@ candidates:
   - {identity: web_shop::DBAC_SHOPPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPPER.yaml, sha256: 8538362e43c5f261aaa8b7cfe527c62929e2067768f6f1460f0ead3ed8d1fcfc}
   - {identity: web_shop::DBAC_WAREHOUSE, file: ../registry/domain-behavior/ACTOR/DBAC_WAREHOUSE.yaml, sha256: 298c751ddc80908188b69caf79d6e736065a490cefb787eb743642390139ecb5}
   - {identity: web_shop::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 2f3b3fc4f6282e6fa41e0d8902b4e4b7914b3341ea31a1baecdce3626159b4c8}
-  - {identity: web_shop::DBCC_CHECK_ADD_ITEM, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_ADD_ITEM.yaml, sha256: d8633f6e5e809d04b6e2d47507584e1d9023521677ebbc942e21f4679cbe4e6f}
-  - {identity: web_shop::DBCC_CHECK_ADD_UNIT, file: ../registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_ADD_UNIT.yaml, sha256: d41450f9ef9a681c7a4c2588cce90fae515ee9f0f26d87198063ee5beb60e5c3}
-  - {identity: web_shop::DBEV_ITEM_ADDED, file: ../registry/domain-behavior/EVENT/DBEV_ITEM_ADDED.yaml, sha256: 863b1b5beae50997776e926d5ea6b9ecec2cad752bab0e3aea051689793530fc}
-  - {identity: web_shop::DBEV_MY_ORDERS_LISTED, file: ../registry/domain-behavior/EVENT/DBEV_MY_ORDERS_LISTED.yaml, sha256: c2640cc2a298baf9ae65dd8cb405f57c5a11f93f7f089a12e43be80422733c94}
-  - {identity: web_shop::DBEV_ORDERS_LISTED, file: ../registry/domain-behavior/EVENT/DBEV_ORDERS_LISTED.yaml, sha256: be4a31d53cfa06d8b351c8dbc60e93a6f30a6669beabfd36e162bc3a3e5757dc}
-  - {identity: web_shop::DBEV_ORDER_CANCELLED, file: ../registry/domain-behavior/EVENT/DBEV_ORDER_CANCELLED.yaml, sha256: e86b4206af26728cadcc7cd54b6c7aa8a29af58beba046a4a751649e05f302b3}
-  - {identity: web_shop::DBEV_ORDER_EXPIRED, file: ../registry/domain-behavior/EVENT/DBEV_ORDER_EXPIRED.yaml, sha256: 3496f866e7ca51f05ed4f29d494404ec25c34c2f504e7b374ae5d41c326069a5}
-  - {identity: web_shop::DBEV_ORDER_PAID, file: ../registry/domain-behavior/EVENT/DBEV_ORDER_PAID.yaml, sha256: 2461eb0dd4092cd246b445f7ef8ed012e35575e8ea80699cc4044f55d4a5b038}
-  - {identity: web_shop::DBEV_ORDER_PICKED, file: ../registry/domain-behavior/EVENT/DBEV_ORDER_PICKED.yaml, sha256: 9f1fdf763421056c29db6b9d5dd7971186c48119f5ac6ee81e68373f1f38dfcc}
-  - {identity: web_shop::DBEV_ORDER_PLACED, file: ../registry/domain-behavior/EVENT/DBEV_ORDER_PLACED.yaml, sha256: 4a263d095416b5c03279f2474a8354b1e77e54617290a08e87a2d938f4e4e03d}
-  - {identity: web_shop::DBEV_ORDER_SHIPPED, file: ../registry/domain-behavior/EVENT/DBEV_ORDER_SHIPPED.yaml, sha256: 1abe9043a7e5e9effe3940499c70909d3592276806c05ef3c75d692d7adb5ce1}
-  - {identity: web_shop::DBEV_SETTLED, file: ../registry/domain-behavior/EVENT/DBEV_SETTLED.yaml, sha256: 4e974a391942a7bcbe59ee9e4ee15cd511766b1569e6a56d78887a919c304188}
-  - {identity: web_shop::DBEV_SHOP_JOINED, file: ../registry/domain-behavior/EVENT/DBEV_SHOP_JOINED.yaml, sha256: 64fe54e244429d8ec37a063248bd2e9ba6e61c7acb807a28efddd29afcb408a2}
-  - {identity: web_shop::DBEV_UNIT_ADDED, file: ../registry/domain-behavior/EVENT/DBEV_UNIT_ADDED.yaml, sha256: acfa11ae553b46569407c069fbd7c919a6209ffcc7c10b27fbbb6aec787c200b}
-  - {identity: web_shop::DBEV_UNIT_VIEWED, file: ../registry/domain-behavior/EVENT/DBEV_UNIT_VIEWED.yaml, sha256: 62291fbc819f6299e07303f0529bed4e695dbbaef7164666d078d2009b4c2ab0}
   - {identity: web_shop::DBSC_FORGET, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_FORGET.yaml, sha256: 331a2a9dd9361775bb4e65b13e96c66b2419c6a4c31ba48d7abf4afe38c96bf0}
-  - {identity: web_shop::DBTE_ADD_ITEM, file: ../registry/domain-behavior/EGRESS/DBTE_ADD_ITEM.yaml, sha256: 2b5109e50c9867daa695c1756e9ad7a156de91a3618320e8bcb14df7bda6fffa}
-  - {identity: web_shop::DBTE_ADD_UNIT, file: ../registry/domain-behavior/EGRESS/DBTE_ADD_UNIT.yaml, sha256: a05a38cf7f41c6370d2c2cc8c970b8e286b40711dfbc06ccbdfae9f24dd3f55f}
-  - {identity: web_shop::DBTE_CANCEL_ORDER, file: ../registry/domain-behavior/EGRESS/DBTE_CANCEL_ORDER.yaml, sha256: 463f4e7dbf584ad40e4d4ac23a22a9e6b6a4be4ab70c5e8f2d104e4b66164951}
-  - {identity: web_shop::DBTE_EXPIRE_ORDER, file: ../registry/domain-behavior/EGRESS/DBTE_EXPIRE_ORDER.yaml, sha256: 56f7f835cc53df078d918169b9648f156e3febe4eb5f495ba7d8b3009f7ce6aa}
-  - {identity: web_shop::DBTE_FORGET_CUSTOMER, file: ../registry/domain-behavior/EGRESS/DBTE_FORGET_CUSTOMER.yaml, sha256: 6c048286d7390c7a93e515dd309e1bcf9cda9afbe2e4079c44e17f594d8802ae}
-  - {identity: web_shop::DBTE_JOIN_SHOP, file: ../registry/domain-behavior/EGRESS/DBTE_JOIN_SHOP.yaml, sha256: b46a26a1493c4927210db8b94dddbc7433efdbc4b103fbff92be5dd1a68a3155}
-  - {identity: web_shop::DBTE_LIST_MY_ORDERS, file: ../registry/domain-behavior/EGRESS/DBTE_LIST_MY_ORDERS.yaml, sha256: 3b919e07ba5760e77dbd3159f58bbaae21000e1530011ad01f0dea6d2ad353f6}
-  - {identity: web_shop::DBTE_LIST_ORDERS, file: ../registry/domain-behavior/EGRESS/DBTE_LIST_ORDERS.yaml, sha256: 49ff43fc2a08666550c72cc3b9662836e220c03f69c3634dd864bbc8b8fae4ff}
-  - {identity: web_shop::DBTE_PAY_ORDER, file: ../registry/domain-behavior/EGRESS/DBTE_PAY_ORDER.yaml, sha256: fdb6fa52bad01a1dad0718c2e19de1a42664a4eaae14961dac04ed975e1527b3}
-  - {identity: web_shop::DBTE_PICK_ORDER, file: ../registry/domain-behavior/EGRESS/DBTE_PICK_ORDER.yaml, sha256: f94873bc5aa2ad45ff59e7a663a5829df32348002da212b779d62e8215a34c4a}
-  - {identity: web_shop::DBTE_PLACE_ORDER, file: ../registry/domain-behavior/EGRESS/DBTE_PLACE_ORDER.yaml, sha256: 4c7291f0f9c874bf6e8e513723335656bea625b51d7b3cf8b619eea1fe3c3e93}
-  - {identity: web_shop::DBTE_SHIP_ORDER, file: ../registry/domain-behavior/EGRESS/DBTE_SHIP_ORDER.yaml, sha256: a0b542876d40125592b02cc1815d70a1b5bec4ca082c63c666459e46578c2710}
-  - {identity: web_shop::DBTE_VIEW_UNIT, file: ../registry/domain-behavior/EGRESS/DBTE_VIEW_UNIT.yaml, sha256: 9b6e0e1fa527b624b58c1f28c0f41017dcb2e586e17bce0fdd226b201bbce96b}
-  - {identity: web_shop::DBTI_ADD_ITEM, file: ../registry/domain-behavior/INGRESS/DBTI_ADD_ITEM.yaml, sha256: 595c08f230fdccd669160f8143bdd335648399819ba7aa97282296fdf7dc3eed}
-  - {identity: web_shop::DBTI_ADD_UNIT, file: ../registry/domain-behavior/INGRESS/DBTI_ADD_UNIT.yaml, sha256: e32b56f5a298c258a4a83b42972d7759962e2601d4474caa8c2ff2b2c206d540}
-  - {identity: web_shop::DBTI_CANCEL_ORDER, file: ../registry/domain-behavior/INGRESS/DBTI_CANCEL_ORDER.yaml, sha256: ffb5e16250f6aefc8a90a8ff34ad37788b8e8a85f81424ea1d38e797ff97505e}
-  - {identity: web_shop::DBTI_EXPIRE_ORDER, file: ../registry/domain-behavior/INGRESS/DBTI_EXPIRE_ORDER.yaml, sha256: 5bb3359558863e2ee405334e1dafeb2cfbcee1197972ac53269f158a1d048a75}
-  - {identity: web_shop::DBTI_FORGET_CUSTOMER, file: ../registry/domain-behavior/INGRESS/DBTI_FORGET_CUSTOMER.yaml, sha256: 2fac704a3222bea33643edbe48fbfab1bb8284453d0471c66f76ce83704284b7}
-  - {identity: web_shop::DBTI_JOIN_SHOP, file: ../registry/domain-behavior/INGRESS/DBTI_JOIN_SHOP.yaml, sha256: 124dad328d87be72fef8d5724f61db6a9cb2006a9218d768d41b28272e264cff}
-  - {identity: web_shop::DBTI_LIST_MY_ORDERS, file: ../registry/domain-behavior/INGRESS/DBTI_LIST_MY_ORDERS.yaml, sha256: 979d9f590ff9d8c8b417c9ce2ef113059d9e6bcb59e6ddcc8707471dc8624da5}
-  - {identity: web_shop::DBTI_LIST_ORDERS, file: ../registry/domain-behavior/INGRESS/DBTI_LIST_ORDERS.yaml, sha256: b1b575a175e1fe5ee9fd93df8019f5a4c4c9d7cf52dbcf5511bc2a5b7fd72c50}
-  - {identity: web_shop::DBTI_PAY_ORDER, file: ../registry/domain-behavior/INGRESS/DBTI_PAY_ORDER.yaml, sha256: 9112b344410b5e6d8fb50df6e84f9bdeb1e869cb571601286237cccbc7987bbe}
-  - {identity: web_shop::DBTI_PICK_ORDER, file: ../registry/domain-behavior/INGRESS/DBTI_PICK_ORDER.yaml, sha256: f99a287da7fdebab3ac6e109bf947a3a244e4618199997a89d79b45c710b2cb6}
-  - {identity: web_shop::DBTI_PLACE_ORDER, file: ../registry/domain-behavior/INGRESS/DBTI_PLACE_ORDER.yaml, sha256: 0f3433091c694412c29d95c9fd5537132009c4e38d56900725a7550a743f836c}
-  - {identity: web_shop::DBTI_SHIP_ORDER, file: ../registry/domain-behavior/INGRESS/DBTI_SHIP_ORDER.yaml, sha256: 1b6177d9d84a66f212a9b5881cf204b527c525e1867d0856be40c6822b48e473}
-  - {identity: web_shop::DBTI_VIEW_UNIT, file: ../registry/domain-behavior/INGRESS/DBTI_VIEW_UNIT.yaml, sha256: 295458bb45241d659edb3faca764e8999433cfffab8ff6b79b6889ec1c15ba3b}
-  - {identity: web_shop::DBWF_ADD_ITEM, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ADD_ITEM.yaml, sha256: 20075ba5e4e8210d8966397590c70fedba4fe967917e3bd5f1b2263112c938b5}
-  - {identity: web_shop::DBWF_ADD_UNIT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ADD_UNIT.yaml, sha256: 4e89b547218db153caeaf69b6c0421b0a1a27066baace20869d10eb67caa09a8}
-  - {identity: web_shop::DBWF_CANCEL_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CANCEL_ORDER.yaml, sha256: 94fbe9f64c399fb53f001b7e5bd798ec888805953a9c3176e16ad014f7926b77}
-  - {identity: web_shop::DBWF_EXPIRE_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_EXPIRE_ORDER.yaml, sha256: 5c8c30344d55fbb27dc48e8383ab3905ad0a494a511278b74e4908ffe7159653}
-  - {identity: web_shop::DBWF_FORGET_CUSTOMER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_FORGET_CUSTOMER.yaml, sha256: e1386dfd38bc27d5e7ae4dbd6257ce4db778dc7b2cf4d417e7900c9a5eb9660e}
-  - {identity: web_shop::DBWF_JOIN_SHOP, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_JOIN_SHOP.yaml, sha256: 09cdec3619c9b69282023bd8bde79fc26d5dbbe1d3ce40f6ffffa48ae5afd814}
-  - {identity: web_shop::DBWF_LIST_MY_ORDERS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_MY_ORDERS.yaml, sha256: 705f190410e7a5b7cfd25b6c15f6d7fd6cff293d863270f4b94d0e785c0c3708}
-  - {identity: web_shop::DBWF_LIST_ORDERS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_ORDERS.yaml, sha256: d4602be5f6fd9bcea61163d9ed2abdc0a9f36bb4cb2bd8b08f9fbe225cf3c983}
-  - {identity: web_shop::DBWF_PAY_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_PAY_ORDER.yaml, sha256: cccde41ec136b80d8ecb454421e924044e6739672121b185bf25b9bc88272d1b}
-  - {identity: web_shop::DBWF_PICK_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_PICK_ORDER.yaml, sha256: ffd74f1996f17c3d0ac4f704d878fad09507a4caf973d12bf1dd51dcd7ab77e0}
-  - {identity: web_shop::DBWF_PLACE_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_PLACE_ORDER.yaml, sha256: 34e87a63450e00d7e32fdf346a6ca2e3809b42f83b4451770f6c4adb59329688}
-  - {identity: web_shop::DBWF_SHIP_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SHIP_ORDER.yaml, sha256: 788bb5897ab6d4e3e5bf40c763ca426b2ecf53242606112bf49064d462eccd01}
-  - {identity: web_shop::DBWF_VIEW_UNIT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_VIEW_UNIT.yaml, sha256: ad111ffb6ffb39a8d213aef9d47010b56305037e94536154727951bd84e72d03}
+  - {identity: web_shop::DBWF_ADD_ITEM, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ADD_ITEM.yaml, sha256: f6cea572aab09b282beab0b3639bd5355ddf7097b08721e07f7b41ac5bae55e2}
+  - {identity: web_shop::DBWF_ADD_UNIT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ADD_UNIT.yaml, sha256: 5b198490462d1bc66f9160df8c28c30a1e87cf697241be8ee5ca4a12055771d1}
+  - {identity: web_shop::DBWF_CANCEL_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CANCEL_ORDER.yaml, sha256: f4552393baee10b42f88413240173d865132d27d0a83e492aac321300175c577}
+  - {identity: web_shop::DBWF_EXPIRE_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_EXPIRE_ORDER.yaml, sha256: 68607dd45a1db500df7534795fbb9b6a4df266a491d825f2e8ba55d0b14b92c3}
+  - {identity: web_shop::DBWF_FORGET_CUSTOMER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_FORGET_CUSTOMER.yaml, sha256: 7221987ef0b4e71b9806468a3ad9e179a361fab448fe5f7408d7abbf1ecfed8e}
+  - {identity: web_shop::DBWF_JOIN_SHOP, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_JOIN_SHOP.yaml, sha256: 042ebad1e65354bb0c422362d6699f00cb885c528cee8476d8420b813ccb2382}
+  - {identity: web_shop::DBWF_LIST_MY_ORDERS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_MY_ORDERS.yaml, sha256: e58ce5cb1151d67d1b897c69144b9c2a6ad670b2b01244bc85c0c873d154a091}
+  - {identity: web_shop::DBWF_LIST_ORDERS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_ORDERS.yaml, sha256: 97385a9d6e73d35f33f3770ca96e32729f9d681d4babd4ef643f5d72c671e1fc}
+  - {identity: web_shop::DBWF_PAY_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_PAY_ORDER.yaml, sha256: 5cfea68272619d75346d4d0ece502ded618bfb348a2182e99525c17a2178a11a}
+  - {identity: web_shop::DBWF_PICK_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_PICK_ORDER.yaml, sha256: 30002d9355a2932dfcff8d0e3bda563cbec36393b08ea071af3a6d24aad95832}
+  - {identity: web_shop::DBWF_PLACE_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_PLACE_ORDER.yaml, sha256: eea750771692153b8acf00e8f1f570c2b641ff0eab34fbe9cfab99d67a7e9da6}
+  - {identity: web_shop::DBWF_SHIP_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SHIP_ORDER.yaml, sha256: f83bdf72c564ea34a285dcb073f31ca2b51b2d6ae4d5a71e5585d944daed80e3}
+  - {identity: web_shop::DBWF_VIEW_UNIT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_VIEW_UNIT.yaml, sha256: 484ff2bd3ba2029fb5112d8d53b0fc7716de1f57def430cab9a0c2f9788ca1af}

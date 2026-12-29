@@ -16,24 +16,63 @@ declaration:
     key: forget_request
     affects:
       - {target: web_contacts::DPRT_FORGET_REQUEST, change: settled, from: [asked, overdue], to: settled}
-  ingress: web_contacts::DBTI_SETTLE_FORGET_REQUEST
-  egress: web_contacts::DBTE_SETTLE_FORGET_REQUEST
-  outcomes: [forget_request_settled, refused_not_waiting, refused]
+  operation_identity: contacts.settle_forget_request
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: forget_request, from: "the forget request's id"}
+      reason: "a member's answer settles a request on its own; the administrator settles one by hand once the member's owner confirms (policy.who_answers)"
+    - path: reply_web_wallet_forget_settled
+      reply:
+        contract: web_wallet::DBSC_FORGET
+        outcome: settled
+        inputs:
+          - {input: forget_request, from: about}
+        when:
+          in: [asked, overdue]
+          otherwise:
+            - {in: [settled], answer: no_longer_matters, reason: the administrator already settled the request by hand}
+      reason: "web_wallet holds nothing that names the person any more, and a late answer still counts"
+    - path: reply_web_shop_forget_settled
+      reply:
+        contract: web_shop::DBSC_FORGET
+        outcome: settled
+        inputs:
+          - {input: forget_request, from: about}
+        when:
+          in: [asked, overdue]
+          otherwise:
+            - {in: [settled], answer: no_longer_matters, reason: the administrator already settled the request by hand}
+      reason: "web_shop holds nothing that names the person any more, and a late answer still counts"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: forget_request_settled, result_class: accepted, says: The forget request is settled.}
+    - {outcome: refused_not_waiting, result_class: refused, says: This forget request waits for no answer.}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_forget_request
-      inputs: []
-      on:
-        - {outcome: updated, next: {end: forget_request_settled}}
-        - {outcome: not_found, next: {end: refused_not_waiting}}
-        - {outcome: out_of_state, next: {end: refused_not_waiting}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_FORGET_REQUEST
-  announces: [web_contacts::DBEV_FORGET_REQUEST_SETTLED]
+      on:
+        - {outcome: updated, next: {end: forget_request_settled}}
+        - {outcome: [not_found, out_of_state], next: {end: refused_not_waiting}}
+        - {outcome: [duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: forget_request_settled
+    meaning: A member holds nothing that names a forgotten person any more.
+    subject: forget_request
+    carries:
+      forget_request: {holds: reference, of: web_contacts::DPRT_FORGET_REQUEST, required: true}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: 5bcd871d5152d470ed5155272d5da38f0436b10f5f884399b5f406e7ab74de24}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 5d4dfb98d5c855f3f64594e18df894274988488ec2f1b5002040599bbe76d11c}
+      - {question: B-6, digest: b924612b814e2d01cfd6395b02f7b6f42e53e90b7c283c9b15950a84a9e6cf86}
+      - {question: O-4, digest: a3ffe2c5d319eca29570a7bdc2052e305c28ccf582b24b57889fe98a097ad74f}
+      - {question: O-6, digest: 731634134d01ee859bcd95477deff692a5cd25b1a3d5b732aec8ace60e8ed5fb}
+      - {question: O-6, digest: c74ef07a0f0a6b92ac33a306c9cf83c33315a7a0bba713103cd263860d843625}

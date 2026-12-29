@@ -16,24 +16,41 @@ declaration:
     key: order
     affects:
       - {target: web_shop::DPRT_ORDER, change: picked, from: paid, to: picked}
-  ingress: web_shop::DBTI_PICK_ORDER
-  egress: web_shop::DBTE_PICK_ORDER
-  outcomes: [order_picked, refused_order_unknown, refused_not_paid, refused]
+  operation_identity: shop.pick_order
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_WAREHOUSE]
+        needs: [controls_the_address]
+        normalization:
+          - {input: order, from: "the order's id"}
+      reason: the warehouse picks
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: order_picked, result_class: accepted, says: The order is picked.}
+    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
+    - {outcome: refused_not_paid, result_class: refused, says: The order is not paid.}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_order
-      inputs: []
+      state: platform::PBSW_UPDATE_RECORD
+      record_type: web_shop::DPRT_ORDER
       on:
         - {outcome: updated, next: {end: order_picked}}
         - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_paid}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_UPDATE_RECORD
-      record_type: web_shop::DPRT_ORDER
-  announces: [web_shop::DBEV_ORDER_PICKED]
+        - {outcome: [duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: order_picked
+    meaning: "The warehouse picked a paid order, which is ready to ship."
+    subject: order
+    carries:
+      order: {holds: reference, of: web_shop::DPRT_ORDER, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: f56c5e3fb899d6f6b4953b2db401c34e72d2e37cbbee802ada74a292ebe6b2c5}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 89de03e34f654c43460c5a90a160f33937a324fcc9aeb26bbe4dcbe5b9732cae}
+      - {question: B-6, digest: 6e92b66fe1e531d8b288a25c63a93cea6bd729f3d8119277a298abdd3378a20c}
+      - {question: O-4, digest: 221a5a8483f62cbbcf6212372b4b1a4fccfc993c05d6edb1bb05b7509f65fbca}

@@ -16,24 +16,47 @@ declaration:
     key: contact
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: registered, from: awaiting_notice, to: registered}
-  ingress: web_contacts::DBTI_COMPLETE_REGISTRATION
-  egress: web_contacts::DBTE_COMPLETE_REGISTRATION
-  outcomes: [registration_completed, refused]
+  operation_identity: contacts.complete_registration
+  starts:
+    - path: reply_notice_notice_sent
+      reply:
+        contract: web_mail_client::DBSC_NOTICE
+        outcome: notice_sent
+        inputs:
+          - {input: contact, from: about}
+        when:
+          in: [awaiting_notice]
+          otherwise:
+            - in: [notice_failed]
+              answer: no_longer_matters
+              reason: "the deadline already failed the notice, and the administrator may try it again"
+            - in: [forgotten]
+              answer: no_longer_matters
+              reason: "the person is forgotten, so nobody is left to register"
+      reason: a person is registered once the notice reaches them
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: registration_completed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_contact
-      inputs: []
-      on:
-        - {outcome: updated, next: {end: registration_completed}}
-        - {outcome: not_found, next: {end: refused}}
-        - {outcome: out_of_state, next: {end: refused}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_CONTACT
-  announces: [web_contacts::DBEV_REGISTRATION_COMPLETED]
+      on:
+        - {outcome: updated, next: {end: registration_completed}}
+        - {outcome: [not_found, out_of_state, duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: registration_completed
+    meaning: "A person's notice reached them, and they are registered."
+    subject: contact
+    carries:
+      contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true, with: [web_wallet]}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: b143996574f65c6332483e5220600cde0e29a8ea0a47012e7ea5f4fbfdaec573}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 89c90963056521a7ea5baaf6e0bcd517c2ac5f3d1e386f211e97f23ceb11fc7f}
+      - {question: B-6, digest: 06f8eaa3234c1c8c37b83a70ee62f3b7e1ac189da3e745f71405951d0511cbb8}
+      - {question: O-4, digest: 602749fd6d9a447905f25433059363585db69a18c14fc2bf0c19eb623e0b0d91}
+      - {question: O-6, digest: ee41ee9687f397a9004f815a05cb6129daebc78b4824d487410ee6f3969f06b1}

@@ -13,28 +13,49 @@ declaration:
     operation: list_inbox
     inputs:
       page: {holds: text, required: false, when_empty: "1"}
-  ingress: web_mail_client::DBTI_LIST_INBOX
-  egress: web_mail_client::DBTE_LIST_INBOX
-  outcomes: [inbox_listed, no_such_page, mailbox_refused_the_password, mail_server_did_not_answer, refused]
+  operation_identity: web_mail_client.list_inbox
+  starts:
+    - path: command
+      command:
+        actors: [web_mail_client::DBAC_MAILBOX_OWNER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: page, from: which page of the inbox to show}
+      reason: only the mailbox owner reads the mailbox
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: inbox_listed, result_class: accepted}
+    - {outcome: no_such_page, result_class: refused, says: No such page.}
+    - {outcome: mailbox_refused_the_password, result_class: refused, says: The mailbox refused the password.}
+    - {outcome: mail_server_did_not_answer, result_class: unavailable, says: The mail server did not answer.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: messages, to: the messages}
+    - {output: more, to: the more}
   steps:
     - step: check_list_inbox
-      contract: web_mail_client::DBCC_CHECK_LIST_INBOX
-      inputs:
-        - {input: page, from: request, field: page}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: list_inbox}
         - {outcome: refused, next: {end: refused}}
     - step: list_inbox
       contract: web_mail_client::DBCC_LIST_INBOX
       inputs:
-        - {input: page, from: check_list_inbox, field: page}
+        - {input: page, from: request, field: page}
       on:
         - {outcome: inbox_listed, next: {end: inbox_listed}}
         - {outcome: no_such_page, next: {end: no_such_page}}
         - {outcome: mailbox_refused_the_password, next: {end: mailbox_refused_the_password}}
         - {outcome: mail_server_did_not_answer, next: {end: mail_server_did_not_answer}}
-  announces: [web_mail_client::DBEV_INBOX_LISTED]
+  announces:
+    event: inbox_listed
+    meaning: "The person read one page of their inbox at the mail server, and nothing changed."
+    carries: {}
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
       - {question: O-1, digest: 1b82dd5f0f38ab3fa98df372a113a037b12a94e55f917ab3e175c59f8247c7da}
+      - {question: B-5, digest: a3ba341085677d56742fa9083d75f7f39b3276d536e4a4a8d06937952b707461}
+      - {question: B-6, digest: f2db2110c57724e84f2090c84e184e6a39858b22eaecbee32e9348e1907a9f72}
+      - {question: O-2, digest: 8fa5d4918df0eee8a1dbf4ee3a7b3b93d92ec5ddb5c66a12970cfa84abaaa9df}
+      - {question: O-4, digest: 0f6d2c92edf518a43c571234816b5632cf65796b203a4eb6cc4141e09815531a}

@@ -16,19 +16,32 @@ declaration:
       title: {holds: text, required: true}
     affects:
       - {target: web_shop::DPRT_ITEM, change: created, to: listed}
-  ingress: web_shop::DBTI_ADD_ITEM
-  egress: web_shop::DBTE_ADD_ITEM
-  outcomes: [item_added, refused_title_in_use, refused]
+  operation_identity: shop.add_item
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_SHOPKEEPER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: title, from: "the item's title, as the catalog shows it"}
+          - {input: price, from: "the item's price, in pence, such as 2400 for £24"}
+      reason: only the shopkeeper changes the catalog
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: item_added, result_class: accepted, says: The item is listed.}
+    - {outcome: refused_title_in_use, result_class: refused, says: This item is already in the catalog.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: check_add_item
-      contract: web_shop::DBCC_CHECK_ADD_ITEM
-      inputs:
-        - {input: title, from: request, field: title}
-        - {input: price, from: request, field: price}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: create_item}
         - {outcome: refused, next: {end: refused}}
     - step: create_item
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_shop::DPRT_ITEM
       inputs:
         - {input: title, from: request, field: title}
         - {input: price, from: request, field: price}
@@ -36,11 +49,19 @@ declaration:
         - {outcome: created, next: {end: item_added}}
         - {outcome: duplicate, next: {end: refused_title_in_use}}
         - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_shop::DPRT_ITEM
-  announces: [web_shop::DBEV_ITEM_ADDED]
+  announces:
+    event: item_added
+    meaning: The shopkeeper listed an item in the catalog.
+    subject: item
+    carries:
+      item: {holds: reference, of: web_shop::DPRT_ITEM, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: 565f5594d1b9a78d3467e7afa739d549c127585f9ae963ede6f933dff25e1f61}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 8d0adeab7475be0f53fcfef9604db9c526d3ed65a04206e5eda17d642472eda8}
+      - {question: B-6, digest: 96041112e1a4cf533feaf3fc3b91019e076d227e519f2488b5c3170828130e99}
+      - {question: O-2, digest: 45b9b3ed90a4f3b4d0a363250b2cb8e5fb4a383736229ba8c9cffce1abfcf4a9}
+      - {question: O-2, digest: 561117530185b6ac3bc755b7f6a8917fad40f76fdcb8c574f88c954a145b2094}
+      - {question: O-4, digest: ee8490682b1cac4d623f1f377656ca84f0afbae85abb4e866a5216a91cf187bf}

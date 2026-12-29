@@ -14,27 +14,45 @@ declaration:
     inputs:
       current_email: {holds: text, required: true}
     reads: [web_contacts::DPRT_CONTACT]
-  ingress: web_contacts::DBTI_GIVE_PSEUDONYM
-  egress: web_contacts::DBTE_GIVE_PSEUDONYM
-  outcomes: [pseudonym_given, refused]
+  operation_identity: contacts.give_pseudonym
+  starts:
+    - path: request_pseudonym
+      service:
+        contract: web_contacts::DBSC_PSEUDONYM
+        from: web_contacts::DBAC_WEB_WALLET
+        inputs:
+          - {input: current_email, field: name}
+      reason: "a person signs in once, and web_wallet sees them only under its own reference"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: pseudonym_given, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: records, to: the records}
+    - {output: reference, to: the reference}
   steps:
     - step: read_contact
-      inputs:
-        - {input: current_email, from: request, field: current_email}
-      on:
-        - {outcome: found, next: {end: pseudonym_given}}
-        - {outcome: listed, next: {end: pseudonym_given}}
-        - {outcome: not_found, next: {end: pseudonym_given}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
+      inputs:
+        - {input: current_email, from: request, field: current_email}
       visible: []
       at_most: 1
       states: [kyc_accepted, wallet_notice_pending, wallet_holder]
       when_none: lists_nothing
-  announces: [web_contacts::DBEV_PSEUDONYM_GIVEN]
+      on:
+        - {outcome: [found, listed, not_found], next: {end: pseudonym_given}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: pseudonym_given
+    meaning: "web_contacts gave web_wallet its reference for a signed-in person, or nothing."
+    carries: {}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: e33dd0a3611e29ab05523ce612cd66a285f68988ecb42164db53da7e611a7f37}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 5de9bdbd60391327493f0b2eb64b1661e6cd0782ff1e3881591bd3a0286dfc0f}
+      - {question: B-6, digest: 82bcc02a989c3dcd7e0635035e83675a9044ee9a4f6e3569f7105015d93eaf24}
+      - {question: O-4, digest: a64befdffb35c5aa7755b9c7875294ad96adcf2265e98a641a31dfe95b72a390}
+      - {question: O-6, digest: 885a216bc3e24bef5ec51dc49e9af1e804114ba59d5360ee085637f848a81e50}

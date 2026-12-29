@@ -13,28 +13,57 @@ declaration:
     operation: open_message
     inputs:
       message: {holds: text, required: true}
-  ingress: web_mail_client::DBTI_OPEN_MESSAGE
-  egress: web_mail_client::DBTE_OPEN_MESSAGE
-  outcomes: [message_opened, no_such_message, mailbox_refused_the_password, mail_server_did_not_answer, refused]
+  operation_identity: web_mail_client.open_message
+  starts:
+    - path: command
+      command:
+        actors: [web_mail_client::DBAC_MAILBOX_OWNER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: message, from: "the message's id in the inbox"}
+      reason: only the mailbox owner reads the mailbox
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: message_opened, result_class: accepted}
+    - {outcome: no_such_message, result_class: refused, says: No such message.}
+    - {outcome: mailbox_refused_the_password, result_class: refused, says: The mailbox refused the password.}
+    - {outcome: mail_server_did_not_answer, result_class: unavailable, says: The mail server did not answer.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: message, to: the message}
+    - {output: from, to: the from}
+    - {output: to, to: the to}
+    - {output: subject, to: the subject}
+    - {output: date, to: the date}
+    - {output: text, to: the text}
+    - {output: has_text, to: the has text}
+    - {output: seen, to: the seen}
+    - {output: flagged, to: the flagged}
+    - {output: attachment, to: the attachment}
   steps:
     - step: check_open_message
-      contract: web_mail_client::DBCC_CHECK_OPEN_MESSAGE
-      inputs:
-        - {input: message, from: request, field: message}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: open_message}
         - {outcome: refused, next: {end: refused}}
     - step: open_message
       contract: web_mail_client::DBCC_OPEN_MESSAGE
       inputs:
-        - {input: message, from: check_open_message, field: message}
+        - {input: message, from: request, field: message}
       on:
         - {outcome: message_opened, next: {end: message_opened}}
         - {outcome: no_such_message, next: {end: no_such_message}}
         - {outcome: mailbox_refused_the_password, next: {end: mailbox_refused_the_password}}
         - {outcome: mail_server_did_not_answer, next: {end: mail_server_did_not_answer}}
-  announces: [web_mail_client::DBEV_MESSAGE_OPENED]
+  announces:
+    event: message_opened
+    meaning: The person opened one message at the mail server.
+    carries: {}
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
       - {question: O-1, digest: acbd038d7ed8e8942c018fa8d3ab49ebc052cfcefd677129d7a049bf59b34e3f}
+      - {question: B-5, digest: 0298e18267a42765ac65991f8d804630e791673d1944934e76c26d1655c841ed}
+      - {question: B-6, digest: 836a64c01d74460d09ebb2f4a91c5d6f44d7b66c2390aba9ccce91c229efebd1}
+      - {question: O-2, digest: e5e30ec4530bfe1ce284ae75bc6318b0d7feca04e7ce21c0a99d680571d6101b}
+      - {question: O-4, digest: e2525ab5878ed8df599431fa807ee3e5fe798d76b6a4950b023cfb7d19970676}

@@ -16,24 +16,50 @@ declaration:
     key: order
     affects:
       - {target: web_shop::DPRT_ORDER, change: cancelled, from: ordered, to: cancelled}
-  ingress: web_shop::DBTI_EXPIRE_ORDER
-  egress: web_shop::DBTE_EXPIRE_ORDER
-  outcomes: [order_expired, refused_order_unknown, refused_not_awaiting_payment, refused]
+  operation_identity: shop.expire_order
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_SHOPKEEPER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: order, from: "the order's id"}
+      reason: the shopkeeper may free a unit by hand before the hour does
+    - path: deadline_order_ordered
+      deadline:
+        record: web_shop::DPRT_ORDER
+        state: ordered
+        after: 3600
+        inputs:
+          - {input: order, from: record}
+      reason: a unit no shopper pays for goes back on the shelf for the next customer
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: order_expired, result_class: accepted, says: The order is expired.}
+    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
+    - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_order
-      inputs: []
+      state: platform::PBSW_UPDATE_RECORD
+      record_type: web_shop::DPRT_ORDER
       on:
         - {outcome: updated, next: {end: order_expired}}
         - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_awaiting_payment}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_UPDATE_RECORD
-      record_type: web_shop::DPRT_ORDER
-  announces: [web_shop::DBEV_ORDER_EXPIRED]
+        - {outcome: [duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: order_expired
+    meaning: "An unpaid order ended, and its unit may be ordered again."
+    subject: order
+    carries:
+      order: {holds: reference, of: web_shop::DPRT_ORDER, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: 9eb38213e7c024bba3d1d2b1b62af419ab92757cb139256bf9038f9d420c3840}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 7785bd75e306ee5c9128660db2fad303d24d4fd18e6cc836f038fdaf8cdf660f}
+      - {question: B-6, digest: 646c9652594ad1f4ba5040ca8d98d0c1bedd8df4e387ab6508c558d77942dd24}
+      - {question: O-4, digest: bd2cc60952f7af28e92affb1d59b29baf6bd21878bf14786282a978abc9ee426}
+      - {question: O-7, digest: 9e3d0134328502081038a05ae6099a3729f2ff539f6c364ef710e616daf84fb4}

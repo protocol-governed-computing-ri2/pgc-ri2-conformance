@@ -14,26 +14,40 @@ declaration:
     inputs:
       contact: {by: current_email, holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
     reads: [web_contacts::DPRT_CONTACT]
-  ingress: web_contacts::DBTI_VIEW_CONTACT
-  egress: web_contacts::DBTE_VIEW_CONTACT
-  outcomes: [contact_viewed, refused]
+  operation_identity: contacts.view
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_PERSON, web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: contact, from: "the contact's current email address"}
+      reason: "a person sees only their own contact; the administrator sees any"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: contact_viewed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: record, to: the record}
   steps:
     - step: read_contact
-      inputs: []
-      on:
-        - {outcome: found, next: {end: contact_viewed}}
-        - {outcome: listed, next: {end: contact_viewed}}
-        - {outcome: not_found, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
       guard:
         - {caller_is: contacts administrator}
         - {field: current_email, equals: caller}
       visible: [first_name, middle_name, last_name, current_email, registration_email, web_wallet, stage]
-  announces: [web_contacts::DBEV_CONTACT_VIEWED]
+      on:
+        - {outcome: [found, listed], next: {end: contact_viewed}}
+        - {outcome: [not_found, refused], next: {end: refused}}
+  announces:
+    event: contact_viewed
+    carries: {}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: 0b634c90adef2129b0b56c4da6a27f50a761c6004f9ef7f9570479b13ddd5105}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 3f76f90e8eb597c612f32b456d6b460d12f9f3572e22187598e549c820ef6c7a}
+      - {question: B-6, digest: 53571ecea0291e678b538b17a6b20d84ff4a10753715f4e6b30346fb217e4cb9}
+      - {question: O-4, digest: b390ffefe8cb51880c7546e9e4583292ca3d17a7803d7b2b6db5183e4f81550b}

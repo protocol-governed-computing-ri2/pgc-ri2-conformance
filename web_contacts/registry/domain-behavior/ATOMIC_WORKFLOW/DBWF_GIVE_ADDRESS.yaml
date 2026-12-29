@@ -14,24 +14,43 @@ declaration:
     inputs:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
     reads: [web_contacts::DPRT_CONTACT]
-  ingress: web_contacts::DBTI_GIVE_ADDRESS
-  egress: web_contacts::DBTE_GIVE_ADDRESS
-  outcomes: [address_given, refused_notice_not_pending, refused]
+  operation_identity: contacts.give_address
+  starts:
+    - path: request_address
+      service:
+        contract: web_contacts::DBSC_ADDRESS
+        from: web_contacts::DBAC_WEB_MAIL_CLIENT
+        inputs:
+          - {input: contact, field: reference}
+      reason: "web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: address_given, result_class: accepted}
+    - {outcome: refused_notice_not_pending, result_class: refused}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: record, to: the record}
+    - {output: current_email, to: the current email}
   steps:
     - step: read_contact
-      inputs: []
-      on:
-        - {outcome: found, next: {end: address_given}}
-        - {outcome: listed, next: {end: address_given}}
-        - {outcome: not_found, next: {end: refused_notice_not_pending}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
       visible: [current_email]
       states: [awaiting_notice, wallet_notice_pending]
-  announces: [web_contacts::DBEV_ADDRESS_GIVEN]
+      on:
+        - {outcome: [found, listed], next: {end: address_given}}
+        - {outcome: not_found, next: {end: refused_notice_not_pending}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: address_given
+    meaning: "web_contacts gave web_mail_client an address for a pending notice, and kept no copy."
+    carries: {}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: ff087cf48bee8e9f499d8b4e2cfa3f1b24c7dd584a8b469708c85d7450af2fcf}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 582d16ead25dfac887e4954f177784e8e3ab292519ce9da88604f581990e70f1}
+      - {question: B-6, digest: 749f181ba3ba15c3fab98c06508f18939ad9d5ef2daf95edc09ecb9f32ea5def}
+      - {question: O-4, digest: c51c9c2326f5a6c5b03241bd8758a590b3c898ef5e797e9c0a512f5b5eb4f65b}
+      - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}

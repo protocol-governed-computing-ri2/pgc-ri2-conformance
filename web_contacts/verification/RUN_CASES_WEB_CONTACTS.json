@@ -8,7 +8,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_contacts::DEGS_REGISTER_CONTACT#command",
+   "in": "web_contacts::DBWF_REGISTER_CONTACT#grant/command",
    "killed_by": [
     9,
     51,
@@ -38,7 +38,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_VIEW_CONTACT#command",
+   "in": "web_contacts::DBWF_VIEW_CONTACT#grant/command",
    "killed_by": [
     12,
     13
@@ -46,14 +46,14 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_LIST_CONTACTS#command",
+   "in": "web_contacts::DBWF_LIST_CONTACTS#grant/command",
    "killed_by": [
     15
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_CHANGE_CONTACT_EMAIL#command",
+   "in": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command",
    "killed_by": [
     19
    ],
@@ -67,105 +67,105 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_FORGET_CONTACT#command",
+   "in": "web_contacts::DBWF_FORGET_CONTACT#grant/command",
    "killed_by": [
     22
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_VERIFY_PERSON#request_registration",
+   "in": "web_contacts::DBWF_VERIFY_PERSON#grant/request_registration",
    "killed_by": [
     27
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_COMPLETE_REGISTRATION#reply_notice_notice_sent",
+   "in": "web_contacts::DBWF_COMPLETE_REGISTRATION#grant/reply_notice_notice_sent",
    "killed_by": [
     31
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_FAIL_NOTICE#reply_notice_notice_not_sent",
+   "in": "web_contacts::DBWF_FAIL_NOTICE#grant/reply_notice_notice_not_sent",
    "killed_by": [
     33
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_MARK_NOTICE_UNCERTAIN#reply_notice_notice_uncertain",
+   "in": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN#grant/reply_notice_notice_uncertain",
    "killed_by": [
     44
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_RETRY_NOTICE#command",
+   "in": "web_contacts::DBWF_RETRY_NOTICE#grant/command",
    "killed_by": [
     36
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_CONFIRM_NON_DELIVERY#command",
+   "in": "web_contacts::DBWF_CONFIRM_NON_DELIVERY#grant/command",
    "killed_by": [
     39
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_GIVE_ADDRESS#request_address",
+   "in": "web_contacts::DBWF_GIVE_ADDRESS#grant/request_address",
    "killed_by": [
     42
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_ACCEPT_KYC#command",
+   "in": "web_contacts::DBWF_ACCEPT_KYC#grant/command",
    "killed_by": [
     54
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_REJECT_KYC#command",
+   "in": "web_contacts::DBWF_REJECT_KYC#grant/command",
    "killed_by": [
     59
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_GIVE_PSEUDONYM#request_pseudonym",
+   "in": "web_contacts::DBWF_GIVE_PSEUDONYM#grant/request_pseudonym",
    "killed_by": [
     64
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_REQUEST_WALLET_NOTICE#reply_enroll_user_enrolled",
+   "in": "web_contacts::DBWF_REQUEST_WALLET_NOTICE#grant/reply_enroll_user_enrolled",
    "killed_by": [
     66
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_COMPLETE_WALLET_NOTICE#reply_wallet_notice_notice_sent",
+   "in": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE#grant/reply_wallet_notice_notice_sent",
    "killed_by": [
     68
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_VOUCH_FOR_SHOPPER#request_shopper",
+   "in": "web_contacts::DBWF_VOUCH_FOR_SHOPPER#grant/request_shopper",
    "killed_by": [
     73
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_ASK_WEB_WALLET_TO_FORGET#command",
+   "in": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET#grant/command",
    "killed_by": [
     77
    ],
@@ -179,7 +179,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_ASK_WEB_SHOP_TO_FORGET#command",
+   "in": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET#grant/command",
    "killed_by": [
     81
    ],
@@ -193,21 +193,21 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_SETTLE_FORGET_REQUEST#command",
+   "in": "web_contacts::DBWF_SETTLE_FORGET_REQUEST#grant/command",
    "killed_by": [
     85
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_MARK_FORGET_REQUEST_OVERDUE#command",
+   "in": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE#grant/command",
    "killed_by": [
     88
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_contacts::DEGS_LIST_FORGET_REQUESTS#command",
+   "in": "web_contacts::DBWF_LIST_FORGET_REQUESTS#grant/command",
    "killed_by": [
     90
    ],
@@ -245,7 +245,7 @@
     51,
     52
    ],
-   "rule": "web_contacts::DEGS_REGISTER_CONTACT#command"
+   "rule": "web_contacts::DBWF_REGISTER_CONTACT#grant/command"
   },
   {
    "holds_in": [
@@ -321,7 +321,7 @@
     12,
     13
    ],
-   "rule": "web_contacts::DEGS_VIEW_CONTACT#command"
+   "rule": "web_contacts::DBWF_VIEW_CONTACT#grant/command"
   },
   {
    "holds_in": [
@@ -330,7 +330,7 @@
    "refuses_in": [
     15
    ],
-   "rule": "web_contacts::DEGS_LIST_CONTACTS#command"
+   "rule": "web_contacts::DBWF_LIST_CONTACTS#grant/command"
   },
   {
    "holds_in": [
@@ -341,7 +341,7 @@
    "refuses_in": [
     19
    ],
-   "rule": "web_contacts::DEGS_CHANGE_CONTACT_EMAIL#command"
+   "rule": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command"
   },
   {
    "holds_in": [
@@ -369,7 +369,7 @@
    "refuses_in": [
     22
    ],
-   "rule": "web_contacts::DEGS_FORGET_CONTACT#command"
+   "rule": "web_contacts::DBWF_FORGET_CONTACT#grant/command"
   },
   {
    "holds_in": [
@@ -383,7 +383,7 @@
    "refuses_in": [
     27
    ],
-   "rule": "web_contacts::DEGS_VERIFY_PERSON#request_registration"
+   "rule": "web_contacts::DBWF_VERIFY_PERSON#grant/request_registration"
   },
   {
    "holds_in": [
@@ -393,7 +393,7 @@
    "refuses_in": [
     31
    ],
-   "rule": "web_contacts::DEGS_COMPLETE_REGISTRATION#reply_notice_notice_sent"
+   "rule": "web_contacts::DBWF_COMPLETE_REGISTRATION#grant/reply_notice_notice_sent"
   },
   {
    "holds_in": [
@@ -402,7 +402,7 @@
    "refuses_in": [
     33
    ],
-   "rule": "web_contacts::DEGS_FAIL_NOTICE#reply_notice_notice_not_sent"
+   "rule": "web_contacts::DBWF_FAIL_NOTICE#grant/reply_notice_notice_not_sent"
   },
   {
    "holds_in": [
@@ -411,7 +411,7 @@
    "refuses_in": [
     44
    ],
-   "rule": "web_contacts::DEGS_MARK_NOTICE_UNCERTAIN#reply_notice_notice_uncertain"
+   "rule": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN#grant/reply_notice_notice_uncertain"
   },
   {
    "holds_in": [
@@ -421,7 +421,7 @@
    "refuses_in": [
     36
    ],
-   "rule": "web_contacts::DEGS_RETRY_NOTICE#command"
+   "rule": "web_contacts::DBWF_RETRY_NOTICE#grant/command"
   },
   {
    "holds_in": [
@@ -430,7 +430,7 @@
    "refuses_in": [
     39
    ],
-   "rule": "web_contacts::DEGS_CONFIRM_NON_DELIVERY#command"
+   "rule": "web_contacts::DBWF_CONFIRM_NON_DELIVERY#grant/command"
   },
   {
    "holds_in": [
@@ -442,7 +442,7 @@
    "refuses_in": [
     42
    ],
-   "rule": "web_contacts::DEGS_GIVE_ADDRESS#request_address"
+   "rule": "web_contacts::DBWF_GIVE_ADDRESS#grant/request_address"
   },
   {
    "holds_in": [
@@ -452,7 +452,7 @@
    "refuses_in": [
     54
    ],
-   "rule": "web_contacts::DEGS_ACCEPT_KYC#command"
+   "rule": "web_contacts::DBWF_ACCEPT_KYC#grant/command"
   },
   {
    "holds_in": [
@@ -462,7 +462,7 @@
    "refuses_in": [
     59
    ],
-   "rule": "web_contacts::DEGS_REJECT_KYC#command"
+   "rule": "web_contacts::DBWF_REJECT_KYC#grant/command"
   },
   {
    "holds_in": [
@@ -472,7 +472,7 @@
    "refuses_in": [
     64
    ],
-   "rule": "web_contacts::DEGS_GIVE_PSEUDONYM#request_pseudonym"
+   "rule": "web_contacts::DBWF_GIVE_PSEUDONYM#grant/request_pseudonym"
   },
   {
    "holds_in": [
@@ -481,7 +481,7 @@
    "refuses_in": [
     66
    ],
-   "rule": "web_contacts::DEGS_REQUEST_WALLET_NOTICE#reply_enroll_user_enrolled"
+   "rule": "web_contacts::DBWF_REQUEST_WALLET_NOTICE#grant/reply_enroll_user_enrolled"
   },
   {
    "holds_in": [
@@ -490,7 +490,7 @@
    "refuses_in": [
     68
    ],
-   "rule": "web_contacts::DEGS_COMPLETE_WALLET_NOTICE#reply_wallet_notice_notice_sent"
+   "rule": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE#grant/reply_wallet_notice_notice_sent"
   },
   {
    "holds_in": [
@@ -499,7 +499,7 @@
    "refuses_in": [
     73
    ],
-   "rule": "web_contacts::DEGS_VOUCH_FOR_SHOPPER#request_shopper"
+   "rule": "web_contacts::DBWF_VOUCH_FOR_SHOPPER#grant/request_shopper"
   },
   {
    "holds_in": [
@@ -510,7 +510,7 @@
    "refuses_in": [
     77
    ],
-   "rule": "web_contacts::DEGS_ASK_WEB_WALLET_TO_FORGET#command"
+   "rule": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET#grant/command"
   },
   {
    "holds_in": [
@@ -532,7 +532,7 @@
    "refuses_in": [
     81
    ],
-   "rule": "web_contacts::DEGS_ASK_WEB_SHOP_TO_FORGET#command"
+   "rule": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET#grant/command"
   },
   {
    "holds_in": [
@@ -554,7 +554,7 @@
    "refuses_in": [
     85
    ],
-   "rule": "web_contacts::DEGS_SETTLE_FORGET_REQUEST#command"
+   "rule": "web_contacts::DBWF_SETTLE_FORGET_REQUEST#grant/command"
   },
   {
    "holds_in": [
@@ -564,7 +564,7 @@
    "refuses_in": [
     88
    ],
-   "rule": "web_contacts::DEGS_MARK_FORGET_REQUEST_OVERDUE#command"
+   "rule": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE#grant/command"
   },
   {
    "holds_in": [
@@ -573,7 +573,7 @@
    "refuses_in": [
     90
    ],
-   "rule": "web_contacts::DEGS_LIST_FORGET_REQUESTS#command"
+   "rule": "web_contacts::DBWF_LIST_FORGET_REQUESTS#grant/command"
   },
   {
    "holds_in": [
@@ -600,7 +600,7 @@
    "case": 1,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_REGISTERED"
+     "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
     ],
     "changes": [
      {
@@ -641,7 +641,7 @@
    "case": 2,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_REGISTERED"
+     "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
     ],
     "changes": [
      {
@@ -681,7 +681,7 @@
    "case": 3,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_REGISTERED"
+     "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
     ],
     "changes": [
      {
@@ -851,7 +851,7 @@
    "case": 8,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_REGISTERED"
+     "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
     ],
     "changes": [
      {
@@ -909,7 +909,7 @@
     "last_name": "Adams"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_REGISTER_CONTACT#needs",
+   "stops_at": "web_contacts::DBWF_REGISTER_CONTACT#grant/command/needs",
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
@@ -922,7 +922,7 @@
    "case": 10,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_REGISTERED"
+     "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
     ],
     "changes": [
      {
@@ -963,7 +963,7 @@
    "case": 11,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_VIEWED"
+     "web_contacts::DBWF_VIEW_CONTACT#event/contact_viewed"
     ],
     "changes": [],
     "gives": null,
@@ -1042,7 +1042,7 @@
     "contact": "gomer.adams@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBWF_VIEW_CONTACT#guard",
+   "stops_at": "web_contacts::DBWF_VIEW_CONTACT#guard/read_contact",
    "workflow": "web_contacts::DBWF_VIEW_CONTACT"
   },
   {
@@ -1083,7 +1083,7 @@
     "contact": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_VIEW_CONTACT#needs",
+   "stops_at": "web_contacts::DBWF_VIEW_CONTACT#grant/command/needs",
    "workflow": "web_contacts::DBWF_VIEW_CONTACT"
   },
   {
@@ -1097,7 +1097,7 @@
    "case": 14,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACTS_LISTED"
+     "web_contacts::DBWF_LIST_CONTACTS#event/contacts_listed"
     ],
     "changes": [],
     "gives": null,
@@ -1176,7 +1176,7 @@
    "public_name": "contacts.list",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_LIST_CONTACTS#role",
+   "stops_at": "web_contacts::DBWF_LIST_CONTACTS#grant/command/role",
    "workflow": "web_contacts::DBWF_LIST_CONTACTS"
   },
   {
@@ -1189,7 +1189,7 @@
    "case": 16,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_EMAIL_CHANGED"
+     "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#event/contact_email_changed"
     ],
     "changes": [
      {
@@ -1389,7 +1389,7 @@
     "current_email": "bachi.peachy+new@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_CHANGE_CONTACT_EMAIL#needs",
+   "stops_at": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command/needs",
    "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
   },
   {
@@ -1463,7 +1463,7 @@
    "case": 21,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -1555,7 +1555,7 @@
     "contact": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_FORGET_CONTACT#needs",
+   "stops_at": "web_contacts::DBWF_FORGET_CONTACT#grant/command/needs",
    "workflow": "web_contacts::DBWF_FORGET_CONTACT"
   },
   {
@@ -1568,7 +1568,7 @@
    "case": 23,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_REGISTERED"
+     "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
     ],
     "changes": [
      {
@@ -1640,7 +1640,7 @@
    "case": 24,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -1709,7 +1709,7 @@
    "case": 25,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_PERSON_VERIFIED"
+     "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
     ],
     "changes": [],
     "gives": null,
@@ -1760,7 +1760,7 @@
    "case": 26,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_PERSON_VERIFIED"
+     "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
     ],
     "changes": [],
     "gives": null,
@@ -1816,7 +1816,7 @@
     "current_email": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_VERIFY_PERSON#role",
+   "stops_at": "web_contacts::DBWF_VERIFY_PERSON#grant/command/role",
    "workflow": "web_contacts::DBWF_VERIFY_PERSON"
   },
   {
@@ -1829,7 +1829,7 @@
    "case": 28,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_PERSON_VERIFIED"
+     "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
     ],
     "changes": [],
     "gives": null,
@@ -1870,7 +1870,7 @@
    "case": 29,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_REGISTRATION_COMPLETED"
+     "web_contacts::DBWF_COMPLETE_REGISTRATION#event/registration_completed"
     ],
     "changes": [
      {
@@ -1920,7 +1920,7 @@
    "case": 30,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_REGISTRATION_COMPLETED"
+     "web_contacts::DBWF_COMPLETE_REGISTRATION#event/registration_completed"
     ],
     "changes": [
      {
@@ -1997,7 +1997,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_COMPLETE_REGISTRATION#role",
+   "stops_at": "web_contacts::DBWF_COMPLETE_REGISTRATION#grant/command/role",
    "workflow": "web_contacts::DBWF_COMPLETE_REGISTRATION"
   },
   {
@@ -2010,7 +2010,7 @@
    "case": 32,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_NOTICE_FAILED"
+     "web_contacts::DBWF_FAIL_NOTICE#event/notice_failed"
     ],
     "changes": [
      {
@@ -2095,7 +2095,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_FAIL_NOTICE#role",
+   "stops_at": "web_contacts::DBWF_FAIL_NOTICE#grant/command/role",
    "workflow": "web_contacts::DBWF_FAIL_NOTICE"
   },
   {
@@ -2108,7 +2108,7 @@
    "case": 34,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_NOTICE_UNCERTAIN"
+     "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN#event/notice_uncertain"
     ],
     "changes": [
      {
@@ -2159,7 +2159,7 @@
    "case": 35,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_NOTICE_RETRIED"
+     "web_contacts::DBWF_RETRY_NOTICE#event/notice_retried"
     ],
     "changes": [
      {
@@ -2262,7 +2262,7 @@
     "contact": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_RETRY_NOTICE#role",
+   "stops_at": "web_contacts::DBWF_RETRY_NOTICE#grant/command/role",
    "workflow": "web_contacts::DBWF_RETRY_NOTICE"
   },
   {
@@ -2324,7 +2324,7 @@
    "case": 38,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_NON_DELIVERY_CONFIRMED"
+     "web_contacts::DBWF_CONFIRM_NON_DELIVERY#event/non_delivery_confirmed"
     ],
     "changes": [
      {
@@ -2425,7 +2425,7 @@
     "contact": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_CONFIRM_NON_DELIVERY#role",
+   "stops_at": "web_contacts::DBWF_CONFIRM_NON_DELIVERY#grant/command/role",
    "workflow": "web_contacts::DBWF_CONFIRM_NON_DELIVERY"
   },
   {
@@ -2438,7 +2438,7 @@
    "case": 40,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_ADDRESS_GIVEN"
+     "web_contacts::DBWF_GIVE_ADDRESS#event/address_given"
     ],
     "changes": [],
     "gives": null,
@@ -2564,7 +2564,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_GIVE_ADDRESS#role",
+   "stops_at": "web_contacts::DBWF_GIVE_ADDRESS#grant/command/role",
    "workflow": "web_contacts::DBWF_GIVE_ADDRESS"
   },
   {
@@ -2577,7 +2577,7 @@
    "case": 43,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_PERSON_VERIFIED"
+     "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
     ],
     "changes": [],
     "gives": null,
@@ -2653,7 +2653,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_MARK_NOTICE_UNCERTAIN#role",
+   "stops_at": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN#grant/command/role",
    "workflow": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN"
   },
   {
@@ -2666,7 +2666,7 @@
    "case": 45,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -2722,7 +2722,7 @@
    "case": 46,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -2793,7 +2793,7 @@
    "case": 47,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -2912,7 +2912,7 @@
    "case": 49,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -2991,7 +2991,7 @@
    "case": 50,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_REGISTERED"
+     "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
     ],
     "changes": [
      {
@@ -3105,7 +3105,7 @@
     "last_name": "Adams"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBWF_REGISTER_CONTACT#guard",
+   "stops_at": "web_contacts::DBWF_REGISTER_CONTACT#guard/create_contact",
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
@@ -3135,7 +3135,7 @@
     "last_name": "Adams"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBWF_REGISTER_CONTACT#guard",
+   "stops_at": "web_contacts::DBWF_REGISTER_CONTACT#guard/create_contact",
    "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
   },
   {
@@ -3149,7 +3149,7 @@
    "case": 53,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_KYC_ACCEPTED"
+     "web_contacts::DBWF_ACCEPT_KYC#event/kyc_accepted"
     ],
     "changes": [
      {
@@ -3255,7 +3255,7 @@
     "kyc_grounds": "passport checked"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_ACCEPT_KYC#role",
+   "stops_at": "web_contacts::DBWF_ACCEPT_KYC#grant/command/role",
    "workflow": "web_contacts::DBWF_ACCEPT_KYC"
   },
   {
@@ -3317,7 +3317,7 @@
    "case": 56,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -3397,7 +3397,7 @@
    "case": 57,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_PERSON_VERIFIED"
+     "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
     ],
     "changes": [],
     "gives": null,
@@ -3465,7 +3465,7 @@
    "case": 58,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_KYC_REJECTED"
+     "web_contacts::DBWF_REJECT_KYC#event/kyc_rejected"
     ],
     "changes": [
      {
@@ -3571,7 +3571,7 @@
     "kyc_grounds": "document expired"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_REJECT_KYC#role",
+   "stops_at": "web_contacts::DBWF_REJECT_KYC#grant/command/role",
    "workflow": "web_contacts::DBWF_REJECT_KYC"
   },
   {
@@ -3633,7 +3633,7 @@
    "case": 61,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_PERSON_VERIFIED"
+     "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
     ],
     "changes": [],
     "gives": null,
@@ -3700,7 +3700,7 @@
    "case": 62,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -3780,7 +3780,7 @@
    "case": 63,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_PSEUDONYM_GIVEN"
+     "web_contacts::DBWF_GIVE_PSEUDONYM#event/pseudonym_given"
     ],
     "changes": [],
     "gives": null,
@@ -3900,7 +3900,7 @@
     "current_email": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_GIVE_PSEUDONYM#role",
+   "stops_at": "web_contacts::DBWF_GIVE_PSEUDONYM#grant/command/role",
    "workflow": "web_contacts::DBWF_GIVE_PSEUDONYM"
   },
   {
@@ -3913,7 +3913,7 @@
    "case": 65,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_WALLET_NOTICE_REQUESTED"
+     "web_contacts::DBWF_REQUEST_WALLET_NOTICE#event/wallet_notice_requested"
     ],
     "changes": [
      {
@@ -4041,7 +4041,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_REQUEST_WALLET_NOTICE#role",
+   "stops_at": "web_contacts::DBWF_REQUEST_WALLET_NOTICE#grant/command/role",
    "workflow": "web_contacts::DBWF_REQUEST_WALLET_NOTICE"
   },
   {
@@ -4054,7 +4054,7 @@
    "case": 67,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_WALLET_NOTICE_SENT"
+     "web_contacts::DBWF_COMPLETE_WALLET_NOTICE#event/wallet_notice_sent"
     ],
     "changes": [
      {
@@ -4200,7 +4200,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_COMPLETE_WALLET_NOTICE#role",
+   "stops_at": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE#grant/command/role",
    "workflow": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE"
   },
   {
@@ -4213,7 +4213,7 @@
    "case": 69,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_ADDRESS_GIVEN"
+     "web_contacts::DBWF_GIVE_ADDRESS#event/address_given"
     ],
     "changes": [],
     "gives": null,
@@ -4289,7 +4289,7 @@
    "case": 70,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_PSEUDONYM_GIVEN"
+     "web_contacts::DBWF_GIVE_PSEUDONYM#event/pseudonym_given"
     ],
     "changes": [],
     "gives": null,
@@ -4374,7 +4374,7 @@
    "case": 71,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_CONTACT_FORGOTTEN"
+     "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
     ],
     "changes": [
      {
@@ -4472,7 +4472,7 @@
    "case": 72,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_SHOPPER_VOUCHED_FOR"
+     "web_contacts::DBWF_VOUCH_FOR_SHOPPER#event/shopper_vouched_for"
     ],
     "changes": [],
     "gives": null,
@@ -4628,7 +4628,7 @@
     "current_email": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_VOUCH_FOR_SHOPPER#role",
+   "stops_at": "web_contacts::DBWF_VOUCH_FOR_SHOPPER#grant/command/role",
    "workflow": "web_contacts::DBWF_VOUCH_FOR_SHOPPER"
   },
   {
@@ -4642,7 +4642,7 @@
    "case": 74,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_WEB_WALLET_ASKED"
+     "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET#event/web_wallet_asked"
     ],
     "changes": [
      {
@@ -4884,7 +4884,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_ASK_WEB_WALLET_TO_FORGET#role",
+   "stops_at": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET#grant/command/role",
    "workflow": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET"
   },
   {
@@ -4898,7 +4898,7 @@
    "case": 78,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_WEB_SHOP_ASKED"
+     "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET#event/web_shop_asked"
     ],
     "changes": [
      {
@@ -5140,7 +5140,7 @@
     "contact": "@register_contact_case_wants_wallet"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_ASK_WEB_SHOP_TO_FORGET#role",
+   "stops_at": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET#grant/command/role",
    "workflow": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET"
   },
   {
@@ -5154,7 +5154,7 @@
    "case": 82,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_FORGET_REQUEST_SETTLED"
+     "web_contacts::DBWF_SETTLE_FORGET_REQUEST#event/forget_request_settled"
     ],
     "changes": [
      {
@@ -5239,7 +5239,7 @@
    "case": 83,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_FORGET_REQUEST_SETTLED"
+     "web_contacts::DBWF_SETTLE_FORGET_REQUEST#event/forget_request_settled"
     ],
     "changes": [
      {
@@ -5477,7 +5477,7 @@
     "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_SETTLE_FORGET_REQUEST#role",
+   "stops_at": "web_contacts::DBWF_SETTLE_FORGET_REQUEST#grant/command/role",
    "workflow": "web_contacts::DBWF_SETTLE_FORGET_REQUEST"
   },
   {
@@ -5491,7 +5491,7 @@
    "case": 86,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_FORGET_REQUEST_OVERDUE"
+     "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE#event/forget_request_overdue"
     ],
     "changes": [
      {
@@ -5720,7 +5720,7 @@
     "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_MARK_FORGET_REQUEST_OVERDUE#role",
+   "stops_at": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE#grant/command/role",
    "workflow": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE"
   },
   {
@@ -5734,7 +5734,7 @@
    "case": 89,
    "expect": {
     "announces": [
-     "web_contacts::DBEV_FORGET_REQUESTS_LISTED"
+     "web_contacts::DBWF_LIST_FORGET_REQUESTS#event/forget_requests_listed"
     ],
     "changes": [],
     "gives": null,
@@ -5839,7 +5839,7 @@
    "public_name": "contacts.list_forget_requests",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_contacts::DEGS_LIST_FORGET_REQUESTS#role",
+   "stops_at": "web_contacts::DBWF_LIST_FORGET_REQUESTS#grant/command/role",
    "workflow": "web_contacts::DBWF_LIST_FORGET_REQUESTS"
   }
  ],

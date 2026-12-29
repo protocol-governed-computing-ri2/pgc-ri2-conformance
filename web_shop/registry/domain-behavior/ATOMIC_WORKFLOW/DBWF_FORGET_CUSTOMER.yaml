@@ -16,25 +16,39 @@ declaration:
     key: customer
     affects:
       - {target: web_shop::DPRT_CUSTOMER, change: forgotten, from: joined, to: forgotten, erases: [contact_reference]}
-  ingress: web_shop::DBTI_FORGET_CUSTOMER
-  egress: web_shop::DBTE_FORGET_CUSTOMER
-  outcomes: [settled, refused]
+  operation_identity: shop.forget
+  starts:
+    - path: request_forget
+      service:
+        contract: web_shop::DBSC_FORGET
+        from: web_shop::DBAC_WEB_CONTACTS
+        inputs:
+          - {input: customer, field: reference}
+      reason: "web_contacts forgot the person, and web_shop trusts that decision"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: settled, result_class: accepted, says: The shop holds nothing that names this person.}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_customer
-      inputs: []
-      on:
-        - {outcome: updated, next: {end: settled}}
-        - {outcome: not_found, next: {end: settled}}
-        - {outcome: out_of_state, next: {end: settled}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_shop::DPRT_CUSTOMER
       erases: [contact_reference]
-  announces: [web_shop::DBEV_SETTLED]
+      on:
+        - {outcome: [updated, not_found, out_of_state], next: {end: settled}}
+        - {outcome: [duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: settled
+    meaning: The shop holds nothing that names this customer any more.
+    subject: customer
+    carries:
+      customer: {holds: reference, of: web_shop::DPRT_CUSTOMER, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: 1b290ea01e022174d673b71b3ee36caa5e4a73d8ac083261375fa58f06c34cdf}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: f41edbe384c25a7c771df5bc317f457916ddfd71e0336eab6a35b593c031e3a4}
+      - {question: B-6, digest: 0d79cf76fb0286c7cbd219093a8b71a56e60043488ff193e0409025419165bae}
+      - {question: O-4, digest: ec5f2c34e0b61b3e857228ef4f24af530897027ee12e17966b4bc9be114f4571}
+      - {question: O-6, digest: c80815b27a1d0dc505b3074ffe621c6451be7fab525f9dfdf510927f3c870f3f}

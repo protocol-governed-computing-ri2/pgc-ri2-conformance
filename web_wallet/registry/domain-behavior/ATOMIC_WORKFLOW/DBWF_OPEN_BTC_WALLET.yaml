@@ -17,43 +17,67 @@ declaration:
     reads: [web_wallet::DPRT_USER]
     affects:
       - {target: web_wallet::DPRT_WALLET, change: created, to: open}
-  ingress: web_wallet::DBTI_OPEN_BTC_WALLET
-  egress: web_wallet::DBTE_OPEN_BTC_WALLET
-  outcomes: [btc_wallet_opened, refused_user_unknown, refused]
+  operation_identity: wallet.open_btc
+  starts:
+    - path: command
+      command:
+        actors: [web_wallet::DBAC_WALLET_OPERATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: user, from: the User_ID the wallet opens under}
+          - {input: kind, from: "the wallet's kind, BTC when the entry is empty"}
+      reason: "enrollment opens a user's bitcoin wallet (purpose.three_kinds); the wallet operator may open one again"
+    - path: event_user_enrolled
+      event:
+        event: "web_wallet::DBWF_ENROLL_USER#event/user_enrolled"
+        inputs:
+          - {input: user, carried: user}
+      reason: "every enrolled user needs a bitcoin wallet, and nobody has to ask for it"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: btc_wallet_opened, result_class: accepted, says: The BTC wallet is open.}
+    - {outcome: refused_user_unknown, result_class: refused, says: No user has this User_ID.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: check_open_btc_wallet
-      contract: web_wallet::DBCC_CHECK_OPEN_BTC_WALLET
-      inputs:
-        - {input: user, from: request, field: user}
-        - {input: kind, from: request, field: kind}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: read_user}
         - {outcome: refused, next: {end: refused}}
     - step: read_user
-      inputs: []
-      on:
-        - {outcome: found, next: create_wallet}
-        - {outcome: listed, next: {end: refused}}
-        - {outcome: not_found, next: {end: refused_user_unknown}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_wallet::DPRT_USER
       visible: []
       states: [active]
+      on:
+        - {outcome: found, next: create_wallet}
+        - {outcome: [listed, refused], next: {end: refused}}
+        - {outcome: not_found, next: {end: refused_user_unknown}}
     - step: create_wallet
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_wallet::DPRT_WALLET
       inputs:
         - {input: user, from: request, field: user}
         - {input: kind, from: request, field: kind}
         - {input: kind, from: request, field: kind}
       on:
         - {outcome: created, next: {end: btc_wallet_opened}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_wallet::DPRT_WALLET
-  announces: [web_wallet::DBEV_BTC_WALLET_OPENED]
+        - {outcome: [duplicate, refused], next: {end: refused}}
+  announces:
+    event: btc_wallet_opened
+    meaning: A user holds a bitcoin wallet.
+    subject: wallet
+    carries:
+      wallet: {holds: reference, of: web_wallet::DPRT_WALLET, required: true}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
       - {question: O-1, digest: 6a113552202d3ca39b24f1ff36a5aa0db667b37b41ca21aa70089b8db181ab30}
       - {question: B-7, digest: de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a}
+      - {question: B-5, digest: f9f43524f682cdfb65fe1b21113a5af891fac1ba0c92b900afee0bdda4107276}
+      - {question: B-6, digest: bd34d50f40e61e50f59c366343a5f2025bfe2cac00f2a654118da31504bb98ce}
+      - {question: O-2, digest: e5022ccc4cf6b25884528f3e06dd99aae7fb95a4d172874c5554feb072dbce80}
+      - {question: O-4, digest: 3ae328f35a325725654b090b9b7c60ea9b17b29b5006b457c13de5af72d170cd}
+      - {question: O-6, digest: 5edfb8a6172f84aa680f0dfca49bf513d0723cb0faec33a074e71f702c9e663c}

@@ -14,23 +14,46 @@ declaration:
     inputs:
       start: {holds: text, required: true}
       step_budget: {holds: text, required: false, when_empty: "1000"}
-  ingress: web_fun::DBTI_COMPUTE_SEQUENCE
-  egress: web_fun::DBTE_COMPUTE_SEQUENCE
-  outcomes: [sequence_computed, stopped_by_the_step_budget, stopped_by_a_loop, stopped_number_too_large, refused]
+  operation_identity: collatz.sequence
+  starts:
+    - path: command
+      command:
+        actors: [web_fun::DBAC_COLLATZ_USER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: start, from: "the start entry, as the person typed it: required"}
+          - {input: step_budget, from: "the step budget entry, as the person typed it: optional, default 1000"}
+      reason: "only a person who holds the role collatz user plays, once they prove their address (policy.role, policy.sign_in)"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: sequence_computed, result_class: accepted}
+    - {outcome: stopped_by_the_step_budget, result_class: accepted}
+    - {outcome: stopped_by_a_loop, result_class: accepted, says: Loop detected.}
+    - {outcome: stopped_number_too_large, result_class: accepted, says: Number too large to continue.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: sequence_computed, to: The full sequence and its graph}
+    - output: stopped_by_the_step_budget
+      to: "“The step budget of {budget} was reached.” Substitute the budget used. Show the last number and the graph so far."
+    - {output: stopped_by_a_loop, to: "“Loop detected.”"}
+    - output: stopped_number_too_large
+      to: "“Number too large to continue.” Show the last number only if the list has one."
+    - {output: save_note, to: Result not saved.}
+    - {output: sequence, to: Values in step order}
+    - {output: largest_value, to: Label the highest point}
+    - {output: step_budget, to: Steps allowed}
+    - {output: start, to: The starting value}
   steps:
     - step: check_compute_sequence
-      contract: web_fun::DBCC_CHECK_COMPUTE_SEQUENCE
-      inputs:
-        - {input: start, from: request, field: start}
-        - {input: step_budget, from: request, field: step_budget}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: work_out_the_sequence}
         - {outcome: refused, next: {end: refused}}
     - step: work_out_the_sequence
       contract: web_fun::DBCC_WORK_OUT_THE_SEQUENCE
       inputs:
-        - {input: start, from: check_compute_sequence, field: start}
-        - {input: step_budget, from: check_compute_sequence, field: step_budget}
+        - {input: start, from: request, field: start}
+        - {input: step_budget, from: request, field: step_budget}
       on:
         - {outcome: reaches_1, next: append_the_run}
         - {outcome: step_budget_runs_out, next: {end: stopped_by_the_step_budget}}
@@ -44,13 +67,20 @@ declaration:
         - {input: sequence, from: work_out_the_sequence, field: sequence}
         - {input: largest_value, from: work_out_the_sequence, field: largest_value}
       on:
-        - {outcome: appended, next: {end: sequence_computed}}
-        - {outcome: not_appended, next: {end: sequence_computed}}
-        - {outcome: append_unknown, next: {end: sequence_computed}}
-  announces: [web_fun::DBEV_SEQUENCE_COMPUTED]
+        - {outcome: [appended, not_appended, append_unknown], next: {end: sequence_computed}}
+  announces:
+    event: sequence_computed
+    meaning: "The sequence reached 1, whether or not the result was saved"
+    carries: {}
   provenance:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:
       - {question: O-1, digest: 369e39f0007a1e3a287863fcfa2196f1c22399543d1e73d15104a6a53c8f3c80}
       - {question: C-3, digest: 303743cd202d8d3a99b3d0fe04bedb940255069996413bb8e4693b4ebf3a5268}
       - {question: B-7, digest: 679ee831afe76c7a7032b659df79c3aa103a362863f7c55f471d9e5f0aeff090}
+      - {question: B-5, digest: 6837f749903b3dc1d0b3ddd6f8b9630cb80fff5e489f841e4134362258b79bcb}
+      - {question: B-6, digest: 83d12c1845e542a609d90cf615860c9a37192d5b44d089fa18729f56635fd646}
+      - {question: P-3, digest: 837a8ebafe58072af439cc337876f31828eb881589c3abdfa6638fd8fffd366d}
+      - {question: O-2, digest: 2cd2305a659174fa52a60cb721a7aa79df19023e721e2079d57a53c698d10b83}
+      - {question: O-2, digest: 49432e71b233caac3e88fcf9a14f1781982440aa944b6f9edf3fc1a870986212}
+      - {question: O-4, digest: 59529435f532dc77a2a0af469b2a88fea8bdacfbc3210a127fcc5aa05506482d}

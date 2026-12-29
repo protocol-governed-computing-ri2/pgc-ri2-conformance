@@ -5,7 +5,7 @@
   "against_a_planted_defect": 1,
   "file": "RUN_CASES_WEB_FUN.json",
   "run_cases": 28,
-  "sha256": "63dd8fccd4f91a27407eaf37dfd897ecc7c2d827d7d3981098e9c167046d904e"
+  "sha256": "7763941dbd26049deca933dd17d47980ad2946f0886ec5b10982e2f02788cd06"
  },
  "component_checks": [
   {
@@ -28,8 +28,8 @@
     }
    ],
    "module": "d89c02281ef98b86bdbc0d353f926683a5e70bf9e92a2374fce76a9c3984757b",
-   "record": "23cefc7124869888392d59c374bd5e37ecf9256358c8871d61c5f89833e50970",
-   "snapshot": "4d08f6d78a0e958a9da05de221883a8d7de03bfd4f8d36fea10c41c6be8fd8f7",
+   "record": "428599909ecac7394b9428ab1d2e09647be75b6464c6855185c0a848b1c9e98c",
+   "snapshot": "b21b4a7a680b0313d7c87a568e96903369e5592827f343fa5b1a2faa026d290d",
    "why": ""
   },
   {
@@ -57,8 +57,8 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "e66b3e1aed103e426d1cd5672a97ed8184b97793510c1dd2a0ddbf3bcd6ea2cb",
-   "snapshot": "4d08f6d78a0e958a9da05de221883a8d7de03bfd4f8d36fea10c41c6be8fd8f7",
+   "record": "40c9a6a299a7fafb98e947f51c53e8919e9aa8c7f7916cbe06fd23d234afa338",
+   "snapshot": "b21b4a7a680b0313d7c87a568e96903369e5592827f343fa5b1a2faa026d290d",
    "why": ""
   }
  ],
@@ -96,6 +96,30 @@
     {
      "digest": "679ee831afe76c7a7032b659df79c3aa103a362863f7c55f471d9e5f0aeff090",
      "question": "B-7"
+    },
+    {
+     "digest": "6837f749903b3dc1d0b3ddd6f8b9630cb80fff5e489f841e4134362258b79bcb",
+     "question": "B-5"
+    },
+    {
+     "digest": "83d12c1845e542a609d90cf615860c9a37192d5b44d089fa18729f56635fd646",
+     "question": "B-6"
+    },
+    {
+     "digest": "837a8ebafe58072af439cc337876f31828eb881589c3abdfa6638fd8fffd366d",
+     "question": "P-3"
+    },
+    {
+     "digest": "2cd2305a659174fa52a60cb721a7aa79df19023e721e2079d57a53c698d10b83",
+     "question": "O-2"
+    },
+    {
+     "digest": "49432e71b233caac3e88fcf9a14f1781982440aa944b6f9edf3fc1a870986212",
+     "question": "O-2"
+    },
+    {
+     "digest": "59529435f532dc77a2a0af469b2a88fea8bdacfbc3210a127fcc5aa05506482d",
+     "question": "O-4"
     }
    ],
    "file": "registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPUTE_SEQUENCE.yaml",
@@ -104,7 +128,7 @@
    ],
    "identity": "web_fun::DBWF_COMPUTE_SEQUENCE",
    "kind": "atomic_workflow",
-   "sha256": "0adb86b0ed5ea9f02110f9d635a218f88be6eab39e4292a7b54aad0a556ebe04"
+   "sha256": "4f5e53733a01d947dffa0446b3bee88835f76b805edd11a94f21aa5b005ceb53"
   },
   {
    "answers": [
@@ -128,29 +152,6 @@
   {
    "answers": [
     {
-     "digest": "369e39f0007a1e3a287863fcfa2196f1c22399543d1e73d15104a6a53c8f3c80",
-     "question": "O-1"
-    },
-    {
-     "digest": "2cd2305a659174fa52a60cb721a7aa79df19023e721e2079d57a53c698d10b83",
-     "question": "O-2"
-    },
-    {
-     "digest": "49432e71b233caac3e88fcf9a14f1781982440aa944b6f9edf3fc1a870986212",
-     "question": "O-2"
-    }
-   ],
-   "file": "registry/domain-behavior/COMPONENT_CONTRACT/DBCC_CHECK_COMPUTE_SEQUENCE.yaml",
-   "governed_by": [
-    "web_fun::DPNP_WEB_FUN"
-   ],
-   "identity": "web_fun::DBCC_CHECK_COMPUTE_SEQUENCE",
-   "kind": "component_contract",
-   "sha256": "6299f1e5d14855d770d50697f4f0a8e30c57bf389f35686d8eeafa1a32203d21"
-  },
-  {
-   "answers": [
-    {
      "digest": "645ecb0e0da860fc389d40ffe072bf6ae199ea8923f260261cfadde53f038105",
      "question": "C-2"
     }
@@ -162,67 +163,6 @@
    "identity": "web_fun::DBCC_WORK_OUT_THE_SEQUENCE",
    "kind": "component_contract",
    "sha256": "d91db6a45c7079e617953aa61bd967d4a7c6184ca1e23951bb5af89aae0142ec"
-  },
-  {
-   "answers": [
-    {
-     "digest": "83d12c1845e542a609d90cf615860c9a37192d5b44d089fa18729f56635fd646",
-     "question": "B-6"
-    },
-    {
-     "digest": "837a8ebafe58072af439cc337876f31828eb881589c3abdfa6638fd8fffd366d",
-     "question": "P-3"
-    },
-    {
-     "digest": "369e39f0007a1e3a287863fcfa2196f1c22399543d1e73d15104a6a53c8f3c80",
-     "question": "O-1"
-    }
-   ],
-   "file": "registry/domain-behavior/EGRESS/DBTE_COMPUTE_SEQUENCE.yaml",
-   "governed_by": [
-    "web_fun::DPNP_WEB_FUN"
-   ],
-   "identity": "web_fun::DBTE_COMPUTE_SEQUENCE",
-   "kind": "egress",
-   "sha256": "42c44268ccad417e36a13382745cdd88d400576b81e2e0728837f1693a83de68"
-  },
-  {
-   "answers": [
-    {
-     "digest": "59529435f532dc77a2a0af469b2a88fea8bdacfbc3210a127fcc5aa05506482d",
-     "question": "O-4"
-    }
-   ],
-   "file": "registry/domain-behavior/EVENT/DBEV_SEQUENCE_COMPUTED.yaml",
-   "governed_by": [
-    "web_fun::DPNP_WEB_FUN"
-   ],
-   "identity": "web_fun::DBEV_SEQUENCE_COMPUTED",
-   "kind": "event",
-   "sha256": "274cccc2f1e3c78b0df8b396cfbdc6e4bded65f8e60acd9440bbbd80850eb4bf"
-  },
-  {
-   "answers": [
-    {
-     "digest": "83d12c1845e542a609d90cf615860c9a37192d5b44d089fa18729f56635fd646",
-     "question": "B-6"
-    },
-    {
-     "digest": "837a8ebafe58072af439cc337876f31828eb881589c3abdfa6638fd8fffd366d",
-     "question": "P-3"
-    },
-    {
-     "digest": "369e39f0007a1e3a287863fcfa2196f1c22399543d1e73d15104a6a53c8f3c80",
-     "question": "O-1"
-    }
-   ],
-   "file": "registry/domain-behavior/INGRESS/DBTI_COMPUTE_SEQUENCE.yaml",
-   "governed_by": [
-    "web_fun::DPNP_WEB_FUN"
-   ],
-   "identity": "web_fun::DBTI_COMPUTE_SEQUENCE",
-   "kind": "ingress",
-   "sha256": "24ec5f789d0afd71acc1ddbbd33b83fafd55c6e8d389223ea70c15c924a0fc9b"
   },
   {
    "answers": [
@@ -286,7 +226,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_realization_binding",
-   "sha256": "a6378ea0764c02100c9da6d74cc0746ae424b3b3acec9bfd03e88a142074b805"
+   "sha256": "3f999cee4d328abecde48cf8d0ae1f21f6011ebfddb74fe8c6e692f9623ac8ca"
   },
   {
    "answers": [
@@ -301,22 +241,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_realization_binding",
-   "sha256": "ba072714707e51d545f0fdd4dd2d90b25717f41627c7a8cd3c83d9b2d21ab777"
-  },
-  {
-   "answers": [
-    {
-     "digest": "6837f749903b3dc1d0b3ddd6f8b9630cb80fff5e489f841e4134362258b79bcb",
-     "question": "B-5"
-    }
-   ],
-   "file": "registry/domain-binding/GRANT_SET/DEGS_COMPUTE_SEQUENCE.yaml",
-   "governed_by": [
-    "web_fun::DPNP_WEB_FUN"
-   ],
-   "identity": "web_fun::DEGS_COMPUTE_SEQUENCE",
-   "kind": "grant_set",
-   "sha256": "9d3fcc544eca78fe3d024cbb00fd8db8524a12ba55f52e15eabe8e85772fa5ef"
+   "sha256": "14296a79b0f0f3cee49d5482f5ff256375a5562e8930b9bac25f1759040f0dce"
   },
   {
    "answers": [
@@ -331,7 +256,7 @@
    ],
    "identity": "web_fun::DPAU_WEB_FUN",
    "kind": "domain_authority",
-   "sha256": "2ca9ef282b6914f640c2e9aebe54fe331908bc80bd7fe99d3e3c79f227148215"
+   "sha256": "432710b57ff6b848ccc6b2207239a563215bbbf41f1230947c203dacb53d2b0c"
   },
   {
    "answers": [
@@ -413,28 +338,28 @@
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
-   "sha256": "f799e41f16bc7b11a9efad0ddcf4004ef6d66b05642b7810f235ac20c788c556",
+   "sha256": "caa8a608d99664249fbeb2258d862311397422476759ee0ce5dc222668f73349",
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "056cd4467397aa2bf335b1ab47b1afca3ef3345f7c9fc736b3cd2ef1233c0255",
+   "sha256": "10687fbd15627ebaec56b3241b3e90eeb7e40bb394338e1439bcf50374681892",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
-   "sha256": "eaecf5e5c6977b325ba9e4b5d70139985b20ec9143dd7de65cc8f7f2c841b2bf",
+   "sha256": "3ac739a66a08338876b5b3ae3dd7f8a1267111958e5687639048d15db18fa6b0",
    "tool": "tools/lanes/ledger_to_run_cases.py"
   }
  ],
  "inspector_reads": [
   {
-   "answer_sha256": "7325608833c38d0bfd475be410786efd78bddc34387399795f19d2d9eaa9757c",
+   "answer_sha256": "8bbe941020bc3ccf069ec055bae60cf59d97a0c2a3030a65894af4cc906f8074",
    "inputs": {
     "identity": "platform::PPKV"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "fa6a0ee79b0cb82c2398440f604d33a7686ce146398e7c6641c038fe85215c46",
+   "answer_sha256": "9cb334d1530d3ba20899d3687f6e56bae56f5b94e4f10edfe39701dd660d7534",
    "inputs": {
     "identity": "platform::PPKD_KIND_DEFINITION"
    },
@@ -455,7 +380,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "1dd2e200d76e39ba479b996c5df518a22105efb38f36195e2e5f99d98e386d80",
+   "answer_sha256": "66b79a3639dc9c932c9facb6808aadd0929973ef90b4ba60d14951729d9489e6",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -474,7 +399,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "021ba76c457343d605a4f3b0fe8db54d4b1b3ff78c55299105ec1925ad6cfa41",
+   "answer_sha256": "4fc2b10fe3a54548fc9bd348983383e6a6df8003d1aa3bf6b2a470a0cc1c0446",
    "inputs": {
     "identity": "platform::PPKD_CONSTITUTION"
    },
@@ -488,7 +413,7 @@
    "read": "platform::PBRO_ARTIFACTS_BY_KIND"
   },
   {
-   "answer_sha256": "3923dcfc4e8a7a40f981fc0e08d9ecb192cc3550ae0a21af9e47eff67b2bd61e",
+   "answer_sha256": "b395a1fd31348bfa1db387ed9b597772c31facbade4e0974b8824875409309b5",
    "inputs": {
     "identity": "platform::PBCS_CONDITION_EVALUATOR"
    },
@@ -509,6 +434,13 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
+   "answer_sha256": "75fd7ef765b8bc1a6d62790eab611465a15133d8ed81cf8da697ab8eb6a0841a",
+   "inputs": {
+    "identity": "platform::PBCS_OBSERVE_EXTERNAL"
+   },
+   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
+  },
+  {
    "answer_sha256": "f9bedae778797d279184abc02884908f09bf5814c7e23f2e6f1829ee2da09479",
    "inputs": {
     "identity": "platform::PPKD_ACTOR"
@@ -519,27 +451,6 @@
    "answer_sha256": "f89f044ee6d2e41833f9e9374d731f4a30f64a66e88b749abd2032ebbae3c2a3",
    "inputs": {
     "identity": "platform::PPKD_IDENTIFICATION"
-   },
-   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
-  },
-  {
-   "answer_sha256": "11fb33d22ec13ab21016db59930f5d51051ac7599a96a54ac9bd87ef00a3d3cf",
-   "inputs": {
-    "identity": "platform::PPKD_INGRESS"
-   },
-   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
-  },
-  {
-   "answer_sha256": "fbd6cced62187d85ab71b435b48a89fa7425bc5cd6b7586be5c2c39b452dda6f",
-   "inputs": {
-    "identity": "platform::PPKD_GRANT_SET"
-   },
-   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
-  },
-  {
-   "answer_sha256": "fffb6245d1d8a3ac48599543242f66ee7816d4242a661d72b6c5e8ac210ab802",
-   "inputs": {
-    "identity": "platform::PPKD_EGRESS"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
@@ -558,21 +469,14 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "4a5d2bf3e27fbcd649ea15be353b13f4dfe2c0e17e049a37d6c5cf0f07d543e5",
+   "answer_sha256": "6439b600fc9e5399f3b29108f7ad1d928f0783228f48e1408a70c2eb7112b0ed",
    "inputs": {
     "identity": "platform::PPKD_COMPONENT_CONTRACT"
    },
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "22eb5ab098f387bb55781274072c61e896138201f082699d41b2400c577dbd4d",
-   "inputs": {
-    "identity": "platform::PPKD_EVENT"
-   },
-   "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
-  },
-  {
-   "answer_sha256": "f813363791410ce5190bffb0b5982c9f9e4eb4ac2c57ad0c625fb8ab85f34ecf",
+   "answer_sha256": "177216abb7ccb0cfecd605f7fe5ea1ecc1b4bbf2255f9bc0257cc87cc56c4870",
    "inputs": {
     "identity": "platform::PPKD_ATOMIC_WORKFLOW"
    },
@@ -589,7 +493,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_FUN.md",
   "identity": "web_fun::DOMAIN_LEDGER_WEB_FUN",
-  "sha256": "cf31a77c0dadff39e7b4627f065377e02713f2e27c5169b5074672e6b212f69d"
+  "sha256": "fbd3da19a10e627299cdf3ef35e7170773221204f8fc50bea7c5efca8d1fea64"
  },
  "measures": {
   "declaration": {
@@ -602,8 +506,8 @@
   "derivation": {
    "blocked": [],
    "full": true,
-   "match_regeneration": 18,
-   "of": 18
+   "match_regeneration": 13,
+   "of": 13
   },
   "verification": {
    "bound": 2,
@@ -620,13 +524,13 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "9b44090b3e8a891662d3cf8cf44dd003e5d5589266f98326e516580ca40b2b6c",
-   "snapshot": "f1a3d97a326fb15fa59e3e801d83d1088649d24d6e4fcf134203ea7e25b8bd59",
+   "record": "a981ce10cf8ff7c45f0e9c741827d53e5943e9f303d7892977115acf26f1a954",
+   "snapshot": "4d4b4be48f66cff6866562209e8870456f8d9ba1f06a19b9ce8e0372b49c307d",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "d6a2608253d0fbd38a9fd4ebce829a1accfd7b6ea164d9c97134a799cf5d7eac"
+  "sha256": "d87a01dd2b845a52dc24f420c81c23d3c831211cab528380ae850aa4047ecf26"
  }
 }

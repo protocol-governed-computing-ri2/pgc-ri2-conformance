@@ -14,27 +14,43 @@ declaration:
     inputs:
       stage: {holds: text, required: false, when_empty: ""}
     reads: [web_shop::DPRT_ORDER]
-  ingress: web_shop::DBTI_LIST_ORDERS
-  egress: web_shop::DBTE_LIST_ORDERS
-  outcomes: [orders_listed, refused]
+  operation_identity: shop.list_orders
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_SHOPKEEPER, web_shop::DBAC_WAREHOUSE]
+        needs: [controls_the_address]
+        normalization:
+          - {input: stage, from: "the stage to list, or nothing for every order"}
+      reason: "the warehouse finds what to pick, and the shopkeeper sees what sold"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: orders_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: records, to: the records}
   steps:
     - step: read_order
-      inputs:
-        - {input: stage, from: request, field: stage}
-      on:
-        - {outcome: found, next: {end: orders_listed}}
-        - {outcome: listed, next: {end: orders_listed}}
-        - {outcome: not_found, next: {end: orders_listed}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPRT_ORDER
+      inputs:
+        - {input: stage, from: request, field: stage}
       visible: [unit, stage]
       at_most: 100
       states: [ordered, paid, picked, shipped]
       when_none: lists_every_record
-  announces: [web_shop::DBEV_ORDERS_LISTED]
+      on:
+        - {outcome: [found, listed, not_found], next: {end: orders_listed}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: orders_listed
+    meaning: "The shopkeeper or the warehouse looked at the orders, and nothing changed."
+    carries: {}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: abc5e9d9369456abf052ee0ffce2e0b6446169db96fc11437050e251a43dced8}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 58b091d2721ab738295c33fd452bbcb881d411686a76150531b6d9037003465f}
+      - {question: B-6, digest: d994fba2bebb11a6152033584eb7083262d8844f20a1fcf0d47b4371e60ea17c}
+      - {question: O-4, digest: 0470897638a140874e63d6e79c66f8d86b69e564c6dab7de25342cd051d24776}

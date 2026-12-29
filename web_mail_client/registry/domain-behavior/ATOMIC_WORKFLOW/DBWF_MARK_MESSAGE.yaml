@@ -14,30 +14,51 @@ declaration:
     inputs:
       mark: {holds: text, required: true}
       message: {holds: text, required: true}
-  ingress: web_mail_client::DBTI_MARK_MESSAGE
-  egress: web_mail_client::DBTE_MARK_MESSAGE
-  outcomes: [message_marked, no_change, not_marked, outcome_unknown, refused]
+  operation_identity: web_mail_client.mark_message
+  starts:
+    - path: command
+      command:
+        actors: [web_mail_client::DBAC_MAILBOX_OWNER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: message, from: "the message's id in the inbox"}
+          - {input: mark, from: "read, unread, flagged or unflagged"}
+      reason: only the mailbox owner changes the mailbox
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: message_marked, result_class: accepted}
+    - {outcome: no_change, result_class: accepted, says: "No change: the message already has that mark."}
+    - {outcome: not_marked, result_class: refused, says: The mark was not set.}
+    - outcome: outcome_unknown
+      result_class: unavailable
+      says: "The mail server's answer does not say whether it took the request."
+    - {outcome: refused, result_class: refused}
   steps:
     - step: check_mark_message
-      contract: web_mail_client::DBCC_CHECK_MARK_MESSAGE
-      inputs:
-        - {input: message, from: request, field: message}
-        - {input: mark, from: request, field: mark}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: mark_message}
         - {outcome: refused, next: {end: refused}}
     - step: mark_message
       contract: web_mail_client::DBCC_MARK_MESSAGE
       inputs:
-        - {input: message, from: check_mark_message, field: message}
-        - {input: mark, from: check_mark_message, field: mark}
+        - {input: message, from: request, field: message}
+        - {input: mark, from: request, field: mark}
       on:
         - {outcome: message_marked, next: {end: message_marked}}
         - {outcome: no_change, next: {end: no_change}}
         - {outcome: not_marked, next: {end: not_marked}}
         - {outcome: outcome_unknown, next: {end: outcome_unknown}}
-  announces: [web_mail_client::DBEV_MESSAGE_MARKED]
+  announces:
+    event: message_marked
+    meaning: The person changed the read or flagged mark of one message at the mail server.
+    carries: {}
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:
       - {question: O-1, digest: 82698e9fab0b4c5c8be975748b957aba2e2039ad814da4fcfbaa78e09dda5c2c}
+      - {question: B-5, digest: 2dcb40f12a4770de73030dcb62b69ca1639fc25b655ee71cba5f685dc9b0cbe0}
+      - {question: B-6, digest: 3518b1593461b62f4321c70975945582ce85ba3591bffc28cbbb78552c85dcf7}
+      - {question: O-2, digest: c1ef1145f13c0be7f50a1fce1936ec65524576df92cb89d73c24475118866c04}
+      - {question: O-2, digest: acced4fabdc7854189fdcc1a53be2515ee9ceafaaff04091c3befb1f9ab5ee38}
+      - {question: O-4, digest: dd25a7d6b0bfcbcc3beda5772e1510289ff74234823f819fe3d2e21ff3e63070}

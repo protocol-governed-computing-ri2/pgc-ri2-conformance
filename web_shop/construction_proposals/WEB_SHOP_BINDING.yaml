@@ -1,25 +1,12 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_BINDING
 name: web_shop.0@signed_federated.0
-baseline: b992ba0e825ea626ee29905a7099d084e5b0d9bd3e030774a1bfd57254d56f8a
+baseline: e53a0d97ad365a26f13a1a378b94f6d036cdddff8c831d8b26640be9649b3aa3
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_shop::DEGS_ADD_ITEM, file: ../registry/domain-binding/GRANT_SET/DEGS_ADD_ITEM.yaml, sha256: 3e33a12329128ce24dcb660d140afceb7180f5ead7b33d6f32f67d539740410c}
-  - {identity: web_shop::DEGS_ADD_UNIT, file: ../registry/domain-binding/GRANT_SET/DEGS_ADD_UNIT.yaml, sha256: 6cad8575a36c9c3bdbea3c6bdd5c0c310f09450d768d478d408d54b97bffb915}
-  - {identity: web_shop::DEGS_CANCEL_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_CANCEL_ORDER.yaml, sha256: a3d803083f66bc052006b4df6939da8f80df64a84afc13aa875f6fe195348f01}
-  - {identity: web_shop::DEGS_EXPIRE_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_EXPIRE_ORDER.yaml, sha256: eff2b7fbec71db1757727786ce35a176860adfdaee10a04231749a8c4e6c3435}
-  - {identity: web_shop::DEGS_FORGET_CUSTOMER, file: ../registry/domain-binding/GRANT_SET/DEGS_FORGET_CUSTOMER.yaml, sha256: 15efd00ec868f1c94ab64b54e92d2469a588971ceb03a45d7f06ee00da361ff2}
-  - {identity: web_shop::DEGS_JOIN_SHOP, file: ../registry/domain-binding/GRANT_SET/DEGS_JOIN_SHOP.yaml, sha256: ae34c91a4c2d788de3894bcc24f05a1a2f0697ccad3f4f8dfba0adc4c54ab32d}
-  - {identity: web_shop::DEGS_LIST_MY_ORDERS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_MY_ORDERS.yaml, sha256: 71b9eee6f53861df38ed2c5ccd4fed33e1d77fb84274d1f745ca579a1d03cbd4}
-  - {identity: web_shop::DEGS_LIST_ORDERS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_ORDERS.yaml, sha256: 5c171c9c6a8643f561a684cc283aca25b9901903d8aafed3362a5476c2b0baca}
-  - {identity: web_shop::DEGS_PAY_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_PAY_ORDER.yaml, sha256: de67ddc6b9b3b1fd839354cf7171cb9ceb3c04f98487778391b4448711cc198b}
-  - {identity: web_shop::DEGS_PICK_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_PICK_ORDER.yaml, sha256: a2a06f7a8a0f43a8cfff38bafde97eb667548bc90d1e27eea210238aa90c3a59}
-  - {identity: web_shop::DEGS_PLACE_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_PLACE_ORDER.yaml, sha256: 06549a1476ac13e528ea8fb3d7ea0406471e0d2e841ea9e4d0f12418712c3130}
-  - {identity: web_shop::DEGS_SHIP_ORDER, file: ../registry/domain-binding/GRANT_SET/DEGS_SHIP_ORDER.yaml, sha256: e850901e8f9dff79393e4d574628e3f464df2205609fdcf1f0ab578624e434f2}
-  - {identity: web_shop::DEGS_VIEW_UNIT, file: ../registry/domain-binding/GRANT_SET/DEGS_VIEW_UNIT.yaml, sha256: cea9b43f7ecc482095c085aececd05b49cb5d39ccf275637009c4746f3b05b74}
   - {identity: web_shop::DEID_SHOPKEEPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPKEEPER.yaml, sha256: e99b4a6e33e20549413c84a27df157b9ede6b633b10eead807f3fc12ad371449}
   - {identity: web_shop::DEID_SHOPPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPPER.yaml, sha256: ec0170b1f193476ac559ca080e54c992aa6d1fee23436ceaa1dd9ba3d2dbb830}
   - {identity: web_shop::DEID_WAREHOUSE, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WAREHOUSE.yaml, sha256: a7c6a294c93a4c91ec7f4a585bdf5af19edacbc06b422bb4fd0d7efabcbdcfb4}

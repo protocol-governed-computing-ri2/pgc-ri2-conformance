@@ -5,19 +5,19 @@
   "expect": null
  },
  {
-  "name": "T3: an ingress path that takes a request or an event has no grant",
-  "law": "T3",
+  "name": "T1: a start path has no trigger",
+  "law": "T1",
   "rule": "path_has_grant",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "    for pol in listens:\n        if \"request\" in pol:",
-    "new": "    for pol in [p for p in listens if \"event\" not in p]:\n        if \"request\" in pol:"
+    "old": "**trigger(ns, pol, announced_by)}",
+    "new": "**(trigger(ns, pol, announced_by) if \"event\" not in pol else {})}"
    }
   ],
-  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
-  "names": "declaration.grants: T3: web_wallet::DEGS_OPEN_ETH_WALLET gives no grant to the path event_user_enrolled of the ingress of web_wallet::DBWF_OPEN_ETH_WALLET"
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.starts: T1: web_wallet::DBWF_OPEN_ETH_WALLET holds a start path that is not exactly one command, event, deadline, service or reply, or a command path of another name than command"
  },
  {
   "name": "U3: a grant names a condition its constitution does not state over the event",
@@ -27,12 +27,12 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "        if \"holds\" in pol:\n            g[\"refuses_when\"]",
-    "new": "        if True:\n            g[\"refuses_when\"] = {\"constitution\": plain(f\"{ns}::DPCN_{ns.upper()}\"), \"condition\": \"no_such_condition\"}\n        if False:\n            g[\"refuses_when\"]"
+    "old": "        if \"holds\" in pol:\n            p[\"refuses_when\"]",
+    "new": "        if True:\n            p[\"refuses_when\"] = {\"constitution\": plain(f\"{ns}::DPCN_{ns.upper()}\"), \"condition\": \"no_such_condition\"}\n        if False:\n            p[\"refuses_when\"]"
    }
   ],
-  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
-  "names": "declaration.grants: U3: web_wallet::DEGS_OPEN_ETH_WALLET#event_user_enrolled names a condition its own constitution does not state over the event for its operation"
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.starts: U3: web_wallet::DBWF_OPEN_ETH_WALLET#grant/event_user_enrolled names a condition its own constitution does not state over the event for its operation"
  },
  {
   "name": "M2: a workflow changes a record type of another subdomain",
@@ -56,8 +56,8 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "        steps = named_steps(steps)\n        workflow = {**intent,",
-    "new": "        if name == \"enroll user\":\n            told = [outcome(\"told\", False, {}), outcome(\"lost\", True, {})]\n            files.append((\"COMPONENT_CONTRACT\", ident(\"DBCC\", \"tell\"), \"component_contract\", {\n                \"form\": \"side_effect\", \"inputs\": {\"contact_reference\": field(\"text\")}, \"blocks\": [\"write\"], \"outcomes\": told, \"provenance\": trace((\"O-1\", op))}))\n            files.append((\"SIDE_EFFECT\", ident(\"DBCS\", \"tell\"), \"side_effect\", {\n                \"realizes\": plain(ident(\"DBCC\", \"tell\")), \"inputs\": {\"contact_reference\": field(\"text\")}, \"outcomes\": told,\n                \"effect\": {\"external\": \"mutating\", \"reaches\": \"platform::PPOS_LOCAL_PLACE\", \"mode\": \"append_only\", \"unknown\": \"lost\"},\n                \"determinism\": \"deterministic\", \"idempotent\": False, \"uses\": [plain(baseline.serving(\"mutate_external\"))], \"provenance\": trace((\"O-1\", op))}))\n            steps.insert(0, {\"contract\": plain(ident(\"DBCC\", \"tell\")), \"inputs\": [{\"input\": \"contact_reference\", \"from\": \"request\", \"field\": \"contact_reference\"}],\n                             \"on\": [{\"outcome\": \"told\", \"next\": steps[0][\"step\"]}, {\"outcome\": \"lost\", \"next\": {\"end\": \"refused\"}}]})\n        steps = named_steps(steps)\n        workflow = {**intent,"
+    "old": "        steps = named_steps(steps)\n        events = ",
+    "new": "        if name == \"enroll user\":\n            told = [outcome(\"told\", False, {}), outcome(\"lost\", True, {})]\n            files.append((\"COMPONENT_CONTRACT\", ident(\"DBCC\", \"tell\"), \"component_contract\", {\n                \"form\": \"side_effect\", \"inputs\": {\"contact_reference\": field(\"text\")}, \"blocks\": [\"write\"], \"outcomes\": told, \"provenance\": trace((\"O-1\", op))}))\n            files.append((\"SIDE_EFFECT\", ident(\"DBCS\", \"tell\"), \"side_effect\", {\n                \"realizes\": plain(ident(\"DBCC\", \"tell\")), \"inputs\": {\"contact_reference\": field(\"text\")}, \"outcomes\": told,\n                \"effect\": {\"external\": \"mutating\", \"reaches\": \"platform::PPOS_LOCAL_PLACE\", \"mode\": \"append_only\", \"unknown\": \"lost\"},\n                \"determinism\": \"deterministic\", \"idempotent\": False, \"uses\": [plain(baseline.serving(\"mutate_external\"))], \"provenance\": trace((\"O-1\", op))}))\n            steps.insert(0, {\"contract\": plain(ident(\"DBCC\", \"tell\")), \"inputs\": [{\"input\": \"contact_reference\", \"from\": \"request\", \"field\": \"contact_reference\"}],\n                             \"on\": [{\"outcome\": \"told\", \"next\": steps[0][\"step\"]}, {\"outcome\": \"lost\", \"next\": {\"end\": \"refused\"}}]})\n        steps = named_steps(steps)\n        events = "
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
@@ -89,7 +89,7 @@
     "new": "\"about\": \"themselves\"})"
    }
   ],
-  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
-  "names": "declaration.grants: P4: web_wallet::DBWF_ENROLL_USER tells web_contacts by refused_already_enrolled that contact_reference is in use, and no disclosure lets web_contacts learn that about anyone"
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.starts: P4: web_wallet::DBWF_ENROLL_USER tells web_contacts by refused_already_enrolled that contact_reference is in use, and no disclosure lets web_contacts learn that about anyone"
  }
 ]

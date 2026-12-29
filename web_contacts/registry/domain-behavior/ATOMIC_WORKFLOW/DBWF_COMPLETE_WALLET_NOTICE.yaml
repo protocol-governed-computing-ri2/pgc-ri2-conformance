@@ -16,24 +16,44 @@ declaration:
     key: contact
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: wallet holder, from: wallet_notice_pending, to: wallet_holder}
-  ingress: web_contacts::DBTI_COMPLETE_WALLET_NOTICE
-  egress: web_contacts::DBTE_COMPLETE_WALLET_NOTICE
-  outcomes: [wallet_notice_sent, refused]
+  operation_identity: contacts.complete_wallet_notice
+  starts:
+    - path: reply_wallet_notice_notice_sent
+      reply:
+        contract: web_mail_client::DBSC_WALLET_NOTICE
+        outcome: notice_sent
+        inputs:
+          - {input: contact, from: about}
+        when:
+          in: [wallet_notice_pending]
+          otherwise:
+            - in: [forgotten]
+              answer: no_longer_matters
+              reason: "the person is forgotten, so nobody is left to become a wallet holder"
+      reason: the person knows their wallets are open once the notice reaches them
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: wallet_notice_sent, result_class: accepted}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_contact
-      inputs: []
-      on:
-        - {outcome: updated, next: {end: wallet_notice_sent}}
-        - {outcome: not_found, next: {end: refused}}
-        - {outcome: out_of_state, next: {end: refused}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_CONTACT
-  announces: [web_contacts::DBEV_WALLET_NOTICE_SENT]
+      on:
+        - {outcome: updated, next: {end: wallet_notice_sent}}
+        - {outcome: [not_found, out_of_state, duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: wallet_notice_sent
+    meaning: "The wallet notice reached the person, and they hold wallets."
+    subject: contact
+    carries:
+      contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: b14bd66ea43285f10dedea5e0d685062464ed20624a4e2d4247921418634be16}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 92a1837193fab367b164191894e2436c95aa02a48b266c9529c6806c8e8cb32f}
+      - {question: B-6, digest: c0f83fc69107d4c0997ddda61e08896d5e08e22ec6c843eec970ab345b6c51ca}
+      - {question: O-4, digest: f80a988cf9f8f641fc11b0400cf2734325d7f03e31e48b5ee77f6a9023f0d86e}
+      - {question: O-6, digest: f6931442e0fe6c038a0b3d80f743e289b2f69d946a22ce78ab23420be8dd6b71}

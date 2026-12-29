@@ -14,27 +14,42 @@ declaration:
     inputs:
       stage: {holds: text, required: false, when_empty: ""}
     reads: [web_contacts::DPRT_CONTACT]
-  ingress: web_contacts::DBTI_LIST_CONTACTS
-  egress: web_contacts::DBTE_LIST_CONTACTS
-  outcomes: [contacts_listed, refused]
+  operation_identity: contacts.list
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: stage, from: "the stage to list, or nothing for every contact"}
+      reason: only the administrator sees every contact
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: contacts_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: records, to: the records}
   steps:
     - step: read_contact
-      inputs:
-        - {input: stage, from: request, field: stage}
-      on:
-        - {outcome: found, next: {end: contacts_listed}}
-        - {outcome: listed, next: {end: contacts_listed}}
-        - {outcome: not_found, next: {end: contacts_listed}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
+      inputs:
+        - {input: stage, from: request, field: stage}
       visible: [first_name, middle_name, last_name, current_email, registration_email, web_wallet, stage]
       at_most: 100
       states: [awaiting_notice, registered, notice_failed, notice_uncertain, kyc_accepted, kyc_rejected, wallet_notice_pending, wallet_holder]
       when_none: lists_every_record
-  announces: [web_contacts::DBEV_CONTACTS_LISTED]
+      on:
+        - {outcome: [found, listed, not_found], next: {end: contacts_listed}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: contacts_listed
+    carries: {}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: 250dcc01731260cc82bff87ddf408cb7119ddf6cdb70ad8bc76aff50c1de40b6}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: db8e2c3ef564efbdab9b06d2ce0f410352393e6a70e2459f47b138d688c6075e}
+      - {question: B-6, digest: 9eacf0c2973fd1c6b5d50ede22bb14f86a0b3abe503d3c78bd41b611c05bca02}
+      - {question: O-4, digest: 78ef59cc1ff58b89eb9a48f6a8c3ebb0c54b96322d5b8d5888b599c931b2968d}

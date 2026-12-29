@@ -1,13 +1,13 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_POLICY
 name: web_wallet.0@signed_federated.0
-baseline: b282e99a7f2bf71935785b1f4bc288d079c5fea0424b9db50141357a1a9724bb
+baseline: edfbf91545c90c2ff1dc0f669594fa790e874f7c234f3b82ea1afb84b5921410
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: 4e9075fbb6c2a1398bb8e9ca6ff7151622e3fa52ce828a829f5df07497bf1e6a}
+  - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: e332bc7abd2edde7a2d4101d781ffb062618df1a16c60d8f8df25763371709d1}
   - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: c8d2ed6cf6cd226608fa3126c2e1e00351dd901b608747e03e6b8cff08b6fd08}
   - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: dcaf4306f95bbe82759a6135487e7fd94c3df3d9e4b04a22fef046a4a7d78873}
   - {identity: web_wallet::DPRT_USER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_USER.yaml, sha256: 8864098c46757c0ab2c582ebbd2ff56760cbde143e570f09a7ecc6a2a0aef56a}

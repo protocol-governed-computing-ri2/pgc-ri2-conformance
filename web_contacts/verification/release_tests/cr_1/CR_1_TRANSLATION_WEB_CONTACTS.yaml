@@ -271,6 +271,7 @@ listener.wallet_opened:
     operation: add note
     event: wallet opened
     from: web_wallet
+    by: open wallet
     inputs:
       - input: text
         value: A wallet opened.

@@ -1,21 +1,12 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_BINDING
 name: web_wallet.0@signed_federated.0
-baseline: c16388440431583285747cb2f13462d86d7968daa14f5ccc36be75af6f5912de
+baseline: 8bb077abc5cc9a8291d76d67f3f3f3f1fb28643683df090de3d0b96730cd94b0
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_wallet::DEGS_CLOSE_WALLETS, file: ../registry/domain-binding/GRANT_SET/DEGS_CLOSE_WALLETS.yaml, sha256: 1f7ab573350adeed150f4c2e108b94196536890157a3347be5e0abd1647f2511}
-  - {identity: web_wallet::DEGS_ENROLL_USER, file: ../registry/domain-binding/GRANT_SET/DEGS_ENROLL_USER.yaml, sha256: a330a2ac2c0f143657a312117abe139f6b6af86fa21dc8e144e58bcae9ea6cdf}
-  - {identity: web_wallet::DEGS_FORGET_USER, file: ../registry/domain-binding/GRANT_SET/DEGS_FORGET_USER.yaml, sha256: 061fb25c80270a06597da00ca328552b2401f15eeacce030725cc1db94b8afd9}
-  - {identity: web_wallet::DEGS_LIST_MY_WALLETS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_MY_WALLETS.yaml, sha256: 4a618eac10ccb499bb42508128e2e919abc75c5393147882f9c45b7b2187178c}
-  - {identity: web_wallet::DEGS_LIST_WALLETS, file: ../registry/domain-binding/GRANT_SET/DEGS_LIST_WALLETS.yaml, sha256: b2a7913512b4c95e9c365928cbdc52fcebc57dbc3ac4932e107734aaba86332f}
-  - {identity: web_wallet::DEGS_OPEN_BTC_WALLET, file: ../registry/domain-binding/GRANT_SET/DEGS_OPEN_BTC_WALLET.yaml, sha256: fc5afe78f5f48f2446166296ca47710e9628b5ca6fbcea11b8987c352c4395d1}
-  - {identity: web_wallet::DEGS_OPEN_ETH_WALLET, file: ../registry/domain-binding/GRANT_SET/DEGS_OPEN_ETH_WALLET.yaml, sha256: 6443a60e0bee819849072877c59200d4f1549c69b0f7b722c01a6d04db6442d4}
-  - {identity: web_wallet::DEGS_OPEN_USD_WALLET, file: ../registry/domain-binding/GRANT_SET/DEGS_OPEN_USD_WALLET.yaml, sha256: c3d2ad5e8a19cb2bcec308b8b93f80d22c6fedceb49297f409d6c88d23974fc0}
-  - {identity: web_wallet::DEGS_OPEN_WALLET, file: ../registry/domain-binding/GRANT_SET/DEGS_OPEN_WALLET.yaml, sha256: 4d2031b3e54697b5139a44fe253fb5a2d8bfc454f72096dc8540e87374bd07f7}
   - {identity: web_wallet::DEID_PERSON, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_PERSON.yaml, sha256: ea2f6704ac4ca693a20201571c08fdcdcd51b10ed991a85f0e04bde89df24cb7}
   - {identity: web_wallet::DEID_WALLET_OPERATOR, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WALLET_OPERATOR.yaml, sha256: a9aee29304d9a8219a440e68f2d50da4cc0bc35d56455cd98b2e5d9d954e83a8}
   - {identity: web_wallet::DEID_WEB_CONTACTS, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_CONTACTS.yaml, sha256: b8059966b5748bf90f5bc11cf0f9491c4a2e8218605cc9fe54080ae753eb3c60}

@@ -222,15 +222,15 @@
   },
   {
    "case": "SW-21",
-   "about": "A view that cannot write leaves the commit, and the next run writes it; a commit that cannot write its subdomain's database shows nothing it staged (F6)",
+   "about": "A view that cannot write leaves the commit, and the next run writes it; a commit that cannot write its subdomain's store shows nothing it staged (F6)",
    "steps": [
     {"ready": "created"},
     {"block": "contacts.json"},
     {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "response": {"id": "1"}},
     {"unblock": "contacts.json"},
-    {"block": "contacts.db"},
+    {"commits": "blocked", "of": "contacts"},
     {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": true}, "expect": "stopped", "response": {}},
-    {"unblock": "contacts.db"},
+    {"commits": "free", "of": "contacts"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "1"}, "expect": "registration_completed"},
     {"caller": "web_fun", "path": "request_registration", "operation": "contacts.verify", "request": {"current_email": "liam.adams@omnibachi.org"}, "expect": "person_verified", "response": {"registered": true}}
    ],

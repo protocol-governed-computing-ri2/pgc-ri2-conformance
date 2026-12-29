@@ -17,29 +17,41 @@ declaration:
     reads: [web_shop::DPRT_ITEM]
     affects:
       - {target: web_shop::DPRT_UNIT, change: created, to: on_shelf}
-  ingress: web_shop::DBTI_ADD_UNIT
-  egress: web_shop::DBTE_ADD_UNIT
-  outcomes: [unit_added, refused_item_not_listed, refused_barcode_in_use, refused]
+  operation_identity: shop.add_unit
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_SHOPKEEPER]
+        needs: [controls_the_address]
+        normalization:
+          - {input: item, from: "the item's id"}
+          - {input: barcode, from: "the unit's barcode"}
+      reason: only the shopkeeper stocks the shelf
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: unit_added, result_class: accepted, says: The unit is on the shelf.}
+    - {outcome: refused_item_not_listed, result_class: refused, says: No item of the catalog has this id.}
+    - {outcome: refused_barcode_in_use, result_class: refused, says: A unit already has this barcode.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: check_add_unit
-      contract: web_shop::DBCC_CHECK_ADD_UNIT
-      inputs:
-        - {input: item, from: request, field: item}
-        - {input: barcode, from: request, field: barcode}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: read_item}
         - {outcome: refused, next: {end: refused}}
     - step: read_item
-      inputs: []
-      on:
-        - {outcome: found, next: create_unit}
-        - {outcome: listed, next: {end: refused}}
-        - {outcome: not_found, next: {end: refused_item_not_listed}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPRT_ITEM
       visible: []
+      on:
+        - {outcome: found, next: create_unit}
+        - {outcome: [listed, refused], next: {end: refused}}
+        - {outcome: not_found, next: {end: refused_item_not_listed}}
     - step: create_unit
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_shop::DPRT_UNIT
       inputs:
         - {input: item, from: request, field: item}
         - {input: barcode, from: request, field: barcode}
@@ -47,11 +59,18 @@ declaration:
         - {outcome: created, next: {end: unit_added}}
         - {outcome: duplicate, next: {end: refused_barcode_in_use}}
         - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_shop::DPRT_UNIT
-  announces: [web_shop::DBEV_UNIT_ADDED]
+  announces:
+    event: unit_added
+    meaning: The shopkeeper put a unit of an item on the shelf.
+    subject: unit
+    carries:
+      unit: {holds: reference, of: web_shop::DPRT_UNIT, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: d97f20adc624364078767d6205697d7ec6bef9a96bc7161a7bed03c1a41dbfdb}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 0254a6a19304c9b16adb930ed2057e1368e312de22e997a519f821fabd06c7ff}
+      - {question: B-6, digest: 5b13336810600a83c3229884c50fa95ad0d45f4035087b27ee56155966498d89}
+      - {question: O-2, digest: 532ecb655cc77376030df4bcb17d10f3410bb4c43fe4910e80e0839db74936e4}
+      - {question: O-4, digest: 705e4b91eaa890e23eea7c8ee6c618e40fce9822cb3ad8a16d29b018c314b611}

@@ -14,27 +14,44 @@ declaration:
     inputs:
       kind: {holds: text, required: false, when_empty: ""}
     reads: [web_wallet::DPRT_WALLET]
-  ingress: web_wallet::DBTI_LIST_MY_WALLETS
-  egress: web_wallet::DBTE_LIST_MY_WALLETS
-  outcomes: [my_wallets_listed, refused]
+  operation_identity: wallet.my_wallets
+  starts:
+    - path: command
+      command:
+        actors: [web_wallet::DBAC_PERSON]
+        needs: [controls_the_address]
+        normalization:
+          - {input: kind, from: "the kind to list, or nothing for every kind"}
+        account: {record_type: web_wallet::DPRT_USER, field: contact_reference, if_none: refuse}
+      reason: a person sees only the wallets their own user holds (workflow.list_my_wallets)
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: my_wallets_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: records, to: the records}
   steps:
     - step: read_wallet
-      inputs:
-        - {input: kind, from: request, field: kind}
-      on:
-        - {outcome: found, next: {end: my_wallets_listed}}
-        - {outcome: listed, next: {end: my_wallets_listed}}
-        - {outcome: not_found, next: {end: my_wallets_listed}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_wallet::DPRT_WALLET
+      inputs:
+        - {input: kind, from: request, field: kind}
       visible: [kind, stage]
       at_most: 100
       states: [open]
       when_none: lists_every_record
-  announces: [web_wallet::DBEV_MY_WALLETS_LISTED]
+      on:
+        - {outcome: [found, listed, not_found], next: {end: my_wallets_listed}}
+        - {outcome: refused, next: {end: refused}}
+  announces:
+    event: my_wallets_listed
+    meaning: "A person looked at their own wallets, and nothing changed."
+    carries: {}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
       - {question: O-1, digest: 0a97546c6334400592e35e3a025f3c9e43d26ddacd563552b951e4bfbf68962c}
       - {question: B-7, digest: de58baa102e2b4411fed23d3f05277a434d11345924eadc346d2ba4ccc30089a}
+      - {question: B-5, digest: 8042a3bcd0506e0b7a4029d5ef0f56d99a2b928bd2c60f699470e3934b021593}
+      - {question: B-6, digest: f3b58db31db7faa41e86fc9979c94aba6130cc8b0ddd3b2614d700a86e3b6f74}
+      - {question: O-4, digest: 5a5c8aeef6ccb696f4f63e3d1517d3a298e7c0004876e60b8d183beb585b9789}

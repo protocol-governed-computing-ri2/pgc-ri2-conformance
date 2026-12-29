@@ -73,8 +73,8 @@
      "expect": "contact_registered"
     },
     {
-     "stops_at": "trail",
-     "of": "contacts.db"
+     "commits": "stopped",
+     "of": "contacts"
     },
     {
      "caller": "bachi.peachy@omnibachi.org",
@@ -85,13 +85,13 @@
       "web_wallet": false
      },
      "expect": "stopped",
-     "fails_with": "a planted stop",
+     "fails_with": "contacts.",
      "unchanged": true,
      "response": {}
     },
     {
-     "stops_at": "none",
-     "of": "contacts.db"
+     "commits": "free",
+     "of": "contacts"
     }
    ],
    "store": {
@@ -146,7 +146,7 @@
       "current_email": "mine@omnibachi.org"
      },
      "expect": "refused",
-     "refused_by": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard",
+     "refused_by": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard/update_contact",
      "unchanged": true
     }
    ],
@@ -174,7 +174,7 @@
      },
      "expect": "refused",
      "proves": "nothing",
-     "refused_by": "web_contacts::DEGS_REGISTER_CONTACT#needs",
+     "refused_by": "web_contacts::DBWF_REGISTER_CONTACT#grant/command/needs",
      "unchanged": true
     }
    ],

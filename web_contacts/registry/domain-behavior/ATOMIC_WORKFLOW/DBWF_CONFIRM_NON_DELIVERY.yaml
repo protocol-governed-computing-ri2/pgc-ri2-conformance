@@ -16,24 +16,37 @@ declaration:
     key: contact
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: notice failed, from: notice_uncertain, to: notice_failed}
-  ingress: web_contacts::DBTI_CONFIRM_NON_DELIVERY
-  egress: web_contacts::DBTE_CONFIRM_NON_DELIVERY
-  outcomes: [non_delivery_confirmed, refused]
+  operation_identity: contacts.confirm_non_delivery
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: contact, from: "the contact's current email address"}
+      reason: "only the administrator, who checked with the person, confirms that no email arrived (workflow.confirm_non_delivery)"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: non_delivery_confirmed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
   steps:
     - step: update_contact
-      inputs: []
-      on:
-        - {outcome: updated, next: {end: non_delivery_confirmed}}
-        - {outcome: not_found, next: {end: refused}}
-        - {outcome: out_of_state, next: {end: refused}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: conflict, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_CONTACT
-  announces: [web_contacts::DBEV_NON_DELIVERY_CONFIRMED]
+      on:
+        - {outcome: updated, next: {end: non_delivery_confirmed}}
+        - {outcome: [not_found, out_of_state, duplicate, conflict, refused], next: {end: refused}}
+  announces:
+    event: non_delivery_confirmed
+    meaning: The administrator confirmed that an uncertain notice never arrived.
+    subject: contact
+    carries:
+      contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: O-1, digest: 9a275bd0afe03e663cb1ad1457356996656bfd1090ca994afa79291f428af222}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 8b4357e95244277672ca59d202d82d90ad0c42b922a9aeabe430d0dcbd64f5fd}
+      - {question: B-6, digest: 47dc31ca0ed85a70b7e4135f6dcf6775ccacd4188c00d1f06a56faddb9b8cde5}
+      - {question: O-4, digest: 57dd360873234daa39c7dc6b00a55332507ed026dcb89d40f320f691d47baf0e}

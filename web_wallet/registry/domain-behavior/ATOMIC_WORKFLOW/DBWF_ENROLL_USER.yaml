@@ -15,22 +15,44 @@ declaration:
       contact_reference: {holds: text, required: true}
     affects:
       - {target: web_wallet::DPRT_USER, change: created, to: active}
-  ingress: web_wallet::DBTI_ENROLL_USER
-  egress: web_wallet::DBTE_ENROLL_USER
-  outcomes: [user_enrolled, refused_already_enrolled, refused]
+  operation_identity: wallet.enroll
+  starts:
+    - path: request_enroll
+      service:
+        contract: web_wallet::DBSC_ENROLL
+        from: web_wallet::DBAC_WEB_CONTACTS
+        inputs:
+          - {input: contact_reference, field: reference}
+      reason: "KYC accepted the person at web_contacts, and web_wallet trusts that decision"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: user_enrolled, result_class: accepted}
+    - {outcome: refused_already_enrolled, result_class: refused, says: This person is already enrolled.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: create_user
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_wallet::DPRT_USER
       inputs:
         - {input: contact_reference, from: request, field: contact_reference}
       on:
         - {outcome: created, next: {end: user_enrolled}}
         - {outcome: duplicate, next: {end: refused_already_enrolled}}
         - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_wallet::DPRT_USER
-  announces: [web_wallet::DBEV_USER_ENROLLED]
+  announces:
+    event: user_enrolled
+    meaning: A person KYC accepted holds a new User_ID.
+    subject: user
+    carries:
+      user: {holds: reference, of: web_wallet::DPRT_USER, required: true}
   provenance:
     ledger: web_wallet::DOMAIN_LEDGER_WEB_WALLET
     answers:
       - {question: O-1, digest: 1a60db864573c58d34fb564e2bae7b526435d6f84c2e16ab9e3cc6192b5e6cf9}
       - {question: B-7, digest: 9a8dbef3e2eaa861223ac9261ae513fea194abbbaddc7f6534af9fc93d74e19c}
+      - {question: B-5, digest: 6f6a632db5b59c7b6bf33478e88d86ca04aa605d5225d0f713af08bfc2f33f72}
+      - {question: B-6, digest: c325b43c94ebd8baf898fc70b41ac006d71e1499cc1d93116e635822663099ff}
+      - {question: O-4, digest: 2c8bab17dce57e53f7c3cebdf3482e70eab07ca2bb615249739904a0a25fb623}
+      - {question: O-6, digest: e52821e7837b8168d074f2c250817de8636a7af5ed09dc8a0e034ddb2f5d7e4b}

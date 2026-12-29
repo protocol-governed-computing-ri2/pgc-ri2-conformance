@@ -14,21 +14,41 @@ declaration:
     inputs:
     affects:
       - {target: web_shop::DPRT_CUSTOMER, change: created, to: joined}
-  ingress: web_shop::DBTI_JOIN_SHOP
-  egress: web_shop::DBTE_JOIN_SHOP
-  outcomes: [shop_joined, refused_already_joined, refused]
+  operation_identity: shop.join_shop
+  starts:
+    - path: command
+      command:
+        actors: [web_shop::DBAC_SHOPPER]
+        needs: [controls_the_address]
+        normalization: []
+        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: admit}
+      reason: "web_contacts vouches for a wallet holder, and the shop trusts that"
+  refuses_with: Only a person who holds a wallet may join.
+  outcomes:
+    - {outcome: shop_joined, result_class: accepted, says: Welcome to the shop. You may now order.}
+    - {outcome: refused_already_joined, result_class: refused, says: You have already joined the shop.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: create_customer
-      inputs: []
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_shop::DPRT_CUSTOMER
       on:
         - {outcome: created, next: {end: shop_joined}}
         - {outcome: duplicate, next: {end: refused_already_joined}}
         - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_shop::DPRT_CUSTOMER
-  announces: [web_shop::DBEV_SHOP_JOINED]
+  announces:
+    event: shop_joined
+    meaning: "A wallet holder became a customer, and may order."
+    subject: customer
+    carries:
+      customer: {holds: reference, of: web_shop::DPRT_CUSTOMER, required: true}
   provenance:
     ledger: web_shop::DOMAIN_LEDGER_WEB_SHOP
     answers:
       - {question: O-1, digest: 54e15eea53d7232a869996870431a88b8cd6f6fbd3902b0d2138a0f7b2c62eb3}
       - {question: B-7, digest: cb3b528afba9596d24c249b1afe52377889c1cb9551a1646ee988bf64fd0736c}
+      - {question: B-5, digest: 98dc9df169a0612c6bc249965722d27406bf5d6c7a16838c1023ab9dbd73fa0a}
+      - {question: B-6, digest: 435f34d9f95d3a3d11cd116062b6be0a3541fe298b04eb79135729bf8d1be3ad}
+      - {question: O-4, digest: 2aff3910091c6a347d1d76a89dc02c57bc3a6a17b4b378b8c7a166aab3f73e48}

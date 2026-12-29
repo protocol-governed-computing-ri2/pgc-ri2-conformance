@@ -17,40 +17,59 @@ declaration:
     reads: [web_contacts::DPRT_CONTACT]
     affects:
       - {target: web_contacts::DPRT_FORGET_REQUEST, change: created, to: asked}
-  ingress: web_contacts::DBTI_ASK_WEB_SHOP_TO_FORGET
-  egress: web_contacts::DBTE_ASK_WEB_SHOP_TO_FORGET
-  outcomes: [web_shop_asked, refused_not_forgotten, refused]
+  operation_identity: contacts.ask_web_shop_to_forget
+  starts:
+    - path: command
+      command:
+        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+        needs: [controls_the_address]
+        normalization:
+          - {input: contact, from: the contact id of a forgotten contact}
+          - {input: member, from: "the member asked, web_shop when the entry is empty"}
+      reason: "web_contacts asks web_shop on its own when it forgets a person; the administrator may ask again when no answer comes (policy.who_answers)"
+    - path: event_contact_forgotten
+      event:
+        event: "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
+        inputs:
+          - {input: contact, carried: contact}
+      reason: "web_shop keeps a record under web_contacts' reference for the person, so it must forget them too"
+  refuses_with: Not authorized.
+  outcomes:
+    - {outcome: web_shop_asked, result_class: accepted, says: web_shop is asked to forget this person.}
+    - {outcome: refused_not_forgotten, result_class: refused, says: No forgotten contact has this id.}
+    - {outcome: refused, result_class: refused}
+  returns:
+    - {output: id, to: the id}
   steps:
     - step: check_ask_web_shop_to_forget
-      contract: web_contacts::DBCC_CHECK_ASK_WEB_SHOP_TO_FORGET
-      inputs:
-        - {input: contact, from: request, field: contact}
-        - {input: member, from: request, field: member}
+      check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: read_contact}
         - {outcome: refused, next: {end: refused}}
     - step: read_contact
-      inputs: []
-      on:
-        - {outcome: found, next: create_forget_request}
-        - {outcome: listed, next: {end: refused}}
-        - {outcome: not_found, next: {end: refused_not_forgotten}}
-        - {outcome: refused, next: {end: refused}}
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
       visible: []
       states: [forgotten]
+      on:
+        - {outcome: found, next: create_forget_request}
+        - {outcome: [listed, refused], next: {end: refused}}
+        - {outcome: not_found, next: {end: refused_not_forgotten}}
     - step: create_forget_request
+      state: platform::PBSW_CREATE_RECORD
+      record_type: web_contacts::DPRT_FORGET_REQUEST
       inputs:
         - {input: contact, from: request, field: contact}
         - {input: member, from: request, field: member}
       on:
         - {outcome: created, next: {end: web_shop_asked}}
-        - {outcome: duplicate, next: {end: refused}}
-        - {outcome: refused, next: {end: refused}}
-      state: platform::PBSW_CREATE_RECORD
-      record_type: web_contacts::DPRT_FORGET_REQUEST
-  announces: [web_contacts::DBEV_WEB_SHOP_ASKED]
+        - {outcome: [duplicate, refused], next: {end: refused}}
+  announces:
+    event: web_shop_asked
+    meaning: "web_contacts asked web_shop to forget a person, and waits for its answer."
+    subject: forget_request
+    carries:
+      forget_request: {holds: reference, of: web_contacts::DPRT_FORGET_REQUEST, required: true}
   requests:
     - contract: web_shop::DBSC_FORGET
       on: web_shop_asked
@@ -62,3 +81,8 @@ declaration:
     answers:
       - {question: O-1, digest: 4a777f1f13592f64e923c5aead53c22b86a2cdb30c74b87c9975b5a6c8200809}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
+      - {question: B-5, digest: 5fba31e2906c429aa38ac4602ea6bf7a520acce517b9d0256fdcfccbfe517307}
+      - {question: B-6, digest: f662269a85f1cd568bb245cbc6b6fe3b5724b9db1784e99402f0497c86c6f3e8}
+      - {question: O-2, digest: cd69023520cf7a02a409f3b9fe5649fe7114a052b48f085eaec2cb2ebd0e25c1}
+      - {question: O-4, digest: cf18053f419c6bf213f258f1b6a03f23633c76f0435789f3757cf72b80302cf2}
+      - {question: O-6, digest: 29f07fc75dcc0ab4eafd37abff63788ba44bcedcdaf8811c01f37cc849bfc932}
