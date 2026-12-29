@@ -17,24 +17,21 @@ declaration:
     affects:
       - {target: web_shop::DPRT_ORDER, change: created, to: ordered}
   operation_identity: shop.place_order
-  starts:
-    - path: command
-      command:
-        actors: [web_shop::DBAC_SHOPPER]
-        needs: [controls_the_address]
-        normalization:
-          - {input: unit, from: "the unit's id"}
-        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
-      reason: "only a customer orders, and the order is theirs alone"
   refuses_with: Only a customer may do this. Join the shop first.
-  outcomes:
-    - {outcome: order_placed, result_class: accepted, says: The unit is ordered for you.}
-    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
-    - {outcome: refused_unit_already_ordered, result_class: refused, says: This unit is already ordered.}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: id, to: the id}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: unit, from: "the unit's id"}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPPER]
+      needs: [controls_the_address]
+      account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
+      reason: "only a customer orders, and the order is theirs alone"
+  ST:
     - step: read_unit
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPRT_UNIT
@@ -52,7 +49,12 @@ declaration:
         - {outcome: created, next: {end: order_placed}}
         - {outcome: duplicate, next: {end: refused_unit_already_ordered}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: order_placed, result_class: accepted, says: The unit is ordered for you.}
+    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
+    - {outcome: refused_unit_already_ordered, result_class: refused, says: This unit is already ordered.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: order_placed
     meaning: "A customer ordered a unit, and the order waits for payment."
     subject: order

@@ -18,26 +18,24 @@ declaration:
     affects:
       - {target: web_wallet::DPRT_WALLET, change: closed, from: open, to: closed, every: user}
   operation_identity: wallet.close_wallets
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_wallet::DBAC_WALLET_OPERATOR]
-        needs: [controls_the_address]
         normalization:
           - {input: user, from: the User_ID of a forgotten user}
-      reason: "the wallets of a forgotten user close on their own (policy.forget); the wallet operator may close them by hand"
     - path: event_settled
       event:
-        event: "web_wallet::DBWF_FORGET_USER#event/settled"
+        event: "web_wallet::DBWF_FORGET_USER#EV/settled"
         inputs:
           - {input: user, carried: user}
-      reason: "nobody may use a wallet once its user is forgotten, and nobody has to ask for it"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: wallets_closed, result_class: accepted, says: Every wallet of this user is closed.}
-    - {outcome: refused_no_forgotten_user, result_class: refused, says: No forgotten user has this User_ID.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  GS:
+    - path: command
+      actors: [web_wallet::DBAC_WALLET_OPERATOR]
+      needs: [controls_the_address]
+      reason: "the wallets of a forgotten user close on their own (policy.forget); the wallet operator may close them by hand"
+    - {path: event_settled, reason: "nobody may use a wallet once its user is forgotten, and nobody has to ask for it"}
+  ST:
     - step: read_user
       state: platform::PBSW_READ_RECORD
       record_type: web_wallet::DPRT_USER
@@ -53,7 +51,11 @@ declaration:
       on:
         - {outcome: updated, next: {end: wallets_closed}}
         - {outcome: [not_found, out_of_state, duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: wallets_closed, result_class: accepted, says: Every wallet of this user is closed.}
+    - {outcome: refused_no_forgotten_user, result_class: refused, says: No forgotten user has this User_ID.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: wallets_closed
     meaning: A forgotten user holds no open wallet any more.
     carries: {}

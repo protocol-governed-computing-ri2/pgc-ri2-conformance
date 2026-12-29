@@ -15,22 +15,7 @@ declaration:
       start: {holds: text, required: true}
       step_budget: {holds: text, required: false, when_empty: "1000"}
   operation_identity: collatz.sequence
-  starts:
-    - path: command
-      command:
-        actors: [web_fun::DBAC_COLLATZ_USER]
-        needs: [controls_the_address]
-        normalization:
-          - {input: start, from: "the start entry, as the person typed it: required"}
-          - {input: step_budget, from: "the step budget entry, as the person typed it: optional, default 1000"}
-      reason: "only a person who holds the role collatz user plays, once they prove their address (policy.role, policy.sign_in)"
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: sequence_computed, result_class: accepted}
-    - {outcome: stopped_by_the_step_budget, result_class: accepted}
-    - {outcome: stopped_by_a_loop, result_class: accepted, says: Loop detected.}
-    - {outcome: stopped_number_too_large, result_class: accepted, says: Number too large to continue.}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: sequence_computed, to: The full sequence and its graph}
     - output: stopped_by_the_step_budget
@@ -43,14 +28,25 @@ declaration:
     - {output: largest_value, to: Label the highest point}
     - {output: step_budget, to: Steps allowed}
     - {output: start, to: The starting value}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: start, from: "the start entry, as the person typed it: required"}
+          - {input: step_budget, from: "the step budget entry, as the person typed it: optional, default 1000"}
+  GS:
+    - path: command
+      actors: [web_fun::DBAC_COLLATZ_USER]
+      needs: [controls_the_address]
+      reason: "only a person who holds the role collatz user plays, once they prove their address (policy.role, policy.sign_in)"
+  ST:
     - step: check_compute_sequence
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: work_out_the_sequence}
         - {outcome: refused, next: {end: refused}}
     - step: work_out_the_sequence
-      contract: web_fun::DBCC_WORK_OUT_THE_SEQUENCE
+      contract: web_fun::DBCT_WORK_OUT_THE_SEQUENCE
       inputs:
         - {input: start, from: request, field: start}
         - {input: step_budget, from: request, field: step_budget}
@@ -60,7 +56,7 @@ declaration:
         - {outcome: loop_detected, next: {end: stopped_by_a_loop}}
         - {outcome: number_too_large, next: {end: stopped_number_too_large}}
     - step: append_the_run
-      contract: web_fun::DBCC_APPEND_THE_RUN
+      contract: web_fun::DBCS_APPEND_THE_RUN
       inputs:
         - {input: start, from: work_out_the_sequence, field: start}
         - {input: step_budget, from: work_out_the_sequence, field: step_budget}
@@ -68,7 +64,13 @@ declaration:
         - {input: largest_value, from: work_out_the_sequence, field: largest_value}
       on:
         - {outcome: [appended, not_appended, append_unknown], next: {end: sequence_computed}}
-  announces:
+  TE:
+    - {outcome: sequence_computed, result_class: accepted}
+    - {outcome: stopped_by_the_step_budget, result_class: accepted}
+    - {outcome: stopped_by_a_loop, result_class: accepted, says: Loop detected.}
+    - {outcome: stopped_number_too_large, result_class: accepted, says: Number too large to continue.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: sequence_computed
     meaning: "The sequence reached 1, whether or not the result was saved"
     carries: {}

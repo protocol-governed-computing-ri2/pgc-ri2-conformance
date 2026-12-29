@@ -17,23 +17,21 @@ declaration:
     affects:
       - {target: web_shop::DPRT_ITEM, change: created, to: listed}
   operation_identity: shop.add_item
-  starts:
+  refuses_with: Not authorized.
+  returns:
+    - {output: id, to: the id}
+  TI:
     - path: command
       command:
-        actors: [web_shop::DBAC_SHOPKEEPER]
-        needs: [controls_the_address]
         normalization:
           - {input: title, from: "the item's title, as the catalog shows it"}
           - {input: price, from: "the item's price, in pence, such as 2400 for £24"}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPKEEPER]
+      needs: [controls_the_address]
       reason: only the shopkeeper changes the catalog
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: item_added, result_class: accepted, says: The item is listed.}
-    - {outcome: refused_title_in_use, result_class: refused, says: This item is already in the catalog.}
-    - {outcome: refused, result_class: refused}
-  returns:
-    - {output: id, to: the id}
-  steps:
+  ST:
     - step: check_add_item
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
@@ -49,7 +47,11 @@ declaration:
         - {outcome: created, next: {end: item_added}}
         - {outcome: duplicate, next: {end: refused_title_in_use}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: item_added, result_class: accepted, says: The item is listed.}
+    - {outcome: refused_title_in_use, result_class: refused, says: This item is already in the catalog.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: item_added
     meaning: The shopkeeper listed an item in the catalog.
     subject: item

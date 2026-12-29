@@ -17,19 +17,18 @@ declaration:
     affects:
       - {target: web_shop::DPRT_CUSTOMER, change: forgotten, from: joined, to: forgotten, erases: [contact_reference]}
   operation_identity: shop.forget
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: request_forget
       service:
         contract: web_shop::DBSC_FORGET
-        from: web_shop::DBAC_WEB_CONTACTS
         inputs:
           - {input: customer, field: reference}
+  GS:
+    - path: request_forget
+      from: web_shop::DBAC_WEB_CONTACTS
       reason: "web_contacts forgot the person, and web_shop trusts that decision"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: settled, result_class: accepted, says: The shop holds nothing that names this person.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  ST:
     - step: update_customer
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_shop::DPRT_CUSTOMER
@@ -37,7 +36,10 @@ declaration:
       on:
         - {outcome: [updated, not_found, out_of_state], next: {end: settled}}
         - {outcome: [duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: settled, result_class: accepted, says: The shop holds nothing that names this person.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: settled
     meaning: The shop holds nothing that names this customer any more.
     subject: customer

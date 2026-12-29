@@ -18,21 +18,20 @@ declaration:
     affects:
       - {target: web_contacts::DPRT_FORGET_REQUEST, change: created, to: asked}
   operation_identity: contacts.ask_web_wallet_to_forget
-  starts:
+  refuses_with: Not authorized.
+  returns:
+    - {output: id, to: the id}
+  TI:
     - path: command
       command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        needs: [controls_the_address]
         normalization:
           - {input: contact, from: the contact id of a forgotten contact}
           - {input: member, from: "the member asked, web_wallet when the entry is empty"}
-      reason: "web_contacts asks web_wallet on its own when it forgets a person; the administrator may ask again when no answer comes (policy.who_answers)"
     - path: event_contact_forgotten
       event:
-        event: "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
+        event: "web_contacts::DBWF_FORGET_CONTACT#EV/contact_forgotten"
         inputs:
           - {input: contact, carried: contact}
-      reason: "web_wallet keeps a record under web_contacts' reference for the person, so it must forget them too"
     - path: reply_enroll_user_enrolled
       reply:
         contract: web_wallet::DBSC_ENROLL
@@ -40,15 +39,16 @@ declaration:
         inputs:
           - {input: contact, from: about}
         when: {in: [forgotten]}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+      needs: [controls_the_address]
+      reason: "web_contacts asks web_wallet on its own when it forgets a person; the administrator may ask again when no answer comes (policy.who_answers)"
+    - path: event_contact_forgotten
+      reason: "web_wallet keeps a record under web_contacts' reference for the person, so it must forget them too"
+    - path: reply_enroll_user_enrolled
       reason: "web_wallet enrolled a person web_contacts had already forgotten, so it must forget them again"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: web_wallet_asked, result_class: accepted, says: web_wallet is asked to forget this person.}
-    - {outcome: refused_not_forgotten, result_class: refused, says: No forgotten contact has this id.}
-    - {outcome: refused, result_class: refused}
-  returns:
-    - {output: id, to: the id}
-  steps:
+  ST:
     - step: check_ask_web_wallet_to_forget
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
@@ -72,14 +72,19 @@ declaration:
       on:
         - {outcome: created, next: {end: web_wallet_asked}}
         - {outcome: [duplicate, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: web_wallet_asked, result_class: accepted, says: web_wallet is asked to forget this person.}
+    - {outcome: refused_not_forgotten, result_class: refused, says: No forgotten contact has this id.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: web_wallet_asked
     meaning: "web_contacts asked web_wallet to forget a person, and waits for its answer."
     subject: forget_request
     carries:
       forget_request: {holds: reference, of: web_contacts::DPRT_FORGET_REQUEST, required: true}
-  requests:
-    - contract: web_wallet::DBSC_FORGET
+  RQ:
+    - request: forget
+      contract: web_wallet::DBSC_FORGET
       on: web_wallet_asked
       about: forget_request
       takes:

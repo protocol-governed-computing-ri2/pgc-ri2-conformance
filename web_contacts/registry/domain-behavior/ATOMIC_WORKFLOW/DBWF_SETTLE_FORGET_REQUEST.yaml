@@ -17,14 +17,12 @@ declaration:
     affects:
       - {target: web_contacts::DPRT_FORGET_REQUEST, change: settled, from: [asked, overdue], to: settled}
   operation_identity: contacts.settle_forget_request
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        needs: [controls_the_address]
         normalization:
           - {input: forget_request, from: "the forget request's id"}
-      reason: "a member's answer settles a request on its own; the administrator settles one by hand once the member's owner confirms (policy.who_answers)"
     - path: reply_web_wallet_forget_settled
       reply:
         contract: web_wallet::DBSC_FORGET
@@ -35,7 +33,6 @@ declaration:
           in: [asked, overdue]
           otherwise:
             - {in: [settled], answer: no_longer_matters, reason: the administrator already settled the request by hand}
-      reason: "web_wallet holds nothing that names the person any more, and a late answer still counts"
     - path: reply_web_shop_forget_settled
       reply:
         contract: web_shop::DBSC_FORGET
@@ -46,13 +43,16 @@ declaration:
           in: [asked, overdue]
           otherwise:
             - {in: [settled], answer: no_longer_matters, reason: the administrator already settled the request by hand}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+      needs: [controls_the_address]
+      reason: "a member's answer settles a request on its own; the administrator settles one by hand once the member's owner confirms (policy.who_answers)"
+    - path: reply_web_wallet_forget_settled
+      reason: "web_wallet holds nothing that names the person any more, and a late answer still counts"
+    - path: reply_web_shop_forget_settled
       reason: "web_shop holds nothing that names the person any more, and a late answer still counts"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: forget_request_settled, result_class: accepted, says: The forget request is settled.}
-    - {outcome: refused_not_waiting, result_class: refused, says: This forget request waits for no answer.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  ST:
     - step: update_forget_request
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_FORGET_REQUEST
@@ -60,7 +60,11 @@ declaration:
         - {outcome: updated, next: {end: forget_request_settled}}
         - {outcome: [not_found, out_of_state], next: {end: refused_not_waiting}}
         - {outcome: [duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: forget_request_settled, result_class: accepted, says: The forget request is settled.}
+    - {outcome: refused_not_waiting, result_class: refused, says: This forget request waits for no answer.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: forget_request_settled
     meaning: A member holds nothing that names a forgotten person any more.
     subject: forget_request

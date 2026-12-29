@@ -15,22 +15,21 @@ declaration:
       current_email: {holds: text, required: true}
     reads: [web_contacts::DPRT_CONTACT]
   operation_identity: contacts.vouch_for_shopper
-  starts:
-    - path: request_shopper
-      service:
-        contract: web_contacts::DBSC_SHOPPER
-        from: web_contacts::DBAC_WEB_SHOP
-        inputs:
-          - {input: current_email, field: name}
-      reason: "a person signs in once, and web_shop sees them only under its own reference"
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: shopper_vouched_for, result_class: accepted}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: records, to: the records}
     - {output: reference, to: the reference}
-  steps:
+  TI:
+    - path: request_shopper
+      service:
+        contract: web_contacts::DBSC_SHOPPER
+        inputs:
+          - {input: current_email, field: name}
+  GS:
+    - path: request_shopper
+      from: web_contacts::DBAC_WEB_SHOP
+      reason: "a person signs in once, and web_shop sees them only under its own reference"
+  ST:
     - step: read_contact
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
@@ -43,7 +42,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: shopper_vouched_for}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: shopper_vouched_for, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: shopper_vouched_for
     meaning: "web_contacts gave web_shop its reference for a wallet holder, or nothing."
     carries: {}

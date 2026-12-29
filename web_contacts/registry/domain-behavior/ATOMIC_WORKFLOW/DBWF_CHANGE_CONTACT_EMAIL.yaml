@@ -18,28 +18,22 @@ declaration:
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: waiting email, from: registered, to: registered}
   operation_identity: contacts.change_email
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_contacts::DBAC_PERSON]
-        needs: [controls_the_address]
         normalization:
           - {input: contact, from: "the contact's current email address"}
           - {input: waiting_email, from: the new email address}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_PERSON]
+      needs: [controls_the_address]
       reason: "only the person asks for their own new current email; the staff and other members never do (actor.contacts_administrator)"
-  refuses_with: Not authorized.
-  outcomes:
-    - outcome: new_email_waiting
-      result_class: accepted
-      says: "Sign in with your new address, and confirm it. Until then, nothing changes."
-    - {outcome: refused_wrong_stage, result_class: refused, says: You cannot change your email at this stage.}
-    - {outcome: refused, result_class: refused, says: Not authorized.}
-  steps:
+  ST:
     - step: read_contact
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
-      guard:
-        - {field: current_email, equals: caller}
       visible: []
       on:
         - {outcome: found, next: check_change_contact_email}
@@ -54,13 +48,24 @@ declaration:
       record_type: web_contacts::DPRT_CONTACT
       inputs:
         - {input: waiting_email, from: request, field: waiting_email}
-      guard:
-        - {field: current_email, equals: caller}
       on:
         - {outcome: updated, next: {end: new_email_waiting}}
         - {outcome: [not_found, duplicate, conflict, refused], next: {end: refused}}
         - {outcome: out_of_state, next: {end: refused_wrong_stage}}
-  announces:
+  GD:
+    - step: read_contact
+      any_of:
+        - {field: current_email, equals: caller}
+    - step: update_contact
+      any_of:
+        - {field: current_email, equals: caller}
+  TE:
+    - outcome: new_email_waiting
+      result_class: accepted
+      says: "Sign in with your new address, and confirm it. Until then, nothing changes."
+    - {outcome: refused_wrong_stage, result_class: refused, says: You cannot change your email at this stage.}
+    - {outcome: refused, result_class: refused, says: Not authorized.}
+  EV:
     event: new_email_waiting
     subject: contact
     carries:

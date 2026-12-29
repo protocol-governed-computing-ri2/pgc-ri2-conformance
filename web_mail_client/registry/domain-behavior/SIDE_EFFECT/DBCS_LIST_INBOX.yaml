@@ -8,26 +8,24 @@ envelope:
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]
 declaration:
-  realizes: web_mail_client::DBCC_LIST_INBOX
-  inputs:
-    page: {holds: text, required: false}
-  outcomes:
-    - outcome: inbox_listed
-      failure: false
-      outputs:
-        messages: {holds: list, of: mapping, required: true}
-        more: {holds: yes_no, required: true}
-    - {outcome: no_such_page, failure: true, outputs: {}}
-    - {outcome: mailbox_refused_the_password, failure: true, outputs: {}}
-    - {outcome: mail_server_did_not_answer, failure: true, outputs: {}}
-  effect:
-    asks: list
-    external: observing
-    reaches: platform::PPOS_MAIL_SERVER
-  determinism:
-    captures: [outside]
-  idempotent: true
-  uses: [platform::PBCS_OBSERVE_EXTERNAL]
+  CC:
+    inputs:
+      page: {holds: text, required: false}
+    outcomes:
+      - outcome: inbox_listed
+        failure: false
+        outputs:
+          messages: {holds: list, of: mapping, required: true}
+          more: {holds: yes_no, required: true}
+      - {outcome: no_such_page, failure: true, outputs: {}}
+      - {outcome: mailbox_refused_the_password, failure: true, outputs: {}}
+      - {outcome: mail_server_did_not_answer, failure: true, outputs: {}}
+  BH:
+    effect: {asks: list, external: observing, reaches: platform::PPOS_MAIL_SERVER}
+    determinism: {captures: [outside]}
+    idempotent: true
+    uses: [platform::PBCS_OBSERVE_EXTERNAL]
+    blocks: [read]
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:

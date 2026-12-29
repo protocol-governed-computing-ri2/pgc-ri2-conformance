@@ -15,22 +15,21 @@ declaration:
       current_email: {holds: text, required: true}
     reads: [web_contacts::DPRT_CONTACT]
   operation_identity: contacts.give_pseudonym
-  starts:
-    - path: request_pseudonym
-      service:
-        contract: web_contacts::DBSC_PSEUDONYM
-        from: web_contacts::DBAC_WEB_WALLET
-        inputs:
-          - {input: current_email, field: name}
-      reason: "a person signs in once, and web_wallet sees them only under its own reference"
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: pseudonym_given, result_class: accepted}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: records, to: the records}
     - {output: reference, to: the reference}
-  steps:
+  TI:
+    - path: request_pseudonym
+      service:
+        contract: web_contacts::DBSC_PSEUDONYM
+        inputs:
+          - {input: current_email, field: name}
+  GS:
+    - path: request_pseudonym
+      from: web_contacts::DBAC_WEB_WALLET
+      reason: "a person signs in once, and web_wallet sees them only under its own reference"
+  ST:
     - step: read_contact
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
@@ -43,7 +42,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: pseudonym_given}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: pseudonym_given, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: pseudonym_given
     meaning: "web_contacts gave web_wallet its reference for a signed-in person, or nothing."
     carries: {}

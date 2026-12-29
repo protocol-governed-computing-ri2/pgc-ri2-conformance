@@ -8,24 +8,21 @@ envelope:
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]
 declaration:
-  realizes: web_mail_client::DBCC_SEND_NOTICE
-  inputs:
-    subject: {holds: text, required: false}
-    text: {holds: text, required: false}
-    to: {holds: text, required: true}
-  outcomes:
-    - {outcome: notice_sent, failure: false, outputs: {}}
-    - {outcome: notice_not_sent, failure: true, outputs: {}}
-    - {outcome: notice_uncertain, failure: true, outputs: {}}
-  effect:
-    asks: send
-    external: mutating
-    reaches: platform::PPOS_MAIL_SERVER
-    unknown: notice_uncertain
-  determinism:
-    captures: [outside]
-  idempotent: false
-  uses: [platform::PBCS_MUTATE_EXTERNAL]
+  CC:
+    inputs:
+      subject: {holds: text, required: false}
+      text: {holds: text, required: false}
+      to: {holds: text, required: true}
+    outcomes:
+      - {outcome: notice_sent, failure: false, outputs: {}}
+      - {outcome: notice_not_sent, failure: true, outputs: {}}
+      - {outcome: notice_uncertain, failure: true, outputs: {}}
+  BH:
+    effect: {asks: send, external: mutating, reaches: platform::PPOS_MAIL_SERVER, unknown: notice_uncertain}
+    determinism: {captures: [outside]}
+    idempotent: false
+    uses: [platform::PBCS_MUTATE_EXTERNAL]
+    blocks: [write]
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:

@@ -8,24 +8,21 @@ envelope:
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]
 declaration:
-  realizes: web_mail_client::DBCC_MARK_MESSAGE
-  inputs:
-    mark: {holds: text, required: true}
-    message: {holds: text, required: true}
-  outcomes:
-    - {outcome: message_marked, failure: false, outputs: {}}
-    - {outcome: no_change, failure: false, outputs: {}}
-    - {outcome: not_marked, failure: true, outputs: {}}
-    - {outcome: outcome_unknown, failure: true, outputs: {}}
-  effect:
-    asks: mark
-    external: mutating
-    reaches: platform::PPOS_MAIL_SERVER
-    unknown: outcome_unknown
-  determinism:
-    captures: [outside]
-  idempotent: true
-  uses: [platform::PBCS_MUTATE_EXTERNAL]
+  CC:
+    inputs:
+      mark: {holds: text, required: true}
+      message: {holds: text, required: true}
+    outcomes:
+      - {outcome: message_marked, failure: false, outputs: {}}
+      - {outcome: no_change, failure: false, outputs: {}}
+      - {outcome: not_marked, failure: true, outputs: {}}
+      - {outcome: outcome_unknown, failure: true, outputs: {}}
+  BH:
+    effect: {asks: mark, external: mutating, reaches: platform::PPOS_MAIL_SERVER, unknown: outcome_unknown}
+    determinism: {captures: [outside]}
+    idempotent: true
+    uses: [platform::PBCS_MUTATE_EXTERNAL]
+    blocks: [change]
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:

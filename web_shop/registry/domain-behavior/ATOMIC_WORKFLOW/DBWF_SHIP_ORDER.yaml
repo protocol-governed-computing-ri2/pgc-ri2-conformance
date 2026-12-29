@@ -17,17 +17,15 @@ declaration:
     affects:
       - {target: web_shop::DPRT_ORDER, change: shipped, from: picked, to: shipped}
   operation_identity: shop.ship_order
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_shop::DBAC_WAREHOUSE]
-        needs: [controls_the_address]
         normalization:
           - {input: order, from: "the order's id"}
-      reason: "the warehouse ships by hand, when the shop has not already shipped the order"
     - path: event_order_paid
       event:
-        event: "web_shop::DBWF_PAY_ORDER#event/order_paid"
+        event: "web_shop::DBWF_PAY_ORDER#EV/order_paid"
         inputs:
           - {input: order, carried: order}
         when:
@@ -36,10 +34,9 @@ declaration:
           otherwise:
             - {in: [paid], answer: later_path, reason: "the warehouse has yet to pick the order, and its pick ships it"}
             - {in: [shipped], answer: no_longer_matters, reason: the order has already shipped}
-      reason: a picked order that is paid for needs nothing more to ship
     - path: event_order_picked
       event:
-        event: "web_shop::DBWF_PICK_ORDER#event/order_picked"
+        event: "web_shop::DBWF_PICK_ORDER#EV/order_picked"
         inputs:
           - {input: order, carried: order}
         when:
@@ -47,14 +44,14 @@ declaration:
           in: [picked]
           otherwise:
             - {in: [shipped], answer: no_longer_matters, reason: the order has already shipped}
-      reason: a picked order that is paid for needs nothing more to ship
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: order_shipped, result_class: accepted, says: The order is shipped.}
-    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
-    - {outcome: refused_not_picked, result_class: refused, says: The order is not picked.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_WAREHOUSE]
+      needs: [controls_the_address]
+      reason: "the warehouse ships by hand, when the shop has not already shipped the order"
+    - {path: event_order_paid, reason: a picked order that is paid for needs nothing more to ship}
+    - {path: event_order_picked, reason: a picked order that is paid for needs nothing more to ship}
+  ST:
     - step: update_order
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_shop::DPRT_ORDER
@@ -63,7 +60,12 @@ declaration:
         - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_picked}}
         - {outcome: [duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: order_shipped, result_class: accepted, says: The order is shipped.}
+    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
+    - {outcome: refused_not_picked, result_class: refused, says: The order is not picked.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: order_shipped
     meaning: A picked order left the shop.
     subject: order

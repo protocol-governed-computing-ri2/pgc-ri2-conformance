@@ -15,22 +15,21 @@ declaration:
       kind: {holds: text, required: false, when_empty: ""}
     reads: [web_wallet::DPRT_WALLET]
   operation_identity: wallet.my_wallets
-  starts:
-    - path: command
-      command:
-        actors: [web_wallet::DBAC_PERSON]
-        needs: [controls_the_address]
-        normalization:
-          - {input: kind, from: "the kind to list, or nothing for every kind"}
-        account: {record_type: web_wallet::DPRT_USER, field: contact_reference, if_none: refuse}
-      reason: a person sees only the wallets their own user holds (workflow.list_my_wallets)
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: my_wallets_listed, result_class: accepted}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: records, to: the records}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: kind, from: "the kind to list, or nothing for every kind"}
+  GS:
+    - path: command
+      actors: [web_wallet::DBAC_PERSON]
+      needs: [controls_the_address]
+      account: {record_type: web_wallet::DPRT_USER, field: contact_reference, if_none: refuse}
+      reason: a person sees only the wallets their own user holds (workflow.list_my_wallets)
+  ST:
     - step: read_wallet
       state: platform::PBSW_READ_RECORD
       record_type: web_wallet::DPRT_WALLET
@@ -43,7 +42,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: my_wallets_listed}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: my_wallets_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: my_wallets_listed
     meaning: "A person looked at their own wallets, and nothing changed."
     carries: {}

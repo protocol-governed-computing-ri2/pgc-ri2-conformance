@@ -8,7 +8,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_shop::DBWF_ADD_ITEM#grant/command",
+   "in": "web_shop::DBWF_ADD_ITEM#GS/command",
    "killed_by": [
     21
    ],
@@ -29,7 +29,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBWF_ADD_UNIT#grant/command",
+   "in": "web_shop::DBWF_ADD_UNIT#GS/command",
    "killed_by": [
     23
    ],
@@ -43,42 +43,42 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBWF_PICK_ORDER#grant/command",
+   "in": "web_shop::DBWF_PICK_ORDER#GS/command",
    "killed_by": [
     22
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBWF_SHIP_ORDER#grant/command",
+   "in": "web_shop::DBWF_SHIP_ORDER#GS/command",
    "killed_by": [
     25
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBWF_VIEW_UNIT#grant/command",
+   "in": "web_shop::DBWF_VIEW_UNIT#GS/command",
    "killed_by": [
     26
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBWF_EXPIRE_ORDER#grant/command",
+   "in": "web_shop::DBWF_EXPIRE_ORDER#GS/command",
    "killed_by": [
     39
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBWF_LIST_ORDERS#grant/command",
+   "in": "web_shop::DBWF_LIST_ORDERS#GS/command",
    "killed_by": [
     41
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_shop::DBWF_FORGET_CUSTOMER#grant/request_forget",
+   "in": "web_shop::DBWF_FORGET_CUSTOMER#GS/request_forget",
    "killed_by": [
     46
    ],
@@ -109,7 +109,7 @@
    "refuses_in": [
     21
    ],
-   "rule": "web_shop::DBWF_ADD_ITEM#grant/command"
+   "rule": "web_shop::DBWF_ADD_ITEM#GS/command"
   },
   {
    "holds_in": [
@@ -145,7 +145,7 @@
    "refuses_in": [
     23
    ],
-   "rule": "web_shop::DBWF_ADD_UNIT#grant/command"
+   "rule": "web_shop::DBWF_ADD_UNIT#GS/command"
   },
   {
    "holds_in": [
@@ -167,7 +167,7 @@
    "refuses_in": [
     22
    ],
-   "rule": "web_shop::DBWF_PICK_ORDER#grant/command"
+   "rule": "web_shop::DBWF_PICK_ORDER#GS/command"
   },
   {
    "holds_in": [
@@ -176,7 +176,7 @@
    "refuses_in": [
     25
    ],
-   "rule": "web_shop::DBWF_SHIP_ORDER#grant/command"
+   "rule": "web_shop::DBWF_SHIP_ORDER#GS/command"
   },
   {
    "holds_in": [
@@ -186,7 +186,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_shop::DBWF_VIEW_UNIT#grant/command"
+   "rule": "web_shop::DBWF_VIEW_UNIT#GS/command"
   },
   {
    "holds_in": [
@@ -195,7 +195,7 @@
    "refuses_in": [
     39
    ],
-   "rule": "web_shop::DBWF_EXPIRE_ORDER#grant/command"
+   "rule": "web_shop::DBWF_EXPIRE_ORDER#GS/command"
   },
   {
    "holds_in": [
@@ -204,7 +204,7 @@
    "refuses_in": [
     41
    ],
-   "rule": "web_shop::DBWF_LIST_ORDERS#grant/command"
+   "rule": "web_shop::DBWF_LIST_ORDERS#GS/command"
   },
   {
    "holds_in": [
@@ -214,7 +214,7 @@
    "refuses_in": [
     46
    ],
-   "rule": "web_shop::DBWF_FORGET_CUSTOMER#grant/request_forget"
+   "rule": "web_shop::DBWF_FORGET_CUSTOMER#GS/request_forget"
   },
   {
    "holds_in": [
@@ -283,7 +283,7 @@
    "case": 1,
    "expect": {
     "announces": [
-     "web_shop::DBWF_ADD_ITEM#event/item_added"
+     "web_shop::DBWF_ADD_ITEM#EV/item_added"
     ],
     "changes": [
      {
@@ -448,7 +448,7 @@
    "case": 5,
    "expect": {
     "announces": [
-     "web_shop::DBWF_ADD_UNIT#event/unit_added"
+     "web_shop::DBWF_ADD_UNIT#EV/unit_added"
     ],
     "changes": [
      {
@@ -647,7 +647,7 @@
    "case": 9,
    "expect": {
     "announces": [
-     "web_shop::DBWF_PLACE_ORDER#event/order_placed"
+     "web_shop::DBWF_PLACE_ORDER#EV/order_placed"
     ],
     "changes": [
      {
@@ -832,7 +832,7 @@
    "case": 12,
    "expect": {
     "announces": [
-     "web_shop::DBWF_PAY_ORDER#event/order_paid"
+     "web_shop::DBWF_PAY_ORDER#EV/order_paid"
     ],
     "changes": [
      {
@@ -996,7 +996,7 @@
    "case": 14,
    "expect": {
     "announces": [
-     "web_shop::DBWF_PICK_ORDER#event/order_picked"
+     "web_shop::DBWF_PICK_ORDER#EV/order_picked"
     ],
     "changes": [
      {
@@ -1264,7 +1264,7 @@
    "case": 17,
    "expect": {
     "announces": [
-     "web_shop::DBWF_CANCEL_ORDER#event/order_cancelled"
+     "web_shop::DBWF_CANCEL_ORDER#EV/order_cancelled"
     ],
     "changes": [
      {
@@ -1426,7 +1426,7 @@
    "case": 19,
    "expect": {
     "announces": [
-     "web_shop::DBWF_VIEW_UNIT#event/unit_viewed"
+     "web_shop::DBWF_VIEW_UNIT#EV/unit_viewed"
     ],
     "changes": [],
     "gives": null,
@@ -1527,7 +1527,7 @@
     "title": "Teapot"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_ADD_ITEM#grant/command/role",
+   "stops_at": "web_shop::DBWF_ADD_ITEM#GS/command/role",
    "workflow": "web_shop::DBWF_ADD_ITEM"
   },
   {
@@ -1607,7 +1607,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_PICK_ORDER#grant/command/role",
+   "stops_at": "web_shop::DBWF_PICK_ORDER#GS/command/role",
    "workflow": "web_shop::DBWF_PICK_ORDER"
   },
   {
@@ -1654,7 +1654,7 @@
     "item": "@add_item_case_lists"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_ADD_UNIT#grant/command/role",
+   "stops_at": "web_shop::DBWF_ADD_UNIT#GS/command/role",
    "workflow": "web_shop::DBWF_ADD_UNIT"
   },
   {
@@ -1716,7 +1716,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_PLACE_ORDER#grant/command/role",
+   "stops_at": "web_shop::DBWF_PLACE_ORDER#GS/command/role",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   },
   {
@@ -1809,7 +1809,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_SHIP_ORDER#grant/command/role",
+   "stops_at": "web_shop::DBWF_SHIP_ORDER#GS/command/role",
    "workflow": "web_shop::DBWF_SHIP_ORDER"
   },
   {
@@ -1866,7 +1866,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_VIEW_UNIT#grant/command/needs",
+   "stops_at": "web_shop::DBWF_VIEW_UNIT#GS/command/needs",
    "workflow": "web_shop::DBWF_VIEW_UNIT"
   },
   {
@@ -1879,7 +1879,7 @@
    "case": 27,
    "expect": {
     "announces": [
-     "web_shop::DBWF_PLACE_ORDER#event/order_placed"
+     "web_shop::DBWF_PLACE_ORDER#EV/order_placed"
     ],
     "changes": [
      {
@@ -1969,7 +1969,7 @@
    "case": 28,
    "expect": {
     "announces": [
-     "web_shop::DBWF_JOIN_SHOP#event/shop_joined"
+     "web_shop::DBWF_JOIN_SHOP#EV/shop_joined"
     ],
     "changes": [
      {
@@ -2051,7 +2051,7 @@
    "public_name": "shop.join_shop",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_JOIN_SHOP#grant/command/needs",
+   "stops_at": "web_shop::DBWF_JOIN_SHOP#GS/command/needs",
    "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
@@ -2084,7 +2084,7 @@
    "public_name": "shop.join_shop",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_JOIN_SHOP#grant/command/role",
+   "stops_at": "web_shop::DBWF_JOIN_SHOP#GS/command/role",
    "workflow": "web_shop::DBWF_JOIN_SHOP"
   },
   {
@@ -2141,7 +2141,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_PLACE_ORDER#grant/command/account",
+   "stops_at": "web_shop::DBWF_PLACE_ORDER#GS/command/account",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   },
   {
@@ -2154,7 +2154,7 @@
    "case": 33,
    "expect": {
     "announces": [
-     "web_shop::DBWF_JOIN_SHOP#event/shop_joined"
+     "web_shop::DBWF_JOIN_SHOP#EV/shop_joined"
     ],
     "changes": [
      {
@@ -2405,7 +2405,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_CANCEL_ORDER#grant/command/account",
+   "stops_at": "web_shop::DBWF_CANCEL_ORDER#GS/command/account",
    "workflow": "web_shop::DBWF_CANCEL_ORDER"
   },
   {
@@ -2477,7 +2477,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_PAY_ORDER#grant/command/account",
+   "stops_at": "web_shop::DBWF_PAY_ORDER#GS/command/account",
    "workflow": "web_shop::DBWF_PAY_ORDER"
   },
   {
@@ -2491,7 +2491,7 @@
    "case": 38,
    "expect": {
     "announces": [
-     "web_shop::DBWF_EXPIRE_ORDER#event/order_expired"
+     "web_shop::DBWF_EXPIRE_ORDER#EV/order_expired"
     ],
     "changes": [
      {
@@ -2632,7 +2632,7 @@
     "order": "@place_order_case_orders"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_EXPIRE_ORDER#grant/command/role",
+   "stops_at": "web_shop::DBWF_EXPIRE_ORDER#GS/command/role",
    "workflow": "web_shop::DBWF_EXPIRE_ORDER"
   },
   {
@@ -2646,7 +2646,7 @@
    "case": 40,
    "expect": {
     "announces": [
-     "web_shop::DBWF_LIST_ORDERS#event/orders_listed"
+     "web_shop::DBWF_LIST_ORDERS#EV/orders_listed"
     ],
     "changes": [],
     "gives": null,
@@ -2788,7 +2788,7 @@
     "stage": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_LIST_ORDERS#grant/command/role",
+   "stops_at": "web_shop::DBWF_LIST_ORDERS#GS/command/role",
    "workflow": "web_shop::DBWF_LIST_ORDERS"
   },
   {
@@ -2801,7 +2801,7 @@
    "case": 42,
    "expect": {
     "announces": [
-     "web_shop::DBWF_LIST_MY_ORDERS#event/my_orders_listed"
+     "web_shop::DBWF_LIST_MY_ORDERS#EV/my_orders_listed"
     ],
     "changes": [],
     "gives": null,
@@ -2930,7 +2930,7 @@
     "stage": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_LIST_MY_ORDERS#grant/command/account",
+   "stops_at": "web_shop::DBWF_LIST_MY_ORDERS#GS/command/account",
    "workflow": "web_shop::DBWF_LIST_MY_ORDERS"
   },
   {
@@ -2943,7 +2943,7 @@
    "case": 44,
    "expect": {
     "announces": [
-     "web_shop::DBWF_FORGET_CUSTOMER#event/settled"
+     "web_shop::DBWF_FORGET_CUSTOMER#EV/settled"
     ],
     "changes": [
      {
@@ -3047,7 +3047,7 @@
     "customer": "d4b81f37"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_FORGET_CUSTOMER#grant/command/role",
+   "stops_at": "web_shop::DBWF_FORGET_CUSTOMER#GS/command/role",
    "workflow": "web_shop::DBWF_FORGET_CUSTOMER"
   },
   {
@@ -3119,7 +3119,7 @@
     "unit": "@add_unit_case_on_shelf"
    },
    "runs_against": "the component",
-   "stops_at": "web_shop::DBWF_PLACE_ORDER#grant/command/account",
+   "stops_at": "web_shop::DBWF_PLACE_ORDER#GS/command/account",
    "workflow": "web_shop::DBWF_PLACE_ORDER"
   }
  ],

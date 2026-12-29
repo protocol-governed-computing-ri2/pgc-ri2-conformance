@@ -17,14 +17,12 @@ declaration:
     affects:
       - {target: web_contacts::DPRT_FORGET_REQUEST, change: overdue, from: asked, to: overdue}
   operation_identity: contacts.mark_forget_request_overdue
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        needs: [controls_the_address]
         normalization:
           - {input: forget_request, from: "the forget request's id"}
-      reason: "a request that waits too long becomes overdue on its own; the administrator may mark one sooner (policy.forget_wait)"
     - path: deadline_forget_request_asked
       deadline:
         record: web_contacts::DPRT_FORGET_REQUEST
@@ -32,13 +30,14 @@ declaration:
         after: 86400
         inputs:
           - {input: forget_request, from: record}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+      needs: [controls_the_address]
+      reason: "a request that waits too long becomes overdue on its own; the administrator may mark one sooner (policy.forget_wait)"
+    - path: deadline_forget_request_asked
       reason: "a missing answer must show, so the contacts administrator follows it up"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: forget_request_overdue, result_class: accepted, says: The forget request is overdue.}
-    - {outcome: refused_not_waiting, result_class: refused, says: This forget request waits for no answer.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  ST:
     - step: update_forget_request
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_FORGET_REQUEST
@@ -46,7 +45,11 @@ declaration:
         - {outcome: updated, next: {end: forget_request_overdue}}
         - {outcome: [not_found, out_of_state], next: {end: refused_not_waiting}}
         - {outcome: [duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: forget_request_overdue, result_class: accepted, says: The forget request is overdue.}
+    - {outcome: refused_not_waiting, result_class: refused, says: This forget request waits for no answer.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: forget_request_overdue
     meaning: "A member did not settle a forget request in time, and the contacts administrator answers for it."
     subject: forget_request

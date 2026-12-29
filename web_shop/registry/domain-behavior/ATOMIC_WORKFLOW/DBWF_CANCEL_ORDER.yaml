@@ -17,22 +17,19 @@ declaration:
     affects:
       - {target: web_shop::DPRT_ORDER, change: cancelled, from: ordered, to: cancelled}
   operation_identity: shop.cancel_order
-  starts:
+  refuses_with: Only a customer may do this. Join the shop first.
+  TI:
     - path: command
       command:
-        actors: [web_shop::DBAC_SHOPPER]
-        needs: [controls_the_address]
         normalization:
           - {input: order, from: "the order's id"}
-        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPPER]
+      needs: [controls_the_address]
+      account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
       reason: a customer may cancel their own order until they pay
-  refuses_with: Only a customer may do this. Join the shop first.
-  outcomes:
-    - {outcome: order_cancelled, result_class: accepted, says: The order is cancelled.}
-    - {outcome: refused_order_unknown, result_class: refused, says: You have no such order.}
-    - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  ST:
     - step: update_order
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_shop::DPRT_ORDER
@@ -41,7 +38,12 @@ declaration:
         - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_awaiting_payment}}
         - {outcome: [duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: order_cancelled, result_class: accepted, says: The order is cancelled.}
+    - {outcome: refused_order_unknown, result_class: refused, says: You have no such order.}
+    - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: order_cancelled
     meaning: "A customer ended their unpaid order, and its unit may be ordered again."
     subject: order

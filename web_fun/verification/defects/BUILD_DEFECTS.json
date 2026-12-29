@@ -15,8 +15,8 @@
   "names": "declaration.base: B1: web_fun::DERB_APPEND_THE_RUN gives its component a base of 0 fuel and rates of 0 and 29, and a run needs a base of at least one and rates of at least zero"
  },
  {
-  "name": "a component contract that nothing realizes",
-  "rule": "one_effective_realization",
+  "name": "a step calls a transform its domain does not hold",
+  "rule": "reference_has_no_exact_match_in_index",
   "steps": [
    {
     "do": "replace",
@@ -27,7 +27,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.form: one_realization: web_fun::DBCC_WORK_OUT_THE_SEQUENCE has the form transform, and nothing realizes it"
+  "names": "declaration.ST[1].contract: web_fun::DBCT_WORK_OUT_THE_SEQUENCE matches no identity"
  },
  {
   "name": "X1: an append has no outcome for an answer that never came",
@@ -42,7 +42,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.effect.unknown: X1: web_fun::DBCS_APPEND_THE_RUN changes an outside system and is unsafe to repeat, and names no failing outcome for a change nobody can confirm"
+  "names": "declaration.BH.effect.unknown: X1: web_fun::DBCS_APPEND_THE_RUN changes an outside system and is unsafe to repeat, and names no failing outcome for a change nobody can confirm"
  },
  {
   "name": "a side effect that changes an outside system calls itself an observation",
@@ -56,10 +56,10 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.uses: a_door_reaches_it: web_fun::DBCS_APPEND_THE_RUN is observing platform::PPOS_LOCAL_PLACE, and uses no door that reaches it that way"
+  "names": "declaration.BH.uses: a_door_reaches_it: web_fun::DBCS_APPEND_THE_RUN is observing platform::PPOS_LOCAL_PLACE, and uses no door that reaches it that way"
  },
  {
-  "name": "A1: two workflows share one component contract",
+  "name": "A1: two workflows call one transform",
   "law": "A1",
   "rule": "relation_count_wrong",
   "steps": [
@@ -72,21 +72,61 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "envelope.identity: 2 atomic_workflow artifacts name it in steps.contract, and the kind definition asks for exactly one: web_fun::DBWF_COMPUTE_SEQUENCE, web_fun::DBWF_COMPUTE_SEQUENCE_AGAIN"
+  "names": "envelope.identity: 2 atomic_workflow artifacts name it in ST.contract, and the kind definition asks for exactly one: web_fun::DBWF_COMPUTE_SEQUENCE, web_fun::DBWF_COMPUTE_SEQUENCE_AGAIN"
  },
  {
-  "name": "N1: a transform's name differs from its contract's",
+  "name": "N1: a binding's name differs from its component's",
   "law": "N1",
   "rule": "name_mirrors_its_reference",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "    dbct, dbcs = ident(\"DBCT\", comp[\"by\"]),",
-    "new": "    dbct, dbcs = ident(\"DBCT\", comp[\"by\"] + \" twice\"),"
+    "old": "        add(\"DOMAIN_REALIZATION_BINDING\", ident(\"DERB\", item[\"capability\"]),",
+    "new": "        add(\"DOMAIN_REALIZATION_BINDING\", ident(\"DERB\", item[\"capability\"] + (\" twice\" if cap == work else \"\")),"
    }
   ],
+  "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
+  "names": "envelope.identity: N1: web_fun::DERB_WORK_OUT_THE_SEQUENCE_TWICE binds web_fun::DBCT_WORK_OUT_THE_SEQUENCE, so its name ends in WORK_OUT_THE_SEQUENCE"
+ },
+ {
+  "name": "a transform that holds no component contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    add(\"TRANSFORM\", work, \"transform\", {\"CC\": {\"inputs\": defs(inputs), \"outcomes\": worked}, \"BH\":",
+    "new": "    add(\"TRANSFORM\", work, \"transform\", {\"BH\":"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lib/writer.py",
+    "old": "        if missing:\n",
+    "new": "        if False:\n"
+   }
+  ],
+  "rule": "declaration_value_misfits_contract",
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "envelope.identity: N1: web_fun::DBCT_WORK_OUT_THE_SEQUENCE_TWICE realizes contract web_fun::DBCC_WORK_OUT_THE_SEQUENCE, so its name ends in WORK_OUT_THE_SEQUENCE"
+  "names": "declaration.CC: required field missing"
+ },
+ {
+  "name": "a transform that holds a field beside its fragments",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"BH\": worked_by(comp[\"budget\"]), \"provenance\": trace(\"C-2\")})",
+    "new": "\"BH\": worked_by(comp[\"budget\"]), \"outputs\": defs(gives), \"provenance\": trace(\"C-2\")})"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lib/writer.py",
+    "old": "            if extra:\n",
+    "new": "            if False:\n"
+   }
+  ],
+  "rule": "declaration_field_not_defined_by_kind",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.outputs: no definition owns this field"
  }
 ]

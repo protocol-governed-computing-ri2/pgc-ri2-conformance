@@ -17,22 +17,19 @@ declaration:
     affects:
       - {target: web_shop::DPRT_ORDER, change: paid, from: ordered, to: paid}
   operation_identity: shop.pay_order
-  starts:
+  refuses_with: Only a customer may do this. Join the shop first.
+  TI:
     - path: command
       command:
-        actors: [web_shop::DBAC_SHOPPER]
-        needs: [controls_the_address]
         normalization:
           - {input: order, from: "the order's id"}
-        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPPER]
+      needs: [controls_the_address]
+      account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
       reason: a customer pays for their own order
-  refuses_with: Only a customer may do this. Join the shop first.
-  outcomes:
-    - {outcome: order_paid, result_class: accepted, says: The order is paid.}
-    - {outcome: refused_order_unknown, result_class: refused, says: You have no such order.}
-    - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  ST:
     - step: update_order
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_shop::DPRT_ORDER
@@ -41,7 +38,12 @@ declaration:
         - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_awaiting_payment}}
         - {outcome: [duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: order_paid, result_class: accepted, says: The order is paid.}
+    - {outcome: refused_order_unknown, result_class: refused, says: You have no such order.}
+    - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: order_paid
     meaning: "A customer paid for their order, which now waits for the warehouse."
     subject: order

@@ -15,21 +15,20 @@ declaration:
       stage: {holds: text, required: false, when_empty: ""}
     reads: [web_contacts::DPRT_CONTACT]
   operation_identity: contacts.list
-  starts:
-    - path: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        needs: [controls_the_address]
-        normalization:
-          - {input: stage, from: "the stage to list, or nothing for every contact"}
-      reason: only the administrator sees every contact
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: contacts_listed, result_class: accepted}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: records, to: the records}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: stage, from: "the stage to list, or nothing for every contact"}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+      needs: [controls_the_address]
+      reason: only the administrator sees every contact
+  ST:
     - step: read_contact
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
@@ -42,7 +41,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: contacts_listed}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: contacts_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: contacts_listed
     carries: {}
   provenance:

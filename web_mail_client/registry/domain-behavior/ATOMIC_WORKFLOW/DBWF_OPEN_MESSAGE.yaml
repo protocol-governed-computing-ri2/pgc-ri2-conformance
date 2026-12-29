@@ -14,21 +14,7 @@ declaration:
     inputs:
       message: {holds: text, required: true}
   operation_identity: web_mail_client.open_message
-  starts:
-    - path: command
-      command:
-        actors: [web_mail_client::DBAC_MAILBOX_OWNER]
-        needs: [controls_the_address]
-        normalization:
-          - {input: message, from: "the message's id in the inbox"}
-      reason: only the mailbox owner reads the mailbox
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: message_opened, result_class: accepted}
-    - {outcome: no_such_message, result_class: refused, says: No such message.}
-    - {outcome: mailbox_refused_the_password, result_class: refused, says: The mailbox refused the password.}
-    - {outcome: mail_server_did_not_answer, result_class: unavailable, says: The mail server did not answer.}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: message, to: the message}
     - {output: from, to: the from}
@@ -40,14 +26,24 @@ declaration:
     - {output: seen, to: the seen}
     - {output: flagged, to: the flagged}
     - {output: attachment, to: the attachment}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: message, from: "the message's id in the inbox"}
+  GS:
+    - path: command
+      actors: [web_mail_client::DBAC_MAILBOX_OWNER]
+      needs: [controls_the_address]
+      reason: only the mailbox owner reads the mailbox
+  ST:
     - step: check_open_message
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: open_message}
         - {outcome: refused, next: {end: refused}}
     - step: open_message
-      contract: web_mail_client::DBCC_OPEN_MESSAGE
+      contract: web_mail_client::DBCS_OPEN_MESSAGE
       inputs:
         - {input: message, from: request, field: message}
       on:
@@ -55,7 +51,13 @@ declaration:
         - {outcome: no_such_message, next: {end: no_such_message}}
         - {outcome: mailbox_refused_the_password, next: {end: mailbox_refused_the_password}}
         - {outcome: mail_server_did_not_answer, next: {end: mail_server_did_not_answer}}
-  announces:
+  TE:
+    - {outcome: message_opened, result_class: accepted}
+    - {outcome: no_such_message, result_class: refused, says: No such message.}
+    - {outcome: mailbox_refused_the_password, result_class: refused, says: The mailbox refused the password.}
+    - {outcome: mail_server_did_not_answer, result_class: unavailable, says: The mail server did not answer.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: message_opened
     meaning: The person opened one message at the mail server.
     carries: {}

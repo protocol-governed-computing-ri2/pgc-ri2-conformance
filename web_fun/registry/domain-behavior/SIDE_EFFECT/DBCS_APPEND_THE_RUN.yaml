@@ -8,45 +8,47 @@ envelope:
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_fun_domain_owner]
 declaration:
-  realizes: web_fun::DBCC_APPEND_THE_RUN
-  inputs:
-    largest_value: {holds: number, required: true}
-    sequence: {holds: list, of: number, required: true}
-    start: {holds: number, required: true}
-    step_budget: {holds: text, required: true}
-  outcomes:
-    - outcome: appended
-      failure: false
-      outputs:
-        largest_value: {holds: number, required: true}
-        sequence: {holds: list, of: number, required: true}
-        start: {holds: number, required: true}
-        step_budget: {holds: text, required: true}
-    - outcome: not_appended
-      failure: true
-      outputs:
-        largest_value: {holds: number, required: true}
-        save_note: {holds: text, required: true}
-        sequence: {holds: list, of: number, required: true}
-        start: {holds: number, required: true}
-        step_budget: {holds: text, required: true}
-    - outcome: append_unknown
-      failure: true
-      outputs:
-        largest_value: {holds: number, required: true}
-        save_note: {holds: text, required: true}
-        sequence: {holds: list, of: number, required: true}
-        start: {holds: number, required: true}
-        step_budget: {holds: text, required: true}
-  effect:
-    external: mutating
-    mode: append_only
-    reaches: platform::PPOS_LOCAL_PLACE
-    removed_by: a person by hand
-    unknown: append_unknown
-  determinism: deterministic
-  idempotent: false
-  uses: [platform::PBCS_MUTATE_EXTERNAL]
+  CC:
+    inputs:
+      largest_value: {holds: number, required: true}
+      sequence: {holds: list, of: number, required: true}
+      start: {holds: number, required: true}
+      step_budget: {holds: text, required: true}
+    outcomes:
+      - outcome: appended
+        failure: false
+        outputs:
+          largest_value: {holds: number, required: true}
+          sequence: {holds: list, of: number, required: true}
+          start: {holds: number, required: true}
+          step_budget: {holds: text, required: true}
+      - outcome: not_appended
+        failure: true
+        outputs:
+          largest_value: {holds: number, required: true}
+          save_note: {holds: text, required: true}
+          sequence: {holds: list, of: number, required: true}
+          start: {holds: number, required: true}
+          step_budget: {holds: text, required: true}
+      - outcome: append_unknown
+        failure: true
+        outputs:
+          largest_value: {holds: number, required: true}
+          save_note: {holds: text, required: true}
+          sequence: {holds: list, of: number, required: true}
+          start: {holds: number, required: true}
+          step_budget: {holds: text, required: true}
+  BH:
+    effect:
+      external: mutating
+      mode: append_only
+      reaches: platform::PPOS_LOCAL_PLACE
+      removed_by: a person by hand
+      unknown: append_unknown
+    determinism: deterministic
+    idempotent: false
+    uses: [platform::PBCS_MUTATE_EXTERNAL]
+    blocks: [write]
   provenance:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:

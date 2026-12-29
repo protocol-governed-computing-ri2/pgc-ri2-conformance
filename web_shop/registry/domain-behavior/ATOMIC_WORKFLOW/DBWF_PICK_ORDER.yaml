@@ -17,21 +17,15 @@ declaration:
     affects:
       - {target: web_shop::DPRT_ORDER, change: picked, from: paid, to: picked}
   operation_identity: shop.pick_order
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_shop::DBAC_WAREHOUSE]
-        needs: [controls_the_address]
         normalization:
           - {input: order, from: "the order's id"}
-      reason: the warehouse picks
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: order_picked, result_class: accepted, says: The order is picked.}
-    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
-    - {outcome: refused_not_paid, result_class: refused, says: The order is not paid.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  GS:
+    - {path: command, actors: [web_shop::DBAC_WAREHOUSE], needs: [controls_the_address], reason: the warehouse picks}
+  ST:
     - step: update_order
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_shop::DPRT_ORDER
@@ -40,7 +34,12 @@ declaration:
         - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_paid}}
         - {outcome: [duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: order_picked, result_class: accepted, says: The order is picked.}
+    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
+    - {outcome: refused_not_paid, result_class: refused, says: The order is not paid.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: order_picked
     meaning: "The warehouse picked a paid order, which is ready to ship."
     subject: order

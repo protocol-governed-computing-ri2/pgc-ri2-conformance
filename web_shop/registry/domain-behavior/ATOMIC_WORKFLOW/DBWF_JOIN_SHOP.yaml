@@ -15,22 +15,18 @@ declaration:
     affects:
       - {target: web_shop::DPRT_CUSTOMER, change: created, to: joined}
   operation_identity: shop.join_shop
-  starts:
-    - path: command
-      command:
-        actors: [web_shop::DBAC_SHOPPER]
-        needs: [controls_the_address]
-        normalization: []
-        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: admit}
-      reason: "web_contacts vouches for a wallet holder, and the shop trusts that"
   refuses_with: Only a person who holds a wallet may join.
-  outcomes:
-    - {outcome: shop_joined, result_class: accepted, says: Welcome to the shop. You may now order.}
-    - {outcome: refused_already_joined, result_class: refused, says: You have already joined the shop.}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: id, to: the id}
-  steps:
+  TI:
+    - {path: command, command: {normalization: []}}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPPER]
+      needs: [controls_the_address]
+      account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: admit}
+      reason: "web_contacts vouches for a wallet holder, and the shop trusts that"
+  ST:
     - step: create_customer
       state: platform::PBSW_CREATE_RECORD
       record_type: web_shop::DPRT_CUSTOMER
@@ -38,7 +34,11 @@ declaration:
         - {outcome: created, next: {end: shop_joined}}
         - {outcome: duplicate, next: {end: refused_already_joined}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: shop_joined, result_class: accepted, says: Welcome to the shop. You may now order.}
+    - {outcome: refused_already_joined, result_class: refused, says: You have already joined the shop.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: shop_joined
     meaning: "A wallet holder became a customer, and may order."
     subject: customer

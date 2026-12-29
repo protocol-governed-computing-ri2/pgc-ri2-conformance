@@ -15,23 +15,21 @@ declaration:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
     reads: [web_contacts::DPRT_CONTACT]
   operation_identity: contacts.give_address
-  starts:
-    - path: request_address
-      service:
-        contract: web_contacts::DBSC_ADDRESS
-        from: web_contacts::DBAC_WEB_MAIL_CLIENT
-        inputs:
-          - {input: contact, field: reference}
-      reason: "web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds"
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: address_given, result_class: accepted}
-    - {outcome: refused_notice_not_pending, result_class: refused}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: record, to: the record}
     - {output: current_email, to: the current email}
-  steps:
+  TI:
+    - path: request_address
+      service:
+        contract: web_contacts::DBSC_ADDRESS
+        inputs:
+          - {input: contact, field: reference}
+  GS:
+    - path: request_address
+      from: web_contacts::DBAC_WEB_MAIL_CLIENT
+      reason: "web_mail_client sends the notice web_contacts asked for, to the address web_contacts holds"
+  ST:
     - step: read_contact
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
@@ -41,7 +39,11 @@ declaration:
         - {outcome: [found, listed], next: {end: address_given}}
         - {outcome: not_found, next: {end: refused_notice_not_pending}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: address_given, result_class: accepted}
+    - {outcome: refused_notice_not_pending, result_class: refused}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: address_given
     meaning: "web_contacts gave web_mail_client an address for a pending notice, and kept no copy."
     carries: {}

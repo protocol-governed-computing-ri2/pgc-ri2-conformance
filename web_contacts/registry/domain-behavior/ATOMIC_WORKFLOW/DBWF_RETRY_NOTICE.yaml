@@ -17,20 +17,18 @@ declaration:
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: awaiting notice, from: notice_failed, to: awaiting_notice}
   operation_identity: contacts.retry_notice
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        needs: [controls_the_address]
         normalization:
           - {input: contact, from: "the contact's current email address"}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+      needs: [controls_the_address]
       reason: the administrator retries only a notice that failed for certain (workflow.retry_notice)
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: notice_retried, result_class: accepted, says: The notice is on its way again.}
-    - {outcome: refused_notice_not_failed, result_class: refused, says: Only a failed notice is retried.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  ST:
     - step: update_contact
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_CONTACT
@@ -38,14 +36,19 @@ declaration:
         - {outcome: updated, next: {end: notice_retried}}
         - {outcome: [not_found, duplicate, conflict, refused], next: {end: refused}}
         - {outcome: out_of_state, next: {end: refused_notice_not_failed}}
-  announces:
+  TE:
+    - {outcome: notice_retried, result_class: accepted, says: The notice is on its way again.}
+    - {outcome: refused_notice_not_failed, result_class: refused, says: Only a failed notice is retried.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: notice_retried
     meaning: The administrator asked for a failed notice again.
     subject: contact
     carries:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
-  requests:
-    - contract: web_mail_client::DBSC_NOTICE
+  RQ:
+    - request: notice
+      contract: web_mail_client::DBSC_NOTICE
       on: notice_retried
       about: contact
       takes:

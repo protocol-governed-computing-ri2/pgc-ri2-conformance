@@ -20,7 +20,7 @@
    ],
    "law": "F4",
    "rule": "permitted_crossing",
-   "expect": "F4: web_contacts takes web_wallet::DBWF_OPEN_WALLET#event/wallet_opened, and the manifest lists no such subscription"
+   "expect": "F4: web_contacts takes web_wallet::DBWF_OPEN_WALLET#EV/wallet_opened, and the manifest lists no such subscription"
   }
  ]
 }

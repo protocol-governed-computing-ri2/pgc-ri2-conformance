@@ -16,7 +16,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S3: web_contacts::DBWF_REGISTER_CONTACT calls platform::PBSW_CREATE_RECORD on web_contacts::DPRT_CONTACT, which its intent does not affect"
+  "names": "declaration.ST: S3: web_contacts::DBWF_REGISTER_CONTACT calls platform::PBSW_CREATE_RECORD on web_contacts::DPRT_CONTACT, which its intent does not affect"
  },
  {
   "name": "S8: a state step's verb does not take the transition its intent declares",
@@ -30,7 +30,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S8: web_contacts::DBWF_CHANGE_CONTACT_EMAIL calls platform::PBSW_CREATE_RECORD, whose verb does not take the transition its intent declares on web_contacts::DPRT_CONTACT"
+  "names": "declaration.ST: S8: web_contacts::DBWF_CHANGE_CONTACT_EMAIL calls platform::PBSW_CREATE_RECORD, whose verb does not take the transition its intent declares on web_contacts::DPRT_CONTACT"
  },
  {
   "name": "S4: a state step erases a field its intent does not erase",
@@ -44,7 +44,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S4: web_contacts::DBWF_CHANGE_CONTACT_EMAIL erases a field of web_contacts::DPRT_CONTACT that its intent does not erase"
+  "names": "declaration.ST: S4: web_contacts::DBWF_CHANGE_CONTACT_EMAIL erases a field of web_contacts::DPRT_CONTACT that its intent does not erase"
  },
  {
   "name": "S5: a guard names a field and compares it with nothing",
@@ -58,7 +58,27 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S5: a guard of web_contacts::DBWF_VIEW_CONTACT tests something other than the caller, a field of web_contacts::DPRT_CONTACT against the caller, or its state"
+  "names": "declaration.GD: S5: web_contacts::DBWF_VIEW_CONTACT#GD/read_contact tests something other than the caller, a field of web_contacts::DPRT_CONTACT against the caller, or its state"
+ },
+ {
+  "name": "S5: a guard stands before a rule check",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    guards = [{\"step\": s[\"step\"], \"any_of\": s[\"guard\"]} for s in steps if s.get(\"guard\")]\n",
+    "new": "    guards = [{\"step\": s[\"step\"], \"any_of\": s.get(\"guard\") or [{\"caller_is\": \"person\"}]} for s in steps if s.get(\"guard\") or s[\"step\"] == \"check_register_contact\"]\n"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_run_cases.py",
+    "old": "    if findings:\n        print(\"refused: the cases",
+    "new": "    if False:\n        print(\"refused: the cases"
+   }
+  ],
+  "rule": "closed_contract",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.GD: S5: web_contacts::DBWF_REGISTER_CONTACT#GD/check_register_contact guards a step that acts on no record"
  },
  {
   "name": "S2: a workflow step calls a record type state operation",
@@ -87,14 +107,14 @@
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
  },
  {
-  "name": "S1: a step names both a component contract and a state operation",
+  "name": "S1: a step calls both a side effect and a state operation",
   "rule": "resolved_step",
   "steps": [
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
     "old": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs,\n",
-    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs, \"contract\": plain(\"platform::PBCC_KEYED_HASH\"),\n"
+    "new": "            \"guard\": guard, \"erases\": erases or None, \"inputs\": inputs, \"contract\": plain(f\"{ns}::DBCS_TELL\"),\n"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
@@ -111,7 +131,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S1: a step of web_contacts::DBWF_VIEW_CONTACT names a component contract, a rule check, a state operation or a service it asks, and exactly one"
+  "names": "declaration.ST: S1: a step of web_contacts::DBWF_VIEW_CONTACT names a transform or side effect, a rule check, a state operation or a service it asks, and exactly one"
  },
  {
   "name": "S11: a step names reply fields without asking a service",
@@ -125,7 +145,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S11: a step of web_contacts::DBWF_VIEW_CONTACT asks a service without naming the fields it uses or routing no_reply, or names gives without asking"
+  "names": "declaration.ST: S11: a step of web_contacts::DBWF_VIEW_CONTACT asks a service without naming the fields it uses or routing no_reply, or names gives without asking"
  },
  {
   "name": "S7: a state step gives an input that is no field of its record type",
@@ -153,11 +173,11 @@
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
   "law": "S10",
-  "names": "declaration.steps: S10: web_contacts::DBWF_REGISTER_CONTACT guards platform::PBSW_CREATE_RECORD with a test on a record or a value it does not have, and with no record it may test only the caller, or a value the step stores"
+  "names": "declaration.GD: S10: web_contacts::DBWF_REGISTER_CONTACT guards platform::PBSW_CREATE_RECORD with a test on a record or a value it does not have, and with no record it may test only the caller, or a value the step stores"
  },
  {
   "name": "S6: two steps take one identity",
-  "rule": "resolved_step",
+  "rule": "declaration_value_misfits_contract",
   "steps": [
    {
     "do": "replace",
@@ -167,7 +187,21 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S6: web_contacts::DBWF_REGISTER_CONTACT gives two steps one identity, or names a step request"
+  "names": "declaration.ST: step 'create_contact' appears more than once"
+ },
+ {
+  "name": "S6: a step takes the word an input uses for the request",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "steps.append({\"step\": plain(f\"check_{word(name)}\"),",
+    "new": "steps.append({\"step\": plain(\"request\"),"
+   }
+  ],
+  "rule": "resolved_step",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.ST: S6: web_contacts::DBWF_REGISTER_CONTACT names a step request, the word an input uses for the request itself"
  },
  {
   "name": "S6: a route names no step of its workflow",
@@ -181,7 +215,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S6: web_contacts::DBWF_REGISTER_CONTACT routes created to notify_member, which is none of its steps"
+  "names": "declaration.ST: S6: web_contacts::DBWF_REGISTER_CONTACT routes created to notify_member, which is none of its steps"
  },
  {
   "name": "CA-13: a domain artifact names an acceptor other than the domain's owner",
@@ -210,12 +244,12 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_run_cases.py",
-    "old": "[actors[w] for w in (command or {}).get(\"actors\") or []]",
-    "new": "[actors[w] for w in (command or {}).get(\"actors\") or [] if w in actors]"
+    "old": "[actors[w] for w in command.get(\"actors\") or []]",
+    "new": "[actors[w] for w in command.get(\"actors\") or [] if w in actors]"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts[0].command.actors[1]: web_contacts::DBAC_STRANGER matches no identity"
+  "names": "declaration.GS[0].actors[1]: web_contacts::DBAC_STRANGER matches no identity"
  },
  {
   "name": "T1: a start path holds two triggers",
@@ -225,12 +259,12 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "    for pol in listens:\n        p = {\"path\":",
-    "new": "    if paths: paths[0][\"deadline\"] = {\"record\": plain(f\"{ns}::DPRT_CONTACT\"), \"state\": \"awaiting_notice\", \"after\": 60, \"inputs\": [{\"input\": \"contact\", \"from\": \"record\"}]}\n    for pol in listens:\n        p = {\"path\":"
+    "old": "    for pol in listens:\n        name_ = plain(",
+    "new": "    if paths: paths[0][\"deadline\"] = {\"record\": plain(f\"{ns}::DPRT_CONTACT\"), \"state\": \"awaiting_notice\", \"after\": 60, \"inputs\": [{\"input\": \"contact\", \"from\": \"record\"}]}\n    for pol in listens:\n        name_ = plain("
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: T1: web_contacts::DBWF_REGISTER_CONTACT holds a start path that is not exactly one command, event, deadline, service or reply, or a command path of another name than command"
+  "names": "declaration.TI: T1: web_contacts::DBWF_REGISTER_CONTACT holds a start path that is not exactly one command, event, deadline, service or reply, or a command path of another name than command"
  },
  {
   "name": "T1: a command's path takes another name",
@@ -245,7 +279,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: T1: web_contacts::DBWF_REGISTER_CONTACT holds a start path that is not exactly one command, event, deadline, service or reply, or a command path of another name than command"
+  "names": "declaration.TI: T1: web_contacts::DBWF_REGISTER_CONTACT holds a start path that is not exactly one command, event, deadline, service or reply, or a command path of another name than command"
  },
  {
   "name": "G2: the domain owner holds a platform role",
@@ -289,7 +323,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "envelope.identity: 2 atomic_workflow artifacts name it in starts.service.contract, and the kind definition asks for exactly one: web_contacts::DBWF_GIVE_ADDRESS, web_contacts::DBWF_VERIFY_PERSON"
+  "names": "envelope.identity: 2 atomic_workflow artifacts name it in TI.service.contract, and the kind definition asks for exactly one: web_contacts::DBWF_GIVE_ADDRESS, web_contacts::DBWF_VERIFY_PERSON"
  },
  {
   "name": "T1: two paths of one workflow share a name",
@@ -299,8 +333,8 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "        p = {\"path\": plain(ledger.path_name(pol, listens)), **trigger(ns, pol, announced_by)}\n",
-    "new": "        p = {\"path\": \"again\", **trigger(ns, pol, announced_by)}\n"
+    "old": "        name_ = plain(ledger.path_name(pol, listens))\n",
+    "new": "        name_ = \"again\"\n"
    },
    {
     "do": "replace",
@@ -310,7 +344,94 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: path 'again' appears more than once"
+  "names": "declaration.TI: path 'again' appears more than once"
+ },
+ {
+  "name": "O2: a start path has no grant",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    return {\"TI\": paths, \"GS\": grants}\n",
+    "new": "    return {\"TI\": paths, \"GS\": [g for g in grants if g[\"path\"] != \"deadline_contact_awaiting_notice\"]}\n"
+   }
+  ],
+  "rule": "relation_count_wrong",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "law": "O2",
+  "names": "envelope.identity: it holds TI/deadline_contact_awaiting_notice and no GS/deadline_contact_awaiting_notice, and the kind definition asks for exactly one GS for each TI"
+ },
+ {
+  "name": "O2: a grant stands beside no start path",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    return {\"TI\": paths, \"GS\": grants}\n",
+    "new": "    return {\"TI\": paths, \"GS\": grants + ([{**grants[0], \"path\": \"nobody\"}] if name == \"view contact\" else [])}\n"
+   }
+  ],
+  "rule": "relation_count_wrong",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "law": "O2",
+  "names": "envelope.identity: it holds GS/nobody and no TI/nobody, and the kind definition asks for exactly one GS for each TI"
+ },
+ {
+  "name": "O2: a guard stands beside no step",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    guards = [{\"step\": s[\"step\"], \"any_of\"",
+    "new": "    guards = [{\"step\": \"read_ledger\", \"any_of\""
+   }
+  ],
+  "rule": "relation_count_wrong",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "law": "O2",
+  "names": "envelope.identity: it holds GD/read_ledger and no ST/read_ledger, and the kind definition asks for at most one GD for each ST"
+ },
+ {
+  "name": "T3: a grant of a request names no member",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": " if \"request\" in pol else {}),\n",
+    "new": " if False else {}),\n"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_run_cases.py",
+    "old": "actors[grants[p[\"path\"]][\"from\"]][1] if p.get(\"service\")",
+    "new": "p[\"path\"] if p.get(\"service\")"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_run_cases.py",
+    "old": "    if findings:\n        print(\"refused: the cases",
+    "new": "    if False:\n        print(\"refused: the cases"
+   }
+  ],
+  "rule": "path_has_grant",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "law": "T3",
+  "names": "declaration.GS: T3: web_contacts::DBWF_GIVE_ADDRESS#GS/request_address grants a service request, so it names the one member that may ask, and nobody else"
+ },
+ {
+  "name": "T3: a grant of a reply names an actor",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "    return {\"TI\": paths, \"GS\": grants}\n",
+    "new": "    return {\"TI\": paths, \"GS\": [{**g, \"from\": plain(f\"{ns}::DBAC_WEB_MAIL_CLIENT\")} if g[\"path\"].startswith(\"reply_\") else g for g in grants]}\n"
+   }
+  ],
+  "rule": "path_has_grant",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "law": "T3",
+  "names": "declaration.GS: T3: web_contacts::DBWF_FAIL_NOTICE#GS/reply_notice_notice_not_sent grants a start that brings no caller, so it names nobody"
  },
  {
   "name": "K9: a check step with no request rule behind it",
@@ -325,7 +446,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: K9: web_contacts::DBWF_VIEW_CONTACT checks its request in check_view_contact, and its domain constitution states no request rule for view_contact"
+  "names": "declaration.ST: K9: web_contacts::DBWF_VIEW_CONTACT checks its request in check_view_contact, and its domain constitution states no request rule for view_contact"
  },
  {
   "name": "K10: a change names no key",
@@ -370,7 +491,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.announces: V1: the event of web_contacts::DBWF_REGISTER_CONTACT carries contact, and names no subject"
+  "names": "declaration.EV: V1: the event of web_contacts::DBWF_REGISTER_CONTACT carries contact, and names no subject"
  },
  {
   "name": "V2: an event carries a reference to no record type",
@@ -385,7 +506,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.announces: V2: the event of web_contacts::DBWF_REGISTER_CONTACT carries contact, which references no record type the workflow changes"
+  "names": "declaration.EV: V2: the event of web_contacts::DBWF_REGISTER_CONTACT carries contact, which references no record type the workflow changes"
  },
  {
   "name": "V3: an event carries a field its record type lacks",
@@ -400,7 +521,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.announces: V3: the event of web_contacts::DBWF_REGISTER_CONTACT carries fields of contact that its record type does not declare"
+  "names": "declaration.EV: V3: the event of web_contacts::DBWF_REGISTER_CONTACT carries fields of contact that its record type does not declare"
  },
  {
   "name": "T1: a command path fills an input its intent lacks",
@@ -415,7 +536,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: T1: the start path command of web_contacts::DBWF_REGISTER_CONTACT leaves a required input of its intent unfilled, or fills an input its intent lacks"
+  "names": "declaration.TI: T1: the start path command of web_contacts::DBWF_REGISTER_CONTACT leaves a required input of its intent unfilled, or fills an input its intent lacks"
  },
  {
   "name": "O1: a kind definition gives two fields one position",
@@ -445,7 +566,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S3: web_contacts::DBWF_VIEW_CONTACT reads web_contacts::DPRT_CONTACT, which its intent neither affects nor reads"
+  "names": "declaration.ST: S3: web_contacts::DBWF_VIEW_CONTACT reads web_contacts::DPRT_CONTACT, which its intent neither affects nor reads"
  },
  {
   "name": "S12: a step leaves out an outcome its operation gives",
@@ -460,7 +581,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S12: the step read_contact of web_contacts::DBWF_VIEW_CONTACT routes found, not_found, refused, and its operation gives found, listed, not_found, refused"
+  "names": "declaration.ST: S12: the step read_contact of web_contacts::DBWF_VIEW_CONTACT routes found, not_found, refused, and its operation gives found, listed, not_found, refused"
  },
  {
   "name": "T4: two operations offer one name",
@@ -470,8 +591,8 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "\"operation_identity\": plain(pub[\"public_name\"]), \"starts\": paths,",
-    "new": "\"operation_identity\": plain(\"contacts.serve\"), \"starts\": paths,"
+    "old": "\"operation_identity\": plain(pub[\"public_name\"]),",
+    "new": "\"operation_identity\": plain(\"contacts.serve\"),"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
@@ -555,7 +676,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "envelope.identity: 0 atomic_workflow artifacts name it in starts.service.contract, and the kind definition asks for exactly one"
+  "names": "envelope.identity: 0 atomic_workflow artifacts name it in TI.service.contract, and the kind definition asks for exactly one"
  },
  {
   "name": "E1: a workflow announces an event that carries nothing under a name none of its outcomes bears",
@@ -569,8 +690,41 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.announces: E1: web_contacts::DBWF_VIEW_CONTACT announces something_happened, which carries nothing and takes the name of none of its outcomes, so it never announces",
+  "names": "declaration.EV: E1: web_contacts::DBWF_VIEW_CONTACT announces something_happened, which carries nothing and takes the name of none of its outcomes, so it never announces",
   "law": "E1"
+ },
+ {
+  "name": "a workflow that holds no event",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "        files.append((\"ATOMIC_WORKFLOW\", dwf, \"atomic_workflow\", workflow))\n",
+    "new": "        workflow.pop(\"EV\") if name == \"view contact\" else None\n        files.append((\"ATOMIC_WORKFLOW\", dwf, \"atomic_workflow\", workflow))\n"
+   },
+   {
+    "do": "replace",
+    "file": "tools/lib/writer.py",
+    "old": "        if missing:\n",
+    "new": "        if False:\n"
+   }
+  ],
+  "rule": "declaration_value_misfits_contract",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.EV: required field missing"
+ },
+ {
+  "name": "a workflow that holds two events",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"EV\": event(events, name, ident)}",
+    "new": "\"EV\": event(events, name, ident) if name != \"view contact\" else [event(events, name, ident)] * 2}"
+   }
+  ],
+  "rule": "declaration_value_misfits_contract",
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check"
  },
  {
   "name": "a workflow that nothing may start",
@@ -579,14 +733,14 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "\"starts\": paths,",
-    "new": "\"starts\": paths if name != \"view contact\" else [],"
+    "old": "**paths, **steps_and_guards(steps),",
+    "new": "**(paths if name != \"view contact\" else {\"TI\": [], \"GS\": []}), **steps_and_guards(steps),"
    },
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_run_cases.py",
-    "old": "dec[\"starts\"][0][\"path\"]",
-    "new": "next((p[\"path\"] for p in dec[\"starts\"]), \"\")"
+    "old": "dec[\"GS\"][0][\"path\"]",
+    "new": "next((g[\"path\"] for g in dec[\"GS\"]), \"\")"
    },
    {
     "do": "replace",
@@ -596,7 +750,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: [] does not fit list"
+  "names": "declaration.TI: [] does not fit list"
  },
  {
   "name": "CA-11: a domain artifact stands under an authority that does not govern its kind",
@@ -695,7 +849,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: U2: web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command lets the member web_contacts::DBAC_WEB_MAIL_CLIENT start the workflow by command, and a member starts one by a request, a reply or an event"
+  "names": "declaration.GS: U2: web_contacts::DBWF_CHANGE_CONTACT_EMAIL#GS/command lets the member web_contacts::DBAC_WEB_MAIL_CLIENT start the workflow by command, and a member starts one by a request, a reply or an event"
  },
  {
   "name": "G4: an identification claims a fact its method does not prove",
@@ -725,7 +879,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: G5: web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command needs controls_the_address about its caller, and the constitution sets nothing for change_contact_email"
+  "names": "declaration.GS: G5: web_contacts::DBWF_CHANGE_CONTACT_EMAIL#GS/command needs controls_the_address about its caller, and the constitution sets nothing for change_contact_email"
  },
  {
   "name": "G5: a command needs a fact that no identification of its actor proves",
@@ -740,7 +894,7 @@
    }
   ],
   "expect": "refused at stage 6, the binding seal: the cause is construction or a check",
-  "names": "declaration.starts: G5: web_contacts::DBWF_REGISTER_CONTACT#grant/command admits web_contacts::DBAC_PERSON, and no identification of it proves controls_the_address"
+  "names": "declaration.GS: G5: web_contacts::DBWF_REGISTER_CONTACT#GS/command admits web_contacts::DBAC_PERSON, and no identification of it proves controls_the_address"
  },
  {
   "name": "G7: the constitution leaves out whether a role may act on its holder's own record",
@@ -755,7 +909,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: G7: a role may start web_contacts::DBWF_CONFIRM_NON_DELIVERY, which changes a record about a person, and no separation of the constitution says whether its holder may act on their own"
+  "names": "declaration.GS: G7: a role may start web_contacts::DBWF_CONFIRM_NON_DELIVERY, which changes a record about a person, and no separation of the constitution says whether its holder may act on their own"
  },
  {
   "name": "S13: a guard compares the caller with a field that names nobody",
@@ -770,7 +924,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S13: a guard of web_contacts::DBWF_CHANGE_CONTACT_EMAIL compares the caller with current_email, and web_contacts::DPRT_CONTACT says neither that it names a person nor that it awaits their proof"
+  "names": "declaration.GD: S13: web_contacts::DBWF_CHANGE_CONTACT_EMAIL#GD/read_contact compares the caller with current_email, and web_contacts::DPRT_CONTACT says neither that it names a person nor that it awaits their proof"
  },
  {
   "name": "S13: a name that awaits its proof keeps everybody else from it",
@@ -799,7 +953,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S7: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL gives platform::PBSW_UPDATE_RECORD an input that is no field of web_contacts::DPRT_CONTACT, or that resolves to nothing"
+  "names": "declaration.ST: S7: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL gives platform::PBSW_UPDATE_RECORD an input that is no field of web_contacts::DPRT_CONTACT, or that resolves to nothing"
  },
  {
   "name": "P3: a step puts a protected address into a field that another class protects",
@@ -814,7 +968,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: P3: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL puts waiting_email, which contact_details protects, into current_email of web_contacts::DPRT_CONTACT, which that class does not protect"
+  "names": "declaration.ST: P3: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL puts waiting_email, which contact_details protects, into current_email of web_contacts::DPRT_CONTACT, which that class does not protect"
  },
  {
   "name": "P3: whoever holds a waiting address reads more of the contact than that address",
@@ -829,7 +983,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: P3: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL shows first_name to person, and no disclosure lets person learn names about anyone"
+  "names": "declaration.GS: P3: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL shows first_name to person, and no disclosure lets person learn names about anyone"
  },
  {
   "name": "W2: a reply counts on a later path that its workflow lacks",
@@ -844,7 +998,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: W2: reply_notice_notice_sent of web_contacts::DBWF_COMPLETE_REGISTRATION can find its record in deleted, notice_failed, and answers for deleted, notice_failed, and no other path starts the workflow later"
+  "names": "declaration.TI: W2: reply_notice_notice_sent of web_contacts::DBWF_COMPLETE_REGISTRATION can find its record in deleted, notice_failed, and answers for deleted, notice_failed, and no other path starts the workflow later"
  },
  {
   "name": "P3: the administrator sees everybody, and the constitution lets them see only themselves",
@@ -859,7 +1013,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: P3: web_contacts::DBWF_LIST_CONTACTS shows first_name to contacts_administrator, and no disclosure lets contacts_administrator learn names about anyone"
+  "names": "declaration.GS: P3: web_contacts::DBWF_LIST_CONTACTS shows first_name to contacts_administrator, and no disclosure lets contacts_administrator learn names about anyone"
  },
  {
   "name": "P5: a disclosure opens the KYC grounds, which no workflow shows",
@@ -903,7 +1057,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: G10: web_contacts::DBWF_CHANGE_CONTACT_EMAIL runs check_change_contact_email before it asks whose record it is, so a stranger hears about the entries they sent"
+  "names": "declaration.ST: G10: web_contacts::DBWF_CHANGE_CONTACT_EMAIL runs check_change_contact_email before it asks whose record it is, so a stranger hears about the entries they sent"
  },
  {
   "name": "K14: a sealed rule calls a function the engine lacks, on a branch no case reaches",

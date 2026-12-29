@@ -17,7 +17,8 @@ declaration:
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: notice failed, from: awaiting_notice, to: notice_failed}
   operation_identity: contacts.fail_notice
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: reply_notice_notice_not_sent
       reply:
         contract: web_mail_client::DBSC_NOTICE
@@ -33,7 +34,6 @@ declaration:
             - in: [forgotten]
               answer: no_longer_matters
               reason: "the person is forgotten, so nobody is left to register"
-      reason: "the mail server refused the notice, so the administrator may retry it"
     - path: reply_notice_no_address
       reply:
         contract: web_mail_client::DBSC_NOTICE
@@ -49,7 +49,6 @@ declaration:
             - in: [forgotten]
               answer: no_longer_matters
               reason: "the person is forgotten, so nobody is left to register"
-      reason: "web_mail_client sent nothing, so the administrator may retry it"
     - path: reply_notice_refused
       reply:
         contract: web_mail_client::DBSC_NOTICE
@@ -65,7 +64,6 @@ declaration:
             - in: [forgotten]
               answer: no_longer_matters
               reason: "the person is forgotten, so nobody is left to register"
-      reason: "web_mail_client refused the request, so nothing was sent"
     - path: deadline_contact_awaiting_notice
       deadline:
         record: web_contacts::DPRT_CONTACT
@@ -73,19 +71,24 @@ declaration:
         after: 900
         inputs:
           - {input: contact, from: record}
+  GS:
+    - path: reply_notice_notice_not_sent
+      reason: "the mail server refused the notice, so the administrator may retry it"
+    - {path: reply_notice_no_address, reason: "web_mail_client sent nothing, so the administrator may retry it"}
+    - {path: reply_notice_refused, reason: "web_mail_client refused the request, so nothing was sent"}
+    - path: deadline_contact_awaiting_notice
       reason: a person should not wait without end for their registration to complete
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: notice_failed, result_class: accepted}
-    - {outcome: refused, result_class: refused}
-  steps:
+  ST:
     - step: update_contact
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_CONTACT
       on:
         - {outcome: updated, next: {end: notice_failed}}
         - {outcome: [not_found, out_of_state, duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: notice_failed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: notice_failed
     meaning: "A person's notice did not go out, or no reply came in time."
     subject: contact

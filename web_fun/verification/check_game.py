@@ -116,7 +116,7 @@ class Game(unittest.TestCase):
             announced = row.get("announced", [])
             self.assertEqual(len(announced), int(row["outcome"] == "sequence_computed"))
             for event in announced:
-                self.assertEqual(event["event"], "web_fun::DBWF_COMPUTE_SEQUENCE#event/sequence_computed")
+                self.assertEqual(event["event"], "web_fun::DBWF_COMPUTE_SEQUENCE#EV/sequence_computed")
                 self.assertEqual(event["carries"], [])
                 events.append(event["event_id"])
         self.assertEqual(len(set(events)), len(events))
@@ -155,7 +155,7 @@ class Game(unittest.TestCase):
     def test_32_same_identity_other_request(self):
         first = self.seven(identity="A")
         answer, fields = self.submit(identity="A", budget=5)
-        self.assertIn("#start/command/request_identity: This request identity already names another request.", answer)
+        self.assertIn("#TI/command/request_identity: This request identity already names another request.", answer)
         self.assertEqual(fields, {})
         self.assertEqual(self.saved(), [first])
         self.trail("sequence_computed")

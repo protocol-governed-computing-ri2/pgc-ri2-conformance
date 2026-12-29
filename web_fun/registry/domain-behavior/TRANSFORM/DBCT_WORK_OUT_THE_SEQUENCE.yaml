@@ -8,50 +8,44 @@ envelope:
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_fun_domain_owner]
 declaration:
-  realizes: web_fun::DBCC_WORK_OUT_THE_SEQUENCE
-  inputs:
-    start: {holds: text, required: true}
-    step_budget: {holds: text, required: false}
-  outputs:
-    largest_value: {holds: number, required: true}
-    sequence: {holds: list, of: number, required: true}
-    start: {holds: number, required: true}
-    step_budget: {holds: text, required: true}
-  outcomes:
-    - outcome: reaches_1
-      failure: false
-      outputs:
-        largest_value: {holds: number, required: true}
-        sequence: {holds: list, of: number, required: true}
-        start: {holds: number, required: true}
-        step_budget: {holds: text, required: true}
-    - outcome: step_budget_runs_out
-      failure: false
-      outputs:
-        largest_value: {holds: number, required: true}
-        sequence: {holds: list, of: number, required: true}
-        start: {holds: number, required: true}
-        step_budget: {holds: text, required: true}
-    - outcome: loop_detected
-      failure: false
-      outputs:
-        largest_value: {holds: number, required: true}
-        sequence: {holds: list, of: number, required: true}
-        start: {holds: number, required: true}
-        step_budget: {holds: text, required: true}
-    - outcome: number_too_large
-      failure: false
-      outputs:
-        largest_value: {holds: number, required: true}
-        sequence: {holds: list, of: number, required: true}
-        start: {holds: number, required: true}
-        step_budget: {holds: text, required: true}
-  budget:
-    default_steps: 1000
-    request_may_set: true
-    maximum_steps: unlimited
-  determinism: deterministic
-  uses: none
+  CC:
+    inputs:
+      start: {holds: text, required: true}
+      step_budget: {holds: text, required: false}
+    outcomes:
+      - outcome: reaches_1
+        failure: false
+        outputs:
+          largest_value: {holds: number, required: true}
+          sequence: {holds: list, of: number, required: true}
+          start: {holds: number, required: true}
+          step_budget: {holds: text, required: true}
+      - outcome: step_budget_runs_out
+        failure: false
+        outputs:
+          largest_value: {holds: number, required: true}
+          sequence: {holds: list, of: number, required: true}
+          start: {holds: number, required: true}
+          step_budget: {holds: text, required: true}
+      - outcome: loop_detected
+        failure: false
+        outputs:
+          largest_value: {holds: number, required: true}
+          sequence: {holds: list, of: number, required: true}
+          start: {holds: number, required: true}
+          step_budget: {holds: text, required: true}
+      - outcome: number_too_large
+        failure: false
+        outputs:
+          largest_value: {holds: number, required: true}
+          sequence: {holds: list, of: number, required: true}
+          start: {holds: number, required: true}
+          step_budget: {holds: text, required: true}
+  BH:
+    determinism: deterministic
+    budget: {default_steps: 1000, request_may_set: true, maximum_steps: unlimited}
+    uses: none
+    blocks: [form]
   provenance:
     ledger: web_fun::DOMAIN_LEDGER_WEB_FUN
     answers:

@@ -17,14 +17,12 @@ declaration:
     affects:
       - {target: web_shop::DPRT_ORDER, change: cancelled, from: ordered, to: cancelled}
   operation_identity: shop.expire_order
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_shop::DBAC_SHOPKEEPER]
-        needs: [controls_the_address]
         normalization:
           - {input: order, from: "the order's id"}
-      reason: the shopkeeper may free a unit by hand before the hour does
     - path: deadline_order_ordered
       deadline:
         record: web_shop::DPRT_ORDER
@@ -32,14 +30,13 @@ declaration:
         after: 3600
         inputs:
           - {input: order, from: record}
-      reason: a unit no shopper pays for goes back on the shelf for the next customer
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: order_expired, result_class: accepted, says: The order is expired.}
-    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
-    - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
-    - {outcome: refused, result_class: refused}
-  steps:
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPKEEPER]
+      needs: [controls_the_address]
+      reason: the shopkeeper may free a unit by hand before the hour does
+    - {path: deadline_order_ordered, reason: a unit no shopper pays for goes back on the shelf for the next customer}
+  ST:
     - step: update_order
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_shop::DPRT_ORDER
@@ -48,7 +45,12 @@ declaration:
         - {outcome: not_found, next: {end: refused_order_unknown}}
         - {outcome: out_of_state, next: {end: refused_not_awaiting_payment}}
         - {outcome: [duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: order_expired, result_class: accepted, says: The order is expired.}
+    - {outcome: refused_order_unknown, result_class: refused, says: No order has this id.}
+    - {outcome: refused_not_awaiting_payment, result_class: refused, says: The order is not awaiting payment.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: order_expired
     meaning: "An unpaid order ended, and its unit may be ordered again."
     subject: order

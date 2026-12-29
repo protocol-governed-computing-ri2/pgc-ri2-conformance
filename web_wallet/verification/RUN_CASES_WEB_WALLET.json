@@ -8,14 +8,14 @@
  },
  "planted_defects": [
   {
-   "in": "web_wallet::DBWF_ENROLL_USER#grant/request_enroll",
+   "in": "web_wallet::DBWF_ENROLL_USER#GS/request_enroll",
    "killed_by": [
     3
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBWF_OPEN_WALLET#grant/command",
+   "in": "web_wallet::DBWF_OPEN_WALLET#GS/command",
    "killed_by": [
     5,
     30,
@@ -31,14 +31,14 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBWF_LIST_WALLETS#grant/command",
+   "in": "web_wallet::DBWF_LIST_WALLETS#GS/command",
    "killed_by": [
     8
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBWF_OPEN_ETH_WALLET#grant/command",
+   "in": "web_wallet::DBWF_OPEN_ETH_WALLET#GS/command",
    "killed_by": [
     13
    ],
@@ -52,7 +52,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBWF_OPEN_BTC_WALLET#grant/command",
+   "in": "web_wallet::DBWF_OPEN_BTC_WALLET#GS/command",
    "killed_by": [
     14
    ],
@@ -66,7 +66,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBWF_OPEN_USD_WALLET#grant/command",
+   "in": "web_wallet::DBWF_OPEN_USD_WALLET#GS/command",
    "killed_by": [
     15
    ],
@@ -80,14 +80,14 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBWF_FORGET_USER#grant/request_forget",
+   "in": "web_wallet::DBWF_FORGET_USER#GS/request_forget",
    "killed_by": [
     25
    ],
    "kind": "rule_removed"
   },
   {
-   "in": "web_wallet::DBWF_CLOSE_WALLETS#grant/command",
+   "in": "web_wallet::DBWF_CLOSE_WALLETS#GS/command",
    "killed_by": [
     35
    ],
@@ -122,7 +122,7 @@
    "refuses_in": [
     3
    ],
-   "rule": "web_wallet::DBWF_ENROLL_USER#grant/request_enroll"
+   "rule": "web_wallet::DBWF_ENROLL_USER#GS/request_enroll"
   },
   {
    "holds_in": [
@@ -137,7 +137,7 @@
     30,
     31
    ],
-   "rule": "web_wallet::DBWF_OPEN_WALLET#grant/command"
+   "rule": "web_wallet::DBWF_OPEN_WALLET#GS/command"
   },
   {
    "holds_in": [
@@ -161,7 +161,7 @@
    "refuses_in": [
     8
    ],
-   "rule": "web_wallet::DBWF_LIST_WALLETS#grant/command"
+   "rule": "web_wallet::DBWF_LIST_WALLETS#GS/command"
   },
   {
    "holds_in": [
@@ -172,7 +172,7 @@
    "refuses_in": [
     13
    ],
-   "rule": "web_wallet::DBWF_OPEN_ETH_WALLET#grant/command"
+   "rule": "web_wallet::DBWF_OPEN_ETH_WALLET#GS/command"
   },
   {
    "holds_in": [
@@ -194,7 +194,7 @@
    "refuses_in": [
     14
    ],
-   "rule": "web_wallet::DBWF_OPEN_BTC_WALLET#grant/command"
+   "rule": "web_wallet::DBWF_OPEN_BTC_WALLET#GS/command"
   },
   {
    "holds_in": [
@@ -216,7 +216,7 @@
    "refuses_in": [
     15
    ],
-   "rule": "web_wallet::DBWF_OPEN_USD_WALLET#grant/command"
+   "rule": "web_wallet::DBWF_OPEN_USD_WALLET#GS/command"
   },
   {
    "holds_in": [
@@ -237,7 +237,7 @@
    "refuses_in": [
     25
    ],
-   "rule": "web_wallet::DBWF_FORGET_USER#grant/request_forget"
+   "rule": "web_wallet::DBWF_FORGET_USER#GS/request_forget"
   },
   {
    "holds_in": [
@@ -248,7 +248,7 @@
    "refuses_in": [
     35
    ],
-   "rule": "web_wallet::DBWF_CLOSE_WALLETS#grant/command"
+   "rule": "web_wallet::DBWF_CLOSE_WALLETS#GS/command"
   },
   {
    "holds_in": [
@@ -336,7 +336,7 @@
    "case": 1,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_ENROLL_USER#event/user_enrolled"
+     "web_wallet::DBWF_ENROLL_USER#EV/user_enrolled"
     ],
     "changes": [
      {
@@ -439,7 +439,7 @@
     "contact_reference": "a1f4e09c"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_ENROLL_USER#grant/command/role",
+   "stops_at": "web_wallet::DBWF_ENROLL_USER#GS/command/role",
    "workflow": "web_wallet::DBWF_ENROLL_USER"
   },
   {
@@ -453,7 +453,7 @@
    "case": 4,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_OPEN_WALLET#event/wallet_opened"
+     "web_wallet::DBWF_OPEN_WALLET#EV/wallet_opened"
     ],
     "changes": [
      {
@@ -536,7 +536,7 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_WALLET#grant/command/role",
+   "stops_at": "web_wallet::DBWF_OPEN_WALLET#GS/command/role",
    "workflow": "web_wallet::DBWF_OPEN_WALLET"
   },
   {
@@ -598,7 +598,7 @@
    "case": 7,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_LIST_WALLETS#event/wallets_listed"
+     "web_wallet::DBWF_LIST_WALLETS#EV/wallets_listed"
     ],
     "changes": [],
     "gives": null,
@@ -663,7 +663,7 @@
    "public_name": "wallet.list",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_LIST_WALLETS#grant/command/role",
+   "stops_at": "web_wallet::DBWF_LIST_WALLETS#GS/command/role",
    "workflow": "web_wallet::DBWF_LIST_WALLETS"
   },
   {
@@ -724,7 +724,7 @@
    "case": 10,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_OPEN_ETH_WALLET#event/eth_wallet_opened"
+     "web_wallet::DBWF_OPEN_ETH_WALLET#EV/eth_wallet_opened"
     ],
     "changes": [
      {
@@ -780,7 +780,7 @@
    "case": 11,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_OPEN_BTC_WALLET#event/btc_wallet_opened"
+     "web_wallet::DBWF_OPEN_BTC_WALLET#EV/btc_wallet_opened"
     ],
     "changes": [
      {
@@ -836,7 +836,7 @@
    "case": 12,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_OPEN_USD_WALLET#event/usd_wallet_opened"
+     "web_wallet::DBWF_OPEN_USD_WALLET#EV/usd_wallet_opened"
     ],
     "changes": [
      {
@@ -917,7 +917,7 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_ETH_WALLET#grant/command/role",
+   "stops_at": "web_wallet::DBWF_OPEN_ETH_WALLET#GS/command/role",
    "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
   },
   {
@@ -956,7 +956,7 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_BTC_WALLET#grant/command/role",
+   "stops_at": "web_wallet::DBWF_OPEN_BTC_WALLET#GS/command/role",
    "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
   },
   {
@@ -995,7 +995,7 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_USD_WALLET#grant/command/role",
+   "stops_at": "web_wallet::DBWF_OPEN_USD_WALLET#GS/command/role",
    "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
   },
   {
@@ -1149,7 +1149,7 @@
    "case": 19,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_LIST_MY_WALLETS#event/my_wallets_listed"
+     "web_wallet::DBWF_LIST_MY_WALLETS#EV/my_wallets_listed"
     ],
     "changes": [],
     "gives": null,
@@ -1208,7 +1208,7 @@
    "public_name": "wallet.my_wallets",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#grant/command/account",
+   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/account",
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   },
   {
@@ -1251,7 +1251,7 @@
    "public_name": "wallet.my_wallets",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#grant/command/role",
+   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/role",
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   },
   {
@@ -1264,7 +1264,7 @@
    "case": 22,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_FORGET_USER#event/settled"
+     "web_wallet::DBWF_FORGET_USER#EV/settled"
     ],
     "changes": [
      {
@@ -1349,7 +1349,7 @@
    "public_name": "wallet.my_wallets",
    "request": {},
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#grant/command/account",
+   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/account",
    "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
   },
   {
@@ -1434,7 +1434,7 @@
     "user": "a1f4e09c"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_FORGET_USER#grant/command/role",
+   "stops_at": "web_wallet::DBWF_FORGET_USER#GS/command/role",
    "workflow": "web_wallet::DBWF_FORGET_USER"
   },
   {
@@ -1619,7 +1619,7 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_WALLET#grant/command/role",
+   "stops_at": "web_wallet::DBWF_OPEN_WALLET#GS/command/role",
    "workflow": "web_wallet::DBWF_OPEN_WALLET"
   },
   {
@@ -1666,7 +1666,7 @@
     }
    ],
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_WALLET#grant/command/role",
+   "stops_at": "web_wallet::DBWF_OPEN_WALLET#GS/command/role",
    "workflow": "web_wallet::DBWF_OPEN_WALLET"
   },
   {
@@ -1680,7 +1680,7 @@
    "case": 32,
    "expect": {
     "announces": [
-     "web_wallet::DBWF_CLOSE_WALLETS#event/wallets_closed"
+     "web_wallet::DBWF_CLOSE_WALLETS#EV/wallets_closed"
     ],
     "changes": [],
     "gives": null,
@@ -1864,7 +1864,7 @@
     "user": "@enroll_user_case_enrolls"
    },
    "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_CLOSE_WALLETS#grant/command/role",
+   "stops_at": "web_wallet::DBWF_CLOSE_WALLETS#GS/command/role",
    "workflow": "web_wallet::DBWF_CLOSE_WALLETS"
   },
   {

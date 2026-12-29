@@ -19,33 +19,28 @@ declaration:
         required: false
         when_empty: "Thank you for registering with web_contacts. This email confirms your address, and your registration is complete."
   operation_identity: web_mail_client.send_notice
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: request_notice
       service:
         contract: web_mail_client::DBSC_NOTICE
-        from: web_mail_client::DBAC_WEB_CONTACTS
         inputs:
           - {input: reference, field: reference}
-      reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
     - path: request_wallet_notice
       service:
         contract: web_mail_client::DBSC_WALLET_NOTICE
-        from: web_mail_client::DBAC_WEB_CONTACTS
         inputs:
           - {input: reference, field: reference}
           - {input: subject, value: Your wallets are open}
           - {input: text, value: "web_wallet opened your ETH, BTC and USD wallets. Sign in to see them."}
+  GS:
+    - path: request_notice
+      from: web_mail_client::DBAC_WEB_CONTACTS
+      reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
+    - path: request_wallet_notice
+      from: web_mail_client::DBAC_WEB_CONTACTS
       reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: notice_sent, result_class: accepted}
-    - {outcome: notice_not_sent, result_class: refused, says: The notice was not sent.}
-    - outcome: notice_uncertain
-      result_class: unavailable
-      says: "The mail server's answer does not say whether it took the notice."
-    - {outcome: no_address, result_class: unavailable, says: "web_contacts gave no address, so no notice went out."}
-    - {outcome: refused, result_class: refused}
-  steps:
+  ST:
     - step: ask_address
       ask: web_contacts::DBSC_ADDRESS
       inputs:
@@ -56,7 +51,7 @@ declaration:
         - {outcome: address_given, next: send_notice}
         - {outcome: [refused_notice_not_pending, refused, no_reply], next: {end: no_address}}
     - step: send_notice
-      contract: web_mail_client::DBCC_SEND_NOTICE
+      contract: web_mail_client::DBCS_SEND_NOTICE
       inputs:
         - {input: subject, from: request, field: subject}
         - {input: text, from: request, field: text}
@@ -65,7 +60,15 @@ declaration:
         - {outcome: notice_sent, next: {end: notice_sent}}
         - {outcome: notice_not_sent, next: {end: notice_not_sent}}
         - {outcome: notice_uncertain, next: {end: notice_uncertain}}
-  announces:
+  TE:
+    - {outcome: notice_sent, result_class: accepted}
+    - {outcome: notice_not_sent, result_class: refused, says: The notice was not sent.}
+    - outcome: notice_uncertain
+      result_class: unavailable
+      says: "The mail server's answer does not say whether it took the notice."
+    - {outcome: no_address, result_class: unavailable, says: "web_contacts gave no address, so no notice went out."}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: notice_sent
     meaning: The mailbox sent a notice web_contacts asked for.
     carries: {}

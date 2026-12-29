@@ -15,21 +15,20 @@ declaration:
       member: {holds: text, required: false, when_empty: ""}
     reads: [web_contacts::DPRT_FORGET_REQUEST]
   operation_identity: contacts.list_forget_requests
-  starts:
-    - path: command
-      command:
-        actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        needs: [controls_the_address]
-        normalization:
-          - {input: member, from: "the member whose requests to list, or nothing for every member"}
-      reason: only the contacts administrator answers for a missing reply
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: forget_requests_listed, result_class: accepted}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: records, to: the records}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: member, from: "the member whose requests to list, or nothing for every member"}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+      needs: [controls_the_address]
+      reason: only the contacts administrator answers for a missing reply
+  ST:
     - step: read_forget_request
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_FORGET_REQUEST
@@ -42,7 +41,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: forget_requests_listed}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: forget_requests_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: forget_requests_listed
     carries: {}
   provenance:

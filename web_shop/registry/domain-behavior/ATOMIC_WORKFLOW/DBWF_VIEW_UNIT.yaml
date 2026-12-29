@@ -15,22 +15,20 @@ declaration:
       unit: {holds: reference, of: web_shop::DPRT_UNIT, required: true}
     reads: [web_shop::DPRT_UNIT]
   operation_identity: shop.view_unit
-  starts:
-    - path: command
-      command:
-        actors: [web_shop::DBAC_SHOPKEEPER, web_shop::DBAC_SHOPPER, web_shop::DBAC_WAREHOUSE]
-        needs: [controls_the_address]
-        normalization:
-          - {input: unit, from: "the unit's id"}
-      reason: "the shopkeeper, the warehouse and every shopper web_contacts vouches for may see a unit"
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: unit_viewed, result_class: accepted}
-    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: record, to: the record}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: unit, from: "the unit's id"}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPKEEPER, web_shop::DBAC_SHOPPER, web_shop::DBAC_WAREHOUSE]
+      needs: [controls_the_address]
+      reason: "the shopkeeper, the warehouse and every shopper web_contacts vouches for may see a unit"
+  ST:
     - step: read_unit
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPRT_UNIT
@@ -39,7 +37,11 @@ declaration:
         - {outcome: [found, listed], next: {end: unit_viewed}}
         - {outcome: not_found, next: {end: refused_unit_not_stocked}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: unit_viewed, result_class: accepted}
+    - {outcome: refused_unit_not_stocked, result_class: refused, says: No unit has this id.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: unit_viewed
     meaning: "Someone looked at a unit, and nothing changed."
     carries: {}

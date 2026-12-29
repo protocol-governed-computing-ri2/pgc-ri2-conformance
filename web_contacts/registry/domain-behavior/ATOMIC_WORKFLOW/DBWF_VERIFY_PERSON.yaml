@@ -15,21 +15,20 @@ declaration:
       current_email: {holds: text, required: true}
     reads: [web_contacts::DPRT_CONTACT]
   operation_identity: contacts.verify
-  starts:
+  refuses_with: Not authorized.
+  returns:
+    - {output: registered, to: the registered}
+  TI:
     - path: request_registration
       service:
         contract: web_contacts::DBSC_REGISTRATION
-        from: web_contacts::DBAC_WEB_FUN
         inputs:
           - {input: current_email, field: current_email}
+  GS:
+    - path: request_registration
+      from: web_contacts::DBAC_WEB_FUN
       reason: "web_fun serves only a registered person, and web_contacts alone knows who is registered"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: person_verified, result_class: accepted}
-    - {outcome: refused, result_class: refused}
-  returns:
-    - {output: registered, to: the registered}
-  steps:
+  ST:
     - step: read_contact
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
@@ -43,7 +42,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: person_verified}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: person_verified, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: person_verified
     carries: {}
   provenance:

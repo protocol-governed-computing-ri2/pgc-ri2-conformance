@@ -14,32 +14,28 @@ declaration:
     inputs:
       page: {holds: text, required: false, when_empty: "1"}
   operation_identity: web_mail_client.list_inbox
-  starts:
-    - path: command
-      command:
-        actors: [web_mail_client::DBAC_MAILBOX_OWNER]
-        needs: [controls_the_address]
-        normalization:
-          - {input: page, from: which page of the inbox to show}
-      reason: only the mailbox owner reads the mailbox
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: inbox_listed, result_class: accepted}
-    - {outcome: no_such_page, result_class: refused, says: No such page.}
-    - {outcome: mailbox_refused_the_password, result_class: refused, says: The mailbox refused the password.}
-    - {outcome: mail_server_did_not_answer, result_class: unavailable, says: The mail server did not answer.}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: messages, to: the messages}
     - {output: more, to: the more}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: page, from: which page of the inbox to show}
+  GS:
+    - path: command
+      actors: [web_mail_client::DBAC_MAILBOX_OWNER]
+      needs: [controls_the_address]
+      reason: only the mailbox owner reads the mailbox
+  ST:
     - step: check_list_inbox
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
         - {outcome: passed, next: list_inbox}
         - {outcome: refused, next: {end: refused}}
     - step: list_inbox
-      contract: web_mail_client::DBCC_LIST_INBOX
+      contract: web_mail_client::DBCS_LIST_INBOX
       inputs:
         - {input: page, from: request, field: page}
       on:
@@ -47,7 +43,13 @@ declaration:
         - {outcome: no_such_page, next: {end: no_such_page}}
         - {outcome: mailbox_refused_the_password, next: {end: mailbox_refused_the_password}}
         - {outcome: mail_server_did_not_answer, next: {end: mail_server_did_not_answer}}
-  announces:
+  TE:
+    - {outcome: inbox_listed, result_class: accepted}
+    - {outcome: no_such_page, result_class: refused, says: No such page.}
+    - {outcome: mailbox_refused_the_password, result_class: refused, says: The mailbox refused the password.}
+    - {outcome: mail_server_did_not_answer, result_class: unavailable, says: The mail server did not answer.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: inbox_listed
     meaning: "The person read one page of their inbox at the mail server, and nothing changed."
     carries: {}

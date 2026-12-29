@@ -18,23 +18,21 @@ declaration:
     affects:
       - {target: web_wallet::DPRT_WALLET, change: created, to: open}
   operation_identity: wallet.open
-  starts:
+  refuses_with: Not authorized.
+  returns:
+    - {output: id, to: the id}
+  TI:
     - path: command
       command:
-        actors: [web_wallet::DBAC_WALLET_OPERATOR]
-        needs: [controls_the_address]
         normalization:
           - {input: user, from: the User_ID the wallet opens under}
           - {input: kind, from: "the wallet's kind, ETH, BTC or USD"}
+  GS:
+    - path: command
+      actors: [web_wallet::DBAC_WALLET_OPERATOR]
+      needs: [controls_the_address]
       reason: "the wallet operator opens another wallet for a user; the first wallet opens when the user is enrolled (purpose.three_kinds)"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: wallet_opened, result_class: accepted, says: The wallet is open.}
-    - {outcome: refused_user_unknown, result_class: refused, says: No user has this User_ID.}
-    - {outcome: refused, result_class: refused}
-  returns:
-    - {output: id, to: the id}
-  steps:
+  ST:
     - step: check_open_wallet
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
@@ -59,7 +57,11 @@ declaration:
       on:
         - {outcome: created, next: {end: wallet_opened}}
         - {outcome: [duplicate, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: wallet_opened, result_class: accepted, says: The wallet is open.}
+    - {outcome: refused_user_unknown, result_class: refused, says: No user has this User_ID.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: wallet_opened
     meaning: A user holds a new wallet.
     subject: wallet

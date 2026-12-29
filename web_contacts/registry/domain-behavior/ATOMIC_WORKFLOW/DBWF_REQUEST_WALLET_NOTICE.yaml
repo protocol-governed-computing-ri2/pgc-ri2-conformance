@@ -20,7 +20,8 @@ declaration:
         from: kyc_accepted
         to: wallet_notice_pending
   operation_identity: contacts.request_wallet_notice
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: reply_enroll_user_enrolled
       reply:
         contract: web_wallet::DBSC_ENROLL
@@ -28,26 +29,27 @@ declaration:
         inputs:
           - {input: contact, from: about}
         when: {in: [kyc_accepted]}
-      reason: "the person's wallets are open, so web_contacts tells them"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: wallet_notice_requested, result_class: accepted}
-    - {outcome: refused, result_class: refused}
-  steps:
+  GS:
+    - {path: reply_enroll_user_enrolled, reason: "the person's wallets are open, so web_contacts tells them"}
+  ST:
     - step: update_contact
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_CONTACT
       on:
         - {outcome: updated, next: {end: wallet_notice_requested}}
         - {outcome: [not_found, out_of_state, duplicate, conflict, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: wallet_notice_requested, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: wallet_notice_requested
     meaning: "web_wallet opened a person's wallets, and web_mail_client is asked to tell them."
     subject: contact
     carries:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
-  requests:
-    - contract: web_mail_client::DBSC_WALLET_NOTICE
+  RQ:
+    - request: wallet_notice
+      contract: web_mail_client::DBSC_WALLET_NOTICE
       on: wallet_notice_requested
       about: contact
       takes:

@@ -16,22 +16,20 @@ declaration:
     affects:
       - {target: web_wallet::DPRT_USER, change: created, to: active}
   operation_identity: wallet.enroll
-  starts:
+  refuses_with: Not authorized.
+  returns:
+    - {output: id, to: the id}
+  TI:
     - path: request_enroll
       service:
         contract: web_wallet::DBSC_ENROLL
-        from: web_wallet::DBAC_WEB_CONTACTS
         inputs:
           - {input: contact_reference, field: reference}
+  GS:
+    - path: request_enroll
+      from: web_wallet::DBAC_WEB_CONTACTS
       reason: "KYC accepted the person at web_contacts, and web_wallet trusts that decision"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: user_enrolled, result_class: accepted}
-    - {outcome: refused_already_enrolled, result_class: refused, says: This person is already enrolled.}
-    - {outcome: refused, result_class: refused}
-  returns:
-    - {output: id, to: the id}
-  steps:
+  ST:
     - step: create_user
       state: platform::PBSW_CREATE_RECORD
       record_type: web_wallet::DPRT_USER
@@ -41,7 +39,11 @@ declaration:
         - {outcome: created, next: {end: user_enrolled}}
         - {outcome: duplicate, next: {end: refused_already_enrolled}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: user_enrolled, result_class: accepted}
+    - {outcome: refused_already_enrolled, result_class: refused, says: This person is already enrolled.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: user_enrolled
     meaning: A person KYC accepted holds a new User_ID.
     subject: user

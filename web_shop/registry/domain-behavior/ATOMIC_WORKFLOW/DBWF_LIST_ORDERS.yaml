@@ -15,21 +15,20 @@ declaration:
       stage: {holds: text, required: false, when_empty: ""}
     reads: [web_shop::DPRT_ORDER]
   operation_identity: shop.list_orders
-  starts:
-    - path: command
-      command:
-        actors: [web_shop::DBAC_SHOPKEEPER, web_shop::DBAC_WAREHOUSE]
-        needs: [controls_the_address]
-        normalization:
-          - {input: stage, from: "the stage to list, or nothing for every order"}
-      reason: "the warehouse finds what to pick, and the shopkeeper sees what sold"
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: orders_listed, result_class: accepted}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: records, to: the records}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: stage, from: "the stage to list, or nothing for every order"}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPKEEPER, web_shop::DBAC_WAREHOUSE]
+      needs: [controls_the_address]
+      reason: "the warehouse finds what to pick, and the shopkeeper sees what sold"
+  ST:
     - step: read_order
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPRT_ORDER
@@ -42,7 +41,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: orders_listed}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: orders_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: orders_listed
     meaning: "The shopkeeper or the warehouse looked at the orders, and nothing changed."
     carries: {}

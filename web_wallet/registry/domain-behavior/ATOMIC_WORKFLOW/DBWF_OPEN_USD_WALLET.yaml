@@ -18,29 +18,27 @@ declaration:
     affects:
       - {target: web_wallet::DPRT_WALLET, change: created, to: open}
   operation_identity: wallet.open_usd
-  starts:
+  refuses_with: Not authorized.
+  returns:
+    - {output: id, to: the id}
+  TI:
     - path: command
       command:
-        actors: [web_wallet::DBAC_WALLET_OPERATOR]
-        needs: [controls_the_address]
         normalization:
           - {input: user, from: the User_ID the wallet opens under}
           - {input: kind, from: "the wallet's kind, USD when the entry is empty"}
-      reason: "enrollment opens a user's US dollar wallet (purpose.three_kinds); the wallet operator may open one again"
     - path: event_user_enrolled
       event:
-        event: "web_wallet::DBWF_ENROLL_USER#event/user_enrolled"
+        event: "web_wallet::DBWF_ENROLL_USER#EV/user_enrolled"
         inputs:
           - {input: user, carried: user}
-      reason: "every enrolled user needs a US dollar wallet, and nobody has to ask for it"
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: usd_wallet_opened, result_class: accepted, says: The USD wallet is open.}
-    - {outcome: refused_user_unknown, result_class: refused, says: No user has this User_ID.}
-    - {outcome: refused, result_class: refused}
-  returns:
-    - {output: id, to: the id}
-  steps:
+  GS:
+    - path: command
+      actors: [web_wallet::DBAC_WALLET_OPERATOR]
+      needs: [controls_the_address]
+      reason: "enrollment opens a user's US dollar wallet (purpose.three_kinds); the wallet operator may open one again"
+    - {path: event_user_enrolled, reason: "every enrolled user needs a US dollar wallet, and nobody has to ask for it"}
+  ST:
     - step: check_open_usd_wallet
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
@@ -65,7 +63,11 @@ declaration:
       on:
         - {outcome: created, next: {end: usd_wallet_opened}}
         - {outcome: [duplicate, refused], next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: usd_wallet_opened, result_class: accepted, says: The USD wallet is open.}
+    - {outcome: refused_user_unknown, result_class: refused, says: No user has this User_ID.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: usd_wallet_opened
     meaning: A user holds a US dollar wallet.
     subject: wallet

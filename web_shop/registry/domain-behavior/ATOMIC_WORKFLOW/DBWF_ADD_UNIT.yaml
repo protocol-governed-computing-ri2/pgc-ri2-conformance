@@ -18,24 +18,21 @@ declaration:
     affects:
       - {target: web_shop::DPRT_UNIT, change: created, to: on_shelf}
   operation_identity: shop.add_unit
-  starts:
+  refuses_with: Not authorized.
+  returns:
+    - {output: id, to: the id}
+  TI:
     - path: command
       command:
-        actors: [web_shop::DBAC_SHOPKEEPER]
-        needs: [controls_the_address]
         normalization:
           - {input: item, from: "the item's id"}
           - {input: barcode, from: "the unit's barcode"}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPKEEPER]
+      needs: [controls_the_address]
       reason: only the shopkeeper stocks the shelf
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: unit_added, result_class: accepted, says: The unit is on the shelf.}
-    - {outcome: refused_item_not_listed, result_class: refused, says: No item of the catalog has this id.}
-    - {outcome: refused_barcode_in_use, result_class: refused, says: A unit already has this barcode.}
-    - {outcome: refused, result_class: refused}
-  returns:
-    - {output: id, to: the id}
-  steps:
+  ST:
     - step: check_add_unit
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
@@ -59,7 +56,12 @@ declaration:
         - {outcome: created, next: {end: unit_added}}
         - {outcome: duplicate, next: {end: refused_barcode_in_use}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: unit_added, result_class: accepted, says: The unit is on the shelf.}
+    - {outcome: refused_item_not_listed, result_class: refused, says: No item of the catalog has this id.}
+    - {outcome: refused_barcode_in_use, result_class: refused, says: A unit already has this barcode.}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: unit_added
     meaning: The shopkeeper put a unit of an item on the shelf.
     subject: unit

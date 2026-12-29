@@ -14,7 +14,7 @@
    "outcome": "loop_detected"
   },
   {
-   "in": "web_fun::DBWF_COMPUTE_SEQUENCE#grant/command",
+   "in": "web_fun::DBWF_COMPUTE_SEQUENCE#GS/command",
    "killed_by": [
     21,
     22,
@@ -83,7 +83,7 @@
     24,
     27
    ],
-   "rule": "web_fun::DBWF_COMPUTE_SEQUENCE#grant/command"
+   "rule": "web_fun::DBWF_COMPUTE_SEQUENCE#GS/command"
   },
   {
    "holds_in": [
@@ -166,7 +166,7 @@
    "case": 1,
    "expect": {
     "announces": [
-     "web_fun::DBWF_COMPUTE_SEQUENCE#event/sequence_computed"
+     "web_fun::DBWF_COMPUTE_SEQUENCE#EV/sequence_computed"
     ],
     "gives": [
      7,
@@ -291,7 +291,7 @@
    "case": 4,
    "expect": {
     "announces": [
-     "web_fun::DBWF_COMPUTE_SEQUENCE#event/sequence_computed"
+     "web_fun::DBWF_COMPUTE_SEQUENCE#EV/sequence_computed"
     ],
     "gives": [
      1
@@ -645,7 +645,7 @@
    "case": 14,
    "expect": {
     "announces": [
-     "web_fun::DBWF_COMPUTE_SEQUENCE#event/sequence_computed"
+     "web_fun::DBWF_COMPUTE_SEQUENCE#EV/sequence_computed"
     ],
     "gives": [
      7,
@@ -924,7 +924,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#grant/command/role",
+   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#GS/command/role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -952,7 +952,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#grant/command/needs",
+   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#GS/command/needs",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -980,7 +980,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#grant/command/role",
+   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#GS/command/role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -1008,7 +1008,7 @@
     "step_budget": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#grant/command/role",
+   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#GS/command/role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {
@@ -1022,7 +1022,7 @@
    "case": 25,
    "expect": {
     "announces": [
-     "web_fun::DBWF_COMPUTE_SEQUENCE#event/sequence_computed"
+     "web_fun::DBWF_COMPUTE_SEQUENCE#EV/sequence_computed"
     ],
     "gives": [
      2,
@@ -1062,7 +1062,7 @@
    "case": 26,
    "expect": {
     "announces": [
-     "web_fun::DBWF_COMPUTE_SEQUENCE#event/sequence_computed"
+     "web_fun::DBWF_COMPUTE_SEQUENCE#EV/sequence_computed"
     ],
     "gives": null,
     "keeps": "the run, appended to the result log",
@@ -1113,7 +1113,7 @@
     "step_budget": "0"
    },
    "runs_against": "the component",
-   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#grant/command/role",
+   "stops_at": "web_fun::DBWF_COMPUTE_SEQUENCE#GS/command/role",
    "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE"
   },
   {

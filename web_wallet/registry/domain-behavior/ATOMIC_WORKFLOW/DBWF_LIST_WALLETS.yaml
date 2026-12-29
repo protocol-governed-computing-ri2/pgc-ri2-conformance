@@ -15,21 +15,20 @@ declaration:
       user: {holds: reference, of: web_wallet::DPRT_USER, required: false, when_empty: ""}
     reads: [web_wallet::DPRT_WALLET]
   operation_identity: wallet.list
-  starts:
-    - path: command
-      command:
-        actors: [web_wallet::DBAC_WALLET_OPERATOR]
-        needs: [controls_the_address]
-        normalization:
-          - {input: user, from: "the User_ID whose wallets to list, or nothing for every wallet"}
-      reason: only the wallet operator sees the wallets
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: wallets_listed, result_class: accepted}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: records, to: the records}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: user, from: "the User_ID whose wallets to list, or nothing for every wallet"}
+  GS:
+    - path: command
+      actors: [web_wallet::DBAC_WALLET_OPERATOR]
+      needs: [controls_the_address]
+      reason: only the wallet operator sees the wallets
+  ST:
     - step: read_wallet
       state: platform::PBSW_READ_RECORD
       record_type: web_wallet::DPRT_WALLET
@@ -42,7 +41,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: wallets_listed}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: wallets_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: wallets_listed
     meaning: "The wallet operator looked at the wallets, and nothing changed."
     carries: {}

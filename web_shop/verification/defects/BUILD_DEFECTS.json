@@ -12,7 +12,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: T1: web_shop::DBWF_SHIP_ORDER holds two start paths that take the same event, request, reply or deadline, and only one of them would hear it"
+  "names": "declaration.TI: T1: web_shop::DBWF_SHIP_ORDER holds two start paths that take the same event, request, reply or deadline, and only one of them would hear it"
  },
  {
   "name": "T2: an event path takes a record its event does not carry",
@@ -27,7 +27,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: T2: web_shop::DBWF_SHIP_ORDER takes an input from web_shop::DBWF_PAY_ORDER#event/order_paid that the event does not carry"
+  "names": "declaration.TI: T2: web_shop::DBWF_SHIP_ORDER takes an input from web_shop::DBWF_PAY_ORDER#EV/order_paid that the event does not carry"
  },
  {
   "name": "C1: an event path fills its workflow's key from no carried record",
@@ -42,7 +42,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: C1: web_shop::DBWF_SHIP_ORDER starts on web_shop::DBWF_PAY_ORDER#event/order_paid and fills its key from no record the event carries of the type the key takes"
+  "names": "declaration.TI: C1: web_shop::DBWF_SHIP_ORDER starts on web_shop::DBWF_PAY_ORDER#EV/order_paid and fills its key from no record the event carries of the type the key takes"
  },
  {
   "name": "W1: a join waits on a record its event does not carry",
@@ -57,7 +57,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: W1: web_shop::DBWF_SHIP_ORDER joins on a record its event does not carry, a state its lifecycle lacks, or a record type it neither reads nor changes"
+  "names": "declaration.TI: W1: web_shop::DBWF_SHIP_ORDER joins on a record its event does not carry, a state its lifecycle lacks, or a record type it neither reads nor changes"
  },
  {
   "name": "K10: a change to every record of one owner names a field that does not hold the owner",
@@ -102,7 +102,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: D1: web_shop::DBWF_EXPIRE_ORDER waits in a state its record type lacks or cannot leave, for no time, or without its key taking the record"
+  "names": "declaration.TI: D1: web_shop::DBWF_EXPIRE_ORDER waits in a state its record type lacks or cannot leave, for no time, or without its key taking the record"
  },
  {
   "name": "an order that frees its unit once it ships",
@@ -204,7 +204,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts: W2: event_order_paid of web_shop::DBWF_SHIP_ORDER can find its record in paid, shipped, and answers for shipped"
+  "names": "declaration.TI: W2: event_order_paid of web_shop::DBWF_SHIP_ORDER can find its record in paid, shipped, and answers for shipped"
  },
  {
   "name": "W3: a shipped order ships itself again",
@@ -228,11 +228,11 @@
    {
     "do": "replace",
     "file": "tools/lanes/ledger_to_behavior.py",
-    "old": "DBWF_{word(by).upper()}#event/{word(pol['event'])}",
-    "new": "DBWF_{word(by).upper()}#outcome/{word(pol['event'])}"
+    "old": "DBWF_{word(by).upper()}#EV/{word(pol['event'])}",
+    "new": "DBWF_{word(by).upper()}#TE/{word(pol['event'])}"
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.starts[1].event.event: 'web_shop::DBWF_PAY_ORDER#outcome/order_paid' does not fit fragment"
+  "names": "declaration.TI[1].event.event: 'web_shop::DBWF_PAY_ORDER#TE/order_paid' does not fit fragment"
  }
 ]

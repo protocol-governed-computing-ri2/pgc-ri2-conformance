@@ -8,34 +8,32 @@ envelope:
     proposed_by: forward_deployed_business_architect
     accepted_by: [web_mail_client_domain_owner]
 declaration:
-  realizes: web_mail_client::DBCC_OPEN_MESSAGE
-  inputs:
-    message: {holds: text, required: true}
-  outcomes:
-    - outcome: message_opened
-      failure: false
-      outputs:
-        attachment: {holds: yes_no, required: true}
-        date: {holds: text, required: true}
-        flagged: {holds: yes_no, required: true}
-        from: {holds: text, required: true}
-        has_text: {holds: yes_no, required: true}
-        message: {holds: text, required: true}
-        seen: {holds: yes_no, required: true}
-        subject: {holds: text, required: true}
-        text: {holds: text, required: true}
-        to: {holds: text, required: true}
-    - {outcome: no_such_message, failure: true, outputs: {}}
-    - {outcome: mailbox_refused_the_password, failure: true, outputs: {}}
-    - {outcome: mail_server_did_not_answer, failure: true, outputs: {}}
-  effect:
-    asks: open
-    external: observing
-    reaches: platform::PPOS_MAIL_SERVER
-  determinism:
-    captures: [outside]
-  idempotent: true
-  uses: [platform::PBCS_OBSERVE_EXTERNAL]
+  CC:
+    inputs:
+      message: {holds: text, required: true}
+    outcomes:
+      - outcome: message_opened
+        failure: false
+        outputs:
+          attachment: {holds: yes_no, required: true}
+          date: {holds: text, required: true}
+          flagged: {holds: yes_no, required: true}
+          from: {holds: text, required: true}
+          has_text: {holds: yes_no, required: true}
+          message: {holds: text, required: true}
+          seen: {holds: yes_no, required: true}
+          subject: {holds: text, required: true}
+          text: {holds: text, required: true}
+          to: {holds: text, required: true}
+      - {outcome: no_such_message, failure: true, outputs: {}}
+      - {outcome: mailbox_refused_the_password, failure: true, outputs: {}}
+      - {outcome: mail_server_did_not_answer, failure: true, outputs: {}}
+  BH:
+    effect: {asks: open, external: observing, reaches: platform::PPOS_MAIL_SERVER}
+    determinism: {captures: [outside]}
+    idempotent: true
+    uses: [platform::PBCS_OBSERVE_EXTERNAL]
+    blocks: [read]
   provenance:
     ledger: web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT
     answers:

@@ -15,32 +15,36 @@ declaration:
       contact: {by: current_email, holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
     reads: [web_contacts::DPRT_CONTACT]
   operation_identity: contacts.view
-  starts:
-    - path: command
-      command:
-        actors: [web_contacts::DBAC_PERSON, web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
-        needs: [controls_the_address]
-        normalization:
-          - {input: contact, from: "the contact's current email address"}
-      reason: "a person sees only their own contact; the administrator sees any"
   refuses_with: Not authorized.
-  outcomes:
-    - {outcome: contact_viewed, result_class: accepted}
-    - {outcome: refused, result_class: refused, says: Not authorized.}
   returns:
     - {output: record, to: the record}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: contact, from: "the contact's current email address"}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_PERSON, web_contacts::DBAC_CONTACTS_ADMINISTRATOR]
+      needs: [controls_the_address]
+      reason: "a person sees only their own contact; the administrator sees any"
+  ST:
     - step: read_contact
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
-      guard:
-        - {caller_is: contacts administrator}
-        - {field: current_email, equals: caller}
       visible: [first_name, middle_name, last_name, current_email, waiting_email, registration_email, web_wallet, stage]
       on:
         - {outcome: [found, listed], next: {end: contact_viewed}}
         - {outcome: [not_found, refused], next: {end: refused}}
-  announces:
+  GD:
+    - step: read_contact
+      any_of:
+        - {caller_is: contacts administrator}
+        - {field: current_email, equals: caller}
+  TE:
+    - {outcome: contact_viewed, result_class: accepted}
+    - {outcome: refused, result_class: refused, says: Not authorized.}
+  EV:
     event: contact_viewed
     carries: {}
   provenance:

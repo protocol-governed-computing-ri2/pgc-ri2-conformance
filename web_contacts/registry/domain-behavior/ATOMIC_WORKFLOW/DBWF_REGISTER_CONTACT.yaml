@@ -20,31 +20,24 @@ declaration:
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: created, to: awaiting_notice}
   operation_identity: contacts.register
-  starts:
+  refuses_with: Sign in with the email address you want to register.
+  returns:
+    - {output: id, to: the id}
+  TI:
     - path: command
       command:
-        actors: [web_contacts::DBAC_PERSON]
-        needs: [controls_the_address]
         normalization:
           - {input: first_name, from: "the person's first name"}
           - {input: middle_name, from: "the person's middle name"}
           - {input: last_name, from: "the person's last name"}
           - {input: current_email, from: the email address the person registers from}
           - {input: web_wallet, from: true when the person wants a wallet}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_PERSON]
+      needs: [controls_the_address]
       reason: "any person may register the address they signed in with. A caller who proves no address, asks in a role, is another member or enters another address gets status S0 (actor.contacts_administrator, policy.sign_in)"
-  refuses_with: Sign in with the email address you want to register.
-  outcomes:
-    - outcome: contact_registered
-      result_class: accepted
-      says: Thank you for registering.
-      adds: {when: "web_wallet == true", words: We will send another email after a wallet is set up.}
-    - outcome: refused_email_already_registered
-      result_class: refused
-      says: This address belongs to an existing registration. Sign in with your current address.
-    - {outcome: refused, result_class: refused}
-  returns:
-    - {output: id, to: the id}
-  steps:
+  ST:
     - step: check_register_contact
       check: platform::PBCS_CONDITION_EVALUATOR
       on:
@@ -60,19 +53,31 @@ declaration:
         - {input: current_email, from: request, field: current_email}
         - {input: web_wallet, from: request, field: web_wallet}
         - {input: registration_email, from: request, field: current_email}
-      guard:
-        - {field: current_email, equals: caller}
       on:
         - {outcome: created, next: {end: contact_registered}}
         - {outcome: duplicate, next: {end: refused_email_already_registered}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  GD:
+    - step: create_contact
+      any_of:
+        - {field: current_email, equals: caller}
+  TE:
+    - outcome: contact_registered
+      result_class: accepted
+      says: Thank you for registering.
+      adds: {when: "web_wallet == true", words: We will send another email after a wallet is set up.}
+    - outcome: refused_email_already_registered
+      result_class: refused
+      says: This address belongs to an existing registration. Sign in with your current address.
+    - {outcome: refused, result_class: refused}
+  EV:
     event: contact_registered
     subject: contact
     carries:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true, with: [web_wallet]}
-  requests:
-    - contract: web_mail_client::DBSC_NOTICE
+  RQ:
+    - request: notice
+      contract: web_mail_client::DBSC_NOTICE
       on: contact_registered
       about: contact
       takes:

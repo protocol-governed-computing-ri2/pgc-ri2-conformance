@@ -7,7 +7,7 @@
  },
  "planted_defects": [
   {
-   "in": "web_mail_client::DBWF_LIST_INBOX#grant/command",
+   "in": "web_mail_client::DBWF_LIST_INBOX#GS/command",
    "killed_by": [
     9
    ],
@@ -22,7 +22,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBWF_OPEN_MESSAGE#grant/command",
+   "in": "web_mail_client::DBWF_OPEN_MESSAGE#GS/command",
    "killed_by": [
     16
    ],
@@ -37,7 +37,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBWF_MARK_MESSAGE#grant/command",
+   "in": "web_mail_client::DBWF_MARK_MESSAGE#GS/command",
    "killed_by": [
     26
    ],
@@ -58,7 +58,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBWF_SEND_MESSAGE#grant/command",
+   "in": "web_mail_client::DBWF_SEND_MESSAGE#GS/command",
    "killed_by": [
     34
    ],
@@ -73,7 +73,7 @@
    "kind": "rule_removed"
   },
   {
-   "in": "web_mail_client::DBWF_SEND_NOTICE#grant/request_notice",
+   "in": "web_mail_client::DBWF_SEND_NOTICE#GS/request_notice",
    "killed_by": [
     36
    ],
@@ -95,7 +95,7 @@
    "refuses_in": [
     9
    ],
-   "rule": "web_mail_client::DBWF_LIST_INBOX#grant/command"
+   "rule": "web_mail_client::DBWF_LIST_INBOX#GS/command"
   },
   {
    "holds_in": [
@@ -125,7 +125,7 @@
    "refuses_in": [
     16
    ],
-   "rule": "web_mail_client::DBWF_OPEN_MESSAGE#grant/command"
+   "rule": "web_mail_client::DBWF_OPEN_MESSAGE#GS/command"
   },
   {
    "holds_in": [
@@ -156,7 +156,7 @@
    "refuses_in": [
     26
    ],
-   "rule": "web_mail_client::DBWF_MARK_MESSAGE#grant/command"
+   "rule": "web_mail_client::DBWF_MARK_MESSAGE#GS/command"
   },
   {
    "holds_in": [
@@ -205,7 +205,7 @@
    "refuses_in": [
     34
    ],
-   "rule": "web_mail_client::DBWF_SEND_MESSAGE#grant/command"
+   "rule": "web_mail_client::DBWF_SEND_MESSAGE#GS/command"
   },
   {
    "holds_in": [
@@ -229,7 +229,7 @@
    "refuses_in": [
     36
    ],
-   "rule": "web_mail_client::DBWF_SEND_NOTICE#grant/request_notice"
+   "rule": "web_mail_client::DBWF_SEND_NOTICE#GS/request_notice"
   }
  ],
  "run_cases": [
@@ -244,7 +244,7 @@
    "case": 1,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_LIST_INBOX#event/inbox_listed"
+     "web_mail_client::DBWF_LIST_INBOX#EV/inbox_listed"
     ],
     "gives": null,
     "keeps": "every mark unchanged, and a trail entry with S2 and the event inbox listed",
@@ -316,7 +316,7 @@
    "case": 2,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_LIST_INBOX#event/inbox_listed"
+     "web_mail_client::DBWF_LIST_INBOX#EV/inbox_listed"
     ],
     "gives": null,
     "keeps": "every mark unchanged, and a trail entry with S2 and the event inbox listed",
@@ -520,7 +520,7 @@
    "case": 6,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_LIST_INBOX#event/inbox_listed"
+     "web_mail_client::DBWF_LIST_INBOX#EV/inbox_listed"
     ],
     "gives": null,
     "keeps": "every mark unchanged, and a trail entry with S2 and the event inbox listed",
@@ -733,7 +733,7 @@
     "page": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBWF_LIST_INBOX#grant/command/role",
+   "stops_at": "web_mail_client::DBWF_LIST_INBOX#GS/command/role",
    "workflow": "web_mail_client::DBWF_LIST_INBOX"
   },
   {
@@ -747,7 +747,7 @@
    "case": 10,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_OPEN_MESSAGE#event/message_opened"
+     "web_mail_client::DBWF_OPEN_MESSAGE#EV/message_opened"
     ],
     "gives": null,
     "keeps": "every mark unchanged, and a trail entry with S2 and the event message opened",
@@ -1176,7 +1176,7 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBWF_OPEN_MESSAGE#grant/command/role",
+   "stops_at": "web_mail_client::DBWF_OPEN_MESSAGE#GS/command/role",
    "workflow": "web_mail_client::DBWF_OPEN_MESSAGE"
   },
   {
@@ -1190,7 +1190,7 @@
    "case": 17,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_MARK_MESSAGE#event/message_marked"
+     "web_mail_client::DBWF_MARK_MESSAGE#EV/message_marked"
     ],
     "gives": null,
     "keeps": "Bob's message read, and a trail entry with S3 and the event message marked",
@@ -1336,7 +1336,7 @@
    "case": 19,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_MARK_MESSAGE#event/message_marked"
+     "web_mail_client::DBWF_MARK_MESSAGE#EV/message_marked"
     ],
     "gives": null,
     "keeps": "Bob's message flagged and unread, and a trail entry with S3 and the event message marked",
@@ -1409,7 +1409,7 @@
    "case": 20,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_MARK_MESSAGE#event/message_marked"
+     "web_mail_client::DBWF_MARK_MESSAGE#EV/message_marked"
     ],
     "gives": null,
     "keeps": "Ann's message unread, and a trail entry with S3 and the event message marked",
@@ -1845,7 +1845,7 @@
     "message": "1"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBWF_MARK_MESSAGE#grant/command/role",
+   "stops_at": "web_mail_client::DBWF_MARK_MESSAGE#GS/command/role",
    "workflow": "web_mail_client::DBWF_MARK_MESSAGE"
   },
   {
@@ -1859,7 +1859,7 @@
    "case": 27,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_SEND_MESSAGE#event/message_sent"
+     "web_mail_client::DBWF_SEND_MESSAGE#EV/message_sent"
     ],
     "gives": null,
     "keeps": "one message in the sent folder, and a trail entry with S2 and the event message sent",
@@ -1905,7 +1905,7 @@
    "case": 28,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_SEND_MESSAGE#event/message_sent"
+     "web_mail_client::DBWF_SEND_MESSAGE#EV/message_sent"
     ],
     "gives": null,
     "keeps": "one message in the sent folder, to both addresses",
@@ -1951,7 +1951,7 @@
    "case": 29,
    "expect": {
     "announces": [
-     "web_mail_client::DBWF_SEND_MESSAGE#event/message_sent"
+     "web_mail_client::DBWF_SEND_MESSAGE#EV/message_sent"
     ],
     "gives": null,
     "keeps": "one message in the sent folder",
@@ -2208,7 +2208,7 @@
     "to": "friend@example.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBWF_SEND_MESSAGE#grant/command/role",
+   "stops_at": "web_mail_client::DBWF_SEND_MESSAGE#GS/command/role",
    "workflow": "web_mail_client::DBWF_SEND_MESSAGE"
   },
   {
@@ -2294,7 +2294,7 @@
     "text": ""
    },
    "runs_against": "the component",
-   "stops_at": "web_mail_client::DBWF_SEND_NOTICE#grant/command/role",
+   "stops_at": "web_mail_client::DBWF_SEND_NOTICE#GS/command/role",
    "workflow": "web_mail_client::DBWF_SEND_NOTICE"
   }
  ]

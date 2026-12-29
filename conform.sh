@@ -383,6 +383,9 @@ check "web_mail_client's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
 check "web_mail_client's release 0 builds from CR_0: its run cases pass on the stand-in mail server, only web_contacts asks for a notice, and a person reads the mailbox only while they hold the mailbox owner role" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$MD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/mail_releases"
+check "the inspector gives the fuel each component of web_mail_client used, with the workflow and the step it serves" '"step":"send_message","workflow":"web_mail_client::DBWF_SEND_MESSAGE"' \
+  "$W/pgc-ri2-snapshot/target/release/inspect" "$INTO/snapshots/signed_federated.0/web_mail_client/releases/0/binding" \
+  --evidence "$INTO/evidence" --token "$INTO/data/platform/operator.token" platform::PBRO_PROFILE system=web_mail_client
 }
 
 stream_wallet() {
@@ -412,12 +415,12 @@ check "only web_wallet's owner assigns a role" "Only the owner of web_wallet ass
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$GOMER' '$GOMER' 'wallet operator'; [ \$? -eq 1 ]"
 check "the owner assigns only a role web_wallet declares" "web_wallet declares no role shopkeeper" \
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' shopkeeper; [ \$? -eq 1 ]"
-check "a caller who only states a name starts nothing, whatever role they name" "#grant/command/needs: Not authorized" \
+check "a caller who only states a name starts nothing, whatever role they name" "#GS/command/needs: Not authorized" \
   "$X/run" "$WW" wallet.list --caller "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL
-check "a person who holds no role is refused acting in it" "#grant/command/role: You do not hold the role wallet operator" held_run
+check "a person who holds no role is refused acting in it" "#GS/command/role: You do not hold the role wallet operator" held_run
 check "the owner assigns the role, and the person then lists the wallets as the wallet operator" "wallets_listed \\(accepted\\)" \
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --signed-in '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
-check "the owner revokes the role, and the next request is refused" "#grant/command/role: You do not hold the role wallet operator" \
+check "the owner revokes the role, and the next request is refused" "#GS/command/role: You do not hold the role wallet operator" \
   bash -c "'$X/roles' revoke '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --signed-in '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
 check "web_wallet's store keeps each holding under a keyed reference, and no sign-in name" "^keyed$" \
   bash -c "grep -rq gomer '$RD' && echo plain || echo keyed"

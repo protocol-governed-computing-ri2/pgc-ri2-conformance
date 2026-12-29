@@ -15,22 +15,21 @@ declaration:
       stage: {holds: text, required: false, when_empty: ""}
     reads: [web_shop::DPRT_ORDER]
   operation_identity: shop.my_orders
-  starts:
-    - path: command
-      command:
-        actors: [web_shop::DBAC_SHOPPER]
-        needs: [controls_the_address]
-        normalization:
-          - {input: stage, from: "the stage to list, or nothing for every order"}
-        account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
-      reason: a customer sees only their own orders
   refuses_with: Only a customer may do this. Join the shop first.
-  outcomes:
-    - {outcome: my_orders_listed, result_class: accepted}
-    - {outcome: refused, result_class: refused}
   returns:
     - {output: records, to: the records}
-  steps:
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: stage, from: "the stage to list, or nothing for every order"}
+  GS:
+    - path: command
+      actors: [web_shop::DBAC_SHOPPER]
+      needs: [controls_the_address]
+      account: {record_type: web_shop::DPRT_CUSTOMER, field: contact_reference, if_none: refuse}
+      reason: a customer sees only their own orders
+  ST:
     - step: read_order
       state: platform::PBSW_READ_RECORD
       record_type: web_shop::DPRT_ORDER
@@ -43,7 +42,10 @@ declaration:
       on:
         - {outcome: [found, listed, not_found], next: {end: my_orders_listed}}
         - {outcome: refused, next: {end: refused}}
-  announces:
+  TE:
+    - {outcome: my_orders_listed, result_class: accepted}
+    - {outcome: refused, result_class: refused}
+  EV:
     event: my_orders_listed
     meaning: "A customer looked at their own orders, and nothing changed."
     carries: {}

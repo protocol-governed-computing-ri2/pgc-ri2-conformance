@@ -21,28 +21,21 @@ declaration:
         to: registered
         erases: [waiting_email]
   operation_identity: contacts.confirm_email
-  starts:
+  refuses_with: Not authorized.
+  TI:
     - path: command
       command:
-        actors: [web_contacts::DBAC_PERSON]
-        needs: [controls_the_address]
         normalization:
           - {input: contact, from: "the contact's current email address, which the new address replaces"}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_PERSON]
+      needs: [controls_the_address]
       reason: only a person who signed in with the new address has proved that it is theirs
-  refuses_with: Not authorized.
-  outcomes:
-    - {outcome: contact_email_changed, result_class: accepted, says: Your email address is changed.}
-    - {outcome: refused_wrong_stage, result_class: refused, says: You cannot change your email at this stage.}
-    - outcome: refused_email_already_registered
-      result_class: refused
-      says: This email address is already registered.
-    - {outcome: refused, result_class: refused, says: Not authorized.}
-  steps:
+  ST:
     - step: read_contact
       state: platform::PBSW_READ_RECORD
       record_type: web_contacts::DPRT_CONTACT
-      guard:
-        - {field: waiting_email, equals: caller}
       visible: [waiting_email]
       on:
         - {outcome: found, next: update_contact}
@@ -52,15 +45,27 @@ declaration:
       record_type: web_contacts::DPRT_CONTACT
       inputs:
         - {input: current_email, from: read_contact, field: waiting_email}
-      guard:
-        - {field: waiting_email, equals: caller}
       erases: [waiting_email]
       on:
         - {outcome: updated, next: {end: contact_email_changed}}
         - {outcome: [not_found, conflict, refused], next: {end: refused}}
         - {outcome: out_of_state, next: {end: refused_wrong_stage}}
         - {outcome: duplicate, next: {end: refused_email_already_registered}}
-  announces:
+  GD:
+    - step: read_contact
+      any_of:
+        - {field: waiting_email, equals: caller}
+    - step: update_contact
+      any_of:
+        - {field: waiting_email, equals: caller}
+  TE:
+    - {outcome: contact_email_changed, result_class: accepted, says: Your email address is changed.}
+    - {outcome: refused_wrong_stage, result_class: refused, says: You cannot change your email at this stage.}
+    - outcome: refused_email_already_registered
+      result_class: refused
+      says: This email address is already registered.
+    - {outcome: refused, result_class: refused, says: Not authorized.}
+  EV:
     event: contact_email_changed
     subject: contact
     carries:
