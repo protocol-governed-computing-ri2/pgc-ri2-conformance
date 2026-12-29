@@ -71,7 +71,7 @@ declaration:
     answers:
       - {question: O-1, digest: 5bcd871d5152d470ed5155272d5da38f0436b10f5f884399b5f406e7ab74de24}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
-      - {question: B-5, digest: 5d4dfb98d5c855f3f64594e18df894274988488ec2f1b5002040599bbe76d11c}
+      - {question: B-5, digest: 9ce99847490766f81437db32f8837b2b158aa0b5aa8d125c7a5f380375346cc4}
       - {question: B-6, digest: b924612b814e2d01cfd6395b02f7b6f42e53e90b7c283c9b15950a84a9e6cf86}
       - {question: O-4, digest: a3ffe2c5d319eca29570a7bdc2052e305c28ccf582b24b57889fe98a097ad74f}
       - {question: O-6, digest: 731634134d01ee859bcd95477deff692a5cd25b1a3d5b732aec8ace60e8ed5fb}

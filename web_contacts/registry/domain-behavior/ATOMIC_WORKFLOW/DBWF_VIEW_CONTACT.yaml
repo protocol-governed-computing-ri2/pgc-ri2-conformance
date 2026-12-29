@@ -26,7 +26,7 @@ declaration:
   refuses_with: Not authorized.
   outcomes:
     - {outcome: contact_viewed, result_class: accepted}
-    - {outcome: refused, result_class: refused}
+    - {outcome: refused, result_class: refused, says: Not authorized.}
   returns:
     - {output: record, to: the record}
   steps:
@@ -36,7 +36,7 @@ declaration:
       guard:
         - {caller_is: contacts administrator}
         - {field: current_email, equals: caller}
-      visible: [first_name, middle_name, last_name, current_email, registration_email, web_wallet, stage]
+      visible: [first_name, middle_name, last_name, current_email, waiting_email, registration_email, web_wallet, stage]
       on:
         - {outcome: [found, listed], next: {end: contact_viewed}}
         - {outcome: [not_found, refused], next: {end: refused}}
@@ -46,8 +46,8 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 0b634c90adef2129b0b56c4da6a27f50a761c6004f9ef7f9570479b13ddd5105}
+      - {question: O-1, digest: 86cddc70d163cf7d484248020301590ec49d68fdc8147a0a2d2fdabaecb1b378}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
       - {question: B-5, digest: 3f76f90e8eb597c612f32b456d6b460d12f9f3572e22187598e549c820ef6c7a}
-      - {question: B-6, digest: 53571ecea0291e678b538b17a6b20d84ff4a10753715f4e6b30346fb217e4cb9}
+      - {question: B-6, digest: b5b685ea1c461eddd935421a7fe8087e372187e1e09ed3a70d958cb68f8a1ee7}
       - {question: O-4, digest: b390ffefe8cb51880c7546e9e4583292ca3d17a7803d7b2b6db5183e4f81550b}

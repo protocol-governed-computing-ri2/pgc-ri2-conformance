@@ -19,7 +19,7 @@ declaration:
         change: forgotten
         from: [registered, awaiting_notice, notice_failed, notice_uncertain, kyc_accepted, kyc_rejected, wallet_notice_pending, wallet_holder]
         to: forgotten
-        erases: [first_name, middle_name, last_name, current_email, registration_email, kyc_grounds, wallet_address]
+        erases: [first_name, middle_name, last_name, current_email, waiting_email, registration_email, kyc_grounds, wallet_address]
   operation_identity: contacts.forget
   starts:
     - path: command
@@ -32,7 +32,7 @@ declaration:
   refuses_with: Not authorized.
   outcomes:
     - {outcome: contact_forgotten, result_class: accepted, says: The contact is forgotten.}
-    - {outcome: refused, result_class: refused}
+    - {outcome: refused, result_class: refused, says: Not authorized.}
   steps:
     - step: update_contact
       state: platform::PBSW_UPDATE_RECORD
@@ -40,7 +40,7 @@ declaration:
       guard:
         - {caller_is: contacts administrator}
         - {field: current_email, equals: caller}
-      erases: [first_name, middle_name, last_name, current_email, registration_email, kyc_grounds, wallet_address]
+      erases: [first_name, middle_name, last_name, current_email, waiting_email, registration_email, kyc_grounds, wallet_address]
       on:
         - {outcome: updated, next: {end: contact_forgotten}}
         - {outcome: [not_found, out_of_state, duplicate, conflict, refused], next: {end: refused}}
@@ -53,8 +53,8 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 0d8c5482af68d60f62fb4f0b8599b2584b9339d47ddf6c5687e1e308fac3e14d}
+      - {question: O-1, digest: 7ba309a2d3d3164e2603b7c8a5ca9e735d8d8c0e59cda63eef1465d938e487bf}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
       - {question: B-5, digest: d72ba2939ada17f2e231a686142b001fe01c16abe0f2e6df010c14a580d3861e}
-      - {question: B-6, digest: bc902481d6a2cf4b88dd9a92d4a37b097c60a7ee30abbd68cee96232f601f306}
+      - {question: B-6, digest: c1eeab2f2dd2fd3b91ab5b5697b32eb71043edc41aaa3b3950d49c43b3f7e68d}
       - {question: O-4, digest: 194bb2fc35de41f87deb7155a30aeab6615fc1e2dc063d539cffb016d926632d}

@@ -1,15 +1,15 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_POLICY
 name: web_contacts.1@signed_federated.0
-baseline: 1312f5f78d88c3bd1347fa4c2a5a1e5b2c5735129aab40dad4854c1e67a32694
+baseline: cb3f7cc3e280cbea559debf6c466e5ce9597d73282b12c4549e0d929136a1ddc
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: da4c7db84490d2ed3459ecdf0093aec3679dc5d5e60a708a8b3ed82615486d6e}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: 7c9dcac118ceeb0371d40034d3845f3490fda64a01c77915088e8adcb34f48c7}
-  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: 61749a1e021fb4a5b40cf68db43cb99c934a9e9c3c4a3a67e27037dd7ffb72e4}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 7d6fc772abceccd54af4ca887762255bc1809a7233dad611e20c54792ec3effd}
+  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: b337723415894f1656daa9d38a76c30b5a7c18977ed44f9ea116fbdeb4f00811}
+  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: 7e24b81bf319a7fa0f4fbb1d8b1c4e2413651fabc505d8f248b5ccca041ab78c}
   - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: 0f9733ce2d09fb5adef928feec7059030d007371b3aaaecf6e38188a001df54b}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
@@ -20,6 +20,7 @@ removes:
   - web_contacts::DBSC_REGISTRATION
   - web_contacts::DBWF_CHANGE_CONTACT_EMAIL
   - web_contacts::DBWF_COMPLETE_REGISTRATION
+  - web_contacts::DBWF_CONFIRM_CONTACT_EMAIL
   - web_contacts::DBWF_CONFIRM_NON_DELIVERY
   - web_contacts::DBWF_FAIL_NOTICE
   - web_contacts::DBWF_FORGET_CONTACT

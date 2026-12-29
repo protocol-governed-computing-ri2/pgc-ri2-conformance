@@ -88,12 +88,18 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "gomer.adams@omnibachi.org"}
   changes: []
 - case: 13
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
+  request: {contact: "liam.adams@omnibachi.org"}
+  changes: []
+- case: 14
   caller: ""
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 14
+- case: 15
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
@@ -101,50 +107,199 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}}
   request: {}
   changes: []
-- case: 15
+- case: 16
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
   request: {}
   changes: []
-- case: 16
+- case: 17
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-  request: {contact: "bachi.peachy@omnibachi.org", current email: "bachi.peachy+new@omnibachi.org"}
+  request: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}
   changes:
-    - {type: contact, change: updated, record: {current_email: "bachi.peachy+new@omnibachi.org"}}
-- case: 17
+    - {type: contact, change: updated, record: {waiting_email: "bachi.peachy+new@omnibachi.org"}}
+- case: 18
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-  request: {contact: "bachi.peachy@omnibachi.org", current email: "gomer.adams@omnibachi.org"}
-  changes: []
-- case: 18
+  request: {contact: "bachi.peachy@omnibachi.org", waiting email: "gomer.adams@omnibachi.org"}
+  changes:
+    - {type: contact, change: updated, record: {waiting_email: "gomer.adams@omnibachi.org"}}
+- case: 19
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-  request: {contact: "bachi.peachy@omnibachi.org", current email: "bachi.peachy@omnibachi"}
-  changes: []
-- case: 19
-  caller: ""
-  given:
-    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
-  request: {contact: "bachi.peachy@omnibachi.org", current email: "bachi.peachy+new@omnibachi.org"}
-  changes: []
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+other@omnibachi.org"}
+  changes:
+    - {type: contact, change: updated, record: {waiting_email: "bachi.peachy+other@omnibachi.org"}}
 - case: 20
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", current email: "bachi.peachy+new@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org", waiting email: "gomer.adams@omnibachi.org"}
+  changes:
+    - {type: contact, change: updated, record: {waiting_email: "gomer.adams@omnibachi.org"}}
+- case: 21
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+  request: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy@omnibachi"}
+  changes: []
+- case: 22
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+  request: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}
+  changes: []
+- case: 23
+  caller: ""
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+  request: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}
+  changes: []
+- case: 24
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
+    - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}, as: register_contact_case_wallet_left_out}
+  request: {contact: "gomer.adams@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}
+  changes: []
+- case: 25
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
+  request: {contact: "liam.adams@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}
+  changes: []
+- case: 26
+  caller: "bachi.peachy+new@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes:
+    - {type: contact, change: updated, record: {current_email: "bachi.peachy+new@omnibachi.org"}}
+- case: 27
+  caller: "liam.adams@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes: []
+- case: 28
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes: []
+- case: 29
+  caller: "bachi.peachy+new@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes: []
+- case: 30
+  caller: "bachi.peachy+new@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy+new@omnibachi.org", operation: confirm contact email, inputs: {contact: "bachi.peachy@omnibachi.org"}}
+  request: {contact: "bachi.peachy+new@omnibachi.org"}
+  changes: []
+- case: 31
+  caller: "bachi.peachy+new@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+other@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes: []
+- case: 32
+  caller: "gomer.adams@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "gomer.adams@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes: []
+- case: 33
+  caller: "bachi.peachy+new@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy+new@omnibachi.org", operation: confirm contact email, inputs: {contact: "bachi.peachy@omnibachi.org"}}
+  request: {contact: "bachi.peachy+new@omnibachi.org", waiting email: "bachi.peachy@omnibachi.org"}
+  changes:
+    - {type: contact, change: updated, record: {waiting_email: "bachi.peachy@omnibachi.org"}}
+- case: 34
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy+new@omnibachi.org", operation: confirm contact email, inputs: {contact: "bachi.peachy@omnibachi.org"}}
+    - {caller: "bachi.peachy+new@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy+new@omnibachi.org", waiting email: "bachi.peachy@omnibachi.org"}}
+  request: {contact: "bachi.peachy+new@omnibachi.org"}
+  changes:
+    - {type: contact, change: updated, record: {current_email: "bachi.peachy@omnibachi.org"}}
+- case: 35
+  caller: "liam.adams@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
+  request: {contact: "isha.adams@omnibachi.org"}
+  changes: []
+- case: 36
+  caller: ""
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes: []
+- case: 37
+  caller: "bachi.peachy+new@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes: []
+- case: 38
+  caller: "gomer.adams@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "gomer.adams@omnibachi.org"}}
+  request: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}
+  changes:
+    - {type: contact, change: created, record: {stage: awaiting_notice}}
+- case: 39
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy+new@omnibachi.org", operation: confirm contact email, inputs: {contact: "bachi.peachy@omnibachi.org"}}
   request: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 21
+- case: 40
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
@@ -152,13 +307,19 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 22
+- case: 41
   caller: ""
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 23
+- case: 42
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
+  request: {contact: "liam.adams@omnibachi.org"}
+  changes: []
+- case: 43
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
@@ -167,7 +328,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}
   changes:
     - {type: contact, change: created, record: {stage: awaiting_notice}}
-- case: 24
+- case: 44
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
@@ -176,72 +337,72 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "gomer.adams@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 25
+- case: 45
   caller: "web_fun"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 26
+- case: 46
   caller: "web_fun"
   given: []
   request: {current email: "liam.adams@omnibachi.org"}
   changes: []
-- case: 27
+- case: 47
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 28
+- case: 48
   caller: "web_fun"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
   request: {current email: "   "}
   changes: []
-- case: 29
+- case: 49
   caller: "web_mail_client"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: contact, change: updated, record: {stage: registered}}
-- case: 30
+- case: 50
   caller: "web_mail_client"
   given:
     - {caller: "gomer.adams@omnibachi.org", operation: register contact, inputs: {first name: "Gomer", last name: "Adams", current email: "gomer.adams@omnibachi.org"}, as: register_contact_case_wallet_left_out}
   request: {contact: "@register_contact_case_wallet_left_out"}
   changes:
     - {type: contact, change: updated, record: {stage: registered}}
-- case: 31
+- case: 51
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 32
+- case: 52
   caller: "web_mail_client"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: contact, change: updated, record: {stage: notice_failed}}
-- case: 33
+- case: 53
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 34
+- case: 54
   caller: "web_mail_client"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: contact, change: updated, record: {stage: notice_uncertain}}
-- case: 35
+- case: 55
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
@@ -250,21 +411,21 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: awaiting_notice}}
-- case: 36
+- case: 56
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: fail notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 37
+- case: 57
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 38
+- case: 58
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
@@ -273,54 +434,54 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: notice_failed}}
-- case: 39
+- case: 59
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: mark notice uncertain, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 40
+- case: 60
   caller: "web_mail_client"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 41
+- case: 61
   caller: "web_mail_client"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 42
+- case: 62
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 43
+- case: 63
   caller: "web_fun"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 44
+- case: 64
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 45
+- case: 65
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 46
+- case: 66
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
@@ -329,7 +490,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 47
+- case: 67
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
@@ -338,45 +499,47 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 48
+- case: 68
   caller: "web_mail_client"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "bachi.peachy@omnibachi.org", operation: forget contact, inputs: {contact: "bachi.peachy@omnibachi.org"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 49
+- case: 69
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", current email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy+new@omnibachi.org", operation: confirm contact email, inputs: {contact: "bachi.peachy@omnibachi.org"}}
   request: {contact: "bachi.peachy+new@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 50
+- case: 70
   caller: "bachi.peachy@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
-    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", current email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "bachi.peachy+new@omnibachi.org", operation: confirm contact email, inputs: {contact: "bachi.peachy@omnibachi.org"}}
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: forget contact, inputs: {contact: "bachi.peachy+new@omnibachi.org"}}
   request: {first name: "Liam", current email: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: created, record: {stage: awaiting_notice}}
-- case: 51
+- case: 71
   caller: "isha.adams@omnibachi.org"
   given:
     - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}}
   request: {first name: "Isha", last name: "Adams", current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 52
+- case: 72
   caller: "isha.adams@omnibachi.org"
   given: []
   request: {first name: "Isha", last name: "Adams", current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 53
+- case: 73
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -386,7 +549,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "passport checked"}
   changes:
     - {type: contact, change: updated, record: {stage: kyc_accepted, kyc_grounds: "passport checked"}}
-- case: 54
+- case: 74
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -394,7 +557,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "passport checked"}
   changes: []
-- case: 55
+- case: 75
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -402,7 +565,37 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", operation: register contact, inputs: {first name: "Bhash", last name: "Ganti", current email: "owner@omnibachi.org", web wallet: true}, as: register_contact_case_administrator_registers}
   request: {contact: "owner@omnibachi.org", KYC grounds: "passport checked"}
   changes: []
-- case: 56
+- case: 76
+  cr: 1
+  caller: "bachi.peachy@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+  request: {contact: "bachi.peachy@omnibachi.org", waiting email: "owner@omnibachi.org"}
+  changes:
+    - {type: contact, change: updated, record: {waiting_email: "owner@omnibachi.org"}}
+- case: 77
+  cr: 1
+  caller: "owner@omnibachi.org"
+  acting_as: "contacts administrator"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "owner@omnibachi.org"}}
+  request: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "passport checked"}
+  changes:
+    - {type: contact, change: updated, record: {stage: kyc_accepted, kyc_grounds: "passport checked"}}
+- case: 78
+  cr: 1
+  caller: "bachi.peachy+new@omnibachi.org"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: change contact email, inputs: {contact: "bachi.peachy@omnibachi.org", waiting email: "bachi.peachy+new@omnibachi.org"}}
+    - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "passport checked"}}
+  request: {contact: "bachi.peachy@omnibachi.org"}
+  changes: []
+- case: 79
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -412,7 +605,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 57
+- case: 80
   cr: 1
   caller: "web_fun"
   given:
@@ -421,7 +614,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "passport checked"}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 58
+- case: 81
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -431,7 +624,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "document expired"}
   changes:
     - {type: contact, change: updated, record: {stage: kyc_rejected, kyc_grounds: "document expired"}}
-- case: 59
+- case: 82
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -439,7 +632,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "document expired"}
   changes: []
-- case: 60
+- case: 83
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -447,7 +640,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", operation: register contact, inputs: {first name: "Bhash", last name: "Ganti", current email: "owner@omnibachi.org", web wallet: true}, as: register_contact_case_administrator_registers}
   request: {contact: "owner@omnibachi.org", KYC grounds: "passport checked"}
   changes: []
-- case: 61
+- case: 84
   cr: 1
   caller: "web_fun"
   given:
@@ -456,7 +649,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: reject KYC, inputs: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "document expired"}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 62
+- case: 85
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -466,7 +659,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 63
+- case: 86
   cr: 1
   caller: "web_wallet"
   given:
@@ -475,7 +668,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "passport checked"}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 64
+- case: 87
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -484,7 +677,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "passport checked"}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 65
+- case: 88
   cr: 1
   caller: "web_wallet"
   given:
@@ -494,7 +687,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: contact, change: updated, record: {stage: wallet_notice_pending}}
-- case: 66
+- case: 89
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -503,7 +696,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: accept KYC, inputs: {contact: "bachi.peachy@omnibachi.org", KYC grounds: "passport checked"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 67
+- case: 90
   cr: 1
   caller: "web_mail_client"
   given:
@@ -514,7 +707,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: contact, change: updated, record: {stage: wallet_holder}}
-- case: 68
+- case: 91
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -524,7 +717,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 69
+- case: 92
   cr: 1
   caller: "web_mail_client"
   given:
@@ -534,7 +727,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_wallet", operation: request wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 70
+- case: 93
   cr: 1
   caller: "web_wallet"
   given:
@@ -545,7 +738,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 71
+- case: 94
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -557,7 +750,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "bachi.peachy@omnibachi.org"}
   changes:
     - {type: contact, change: updated, record: {stage: forgotten}}
-- case: 72
+- case: 95
   cr: 1
   caller: "web_shop"
   given:
@@ -568,7 +761,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 73
+- case: 96
   cr: 1
   caller: "web_wallet"
   given:
@@ -579,7 +772,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete wallet notice, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {current email: "bachi.peachy@omnibachi.org"}
   changes: []
-- case: 74
+- case: 97
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -590,7 +783,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: forget_request, change: created, record: {stage: asked}}
-- case: 75
+- case: 98
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -599,7 +792,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 76
+- case: 99
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -609,7 +802,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachi.peachy@omnibachi.org", operation: forget contact, inputs: {contact: "bachi.peachy@omnibachi.org"}}
   request: {contact: "@register_contact_case_wants_wallet", member: "web_shop"}
   changes: []
-- case: 77
+- case: 100
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -618,7 +811,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachi.peachy@omnibachi.org", operation: forget contact, inputs: {contact: "bachi.peachy@omnibachi.org"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 78
+- case: 101
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -629,7 +822,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {contact: "@register_contact_case_wants_wallet"}
   changes:
     - {type: forget_request, change: created, record: {stage: asked}}
-- case: 79
+- case: 102
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -638,7 +831,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 80
+- case: 103
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -648,7 +841,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachi.peachy@omnibachi.org", operation: forget contact, inputs: {contact: "bachi.peachy@omnibachi.org"}}
   request: {contact: "@register_contact_case_wants_wallet", member: "web_wallet"}
   changes: []
-- case: 81
+- case: 104
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -657,7 +850,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachi.peachy@omnibachi.org", operation: forget contact, inputs: {contact: "bachi.peachy@omnibachi.org"}}
   request: {contact: "@register_contact_case_wants_wallet"}
   changes: []
-- case: 82
+- case: 105
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -669,7 +862,18 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes:
     - {type: forget_request, change: updated, record: {stage: settled}}
-- case: 83
+- case: 106
+  cr: 1
+  caller: "web_wallet"
+  given:
+    - {caller: "bachi.peachy@omnibachi.org", operation: register contact, inputs: {first name: "Bachi", last name: "Peachy", current email: "bachi.peachy@omnibachi.org", web wallet: true}, as: register_contact_case_wants_wallet}
+    - {caller: "web_mail_client", operation: complete registration, inputs: {contact: "@register_contact_case_wants_wallet"}}
+    - {caller: "bachi.peachy@omnibachi.org", operation: forget contact, inputs: {contact: "bachi.peachy@omnibachi.org"}}
+    - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: ask web_wallet to forget, inputs: {contact: "@register_contact_case_wants_wallet"}, as: ask_web_wallet_to_forget_case_asks_again}
+  request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
+  changes:
+    - {type: forget_request, change: updated, record: {stage: settled}}
+- case: 107
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -682,7 +886,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes:
     - {type: forget_request, change: updated, record: {stage: settled}}
-- case: 84
+- case: 108
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -694,7 +898,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: settle forget request, inputs: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}}
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes: []
-- case: 85
+- case: 109
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -704,7 +908,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: ask web_wallet to forget, inputs: {contact: "@register_contact_case_wants_wallet"}, as: ask_web_wallet_to_forget_case_asks_again}
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes: []
-- case: 86
+- case: 110
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -716,7 +920,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes:
     - {type: forget_request, change: updated, record: {stage: overdue}}
-- case: 87
+- case: 111
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -728,7 +932,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: settle forget request, inputs: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}}
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes: []
-- case: 88
+- case: 112
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:
@@ -738,7 +942,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "owner@omnibachi.org", acting_as: "contacts administrator", operation: ask web_wallet to forget, inputs: {contact: "@register_contact_case_wants_wallet"}, as: ask_web_wallet_to_forget_case_asks_again}
   request: {forget request: "@ask_web_wallet_to_forget_case_asks_again"}
   changes: []
-- case: 89
+- case: 113
   cr: 1
   caller: "owner@omnibachi.org"
   acting_as: "contacts administrator"
@@ -748,7 +952,7 @@ empty store. The requests under `given` are the requests of the cases the run ca
     - {caller: "bachi.peachy@omnibachi.org", operation: forget contact, inputs: {contact: "bachi.peachy@omnibachi.org"}}
   request: {}
   changes: []
-- case: 90
+- case: 114
   cr: 1
   caller: "bachi.peachy@omnibachi.org"
   given:

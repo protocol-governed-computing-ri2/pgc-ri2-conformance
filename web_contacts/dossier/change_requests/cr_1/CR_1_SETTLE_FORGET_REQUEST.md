@@ -36,6 +36,7 @@
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
 | `case.settles` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | The administrator settles it | `end.settled` |
+| `case.member_settles` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | web_wallet replies "settled" | `end.settled` |
 | `case.settles_overdue` | The request of `mark_forget_request_overdue/case.marks`, overdue | The administrator settles it | `end.settled` |
 | `case.settled_once` | The request of `case.settles`, settled | The administrator settles it again | `end.not_waiting` |
 | `case.person_may_not_settle` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | Bachi Peachy settles it | `rule.permission` |

@@ -18,11 +18,12 @@ shares:
 groups:
   themselves: {actors: [person], needs: [controls the address], limited_to: contact.current_email == actor.name}
   staff: {actors: [contacts administrator], needs: [controls the address]}
+  with the new address: {actors: [person], needs: [controls the address], limited_to: contact.waiting_email == actor.name}
 
 rules:
   valid_address:
     takes: [address]
-    holds: address.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
+    holds: address.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$') && !blank_inside(address)
     refuses_with: Please check your current email.
 
 waits:
@@ -48,6 +49,23 @@ starts:
     after: [register_contact/case.wants_wallet, complete_registration/case.notice_sent]
     given: >-
       the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  new address waits:
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.new_address_waits
+    given: >-
+      the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent,
+      whose new address waits as in change_contact_email/case.new_address_waits
+  email changed:
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.new_address_waits
+      - confirm_contact_email/case.confirms
+    given: >-
+      the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent,
+      with current email bachi.peachy+new@omnibachi.org as in confirm_contact_email/case.confirms
   awaiting notice:
     after: [register_contact/case.wants_wallet]
     given: the contact of register_contact/case.wants_wallet, awaiting notice
@@ -154,14 +172,12 @@ disclosure.own_registration:
   reason: the person learns that they need no second contact
 
 disclosure.address_in_use:
-  rests_on: privacy.address_in_use, change_contact_email/rule.email_taken
-  operation: change contact email
+  rests_on: privacy.address_in_use, confirm_contact_email/rule.email_taken
+  operation: confirm contact email
   outcome: refused, email already registered
   to: person
-  about: anyone
-  reason: >-
-    the person must choose another address; only a registered person can ask, and the activity trail keeps each
-    request
+  about: themselves
+  reason: the person proved the address, so they learn this about their own address alone, and must choose another
 
 profile.domain:
   rests_on: scope.owner
@@ -172,23 +188,25 @@ profile.problem:
   rests_on: >-
     purpose.summary, purpose.registration, purpose.outcomes, purpose.events_now, purpose.upkeep,
     purpose.fields_up_front, purpose.one_database, purpose.single_source, purpose.cast, scope.later,
-    policy.asks_notice, scope.first_response, policy.upkeep_from_registered
+    policy.asks_notice, scope.first_response, policy.upkeep_from_registered, policy.email_proof
   statement: >-
     A new person registers with a required first name, an optional middle and last name, a required current email,
     and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the
     current email that never changes. The service refuses a person already in the contacts database. A new person
     waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the
     person, and gives web_mail_client the address only while it sends. The notice's reply completes the
-    registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage.
-    A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one
-    database that people can read, keyed by the registration email. No other web_* domain serves a person who is not
-    registered.
+    registration, or leaves it failed or uncertain for the administrator. A registered person may ask for a new
+    current email, which counts only once they sign in with it and confirm it. A person may be forgotten at every
+    stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in
+    one database that people can read, keyed by the registration email. No other web_* domain serves a person who is
+    not registered.
   leaves_out:
     - KYC review, which CR_1 adds.
     - Opening a wallet, which web_wallet does after KYC.
     - The other members' check of each caller, which each member adds.
     - A forget request to another member, which CR_1 adds with web_wallet's enrollment.
     - A page that finds a person's own contact by the address they signed in with.
+    - A mail that tells the old address about a changed email.
 
 profile.owner:
   rests_on: scope.owner
@@ -218,7 +236,7 @@ profile.privacy:
   rests_on: >-
     record.contact.wallet_address, privacy.no_personal_details, policy.forget_frees, privacy.protected_fields
   feeds: []
-  personal_details: [first name, middle name, last name, current email, registration email]
+  personal_details: [first name, middle name, last name, current email, waiting email, registration email]
   never_in: [the contact id, the wallet address, an announcement, the activity trail, a log]
   other_people_see: none of them
   other_members_see: whether a caller is registered, and nothing else
@@ -258,7 +276,14 @@ profile.workflows:
   feeds: []
   items:
     - change: CR_0
-      workflow: [register contact, view contact, list contacts, change contact email, forget contact, verify person]
+      workflow:
+        - register contact
+        - view contact
+        - list contacts
+        - change contact email
+        - confirm contact email
+        - forget contact
+        - verify person
       plan: the contacts database
     - change: CR_0
       workflow:
@@ -294,10 +319,10 @@ subdomain.contacts:
 record.contact:
   rests_on: >-
     policy.one_record, record.contact.contact_id, record.contact.first_name, record.contact.middle_name,
-    record.contact.last_name, record.contact.current_email, record.contact.registration_email,
-    record.contact.web_wallet, record.contact.stage, record.contact.kyc_grounds, record.contact.wallet_address,
-    policy.email_taken, policy.email_key, policy.no_other_change, policy.email_prepared, policy.own_record,
-    privacy.protected_fields
+    record.contact.last_name, record.contact.current_email, record.contact.waiting_email,
+    record.contact.registration_email, record.contact.web_wallet, record.contact.stage, record.contact.kyc_grounds,
+    record.contact.wallet_address, policy.email_taken, policy.email_key, policy.no_other_change,
+    policy.email_prepared, policy.own_record, policy.email_proof, policy.waiting_email, privacy.protected_fields
   state: contact
   subdomain: contacts
   identity: an identifier the service assigns at registration; it never changes
@@ -316,6 +341,13 @@ record.contact:
       normalize: lower case trimmed
       names_principal: true
       protected: [contact details]
+    waiting email:
+      type: text
+      role: attribute
+      required: false
+      normalize: lower case trimmed
+      awaits_proof: true
+      protected: [contact details]
     registration email:
       type: text
       role: attribute
@@ -329,14 +361,14 @@ record.contact:
     KYC grounds: {type: text, role: attribute, required: false, protected: [identity check]}
     wallet address: {type: text, role: attribute, required: false, protected: [wallet link]}
     stage: {type: text, role: lifecycle, required: true}
-  written_by: [register contact, change contact email, forget contact]
+  written_by: [register contact, change contact email, confirm contact email, forget contact]
 
 lifecycle.contact:
   rests_on: >-
     record.contact.stage, transition.forget_any, transition.await_notice, transition.change_email,
-    policy.notice_stages, policy.upkeep_from_registered, workflow.change_contact_email, workflow.verify_person,
-    verify_person/step.registered_only, transition.complete, transition.fail, transition.uncertain,
-    transition.retry, transition.confirm
+    transition.confirm_email, policy.notice_stages, policy.upkeep_from_registered, workflow.change_contact_email,
+    workflow.confirm_contact_email, workflow.verify_person, verify_person/step.registered_only, transition.complete,
+    transition.fail, transition.uncertain, transition.retry, transition.confirm
   state: contact
   lifecycle:
     states: [awaiting notice, registered, notice failed, notice uncertain, deleted]
@@ -350,6 +382,7 @@ lifecycle.contact:
       - {from: notice failed, to: awaiting notice, by: retry notice}
       - {from: notice uncertain, to: notice failed, by: confirm non-delivery}
       - {from: registered, to: registered, by: change contact email}
+      - {from: registered, to: registered, by: confirm contact email}
       - {from: registered, to: deleted, by: forget contact}
       - {from: awaiting notice, to: deleted, by: forget contact}
       - {from: notice failed, to: deleted, by: forget contact}
@@ -394,6 +427,7 @@ request.activity_trail:
         - view contact
         - list contacts
         - change contact email
+        - confirm contact email
         - forget contact
         - verify person
         - complete registration
@@ -421,6 +455,7 @@ terms:
   middle name: {means: "The person's middle name, as typed, or nothing", rests_on: register_contact/middle_name}
   last name: {means: "The person's last name, as typed, or nothing", rests_on: register_contact/last_name}
   current email: Where the service writes to the person, in lower case. It may change
+  waiting email: A new email address that a person asked for and has not proved yet, in lower case
   registration email: >-
     The email address the person registered with, in lower case: the contact's key. It never changes
   web wallet:
@@ -475,7 +510,7 @@ workflow.register_contact:
       rests_on: current_email, rule.valid_email
   outcomes:
     contact registered: Thank you for registering.
-    refused, email already registered: This email address is already registered. Please log in.
+    refused, email already registered: This address belongs to an existing registration. Sign in with your current address.
     refused:
   refuses:
     refused, email already registered: current email
@@ -519,10 +554,10 @@ workflow.view_contact:
   does: read
   thing: contact
   inputs: {contact: {means: "the contact's current email address", by: current email, enters: the contact id}}
-  outcomes: [contact viewed, refused]
+  outcomes: {contact viewed: , refused: Not authorized.}
   finds: {contact: {missing: refused}}
-  visible: [first name, middle name, last name, current email, registration email, web wallet, stage]
-  sees: the contact's names, email addresses, web wallet choice and stage
+  visible: [first name, middle name, last name, current email, waiting email, registration email, web wallet, stage]
+  sees: the contact's names, its email addresses, the waiting one too, its web wallet choice and its stage
   event: contact viewed
   cases_rest_on: testing.cast, testing.defaults, testing.notation, policy.found_by_email
   rests_on: >-
@@ -562,36 +597,72 @@ workflow.change_contact_email:
   public_name: contacts.change_email
   who: themselves
   reason: >-
-    only the person changes their own current email; the staff and other members never do
+    only the person asks for their own new current email; the staff and other members never do
     (actor.contacts_administrator)
   does: change
   thing: contact
-  may_change: the current email
-  keeps: the contact id, the names, the registration email, the web wallet choice and the stage
+  may_change: the waiting email
+  keeps: the contact id, the names, the current email, the registration email, the web wallet choice and the stage
   inputs:
     contact: {means: "the contact's current email address", by: current email, enters: false}
-    current email: the new current email address
+    waiting email: the new email address
   rules:
     valid_email:
-      title: The new current email is valid
+      title: The new email address is valid
       uses: valid_address
-      address: current email
+      address: waiting email
       reason: one @, some text before it, and a domain with a dot after it
   outcomes:
-    contact email changed:
+    new email waiting: Sign in with your new address, and confirm it. Until then, nothing changes.
+    refused, wrong stage: You cannot change your email at this stage.
+    refused: Not authorized.
+  finds: {contact: {missing: refused, out_of_state: "refused, wrong stage"}}
+  affects: {contact: {change: waiting email, from: registered, to: registered}}
+  updates: the waiting email
+  event: {event: new email waiting, carries: [contact]}
+  cases_rest_on: testing.cast, testing.defaults, testing.notation, testing.after_notice, policy.found_by_email
+  rests_on: >-
+    policy.upkeep_refusal, step.wait, step.tells_nothing, policy.email_proof, policy.waiting_email,
+    workflow.change_contact_email, event.new_email_waiting, policy.check_order, input.start, contact, waiting_email,
+    rule.permission, rule.valid_email, rule.stage, end.waiting, policy.roles, policy.found_by_email,
+    policy.upkeep_from_registered
+
+workflow.confirm_contact_email:
+  public_name: contacts.confirm_email
+  who: with the new address
+  reason: only a person who signed in with the new address has proved that it is theirs
+  does: change
+  thing: contact
+  may_change: the current email, which takes the waiting email
+  keeps: the contact id, the names, the registration email, the web wallet choice and the stage
+  inputs:
+    contact:
+      means: the contact's current email address, which the new address replaces
+      by: current email
+      enters: the contact id
+  outcomes:
+    contact email changed: Your email address is changed.
+    refused, wrong stage: You cannot change your email at this stage.
     refused, email already registered: This email address is already registered.
-    refused:
+    refused: Not authorized.
   refuses:
     refused, email already registered: current email
-  finds: {contact: {missing: refused, out_of_state: refused}}
-  affects: {contact: {change: current email, from: registered, to: registered}}
-  updates: the current email
+  finds: {contact: {missing: refused, out_of_state: "refused, wrong stage"}}
+  affects:
+    contact:
+      change: current email
+      from: registered
+      to: registered
+      copies: {current email: waiting email}
+      erases: [waiting email]
+  updates: the current email and the waiting email
   event: {event: contact email changed, carries: [contact]}
   cases_rest_on: testing.cast, testing.defaults, testing.notation, testing.after_notice, policy.found_by_email
   rests_on: >-
-    policy.upkeep_refusal, step.replace, policy.email_taken, workflow.change_contact_email,
-    event.contact_email_changed, policy.check_order, input.start, contact, current_email, rule.permission,
-    rule.valid_email, rule.email_taken, end.changed, policy.roles, policy.found_by_email
+    policy.upkeep_refusal, step.replace, policy.email_taken, policy.email_proof, policy.waiting_email,
+    workflow.confirm_contact_email, event.contact_email_changed, policy.check_order, input.start, contact,
+    rule.permission, rule.stage, rule.email_taken, end.changed, policy.roles, policy.found_by_email,
+    policy.upkeep_from_registered
 
 workflow.forget_contact:
   public_name: contacts.forget
@@ -602,14 +673,14 @@ workflow.forget_contact:
   may_change: everything; forget deletes the contact
   keeps: nothing; the contact id is never given again
   inputs: {contact: {means: "the contact's current email address", by: current email, enters: the contact id}}
-  outcomes: {contact forgotten: The contact is deleted., refused: }
+  outcomes: {contact forgotten: The contact is deleted., refused: Not authorized.}
   finds: {contact: {missing: refused, out_of_state: refused}}
   affects:
     contact:
       change: deleted
       from: [registered, awaiting notice, notice failed, notice uncertain]
       to: deleted
-      erases: [middle name, last name, current email, registration email, KYC grounds, wallet address]
+      erases: [middle name, last name, current email, waiting email, registration email, KYC grounds, wallet address]
   updates: deletes the contact
   event: {event: contact forgotten, carries: [contact]}
   cases_rest_on: testing.after_notice, testing.defaults, policy.found_by_email
@@ -875,8 +946,8 @@ listener.notice_uncertain:
 rule.unique_email:
   title: No two contacts share an email address
   rests_on: >-
-    policy.email_taken, policy.email_key, policy.forget_frees, policy.email_as_written,
-    register_contact/rule.already_registered, change_contact_email/rule.email_taken
+    policy.email_taken, policy.email_key, policy.forget_frees, policy.email_as_written, policy.waiting_email,
+    register_contact/rule.already_registered, confirm_contact_email/rule.email_taken
   feeds: []
   label: platform constraint
   kind: record
@@ -941,6 +1012,15 @@ cases:
     request: {first name: Isha, last name: Adams, current email: isha.adams@omnibachi}
     refused_by: valid_email
     because: the domain holds no dot
+  register_contact/case.blank_inside_email:
+    title: The current email holds no blank of any kind
+    caller: isha.adams@omnibachi.org
+    start: no contacts
+    request: {first name: Isha, last name: Adams, current email: "isha<tab>.adams@omnibachi.org"}
+    refused_by: valid_email
+    runs_from: the state cases, SW-24, because no ledger holds a tab
+    because: a tab stands inside the address
+    feeds: []
   register_contact/case.name_symbols:
     title: A name holds no < > or @
     caller: liam.adams@omnibachi.org
@@ -989,6 +1069,13 @@ cases:
     request: {contact: gomer.adams@omnibachi.org}
     refused_by: grant
     because: the guard refuses a contact whose current email is not the caller's
+  view_contact/case.unknown_contact:
+    title: Nobody learns that an address has no contact
+    caller: bachi.peachy@omnibachi.org
+    start: one contact
+    request: {contact: liam.adams@omnibachi.org}
+    then: refused
+    because: the answer is the one another person's contact gets
   view_contact/case.unnamed_caller:
     title: A caller the platform cannot name may not view
     caller: ""
@@ -1011,18 +1098,18 @@ cases:
     request: {}
     refused_by: grant
     because: only the administrator lists contacts
-  change_contact_email/case.changes_email:
-    title: A person changes their current email
+  change_contact_email/case.new_address_waits:
+    title: A new address waits for its proof
     caller: person
     start: registered
-    request: {contact: bachi.peachy@omnibachi.org, current email: bachi.peachy+new@omnibachi.org}
-    then: contact email changed
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    then: new email waiting
     keeps: >-
-      the contact with current email bachi.peachy+new@omnibachi.org and registration email
+      the contact with waiting email bachi.peachy+new@omnibachi.org, current email and registration email
       bachi.peachy@omnibachi.org, and a trail entry
-    because: no contact uses the new address
-  change_contact_email/case.email_taken:
-    title: A new current email must be free
+    because: the person has not signed in with the new address yet
+  change_contact_email/case.taken_address_waits:
+    title: Nobody learns that a new address is taken
     caller: person
     after:
       - register_contact/case.wants_wallet
@@ -1031,34 +1118,201 @@ cases:
     given: >-
       the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with
       register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
-    request: {contact: bachi.peachy@omnibachi.org, current email: gomer.adams@omnibachi.org}
-    then: refused, email already registered
-    because: Gomer's contact uses the address
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: gomer.adams@omnibachi.org}
+    then: new email waiting
+    keeps: Bachi Peachy's contact with waiting email gomer.adams@omnibachi.org, and Gomer's contact as it was
+    because: the answer is the one a free address gets, and only Gomer can confirm theirs
+  change_contact_email/case.another_request:
+    title: The last request counts
+    caller: person
+    start: new address waits
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy+other@omnibachi.org}
+    then: new email waiting
+    keeps: the contact with waiting email bachi.peachy+other@omnibachi.org, and a trail entry
+    because: one contact has one waiting address
+  change_contact_email/case.free_address_waits:
+    title: An address nobody registered waits too
+    caller: person
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: gomer.adams@omnibachi.org}
+    then: new email waiting
+    keeps: the contact with waiting email gomer.adams@omnibachi.org, and a trail entry
+    because: Gomer has not registered, and the answer is the same
+    rests_on: register_contact/case.waiting_address_is_free, testing.cast, testing.defaults, testing.notation
   change_contact_email/case.invalid_email:
-    title: A new current email must be valid
+    title: A new email address must be valid
     caller: bachi.peachy@omnibachi.org
     start: registered
-    request: {contact: bachi.peachy@omnibachi.org, current email: bachi.peachy@omnibachi}
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy@omnibachi}
     refused_by: valid_email
     because: the domain holds no dot
+  change_contact_email/case.wrong_stage:
+    title: A person changes their email only once they are registered
+    caller: person
+    start: awaiting notice
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    then: refused, wrong stage
+    because: the contact still awaits its notice
   change_contact_email/case.unnamed_caller:
     title: A caller the platform cannot name may not change an email
     caller: ""
     start: one contact
-    request: {contact: bachi.peachy@omnibachi.org, current email: bachi.peachy+new@omnibachi.org}
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
     refused_by: grant
     because: the authorization refuses a request with no name
     rests_on: testing.cast, testing.defaults, testing.notation, policy.found_by_email
-  register_contact/case.registration_email_stays_taken:
-    title: A registration email stays taken after the current email changes
+  change_contact_email/case.another_contact:
+    title: A person may not change another's email
+    caller: bachi.peachy@omnibachi.org
+    start: two contacts
+    request: {contact: gomer.adams@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    refused_by: grant
+    because: the guard refuses a contact whose current email is not the caller's, at every stage
+  change_contact_email/case.unknown_contact:
+    title: The answer is the same for an address with no contact
+    caller: bachi.peachy@omnibachi.org
+    start: one contact
+    request: {contact: liam.adams@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    then: refused
+    because: the answer is the one another person's contact gets
+  confirm_contact_email/case.confirms:
+    title: A person confirms their new address
     caller: person
+    signed_in_as: bachi.peachy+new@omnibachi.org
+    start: new address waits
+    request: {contact: bachi.peachy@omnibachi.org}
+    then: contact email changed
+    keeps: >-
+      the contact with current email bachi.peachy+new@omnibachi.org, registration email bachi.peachy@omnibachi.org
+      and no waiting email, and a trail entry
+    because: the person signed in with the address that waits, and no contact uses it
+  confirm_contact_email/case.stranger:
+    title: Nobody confirms an address for somebody else
+    caller: liam.adams@omnibachi.org
+    start: new address waits
+    request: {contact: bachi.peachy@omnibachi.org}
+    refused_by: grant
+    because: the address that waits is not the one Liam signed in with
+  confirm_contact_email/case.old_address:
+    title: The old address confirms nothing
+    caller: bachi.peachy@omnibachi.org
+    start: new address waits
+    request: {contact: bachi.peachy@omnibachi.org}
+    refused_by: grant
+    because: only a sign-in with the new address proves it
+  confirm_contact_email/case.nothing_waits:
+    title: An address nobody asked for confirms nothing
+    caller: bachi.peachy+new@omnibachi.org
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org}
+    refused_by: grant
+    because: no address waits
+  confirm_contact_email/case.works_once:
+    title: A new address is confirmed once
+    caller: bachi.peachy+new@omnibachi.org
+    start: email changed
+    request: {contact: bachi.peachy+new@omnibachi.org}
+    refused_by: grant
+    because: no address waits any more
+  confirm_contact_email/case.last_request_counts:
+    title: Only the last new address counts
+    caller: bachi.peachy+new@omnibachi.org
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
-      - change_contact_email/case.changes_email
+      - change_contact_email/case.new_address_waits
+      - change_contact_email/case.another_request
     given: >-
-      the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent,
-      whose current email changed as in change_contact_email/case.changes_email
+      the contact of register_contact/case.wants_wallet, whose first new address of
+      change_contact_email/case.new_address_waits gave way to the second of change_contact_email/case.another_request
+    request: {contact: bachi.peachy@omnibachi.org}
+    refused_by: grant
+    because: the second address waits in place of the first
+  confirm_contact_email/case.taken_address:
+    title: An address that another contact holds is never taken
+    caller: person
+    signed_in_as: gomer.adams@omnibachi.org
+    after:
+      - register_contact/case.wants_wallet
+      - register_contact/case.wallet_left_out
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.taken_address_waits
+    given: >-
+      the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, where Bachi
+      Peachy asked for Gomer's address as in change_contact_email/case.taken_address_waits
+    request: {contact: bachi.peachy@omnibachi.org}
+    then: refused, email already registered
+    because: Gomer's own contact holds the address, and Gomer learns this about their own address alone
+  change_contact_email/case.first_address_again:
+    title: A person asks for their registration email again
+    caller: person
+    signed_in_as: bachi.peachy+new@omnibachi.org
+    start: email changed
+    request: {contact: bachi.peachy+new@omnibachi.org, waiting email: bachi.peachy@omnibachi.org}
+    then: new email waiting
+    keeps: >-
+      the contact with waiting email bachi.peachy@omnibachi.org and current email bachi.peachy+new@omnibachi.org, and
+      a trail entry
+    because: the first address waits like any other
+    rests_on: confirm_contact_email/case.back_to_the_first, testing.cast, testing.defaults, testing.notation
+  confirm_contact_email/case.back_to_the_first:
+    title: A person goes back to their registration email
+    caller: person
+    signed_in_as: bachi.peachy@omnibachi.org
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.new_address_waits
+      - confirm_contact_email/case.confirms
+      - change_contact_email/case.first_address_again
+    given: >-
+      the contact of register_contact/case.wants_wallet, whose current email changed as in
+      confirm_contact_email/case.confirms, and who asked for the registration email again as in
+      change_contact_email/case.first_address_again
+    request: {contact: bachi.peachy+new@omnibachi.org}
+    then: contact email changed
+    keeps: the contact with current email and registration email bachi.peachy@omnibachi.org, and a trail entry
+    because: the registration email is the contact's own, so nobody else holds it
+  confirm_contact_email/case.unknown_contact:
+    title: Nobody learns that an address to confirm has no contact
+    caller: liam.adams@omnibachi.org
+    start: one contact
+    request: {contact: isha.adams@omnibachi.org}
+    then: refused
+    because: the answer is the one another person's contact gets
+  confirm_contact_email/case.unnamed_caller:
+    title: A caller the platform cannot name confirms nothing
+    caller: ""
+    start: new address waits
+    request: {contact: bachi.peachy@omnibachi.org}
+    refused_by: grant
+    because: the authorization refuses a request with no name
+  view_contact/case.waiting_address_opens_nothing:
+    title: A waiting address opens no contact
+    caller: bachi.peachy+new@omnibachi.org
+    start: new address waits
+    request: {contact: bachi.peachy@omnibachi.org}
+    refused_by: grant
+    because: the person has not confirmed the address, so the contact is not theirs by it
+  register_contact/case.waiting_address_is_free:
+    title: A waiting address keeps nobody out
+    caller: person
+    signed_in_as: gomer.adams@omnibachi.org
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.free_address_waits
+    given: >-
+      the contact of register_contact/case.wants_wallet, where Bachi Peachy asked for Gomer's address as in
+      change_contact_email/case.free_address_waits
+    request: {first name: Gomer, last name: Adams, current email: gomer.adams@omnibachi.org}
+    then: contact registered
+    keeps: a contact at awaiting notice for Gomer, and a trail entry
+    because: a waiting email claims nothing
+  register_contact/case.registration_email_stays_taken:
+    title: A registration email stays taken after the current email changes
+    caller: person
+    start: email changed
     request: {first name: Bachi, last name: Peachy, current email: bachi.peachy@omnibachi.org}
     then: refused, email already registered
     because: the address is Bachi Peachy's registration email, the contact's key
@@ -1080,6 +1334,13 @@ cases:
     refused_by: grant
     because: the authorization refuses a request with no name
     rests_on: testing.cast, testing.defaults, testing.notation, policy.found_by_email
+  forget_contact/case.unknown_contact:
+    title: Nobody learns that an address to forget has no contact
+    caller: bachi.peachy@omnibachi.org
+    start: one contact
+    request: {contact: liam.adams@omnibachi.org}
+    then: refused
+    because: the answer is the one another person's contact gets
   register_contact/case.address_free_after_forget:
     title: A forgotten person's address is free again
     caller: person
@@ -1305,13 +1566,7 @@ cases:
   forget_contact/case.changed_email:
     title: The administrator forgets a person who changed their email
     caller: contacts administrator
-    after:
-      - register_contact/case.wants_wallet
-      - complete_registration/case.notice_sent
-      - change_contact_email/case.changes_email
-    given: >-
-      the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent,
-      with current email bachi.peachy+new@omnibachi.org as in change_contact_email/case.changes_email
+    start: email changed
     request: {contact: bachi.peachy+new@omnibachi.org}
     then: contact forgotten
     keeps: no contact, and a trail entry
@@ -1322,11 +1577,12 @@ cases:
     after:
       - register_contact/case.wants_wallet
       - complete_registration/case.notice_sent
-      - change_contact_email/case.changes_email
+      - change_contact_email/case.new_address_waits
+      - confirm_contact_email/case.confirms
       - forget_contact/case.changed_email
     given: >-
       the contact of register_contact/case.wants_wallet, which changed its email as in
-      change_contact_email/case.changes_email and was forgotten as in forget_contact/case.changed_email
+      confirm_contact_email/case.confirms and was forgotten as in forget_contact/case.changed_email
     request: {first name: Liam, current email: bachi.peachy@omnibachi.org}
     then: contact registered
     keeps: a new contact at awaiting notice, with a new contact id and registration email bachi.peachy@omnibachi.org

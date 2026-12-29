@@ -38,9 +38,10 @@
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
 | `case.person_forgets` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | Bachi Peachy asks to be forgotten | `end.forgotten` |
+| `case.unknown_contact` | Bachi Peachy registered | Bachi Peachy asks to forget the contact of `liam.adams@omnibachi.org`, whom nobody registered | `rule.permission` |
 | `case.unnamed_caller` | Bachi Peachy registered | A caller the platform cannot name asks to forget Bachi Peachy | `rule.permission` |
 | `case.administrator_forgets` | Gomer registered and completed as in `complete_registration/case.gomer_notice_sent` | The administrator forgets Gomer | `end.forgotten` |
 | `case.notice_waits` | Bachi Peachy registered, awaiting notice | Bachi Peachy asks to be forgotten | `end.forgotten` |
 | `case.notice_failed` | Bachi Peachy's notice failed as in `fail_notice/case.notice_not_sent` | The administrator forgets her | `end.forgotten` |
 | `case.notice_uncertain` | Bachi Peachy's notice is uncertain as in `mark_notice_uncertain/case.answer_lost` | The administrator forgets her | `end.forgotten` |
-| `case.changed_email` | Bachi Peachy registered, completed, then changed her email to `bachi.peachy+new@omnibachi.org` | The administrator forgets her | `end.forgotten` |
+| `case.changed_email` | Bachi Peachy registered, completed, then changed their email to `bachi.peachy+new@omnibachi.org` as in `confirm_contact_email/case.confirms` | The administrator forgets her | `end.forgotten` |

@@ -22,6 +22,7 @@ stateDiagram-v2
     notice_failed --> awaiting_notice : retry notice
     notice_uncertain --> notice_failed : confirm non-delivery
     registered --> registered : change contact email
+    registered --> registered : confirm contact email
     registered --> deleted : forget contact
     awaiting_notice --> deleted : forget contact
     notice_failed --> deleted : forget contact

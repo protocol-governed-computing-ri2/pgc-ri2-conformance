@@ -26,6 +26,13 @@ declaration:
       normalize: lower_case_trimmed
       names_principal: true
       protected: [contact_details]
+    - name: waiting_email
+      type: text
+      role: attribute
+      required: false
+      normalize: lower_case_trimmed
+      protected: [contact_details]
+      awaits_proof: true
     - name: registration_email
       type: text
       role: attribute
@@ -66,4 +73,4 @@ declaration:
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: C-1, digest: 7bc1f8fa4755aefc77b9b4b40147e4501ad4d13d5260ee0faea975c5f4a5a90d}
+      - {question: C-1, digest: 4ce940a40c16b5f51dd525f981848247b2b8737a44ad4385172e9bc7fc193047}

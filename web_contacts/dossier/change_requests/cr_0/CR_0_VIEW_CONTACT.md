@@ -23,7 +23,7 @@
 
 ### What happens after the checks pass
 
-1. `step.show` · The service shows the contact's names, email addresses, web wallet choice and stage. It never shows the KYC grounds or the wallet address. It announces `event.contact_viewed`.
+1. `step.show` · The service shows the contact's names, its email addresses, the waiting one too, its web wallet choice and its stage. It never shows the KYC grounds or the wallet address. It announces `event.contact_viewed`.
 
 | Name | Outcome | What the caller sees | What changes |
 | --- | --- | --- | --- |
@@ -38,4 +38,6 @@
 | --- | --- | --- | --- |
 | `case.own_contact` | Bachi Peachy registered | Bachi Peachy views her contact | `end.viewed` |
 | `case.another_contact` | Bachi Peachy and Gomer registered | Bachi Peachy views Gomer's contact | `rule.permission` |
+| `case.unknown_contact` | Bachi Peachy registered | Bachi Peachy views the contact of `liam.adams@omnibachi.org`, whom nobody registered | `rule.permission`, word for word the answer of the case above |
+| `case.waiting_address_opens_nothing` | Bachi Peachy asked for a new address as in `change_contact_email/case.new_address_waits` | Bachi Peachy, signed in with the new address, views their contact | `rule.permission` |
 | `case.unnamed_caller` | Bachi Peachy registered | A caller the platform cannot name views Bachi Peachy's contact | `rule.permission` |

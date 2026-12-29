@@ -770,7 +770,66 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.steps: S13: a guard of web_contacts::DBWF_CHANGE_CONTACT_EMAIL compares the caller with current_email, which web_contacts::DPRT_CONTACT does not say names a person"
+  "names": "declaration.steps: S13: a guard of web_contacts::DBWF_CHANGE_CONTACT_EMAIL compares the caller with current_email, and web_contacts::DPRT_CONTACT says neither that it names a person nor that it awaits their proof"
+ },
+ {
+  "name": "S13: a name that awaits its proof keeps everybody else from it",
+  "law": "S13",
+  "rule": "owner_checked",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "            field[\"awaits_proof\"] = bool(f[\"awaits_proof\"])\n",
+    "new": "            field[\"awaits_proof\"] = bool(f[\"awaits_proof\"])\n            field[\"unique_within\"] = \"service\"\n"
+   }
+  ],
+  "expect": "refused at stage 3, the policy seal: the cause is construction or a check",
+  "names": "declaration.fields: S13: field waiting_email awaits its proof, so it holds text, names nobody yet and is unique within nothing"
+ },
+ {
+  "name": "S7: a step takes from a read a field the read does not show",
+  "rule": "closed_contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"visible\": [plain(word(src)) for src in dict.fromkeys(kept)],",
+    "new": "\"visible\": [],"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: S7: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL gives platform::PBSW_UPDATE_RECORD an input that is no field of web_contacts::DPRT_CONTACT, or that resolves to nothing"
+ },
+ {
+  "name": "P3: a step puts a protected address into a field that another class protects",
+  "law": "P3",
+  "rule": "disclosed_by_rule",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_models.py",
+    "old": "            field[\"protected\"] = words(f[\"protected\"])\n",
+    "new": "            field[\"protected\"] = [\"names\"] if name == \"current email\" else words(f[\"protected\"])\n"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.steps: P3: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL puts waiting_email, which contact_details protects, into current_email of web_contacts::DPRT_CONTACT, which that class does not protect"
+ },
+ {
+  "name": "P3: whoever holds a waiting address reads more of the contact than that address",
+  "law": "P3",
+  "rule": "disclosed_by_rule",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "tools/lanes/ledger_to_behavior.py",
+    "old": "\"visible\": [plain(word(src)) for src in dict.fromkeys(kept)],",
+    "new": "\"visible\": [*[plain(word(src)) for src in dict.fromkeys(kept)], plain(\"first_name\")],"
+   }
+  ],
+  "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
+  "names": "declaration.starts: P3: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL shows first_name to person, and no disclosure lets person learn names about anyone"
  },
  {
   "name": "W2: a reply counts on a later path that its workflow lacks",

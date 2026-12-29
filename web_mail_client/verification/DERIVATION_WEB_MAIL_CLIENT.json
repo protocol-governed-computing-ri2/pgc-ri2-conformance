@@ -29,8 +29,8 @@
     }
    ],
    "module": "7fb40586e846a9af43b2d56b20964ba51c8914cca6cb4f37f4535fa81d7c55ec",
-   "record": "6e14727ea961da64d3fe7f1c400f1a0a4f9af79f220aa19df25a51f694d78002",
-   "snapshot": "439cb4949b500ba63f5579fcd35ad47e26a167b5a24e08338339c344ae86f969",
+   "record": "018b5f51d14ea140a20a7bb7139c7473ca665292c377c0987467504877537099",
+   "snapshot": "1ec8b0bc16aae307c769e5486f33537acbf9abb5ff263b4ed316f885267e8808",
    "why": ""
   },
   {
@@ -56,8 +56,8 @@
     }
    ],
    "module": "30035848f7bfbf979d5f5f0c0a8c11f6cfdd5cd71971fa3cb75aa252f07c45f5",
-   "record": "67bb4bc7443f05ff20e162ee6ef65d82eb423b08dbca66522ce9e87f4c22a5b4",
-   "snapshot": "439cb4949b500ba63f5579fcd35ad47e26a167b5a24e08338339c344ae86f969",
+   "record": "a6695ce5619e02024247b95d08a8407da5df69a2f093b412fd8f3b2762c4c6cd",
+   "snapshot": "1ec8b0bc16aae307c769e5486f33537acbf9abb5ff263b4ed316f885267e8808",
    "why": ""
   },
   {
@@ -80,8 +80,8 @@
     }
    ],
    "module": "4b1d0ff37aa342acd3058a4ec72ec320a39e42181556dfa5716d6d6641dfe163",
-   "record": "824c5d7f85612ead177ce6a63fcf11a7850af81533d60bab75281de2bee37d01",
-   "snapshot": "439cb4949b500ba63f5579fcd35ad47e26a167b5a24e08338339c344ae86f969",
+   "record": "bbecbe6d4b406d696b7c0ff529558ddb82564cd57169cffbe8ee5d5253a928e4",
+   "snapshot": "1ec8b0bc16aae307c769e5486f33537acbf9abb5ff263b4ed316f885267e8808",
    "why": ""
   },
   {
@@ -104,8 +104,8 @@
     }
    ],
    "module": "206ed56fd2987c7d33aac69e4207e95ffc5f12a5d514f938cc87413933d6507f",
-   "record": "920e3f1ee1e95f0c59de119d8f7664662c043fc179a1ee443e3125cc8c78529d",
-   "snapshot": "439cb4949b500ba63f5579fcd35ad47e26a167b5a24e08338339c344ae86f969",
+   "record": "e116ea00e3a931b1095b338c386e7df7744f6a040fbea48a53b86c1628bf7530",
+   "snapshot": "1ec8b0bc16aae307c769e5486f33537acbf9abb5ff263b4ed316f885267e8808",
    "why": ""
   },
   {
@@ -127,8 +127,8 @@
     }
    ],
    "module": "a3cdf0f59770caa3754c5c2f710ba252504a87b2e51fe64029b7d2ecd92af3f4",
-   "record": "0495a4b33d0e39b4d0d777dbc3ab84193a7c5e66ed6007349aa0be70e41eb064",
-   "snapshot": "439cb4949b500ba63f5579fcd35ad47e26a167b5a24e08338339c344ae86f969",
+   "record": "7b67d3e14462625d2cbaa3c4c0fd93fc412e6e513e928ef398c34293498eb87f",
+   "snapshot": "1ec8b0bc16aae307c769e5486f33537acbf9abb5ff263b4ed316f885267e8808",
    "why": ""
   }
  ],
@@ -594,7 +594,7 @@
    ],
    "identity": "web_mail_client::DERB_LIST_INBOX",
    "kind": "domain_realization_binding",
-   "sha256": "77e495376cb44c1653ab2deafd1ae23fec692cee3dd8ac7c4fc5d5e5ae3f6ec4"
+   "sha256": "f7aa490dddcb5074b82829d0670f94fc49752a57166b54c62340217dca8e4f83"
   },
   {
    "answers": [
@@ -609,7 +609,7 @@
    ],
    "identity": "web_mail_client::DERB_MARK_MESSAGE",
    "kind": "domain_realization_binding",
-   "sha256": "c5db4d6e497ef7b097353ea694a684c70d0530bd2af8b828269de4a99c5a1b41"
+   "sha256": "b2d1fed2d9fa4f9338cd05372f75b9fb09abbc427d00e1031e8441b1d9a3a4b2"
   },
   {
    "answers": [
@@ -624,7 +624,7 @@
    ],
    "identity": "web_mail_client::DERB_OPEN_MESSAGE",
    "kind": "domain_realization_binding",
-   "sha256": "87df9e344ff36230372e335c31920d02929cfb02e96d3692369d3e796e96da90"
+   "sha256": "7e4747ba04e16536da67de2033044872803b53f49dc07d42f557a5f165f9b6b5"
   },
   {
    "answers": [
@@ -639,7 +639,7 @@
    ],
    "identity": "web_mail_client::DERB_SEND_MESSAGE",
    "kind": "domain_realization_binding",
-   "sha256": "e64efd308374cc8fef8739ae6010c583d31eb1a5fc78721c390ae2d54aa44f13"
+   "sha256": "c5fc72c73cdbb50074c816c9d5b51fe98eaf83d2f37ff9fc0f3f8e5d244f6dc7"
   },
   {
    "answers": [
@@ -654,7 +654,7 @@
    ],
    "identity": "web_mail_client::DERB_SEND_NOTICE",
    "kind": "domain_realization_binding",
-   "sha256": "86a2a071c6399be3920291ea0d00dd2117345e71564a47cbb9f6329e0f6038d6"
+   "sha256": "41f3ae4d902696f78d9929085927b48471050b1194e672215aaf0dd6ef180b6d"
   },
   {
    "answers": [
@@ -795,7 +795,7 @@
  ],
  "generators": [
   {
-   "sha256": "df020d4280a9bb16cc03151156ecec7456ca3fe87dc2ffe410cdc5de0580fe5d",
+   "sha256": "aa9b77d479619894b71cb141a8183c6c47ab7c397075546a4a34d07bde12e40e",
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
@@ -803,11 +803,11 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "10687fbd15627ebaec56b3241b3e90eeb7e40bb394338e1439bcf50374681892",
+   "sha256": "02d7cad3215db8602d8bca18fd31b34907484a636a116f16f7d85245db8931a3",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
-   "sha256": "3ac739a66a08338876b5b3ae3dd7f8a1267111958e5687639048d15db18fa6b0",
+   "sha256": "5127fcf6e8d21610b5fda08d43b89685e3552775b91e1e7747991f35e480d95c",
    "tool": "tools/lanes/ledger_to_run_cases.py"
   }
  ],
@@ -841,7 +841,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "66b79a3639dc9c932c9facb6808aadd0929973ef90b4ba60d14951729d9489e6",
+   "answer_sha256": "2ef46a47c1e75c2b0eb497e65c3ce8c563f1893ae37ad87b95968de141923ba7",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -930,7 +930,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "177216abb7ccb0cfecd605f7fe5ea1ecc1b4bbf2255f9bc0257cc87cc56c4870",
+   "answer_sha256": "707289075bc84e944addf6b91b9b5c5e20d8ef8ebf862e7bfce04d3968dfc3ca",
    "inputs": {
     "identity": "platform::PPKD_ATOMIC_WORKFLOW"
    },
@@ -954,7 +954,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_MAIL_CLIENT.md",
   "identity": "web_mail_client::DOMAIN_LEDGER_WEB_MAIL_CLIENT",
-  "sha256": "3dc8b335b5d88b031eafaa8d23b585f73bfdc12ca3103a821ebb09f9b8deee28"
+  "sha256": "f2cdcf82cf99ad8a4197be18b744c3c7115c2d4c873995de031f06e6b6eea2c3"
  },
  "measures": {
   "declaration": {
@@ -985,13 +985,13 @@
   {
    "cases_held": 36,
    "counts": true,
-   "record": "7698544d0f8ce2588ccdd54c1c779b3fffed50b0c71253497299107a8172c443",
-   "snapshot": "7e82c2feefb26d04867c9bb1c247fcf96622a8e230768bad22b1b55bf7655ca8",
+   "record": "9fa5380678572e5df428d0cbc39f31ad35ae089b0089dd94ddac5ded5ff68516",
+   "snapshot": "1ba79268d19035794731e033c51b0379686f5e36293aea99471ba6682c45ce74",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "d87a01dd2b845a52dc24f420c81c23d3c831211cab528380ae850aa4047ecf26"
+  "sha256": "7f65b6bd9d458ec353ac05aa5402a7a259169affe17b30f8928523920369bc02"
  }
 }

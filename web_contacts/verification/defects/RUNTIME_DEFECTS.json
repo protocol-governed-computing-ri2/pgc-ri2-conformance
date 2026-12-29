@@ -2,7 +2,7 @@
  "domain": "web_contacts",
  "cases": [
   {
-   "name": "two people register, and each changes their own address",
+   "name": "two people register, and one of them moves to a new address",
    "expect": null,
    "steps": [
     {
@@ -43,7 +43,15 @@
      "operation": "contacts.change_email",
      "request": {
       "contact": "liam.adams@omnibachi.org",
-      "current_email": "liam@omnibachi.org"
+      "waiting_email": "liam@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "liam@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "liam.adams@omnibachi.org"
      },
      "expect": "contact_email_changed"
     }
@@ -143,7 +151,7 @@
      "operation": "contacts.change_email",
      "request": {
       "contact": "bachi.peachy@omnibachi.org",
-      "current_email": "mine@omnibachi.org"
+      "waiting_email": "mine@omnibachi.org"
      },
      "expect": "refused",
      "refused_by": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard/update_contact",

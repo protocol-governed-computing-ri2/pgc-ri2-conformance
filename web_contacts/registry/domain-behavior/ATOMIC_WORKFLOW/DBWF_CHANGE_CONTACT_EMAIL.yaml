@@ -13,10 +13,10 @@ declaration:
     operation: change_contact_email
     inputs:
       contact: {by: current_email, holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
-      current_email: {holds: text, required: true}
+      waiting_email: {holds: text, required: true}
     key: contact
     affects:
-      - {target: web_contacts::DPRT_CONTACT, change: current email, from: registered, to: registered}
+      - {target: web_contacts::DPRT_CONTACT, change: waiting email, from: registered, to: registered}
   operation_identity: contacts.change_email
   starts:
     - path: command
@@ -25,15 +25,15 @@ declaration:
         needs: [controls_the_address]
         normalization:
           - {input: contact, from: "the contact's current email address"}
-          - {input: current_email, from: the new current email address}
-      reason: "only the person changes their own current email; the staff and other members never do (actor.contacts_administrator)"
+          - {input: waiting_email, from: the new email address}
+      reason: "only the person asks for their own new current email; the staff and other members never do (actor.contacts_administrator)"
   refuses_with: Not authorized.
   outcomes:
-    - {outcome: contact_email_changed, result_class: accepted}
-    - outcome: refused_email_already_registered
-      result_class: refused
-      says: This email address is already registered.
-    - {outcome: refused, result_class: refused}
+    - outcome: new_email_waiting
+      result_class: accepted
+      says: "Sign in with your new address, and confirm it. Until then, nothing changes."
+    - {outcome: refused_wrong_stage, result_class: refused, says: You cannot change your email at this stage.}
+    - {outcome: refused, result_class: refused, says: Not authorized.}
   steps:
     - step: check_change_contact_email
       check: platform::PBCS_CONDITION_EVALUATOR
@@ -44,24 +44,24 @@ declaration:
       state: platform::PBSW_UPDATE_RECORD
       record_type: web_contacts::DPRT_CONTACT
       inputs:
-        - {input: current_email, from: request, field: current_email}
+        - {input: waiting_email, from: request, field: waiting_email}
       guard:
         - {field: current_email, equals: caller}
       on:
-        - {outcome: updated, next: {end: contact_email_changed}}
-        - {outcome: [not_found, out_of_state, conflict, refused], next: {end: refused}}
-        - {outcome: duplicate, next: {end: refused_email_already_registered}}
+        - {outcome: updated, next: {end: new_email_waiting}}
+        - {outcome: [not_found, duplicate, conflict, refused], next: {end: refused}}
+        - {outcome: out_of_state, next: {end: refused_wrong_stage}}
   announces:
-    event: contact_email_changed
+    event: new_email_waiting
     subject: contact
     carries:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
-      - {question: O-1, digest: 752a2da497ac429c93557d201ee8901555ec77ed1aa3fae18faebdc3affbfb1e}
+      - {question: O-1, digest: 09207a267898c2cb22db9dd065c0ab5f823b7beb1ac95460c38dcfa54903d493}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
-      - {question: B-5, digest: 09bc9cc5fba7afdde6480c83e5fd98510370cb12438447be8ab80d1a991f8c66}
-      - {question: B-6, digest: e12232742ed3e615db4b05230a3023f16323434f96fd864e13c08ff4c02f8056}
-      - {question: O-2, digest: 7be201a5d8e8ed9e31d59483dfa3f68482a3946ec972647928c1af49b4bbbfa1}
-      - {question: O-4, digest: 2c8c4c89f6c4fba5773b4179b8ab507ea76df7850073aaf8e574820f2a52293c}
+      - {question: B-5, digest: 5d3fcacb8ccc33f25400d7988ee3dc92ad6a6829492df423fa26e0191c913d70}
+      - {question: B-6, digest: 0168988892b357df96779b7f31442e9c75709f94cf80b2406ac06310cbadcf9a}
+      - {question: O-2, digest: ac279679dc7255fb9ef38c9eac8215eb5d32416928f95d4718ef8e8f075da053}
+      - {question: O-4, digest: 54146d9f0d21657bebaccfe51f920b7e3d6293e5542bf089e2934b5608c29681}

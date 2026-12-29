@@ -3,7 +3,7 @@
  "from": {
   "ledger": "web_contacts::DOMAIN_LEDGER_WEB_CONTACTS",
   "question": "O-5",
-  "requests": "24711788efb6e9db97a060632095b60c1c95877c4049cbb15644d4fea85c12be",
+  "requests": "3b50ad3cdb333aefabffec12d79a18238ad60ac92ce9891a035241a8201b790f",
   "tool": "tools/lanes/ledger_to_run_cases.py"
  },
  "planted_defects": [
@@ -11,8 +11,8 @@
    "in": "web_contacts::DBWF_REGISTER_CONTACT#grant/command",
    "killed_by": [
     9,
-    51,
-    52
+    71,
+    72
    ],
    "kind": "rule_removed"
   },
@@ -41,183 +41,197 @@
    "in": "web_contacts::DBWF_VIEW_CONTACT#grant/command",
    "killed_by": [
     12,
-    13
+    14,
+    37
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_LIST_CONTACTS#grant/command",
    "killed_by": [
-    15
+    16
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command",
    "killed_by": [
-    19
+    23,
+    24
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DPCN_WEB_CONTACTS#WC-4",
    "killed_by": [
-    18
+    21
+   ],
+   "kind": "rule_removed"
+  },
+  {
+   "in": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#grant/command",
+   "killed_by": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    36
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_FORGET_CONTACT#grant/command",
    "killed_by": [
-    22
+    41
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_VERIFY_PERSON#grant/request_registration",
    "killed_by": [
-    27
+    47
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_COMPLETE_REGISTRATION#grant/reply_notice_notice_sent",
    "killed_by": [
-    31
+    51
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_FAIL_NOTICE#grant/reply_notice_notice_not_sent",
    "killed_by": [
-    33
+    53
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN#grant/reply_notice_notice_uncertain",
    "killed_by": [
-    44
+    64
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_RETRY_NOTICE#grant/command",
    "killed_by": [
-    36
+    56
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_CONFIRM_NON_DELIVERY#grant/command",
    "killed_by": [
-    39
+    59
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_GIVE_ADDRESS#grant/request_address",
    "killed_by": [
-    42
+    62
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_ACCEPT_KYC#grant/command",
    "killed_by": [
-    54
+    74
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_REJECT_KYC#grant/command",
    "killed_by": [
-    59
+    82
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_GIVE_PSEUDONYM#grant/request_pseudonym",
    "killed_by": [
-    64
+    87
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_REQUEST_WALLET_NOTICE#grant/reply_enroll_user_enrolled",
    "killed_by": [
-    66
+    89
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE#grant/reply_wallet_notice_notice_sent",
    "killed_by": [
-    68
+    91
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_VOUCH_FOR_SHOPPER#grant/request_shopper",
    "killed_by": [
-    73
+    96
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET#grant/command",
    "killed_by": [
-    77
+    100
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DPCN_WEB_CONTACTS#WC-5",
    "killed_by": [
-    76
+    99
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET#grant/command",
    "killed_by": [
-    81
+    104
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DPCN_WEB_CONTACTS#WC-6",
    "killed_by": [
-    80
+    103
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_SETTLE_FORGET_REQUEST#grant/command",
    "killed_by": [
-    85
+    109
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE#grant/command",
    "killed_by": [
-    88
+    112
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DBWF_LIST_FORGET_REQUESTS#grant/command",
    "killed_by": [
-    90
+    114
    ],
    "kind": "rule_removed"
   },
   {
    "in": "web_contacts::DPCN_WEB_CONTACTS#WC-402",
    "killed_by": [
-    55,
-    60
+    75,
+    83
    ],
    "kind": "rule_removed",
    "makes": "a role acts on its holder's own record where the constitution refuses it (G8)"
@@ -236,14 +250,15 @@
     7,
     8,
     10,
-    20,
-    23,
-    50
+    38,
+    39,
+    43,
+    70
    ],
    "refuses_in": [
     9,
-    51,
-    52
+    71,
+    72
    ],
    "rule": "web_contacts::DBWF_REGISTER_CONTACT#grant/command"
   },
@@ -258,11 +273,12 @@
     8,
     9,
     10,
-    20,
-    23,
-    50,
-    51,
-    52
+    38,
+    39,
+    43,
+    70,
+    71,
+    72
    ],
    "refuses_in": [
     5
@@ -280,11 +296,12 @@
     8,
     9,
     10,
-    20,
-    23,
-    50,
-    51,
-    52
+    38,
+    39,
+    43,
+    70,
+    71,
+    72
    ],
    "refuses_in": [
     7
@@ -302,11 +319,12 @@
     8,
     9,
     10,
-    20,
-    23,
-    50,
-    51,
-    52
+    38,
+    39,
+    43,
+    70,
+    71,
+    72
    ],
    "refuses_in": [
     6
@@ -315,276 +333,314 @@
   },
   {
    "holds_in": [
-    11
+    11,
+    13
    ],
    "refuses_in": [
     12,
-    13
+    14,
+    37
    ],
    "rule": "web_contacts::DBWF_VIEW_CONTACT#grant/command"
   },
   {
    "holds_in": [
-    14
+    15
    ],
    "refuses_in": [
-    15
+    16
    ],
    "rule": "web_contacts::DBWF_LIST_CONTACTS#grant/command"
   },
   {
    "holds_in": [
-    16,
     17,
-    18
+    18,
+    19,
+    20,
+    21,
+    22,
+    25,
+    33,
+    76
    ],
    "refuses_in": [
-    19
+    23,
+    24
    ],
    "rule": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command"
   },
   {
    "holds_in": [
-    16,
     17,
-    19
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25,
+    33,
+    76
    ],
    "refuses_in": [
-    18
+    21
    ],
    "rule": "web_contacts::DPCN_WEB_CONTACTS#WC-4"
   },
   {
    "holds_in": [
-    21,
-    24,
-    45,
-    46,
-    47,
-    49,
-    56,
-    62,
-    71
+    26,
+    32,
+    34,
+    35,
+    78
    ],
    "refuses_in": [
-    22
+    27,
+    28,
+    29,
+    30,
+    31,
+    36
+   ],
+   "rule": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#grant/command"
+  },
+  {
+   "holds_in": [
+    40,
+    42,
+    44,
+    65,
+    66,
+    67,
+    69,
+    79,
+    85,
+    94
+   ],
+   "refuses_in": [
+    41
    ],
    "rule": "web_contacts::DBWF_FORGET_CONTACT#grant/command"
   },
   {
    "holds_in": [
-    25,
-    26,
-    28,
-    43,
-    57,
-    61
+    45,
+    46,
+    48,
+    63,
+    80,
+    84
    ],
    "refuses_in": [
-    27
+    47
    ],
    "rule": "web_contacts::DBWF_VERIFY_PERSON#grant/request_registration"
   },
   {
    "holds_in": [
-    29,
-    30
+    49,
+    50
    ],
    "refuses_in": [
-    31
+    51
    ],
    "rule": "web_contacts::DBWF_COMPLETE_REGISTRATION#grant/reply_notice_notice_sent"
   },
   {
    "holds_in": [
-    32
+    52
    ],
    "refuses_in": [
-    33
+    53
    ],
    "rule": "web_contacts::DBWF_FAIL_NOTICE#grant/reply_notice_notice_not_sent"
   },
   {
    "holds_in": [
-    34
+    54
    ],
    "refuses_in": [
-    44
+    64
    ],
    "rule": "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN#grant/reply_notice_notice_uncertain"
   },
   {
    "holds_in": [
-    35,
-    37
+    55,
+    57
    ],
    "refuses_in": [
-    36
+    56
    ],
    "rule": "web_contacts::DBWF_RETRY_NOTICE#grant/command"
   },
   {
    "holds_in": [
-    38
+    58
    ],
    "refuses_in": [
-    39
+    59
    ],
    "rule": "web_contacts::DBWF_CONFIRM_NON_DELIVERY#grant/command"
   },
   {
    "holds_in": [
-    40,
-    41,
-    48,
-    69
+    60,
+    61,
+    68,
+    92
    ],
    "refuses_in": [
-    42
+    62
    ],
    "rule": "web_contacts::DBWF_GIVE_ADDRESS#grant/request_address"
   },
   {
    "holds_in": [
-    53,
-    55
+    73,
+    75,
+    77
    ],
    "refuses_in": [
-    54
+    74
    ],
    "rule": "web_contacts::DBWF_ACCEPT_KYC#grant/command"
   },
   {
    "holds_in": [
-    58,
-    60
+    81,
+    83
    ],
    "refuses_in": [
-    59
+    82
    ],
    "rule": "web_contacts::DBWF_REJECT_KYC#grant/command"
   },
   {
    "holds_in": [
-    63,
-    70
+    86,
+    93
    ],
    "refuses_in": [
-    64
+    87
    ],
    "rule": "web_contacts::DBWF_GIVE_PSEUDONYM#grant/request_pseudonym"
   },
   {
    "holds_in": [
-    65
+    88
    ],
    "refuses_in": [
-    66
+    89
    ],
    "rule": "web_contacts::DBWF_REQUEST_WALLET_NOTICE#grant/reply_enroll_user_enrolled"
   },
   {
    "holds_in": [
-    67
+    90
    ],
    "refuses_in": [
-    68
+    91
    ],
    "rule": "web_contacts::DBWF_COMPLETE_WALLET_NOTICE#grant/reply_wallet_notice_notice_sent"
   },
   {
    "holds_in": [
-    72
+    95
    ],
    "refuses_in": [
-    73
+    96
    ],
    "rule": "web_contacts::DBWF_VOUCH_FOR_SHOPPER#grant/request_shopper"
   },
   {
    "holds_in": [
-    74,
-    75,
-    76
+    97,
+    98,
+    99
    ],
    "refuses_in": [
-    77
+    100
    ],
    "rule": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET#grant/command"
   },
   {
    "holds_in": [
-    74,
-    75,
-    77
+    97,
+    98,
+    100
    ],
    "refuses_in": [
-    76
+    99
    ],
    "rule": "web_contacts::DPCN_WEB_CONTACTS#WC-5"
   },
   {
    "holds_in": [
-    78,
-    79,
-    80
+    101,
+    102,
+    103
    ],
    "refuses_in": [
-    81
+    104
    ],
    "rule": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET#grant/command"
   },
   {
    "holds_in": [
-    78,
-    79,
-    81
+    101,
+    102,
+    104
    ],
    "refuses_in": [
-    80
+    103
    ],
    "rule": "web_contacts::DPCN_WEB_CONTACTS#WC-6"
   },
   {
    "holds_in": [
-    82,
-    83,
-    84
+    105,
+    106,
+    107,
+    108
    ],
    "refuses_in": [
-    85
+    109
    ],
    "rule": "web_contacts::DBWF_SETTLE_FORGET_REQUEST#grant/command"
   },
   {
    "holds_in": [
-    86,
-    87
+    110,
+    111
    ],
    "refuses_in": [
-    88
+    112
    ],
    "rule": "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE#grant/command"
   },
   {
    "holds_in": [
-    89
+    113
    ],
    "refuses_in": [
-    90
+    114
    ],
    "rule": "web_contacts::DBWF_LIST_FORGET_REQUESTS#grant/command"
   },
   {
    "holds_in": [
-    53,
-    54,
-    58,
-    59
+    73,
+    74,
+    77,
+    81,
+    82
    ],
    "refuses_in": [
-    55,
-    60
+    75,
+    83
    ],
    "rule": "web_contacts::DPCN_WEB_CONTACTS#WC-402"
   }
@@ -713,7 +769,7 @@
   },
   {
    "answer": {
-    "digest": "df2a850f47e97554bfdc94f88d89b9900e060b6c9b6eae4e9b8af857ee0af7e4",
+    "digest": "01c084b1d0d568c69713d63fcb0b4e3cda14658edcf63fda68f0fed68ccb0c13",
     "item": 4,
     "question": "O-5"
    },
@@ -727,7 +783,7 @@
     "outcome": "refused_email_already_registered",
     "result_class": "refused",
     "shows": {
-     "message": "This email address is already registered. Please log in."
+     "message": "This address belongs to an existing registration. Sign in with your current address."
     }
    },
    "given": [
@@ -1047,12 +1103,52 @@
   },
   {
    "answer": {
-    "digest": "cfd44ad5f9bfe79a6f0e3a6c89288c2f7fd757ad5c38a06ed5acfe78d3c4c487",
+    "digest": "ffcd5e5d89ff88b3c57883d79f9f747c0129aba1ba1fc489b63244bed13fb3a6",
     "item": 13,
     "question": "O-5"
    },
-   "caller": "",
+   "caller": "bachi.peachy@omnibachi.org",
    "case": 13,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.view",
+   "request": {
+    "contact": "liam.adams@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_VIEW_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "cfd44ad5f9bfe79a6f0e3a6c89288c2f7fd757ad5c38a06ed5acfe78d3c4c487",
+    "item": 14,
+    "question": "O-5"
+   },
+   "caller": "",
+   "case": 14,
    "expect": {
     "announces": [],
     "changes": [],
@@ -1090,11 +1186,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "e45d54196609fae8f7b0b62baa2fa9d84e5cac593e7608b705519df2c6421f4c",
-    "item": 14,
+    "item": 15,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 14,
+   "case": 15,
    "expect": {
     "announces": [
      "web_contacts::DBWF_LIST_CONTACTS#event/contacts_listed"
@@ -1144,11 +1240,11 @@
   {
    "answer": {
     "digest": "48396ae07be83870907b5a10b408ecbfceecfa6d536569b503637a098de639b7",
-    "item": 15,
+    "item": 16,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 15,
+   "case": 16,
    "expect": {
     "announces": [],
     "changes": [],
@@ -1181,30 +1277,32 @@
   },
   {
    "answer": {
-    "digest": "d6652a53937c207b3a930090451941c9b2f78bcd8ff16eca9b654f3dbed55097",
-    "item": 16,
+    "digest": "95413f0e31b173ba4dfbc25aaedeea967a4bfdd1b8f126dafb3f236b3ab61d52",
+    "item": 17,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 16,
+   "case": 17,
    "expect": {
     "announces": [
-     "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#event/contact_email_changed"
+     "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#event/new_email_waiting"
     ],
     "changes": [
      {
       "change": "updated",
       "record": {
-       "current_email": "bachi.peachy+new@omnibachi.org"
+       "waiting_email": "bachi.peachy+new@omnibachi.org"
       },
       "type": "contact"
      }
     ],
     "gives": null,
-    "keeps": "the contact with current email bachi.peachy+new@omnibachi.org and registration email bachi.peachy@omnibachi.org, and a trail entry",
-    "outcome": "contact_email_changed",
+    "keeps": "the contact with waiting email bachi.peachy+new@omnibachi.org, current email and registration email bachi.peachy@omnibachi.org, and a trail entry",
+    "outcome": "new_email_waiting",
     "result_class": "accepted",
-    "shows": null
+    "shows": {
+     "message": "Sign in with your new address, and confirm it. Until then, nothing changes."
+    }
    },
    "given": [
     {
@@ -1232,7 +1330,7 @@
    "public_name": "contacts.change_email",
    "request": {
     "contact": "bachi.peachy@omnibachi.org",
-    "current_email": "bachi.peachy+new@omnibachi.org"
+    "waiting_email": "bachi.peachy+new@omnibachi.org"
    },
    "runs_against": "the component",
    "stops_at": null,
@@ -1240,12 +1338,814 @@
   },
   {
    "answer": {
-    "digest": "cc95e27f68d6aa8048b7e5ce07cad5dc0fb27e09e9dfe99817d016017f040036",
-    "item": 17,
+    "digest": "4f69c417c212948a0cc537c82603a8ae99987dc2875f3f09ec687facb91d6c6b",
+    "item": 18,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 17,
+   "case": 18,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#event/new_email_waiting"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "waiting_email": "gomer.adams@omnibachi.org"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "Bachi Peachy's contact with waiting email gomer.adams@omnibachi.org, and Gomer's contact as it was",
+    "outcome": "new_email_waiting",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Sign in with your new address, and confirm it. Until then, nothing changes."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "gomer.adams@omnibachi.org",
+      "first_name": "Gomer",
+      "last_name": "Adams"
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org",
+    "waiting_email": "gomer.adams@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "f2dd40edfa29bf804cec6690dcdc5419b1b875357e612ea2b1badac121589982",
+    "item": 19,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 19,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#event/new_email_waiting"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "waiting_email": "bachi.peachy+other@omnibachi.org"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact with waiting email bachi.peachy+other@omnibachi.org, and a trail entry",
+    "outcome": "new_email_waiting",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Sign in with your new address, and confirm it. Until then, nothing changes."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org",
+    "waiting_email": "bachi.peachy+other@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "7f736a8d9d94ec102fd598b57f51350674fa5fb4f9d82289ecc85c1d2981a915",
+    "item": 20,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 20,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#event/new_email_waiting"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "waiting_email": "gomer.adams@omnibachi.org"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact with waiting email gomer.adams@omnibachi.org, and a trail entry",
+    "outcome": "new_email_waiting",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Sign in with your new address, and confirm it. Until then, nothing changes."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org",
+    "waiting_email": "gomer.adams@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "a610fceed5b4b788c6a33bf08e78055b8e0c05cc37218aaf39833ce58c6f1e72",
+    "item": 21,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 21,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Please check your current email."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org",
+    "waiting_email": "bachi.peachy@omnibachi"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#WC-4",
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "1768f4a6407844201590b9020769027602d3858f8eb6045a4f830de8740a0c0c",
+    "item": 22,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 22,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_wrong_stage",
+    "result_class": "refused",
+    "shows": {
+     "message": "You cannot change your email at this stage."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org",
+    "waiting_email": "bachi.peachy+new@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "59d33d010a4349e7a316291b97970237aced7d8973a9b11044bc58257cf1a42c",
+    "item": 23,
+    "question": "O-5"
+   },
+   "caller": "",
+   "case": 23,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org",
+    "waiting_email": "bachi.peachy+new@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command/needs",
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "94e4bb9086291703265e51b0d0da41ca62a7d8530ae5c60574aaef034b9b92ce",
+    "item": 24,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 24,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "as": "register_contact_case_wallet_left_out",
+     "caller": "gomer.adams@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "gomer.adams@omnibachi.org",
+      "first_name": "Gomer",
+      "last_name": "Adams"
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "gomer.adams@omnibachi.org",
+    "waiting_email": "bachi.peachy+new@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#guard/update_contact",
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "4db50eb22647991c1e097bd38dfbb5c508e927879f5e5e111ea21432e41550a2",
+    "item": 25,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 25,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "liam.adams@omnibachi.org",
+    "waiting_email": "bachi.peachy+new@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "e1570c24d1cc8ff1670be393d16ba7232dc730179f9ba1ddec10000526ad9519",
+    "item": 26,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy+new@omnibachi.org",
+   "case": 26,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#event/contact_email_changed"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "current_email": "bachi.peachy+new@omnibachi.org"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact with current email bachi.peachy+new@omnibachi.org, registration email bachi.peachy@omnibachi.org and no waiting email, and a trail entry",
+    "outcome": "contact_email_changed",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Your email address is changed."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "efac1f377efccc6573016a2f99b58f1aa12e3032b4a8d32fbb5d87f40450d7bf",
+    "item": 27,
+    "question": "O-5"
+   },
+   "caller": "liam.adams@omnibachi.org",
+   "case": 27,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#guard/read_contact",
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "4bb262290352601faba91a7a95a0ef9b65a4d45c7dbe0500489fb5d72479fe47",
+    "item": 28,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 28,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#guard/read_contact",
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "f81e2b19d0a685b2d8d77671c42355531a74f4334250e37962a8b4f40b7f4521",
+    "item": 29,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy+new@omnibachi.org",
+   "case": 29,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#guard/read_contact",
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "c5dff12bb79ed20721baa5592f36d51d04bf26618e2a21fd7106895e1baf6b1e",
+    "item": 30,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy+new@omnibachi.org",
+   "case": 30,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "bachi.peachy+new@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#guard/read_contact",
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "0767a66d48ee7eaafea35eda5506697df9dba95ab1a5789be48c514e258cd621",
+    "item": 31,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy+new@omnibachi.org",
+   "case": 31,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+other@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#guard/read_contact",
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "486cbc6915ec467e76ff623a24ff9ac8fb48b2361a33eaf9f4bdeb916fdfcabc",
+    "item": 32,
+    "question": "O-5"
+   },
+   "caller": "gomer.adams@omnibachi.org",
+   "case": 32,
    "expect": {
     "announces": [],
     "changes": [],
@@ -1288,34 +2188,52 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org"
+     }
     }
    ],
-   "public_name": "contacts.change_email",
+   "public_name": "contacts.confirm_email",
    "request": {
-    "contact": "bachi.peachy@omnibachi.org",
-    "current_email": "gomer.adams@omnibachi.org"
+    "contact": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
    "stops_at": null,
-   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
   },
   {
    "answer": {
-    "digest": "4fee81ecf39ea6e52530ac70b15b79d9c538b49ac1bee2dd847a70bc66f360c8",
-    "item": 18,
+    "digest": "474bf2e70e446c7a3d045ca69c7ae4cdf77c93ef6196743dbbc4c24ae499b36d",
+    "item": 33,
     "question": "O-5"
    },
-   "caller": "bachi.peachy@omnibachi.org",
-   "case": 18,
+   "caller": "bachi.peachy+new@omnibachi.org",
+   "case": 33,
    "expect": {
-    "announces": [],
-    "changes": [],
+    "announces": [
+     "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#event/new_email_waiting"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "waiting_email": "bachi.peachy@omnibachi.org"
+      },
+      "type": "contact"
+     }
+    ],
     "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
+    "keeps": "the contact with waiting email bachi.peachy@omnibachi.org and current email bachi.peachy+new@omnibachi.org, and a trail entry",
+    "outcome": "new_email_waiting",
+    "result_class": "accepted",
     "shows": {
-     "message": "Please check your current email."
+     "message": "Sign in with your new address, and confirm it. Until then, nothing changes."
     }
    },
    "given": [
@@ -1339,25 +2257,168 @@
      "request": {
       "contact": "@register_contact_case_wants_wallet"
      }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     }
     }
    ],
    "public_name": "contacts.change_email",
    "request": {
-    "contact": "bachi.peachy@omnibachi.org",
-    "current_email": "bachi.peachy@omnibachi"
+    "contact": "bachi.peachy+new@omnibachi.org",
+    "waiting_email": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#WC-4",
+   "stops_at": null,
    "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
   },
   {
    "answer": {
-    "digest": "abf46897fd8ef3403df06a00c63c56bf4bcdc4f05cd5d012dcdab0b4c0156731",
-    "item": 19,
+    "digest": "a37438b702bd1843e1670a92b7c11cd7c83d3fe7092b81fc4264957a03470da6",
+    "item": 34,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 34,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#event/contact_email_changed"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "current_email": "bachi.peachy@omnibachi.org"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact with current email and registration email bachi.peachy@omnibachi.org, and a trail entry",
+    "outcome": "contact_email_changed",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Your email address is changed."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     }
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org",
+      "waiting_email": "bachi.peachy@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "bachi.peachy+new@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "6d569d09f112b56e21544fd09bdf82a6b181a6a9fea0a659ada3457f5be46d88",
+    "item": 35,
+    "question": "O-5"
+   },
+   "caller": "liam.adams@omnibachi.org",
+   "case": 35,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "isha.adams@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "61af0cd7590df389cf164e0dc0def82ee82d87fe28820d61157013f68b9a7852",
+    "item": 36,
     "question": "O-5"
    },
    "caller": "",
-   "case": 19,
+   "case": 36,
    "expect": {
     "announces": [],
     "changes": [],
@@ -1381,34 +2442,51 @@
       "last_name": "Peachy",
       "web_wallet": true
      }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
     }
    ],
-   "public_name": "contacts.change_email",
+   "public_name": "contacts.confirm_email",
    "request": {
-    "contact": "bachi.peachy@omnibachi.org",
-    "current_email": "bachi.peachy+new@omnibachi.org"
+    "contact": "bachi.peachy@omnibachi.org"
    },
    "runs_against": "the component",
-   "stops_at": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#grant/command/needs",
-   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+   "stops_at": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL#grant/command/needs",
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
   },
   {
    "answer": {
-    "digest": "eb428cb89162c2b2519c04788c79c02032e1e1f60f52e74198081967a64d84f7",
-    "item": 20,
+    "digest": "ed770309f027fc0b01538926f8bbd102d91bfe1f258b0287e6a6205221fbe770",
+    "item": 37,
     "question": "O-5"
    },
-   "caller": "bachi.peachy@omnibachi.org",
-   "case": 20,
+   "caller": "bachi.peachy+new@omnibachi.org",
+   "case": 37,
    "expect": {
     "announces": [],
     "changes": [],
     "gives": null,
     "keeps": "only a trail entry",
-    "outcome": "refused_email_already_registered",
+    "outcome": "refused",
     "result_class": "refused",
     "shows": {
-     "message": "This email address is already registered. Please log in."
+     "message": "Not authorized."
     }
    },
    "given": [
@@ -1435,11 +2513,149 @@
     },
     {
      "caller": "bachi.peachy@omnibachi.org",
-     "expect": "contact_email_changed",
+     "expect": "new_email_waiting",
      "public_name": "contacts.change_email",
      "request": {
       "contact": "bachi.peachy@omnibachi.org",
-      "current_email": "bachi.peachy+new@omnibachi.org"
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.view",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": "web_contacts::DBWF_VIEW_CONTACT#guard/read_contact",
+   "workflow": "web_contacts::DBWF_VIEW_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "10ee1f6b96c3bba1e9bb1a68265a833fdd0b25d9ca251cc6f7b5e18adeac1e02",
+    "item": 38,
+    "question": "O-5"
+   },
+   "caller": "gomer.adams@omnibachi.org",
+   "case": 38,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
+    ],
+    "changes": [
+     {
+      "change": "created",
+      "record": {
+       "stage": "awaiting_notice"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "a contact at awaiting notice for Gomer, and a trail entry",
+    "outcome": "contact_registered",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Thank you for registering."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org"
+     }
+    }
+   ],
+   "public_name": "contacts.register",
+   "request": {
+    "current_email": "gomer.adams@omnibachi.org",
+    "first_name": "Gomer",
+    "last_name": "Adams"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_REGISTER_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "5b9cfb8607237680fe15d8729ef839233f10ac8bfe6ded5d220da301ecb449fb",
+    "item": 39,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 39,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_email_already_registered",
+    "result_class": "refused",
+    "shows": {
+     "message": "This address belongs to an existing registration. Sign in with your current address."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
      }
     }
    ],
@@ -1456,11 +2672,11 @@
   {
    "answer": {
     "digest": "6d93eef2a9280310e6b963c8b40cf954344caea2885ced322cc6c4c59fa7633e",
-    "item": 21,
+    "item": 40,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 21,
+   "case": 40,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -1520,11 +2736,11 @@
   {
    "answer": {
     "digest": "ffce7fdd3641dc3ac8bbc2ea3970de2412f0bc21903748f670c6db3cf00fba1b",
-    "item": 22,
+    "item": 41,
     "question": "O-5"
    },
    "caller": "",
-   "case": 22,
+   "case": 41,
    "expect": {
     "announces": [],
     "changes": [],
@@ -1560,12 +2776,52 @@
   },
   {
    "answer": {
-    "digest": "1438d0d0001ae63597c9a5033ba2d18741a72dd4f679a18a5dbfbb7f2bd87ef5",
-    "item": 23,
+    "digest": "df4a3665612ce074f15f31cd2b14e47d28d9e36608f9b21cd78f99764fe480c6",
+    "item": 42,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 23,
+   "case": 42,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    }
+   },
+   "given": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    }
+   ],
+   "public_name": "contacts.forget",
+   "request": {
+    "contact": "liam.adams@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_FORGET_CONTACT"
+  },
+  {
+   "answer": {
+    "digest": "1438d0d0001ae63597c9a5033ba2d18741a72dd4f679a18a5dbfbb7f2bd87ef5",
+    "item": 43,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 43,
    "expect": {
     "announces": [
      "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
@@ -1633,11 +2889,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "5e817b984d9217dca173aaf56e9054496a3d436714aaaeb7652ae033bfe2fe26",
-    "item": 24,
+    "item": 44,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 24,
+   "case": 44,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -1702,11 +2958,11 @@
   {
    "answer": {
     "digest": "ad9f499130ce5a8e95e0c8510e9e627dffd8387c9eeb880c50135ca153c1a859",
-    "item": 25,
+    "item": 45,
     "question": "O-5"
    },
    "caller": "web_fun",
-   "case": 25,
+   "case": 45,
    "expect": {
     "announces": [
      "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
@@ -1753,11 +3009,11 @@
   {
    "answer": {
     "digest": "492eb108d751756a25c0765d0525dc93d5dce7c2b138dd66b22784229819a89c",
-    "item": 26,
+    "item": 46,
     "question": "O-5"
    },
    "caller": "web_fun",
-   "case": 26,
+   "case": 46,
    "expect": {
     "announces": [
      "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
@@ -1782,11 +3038,11 @@
   {
    "answer": {
     "digest": "17c93525bf33b560225484436403d2b29b7b720c082c703a827d7a88ed942904",
-    "item": 27,
+    "item": 47,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 27,
+   "case": 47,
    "expect": {
     "announces": [],
     "changes": [],
@@ -1822,11 +3078,11 @@
   {
    "answer": {
     "digest": "99f22c4904c3b2bb78e50c386c7a694d559535d4b013d6ea75ee4bdaf78784e3",
-    "item": 28,
+    "item": 48,
     "question": "O-5"
    },
    "caller": "web_fun",
-   "case": 28,
+   "case": 48,
    "expect": {
     "announces": [
      "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
@@ -1863,11 +3119,11 @@
   {
    "answer": {
     "digest": "afdd6a65449ebbeac46596e2fc8dc0f008a2ab92bbe51d48d7c3d014cbf9cbc0",
-    "item": 29,
+    "item": 49,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 29,
+   "case": 49,
    "expect": {
     "announces": [
      "web_contacts::DBWF_COMPLETE_REGISTRATION#event/registration_completed"
@@ -1913,11 +3169,11 @@
   {
    "answer": {
     "digest": "b7df7b4f88289ee45798d0d14f24a1203af16d319cb830985c4b5102ab4b846d",
-    "item": 30,
+    "item": 50,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 30,
+   "case": 50,
    "expect": {
     "announces": [
      "web_contacts::DBWF_COMPLETE_REGISTRATION#event/registration_completed"
@@ -1962,11 +3218,11 @@
   {
    "answer": {
     "digest": "d244e224e96c07a4872f8930d93c036b0d7271d0ad1475f58e0695ab2fdd8355",
-    "item": 31,
+    "item": 51,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 31,
+   "case": 51,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2003,11 +3259,11 @@
   {
    "answer": {
     "digest": "4fc803e7af5c026385ea5e64ce7fe77a78a959e98620ffc0209816085fea18f2",
-    "item": 32,
+    "item": 52,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 32,
+   "case": 52,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FAIL_NOTICE#event/notice_failed"
@@ -2054,11 +3310,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "5b3ad3669f4fe1e013c21fd1328a360294b127b06f648682a39b7c15e82cdc0a",
-    "item": 33,
+    "item": 53,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 33,
+   "case": 53,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2101,11 +3357,11 @@
   {
    "answer": {
     "digest": "3c98550295a43061062e29c70b4b487c3af65a0ef59186ad4782d05fefd9c5cb",
-    "item": 34,
+    "item": 54,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 34,
+   "case": 54,
    "expect": {
     "announces": [
      "web_contacts::DBWF_MARK_NOTICE_UNCERTAIN#event/notice_uncertain"
@@ -2152,11 +3408,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "bab6162651b053b12a50b1a2ff87327ed96b774a8aaea64787ddf73ea164530c",
-    "item": 35,
+    "item": 55,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 35,
+   "case": 55,
    "expect": {
     "announces": [
      "web_contacts::DBWF_RETRY_NOTICE#event/notice_retried"
@@ -2218,11 +3474,11 @@
   {
    "answer": {
     "digest": "2732a107fd0048c83e84d550747c9d57f191bd172241f92c1d58ad12eb445974",
-    "item": 36,
+    "item": 56,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 36,
+   "case": 56,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2269,11 +3525,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "11fc44237f6c71f8fc813ab19a5fc34636ac84858db6e285e941243b86814308",
-    "item": 37,
+    "item": 57,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 37,
+   "case": 57,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2317,11 +3573,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "48e736de375a2aa548526cb682e60f37d0a38eae7099feeb29158eb5c6a1d0dc",
-    "item": 38,
+    "item": 58,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 38,
+   "case": 58,
    "expect": {
     "announces": [
      "web_contacts::DBWF_CONFIRM_NON_DELIVERY#event/non_delivery_confirmed"
@@ -2381,11 +3637,11 @@
   {
    "answer": {
     "digest": "81f89192e67f910653fcd6ba639b3a6c8759a82fbd387381bea49acc1e18d1bd",
-    "item": 39,
+    "item": 59,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 39,
+   "case": 59,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2431,11 +3687,11 @@
   {
    "answer": {
     "digest": "fcda1a0ebe4d2a6c9a250b3e0033da3a954c076517a1d072c5eb6e7ae07247d1",
-    "item": 40,
+    "item": 60,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 40,
+   "case": 60,
    "expect": {
     "announces": [
      "web_contacts::DBWF_GIVE_ADDRESS#event/address_given"
@@ -2473,11 +3729,11 @@
   {
    "answer": {
     "digest": "8e07c926a910a166c021e334aff642dae2e3a4cdff2e39361c6021159cb3c521",
-    "item": 41,
+    "item": 61,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 41,
+   "case": 61,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2523,11 +3779,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "95606ad73d6006ee65ea66759a288530e9093a7827e22bbbfac724006b4105ff",
-    "item": 42,
+    "item": 62,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 42,
+   "case": 62,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2570,11 +3826,11 @@
   {
    "answer": {
     "digest": "ff35dfb7b3153c150ee2af24f724ee6fb3e6ac2101654068d169e4bed57f473c",
-    "item": 43,
+    "item": 63,
     "question": "O-5"
    },
    "caller": "web_fun",
-   "case": 43,
+   "case": 63,
    "expect": {
     "announces": [
      "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
@@ -2612,11 +3868,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "766cb068591c0e11333675fd470723377b1821a92fad8d78e3dcad2a13e3c07c",
-    "item": 44,
+    "item": 64,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 44,
+   "case": 64,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2659,11 +3915,11 @@
   {
    "answer": {
     "digest": "570f4b2d67b63ddd48fa185667c2f012b7eeff1b5cc63aba4f05e46613a710a0",
-    "item": 45,
+    "item": 65,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 45,
+   "case": 65,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -2715,11 +3971,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "0fe3f12a0a98ada6a8bb5923f406eed9876f6d004de1c897e0523b7d5c250202",
-    "item": 46,
+    "item": 66,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 46,
+   "case": 66,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -2786,11 +4042,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "4be1a07961f5cac0d109fee4588ffef804d2364ae49cb03241e236be5ca3db0b",
-    "item": 47,
+    "item": 67,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 47,
+   "case": 67,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -2856,11 +4112,11 @@
   {
    "answer": {
     "digest": "bd12f1b7a016ec95e0b729bb5d00929ea3a208446ad16c8dcfb51c5cce971283",
-    "item": 48,
+    "item": 68,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 48,
+   "case": 68,
    "expect": {
     "announces": [],
     "changes": [],
@@ -2904,12 +4160,12 @@
   {
    "acting_as": "contacts administrator",
    "answer": {
-    "digest": "5a14aeadbd054eccac00f265445516e7a1bfe478904bae912a02c2f0f2004829",
-    "item": 49,
+    "digest": "9d08321fb5e8cd6e9ab301d722ead88aff57f2d27498512a692c1757472e4f02",
+    "item": 69,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 49,
+   "case": 69,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -2959,11 +4215,19 @@
     },
     {
      "caller": "bachi.peachy@omnibachi.org",
-     "expect": "contact_email_changed",
+     "expect": "new_email_waiting",
      "public_name": "contacts.change_email",
      "request": {
       "contact": "bachi.peachy@omnibachi.org",
-      "current_email": "bachi.peachy+new@omnibachi.org"
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
      }
     }
    ],
@@ -2983,12 +4247,12 @@
   },
   {
    "answer": {
-    "digest": "3c1639850856b45f94685b929d26a734ec381be6a08caccab8690423bde03154",
-    "item": 50,
+    "digest": "887fa8c3197579829c86b48551f553a7eb760ca68ae39a959a3fded288ef2baf",
+    "item": 70,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 50,
+   "case": 70,
    "expect": {
     "announces": [
      "web_contacts::DBWF_REGISTER_CONTACT#event/contact_registered"
@@ -3034,11 +4298,19 @@
     },
     {
      "caller": "bachi.peachy@omnibachi.org",
-     "expect": "contact_email_changed",
+     "expect": "new_email_waiting",
      "public_name": "contacts.change_email",
      "request": {
       "contact": "bachi.peachy@omnibachi.org",
-      "current_email": "bachi.peachy+new@omnibachi.org"
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "expect": "contact_email_changed",
+     "public_name": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
      }
     },
     {
@@ -3069,11 +4341,11 @@
   {
    "answer": {
     "digest": "4074a9bffb5065719b2da793edd218ab0972db8a70abfbe10a9c549fa96fe22a",
-    "item": 51,
+    "item": 71,
     "question": "O-5"
    },
    "caller": "isha.adams@omnibachi.org",
-   "case": 51,
+   "case": 71,
    "expect": {
     "announces": [],
     "changes": [],
@@ -3111,11 +4383,11 @@
   {
    "answer": {
     "digest": "bf21b4eaac07251968e150c05d14b215d22a335762818c9eb6d142cb2e72db58",
-    "item": 52,
+    "item": 72,
     "question": "O-5"
    },
    "caller": "isha.adams@omnibachi.org",
-   "case": 52,
+   "case": 72,
    "expect": {
     "announces": [],
     "changes": [],
@@ -3142,11 +4414,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "b133b2af79e48764cffa54d7ed87b0b717d36335627f1e027c480655b74e1bcd",
-    "item": 53,
+    "item": 73,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 53,
+   "case": 73,
    "expect": {
     "announces": [
      "web_contacts::DBWF_ACCEPT_KYC#event/kyc_accepted"
@@ -3210,11 +4482,11 @@
   {
    "answer": {
     "digest": "8cea41db4005c9f2a0a89630701a5f60c56828078d30f42179612ddd42653a95",
-    "item": 54,
+    "item": 74,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 54,
+   "case": 74,
    "expect": {
     "announces": [],
     "changes": [],
@@ -3262,11 +4534,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "8e25222c446a95665ed1eccf82f4704b2f26eed5612913a4c7a260b69da80a8b",
-    "item": 55,
+    "item": 75,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 55,
+   "case": 75,
    "expect": {
     "announces": [],
     "changes": [],
@@ -3309,12 +4581,226 @@
   },
   {
    "answer": {
-    "digest": "21c52d0307c07efd45a65d5dc238d046aed1aac353a317044d77ababfad0e827",
-    "item": 56,
+    "digest": "941f6dc8843534afd3210566f12cff1ea0b32b41bf800d021482f4eb02b79093",
+    "item": 76,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 56,
+   "case": 76,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_CHANGE_CONTACT_EMAIL#event/new_email_waiting"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "waiting_email": "owner@omnibachi.org"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact with waiting email owner@omnibachi.org, and a trail entry",
+    "outcome": "new_email_waiting",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Sign in with your new address, and confirm it. Until then, nothing changes."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "public_name": "contacts.change_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org",
+    "waiting_email": "owner@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CHANGE_CONTACT_EMAIL"
+  },
+  {
+   "acting_as": "contacts administrator",
+   "answer": {
+    "digest": "0b9f4e5396c3008874c316f754093639e46eca8cfd38973a03732ccf5a97841e",
+    "item": 77,
+    "question": "O-5"
+   },
+   "caller": "owner@omnibachi.org",
+   "case": 77,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_ACCEPT_KYC#event/kyc_accepted"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "kyc_grounds": "passport checked",
+       "stage": "kyc_accepted"
+      },
+      "type": "contact"
+     }
+    ],
+    "gives": null,
+    "keeps": "the contact at KYC accepted with its KYC grounds, an enrollment request to web_wallet, and a trail entry",
+    "outcome": "kyc_accepted",
+    "result_class": "accepted",
+    "shows": {
+     "message": "KYC is accepted. web_wallet opens the person's wallets."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "owner@omnibachi.org"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "owner@omnibachi.org",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.accept_kyc",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org",
+    "kyc_grounds": "passport checked"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_ACCEPT_KYC"
+  },
+  {
+   "answer": {
+    "digest": "81fb407c19ceed7381f696a3eb46363e01e3118b45b0b394822022db033f57cb",
+    "item": 78,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy+new@omnibachi.org",
+   "case": 78,
+   "expect": {
+    "announces": [],
+    "changes": [],
+    "gives": null,
+    "keeps": "only a trail entry",
+    "outcome": "refused_wrong_stage",
+    "result_class": "refused",
+    "shows": {
+     "message": "You cannot change your email at this stage."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "new_email_waiting",
+     "public_name": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "caller": "owner@omnibachi.org",
+     "expect": "kyc_accepted",
+     "public_name": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "owner@omnibachi.org",
+     "role": "contacts administrator"
+    }
+   ],
+   "public_name": "contacts.confirm_email",
+   "request": {
+    "contact": "bachi.peachy@omnibachi.org"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_CONFIRM_CONTACT_EMAIL"
+  },
+  {
+   "answer": {
+    "digest": "21c52d0307c07efd45a65d5dc238d046aed1aac353a317044d77ababfad0e827",
+    "item": 79,
+    "question": "O-5"
+   },
+   "caller": "bachi.peachy@omnibachi.org",
+   "case": 79,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -3390,11 +4876,11 @@
   {
    "answer": {
     "digest": "47c5d5d51b1af4568ac2aa27a48aa5572cd0d32883393355b4c0117e6c6d572c",
-    "item": 57,
+    "item": 80,
     "question": "O-5"
    },
    "caller": "web_fun",
-   "case": 57,
+   "case": 80,
    "expect": {
     "announces": [
      "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
@@ -3458,11 +4944,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "0b2e2851598d4f618197a7174ef88757798b7d1d0bb637ea896b5085c2de813f",
-    "item": 58,
+    "item": 81,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 58,
+   "case": 81,
    "expect": {
     "announces": [
      "web_contacts::DBWF_REJECT_KYC#event/kyc_rejected"
@@ -3526,11 +5012,11 @@
   {
    "answer": {
     "digest": "003ba4357c4548dbc9fb6dcf4f3165eb8e04caf2dbd2b3a85b73caf1e8db59c9",
-    "item": 59,
+    "item": 82,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 59,
+   "case": 82,
    "expect": {
     "announces": [],
     "changes": [],
@@ -3578,11 +5064,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "f6b0e55f502497943bba03a7b6c369034aaa18aec100c2f6bb00a3b8072da342",
-    "item": 60,
+    "item": 83,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 60,
+   "case": 83,
    "expect": {
     "announces": [],
     "changes": [],
@@ -3626,11 +5112,11 @@
   {
    "answer": {
     "digest": "dcd9b5819b58fef70610de9c7b8717fcbd2bd799e5a78f6a7fafe87145438e2a",
-    "item": 61,
+    "item": 84,
     "question": "O-5"
    },
    "caller": "web_fun",
-   "case": 61,
+   "case": 84,
    "expect": {
     "announces": [
      "web_contacts::DBWF_VERIFY_PERSON#event/person_verified"
@@ -3693,11 +5179,11 @@
   {
    "answer": {
     "digest": "383bd15df019c82597e8a43f0ea4d43c82b586e568b2203149dd901fb73b858b",
-    "item": 62,
+    "item": 85,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 62,
+   "case": 85,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -3773,11 +5259,11 @@
   {
    "answer": {
     "digest": "4a3b494f2586b88be64f9c6305cbf425612b5a1bd5d5d84284d308526f4481d3",
-    "item": 63,
+    "item": 86,
     "question": "O-5"
    },
    "caller": "web_wallet",
-   "case": 63,
+   "case": 86,
    "expect": {
     "announces": [
      "web_contacts::DBWF_GIVE_PSEUDONYM#event/pseudonym_given"
@@ -3840,11 +5326,11 @@
   {
    "answer": {
     "digest": "5c618bedb2e37aa1844c98b4a5331f18d0d3df52b8064975056cb80d9addc553",
-    "item": 64,
+    "item": 87,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 64,
+   "case": 87,
    "expect": {
     "announces": [],
     "changes": [],
@@ -3906,11 +5392,11 @@
   {
    "answer": {
     "digest": "58f20512072287b7568b5283dfc5c2efafeb1717da02c1bef57cefa0a5790b88",
-    "item": 65,
+    "item": 88,
     "question": "O-5"
    },
    "caller": "web_wallet",
-   "case": 65,
+   "case": 88,
    "expect": {
     "announces": [
      "web_contacts::DBWF_REQUEST_WALLET_NOTICE#event/wallet_notice_requested"
@@ -3981,11 +5467,11 @@
   {
    "answer": {
     "digest": "005ee6ba3662e9f749b5c435203e9c1bb5f02f0e99bf902e823385c839614aaa",
-    "item": 66,
+    "item": 89,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 66,
+   "case": 89,
    "expect": {
     "announces": [],
     "changes": [],
@@ -4047,11 +5533,11 @@
   {
    "answer": {
     "digest": "b8ffae5124bc3c659b1b37597d7df5682c531718662fb3d45aa9734ff299b0b6",
-    "item": 67,
+    "item": 90,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 67,
+   "case": 90,
    "expect": {
     "announces": [
      "web_contacts::DBWF_COMPLETE_WALLET_NOTICE#event/wallet_notice_sent"
@@ -4131,11 +5617,11 @@
   {
    "answer": {
     "digest": "bc74c60d67960d674b4f570babe0f9753a87261c82bae94a4d858bb438fa2ed3",
-    "item": 68,
+    "item": 91,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 68,
+   "case": 91,
    "expect": {
     "announces": [],
     "changes": [],
@@ -4206,11 +5692,11 @@
   {
    "answer": {
     "digest": "53706bc4c1a0d24e9c729242c9ad1dc4c621af43fe55aa798f1ebaf20d647b61",
-    "item": 69,
+    "item": 92,
     "question": "O-5"
    },
    "caller": "web_mail_client",
-   "case": 69,
+   "case": 92,
    "expect": {
     "announces": [
      "web_contacts::DBWF_GIVE_ADDRESS#event/address_given"
@@ -4282,11 +5768,11 @@
   {
    "answer": {
     "digest": "477a01f7135aed6087cc16a8234ceba37e758d9e58bcaa76e03f605a4e10870f",
-    "item": 70,
+    "item": 93,
     "question": "O-5"
    },
    "caller": "web_wallet",
-   "case": 70,
+   "case": 93,
    "expect": {
     "announces": [
      "web_contacts::DBWF_GIVE_PSEUDONYM#event/pseudonym_given"
@@ -4367,11 +5853,11 @@
   {
    "answer": {
     "digest": "2935d642b4b2dafeb53c569a697bdbe9394dd144015bfe5b93bce2aff12229b4",
-    "item": 71,
+    "item": 94,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 71,
+   "case": 94,
    "expect": {
     "announces": [
      "web_contacts::DBWF_FORGET_CONTACT#event/contact_forgotten"
@@ -4465,11 +5951,11 @@
   {
    "answer": {
     "digest": "9ef9fd0d13070a3b0a44e5853ef3d6d451b5bee4381f9f121c8a9af4bdb7ef25",
-    "item": 72,
+    "item": 95,
     "question": "O-5"
    },
    "caller": "web_shop",
-   "case": 72,
+   "case": 95,
    "expect": {
     "announces": [
      "web_contacts::DBWF_VOUCH_FOR_SHOPPER#event/shopper_vouched_for"
@@ -4550,11 +6036,11 @@
   {
    "answer": {
     "digest": "9d493e0b8b6993b1e9521c36a4cdf3554e342676f7af2040927349597ba47bef",
-    "item": 73,
+    "item": 96,
     "question": "O-5"
    },
    "caller": "web_wallet",
-   "case": 73,
+   "case": 96,
    "expect": {
     "announces": [],
     "changes": [],
@@ -4635,11 +6121,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "c4b038e023d2d5b59c41d70f9943e221aa3a23896f7efd4d4829cca07d8a753b",
-    "item": 74,
+    "item": 97,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 74,
+   "case": 97,
    "expect": {
     "announces": [
      "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET#event/web_wallet_asked"
@@ -4710,11 +6196,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "4d51a58d681ec05c8844828176369f5899eecdf99a04a6413f476df02138c997",
-    "item": 75,
+    "item": 98,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 75,
+   "case": 98,
    "expect": {
     "announces": [],
     "changes": [],
@@ -4767,11 +6253,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "4a402b7ffcebf3564658a181f751b3557a7d02283a422f46bb39f63c66837feb",
-    "item": 76,
+    "item": 99,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 76,
+   "case": 99,
    "expect": {
     "announces": [],
     "changes": [],
@@ -4832,11 +6318,11 @@
   {
    "answer": {
     "digest": "516377776987049dd6324c0017a327d338bcd4866924d0993da971780dde3286",
-    "item": 77,
+    "item": 100,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 77,
+   "case": 100,
    "expect": {
     "announces": [],
     "changes": [],
@@ -4891,11 +6377,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "f4cc6ad27d0d7cf24945ee99c920a40a1538c60c3429fd29da14d50ea4e86145",
-    "item": 78,
+    "item": 101,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 78,
+   "case": 101,
    "expect": {
     "announces": [
      "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET#event/web_shop_asked"
@@ -4966,11 +6452,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "32e91eb911cff3a8fc6f9e95c553db77400154e15fe0c67726a171e7d3c1fda6",
-    "item": 79,
+    "item": 102,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 79,
+   "case": 102,
    "expect": {
     "announces": [],
     "changes": [],
@@ -5023,11 +6509,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "31d41bc6433b58c79462d1e26a8a91f84928af415dbc6a7a85e3235e6490cd80",
-    "item": 80,
+    "item": 103,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 80,
+   "case": 103,
    "expect": {
     "announces": [],
     "changes": [],
@@ -5088,11 +6574,11 @@
   {
    "answer": {
     "digest": "957771381eeae08c3a04b824660bdb293fc81ee4efb732dab71d04a185d8db5b",
-    "item": 81,
+    "item": 104,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 81,
+   "case": 104,
    "expect": {
     "announces": [],
     "changes": [],
@@ -5147,11 +6633,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "3c9542379e25909d6a4c3c250b2b2daf1d350d831f735eca659c57df3ee43dac",
-    "item": 82,
+    "item": 105,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 82,
+   "case": 105,
    "expect": {
     "announces": [
      "web_contacts::DBWF_SETTLE_FORGET_REQUEST#event/forget_request_settled"
@@ -5229,14 +6715,99 @@
    "workflow": "web_contacts::DBWF_SETTLE_FORGET_REQUEST"
   },
   {
+   "answer": {
+    "digest": "cb6c4e979d7f4aab033112a34c068bf34164c97062d112e47cc35baefed38d68",
+    "item": 106,
+    "question": "O-5"
+   },
+   "caller": "web_wallet",
+   "case": 106,
+   "expect": {
+    "announces": [
+     "web_contacts::DBWF_SETTLE_FORGET_REQUEST#event/forget_request_settled"
+    ],
+    "changes": [
+     {
+      "change": "updated",
+      "record": {
+       "stage": "settled"
+      },
+      "type": "forget_request"
+     }
+    ],
+    "gives": null,
+    "keeps": "the request at settled, and a trail entry",
+    "outcome": "forget_request_settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The forget request is settled."
+    }
+   },
+   "given": [
+    {
+     "as": "register_contact_case_wants_wallet",
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_registered",
+     "public_name": "contacts.register",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org",
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "web_wallet": true
+     }
+    },
+    {
+     "caller": "web_mail_client",
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent",
+     "public_name": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "expect": "contact_forgotten",
+     "public_name": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     }
+    },
+    {
+     "acting_as": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again",
+     "caller": "owner@omnibachi.org",
+     "expect": "web_wallet_asked",
+     "public_name": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     }
+    }
+   ],
+   "holds": [
+    {
+     "principal": "owner@omnibachi.org",
+     "role": "contacts administrator"
+    }
+   ],
+   "path": "reply_web_wallet_forget_settled",
+   "public_name": "contacts.settle_forget_request",
+   "request": {
+    "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+   },
+   "runs_against": "the component",
+   "stops_at": null,
+   "workflow": "web_contacts::DBWF_SETTLE_FORGET_REQUEST"
+  },
+  {
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "74e9213d47d9fde70abe82b1d57086e25de27697de1b8ce64589c0b4991af7e8",
-    "item": 83,
+    "item": 107,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 83,
+   "case": 107,
    "expect": {
     "announces": [
      "web_contacts::DBWF_SETTLE_FORGET_REQUEST#event/forget_request_settled"
@@ -5326,11 +6897,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "31e6e4312c32ba38c313d3225f675922c18155f8d8df8b614d1d011764b84d03",
-    "item": 84,
+    "item": 108,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 84,
+   "case": 108,
    "expect": {
     "announces": [],
     "changes": [],
@@ -5409,11 +6980,11 @@
   {
    "answer": {
     "digest": "68074d13c0d93c8d3c0a8d0b9f251545f4b30dfb74cde2e7ebbe9438bb20a995",
-    "item": 85,
+    "item": 109,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 85,
+   "case": 109,
    "expect": {
     "announces": [],
     "changes": [],
@@ -5484,11 +7055,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "cf2f32b0820b04732b733e3cf1c934b8cdabef1f80f5f98602dfe2844ae04dd9",
-    "item": 86,
+    "item": 110,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 86,
+   "case": 110,
    "expect": {
     "announces": [
      "web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE#event/forget_request_overdue"
@@ -5569,11 +7140,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "fe2dc88fba5f39d5fdba846741fc2176712b9c4c942d051cccb5490eaca34bfe",
-    "item": 87,
+    "item": 111,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 87,
+   "case": 111,
    "expect": {
     "announces": [],
     "changes": [],
@@ -5652,11 +7223,11 @@
   {
    "answer": {
     "digest": "14c0f2664b28a6a11474f58d4bc11a496c83c3f88dbd588f68145d4247a5e053",
-    "item": 88,
+    "item": 112,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 88,
+   "case": 112,
    "expect": {
     "announces": [],
     "changes": [],
@@ -5727,11 +7298,11 @@
    "acting_as": "contacts administrator",
    "answer": {
     "digest": "4a0212132fe1c87e729d085ef4c8cc2a2394a654ca7c6a0c9a2339ad4f2b2c41",
-    "item": 89,
+    "item": 113,
     "question": "O-5"
    },
    "caller": "owner@omnibachi.org",
-   "case": 89,
+   "case": 113,
    "expect": {
     "announces": [
      "web_contacts::DBWF_LIST_FORGET_REQUESTS#event/forget_requests_listed"
@@ -5789,11 +7360,11 @@
   {
    "answer": {
     "digest": "ef341d73e3e7cf32fd2f7af7c1bd31016ad6af858282fe78f7165bf5d7263542",
-    "item": 90,
+    "item": 114,
     "question": "O-5"
    },
    "caller": "bachi.peachy@omnibachi.org",
-   "case": 90,
+   "case": 114,
    "expect": {
     "announces": [],
     "changes": [],
@@ -5870,6 +7441,7 @@
     23,
     24,
     25,
+    26,
     27,
     28,
     29,
@@ -5889,12 +7461,12 @@
     43,
     44,
     45,
-    46,
     47,
     48,
     49,
     50,
     51,
+    52,
     53,
     54,
     55,
@@ -5914,7 +7486,6 @@
     69,
     70,
     71,
-    72,
     73,
     74,
     75,
@@ -5932,7 +7503,31 @@
     87,
     88,
     89,
-    90
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "awaiting notice"
   },
@@ -5941,40 +7536,35 @@
    "from": "awaiting notice",
    "object": "contact",
    "taken_in": [
-    16,
     17,
     18,
+    19,
     20,
     21,
-    23,
-    24,
-    25,
+    26,
+    27,
+    28,
     29,
     30,
-    41,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    43,
+    44,
+    45,
     49,
     50,
-    53,
-    54,
-    56,
-    57,
-    58,
-    59,
     61,
-    62,
-    63,
-    64,
-    65,
-    66,
-    67,
-    68,
     69,
     70,
-    71,
-    72,
     73,
     74,
-    75,
     76,
     77,
     78,
@@ -5982,14 +7572,37 @@
     80,
     81,
     82,
-    83,
     84,
     85,
     86,
     87,
     88,
     89,
-    90
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "registered"
   },
@@ -5998,10 +7611,10 @@
    "from": "awaiting notice",
    "object": "contact",
    "taken_in": [
-    32,
-    35,
-    36,
-    46
+    52,
+    55,
+    56,
+    66
    ],
    "to": "notice failed"
   },
@@ -6010,10 +7623,10 @@
    "from": "awaiting notice",
    "object": "contact",
    "taken_in": [
-    34,
-    38,
-    39,
-    47
+    54,
+    58,
+    59,
+    67
    ],
    "to": "notice uncertain"
   },
@@ -6022,7 +7635,7 @@
    "from": "notice failed",
    "object": "contact",
    "taken_in": [
-    35
+    55
    ],
    "to": "awaiting notice"
   },
@@ -6031,7 +7644,7 @@
    "from": "notice uncertain",
    "object": "contact",
    "taken_in": [
-    38
+    58
    ],
    "to": "notice failed"
   },
@@ -6040,10 +7653,42 @@
    "from": "registered",
    "object": "contact",
    "taken_in": [
-    16,
+    17,
+    18,
+    19,
     20,
-    49,
-    50
+    26,
+    27,
+    28,
+    30,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    69,
+    70,
+    76,
+    77,
+    78
+   ],
+   "to": "registered"
+  },
+  {
+   "by": "confirm contact email",
+   "from": "registered",
+   "object": "contact",
+   "taken_in": [
+    26,
+    30,
+    33,
+    34,
+    39,
+    69,
+    70
    ],
    "to": "registered"
   },
@@ -6052,20 +7697,22 @@
    "from": "registered",
    "object": "contact",
    "taken_in": [
-    53,
-    56,
-    57,
-    63,
-    64,
-    65,
-    66,
-    67,
-    68,
-    69,
-    70,
-    71,
-    72,
-    73
+    73,
+    77,
+    78,
+    79,
+    80,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
    ],
    "to": "KYC accepted"
   },
@@ -6074,9 +7721,9 @@
    "from": "registered",
    "object": "contact",
    "taken_in": [
-    58,
-    61,
-    62
+    81,
+    84,
+    85
    ],
    "to": "KYC rejected"
   },
@@ -6085,14 +7732,14 @@
    "from": "KYC accepted",
    "object": "contact",
    "taken_in": [
-    65,
-    67,
-    68,
-    69,
-    70,
-    71,
-    72,
-    73
+    88,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
    ],
    "to": "wallet notice pending"
   },
@@ -6101,11 +7748,11 @@
    "from": "wallet notice pending",
    "object": "contact",
    "taken_in": [
-    67,
-    70,
-    71,
-    72,
-    73
+    90,
+    93,
+    94,
+    95,
+    96
    ],
    "to": "wallet holder"
   },
@@ -6114,33 +7761,34 @@
    "from": "registered",
    "object": "contact",
    "taken_in": [
-    21,
-    23,
-    24,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    56,
-    62,
-    71,
-    74,
-    76,
-    77,
-    78,
-    80,
-    81,
-    82,
-    83,
-    84,
+    40,
+    43,
+    44,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    79,
     85,
-    86,
-    87,
-    88,
-    89,
-    90
+    94,
+    97,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "forgotten"
   },
@@ -6149,33 +7797,34 @@
    "from": "awaiting notice",
    "object": "contact",
    "taken_in": [
-    21,
-    23,
-    24,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    56,
-    62,
-    71,
-    74,
-    76,
-    77,
-    78,
-    80,
-    81,
-    82,
-    83,
-    84,
+    40,
+    43,
+    44,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    79,
     85,
-    86,
-    87,
-    88,
-    89,
-    90
+    94,
+    97,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "forgotten"
   },
@@ -6184,33 +7833,34 @@
    "from": "notice failed",
    "object": "contact",
    "taken_in": [
-    21,
-    23,
-    24,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    56,
-    62,
-    71,
-    74,
-    76,
-    77,
-    78,
-    80,
-    81,
-    82,
-    83,
-    84,
+    40,
+    43,
+    44,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    79,
     85,
-    86,
-    87,
-    88,
-    89,
-    90
+    94,
+    97,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "forgotten"
   },
@@ -6219,33 +7869,34 @@
    "from": "notice uncertain",
    "object": "contact",
    "taken_in": [
-    21,
-    23,
-    24,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    56,
-    62,
-    71,
-    74,
-    76,
-    77,
-    78,
-    80,
-    81,
-    82,
-    83,
-    84,
+    40,
+    43,
+    44,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    79,
     85,
-    86,
-    87,
-    88,
-    89,
-    90
+    94,
+    97,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "forgotten"
   },
@@ -6254,33 +7905,34 @@
    "from": "KYC accepted",
    "object": "contact",
    "taken_in": [
-    21,
-    23,
-    24,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    56,
-    62,
-    71,
-    74,
-    76,
-    77,
-    78,
-    80,
-    81,
-    82,
-    83,
-    84,
+    40,
+    43,
+    44,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    79,
     85,
-    86,
-    87,
-    88,
-    89,
-    90
+    94,
+    97,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "forgotten"
   },
@@ -6289,33 +7941,34 @@
    "from": "KYC rejected",
    "object": "contact",
    "taken_in": [
-    21,
-    23,
-    24,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    56,
-    62,
-    71,
-    74,
-    76,
-    77,
-    78,
-    80,
-    81,
-    82,
-    83,
-    84,
+    40,
+    43,
+    44,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    79,
     85,
-    86,
-    87,
-    88,
-    89,
-    90
+    94,
+    97,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "forgotten"
   },
@@ -6324,33 +7977,34 @@
    "from": "wallet notice pending",
    "object": "contact",
    "taken_in": [
-    21,
-    23,
-    24,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    56,
-    62,
-    71,
-    74,
-    76,
-    77,
-    78,
-    80,
-    81,
-    82,
-    83,
-    84,
+    40,
+    43,
+    44,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    79,
     85,
-    86,
-    87,
-    88,
-    89,
-    90
+    94,
+    97,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "forgotten"
   },
@@ -6359,33 +8013,34 @@
    "from": "wallet holder",
    "object": "contact",
    "taken_in": [
-    21,
-    23,
-    24,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    56,
-    62,
-    71,
-    74,
-    76,
-    77,
-    78,
-    80,
-    81,
-    82,
-    83,
-    84,
+    40,
+    43,
+    44,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    79,
     85,
-    86,
-    87,
-    88,
-    89,
-    90
+    94,
+    97,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
    ],
    "to": "forgotten"
   },
@@ -6394,23 +8049,24 @@
    "from": null,
    "object": "forget request",
    "taken_in": [
-    21,
-    24,
-    45,
-    46,
-    47,
-    49,
-    56,
-    62,
-    71,
-    74,
-    82,
-    83,
-    84,
+    40,
+    44,
+    65,
+    66,
+    67,
+    69,
+    79,
     85,
-    86,
-    87,
-    88
+    94,
+    97,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112
    ],
    "to": "asked"
   },
@@ -6419,16 +8075,16 @@
    "from": null,
    "object": "forget request",
    "taken_in": [
-    21,
-    24,
-    45,
-    46,
-    47,
-    49,
-    56,
-    62,
-    71,
-    78
+    40,
+    44,
+    65,
+    66,
+    67,
+    69,
+    79,
+    85,
+    94,
+    101
    ],
    "to": "asked"
   },
@@ -6437,10 +8093,11 @@
    "from": "asked",
    "object": "forget request",
    "taken_in": [
-    82,
-    83,
-    84,
-    87
+    105,
+    106,
+    107,
+    108,
+    111
    ],
    "to": "settled"
   },
@@ -6449,10 +8106,11 @@
    "from": "overdue",
    "object": "forget request",
    "taken_in": [
-    82,
-    83,
-    84,
-    87
+    105,
+    106,
+    107,
+    108,
+    111
    ],
    "to": "settled"
   },
@@ -6461,8 +8119,8 @@
    "from": "asked",
    "object": "forget request",
    "taken_in": [
-    83,
-    86
+    107,
+    110
    ],
    "to": "overdue"
   }

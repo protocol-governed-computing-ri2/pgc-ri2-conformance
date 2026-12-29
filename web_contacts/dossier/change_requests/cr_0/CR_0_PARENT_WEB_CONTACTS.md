@@ -23,7 +23,7 @@
 1. `scope.owner` · CR_0 creates the new domain `web_contacts`. The web_contacts domain owner decides every rule here.
 2. `purpose.summary` · web_contacts keeps one contact for each person who registers. A person gives their names, their current email and whether they want a wallet. The service refuses a person already registered. It saves a new contact, and web_mail_client sends the person a notice, which completes the registration. Every other member asks web_contacts whether a caller is registered before it serves them.
 3. `purpose.registration` · A new person registers with a required first name, an optional middle and last name, a required current email and a web wallet choice of Yes or No. The service adds the registration email, a copy of the current email that never changes.
-4. `purpose.outcomes` · Registration ends in one of three ways. A person already in the contacts database is refused, and signs in with that address instead. A new person who wants no wallet needs no identity check (KYC): the service saves them, and web_mail_client sends their notice. A new person who wants a wallet must also pass KYC before the wallet opens.
+4. `purpose.outcomes` · Registration ends in one of three ways. A person already in the contacts database is refused, and signs in with their current address instead. A new person who wants no wallet needs no identity check (KYC): the service saves them, and web_mail_client sends their notice. A new person who wants a wallet must also pass KYC before the wallet opens.
 5. `purpose.events_now` · CR_0 records each later step as an event now, and later members act on it.
 6. `purpose.upkeep` · CR_0 holds registration and the upkeep of a contact, so its workflows use every record state operation.
 7. `purpose.fields_up_front` · The owner defines every field the domain needs up front, to keep later changes small.
@@ -34,7 +34,7 @@
 12. `scope.owner_principal` · Bhash Ganti, `owner@omnibachi.org`, owns web_contacts. Only the owner assigns or revokes a role, and each change leaves a record of who changed which holding.
 13. `scope.federation` · The `web` federation may compose web_contacts. Its manifest lets web_contacts ask web_mail_client for each notice, and lets web_mail_client ask web_contacts for the address at send time. No other federation may compose web_contacts.
 14. `scope.subdomain` · web_contacts has one subdomain, `contacts`: who the registered people are, and how to reach them.
-15. `scope.later` · This change leaves out KYC, its stages and the wallet enrollment, which the wallet path adds; a forget request to another member, which the wallet path adds with web_wallet's enrollment; the `web` federation's manifest, which its steward writes; and "my contact", a page that finds a person's own contact by the address they signed in with. Nothing waits on a decision.
+15. `scope.later` · This change leaves out KYC, its stages and the wallet enrollment, which the wallet path adds; a forget request to another member, which the wallet path adds with web_wallet's enrollment; the `web` federation's manifest, which its steward writes; and "my contact", a page that finds a person's own contact by the address they signed in with; and a mail that tells the old address about a changed email. Nothing waits on a decision.
 16. `scope.first_response` · The first response is “Thank you for registering.” A later change may say that the registration waits for its email.
 17. `scope.address_service` · The address service answers `address given`, with the field `current email`; `refused, notice not pending`; or `refused`. web_mail_client's CR_0 asks for it with the same answers.
 
@@ -50,6 +50,7 @@
 | --- | --- | --- |
 | `term.contact` | The record of one registered person | A person's account in another domain |
 | `term.current_email` | Where the service writes to the person. It may change | Registration email |
+| `term.waiting_email` | A new email address that a person asked for and has not proved yet | Current email |
 | `term.registration_email` | The email address the person registered with: the contact's key. It never changes | Current email |
 | `term.forget` | Delete a contact for good, which frees its addresses | Erase some fields |
 | `term.kyc` | The check of a person's identity before a wallet opens | Registration |
@@ -63,7 +64,7 @@
 
 | Name | How we recognize them | What they do | What they may never do |
 | --- | --- | --- | --- |
-| `actor.person` | A person. By the email address they prove with a sign-in link, as `policy.sign_in` says. After registration that address is their current email. The cast's sample is Bachi Peachy, `bachi.peachy@omnibachi.org` | Registers, views their own contact, changes their current email, asks to be forgotten | See another person's contact, or change their registration email |
+| `actor.person` | A person. By the email address they prove with a sign-in link, as `policy.sign_in` says. After registration that address is their current email. To confirm a new email, it is the new address. The cast's sample is Bachi Peachy, `bachi.peachy@omnibachi.org` | Registers, views their own contact, asks for a new current email and confirms it, asks to be forgotten | See another person's contact, or change their registration email |
 | `actor.contacts_administrator` | A role. A person of the staff, by the email address they prove with a sign-in link, who acts as `contacts administrator` while they hold the role. The cases use Bhash Ganti, the owner, from the cast | Lists contacts, views any contact, forgets any contact | Register a person, or change a person's names or email addresses |
 | `actor.web_fun` | A member. By its key, as `policy.members` says | Asks whether a person is registered, before it serves them | See a contact's names or email addresses |
 | `actor.web_mail_client` | A member. By its key, as `policy.members` says | Sends the notice web_contacts asks for, and replies with the outcome. Asks web_contacts for the person's address at send time | Learn a person's names, keep their address, or ask for the address of a person whose notice is not pending |
@@ -73,7 +74,7 @@
 3. `policy.trust_sign_in` · We trust that only the person opens mail sent to their address. We looked at the link: it works once and soon ends, and the browser keeps only the session's random identifier. We look again when web_contacts keeps more about a person than their names, addresses and KYC grounds.
 4. `policy.members` · Another member never starts a workflow here by command. It sends a request, a reply or an event. The platform knows the member by its key, which signs each message between two platforms. When one platform runs both members, it reads the message from the sender's own store.
 5. `policy.trust_members` · We trust that only the member holds its key, and that a platform which runs both members names each sender truthfully. We looked at the key: it signs every message and every answer. We look again when somebody else runs a member's platform.
-6. `policy.own_record` · A contact is the administrator's own when either of its addresses is the one they signed in with. The administrator may forget their own contact, because every person may ask to be forgotten. They may also try their own notice again, or confirm that it never arrived, because neither step decides anything about them.
+6. `policy.own_record` · A contact is the administrator's own when its registration email or its current email is the one they signed in with. A waiting email decides nothing. The administrator may forget their own contact, because every person may ask to be forgotten. They may also try their own notice again, or confirm that it never arrived, because neither step decides anything about them.
 
 ### Workflows in delivery order
 
@@ -83,7 +84,8 @@
 | `workflow.list_contacts` | `contacts.list` | `actor.contacts_administrator` | Shows contacts at every stage but deleted |
 | `workflow.view_contact` | `contacts.view` | `actor.person`, for their own; `actor.contacts_administrator`, for any | Shows one contact |
 | `workflow.verify_person` | `contacts.verify` | `actor.web_fun`, through the service `registration` | Answers yes only for a registered contact |
-| `workflow.change_contact_email` | `contacts.change_email` | `actor.person`, for their own | Replaces the current email of a registered contact |
+| `workflow.change_contact_email` | `contacts.change_email` | `actor.person`, for their own | Keeps a new email address waiting until the person proves it |
+| `workflow.confirm_contact_email` | `contacts.confirm_email` | `actor.person`, who signed in with the waiting address | Makes the waiting address the current email of a registered contact |
 | `workflow.forget_contact` | `contacts.forget` | `actor.person`, for their own; `actor.contacts_administrator`, for any | Forgets a contact at every stage but deleted |
 | `workflow.complete_registration` | `contacts.complete_registration` | `actor.web_mail_client`, through its reply | Moves a contact awaiting notice to registered |
 | `workflow.fail_notice` | `contacts.fail_notice` | `actor.web_mail_client`, through its reply, and the notice deadline | Moves a contact awaiting notice to notice failed |
@@ -98,7 +100,8 @@
 | `event.contacts_listed` | `workflow.list_contacts` | Once per successful run | Nothing | Nobody yet |
 | `event.contact_viewed` | `workflow.view_contact` | Once per successful run | Nothing | Nobody yet |
 | `event.person_verified` | `workflow.verify_person` | Once per successful run | Nothing | Nobody yet |
-| `event.contact_email_changed` | `workflow.change_contact_email` | Once per successful run | The contact id | Nobody yet |
+| `event.new_email_waiting` | `workflow.change_contact_email` | Once per successful run | The contact id | Nobody yet |
+| `event.contact_email_changed` | `workflow.confirm_contact_email` | Once per successful run | The contact id | Nobody yet |
 | `event.contact_forgotten` | `workflow.forget_contact` | Once per successful run | The contact id | Nobody yet |
 | `event.registration_completed` | `workflow.complete_registration` | Once per completed registration | The contact and its web wallet choice | KYC, in the wallet path, for a person who wants a wallet |
 | `event.notice_failed` | `workflow.fail_notice` | Once per failed notice | The contact | Nobody yet |
@@ -119,8 +122,10 @@
 8. `policy.mail_reaches` · web_mail_client reaches web_contacts through a reply to its notice request and through an interactive request for the address. The platform relays each and names its sender.
 9. `policy.settles_once` · A reply or a deadline settles a contact only while it awaits its notice. A reply that comes after the deadline changes nothing: the contact stands at notice failed, and the administrator may try the notice again. A reply about a deleted contact changes nothing either, because nobody is left to register.
 10. `policy.reference` · Each member knows a contact only by web_contacts' reference for it: a keyed hash of the contact id and the member's name, under web_contacts' secret. Each member gets its own, and only web_contacts can tell which contact a reference names.
-11. `policy.upkeep_from_registered` · Changing a current email starts from registered.
-12. `policy.registration_service` · Another member asks through the interactive service `registration` whether a person is registered. The reply says yes or no, and nothing else. web_contacts answers web_fun. A later change admits each further member by name.
+11. `policy.upkeep_from_registered` · Asking for a new current email and confirming it both start from registered. At any other stage the person reads that they cannot change it.
+12. `policy.email_proof` · Nobody holds an address, as a registration email or a current email, before they prove it with a sign-in link. A person registers only the address they signed in with. A new current email waits until the person signs in with it and confirms it.
+13. `policy.waiting_email` · A waiting email claims nothing and opens nothing. Every other workflow works as if nobody had asked for it, and no answer tells whether somebody holds it. The last request counts: a new one replaces the address that waits. An address waits until the person confirms it, asks for another or is forgotten.
+14. `policy.registration_service` · Another member asks through the interactive service `registration` whether a person is registered. The reply says yes or no, and nothing else. web_contacts answers web_fun. A later change admits each further member by name.
 
 | Record or log | Field | What it holds | How we store and compare it | Who may change it |
 | --- | --- | --- | --- | --- |
@@ -128,7 +133,8 @@
 | `record.contact` | `first_name` | The person's first name. Every contact has one | As typed | Nobody in CR_0. Forget deletes it with the contact |
 | `record.contact` | `middle_name` | The person's middle name | As typed | Nobody in CR_0 |
 | `record.contact` | `last_name` | The person's last name | As typed | Nobody in CR_0 |
-| `record.contact` | `current_email` | Where we write to the person. No two contacts share one | Prepared, as `policy.email_prepared` says | `workflow.change_contact_email` |
+| `record.contact` | `current_email` | Where we write to the person. No two contacts share one | Prepared, as `policy.email_prepared` says | `workflow.confirm_contact_email` |
+| `record.contact` | `waiting_email` | The new address a person asked for, until they confirm it. Empty when none waits | Prepared | `workflow.change_contact_email` sets it, and `workflow.confirm_contact_email` empties it |
 | `record.contact` | `registration_email` | A copy of the current email, made when the contact is created. It is the contact's key | Prepared | Nobody |
 | `record.contact` | `web_wallet` | Whether the person wants a wallet | Yes or No | Nobody in CR_0 |
 | `record.contact` | `stage` | Awaiting notice, registered, notice failed, notice uncertain or deleted. A later change adds the KYC stages | One of the stages | The registration, notice and forget workflows |
@@ -153,15 +159,16 @@
 | `transition.retry` | `record.contact` | Notice failed | `workflow.retry_notice` | Awaiting notice |
 | `transition.confirm` | `record.contact` | Notice uncertain | `workflow.confirm_non_delivery` | Notice failed |
 | `transition.change_email` | `record.contact` | registered | `workflow.change_contact_email` | registered |
+| `transition.confirm_email` | `record.contact` | registered | `workflow.confirm_contact_email` | registered |
 | `transition.forget_any` | `record.contact` | Registered, awaiting notice, notice failed or notice uncertain | `workflow.forget_contact` | Deleted |
 
-1. `policy.forget_frees` · Forget deletes the contact. Its registration email and current email are free again, and its contact id is never given again.
+1. `policy.forget_frees` · Forget deletes the contact, with any waiting email. Its registration email and current email are free again, and its contact id is never given again.
 2. `privacy.no_personal_details` · Names and email addresses never appear in an event or the activity trail. An event carries the contact id, and the web wallet choice when it has one. Only web_contacts holds the link between a contact and its wallet address. web_wallet never reads web_contacts.
 3. `privacy.activity_trail` · Each request, answered or refused, adds one entry to the activity trail: who asked, the operation, the time, the request identity, the contact id when there is one, and the outcome. The administrator reads the trail. Nobody edits it or removes an entry.
 4. `privacy.contacts_file` · After each commit, the platform writes `data/web_contacts/contacts.json`: every registered contact, keyed by registration email. People read it. Nobody edits it. The record store stays the truth, and the state operations alone change it.
 5. `privacy.address` · web_contacts gives the address only to web_mail_client's run that sends the notice. No trail entry, reply, event or evidence record holds it.
 6. `privacy.other_members` · web_mail_client keeps nothing about a person, and its trail holds only web_contacts' reference, which no one can resolve once the contact is deleted. So forgetting asks no other member to forget. The first member that keeps something about a person, web_wallet's identity, adds that request.
-7. `privacy.protected_fields` · A contact's personal fields are protected, each by a class. The three names are `names`. The two email addresses are `contact details`. The KYC grounds are an `identity check`, and the wallet address is a `wallet link`. A workflow shows a protected value only as the table below says. Whoever runs the platform can also open the file of `privacy.contacts_file`, which holds every field.
+7. `privacy.protected_fields` · A contact's personal fields are protected, each by a class. The three names are `names`. The registration email, the current email and the waiting email are `contact details`. The KYC grounds are an `identity check`, and the wallet address is a `wallet link`. A workflow shows a protected value only as the table below says. Whoever runs the platform can also open the file of `privacy.contacts_file`, which holds every field.
 
 | Name | Who learns it | What they learn | About whom | Why |
 | --- | --- | --- | --- | --- |
@@ -169,7 +176,7 @@
 | `privacy.staff_details` | The contacts administrator | Names and contact details | Anyone | The administrator finds the contact to view, help or forget |
 | `privacy.mail_details` | web_mail_client | Contact details | Anyone | The notice needs the person's address when web_mail_client sends it |
 | `privacy.own_registration` | A person who registers | That their address is already registered | Themselves | The person learns that they need no second contact |
-| `privacy.address_in_use` | A registered person who changes their email | That the new address is already registered | Anyone | The person must choose another address. Only a registered person can ask, and the activity trail keeps each request |
+| `privacy.address_in_use` | A person who confirms a new address | That the address is already registered | Themselves | They proved the address, so they learn this about their own address alone, and must choose another |
 
 ### Rules for every workflow
 

@@ -12,7 +12,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "O-1, C-1  S1: change contact email writes current email, which keys or identifies contact and never changes"
+  "names": "O-1, C-1  S1: confirm contact email writes current email, which keys or identifies contact and never changes"
  },
  {
   "name": "S1: a change that keeps its record live erases the field that keys the record people read",
@@ -22,8 +22,8 @@
    {
     "do": "replace",
     "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_CONTACTS.yaml",
-    "old": "        change: current email\n        from: registered\n        to: registered\n",
-    "new": "        change: current email\n        from: registered\n        to: registered\n        erases:\n          - registration email\n"
+    "old": "        change: waiting email\n        from: registered\n        to: registered\n",
+    "new": "        change: waiting email\n        from: registered\n        to: registered\n        erases:\n          - registration email\n"
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
@@ -42,7 +42,7 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "C-1  DPRT_CONTACT: declaration.fields[5].type: 'colour' does not fit one_of"
+  "names": "C-1  DPRT_CONTACT: declaration.fields[6].type: 'colour' does not fit one_of"
  },
  {
   "name": "S4: a lifecycle state no initial state reaches",

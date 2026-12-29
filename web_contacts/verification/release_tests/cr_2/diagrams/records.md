@@ -9,6 +9,7 @@ erDiagram
         text middle_name "optional"
         text last_name "optional"
         text current_email UK "optional"
+        text waiting_email "optional"
         text registration_email UK "optional"
         yes_no web_wallet "required"
         text kyc_grounds "optional"
@@ -28,6 +29,7 @@ Blocks: lifecycle.contact, record.contact. Identity: an identifier the service a
 | middle name | text | attribute | no | — | — | — |
 | last name | text | attribute | no | — | — | — |
 | current email | text | attribute | no | the service | — | — |
+| waiting email | text | attribute | no | — | — | — |
 | registration email | text | attribute | no | the service | — | — |
 | web wallet | yes_no | attribute | yes | — | — | — |
 | KYC grounds | text | attribute | no | — | — | — |

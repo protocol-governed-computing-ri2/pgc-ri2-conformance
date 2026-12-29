@@ -32,4 +32,4 @@
 | `case.notice_waits` | Bachi Peachy registered, awaiting notice | Bachi Peachy asks to be forgotten | `end.forgotten` |
 | `case.notice_failed` | Bachi Peachy's notice failed as in `fail_notice/case.notice_not_sent` | The administrator forgets her | `end.forgotten` |
 | `case.notice_uncertain` | Bachi Peachy's notice is uncertain as in `mark_notice_uncertain/case.answer_lost` | The administrator forgets her | `end.forgotten` |
-| `case.changed_email` | Bachi Peachy registered, completed, then changed her email to `bachi.peachy+new@omnibachi.org` | The administrator forgets her | `end.forgotten` |
+| `case.changed_email` | Bachi Peachy registered, completed, then changed their email to `bachi.peachy+new@omnibachi.org` as in `confirm_contact_email/case.confirms` | The administrator forgets her | `end.forgotten` |

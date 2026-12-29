@@ -320,9 +320,9 @@ check "every artifact the platform's answers can give fits its kind definition" 
 
 stream_contacts() {
 section "web_contacts"
-check "CR_0's contracts read clean: every clause carries a permanent name" "clauses in 13 contracts" \
+check "CR_0's contracts read clean: every clause carries a permanent name" "clauses in 14 contracts" \
   python3 -I "$T/change_request/contract.py" "$CR"
-check "every name survives a new note, heading, message and refusal; a missing or doubled name is refused" "contract cases: 8 run, 0 failed" \
+check "every name survives a new note, heading, message and refusal; a missing or doubled name is refused" "contract cases: 9 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$D" register_contact rule.valid_names
 check "each short translation gives the package its owner approved, one edit reaches every operation it should, and each mistake is refused" "^translation cases: [0-9]+ run, 0 failed" \
   python3 -I "$T/tests/translation_cases.py" "$C"
@@ -377,7 +377,7 @@ section "web_mail_client"
 CRM=$MD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md
 check "web_mail_client's contracts read clean: every clause carries a permanent name" "clauses in 6 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRM"
-check "every web_mail_client name survives a new note, heading, message and refusal" "contract cases: 8 run, 0 failed" \
+check "every web_mail_client name survives a new note, heading, message and refusal" "contract cases: 9 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$MD" mark_message rule.valid_mark
 check "web_mail_client's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRM" "$W" "$TMP/carry_mail"
@@ -390,7 +390,7 @@ section "web_wallet"
 CRW=$WD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
 check "web_wallet's contracts read clean: every clause carries a permanent name" "clauses in 10 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRW"
-check "every web_wallet name survives a new note, heading, message and refusal" "contract cases: 8 run, 0 failed" \
+check "every web_wallet name survives a new note, heading, message and refusal" "contract cases: 9 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$WD" open_wallet rule.valid_kind
 check "web_wallet's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRW" "$W" "$TMP/carry_wallet"
@@ -430,7 +430,7 @@ section "web_shop"
 CRS=$SD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
 check "web_shop's contracts read clean: every clause carries a permanent name" "clauses in 14 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRS"
-check "every web_shop name survives a new note, heading, message and refusal" "contract cases: 8 run, 0 failed" \
+check "every web_shop name survives a new note, heading, message and refusal" "contract cases: 9 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$SD" add_item rule.has_title
 check "web_shop's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRS" "$W" "$TMP/carry_shop"
@@ -460,7 +460,7 @@ CRF=$FD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
 GAME=$INTO/snapshots/signed_federated.0/web_fun/releases/0/binding
 check "web_fun's contracts read clean: every clause carries a permanent name" "clauses in 2 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRF"
-check "every web_fun name survives a new note, heading, message and refusal" "contract cases: 8 run, 0 failed" \
+check "every web_fun name survives a new note, heading, message and refusal" "contract cases: 9 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$FD" compute_sequence rule.valid_start
 check "web_fun's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRF" "$W" "$TMP/carry_fun"
@@ -644,6 +644,19 @@ front_door() {
     ask "$K" shop.add_unit --data-urlencode in.item=1 --data-urlencode in.barcode=T-001 | grep -q "The unit is on the shelf" && n=$((n + 1)) && echo "the shopkeeper lists an item and shelves a unit"
   ask "$P" shop.join_shop | grep -q "Welcome to the shop" && n=$((n + 1)) && echo "a wallet holder joins the shop"
   ask "$Q" shop.join_shop | grep -q "Only a person who holds a wallet may join" && n=$((n + 1)) && echo "a person with no wallet cannot join the shop"
+  # a person moves to a new address: it counts once they sign in with it and confirm it (D209)
+  local old=bachi@omnibachi.org new=bachi+new@omnibachi.org N
+  ask "$Q" contacts.change_email --data-urlencode in.contact=$old --data-urlencode in.waiting_email=$new | grep -q "Until then, nothing changes" &&
+    ask "$Q" contacts.view --data-urlencode in.contact=$old | grep -qF "$new" && n=$((n + 1)) && echo "a person asks for a new address, and sees it wait on their contact's page"
+  N=$(signin "$U" "$d/door/signin_sent.json" $new)
+  ask "$N" contacts.view --data-urlencode in.contact=$old | grep -q "Not authorized" &&
+    ask "$H" contacts.confirm_email --data-urlencode in.contact=$old | grep -q "Not authorized" &&
+    ask "$N" contacts.confirm_email --data-urlencode in.contact=$old | grep -q "Your email address is changed" &&
+    ask "$N" contacts.view --data-urlencode in.contact=$new | grep -q "Contact viewed" && n=$((n + 1)) && echo "only whoever signed in with the new address confirms it, and only then does it open the contact"
+  same() { ask "$N" "$@" | sed -E 's/[0-9a-f]{64}//g'; }
+  [ -n "$(same contacts.view --data-urlencode in.contact=bachi.peachy@omnibachi.org)" ] &&
+    [ "$(same contacts.view --data-urlencode in.contact=bachi.peachy@omnibachi.org)" = "$(same contacts.view --data-urlencode in.contact=nobody@omnibachi.org)" ] &&
+    [ "$(same contacts.forget --data-urlencode in.contact=bachi.peachy@omnibachi.org)" = "$(same contacts.forget --data-urlencode in.contact=nobody@omnibachi.org)" ] && n=$((n + 1)) && echo "the page about another person's contact and the page about no contact are the same"
   ask "$P" shop.place_order --data-urlencode in.unit=1 | grep -q "The unit is ordered for you" &&
     ask "$P" shop.pay_order --data-urlencode in.order=1 | grep -q "The order is paid" &&
     ask "$H" shop.pick_order --data-urlencode in.order=1 | grep -q "The order is picked" && n=$((n + 1)) && echo "the person orders and pays, and the warehouse picks"
@@ -663,9 +676,9 @@ front_door() {
     | grep -q "shopkeeper is revoked" && ask "$K" shop.add_item --data-urlencode in.title=Kettle --data-urlencode in.price=1800 | grep -q "Not authorized" \
     && n=$((n + 1)) && echo "once the owner revokes Isha's shopkeeper role on the page, her next request is refused"
   kill $pid $sp $DOOR
-  echo "front door: $n of 20"
+  echo "front door: $n of 23"
 }
-check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147)" "^front door: 20 of 20$" front_door
+check "one server runs the four members, and a person who signed in once sees only their own wallets and orders, under web_contacts' reference for them (D138, D139, D147). A new address counts once its owner proves it (D209)" "^front door: 23 of 23$" front_door
 
 }
 

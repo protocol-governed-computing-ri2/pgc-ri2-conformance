@@ -75,7 +75,7 @@
    }
   ],
   "expect": "refused at stage 4, the behavior seal: the cause is construction or a check",
-  "names": "declaration.fields: P2: contact_reference of web_wallet::DPRT_USER names a person or can be erased, and the record type marks no class that protects it"
+  "names": "declaration.fields: P2: contact_reference of web_wallet::DPRT_USER names a person, awaits their proof or can be erased, and the record type marks no class that protects it"
  },
  {
   "name": "P4: a member learns who is enrolled, and the constitution lets it learn that about itself alone",

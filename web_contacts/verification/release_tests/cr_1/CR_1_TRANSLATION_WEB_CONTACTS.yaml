@@ -47,6 +47,14 @@ record.contact:
         names_principal: true
         protected:
           - contact details
+      waiting email:
+        type: text
+        role: attribute
+        required: false
+        normalize: lower case trimmed
+        awaits_proof: true
+        protected:
+          - contact details
       registration email:
         type: text
         role: attribute
@@ -86,6 +94,7 @@ record.contact:
     written_by:
       - register contact
       - change contact email
+      - confirm contact email
       - forget contact
 profile.privacy:
   kind: privacy
@@ -101,6 +110,7 @@ profile.privacy:
       - middle name
       - last name
       - current email
+      - waiting email
       - registration email
       - phone
     never_in:

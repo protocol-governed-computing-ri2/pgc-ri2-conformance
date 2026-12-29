@@ -18,13 +18,14 @@ name: web_contacts
 `value` · seeds the domain profile and the reading views · traces `6c` §5 (its subjects)
 fields: `statement`, `leaves_out`, `clarified`, each question the worker asked, with the lines that answer it. A worker may copyedit the statement only with the designer's confirmation, and asks every later question from it.
 ```yaml
-statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A person may be forgotten at every stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
+statement: A new person registers with a required first name, an optional middle and last name, a required current email, and a web wallet choice: Yes or No, No when left out. The service adds the registration email: a copy of the current email that never changes. The service refuses a person already in the contacts database. A new person waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the person, and gives web_mail_client the address only while it sends. The notice's reply completes the registration, or leaves it failed or uncertain for the administrator. A registered person may ask for a new current email, which counts only once they sign in with it and confirm it. A person may be forgotten at every stage. A new person who wants a wallet must pass KYC before the wallet opens. The service keeps every contact in one database that people can read, keyed by the registration email. No other web_* domain serves a person who is not registered.
 leaves_out:
   - KYC review, which CR_1 adds.
   - Opening a wallet, which web_wallet does after KYC.
   - The other members' check of each caller, which each member adds.
   - A forget request to another member, which CR_1 adds with web_wallet's enrollment.
   - A page that finds a person's own contact by the address they signed in with.
+  - A mail that tells the old address about a changed email.
 ```
 
 ### P-3 · interface · How does the end user interact with the domain?
@@ -42,13 +43,14 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
     - Please check your current email.
     - Sign in with the email address you want to register.
     - Thank you for registering.
-    - This email address is already registered. Please log in.
+    - This address belongs to an existing registration. Sign in with your current address.
 - through: a web page
   enters:
     contact: the contact id
-  sees: the contact's names, email addresses, web wallet choice and stage
+  sees: the contact's names, its email addresses, the waiting one too, its web wallet choice and its stage
   updates: nothing
   messages:
+    - Not authorized.
     - Not authorized.
 - through: a web page
   enters:
@@ -59,13 +61,26 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
     - Not authorized.
 - through: a web page
   enters:
-    current email: the new current email address
+    waiting email: the new email address
   sees: one status
-  updates: the current email
+  updates: the waiting email
   messages:
     - Please check your current email.
     - Not authorized.
+    - Sign in with your new address, and confirm it. Until then, nothing changes.
+    - You cannot change your email at this stage.
+    - Not authorized.
+- through: a web page
+  enters:
+    contact: the contact id
+  sees: one status
+  updates: the current email and the waiting email
+  messages:
+    - Not authorized.
+    - Your email address is changed.
+    - You cannot change your email at this stage.
     - This email address is already registered.
+    - Not authorized.
 - through: a web page
   enters:
     contact: the contact id
@@ -74,6 +89,7 @@ fields: `through`, such as a web page; `enters`; `sees`; `updates`; `messages`
   messages:
     - Not authorized.
     - The contact is deleted.
+    - Not authorized.
 - through: an interactive request from web_fun
   enters:
     current email: the person's email address
@@ -266,7 +282,17 @@ fields: `operation`; `actors`, each person and role that may command the operati
   refuses_with: Not authorized.
   keeps: the activity trail keeps every request, admitted or refused
   checked: before web_contacts changes anything
-  reason: only the person changes their own current email; the staff and other members never do (actor.contacts_administrator)
+  reason: only the person asks for their own new current email; the staff and other members never do (actor.contacts_administrator)
+- operation: confirm contact email
+  actors:
+    - person
+  needs:
+    - controls the address
+  guard: contact.waiting_email == actor.name
+  refuses_with: Not authorized.
+  keeps: the activity trail keeps every request, admitted or refused
+  checked: before web_contacts changes anything
+  reason: only a person who signed in with the new address has proved that it is theirs
 - operation: forget contact
   actors:
     - person
@@ -345,7 +371,7 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     refused: refused
   says:
     contact registered: Thank you for registering.
-    refused, email already registered: This email address is already registered. Please log in.
+    refused, email already registered: This address belongs to an existing registration. Sign in with your current address.
   adds:
     contact registered:
       when: web_wallet == true
@@ -355,6 +381,8 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
   result_classes:
     contact viewed: accepted
     refused: refused
+  says:
+    refused: Not authorized.
 - operation: list contacts
   public_name: contacts.list
   result_classes:
@@ -363,11 +391,25 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
 - operation: change contact email
   public_name: contacts.change_email
   result_classes:
+    new email waiting: accepted
+    refused, wrong stage: refused
+    refused: refused
+  says:
+    new email waiting: Sign in with your new address, and confirm it. Until then, nothing changes.
+    refused, wrong stage: You cannot change your email at this stage.
+    refused: Not authorized.
+- operation: confirm contact email
+  public_name: contacts.confirm_email
+  result_classes:
     contact email changed: accepted
+    refused, wrong stage: refused
     refused, email already registered: refused
     refused: refused
   says:
+    contact email changed: Your email address is changed.
+    refused, wrong stage: You cannot change your email at this stage.
     refused, email already registered: This email address is already registered.
+    refused: Not authorized.
 - operation: forget contact
   public_name: contacts.forget
   result_classes:
@@ -375,6 +417,7 @@ fields: `operation`, `public_name`, `result_classes`, each outcome with its resu
     refused: refused
   says:
     contact forgotten: The contact is deleted.
+    refused: Not authorized.
 - operation: verify person
   public_name: contacts.verify
   result_classes:
@@ -471,18 +514,18 @@ fields: `classes`, one or more classes that protect a C-1 field, or `operation` 
   to: person
   about: themselves
   reason: the person learns that they need no second contact
-- operation: change contact email
+- operation: confirm contact email
   outcome: refused, email already registered
   to: person
-  about: anyone
-  reason: the person must choose another address; only a registered person can ask, and the activity trail keeps each request
+  about: themselves
+  reason: the person proved the address, so they learn this about their own address alone, and must choose another
 ```
 
 ## O. Operations
 
 ### O-1 · operation · What does the domain do when asked?
 `many` · seeds `DBWF`, `DBCC` · traces `6c` §5 (its workflows), `3a`
-fields: `operation`, `does`, one of create, change, read, query or compute; `thing` it acts on, which in a domain that remembers state is one C-1 state, one C-4 link or the C-5 record; `subdomain`, the B-7 subdomain it belongs to; `creates`; `may_change`; `keeps`; `inputs` as name and type, and for an optional input `when_empty`, the value it takes when left empty, and for an input named after a C-1 state `by`, a field of that state unique within the service, whose value the input gives in place of the record's identifier; `outcomes`; `refuses`, each outcome that reports a value already used, and what it names: a C-1 field of `thing`; a C-1 state the operation affects, whose identity the value already holds; or a one to one C-4 link the operation adds, which the found record already has; `finds`, each input that names a record by its identifier, with `missing`, the outcome when no record has it, and `out_of_state`, the outcome when the record is in none of the `from` states of `affects`, or, for a record the operation does not change, in none of the states `in` lists; `works_out`, the C-2 computation the operation runs before it changes anything; `filters`, for a query: `match`, each input and the field it matches; `same_when`; `states`, the lifecycle states it lists; and `when_none_given`, either lists nothing or lists every record; `shows`, for a read, each C-4 link whose records it shows beside the record; `visible`, for a read or a query, the C-1 fields of `thing` it shows, and no other; `at_most`, for a query, the most records it shows, in the order they were created; `answers`, for a query, the name under which it answers only whether a record matches, and nothing else; `ends`, each capability outcome and the operation outcome it ends with, or `goes on` for an outcome of `works_out` after which the operation continues; `routes`, each with `when` in CEL and `to`; `affects`, each state or link the operation changes, with its `change`, and for a state the `from` and `to` lifecycle states, where `from` lists every state a change leaves when it leaves several, `sets`, the fixed values a created record takes, `copies`, each field a created record takes from one of the operation's inputs, and `erases`, the fields of the changed record it erases, each an optional attribute that no O-4 event carries, and `every`, for a change to all the records of one owner, the C-1 reference field that holds the owner, whose record the operation takes as an input; and for a link `link`: adds or ends, and the whole set commits as one atomic change; `requests`, each queued service request the operation makes when it ends in `on`, one of its outcomes: `from`, the member that serves it; `service`, the C-7 service there; `about`, the C-1 state the operation affects that the request is about; and `takes`, each field the service takes and where it comes from: one of the operation's inputs, where an input that names a record crosses as the member's own reference for it, or `reference`, the member's own reference for the record; `asks`, the interactive request the operation makes before it acts: `from`, the member that serves it; `service`, the C-7 service there; `takes`, each field the service takes and the operation input it comes from; `gives`, each reply field the operation uses, with its `type`, and `as`, the input of the action it fills; and `ends`, each reply outcome and `no reply`, with `goes on` or the operation outcome it ends with. A queued request commits with the run. An interactive request waits for its reply inside the run, and the run keeps none of the reply's fields
+fields: `operation`, `does`, one of create, change, read, query or compute; `thing` it acts on, which in a domain that remembers state is one C-1 state, one C-4 link or the C-5 record; `subdomain`, the B-7 subdomain it belongs to; `creates`; `may_change`; `keeps`; `inputs` as name and type, and for an optional input `when_empty`, the value it takes when left empty, and for an input named after a C-1 state `by`, a field of that state unique within the service, whose value the input gives in place of the record's identifier; `outcomes`; `refuses`, each outcome that reports a value already used, and what it names: a C-1 field of `thing`; a C-1 state the operation affects, whose identity the value already holds; or a one to one C-4 link the operation adds, which the found record already has; `finds`, each input that names a record by its identifier, with `missing`, the outcome when no record has it, and `out_of_state`, the outcome when the record is in none of the `from` states of `affects`, or, for a record the operation does not change, in none of the states `in` lists; `works_out`, the C-2 computation the operation runs before it changes anything; `filters`, for a query: `match`, each input and the field it matches; `same_when`; `states`, the lifecycle states it lists; and `when_none_given`, either lists nothing or lists every record; `shows`, for a read, each C-4 link whose records it shows beside the record; `visible`, for a read or a query, the C-1 fields of `thing` it shows, and no other; `at_most`, for a query, the most records it shows, in the order they were created; `answers`, for a query, the name under which it answers only whether a record matches, and nothing else; `ends`, each capability outcome and the operation outcome it ends with, or `goes on` for an outcome of `works_out` after which the operation continues; `routes`, each with `when` in CEL and `to`; `affects`, each state or link the operation changes, with its `change`, and for a state the `from` and `to` lifecycle states, where `from` lists every state a change leaves when it leaves several, `sets`, the fixed values a created record takes, `copies`, each field the record takes from one of the operation's inputs or, in a change to one record, from another field of that record when no input has its name, and `erases`, the fields of the changed record it erases, each an optional attribute that no O-4 event carries, and `every`, for a change to all the records of one owner, the C-1 reference field that holds the owner, whose record the operation takes as an input; and for a link `link`: adds or ends, and the whole set commits as one atomic change; `requests`, each queued service request the operation makes when it ends in `on`, one of its outcomes: `from`, the member that serves it; `service`, the C-7 service there; `about`, the C-1 state the operation affects that the request is about; and `takes`, each field the service takes and where it comes from: one of the operation's inputs, where an input that names a record crosses as the member's own reference for it, or `reference`, the member's own reference for the record; `asks`, the interactive request the operation makes before it acts: `from`, the member that serves it; `service`, the C-7 service there; `takes`, each field the service takes and the operation input it comes from; `gives`, each reply field the operation uses, with its `type`, and `as`, the input of the action it fills; and `ends`, each reply outcome and `no reply`, with `goes on` or the operation outcome it ends with. A queued request commits with the run. An interactive request waits for its reply inside the run, and the run keeps none of the reply's fields
 ```yaml
 - operation: register contact
   subdomain: contacts
@@ -554,6 +597,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
     - middle name
     - last name
     - current email
+    - waiting email
     - registration email
     - web wallet
     - stage
@@ -595,20 +639,47 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   subdomain: contacts
   does: change
   thing: contact
-  may_change: the current email
-  keeps: the contact id, the names, the registration email, the web wallet choice and the stage
+  may_change: the waiting email
+  keeps: the contact id, the names, the current email, the registration email, the web wallet choice and the stage
   inputs:
     contact:
       type: text
       required: true
       means: the contact's current email address
       by: current email
-    current email:
+    waiting email:
       type: text
       required: true
-      means: the new current email address
+      means: the new email address
+  outcomes:
+    - new email waiting
+    - refused, wrong stage
+    - refused
+  finds:
+    contact:
+      missing: refused
+      out_of_state: refused, wrong stage
+  affects:
+    contact:
+      change: waiting email
+      from: registered
+      to: registered
+  type: simple
+- operation: confirm contact email
+  subdomain: contacts
+  does: change
+  thing: contact
+  may_change: the current email, which takes the waiting email
+  keeps: the contact id, the names, the registration email, the web wallet choice and the stage
+  inputs:
+    contact:
+      type: text
+      required: true
+      means: the contact's current email address, which the new address replaces
+      by: current email
   outcomes:
     - contact email changed
+    - refused, wrong stage
     - refused, email already registered
     - refused
   refuses:
@@ -616,12 +687,16 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
   finds:
     contact:
       missing: refused
-      out_of_state: refused
+      out_of_state: refused, wrong stage
   affects:
     contact:
       change: current email
       from: registered
       to: registered
+      copies:
+        current email: waiting email
+      erases:
+        - waiting email
   type: simple
 - operation: forget contact
   subdomain: contacts
@@ -655,6 +730,7 @@ fields: `operation`, `does`, one of create, change, read, query or compute; `thi
         - middle name
         - last name
         - current email
+        - waiting email
         - registration email
         - KYC grounds
         - wallet address
@@ -849,11 +925,11 @@ fields: `applies_to`, `holds` in CEL, `refuses_with`, `reason`
   refuses_with: Please check your name.
   reason: a name has at most 100 characters, and holds no <, > or @ (status S2, table.settings)
 - applies_to: register contact
-  holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
+  holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$') && !blank_inside(current_email)
   refuses_with: Please check your current email.
   reason: one @, some text before it, and a domain with a dot after it (status S2)
 - applies_to: change contact email
-  holds: current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')
+  holds: waiting_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$') && !blank_inside(waiting_email)
   refuses_with: Please check your current email.
   reason: one @, some text before it, and a domain with a dot after it
 ```
@@ -883,6 +959,10 @@ fields: `operation`; `event`, named once in the domain; `carries`, the C-1 state
   event: contacts listed
   carries: []
 - operation: change contact email
+  event: new email waiting
+  carries:
+    - contact
+- operation: confirm contact email
   event: contact email changed
   carries:
     - contact
@@ -978,7 +1058,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     current email: " Bachi.Peachy@Omnibachi.org "
   then: refused, email already registered
   shows:
-    message: This email address is already registered. Please log in.
+    message: This address belongs to an existing registration. Sign in with your current address.
   keeps: only a trail entry
   because: the address matches Bachi Peachy's, ignoring case and spaces
 - when: register contact
@@ -1075,6 +1155,16 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   keeps: only a trail entry
   because: the guard refuses a contact whose current email is not the caller's
 - when: view contact
+  caller: bachi.peachy@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet
+  request:
+    contact: liam.adams@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the answer is the one another person's contact gets
+- when: view contact
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
@@ -1105,53 +1195,248 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
     contact: bachi.peachy@omnibachi.org
-    current email: bachi.peachy+new@omnibachi.org
-  then: contact email changed
-  keeps: the contact with current email bachi.peachy+new@omnibachi.org and registration email bachi.peachy@omnibachi.org, and a trail entry
-  because: no contact uses the new address
+    waiting email: bachi.peachy+new@omnibachi.org
+  then: new email waiting
+  shows:
+    message: Sign in with your new address, and confirm it. Until then, nothing changes.
+  keeps: the contact with waiting email bachi.peachy+new@omnibachi.org, current email and registration email bachi.peachy@omnibachi.org, and a trail entry
+  because: the person has not signed in with the new address yet
 - when: change contact email
   caller: person
   given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, with register_contact/case.wants_wallet registered as in complete_registration/case.notice_sent
   request:
     contact: bachi.peachy@omnibachi.org
-    current email: gomer.adams@omnibachi.org
-  then: refused, email already registered
+    waiting email: gomer.adams@omnibachi.org
+  then: new email waiting
   shows:
-    message: This email address is already registered.
-  keeps: only a trail entry
-  because: Gomer's contact uses the address
+    message: Sign in with your new address, and confirm it. Until then, nothing changes.
+  keeps: Bachi Peachy's contact with waiting email gomer.adams@omnibachi.org, and Gomer's contact as it was
+  because: the answer is the one a free address gets, and only Gomer can confirm theirs
+- when: change contact email
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose new address waits as in change_contact_email/case.new_address_waits
+  request:
+    contact: bachi.peachy@omnibachi.org
+    waiting email: bachi.peachy+other@omnibachi.org
+  then: new email waiting
+  shows:
+    message: Sign in with your new address, and confirm it. Until then, nothing changes.
+  keeps: the contact with waiting email bachi.peachy+other@omnibachi.org, and a trail entry
+  because: one contact has one waiting address
+- when: change contact email
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: bachi.peachy@omnibachi.org
+    waiting email: gomer.adams@omnibachi.org
+  then: new email waiting
+  shows:
+    message: Sign in with your new address, and confirm it. Until then, nothing changes.
+  keeps: the contact with waiting email gomer.adams@omnibachi.org, and a trail entry
+  because: Gomer has not registered, and the answer is the same
 - when: change contact email
   caller: bachi.peachy@omnibachi.org
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
   request:
     contact: bachi.peachy@omnibachi.org
-    current email: bachi.peachy@omnibachi
+    waiting email: bachi.peachy@omnibachi
   then: refused
   shows:
     message: Please check your current email.
   keeps: only a trail entry
   because: the domain holds no dot
 - when: change contact email
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, awaiting notice
+  request:
+    contact: bachi.peachy@omnibachi.org
+    waiting email: bachi.peachy+new@omnibachi.org
+  then: refused, wrong stage
+  shows:
+    message: You cannot change your email at this stage.
+  keeps: only a trail entry
+  because: the contact still awaits its notice
+- when: change contact email
   caller: ""
   given: the contact of register_contact/case.wants_wallet
   request:
     contact: bachi.peachy@omnibachi.org
-    current email: bachi.peachy+new@omnibachi.org
+    waiting email: bachi.peachy+new@omnibachi.org
   then: refused
   shows:
     message: Not authorized.
   keeps: only a trail entry
   because: the authorization refuses a request with no name
+- when: change contact email
+  caller: bachi.peachy@omnibachi.org
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out
+  request:
+    contact: gomer.adams@omnibachi.org
+    waiting email: bachi.peachy+new@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the guard refuses a contact whose current email is not the caller's, at every stage
+- when: change contact email
+  caller: bachi.peachy@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet
+  request:
+    contact: liam.adams@omnibachi.org
+    waiting email: bachi.peachy+new@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the answer is the one another person's contact gets
+- when: confirm contact email
+  caller: person
+  signed_in_as: bachi.peachy+new@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose new address waits as in change_contact_email/case.new_address_waits
+  request:
+    contact: bachi.peachy@omnibachi.org
+  then: contact email changed
+  shows:
+    message: Your email address is changed.
+  keeps: the contact with current email bachi.peachy+new@omnibachi.org, registration email bachi.peachy@omnibachi.org and no waiting email, and a trail entry
+  because: the person signed in with the address that waits, and no contact uses it
+- when: confirm contact email
+  caller: liam.adams@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose new address waits as in change_contact_email/case.new_address_waits
+  request:
+    contact: bachi.peachy@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the address that waits is not the one Liam signed in with
+- when: confirm contact email
+  caller: bachi.peachy@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose new address waits as in change_contact_email/case.new_address_waits
+  request:
+    contact: bachi.peachy@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: only a sign-in with the new address proves it
+- when: confirm contact email
+  caller: bachi.peachy+new@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent
+  request:
+    contact: bachi.peachy@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: no address waits
+- when: confirm contact email
+  caller: bachi.peachy+new@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email bachi.peachy+new@omnibachi.org as in confirm_contact_email/case.confirms
+  request:
+    contact: bachi.peachy+new@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: no address waits any more
+- when: confirm contact email
+  caller: bachi.peachy+new@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, whose first new address of change_contact_email/case.new_address_waits gave way to the second of change_contact_email/case.another_request
+  request:
+    contact: bachi.peachy@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the second address waits in place of the first
+- when: confirm contact email
+  caller: person
+  signed_in_as: gomer.adams@omnibachi.org
+  given: the contacts of register_contact/case.wants_wallet and register_contact/case.wallet_left_out, where Bachi Peachy asked for Gomer's address as in change_contact_email/case.taken_address_waits
+  request:
+    contact: bachi.peachy@omnibachi.org
+  then: refused, email already registered
+  shows:
+    message: This email address is already registered.
+  keeps: only a trail entry
+  because: Gomer's own contact holds the address, and Gomer learns this about their own address alone
+- when: change contact email
+  caller: person
+  signed_in_as: bachi.peachy+new@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email bachi.peachy+new@omnibachi.org as in confirm_contact_email/case.confirms
+  request:
+    contact: bachi.peachy+new@omnibachi.org
+    waiting email: bachi.peachy@omnibachi.org
+  then: new email waiting
+  shows:
+    message: Sign in with your new address, and confirm it. Until then, nothing changes.
+  keeps: the contact with waiting email bachi.peachy@omnibachi.org and current email bachi.peachy+new@omnibachi.org, and a trail entry
+  because: the first address waits like any other
+- when: confirm contact email
+  caller: person
+  signed_in_as: bachi.peachy@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, whose current email changed as in confirm_contact_email/case.confirms, and who asked for the registration email again as in change_contact_email/case.first_address_again
+  request:
+    contact: bachi.peachy+new@omnibachi.org
+  then: contact email changed
+  shows:
+    message: Your email address is changed.
+  keeps: the contact with current email and registration email bachi.peachy@omnibachi.org, and a trail entry
+  because: the registration email is the contact's own, so nobody else holds it
+- when: confirm contact email
+  caller: liam.adams@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet
+  request:
+    contact: isha.adams@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the answer is the one another person's contact gets
+- when: confirm contact email
+  caller: ""
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose new address waits as in change_contact_email/case.new_address_waits
+  request:
+    contact: bachi.peachy@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the authorization refuses a request with no name
+- when: view contact
+  caller: bachi.peachy+new@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose new address waits as in change_contact_email/case.new_address_waits
+  request:
+    contact: bachi.peachy@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the person has not confirmed the address, so the contact is not theirs by it
 - when: register contact
   caller: person
-  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, whose current email changed as in change_contact_email/case.changes_email
+  signed_in_as: gomer.adams@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet, where Bachi Peachy asked for Gomer's address as in change_contact_email/case.free_address_waits
+  request:
+    first name: Gomer
+    last name: Adams
+    current email: gomer.adams@omnibachi.org
+  then: contact registered
+  shows:
+    message: Thank you for registering.
+  keeps: a contact at awaiting notice for Gomer, and a trail entry
+  because: a waiting email claims nothing
+- when: register contact
+  caller: person
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email bachi.peachy+new@omnibachi.org as in confirm_contact_email/case.confirms
   request:
     first name: Bachi
     last name: Peachy
     current email: bachi.peachy@omnibachi.org
   then: refused, email already registered
   shows:
-    message: This email address is already registered. Please log in.
+    message: This address belongs to an existing registration. Sign in with your current address.
   keeps: only a trail entry
   because: the address is Bachi Peachy's registration email, the contact's key
 - when: forget contact
@@ -1174,6 +1459,16 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
     message: Not authorized.
   keeps: only a trail entry
   because: the authorization refuses a request with no name
+- when: forget contact
+  caller: bachi.peachy@omnibachi.org
+  given: the contact of register_contact/case.wants_wallet
+  request:
+    contact: liam.adams@omnibachi.org
+  then: refused
+  shows:
+    message: Not authorized.
+  keeps: only a trail entry
+  because: the answer is the one another person's contact gets
 - when: register contact
   caller: person
   given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent and forgotten as in forget_contact/case.person_forgets
@@ -1415,7 +1710,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the contact is deleted, so no notice is pending for it
 - when: forget contact
   caller: contacts administrator
-  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email bachi.peachy+new@omnibachi.org as in change_contact_email/case.changes_email
+  given: the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent, with current email bachi.peachy+new@omnibachi.org as in confirm_contact_email/case.confirms
   request:
     contact: bachi.peachy+new@omnibachi.org
   then: contact forgotten
@@ -1425,7 +1720,7 @@ fields: `when`, `caller`, `holding`, when `caller` names a role: `held`, the def
   because: the administrator may forget any contact
 - when: register contact
   caller: person
-  given: the contact of register_contact/case.wants_wallet, which changed its email as in change_contact_email/case.changes_email and was forgotten as in forget_contact/case.changed_email
+  given: the contact of register_contact/case.wants_wallet, which changed its email as in confirm_contact_email/case.confirms and was forgotten as in forget_contact/case.changed_email
   request:
     first name: Liam
     current email: bachi.peachy@omnibachi.org
@@ -1597,7 +1892,7 @@ fields: `operation`, the O-1 operation time starts, which changes an existing re
 
 ### C-1 · state · What does the domain remember?
 `many` · seeds `DPRT`, `DBCS` · traces `6c` §5 (its stores), DP-7, `3a` §6.2
-fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, `normalize`, `lower case trimmed` for a value the platform stores and compares in that form, `names_principal`, `true` for a field that holds the name or the reference the domain knows a person by, and `protected`, the classes that protect the field, in the domain's own words, for a value that reaches a person or a member only by a disclosure B-10 states; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
+fields: `state`; `identity`, a field, several fields, or an identifier the service assigns, from a counter or as a keyed address; `subdomain`, the B-7 subdomain that owns it; `fields`, each with its `type`, `role` (identity, attribute or lifecycle), `required`, `unique_within`, `held_in`, the lifecycle states in which a record holds its unique value, when a state such as cancelled frees it, `refuses_with`, `numbered_within`, the other fields within whose values the store numbers it, `normalize`, `lower case trimmed` for a value the platform stores and compares in that form, `names_principal`, `true` for a field that holds the name or the reference the domain knows a person by, `awaits_proof`, `true` for a field that holds a name a person asked for and has not proved yet, which a B-5 `guard` may compare with the caller and which decides nothing else, and `protected`, the classes that protect the field, in the domain's own words, for a value that reaches a person or a member only by a disclosure B-10 states; `same_when`, how two identities compare, either exactly or ignoring case and repeated spaces; `key`, the field unique within the service that keys the view people read; `reserves`, the fields that share one reservation, so a value held in any of them is unavailable to every other record in any of them; `object_owner`, the field that names the owning account; `lifecycle`, with its `states`, `initial`, `final` and `transitions`, each `from`, `to` and `by`; `written_by`
 ```yaml
 - state: contact
   lifecycle:
@@ -1632,6 +1927,9 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       - from: registered
         to: registered
         by: change contact email
+      - from: registered
+        to: registered
+        by: confirm contact email
       - from: registered
         to: deleted
         by: forget contact
@@ -1679,6 +1977,14 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
       names_principal: true
       protected:
         - contact details
+    waiting email:
+      type: text
+      role: attribute
+      required: false
+      normalize: lower case trimmed
+      awaits_proof: true
+      protected:
+        - contact details
     registration email:
       type: text
       role: attribute
@@ -1712,6 +2018,7 @@ fields: `state`; `identity`, a field, several fields, or an identifier the servi
   written_by:
     - register contact
     - change contact email
+    - confirm contact email
     - forget contact
 ```
 
@@ -1750,6 +2057,7 @@ fields: `record`, `holds`, `leaves_out`, `reviewed_by`, `removed_by`; `atomic_wi
     - view contact
     - list contacts
     - change contact email
+    - confirm contact email
     - forget contact
     - verify person
     - complete registration
@@ -1831,6 +2139,8 @@ fields: `term`, `means`. The worker adds a term when the designer first uses it,
   means: The person's last name, as typed, or nothing
 - term: current email
   means: Where the service writes to the person, in lower case. It may change
+- term: waiting email
+  means: A new email address that a person asked for and has not proved yet, in lower case
 - term: registration email
   means: The email address the person registered with, in lower case: the contact's key. It never changes
 - term: web wallet

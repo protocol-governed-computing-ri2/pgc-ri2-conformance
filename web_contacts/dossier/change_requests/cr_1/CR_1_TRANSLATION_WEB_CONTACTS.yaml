@@ -127,7 +127,8 @@ profile.problem:
     current email that never changes. The service refuses a person already in the contacts database. A new person
     waits for their notice: web_contacts asks web_mail_client to send it, under web_contacts' own reference for the
     person, and gives web_mail_client the address only while it sends. The notice's reply completes the
-    registration, or leaves it failed or uncertain for the administrator. The contacts administrator accepts or
+    registration, or leaves it failed or uncertain for the administrator. A registered person may ask for a new
+    current email, which counts only once they sign in with it and confirm it. The contacts administrator accepts or
     rejects KYC for a registered person who wants a wallet. On acceptance web_contacts asks web_wallet to enroll
     them. Once web_wallet opens their wallets, web_contacts asks web_mail_client to tell them, and the sent notice
     makes them a wallet holder. When they sign in, web_contacts gives web_wallet its own reference for them, so
@@ -157,7 +158,7 @@ profile.federations:
 profile.privacy:
   rests_on: policy.forget_frees, privacy.other_members, privacy.forget_request, privacy.protected_fields
   feeds: []
-  personal_details: [first name, middle name, last name, current email, registration email]
+  personal_details: [first name, middle name, last name, current email, waiting email, registration email]
   never_in: [the contact id, the wallet address, an announcement, the activity trail, a log]
   other_people_see: none of them
   other_members_see: whether a caller is registered, and nothing else
@@ -187,6 +188,13 @@ record.contact:
       normalize: lower case trimmed
       names_principal: true
       protected: [contact details]
+    waiting email:
+      type: text
+      role: attribute
+      required: false
+      normalize: lower case trimmed
+      awaits_proof: true
+      protected: [contact details]
     registration email:
       type: text
       role: attribute
@@ -200,7 +208,7 @@ record.contact:
     KYC grounds: {type: text, role: attribute, required: false, protected: [identity check]}
     wallet address: {type: text, role: attribute, required: false, protected: [wallet link]}
     stage: {type: text, role: lifecycle, required: true}
-  written_by: [register contact, change contact email, forget contact]
+  written_by: [register contact, change contact email, confirm contact email, forget contact]
 
 record.forget_request:
   rests_on: >-
@@ -241,6 +249,7 @@ lifecycle.contact:
       - {from: notice failed, to: awaiting notice, by: retry notice}
       - {from: notice uncertain, to: notice failed, by: confirm non-delivery}
       - {from: registered, to: registered, by: change contact email}
+      - {from: registered, to: registered, by: confirm contact email}
       - {from: registered, to: KYC accepted, by: accept KYC}
       - {from: registered, to: KYC rejected, by: reject KYC}
       - {from: KYC accepted, to: wallet notice pending, by: request wallet notice}
@@ -304,6 +313,7 @@ request.activity_trail:
         - view contact
         - list contacts
         - change contact email
+        - confirm contact email
         - forget contact
         - verify person
         - complete registration
@@ -386,7 +396,7 @@ workflow.forget_contact:
   may_change: the stage, and every personal detail, which it erases
   keeps: the contact id, which is never given again, and the web wallet choice
   inputs: {contact: {means: "the contact's current email address", by: current email}}
-  outcomes: {contact forgotten: The contact is forgotten., refused: }
+  outcomes: {contact forgotten: The contact is forgotten., refused: Not authorized.}
   finds: {contact: {missing: refused, out_of_state: refused}}
   affects:
     contact:
@@ -401,7 +411,15 @@ workflow.forget_contact:
         - wallet notice pending
         - wallet holder
       to: forgotten
-      erases: [first name, middle name, last name, current email, registration email, KYC grounds, wallet address]
+      erases:
+        - first name
+        - middle name
+        - last name
+        - current email
+        - waiting email
+        - registration email
+        - KYC grounds
+        - wallet address
   updates: erases the contact; web_contacts then asks web_wallet and web_shop to forget the person
   event:
     event: contact forgotten
@@ -723,7 +741,8 @@ workflow.ask_web_shop_to_forget:
 
 workflow.settle_forget_request:
   public_name: contacts.settle_forget_request
-  who: staff
+  who: staff, web_wallet, web_shop
+  needs: [controls the address]
   reason: >-
     a member's answer settles a request on its own; the administrator settles one by hand once the member's owner
     confirms (policy.who_answers)
@@ -739,6 +758,7 @@ workflow.settle_forget_request:
     refused:
   finds: {forget request: {missing: "refused, not waiting", out_of_state: "refused, not waiting"}}
   affects: {forget request: {change: settled, from: [asked, overdue], to: settled}}
+  through: a web page, or a reply from web_wallet or web_shop
   updates: moves the forget request to settled
   event:
     event: forget request settled
@@ -1020,13 +1040,7 @@ cases:
   forget_contact/case.changed_email:
     title: The administrator forgets a person who changed their email
     caller: contacts administrator
-    after:
-      - register_contact/case.wants_wallet
-      - complete_registration/case.notice_sent
-      - change_contact_email/case.changes_email
-    given: >-
-      the contact of register_contact/case.wants_wallet, registered as in complete_registration/case.notice_sent,
-      with current email bachi.peachy+new@omnibachi.org as in change_contact_email/case.changes_email
+    start: email changed
     request: {contact: bachi.peachy+new@omnibachi.org}
     then: contact forgotten
     keeps: the contact at forgotten without any personal detail, and a trail entry
@@ -1057,6 +1071,46 @@ cases:
     shows: {message: You may not decide your own KYC. Ask another administrator.}
     because: nobody decides about themselves
     rests_on: rule.own_record, testing.after_kyc, testing.defaults, workflow.accept_kyc
+  change_contact_email/case.administrators_address_waits:
+    title: A person may ask for the administrator's address
+    caller: person
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: owner@omnibachi.org}
+    then: new email waiting
+    keeps: the contact with waiting email owner@omnibachi.org, and a trail entry
+    because: the answer is the one any address gets, and only the administrator can confirm theirs
+    rests_on: policy.own_kyc, testing.after_kyc
+  accept_kyc/case.waiting_address_decides_nothing:
+    title: A waiting address makes no contact the administrator's own
+    caller: contacts administrator
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.administrators_address_waits
+    given: >-
+      the contact of register_contact/case.wants_wallet, whose person asked for the administrator's address as in
+      change_contact_email/case.administrators_address_waits
+    request: {contact: bachi.peachy@omnibachi.org, KYC grounds: passport checked}
+    then: KYC accepted
+    keeps: the contact at KYC accepted with its KYC grounds, an enrollment request to web_wallet, and a trail entry
+    because: the contact is Bachi Peachy's until somebody proves the new address, so the administrator decides
+    rests_on: policy.own_kyc, workflow.accept_kyc, testing.defaults, testing.after_kyc
+  confirm_contact_email/case.after_kyc:
+    title: No address changes once KYC is decided
+    caller: person
+    signed_in_as: bachi.peachy+new@omnibachi.org
+    after:
+      - register_contact/case.wants_wallet
+      - complete_registration/case.notice_sent
+      - change_contact_email/case.new_address_waits
+      - accept_kyc/case.administrator_accepts
+    given: >-
+      the contact of register_contact/case.wants_wallet, whose new address waits as in
+      change_contact_email/case.new_address_waits, at KYC accepted as in accept_kyc/case.administrator_accepts
+    request: {contact: bachi.peachy@omnibachi.org}
+    then: refused, wrong stage
+    because: the contact no longer stands at registered, so the current email stays
+    rests_on: workflow.confirm_contact_email, case.after_kyc, testing.defaults, testing.after_kyc
   forget_contact/case.kyc_accepted:
     title: A person at KYC accepted is forgotten
     caller: person
@@ -1266,6 +1320,14 @@ cases:
     then: forget request settled
     keeps: the request at settled, and a trail entry
     because: the member's owner confirmed that the member forgot the person
+  settle_forget_request/case.member_settles:
+    title: A member's answer settles its request
+    caller: web_wallet
+    start: forget asked
+    request: {forget request: @ask_web_wallet_to_forget/case.asks_again}
+    then: forget request settled
+    keeps: the request at settled, and a trail entry
+    because: web_wallet holds nothing that names the person any more
   settle_forget_request/case.settles_overdue:
     title: An overdue request still settles
     caller: contacts administrator
@@ -1304,6 +1366,16 @@ cases:
     then: forget request overdue
     keeps: the request at overdue, and a trail entry
     because: the administrator knows that no answer comes
+  mark_forget_request_overdue/case.waits_too_long:
+    title: A request nobody answers for a day becomes overdue
+    caller: web_contacts
+    start: forget asked
+    request: {forget request: @ask_web_wallet_to_forget/case.asks_again}
+    then: forget request overdue
+    keeps: the request at overdue, and a trail entry
+    runs_from: the federation's case SF-26, because no run case waits a day
+    because: no answer came in time, so web_contacts marks the request itself
+    feeds: []
   mark_forget_request_overdue/case.already_settled:
     title: A settled request never becomes overdue
     caller: contacts administrator

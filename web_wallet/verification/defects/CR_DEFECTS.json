@@ -102,6 +102,6 @@
    }
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
-  "names": "O-1  DPRT_USER: P2: contact_reference of web_wallet::DPRT_USER names a person or can be erased, and the record type marks no class that protects it"
+  "names": "O-1  DPRT_USER: P2: contact_reference of web_wallet::DPRT_USER names a person, awaits their proof or can be erased, and the record type marks no class that protects it"
  }
 ]

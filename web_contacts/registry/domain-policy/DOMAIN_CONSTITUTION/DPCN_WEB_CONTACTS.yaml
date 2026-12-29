@@ -10,7 +10,7 @@ envelope:
 declaration:
   restates:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
-    digest: 53860564f831cffa9e04a81b226fe95b7649fc3aa1592e9bebf1b12d7393849c
+    digest: 7d0cc628995f6d49498ff08a3b3f242bf309f1c50de3c8a05e20ad6e926b818a
   applies_to: [domain_behavior]
   enforcement:
     - requirement: WC-1
@@ -186,8 +186,8 @@ declaration:
     - requirement: WC-505
       checked: construction.composition
       evidence: observational
-      title: "person may learn `refused, email already registered` of change contact email about anyone"
-      reason: "the person must choose another address; only a registered person can ask, and the activity trail keeps each request"
+      title: "person may learn `refused, email already registered` of confirm contact email about themselves"
+      reason: "the person proved the address, so they learn this about their own address alone, and must choose another"
   conditions:
     - condition: register_contact_rule_1
       over: request
@@ -202,12 +202,12 @@ declaration:
     - condition: register_contact_rule_3
       over: request
       operation: register_contact
-      check: "current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')"
+      check: "current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$') && !blank_inside(current_email)"
       says: "'Please check your current email.'"
     - condition: change_contact_email_rule_4
       over: request
       operation: change_contact_email
-      check: "current_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$')"
+      check: "waiting_email.matches('^ *[^@ ]+@[^@ ]+[.][^@ ]+ *$') && !blank_inside(waiting_email)"
       says: "'Please check your current email.'"
     - condition: ask_web_wallet_to_forget_rule_5
       over: request
@@ -220,13 +220,14 @@ declaration:
       check: "member == 'web_shop'"
       says: "'This operation asks only web_shop.'"
   capabilities:
-    required: [register_contact, view_contact, list_contacts, change_contact_email, forget_contact, verify_person, complete_registration, fail_notice, mark_notice_uncertain, retry_notice, confirm_non_delivery, give_address, accept_kyc, reject_kyc, give_pseudonym, request_wallet_notice, complete_wallet_notice, vouch_for_shopper, ask_web_wallet_to_forget, ask_web_shop_to_forget, settle_forget_request, mark_forget_request_overdue, list_forget_requests]
+    required: [register_contact, view_contact, list_contacts, change_contact_email, confirm_contact_email, forget_contact, verify_person, complete_registration, fail_notice, mark_notice_uncertain, retry_notice, confirm_non_delivery, give_address, accept_kyc, reject_kyc, give_pseudonym, request_wallet_notice, complete_wallet_notice, vouch_for_shopper, ask_web_wallet_to_forget, ask_web_shop_to_forget, settle_forget_request, mark_forget_request_overdue, list_forget_requests]
     permitted: []
   facts_needed:
     - {operation: register_contact, facts: [controls_the_address]}
     - {operation: view_contact, facts: [controls_the_address]}
     - {operation: list_contacts, facts: [controls_the_address]}
     - {operation: change_contact_email, facts: [controls_the_address]}
+    - {operation: confirm_contact_email, facts: [controls_the_address]}
     - {operation: forget_contact, facts: [controls_the_address]}
     - {operation: retry_notice, facts: [controls_the_address]}
     - {operation: confirm_non_delivery, facts: [controls_the_address]}
@@ -253,17 +254,18 @@ declaration:
       to: person
       about: themselves
     - requirement: WC-505
-      operation: change_contact_email
+      operation: confirm_contact_email
       outcome: refused_email_already_registered
       to: person
-      about: anyone
+      about: themselves
   provenance:
     ledger: web_contacts::DOMAIN_LEDGER_WEB_CONTACTS
     answers:
       - {question: B-5, digest: e40e47fd91cb0db0b6d30f82d1fd285e2945e49d5a91409cb46629e9fe190959}
       - {question: B-5, digest: 3f76f90e8eb597c612f32b456d6b460d12f9f3572e22187598e549c820ef6c7a}
       - {question: B-5, digest: db8e2c3ef564efbdab9b06d2ce0f410352393e6a70e2459f47b138d688c6075e}
-      - {question: B-5, digest: 09bc9cc5fba7afdde6480c83e5fd98510370cb12438447be8ab80d1a991f8c66}
+      - {question: B-5, digest: 5d3fcacb8ccc33f25400d7988ee3dc92ad6a6829492df423fa26e0191c913d70}
+      - {question: B-5, digest: c229f8549cb86e8fcc4be3f7dd59e38e2dfc79095309a975e3c25268affd2ada}
       - {question: B-5, digest: d72ba2939ada17f2e231a686142b001fe01c16abe0f2e6df010c14a580d3861e}
       - {question: B-5, digest: 61ffe10aa4e07555d901bcb5f0af782f2699c6ef71c5c5831494a075a93f3c41}
       - {question: B-5, digest: 89c90963056521a7ea5baaf6e0bcd517c2ac5f3d1e386f211e97f23ceb11fc7f}
@@ -280,7 +282,7 @@ declaration:
       - {question: B-5, digest: d018c2162a48aa2e4fe8cac7a732faa6f04419ed0aa7d3557f46f05a02910995}
       - {question: B-5, digest: a7b637ad11d78c048cfab97803370df1644a2bd695a2f350faa1ab3c2d610bd3}
       - {question: B-5, digest: 5fba31e2906c429aa38ac4602ea6bf7a520acce517b9d0256fdcfccbfe517307}
-      - {question: B-5, digest: 5d4dfb98d5c855f3f64594e18df894274988488ec2f1b5002040599bbe76d11c}
+      - {question: B-5, digest: 9ce99847490766f81437db32f8837b2b158aa0b5aa8d125c7a5f380375346cc4}
       - {question: B-5, digest: c7c8e3b0a4b2b901aced10cabee7d33ae1f8ff56f28a919b764c2c453cd2cb5e}
       - {question: B-5, digest: fc862035529ae241d9f81986e449c61c25fdfa6c62fced86e79ca4c00fb4ac0a}
       - {question: B-9, digest: a818af2d2ef37f061277876825e6b743bde716fe4fdae95161bfad03f435d84d}
@@ -289,11 +291,11 @@ declaration:
       - {question: B-10, digest: 466190ff4763d50096a971a49cd9dd364d2fc077616c5707e52c3cd1a33d88bb}
       - {question: B-10, digest: ffd3f50d3b1836a1b6af5ee40ab9ca8dc4a82c1c3902ffe9a05ba09604cf801d}
       - {question: B-10, digest: 6f1bab09d8be732c9544c55146da02de077ca581a546987eb6bbe00032a74ed4}
-      - {question: B-10, digest: 0191c3f24110652be4fb9c8a507272b5f347a2a6797df419561ed5f1b0c0f0bf}
+      - {question: B-10, digest: b2cc49f6acf3b38971aabc599da86d429fac9290885a795d2fe3fe4f0f15ff57}
       - {question: O-2, digest: 113726ded97ca3d08dacebf069075ca2d39ac054baeb2dd981f911796206a696}
       - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
-      - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}
-      - {question: O-2, digest: 7be201a5d8e8ed9e31d59483dfa3f68482a3946ec972647928c1af49b4bbbfa1}
+      - {question: O-2, digest: a12551859bf4f1527ef6c2f79fcc512cb5d282bc96c8e71036a6745b7c931eee}
+      - {question: O-2, digest: ac279679dc7255fb9ef38c9eac8215eb5d32416928f95d4718ef8e8f075da053}
       - {question: O-2, digest: 972f1faf32d87c6de152524597cdb197b19634d788f2e3a6d42ac53ecba15dbb}
       - {question: O-2, digest: cd69023520cf7a02a409f3b9fe5649fe7114a052b48f085eaec2cb2ebd0e25c1}
       - {question: O-6, digest: 5482fc82c125c853bb22bc25f7a1fb237f69b2a7862fe93f761e699d9d40784e}

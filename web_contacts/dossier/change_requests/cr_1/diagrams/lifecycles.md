@@ -26,6 +26,7 @@ stateDiagram-v2
     notice_failed --> awaiting_notice : retry notice
     notice_uncertain --> notice_failed : confirm non-delivery
     registered --> registered : change contact email
+    registered --> registered : confirm contact email
     registered --> kyc_accepted : accept KYC
     registered --> kyc_rejected : reject KYC
     kyc_accepted --> wallet_notice_pending : request wallet notice

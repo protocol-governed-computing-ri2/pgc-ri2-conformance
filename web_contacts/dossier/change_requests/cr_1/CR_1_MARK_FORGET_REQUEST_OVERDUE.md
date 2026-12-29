@@ -36,5 +36,6 @@
 | Name | Setup or earlier requests | Entries | Expected result and visible effects |
 | --- | --- | --- | --- |
 | `case.marks` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | The administrator marks it overdue | `end.overdue` |
+| `case.waits_too_long` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again`, and `setting.forget_wait` passes with no answer | web_contacts marks it overdue | `end.overdue` |
 | `case.already_settled` | The request of `settle_forget_request/case.settles`, settled | The administrator marks it overdue | `end.not_asked` |
 | `case.person_may_not_mark` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | Bachi Peachy marks it overdue | `rule.permission` |

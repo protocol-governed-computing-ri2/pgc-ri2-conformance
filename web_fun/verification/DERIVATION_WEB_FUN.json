@@ -28,8 +28,8 @@
     }
    ],
    "module": "d89c02281ef98b86bdbc0d353f926683a5e70bf9e92a2374fce76a9c3984757b",
-   "record": "428599909ecac7394b9428ab1d2e09647be75b6464c6855185c0a848b1c9e98c",
-   "snapshot": "b21b4a7a680b0313d7c87a568e96903369e5592827f343fa5b1a2faa026d290d",
+   "record": "8d9208af2f3e304453ced59a045d73f542f7a498a9ca1c9a697b52ac0ac9dbb2",
+   "snapshot": "f71d6653cb297a97883c3376b738b124bb4cdb7752597187061601c50a4b8f8d",
    "why": ""
   },
   {
@@ -57,8 +57,8 @@
     }
    ],
    "module": "4158e599f5067b487345f475349d0e91f556ec15ef34e48c429b9936ddeaa552",
-   "record": "40c9a6a299a7fafb98e947f51c53e8919e9aa8c7f7916cbe06fd23d234afa338",
-   "snapshot": "b21b4a7a680b0313d7c87a568e96903369e5592827f343fa5b1a2faa026d290d",
+   "record": "61a20b3a72ca818948854f989f057003e4e6bec21c841c914d9342aba3df124b",
+   "snapshot": "f71d6653cb297a97883c3376b738b124bb4cdb7752597187061601c50a4b8f8d",
    "why": ""
   }
  ],
@@ -226,7 +226,7 @@
    ],
    "identity": "web_fun::DERB_APPEND_THE_RUN",
    "kind": "domain_realization_binding",
-   "sha256": "3f999cee4d328abecde48cf8d0ae1f21f6011ebfddb74fe8c6e692f9623ac8ca"
+   "sha256": "29ca96fea9399ec98a579c1e3eee0ff4b9145afa56a28e76b6255181fdf0ca65"
   },
   {
    "answers": [
@@ -241,7 +241,7 @@
    ],
    "identity": "web_fun::DERB_WORK_OUT_THE_SEQUENCE",
    "kind": "domain_realization_binding",
-   "sha256": "14296a79b0f0f3cee49d5482f5ff256375a5562e8930b9bac25f1759040f0dce"
+   "sha256": "8a53c49b788794b742906637b76996d727a5b0071b75115e267a85d403f7e3a9"
   },
   {
    "answers": [
@@ -334,7 +334,7 @@
  ],
  "generators": [
   {
-   "sha256": "df020d4280a9bb16cc03151156ecec7456ca3fe87dc2ffe410cdc5de0580fe5d",
+   "sha256": "aa9b77d479619894b71cb141a8183c6c47ab7c397075546a4a34d07bde12e40e",
    "tool": "tools/lanes/ledger_to_models.py"
   },
   {
@@ -342,11 +342,11 @@
    "tool": "tools/lanes/ledger_to_policy.py"
   },
   {
-   "sha256": "10687fbd15627ebaec56b3241b3e90eeb7e40bb394338e1439bcf50374681892",
+   "sha256": "02d7cad3215db8602d8bca18fd31b34907484a636a116f16f7d85245db8931a3",
    "tool": "tools/lanes/ledger_to_behavior.py"
   },
   {
-   "sha256": "3ac739a66a08338876b5b3ae3dd7f8a1267111958e5687639048d15db18fa6b0",
+   "sha256": "5127fcf6e8d21610b5fda08d43b89685e3552775b91e1e7747991f35e480d95c",
    "tool": "tools/lanes/ledger_to_run_cases.py"
   }
  ],
@@ -380,7 +380,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "66b79a3639dc9c932c9facb6808aadd0929973ef90b4ba60d14951729d9489e6",
+   "answer_sha256": "2ef46a47c1e75c2b0eb497e65c3ce8c563f1893ae37ad87b95968de141923ba7",
    "inputs": {},
    "read": "platform::PBRO_SNAPSHOT_SELF"
   },
@@ -476,7 +476,7 @@
    "read": "platform::PBRO_ARTIFACT_BY_IDENTITY"
   },
   {
-   "answer_sha256": "177216abb7ccb0cfecd605f7fe5ea1ecc1b4bbf2255f9bc0257cc87cc56c4870",
+   "answer_sha256": "707289075bc84e944addf6b91b9b5c5e20d8ef8ebf862e7bfce04d3968dfc3ca",
    "inputs": {
     "identity": "platform::PPKD_ATOMIC_WORKFLOW"
    },
@@ -493,7 +493,7 @@
  "ledger": {
   "file": "CR_0_FULL_DOMAIN_LEDGER_WEB_FUN.md",
   "identity": "web_fun::DOMAIN_LEDGER_WEB_FUN",
-  "sha256": "fbd3da19a10e627299cdf3ef35e7170773221204f8fc50bea7c5efca8d1fea64"
+  "sha256": "a4d8cb7b783c7cbb7925520916c81fb669a2dd777888a26872ef3428d87ce66f"
  },
  "measures": {
   "declaration": {
@@ -524,13 +524,13 @@
   {
    "cases_held": 28,
    "counts": true,
-   "record": "a981ce10cf8ff7c45f0e9c741827d53e5943e9f303d7892977115acf26f1a954",
-   "snapshot": "4d4b4be48f66cff6866562209e8870456f8d9ba1f06a19b9ce8e0372b49c307d",
+   "record": "ce029836139cef19dc78a10f95ff66942615a9a9100be6763fa6567b38d4323c",
+   "snapshot": "c84371b21e7e680a6db4f331bd90b970af20f383c46ce40d99e27558c54b65b7",
    "why": ""
   }
  ],
  "template": {
   "file": "DOMAIN_LEDGER_TEMPLATE.md",
-  "sha256": "d87a01dd2b845a52dc24f420c81c23d3c831211cab528380ae850aa4047ecf26"
+  "sha256": "7f65b6bd9d458ec353ac05aa5402a7a259169affe17b30f8928523920369bc02"
  }
 }

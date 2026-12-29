@@ -21,7 +21,11 @@ flowchart LR
     event_contacts_listed -.-> event_contacts_listed_none["no listener yet"]
     workflow_change_contact_email["change contact email"]
     actor_person(["person"]) -->|"change contact email"| workflow_change_contact_email
-    workflow_change_contact_email --> event_contact_email_changed>"contact email changed"]
+    workflow_change_contact_email --> event_new_email_waiting>"new email waiting"]
+    event_new_email_waiting -.-> event_new_email_waiting_none["no listener yet"]
+    workflow_confirm_contact_email["confirm contact email"]
+    actor_person(["person"]) -->|"confirm contact email"| workflow_confirm_contact_email
+    workflow_confirm_contact_email --> event_contact_email_changed>"contact email changed"]
     event_contact_email_changed -.-> event_contact_email_changed_none["no listener yet"]
     workflow_forget_contact["forget contact"]
     actor_person(["person"]) -->|"forget contact"| workflow_forget_contact
@@ -91,6 +95,8 @@ flowchart LR
     event_web_shop_asked -.-> event_web_shop_asked_none["no listener yet"]
     workflow_settle_forget_request["settle forget request"]
     actor_contacts_administrator(["contacts administrator"]) -->|"settle forget request"| workflow_settle_forget_request
+    actor_web_wallet(["web_wallet"]) -->|"settle forget request"| workflow_settle_forget_request
+    actor_web_shop(["web_shop"]) -->|"settle forget request"| workflow_settle_forget_request
     workflow_settle_forget_request --> event_forget_request_settled>"forget request settled"]
     event_forget_request_settled -.-> event_forget_request_settled_none["no listener yet"]
     workflow_mark_forget_request_overdue["mark forget request overdue"]
@@ -108,7 +114,8 @@ flowchart LR
 | register contact (workflow.register_contact) | intent: register contact | contact registered (event.contact_registered) | nobody yet |
 | view contact (workflow.view_contact) | intent: view contact | contact viewed (event.contact_viewed) | nobody yet |
 | list contacts (workflow.list_contacts) | intent: list contacts | contacts listed (event.contacts_listed) | nobody yet |
-| change contact email (workflow.change_contact_email) | intent: change contact email | contact email changed (event.contact_email_changed) | nobody yet |
+| change contact email (workflow.change_contact_email) | intent: change contact email | new email waiting (event.new_email_waiting) | nobody yet |
+| confirm contact email (workflow.confirm_contact_email) | intent: confirm contact email | contact email changed (event.contact_email_changed) | nobody yet |
 | forget contact (workflow.forget_contact) | intent: forget contact | contact forgotten (event.contact_forgotten) | workflow.ask_web_shop_to_forget, workflow.ask_web_wallet_to_forget |
 | verify person (workflow.verify_person) | intent: verify person | person verified (event.person_verified) | nobody yet |
 | complete registration (workflow.complete_registration) | intent: complete registration | registration completed (event.registration_completed) | nobody yet |

@@ -40,7 +40,7 @@ declaration:
       adds: {when: "web_wallet == true", words: We will send another email after a wallet is set up.}
     - outcome: refused_email_already_registered
       result_class: refused
-      says: This email address is already registered. Please log in.
+      says: This address belongs to an existing registration. Sign in with your current address.
     - {outcome: refused, result_class: refused}
   returns:
     - {output: id, to: the id}
@@ -83,8 +83,8 @@ declaration:
       - {question: O-1, digest: 9b385c84be55c2a49fdb3d3c2fc8f3260ced92eedebd57eecde08788553eece6}
       - {question: B-7, digest: 3b9f74ea2358342cbd48cb9a499eac6aa70081040b502706fb3ca29703de8ed9}
       - {question: B-5, digest: e40e47fd91cb0db0b6d30f82d1fd285e2945e49d5a91409cb46629e9fe190959}
-      - {question: B-6, digest: 9be4b51f98ce2be33651801d9422aa6af834a1974bf1715dbad6499610fca66f}
+      - {question: B-6, digest: 11ce89f56db43fd0d8a45b3e8beee3104d0feae466f9bc5c9c147e2495023529}
       - {question: O-2, digest: 113726ded97ca3d08dacebf069075ca2d39ac054baeb2dd981f911796206a696}
       - {question: O-2, digest: 36731a8c4acef37327664c6aa0191da54c505fc22bc3101ed00ee8d4d5813a43}
-      - {question: O-2, digest: 9159d5426e67d82e4000136f877f9494c5968976176b0bc00d9389fa4a311634}
+      - {question: O-2, digest: a12551859bf4f1527ef6c2f79fcc512cb5d282bc96c8e71036a6745b7c931eee}
       - {question: O-4, digest: fd46cbbce63f088f879e047df15fb55dbe4fc08518444f0fe5e4efebc74589a9}
