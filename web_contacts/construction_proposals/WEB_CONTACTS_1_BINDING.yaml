@@ -1,0 +1,15 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_CONTACTS_1_BINDING
+name: web_contacts.1@signed_federated.0
+baseline: c12fd4ae6b7ac7ef4260017adb767549ff1a2f93a57755fc88c5fab97429418d
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
+  policy:
+candidates:
+  - {identity: web_contacts::DEID_CONTACTS_ADMINISTRATOR, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_CONTACTS_ADMINISTRATOR.yaml, sha256: fad0ec9167869f730509011659528bd28a63ba5c337ec89004cefb6828d9ea1c}
+  - {identity: web_contacts::DEID_PERSON, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_PERSON.yaml, sha256: bafa94b24ea44cefd677f49d02b2d02ff8f563778865136d045574efcc193557}
+  - {identity: web_contacts::DEID_WEB_FUN, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_FUN.yaml, sha256: 980f03eb0df4f30c602468a0baa437bb5f0aacf59cf5de21fa62ec544fb22062}
+  - {identity: web_contacts::DEID_WEB_MAIL_CLIENT, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_MAIL_CLIENT.yaml, sha256: d61c395ae6c3da932fc5e23491bd4da974c5d4e143e12ece61ce6808b0c6b598}
+  - {identity: web_contacts::DEID_WEB_SHOP, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_SHOP.yaml, sha256: e20e08a7b5124e6c90959a96f014c3bf7827386835d7ff1394b23b06bd79d39e}
+  - {identity: web_contacts::DEID_WEB_WALLET, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_WALLET.yaml, sha256: 42f24c733be2bc464bc1623b89f1c10ffde492e5fb9b9a6785c835c3c6a6e769}

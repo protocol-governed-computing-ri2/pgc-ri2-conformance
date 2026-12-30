@@ -76,6 +76,17 @@ They give:
   contact: {is: a contact, by: current email, if left out: we refuse}
   KYC grounds: {is: text, if left out: we refuse, means: a short note of what the KYC review found}
 
+# The KYC grounds must be given.
+We check · KYC grounds:
+  category: Guard
+  must be:
+    entry: KYC grounds
+    value: given
+  otherwise: "Please enter the KYC grounds."
+  examples:
+    spaces only: refused
+  from: [Q4.7]
+
 # The contact must be at "registered".
 We check · registered:
   category: Guard
@@ -83,9 +94,6 @@ We check · registered:
     record: contact
     stages: [registered]
   otherwise: "Only a registered person's KYC is decided."
-  question: >-
-    What does the administrator read when the person is not at registered? No answer says so. The words above are a
-    proposal.
   from: [Q4.7]
 
 # The contact moves to "KYC rejected", and keeps the KYC grounds.
@@ -155,5 +163,14 @@ cases:
     request: {contact: bachi.peachy@omnibachi.org, KYC grounds: document expired}
     refused by: We check · registered
     because: web_wallet is already asked to enroll the person
+    from: [Q4.7]
+  case.blank_grounds:
+    title: KYC grounds of spaces only are no grounds
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, KYC grounds: "   "}
+    refused by: We check · KYC grounds
+    because: spaces only count as left out, and a decision keeps its grounds
     from: [Q4.7]
 ```

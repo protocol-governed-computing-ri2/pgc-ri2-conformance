@@ -12,7 +12,7 @@ declaration:
   members:
     - domain: web_contacts
       release: web_contacts.1@signed_federated.0
-      seal: 661cd80b271b88dfb359b4809bebfa857537177c9b8f408a734d4297129d72bd
+      seal: c154a0e9f165b716a6523c9d8fe921af9a763cec0e4cc23a616f659675aafe94
     - domain: web_mail_client
       release: web_mail_client.0@signed_federated.0
       seal: f6cc27b57d14b9d897d7013cbac4886e1d1ef7c98c4e1bc4e67faf2899e43d71

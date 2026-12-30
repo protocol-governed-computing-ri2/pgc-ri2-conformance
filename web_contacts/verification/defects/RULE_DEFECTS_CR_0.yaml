@@ -63,9 +63,9 @@ rules:
     says: case.name_symbols
   registration without its guard:
     in: CR_0_REGISTER_CONTACT.md
-    from: "value: given"
-    to: "value: free"
-    says: no rule says that two records may not share the first name
+    from: "entry: current email\n    value: free"
+    to: "entry: last name\n    value: free"
+    says: no rule says that two records may not share the last name
   an email change at any stage:
     in: CR_0_CHANGE_CONTACT_EMAIL.md
     from: "stages: [registered]"
@@ -96,6 +96,71 @@ rules:
     from: "# They see \"The contact is deleted.\""
     to: "# They see \"The contact is gone.\""
     says: its sentences are out of date
+  a confirmation that erases the contact's key:
+    in: CR_0_CONFIRM_CONTACT_EMAIL.md
+    from: "    fields: [waiting email]\n"
+    to: "    fields: [waiting email, registration email]\n"
+    says: registration email
+  a kind of value that nobody defines:
+    in: CR_0_PARENT_WEB_CONTACTS.md
+    from: "web wallet: {is: yes or no,"
+    to: "web wallet: {is: a colour,"
+    says: "no rule declares the kind of value \"colour\""
+  a stage that no workflow reaches:
+    in: CR_0_PARENT_WEB_CONTACTS.md
+    from: "notice uncertain, deleted]\n    final"
+    to: "notice uncertain, archived, deleted]\n    final"
+    says: "no workflow brings one to \"archived\""
+  an entry that no rule uses:
+    in: CR_0_REGISTER_CONTACT.md
+    from: "  web wallet: {is: yes or no,"
+    to: "  shoe size: {is: text, if left out: we refuse, means: the person's shoe size}\n  web wallet: {is: yes or no,"
+    says: no rule uses the shoe size
+  a contact that starts at its last stage:
+    in: CR_0_REGISTER_CONTACT.md
+    from: "    stage: awaiting notice\n    fields:"
+    to: "    stage: deleted\n    fields:"
+    says: deleted
+  an entry that says nothing about being left out:
+    in: CR_0_REGISTER_CONTACT.md
+    from: "middle name: {is: a name, if left out: nothing, means"
+    to: "middle name: {is: a name, means"
+    says: if left out
+  a field that holds a record nobody keeps:
+    in: CR_0_PARENT_WEB_CONTACTS.md
+    from: "      KYC grounds: {is: text,"
+    to: "      referrer: {is: a referrer, always there: \"no\"}\n      KYC grounds: {is: text,"
+    says: "no rule declares the kind of value \"referrer\""
+  an action that announces twice:
+    in: CR_0_REGISTER_CONTACT.md
+    from: "  asked:\n"
+    to: "  announced:\n    event: contact noted\n    fields: [contact]\n  asked:\n"
+    says: announced
+  a confirmation that erases a name that is always there:
+    in: CR_0_CONFIRM_CONTACT_EMAIL.md
+    from: "    fields: [waiting email]\n"
+    to: "    fields: [waiting email, first name]\n"
+    says: "first name: it is always there"
+  two guards that check the same thing:
+    in: CR_0_REGISTER_CONTACT.md
+    from: "# The current email must be free.\n"
+    to: "We check · address given:\n  category: Guard\n  must be:\n    entry: current email\n    value: given\n  otherwise: \"Please enter your email.\"\n  from: [Q4.3]\n\n# The current email must be free.\n"
+    says: We check · address given never answers
+  two constraints on the same address:
+    in: CR_0_PARENT_WEB_CONTACTS.md
+    from: "# We must never change a contact's registration email.\n"
+    to: "One contact for each current email:\n  category: Constraint\n  unique:\n    record: contact\n    field: current email\n  otherwise: \"Somebody holds this address.\"\n  from: [Q5.1]\n\n# We must never change a contact's registration email.\n"
+    says: One contact for each current email never answers
+  a test with a mark that the machine cannot search for:
+    in: CR_0_PARENT_WEB_CONTACTS.md
+    from: "none of < > @]\n  otherwise"
+    to: "none of ( *]\n  otherwise"
+    says: the machine cannot test for "("
+  a workflow that nobody may start:
+    in: CR_0_LIST_CONTACTS.md
+    from: "Who may · contacts administrator:\n  category: Grant\n  may:\n    who: the contacts administrator\n    workflow: list contacts\n    for: anyone\n  because: only the administrator sees every contact\n  from: [Q3.2, Q4.20]\n\n# The contacts administrator may learn the names and contact details of any contact.\nWho may learn · contacts administrator:\n  category: Grant\n  may learn:\n    who: the contacts administrator\n    what: [names, contact details]\n    of: any contact\n  because: the administrator finds the contact to view, help or forget\n  from: [Q4.20, Q6.34]\n\n"
+    to: ""
+    says: nobody and nothing can start it
 artifacts:
   a former address forgets a contact:
     in: DBWF_FORGET_CONTACT

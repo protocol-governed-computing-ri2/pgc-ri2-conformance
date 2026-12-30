@@ -82,7 +82,24 @@ From the workspace root:
 
 ```sh
 W=~/protocol-governed-computing-ri2
-CR=$W/pgc-ri2-conformance/web_contacts/dossier/change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md
+CR=$W/pgc-ri2-conformance/web_contacts/dossier/change_requests/cr_0
+G=$W/pgc-ri2-transformation/tools/rules/generate.py
+python3 -I $G say $CR
+python3 -I $G build $CR --ri2 $W --into <new folder> --trial
+```
+
+`say` writes the sentence above each rule. `build` checks the rules, plays every case on them, and writes the
+domain's artifacts and cases. It names each rule that no case meets. The owner then approves the rules, and a build
+without `--trial` needs that approval:
+
+```sh
+python3 -I $G approve $CR --ri2 $W --by "the web_contacts owner"
+```
+
+The other domains still build from a translation:
+
+```sh
+CR=$W/pgc-ri2-conformance/web_wallet/dossier/change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
 python3 -I $W/pgc-ri2-transformation/tools/change_request/contract.py $CR --review
 python3 -I $W/pgc-ri2-transformation/tools/change_request/check_cr.py $CR $W $(dirname $CR)/carry
 ```

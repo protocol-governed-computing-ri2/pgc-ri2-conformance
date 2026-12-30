@@ -92,7 +92,7 @@ They give:
   contact: {is: a contact, by: reference, if left out: we refuse}
 
 # The contact must be at "awaiting notice".
-We check · awaiting notice:
+We check · pending notice:
   category: Guard
   must be at:
     record: contact
@@ -139,7 +139,7 @@ cases:
     caller: web_mail_client
     start: registered
     request: {contact: the contact of register_contact/case.wants_wallet}
-    refused by: We check · awaiting notice
+    refused by: We check · pending notice
     because: web_contacts gives the address only for a pending notice
     from: [Q10.43]
   case.administrator_may_not_ask:
@@ -156,7 +156,7 @@ cases:
     caller: web_mail_client
     after: [register_contact/case.wants_wallet, forget_contact/case.notice_waits]
     request: {contact: the contact of register_contact/case.wants_wallet}
-    refused by: We check · awaiting notice
+    refused by: We check · pending notice
     because: the contact is deleted, so no notice is pending for it
     from: [Q10.51]
 ```

@@ -1,0 +1,7489 @@
+{
+ "domain": "web_contacts",
+ "store_cases": [
+  {
+   "name": "register_contact/case.wants_wallet",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.wallet_left_out",
+   "steps": [
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.one_name",
+   "steps": [
+    {
+     "caller": "bachi@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "current_email": "bachi@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_one_name"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "",
+      "current_email": "bachi@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.already_registered",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "current_email": " Bachi.Peachy@Omnibachi.org "
+     },
+     "expect": "refused_current_email_not_free"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.first_name_required",
+   "steps": [
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "   ",
+      "current_email": "isha.adams@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.invalid_email",
+   "steps": [
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Isha",
+      "last_name": "Adams",
+      "current_email": "isha.adams@omnibachi"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.blank_inside_email",
+   "steps": [
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Isha",
+      "last_name": "Adams",
+      "current_email": "isha\t.adams@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.name_symbols",
+   "steps": [
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "L<iam>",
+      "last_name": "Adams",
+      "current_email": "liam.adams@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.wants_no_wallet",
+   "steps": [
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Liam",
+      "last_name": "Adams",
+      "current_email": "liam.adams@omnibachi.org",
+      "web_wallet": false
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_no_wallet"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Liam",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "liam.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "liam.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.administrator_registers",
+   "steps": [
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bhash",
+      "last_name": "Ganti",
+      "current_email": "owner@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_administrator_registers"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bhash",
+      "middle_name": "",
+      "last_name": "Ganti",
+      "current_email": "owner@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "owner@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.waiting_address_is_free",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_waiting_address_is_free"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org",
+      "stage": "registered"
+     },
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.registration_email_stays_taken",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused_current_email_not_free"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy+new@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.address_free_after_forget",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_address_free_after_forget"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     },
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "register_contact/case.inherits_nothing",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "contact_forgotten",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Liam",
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_inherits_nothing"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     },
+     {
+      "first_name": "Liam",
+      "middle_name": "",
+      "last_name": "",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "register_contact/case.taken_address_of_another",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Isha",
+      "last_name": "Adams",
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "register_contact/case.free_address_of_another",
+   "steps": [
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Isha",
+      "last_name": "Adams",
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "list_contacts/case.administrator_lists",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.list",
+     "request": {},
+     "expect": "contacts_listed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     },
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "list_contacts/case.person_may_not_list",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.list",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "list_contacts/case.one_stage",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.list",
+     "request": {
+      "stage": "awaiting_notice"
+     },
+     "expect": "contacts_listed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     },
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "list_contacts/case.waiting_address_shown",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.list",
+     "request": {},
+     "expect": "contacts_listed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "list_contacts/case.forgotten_not_listed",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.list",
+     "request": {},
+     "expect": "contacts_listed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     },
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "view_contact/case.own_contact",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.view",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_viewed"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "view_contact/case.another_contact",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.view",
+     "request": {
+      "contact": "gomer.adams@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     },
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "view_contact/case.unknown_contact",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.view",
+     "request": {
+      "contact": "liam.adams@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "view_contact/case.waiting_address_opens_nothing",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.view",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "view_contact/case.former_address",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.view",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy+new@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "view_contact/case.administrator_views",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.view",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_viewed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "verify_person/case.registered",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "web_fun",
+     "operation": "contacts.verify",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "person_verified",
+     "path": "request_registration"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "verify_person/case.not_registered",
+   "steps": [
+    {
+     "caller": "web_fun",
+     "operation": "contacts.verify",
+     "request": {
+      "current_email": "liam.adams@omnibachi.org"
+     },
+     "expect": "person_verified",
+     "path": "request_registration"
+    }
+   ],
+   "leaves": {
+    "contact": [],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "verify_person/case.only_web_fun",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.verify",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "verify_person/case.blank_address",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_fun",
+     "operation": "contacts.verify",
+     "request": {
+      "current_email": "   "
+     },
+     "expect": "person_verified",
+     "path": "request_registration"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "verify_person/case.notice_waits",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_fun",
+     "operation": "contacts.verify",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "person_verified",
+     "path": "request_registration"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "verify_person/case.kyc_accepted",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_fun",
+     "operation": "contacts.verify",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "person_verified",
+     "path": "request_registration"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "kyc_accepted"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "verify_person/case.kyc_rejected",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.reject_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired"
+     },
+     "expect": "kyc_rejected",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_fun",
+     "operation": "contacts.verify",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "person_verified",
+     "path": "request_registration"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired",
+      "stage": "kyc_rejected"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.new_address_waits",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.taken_address_waits",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org",
+      "stage": "registered"
+     },
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.another_request",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+other@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+other@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.free_address_waits",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.invalid_email",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy@omnibachi"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.wrong_stage",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "refused_contact_not_registered"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.another_contact",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "gomer.adams@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     },
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.unknown_contact",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "liam.adams@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.first_address_again",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org",
+      "waiting_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy+new@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "change_contact_email/case.administrators_address_waits",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "owner@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "owner@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.confirms",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy+new@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.stranger",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.old_address",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.nothing_waits",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.works_once",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy+new@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.last_request_counts",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+other@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+other@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.taken_address",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused_current_email_not_free"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "gomer.adams@omnibachi.org",
+      "stage": "registered"
+     },
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.back_to_the_first",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org",
+      "waiting_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.unknown_contact",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "isha.adams@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_contact_email/case.after_kyc",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused_contact_not_registered"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "kyc_accepted"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "forget_contact/case.person_forgets",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_contact/case.unknown_contact",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "liam.adams@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "forget_contact/case.administrator_forgets",
+   "steps": [
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wallet_left_out"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_forgotten",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": false,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_contact/case.notice_waits",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_contact/case.notice_failed",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_failed",
+     "path": "reply_notice_notice_not_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_contact/case.notice_uncertain",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_uncertain",
+     "path": "reply_notice_notice_uncertain"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_contact/case.changed_email",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "contact_forgotten",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_contact/case.former_address",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "caller": "bachi.peachy+new@omnibachi.org",
+     "operation": "contacts.confirm_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_email_changed"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy+new@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy+new@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "forget_contact/case.kyc_accepted",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_contact/case.kyc_rejected",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.reject_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired"
+     },
+     "expect": "kyc_rejected",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_contact/case.wallet_holder",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_sent",
+     "path": "reply_wallet_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "complete_registration/case.notice_sent",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "complete_registration/case.gomer_notice_sent",
+   "steps": [
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Gomer",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org"
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wallet_left_out"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wallet_left_out"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Gomer",
+      "middle_name": "",
+      "last_name": "Adams",
+      "current_email": "gomer.adams@omnibachi.org",
+      "web_wallet": false,
+      "registration_email": "gomer.adams@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "complete_registration/case.person_may_not_complete",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "fail_notice/case.notice_not_sent",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_failed",
+     "path": "reply_notice_notice_not_sent"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "notice_failed"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "fail_notice/case.administrator_may_not_fail",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "fail_notice/case.no_address",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_failed",
+     "path": "reply_notice_no_address"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "notice_failed"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "fail_notice/case.request_refused",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_failed",
+     "path": "reply_notice_refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "notice_failed"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "fail_notice/case.no_reply_in_time",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "time": "+901"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "notice_failed"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "mark_notice_uncertain/case.answer_lost",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_uncertain",
+     "path": "reply_notice_notice_uncertain"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "notice_uncertain"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "mark_notice_uncertain/case.administrator_may_not_mark",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "retry_notice/case.administrator_retries",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_failed",
+     "path": "reply_notice_notice_not_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.retry_notice",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "notice_retried",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "retry_notice/case.person_may_not_retry",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.fail_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_failed",
+     "path": "reply_notice_notice_not_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.retry_notice",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "notice_failed"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "retry_notice/case.pending_not_retried",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.retry_notice",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused_contact_not_notice_failed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_non_delivery/case.administrator_confirms",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_uncertain",
+     "path": "reply_notice_notice_uncertain"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.confirm_non_delivery",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "non_delivery_confirmed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "notice_failed"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_non_delivery/case.person_may_not_confirm",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.mark_notice_uncertain",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "notice_uncertain",
+     "path": "reply_notice_notice_uncertain"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.confirm_non_delivery",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "notice_uncertain"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "confirm_non_delivery/case.pending_not_confirmed",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.confirm_non_delivery",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused_contact_not_notice_uncertain",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "give_address/case.pending_notice",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.give_address",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "address_given",
+     "path": "request_address"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "give_address/case.notice_settled",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.give_address",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused_notice_not_pending",
+     "path": "request_address"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "give_address/case.administrator_may_not_ask",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.give_address",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "give_address/case.forgotten_person",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.give_address",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused_notice_not_pending",
+     "path": "request_address"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "give_address/case.wallet_notice_pending",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.give_address",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "address_given",
+     "path": "request_address"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "wallet_notice_pending"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "accept_kyc/case.administrator_accepts",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "kyc_accepted"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "accept_kyc/case.person_may_not_accept",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "accept_kyc/case.own_kyc",
+   "steps": [
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bhash",
+      "last_name": "Ganti",
+      "current_email": "owner@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_administrator_registers"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "owner@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bhash",
+      "middle_name": "",
+      "last_name": "Ganti",
+      "current_email": "owner@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "owner@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "accept_kyc/case.waiting_address_decides_nothing",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.change_email",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "waiting_email": "owner@omnibachi.org"
+     },
+     "expect": "new_email_waiting"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "waiting_email": "owner@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "kyc_accepted"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "accept_kyc/case.notice_waits",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "refused_contact_not_registered",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "accept_kyc/case.blank_grounds",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "   "
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "reject_kyc/case.administrator_rejects",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.reject_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired"
+     },
+     "expect": "kyc_rejected",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired",
+      "stage": "kyc_rejected"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "reject_kyc/case.person_may_not_reject",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.reject_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "reject_kyc/case.own_kyc",
+   "steps": [
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bhash",
+      "last_name": "Ganti",
+      "current_email": "owner@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_administrator_registers"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.reject_kyc",
+     "request": {
+      "contact": "owner@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bhash",
+      "middle_name": "",
+      "last_name": "Ganti",
+      "current_email": "owner@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "owner@omnibachi.org",
+      "stage": "awaiting_notice"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "reject_kyc/case.already_accepted",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.reject_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired"
+     },
+     "expect": "refused_contact_not_registered",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "kyc_accepted"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "reject_kyc/case.blank_grounds",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.reject_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "   "
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "give_pseudonym/case.kyc_accepted",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.give_pseudonym",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "pseudonym_given",
+     "path": "request_pseudonym"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "kyc_accepted"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "give_pseudonym/case.person_may_not_ask",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.give_pseudonym",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "kyc_accepted"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "give_pseudonym/case.wallet_holder",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_sent",
+     "path": "reply_wallet_notice_notice_sent"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.give_pseudonym",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "pseudonym_given",
+     "path": "request_pseudonym"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "wallet_holder"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "give_pseudonym/case.kyc_rejected",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.reject_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired"
+     },
+     "expect": "kyc_rejected",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.give_pseudonym",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "pseudonym_given",
+     "path": "request_pseudonym"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "document expired",
+      "stage": "kyc_rejected"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "request_wallet_notice/case.user_enrolled",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "wallet_notice_pending"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "request_wallet_notice/case.person_may_not_request",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "kyc_accepted"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "complete_wallet_notice/case.notice_sent",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_sent",
+     "path": "reply_wallet_notice_notice_sent"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "wallet_holder"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "complete_wallet_notice/case.person_may_not_complete",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "wallet_notice_pending"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "ask_web_wallet_to_forget/case.asks_again",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ask_web_wallet_to_forget/case.still_registered",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused_contact_not_forgotten",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "ask_web_wallet_to_forget/case.other_member",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "member": "web_shop"
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ask_web_wallet_to_forget/case.person_may_not_ask",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ask_web_wallet_to_forget/case.late_enrollment",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "path": "reply_enroll_user_enrolled",
+     "as": "ask_web_wallet_to_forget_case_late_enrollment"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ask_web_shop_to_forget/case.asks_again",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_shop_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_shop_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_shop_to_forget_case_asks_again"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ask_web_shop_to_forget/case.still_registered",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_shop_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused_contact_not_forgotten",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "stage": "registered"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "ask_web_shop_to_forget/case.other_member",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_shop_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet",
+      "member": "web_wallet"
+     },
+     "expect": "refused",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ask_web_shop_to_forget/case.person_may_not_ask",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.ask_web_shop_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "settle_forget_request/case.settles",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_settled",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "settled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "settle_forget_request/case.member_settles",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_settled",
+     "path": "reply_web_wallet_forget_settled"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "settled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "settle_forget_request/case.settles_overdue",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.mark_forget_request_overdue",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_overdue",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_settled",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "settled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "settle_forget_request/case.settled_once",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_settled",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "refused_forget_request_not_asked_or_overdue",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "settled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "settle_forget_request/case.person_may_not_settle",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "settle_forget_request/case.web_shop_settles",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_shop_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_shop_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_shop_to_forget_case_asks_again"
+    },
+    {
+     "caller": "web_shop",
+     "operation": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_shop_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_settled",
+     "path": "reply_web_shop_forget_settled"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "settled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "mark_forget_request_overdue/case.waits_too_long",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "time": "+86401"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "overdue"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "overdue"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "overdue"
+     }
+    ]
+   }
+  },
+  {
+   "name": "mark_forget_request_overdue/case.marks",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.mark_forget_request_overdue",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_overdue",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "overdue"
+     }
+    ]
+   }
+  },
+  {
+   "name": "mark_forget_request_overdue/case.already_settled",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.settle_forget_request",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_settled",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.mark_forget_request_overdue",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "refused_forget_request_not_asked",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "settled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "mark_forget_request_overdue/case.person_may_not_mark",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.mark_forget_request_overdue",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_forget_requests/case.administrator_lists",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.list_forget_requests",
+     "request": {},
+     "expect": "forget_requests_listed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_forget_requests/case.person_may_not_list",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.list_forget_requests",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_forget_requests/case.overdue_shown",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.ask_web_wallet_to_forget",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "web_wallet_asked",
+     "role": "contacts administrator",
+     "as": "ask_web_wallet_to_forget_case_asks_again"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.mark_forget_request_overdue",
+     "request": {
+      "forget_request": "@ask_web_wallet_to_forget_case_asks_again"
+     },
+     "expect": "forget_request_overdue",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.list_forget_requests",
+     "request": {
+      "member": "web_wallet"
+     },
+     "expect": "forget_requests_listed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "overdue"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_forget_requests/case.one_member",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.forget",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "contact_forgotten"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.list_forget_requests",
+     "request": {
+      "member": "web_shop"
+     },
+     "expect": "forget_requests_listed",
+     "role": "contacts administrator"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "web_wallet": true,
+      "stage": "forgotten"
+     }
+    ],
+    "forget_request": [
+     {
+      "contact": "#0",
+      "member": "web_shop",
+      "stage": "asked"
+     },
+     {
+      "contact": "#0",
+      "member": "web_wallet",
+      "stage": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vouch_for_shopper/case.wallet_holder",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_sent",
+     "path": "reply_wallet_notice_notice_sent"
+    },
+    {
+     "caller": "web_shop",
+     "operation": "contacts.vouch_for_shopper",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "shopper_vouched_for",
+     "path": "request_shopper"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "wallet_holder"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "vouch_for_shopper/case.only_web_shop",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_sent",
+     "path": "reply_wallet_notice_notice_sent"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.vouch_for_shopper",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "wallet_holder"
+     }
+    ],
+    "forget_request": []
+   }
+  },
+  {
+   "name": "vouch_for_shopper/case.wallet_notice_pending",
+   "steps": [
+    {
+     "caller": "bachi.peachy@omnibachi.org",
+     "operation": "contacts.register",
+     "request": {
+      "first_name": "Bachi",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true
+     },
+     "expect": "contact_registered",
+     "as": "register_contact_case_wants_wallet"
+    },
+    {
+     "caller": "web_mail_client",
+     "operation": "contacts.complete_registration",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "registration_completed",
+     "path": "reply_notice_notice_sent"
+    },
+    {
+     "assign": "contacts administrator",
+     "by": "owner@omnibachi.org",
+     "principal": "owner@omnibachi.org"
+    },
+    {
+     "caller": "owner@omnibachi.org",
+     "operation": "contacts.accept_kyc",
+     "request": {
+      "contact": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked"
+     },
+     "expect": "kyc_accepted",
+     "role": "contacts administrator"
+    },
+    {
+     "caller": "web_wallet",
+     "operation": "contacts.request_wallet_notice",
+     "request": {
+      "contact": "@register_contact_case_wants_wallet"
+     },
+     "expect": "wallet_notice_requested",
+     "path": "reply_enroll_user_enrolled"
+    },
+    {
+     "caller": "web_shop",
+     "operation": "contacts.vouch_for_shopper",
+     "request": {
+      "current_email": "bachi.peachy@omnibachi.org"
+     },
+     "expect": "shopper_vouched_for",
+     "path": "request_shopper"
+    }
+   ],
+   "leaves": {
+    "contact": [
+     {
+      "first_name": "Bachi",
+      "middle_name": "",
+      "last_name": "Peachy",
+      "current_email": "bachi.peachy@omnibachi.org",
+      "web_wallet": true,
+      "registration_email": "bachi.peachy@omnibachi.org",
+      "kyc_grounds": "passport checked",
+      "stage": "wallet_notice_pending"
+     }
+    ],
+    "forget_request": []
+   }
+  }
+ ]
+}

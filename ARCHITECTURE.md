@@ -16,8 +16,9 @@ on running domains and their data.
 
 ## The rules
 
-- **Every domain is specified by approved change requests.** The ledger, the decision log and the
-  case requests are projected from the CR. Nobody edits them.
+- **Every domain is specified by approved change requests.** web_contacts' hold its rules and cases, and a
+  generator builds the domain from them. The other domains' translations still project a ledger, a
+  decision log and case requests, until each moves to rules. Nobody edits what a machine writes.
 - **Every case draws its people from the cast.** No case makes up a person. A mistake in a case is
   one a cast member makes while typing.
 - **web_contacts is the single source of people.** The other members know a person only by the reference
@@ -30,13 +31,13 @@ on running domains and their data.
   every case, and reports each count and the four measures: law coverage, defect detection,
   mutation detection and unplanned escapes.
 - **A test change request stays out of the domain's history.** The release test copies the domain
-  into a scratch folder, adds the test change requests from `verification/release_tests/`, and
-  builds each as the next release: `TEST_CR_1` adds a phone field and a note, and `TEST_CR_2` removes
-  the note. It fills the store on release 0, checks readiness, which changes nothing, and activates
+  into a scratch folder, adds the test changes from `verification/release_tests/`, and
+  builds each as the next release: `with_note` adds a phone field and a note, and `without_note` holds
+  only the phone field. It fills the store on release 0, checks readiness, which changes nothing, and activates
   each release at the revision readiness reports. It checks that every record migrated, that the
   note's record type retires, and that a note left in a copy of the store holds the retirement back.
 - **The owner approves each change request.** The dossier's manifest records the approval: the
-  owner, and the digest of the package the request composes to. The build refuses a missing
+  owner, and the digest of the request's rules, or of the package its translation gives. The build refuses a missing
   approval, an approval by anyone else, and a request that changed after its approval.
 - **Each guarantee of a state operation has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
   SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the

@@ -1,16 +1,16 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
-proposal: WEB_CONTACTS_POLICY
+proposal: WEB_CONTACTS_1_POLICY
 name: web_contacts.1@signed_federated.0
-baseline: 92a0c8368dc8906e18c61e6e4189206386fcb35af2004b81170fdd9eada68124
+baseline: fb95464c39457b95117e39936ddd20b5b562f61c281b5421e188c8f672bb26fc
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 7d6fc772abceccd54af4ca887762255bc1809a7233dad611e20c54792ec3effd}
-  - {identity: web_contacts::DPNP_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_CONTACTS.yaml, sha256: b337723415894f1656daa9d38a76c30b5a7c18977ed44f9ea116fbdeb4f00811}
-  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: 7e24b81bf319a7fa0f4fbb1d8b1c4e2413651fabc505d8f248b5ccca041ab78c}
-  - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: 0f9733ce2d09fb5adef928feec7059030d007371b3aaaecf6e38188a001df54b}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 0c92314dea6a1d5310c7aa20ed41b06ab4cb5f473fa242f117b317fe49fb67c0}
+  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: b879f5223129d269e63a2cde392a9c11cf9635977edfd5996410937d0fb1f41d}
+  - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: 45bebae35605bd95547627604eff8b87e97e12484128e06d012238e767436976}
+  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: 708d3b1f8a8621842bb1b77a6cd928b7092de09ee3b8dbc99ed18c18d278aee0}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_PERSON

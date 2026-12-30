@@ -1,0 +1,369 @@
+# Faults that the generator could have, planted in the artifacts that it built from CR_0. Construction must refuse each one, and `rule` names
+# the condition that must refuse it. One with `every` changes each place, `DP*` is every artifact
+# of the policy lane, and `copy as` writes one artifact more.
+artifacts:
+  "S3: a state step changes a record type its intent does not affect":
+    in: DBWF_REGISTER_CONTACT
+    from: "    affects:\n      - {target: web_contacts::DPRT_CONTACT, change: created, to: awaiting_notice}\n"
+    to: ""
+    rule: declared_transition
+  "S8: a state step's verb does not take the transition its intent declares":
+    in: DBWF_CHANGE_CONTACT_EMAIL
+    from: "state: platform::PBSW_UPDATE_RECORD\n      record_type: web_contacts::DPRT_CONTACT\n"
+    to: "state: platform::PBSW_CREATE_RECORD\n      record_type: web_contacts::DPRT_CONTACT\n"
+    rule: declared_transition
+  "S4: a state step erases a field its intent does not erase":
+    in: DBWF_CHANGE_CONTACT_EMAIL
+    from: "        - {input: waiting_email, from: request, field: waiting_email}\n"
+    to: "        - {input: waiting_email, from: request, field: waiting_email}\n      erases: [first_name]\n"
+    rule: erasable_fields
+  "S5: a guard names a field and compares it with nothing":
+    in: DBWF_REGISTER_CONTACT
+    from: "{field: current_email, equals: caller}"
+    to: "{field: current_email}"
+    rule: closed_contract
+  "S5: a guard stands before a rule check":
+    in: DBWF_REGISTER_CONTACT
+    from: "  GD:\n"
+    to: "  GD:\n    - step: check_register_contact\n      any_of:\n        - {caller_is: person}\n"
+    rule: closed_contract
+  "S2: a workflow step calls a record type state operation":
+    in: DBWF_REGISTER_CONTACT
+    from: "PBSW_CREATE_RECORD\n"
+    to: "PBSW_CREATE_RECORD_TYPE\n"
+    rule: resolved_step
+  "S9: a read names no visible fields":
+    in: DBWF_VIEW_CONTACT
+    from: "      visible: [first_name, middle_name, last_name, current_email, waiting_email, registration_email, web_wallet, stage]\n"
+    to: ""
+    rule: closed_contract
+  "S1: a step calls both a side effect and a state operation":
+    in: DBWF_REGISTER_CONTACT
+    from: "      state: platform::PBSW_CREATE_RECORD\n"
+    to: "      state: platform::PBSW_CREATE_RECORD\n      contract: web_contacts::DBCS_TELL\n"
+    rule: resolved_step
+  "S1: a step names both a state operation and a service it asks":
+    in: DBWF_REGISTER_CONTACT
+    from: "      state: platform::PBSW_CREATE_RECORD\n"
+    to: "      state: platform::PBSW_CREATE_RECORD\n      ask: web_mail_client::DBSC_NOTICE\n      gives:\n        address: {holds: text}\n"
+    rule: resolved_step
+  "S11: a step names reply fields without asking a service":
+    in: DBWF_REGISTER_CONTACT
+    from: "      state: platform::PBSW_CREATE_RECORD\n"
+    to: "      state: platform::PBSW_CREATE_RECORD\n      gives:\n        address: {holds: text}\n"
+    rule: resolved_step
+  "S7: a state step gives an input that is no field of its record type":
+    in: DBWF_REGISTER_CONTACT
+    from: "        - {input: web_wallet, from: request, field: web_wallet}\n"
+    to: "        - {input: web_wallet, from: request, field: web_wallet}\n        - {input: nickname, from: request, field: first_name}\n"
+    rule: closed_contract
+  "S10: a create is guarded with a record test":
+    in: DBWF_REGISTER_CONTACT
+    from: "        - {field: current_email, equals: caller}\n"
+    to: "        - {field: current_email, equals: caller}\n        - {in_state: [registered]}\n"
+    rule: closed_contract
+  "S6: two steps take one identity":
+    in: DBWF_REGISTER_CONTACT
+    from: "- step: check_register_contact"
+    to: "- step: create_contact"
+    rule: declaration_value_misfits_contract
+  "S6: a step takes the word an input uses for the request":
+    in: DBWF_REGISTER_CONTACT
+    from: "- step: check_register_contact"
+    to: "- step: request"
+    rule: resolved_step
+  "S6: a route names no step of its workflow":
+    in: DBWF_REGISTER_CONTACT
+    from: "next: create_contact}"
+    to: "next: notify_member}"
+    rule: routed_outcome
+  "CA-13: a domain artifact names an acceptor other than the domain's owner":
+    in: DPRT_CONTACT
+    from: "accepted_by: [web_contacts_domain_owner]"
+    to: "accepted_by: [web_contacts_owner]"
+    rule: principal_without_standing
+  "U2: a command grant admits an actor its domain does not declare":
+    in: DBWF_LIST_CONTACTS
+    from: "actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]"
+    to: "actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR, web_contacts::DBAC_STRANGER]"
+    rule: reference_has_no_exact_match_in_index
+  "T1: a start path holds two triggers":
+    in: DBWF_FAIL_NOTICE
+    from: "    - path: reply_notice_no_address\n"
+    to: "    - path: reply_notice_no_address\n      deadline:\n        record: web_contacts::DPRT_CONTACT\n        state: awaiting_notice\n        after: 60\n        inputs:\n          - {input: contact, from: record}\n"
+    rule: path_has_grant
+  "T1: a command's path takes another name":
+    in: DBWF_VIEW_CONTACT
+    every: "yes"
+    from: "    - path: command\n"
+    to: "    - path: role\n"
+    rule: path_has_grant
+  "G2: the domain owner holds a platform role":
+    in: "DP*"
+    every: "yes"
+    from: "accepted_by: [web_contacts_domain_owner]"
+    to: "accepted_by: [platform_architect]"
+    rule: authority_on_its_road
+  "M6: a subdomain lists one term twice":
+    in: DPSD_CONTACTS
+    from: "  provenance:"
+    to: "  terms:\n    - {term: contact, means: a person}\n    - {term: contact, means: a record}\n  provenance:"
+    rule: declaration_value_misfits_contract
+  "two workflows serve one service request":
+    in: DBWF_VERIFY_PERSON
+    from: "contract: web_contacts::DBSC_REGISTRATION"
+    to: "contract: web_contacts::DBSC_ADDRESS"
+    rule: relation_count_wrong
+  "T1: two paths of one workflow share a name":
+    in: DBWF_FAIL_NOTICE
+    every: "yes"
+    from: "path: reply_notice_no_address"
+    to: "path: reply_notice_refused"
+    rule: declaration_value_misfits_contract
+  "O2: a start path has no grant":
+    in: DBWF_FAIL_NOTICE
+    from: "    - path: deadline_contact_awaiting_notice\n      reason: a person should not wait without end for their registration to complete\n"
+    to: ""
+    rule: relation_count_wrong
+  "O2: a grant stands beside no start path":
+    in: DBWF_FAIL_NOTICE
+    from: "  ST:\n"
+    to: "    - {path: nobody, reason: nobody starts it}\n  ST:\n"
+    rule: relation_count_wrong
+  "O2: a guard stands beside no step":
+    in: DBWF_REGISTER_CONTACT
+    from: "  GD:\n    - step: create_contact\n"
+    to: "  GD:\n    - step: read_ledger\n"
+    rule: relation_count_wrong
+  "T3: a grant of a request names no member":
+    in: DBWF_GIVE_ADDRESS
+    from: "      from: web_contacts::DBAC_WEB_MAIL_CLIENT\n"
+    to: ""
+    rule: path_has_grant
+  "T3: a grant of a reply names an actor":
+    in: DBWF_FAIL_NOTICE
+    from: "    - {path: reply_notice_no_address, reason:"
+    to: "    - {path: reply_notice_no_address, from: web_contacts::DBAC_WEB_MAIL_CLIENT, reason:"
+    rule: path_has_grant
+  "K9: a check step with no request rule behind it":
+    in: DBWF_VIEW_CONTACT
+    from: "  ST:\n"
+    to: "  ST:\n    - step: check_view_contact\n      check: platform::PBCS_CONDITION_EVALUATOR\n      on:\n        - {outcome: passed, next: read_contact}\n        - {outcome: refused, next: {end: refused}}\n"
+    rule: check_has_rules
+  "K10: a change names no key":
+    in: DBWF_CHANGE_CONTACT_EMAIL
+    from: "    key: contact\n"
+    to: ""
+    rule: named_key
+  "I1: a reference input names no record type":
+    in: DBWF_FAIL_NOTICE
+    from: "      contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}\n    key"
+    to: "      contact: {holds: reference, required: true}\n    key"
+    rule: declaration_value_misfits_contract
+  "V1: an event names no subject":
+    in: DBWF_REGISTER_CONTACT
+    from: "    subject: contact\n"
+    to: ""
+    rule: lasting_event_fields
+  "V2: an event carries a reference to no record type":
+    in: DBWF_REGISTER_CONTACT
+    from: "{holds: reference, of: web_contacts::DPRT_CONTACT, required: true, with: [web_wallet]}"
+    to: "{holds: reference, required: true, with: [web_wallet]}"
+    rule: lasting_event_fields
+  "V3: an event carries a field its record type lacks":
+    in: DBWF_REGISTER_CONTACT
+    from: "with: [web_wallet]"
+    to: "with: [web_wallet, shoe_size]"
+    rule: lasting_event_fields
+  "T1: a command path fills an input its intent lacks":
+    in: DBWF_VIEW_CONTACT
+    from: "          - {input: contact, from: \"the contact's current email\"}\n"
+    to: "          - {input: contact, from: \"the contact's current email\"}\n          - {input: shoe_size, from: a shoe size}\n"
+    rule: path_fills_inputs
+  "M5: a workflow leaves out a record type it reads":
+    in: DBWF_VIEW_CONTACT
+    from: "    reads: [web_contacts::DPRT_CONTACT]\n"
+    to: ""
+    rule: declared_reads
+  "S12: a step leaves out an outcome its operation gives":
+    in: DBWF_VIEW_CONTACT
+    from: "outcome: [found, listed]"
+    to: "outcome: found"
+    rule: routed_outcome
+  "T4: two operations offer one name":
+    in: DBWF_LIST_CONTACTS
+    from: "operation_identity: contacts.list"
+    to: "operation_identity: contacts.view"
+    rule: one_operation_name
+  "K11: a record type lists a move that no workflow takes":
+    in: DPRT_CONTACT
+    from: "      - {from: awaiting_notice, to: notice_failed}\n"
+    to: "      - {from: awaiting_notice, to: notice_failed}\n      - {from: registered, to: notice_failed}\n"
+    rule: one_owner_per_transition
+  "K12: the policy requires a capability that no workflow serves":
+    in: DPCN_WEB_CONTACTS
+    from: "required: [register_contact, "
+    to: "required: [send_a_card, register_contact, "
+    rule: behavior_within_policy
+  "K12: a workflow serves a capability its policy leaves out":
+    in: DPCN_WEB_CONTACTS
+    from: "complete_registration, fail_notice,"
+    to: "complete_registration,"
+    rule: behavior_within_policy
+  "K13: two workflows serve one capability":
+    in: DBWF_LIST_CONTACTS
+    from: "operation: list_contacts\n"
+    to: "operation: view_contact\n"
+    rule: one_workflow_per_capability
+  "a service contract that no workflow serves":
+    in: DBSC_ADDRESS
+    copy as: DBSC_ADDRESS_AGAIN
+    every: "yes"
+    from: "DBSC_ADDRESS"
+    to: "DBSC_ADDRESS_AGAIN"
+    rule: relation_count_wrong
+  "E1: an event that carries nothing takes a name that no outcome bears":
+    in: DBWF_VIEW_CONTACT
+    from: "event: contact_viewed"
+    to: "event: something_happened"
+    rule: lasting_event_fields
+  "a workflow that holds no event":
+    in: DBWF_VIEW_CONTACT
+    from: "  EV:\n    event: contact_viewed\n    meaning: \"A person checks what we keep about them, and the administrator looks up any contact to help someone.\"\n    carries: {}\n"
+    to: ""
+    rule: declaration_value_misfits_contract
+  "a workflow that holds two events":
+    in: DBWF_VIEW_CONTACT
+    from: "  EV:\n    event: contact_viewed\n    meaning: \"A person checks what we keep about them, and the administrator looks up any contact to help someone.\"\n    carries: {}\n"
+    to: "  EV:\n    - {event: contact_viewed, carries: {}}\n    - {event: contact_viewed, carries: {}}\n"
+    rule: declaration_value_misfits_contract
+  "CA-11: a domain artifact stands under an authority that does not govern its kind":
+    in: DPAU_WEB_CONTACTS
+    from: "service_contract, subdomain"
+    to: "subdomain"
+    rule: authority_lacks_jurisdiction_over_subject
+  "S9: a record type is keyed by a field that is not unique":
+    in: DPRT_CONTACT
+    from: "key: registration_email"
+    to: "key: first_name"
+    rule: stable_identity
+  "S4: a lifecycle declares a state no move reaches":
+    in: DPRT_CONTACT
+    from: "notice_uncertain, deleted]"
+    to: "notice_uncertain, deleted, parked]"
+    rule: live_lifecycle
+  "G1: a record type names an owner that is no field of it":
+    in: DPRT_CONTACT
+    from: "  lifecycle:\n"
+    to: "  object_owner: mailbox\n  lifecycle:\n"
+    rule: owner_checked
+  "M1: a record type sits in a subdomain its domain does not govern":
+    in: DPSD_CONTACTS
+    from: "governed_by: [web_contacts::DPNP_WEB_CONTACTS]"
+    to: "governed_by: [platform::PPNP_SIGNED_FEDERATED]"
+    rule: one_subdomain
+  "K4: an optional input states no value when empty":
+    in: DBWF_REGISTER_CONTACT
+    from: "last_name: {holds: text, required: false, when_empty: \"\"}"
+    to: "last_name: {holds: text, required: false}"
+    rule: inputs_serve_decision
+  "U2: a command grant admits a member":
+    in: DBWF_LIST_CONTACTS
+    from: "actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]"
+    to: "actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR, web_contacts::DBAC_WEB_MAIL_CLIENT]"
+    rule: declared_interaction
+  "G4: an identification claims a fact its method does not prove":
+    in: DEID_PERSON
+    from: "proves: [controls_the_address]"
+    to: "proves: [controls_the_address, holds_the_key]"
+    rule: identification_within_boundary
+  "G5: a grant needs other facts than the constitution sets":
+    in: DPCN_WEB_CONTACTS
+    from: "    - {operation: view_contact, facts: [controls_the_address]}\n"
+    to: ""
+    rule: known_well_enough
+  "G5: a command needs a fact that no identification of its actor proves":
+    in: DEID_PERSON
+    from: "proves: [controls_the_address]"
+    to: "proves: []"
+    rule: known_well_enough
+  "G7: the constitution leaves out whether a role may act on its holder's own record":
+    in: DPCN_WEB_CONTACTS
+    from: "    - {requirement: forget_contact_rgnt_contacts_administrator, operations: [forget_contact], own_record: allowed}\n"
+    to: ""
+    rule: acts_kept_apart
+  "S13: a guard compares the caller with a field that names nobody":
+    in: DPRT_CONTACT
+    from: "      awaits_proof: true\n"
+    to: ""
+    rule: owner_checked
+  "S13: a name that awaits its proof keeps everybody else from it":
+    in: DPRT_CONTACT
+    from: "      awaits_proof: true\n"
+    to: "      awaits_proof: true\n      unique_within: service\n"
+    rule: owner_checked
+  "S7: a step takes from a read a field the read does not show":
+    in: DBWF_CONFIRM_CONTACT_EMAIL
+    from: "      visible: [waiting_email]\n"
+    to: "      visible: []\n"
+    rule: closed_contract
+  "P3: a step puts a protected address into a field that another class protects":
+    in: DPRT_CONTACT
+    from: "      normalize: lower_case_trimmed\n      protected: [contact_details]\n      awaits_proof"
+    to: "      normalize: lower_case_trimmed\n      protected: [names]\n      awaits_proof"
+    rule: disclosed_by_rule
+  "P3: whoever holds a waiting address reads more of the contact than that address":
+    in: DBWF_CONFIRM_CONTACT_EMAIL
+    from: "      visible: [waiting_email]\n"
+    to: "      visible: [waiting_email, first_name]\n"
+    rule: disclosed_by_rule
+  "W2: a reply counts on a later path that its workflow lacks":
+    in: DBWF_COMPLETE_REGISTRATION
+    from: "answer: no_longer_matters"
+    to: "answer: later_path"
+    rule: no_lost_arrival
+  "P3: the administrator sees everybody, and the constitution lets them see only themselves":
+    in: DPCN_WEB_CONTACTS
+    from: "      to: contacts_administrator\n      about: anyone\n"
+    to: "      to: contacts_administrator\n      about: themselves\n"
+    rule: disclosed_by_rule
+  "P5: a disclosure opens the KYC grounds, which no workflow shows":
+    in: DPCN_WEB_CONTACTS
+    from: "      classes: [names, contact_details]\n      to: contacts_administrator"
+    to: "      classes: [names, contact_details, identity_check]\n      to: contacts_administrator"
+    rule: disclosed_by_rule
+  "P5: a disclosure opens classes and an outcome at once":
+    in: DPCN_WEB_CONTACTS
+    from: "      classes: [names, contact_details]\n      to: contacts_administrator"
+    to: "      classes: [names, contact_details]\n      outcome: refused\n      to: contacts_administrator"
+    rule: disclosed_by_rule
+  "K14: a sealed rule calls a function the engine lacks, on a branch no case reaches":
+    in: DPCN_WEB_CONTACTS
+    from: " && !blank_inside(waiting_email)\"\n"
+    to: " && !blank_inside(waiting_email) && (true || contains('a', 'a'))\"\n"
+    rule: condition_has_no_home
+  "K14: a sealed rule matches a pattern outside the subset, on a branch no case reaches":
+    in: DPCN_WEB_CONTACTS
+    from: " && !blank_inside(waiting_email)\"\n"
+    to: " && !blank_inside(waiting_email) && (true || 'a'.matches('(a|b)'))\"\n"
+    rule: condition_has_no_home
+  "K14: a sealed rule reads an entry its workflow does not take, on a branch no case reaches":
+    in: DPCN_WEB_CONTACTS
+    from: " && !blank_inside(waiting_email)\"\n"
+    to: " && !blank_inside(waiting_email) && (true || nickname == 'a')\"\n"
+    rule: condition_has_no_home
+  "K3: an outcome has no result class":
+    in: DBWF_VIEW_CONTACT
+    from: "{outcome: contact_viewed, result_class: accepted}"
+    to: "{outcome: contact_viewed}"
+    rule: declaration_value_misfits_contract
+  "G10: a workflow checks a caller's entries before it asks whose contact it is":
+    in: DBWF_CHANGE_CONTACT_EMAIL
+    from: "    - step: read_contact\n      state: platform::PBSW_READ_RECORD\n      record_type: web_contacts::DPRT_CONTACT\n      visible: []\n      on:\n        - {outcome: found, next: check_change_contact_email}\n        - {outcome: [listed, not_found, refused], next: {end: refused}}\n    - step: check_change_contact_email\n      check: platform::PBCS_CONDITION_EVALUATOR\n      on:\n        - {outcome: passed, next: update_contact}\n        - {outcome: refused, next: {end: refused}}\n"
+    to: "    - step: check_change_contact_email\n      check: platform::PBCS_CONDITION_EVALUATOR\n      on:\n        - {outcome: passed, next: read_contact}\n        - {outcome: refused, next: {end: refused}}\n    - step: read_contact\n      state: platform::PBSW_READ_RECORD\n      record_type: web_contacts::DPRT_CONTACT\n      visible: []\n      on:\n        - {outcome: found, next: update_contact}\n        - {outcome: [listed, not_found, refused], next: {end: refused}}\n"
+    rule: known_well_enough
+  "a workflow that nothing may start":
+    in: DBWF_VIEW_CONTACT
+    from: "  TI:\n    - path: command\n      command:\n        normalization:\n          - {input: contact, from: \"the contact's current email\"}\n  GS:\n    - path: command\n      actors: [web_contacts::DBAC_PERSON, web_contacts::DBAC_CONTACTS_ADMINISTRATOR]\n      needs: [controls_the_address]\n      reason: \"a person sees only their own contact; the administrator helps anybody who asks\"\n"
+    to: "  TI: []\n  GS: []\n"
+    rule: declaration_value_misfits_contract
