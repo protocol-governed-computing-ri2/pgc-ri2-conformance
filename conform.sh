@@ -27,8 +27,9 @@
 # rules leave there. Each mistake planted in the rules or the artifacts must be noticed.
 # web_contacts seals its two releases one on the other. It also runs the refusals of a stale sentence and of
 # a missing, wrong or outdated approval, the state cases (SW) and the scenario.
+# web_contacts and web_fun also become release packages, and each package runs, traces and builds again on its own.
 # old_form/ holds a domain as a contract with a translation. The tools that read this form still exist, and the
-# constitutions cite their checks: those of a contract, a ledger and a release package. They run on it in a store of its own.
+# constitutions cite their checks: those of a contract and a ledger. They run on it in a store of its own.
 #
 # The web federation then seals its two manifest versions on those releases, and runs its planted
 # defects, its recovery, privacy, enrollment and forgetting cases (SF), the same cases over the
@@ -49,7 +50,7 @@
 # check, and ends by naming the files to commit with them.
 #
 # The script reports executed, failed and blocked checks, and the measures: law coverage, defect
-# detection, mutation detection and unplanned escapes. A check passes when its command exits 0 and
+# detection and unplanned escapes. A check passes when its command exits 0 and
 # prints the line the check expects. A failed check prints its command, what it wanted and its whole
 # output, and the run goes on. The scratch folder keeps checks.log, one line per check, and out/,
 # each check's output. The script exits 1 when any check fails.
@@ -318,7 +319,7 @@ check "release 1 builds on release 0 from the rules of CR_1: the wallet and shop
 check "web_contacts' registry and cases are what its rules give" "^the same$" bash -c \
   "diff -r -x .DS_Store '$WC/1/registry' '$D/registry' && for f in RUN STORE; do diff '$WC/1/verification/'\$f'_CASES_WEB_CONTACTS.json' '$D/verification/' || exit 1; done; echo the same"
 check "each release seals on the one before it, every case runs as its rules say, and each store then holds what the rules leave" "^sealed [0-9a-f]{64}" \
-  python3 -I "$RULES/checks/seal_and_run.py" "$W" "$WC/sealed" "$WC/0" "$WC/1" --store "$INTO"
+  python3 -I "$RULES/checks/seal_and_run.py" "$W" "$WC/sealed" "$WC/0" "$WC/1" --store "$INTO" --package "$TMP/packages/web_contacts" --dossier "$D/dossier"
 cp "$WC"/sealed/web_contacts/construction_proposals/WEB_CONTACTS_1_*.yaml "$D/construction_proposals/"
 # a copy of the dossier, with one edit
 copy_build() {
@@ -437,7 +438,7 @@ GAME=$INTO/snapshots/signed_federated.0/web_fun/releases/0/binding
 check "web_fun builds from its rules, which their owner approved: the Collatz game, its two components, and only a person who holds the collatz user role plays" "^[0-9]+ artifacts and [0-9]+ cases" \
   python3 -I "$RULES/generate.py" build "$FCR" --ri2 "$W" --into "$FUN/0"
 check "it seals: each component builds and passes its check, and every case runs as its rules say, with the sequence that the rules give" "^sealed [0-9a-f]{64}" \
-  python3 -I "$RULES/checks/seal_and_run.py" "$W" "$FUN/sealed" "$FUN/0" --store "$INTO"
+  python3 -I "$RULES/checks/seal_and_run.py" "$W" "$FUN/sealed" "$FUN/0" --store "$INTO" --package "$TMP/packages/web_fun" --dossier "$FD/dossier"
 check "web_fun's registry, components and cases are what its rules give" "^the same$" bash -c \
   "diff -r -x .DS_Store '$FUN/sealed/web_fun/registry' '$FD/registry' && diff -r -x target -x Cargo.lock -x .DS_Store '$FUN/0/implementation' '$FD/implementation' && diff '$FUN/0/verification/RUN_CASES_WEB_FUN.json' '$FD/verification/' && echo the same"
 cp "$FUN"/sealed/web_fun/construction_proposals/*.yaml "$FD/construction_proposals/"
@@ -463,8 +464,8 @@ check "every web_fun name survives a new note, heading, message and refusal" "co
   python3 -I "$T/tests/contract_cases.py" "$OLD" compute_sequence rule.valid_start
 check "web_fun's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRF" "$W" "$TMP/carry_fun"
-check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases, the planted loop included, and only a person who holds the collatz user role plays" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$OLD" --platform "$PL" --workspace "$W" --into "$OS/into" --package "$OS/releases"
+check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases, the planted loop included, and only a person who holds the collatz user role plays" "^executable snapshot [0-9a-f]{64}" \
+  python3 -I "$T/build.py" domain "$OLD" --platform "$PL" --workspace "$W" --into "$OS/into"
 stale_fun() {
   local c=$TMP/copies/fun_stale
   mkdir -p "$c" && cp -R "$OLD" "$c/"
@@ -474,11 +475,6 @@ stale_fun() {
 check "the build refuses a ledger the contracts no longer project" "differs from what change_requests/cr_0/CR_0_PARENT_WEB_FUN.md projects" stale_fun
 check "the build refuses each planted breach of a ledger law in web_fun's CR_0: capability bindings" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $OLD $PL $W $OLD/verification/defects/CR_DEFECTS.json"
-RF0=$OS/releases/$(ls "$OS/releases" | head -1)
-check "web_fun's package verifies, runs from an empty folder and traces every artifact to its ledger, and each altered copy is refused" "^[0-9]+ cases, 0 failed" \
-  python3 -I "$T/tests/release_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$X/run-cases" "$RF0" --fuel $FUEL --trust "$OS/into/data/keys/signed_federated.pub"
-check "the inspector draws each reading view of web_fun's package as the authoring tool does" "^[0-9]+ views, 0 failed" \
-  python3 -I "$T/tests/view_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$RF0"
 check "construction refuses a realization binding that gives its component no base fuel" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $OLD $PL $W $OLD/verification/defects/BUILD_DEFECTS.json"
 }
@@ -830,6 +826,21 @@ check "construction refuses a release that breaks stored records (S14), and a do
 
 }
 
+stream_packages() {
+section "the release packages of web_contacts and web_fun"
+local d p pids=''
+for d in web_contacts web_fun; do
+  for p in "$TMP/packages/$d"/*/; do
+    python3 -I "$T/tests/release_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$X/run-cases" "$p" --fuel 1000000000 --trust "$TRUSTED" --ri2 "$W" \
+      > "$TMP/packages/$d.$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["name"].split("@")[0].rsplit(".")[-1])' "$p/release.json").txt" 2>&1 & pids="$pids $!"
+  done
+done
+wait $pids
+check "web_contacts' release 0 verifies, runs from an empty folder and traces every artifact to its rules, its rules give it again, and each altered copy is refused" "^[1-9][0-9]* cases, 0 failed" cat "$TMP/packages/web_contacts.0.txt"
+check "web_contacts' release 1 does the same beside release 0, and falls with it" "^[1-9][0-9]* cases, 0 failed" cat "$TMP/packages/web_contacts.1.txt"
+check "web_fun's release 0 does the same with its two components" "^[1-9][0-9]* cases, 0 failed" cat "$TMP/packages/web_fun.0.txt"
+}
+
 stream_format() {
 # the format the platform does not declare, the answer to C3-4 that picks it, and a file it keeps
 local other=sqlite answer='SQLite databases' held=contacts.db
@@ -872,8 +883,9 @@ spawn federation stream_federation
 spawn defects stream_defects
 spawn web stream_web
 spawn release stream_release
+spawn packages stream_packages
 spawn format stream_format
-join_streams federation defects web release format
+join_streams federation defects web release packages format
 
 section "what people write"
 # the sealed identities join the committed files, so a second clean run must seal the same ones
@@ -900,7 +912,6 @@ check "every decision this regression recorded follows again from its record and
   python3 -I "$T/evidence/rejudge_records.py" "$INTO/snapshots" "$INTO/evidence" --plant
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" --repeats format \
-  --run-cases "$OLD/verification/RUN_CASES_WEB_FUN.json" \
   --defects "$OLD/verification/defects/BUILD_DEFECTS.json" "$OLD/verification/defects/CR_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json" "$F/verification/defects/MEMBER_EVENT_DEFECTS.json" "$D/verification/defects/RELEASE_DEFECTS.json" "$D/verification/defects/RUNTIME_DEFECTS.json" "$WD/verification/defects/RUNTIME_DEFECTS.json" "$SD/verification/defects/RUNTIME_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 

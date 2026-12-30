@@ -1,12 +1,29 @@
-# CR_1 · web_contacts, with a phone number and no note
+# CR_1 · web_contacts
 
 ## Non-authoritative
 
-> The conformance suite keeps this test change beside web_contacts' own changes, and it is no part of them. It stands on CR_0.
 > A release that follows the one with a note then retires the note, and it holds back while one remains.
+>
+> ## Problem statement · `web_contacts`
+>
+> | Domain | Change | Owner | Answered by | Confirmed by |
+> | --- | --- | --- | --- | --- |
+> | `web_contacts` | `CR_1`: a phone number, and no note | The web_contacts owner | The conformance suite | Nobody: it is a trial |
+>
+> ---
+>
+> ### Q2 · What is the domain for?
+>
+> `Q2.1` The conformance suite keeps this test change beside web_contacts' own changes, and it is no part of them. It stands on CR_0.
+>
+> ### Q6 · What does the service keep, and what must stay private?
 >
 > 1. `Q6.1` A contact may have a phone number. It is a personal detail, and no workflow sets it yet.
 > 2. `Q6.2` Every contact registered before this change gets an empty phone number when the release takes effect.
+>
+> ### Q9 · What is out of scope, and what is not decided yet?
+>
+> - `Q9.1` Setting the phone number.
 
 ## Authoritative
 

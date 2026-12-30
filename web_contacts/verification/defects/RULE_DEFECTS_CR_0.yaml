@@ -141,12 +141,12 @@ rules:
     from: "    fields: [waiting email]\n"
     to: "    fields: [waiting email, first name]\n"
     says: "first name: it is always there"
-  two guards that check the same thing:
+  "K8: two guards check the same thing":
     in: CR_0_REGISTER_CONTACT.md
     from: "# The current email must be free.\n"
     to: "We check · address given:\n  category: Guard\n  must be:\n    entry: current email\n    value: given\n  otherwise: \"Please enter your email.\"\n  from: [Q4.3]\n\n# The current email must be free.\n"
     says: We check · address given never answers
-  two constraints on the same address:
+  "K8: two constraints hold the same address":
     in: CR_0_PARENT_WEB_CONTACTS.md
     from: "# We must never change a contact's registration email.\n"
     to: "One contact for each current email:\n  category: Constraint\n  unique:\n    record: contact\n    field: current email\n  otherwise: \"Somebody holds this address.\"\n  from: [Q5.1]\n\n# We must never change a contact's registration email.\n"

@@ -44,3 +44,8 @@ artifacts:
     from: "  provenance:\n"
     to: "  outputs: {}\n  provenance:\n"
     rule: declaration_field_not_defined_by_kind
+  "K5: nothing carries out a side effect":
+    in: DERB_COMPUTE_SEQUENCE
+    gone: "yes"
+    once bound: "yes"
+    rule: relation_count_wrong

@@ -2,6 +2,31 @@
 # A mistake in the rules stops the build, and `says` holds part of the reason. A fault in an artifact fails a case on the engine, or leaves
 # something in the store that the rules do not. Under `duties`, one workflow fails, and `says` is what the domain then still owes.
 rules:
+  a question in other words than its template:
+    in: CR_0_ENROLL_USER.md
+    from: "### Q5 · When are two the same?"
+    to: "### Q5 · When are two alike?"
+    says: "its template asks no question in these words: Q5 · When are two alike?"
+  a question that a workflow leaves out:
+    in: CR_0_CLOSE_WALLETS.md
+    from: "> ### Q5 · When are two the same?\n>\n> None of its own.\n>\n"
+    to: ""
+    says: its template also asks Q5
+  a question that nobody answers:
+    in: CR_0_CLOSE_WALLETS.md
+    from: "> ### Q5 · When are two the same?\n>\n> None of its own.\n"
+    to: "> ### Q5 · When are two the same?\n"
+    says: nothing answers Q5
+  a clarification that names an answer nobody gave:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "| Q7.1 to Q7.5 |"
+    to: "| Q7.1 to Q7.9 |"
+    says: "C7.1: no answer has the number Q7.9"
+  an answer under another question:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "> `Q1.1` `web_wallet`\n"
+    to: "> `Q1.1` `web_wallet`\n>\n> `Q2.99` It opens wallets.\n"
+    says: an answer to Q2 stands under Q1
   a new kind that no workflow opens:
     in: CR_0_PARENT_WEB_WALLET.md
     from: "values: [ETH, BTC, USD]"

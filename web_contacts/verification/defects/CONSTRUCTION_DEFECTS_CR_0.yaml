@@ -367,3 +367,23 @@ artifacts:
     from: "  TI:\n    - path: command\n      command:\n        normalization:\n          - {input: contact, from: \"the contact's current email\"}\n  GS:\n    - path: command\n      actors: [web_contacts::DBAC_PERSON, web_contacts::DBAC_CONTACTS_ADMINISTRATOR]\n      needs: [controls_the_address]\n      reason: \"a person sees only their own contact; the administrator helps anybody who asks\"\n"
     to: "  TI: []\n  GS: []\n"
     rule: declaration_value_misfits_contract
+  "K1: a change takes an entry that is no field of what it changes":
+    in: DBWF_CHANGE_CONTACT_EMAIL
+    from: "    key: contact\n"
+    to: "      nickname: {holds: text, required: true}\n    key: contact\n"
+    rule: inputs_serve_decision
+  "K2: a workflow claims a move that its record type does not list":
+    in: DBWF_FORGET_CONTACT
+    from: "        to: deleted\n"
+    to: "        to: registered\n"
+    rule: declared_transition
+  "P1: a workflow erases a field that each record requires":
+    in: DBWF_FORGET_CONTACT
+    from: "        erases: [middle_name,"
+    to: "        erases: [stage, middle_name,"
+    rule: erasable_fields
+  "V4: an event carries a field that a workflow erases":
+    in: DBWF_REGISTER_CONTACT
+    from: "with: [web_wallet]}"
+    to: "with: [web_wallet, middle_name]}"
+    rule: lasting_event_fields

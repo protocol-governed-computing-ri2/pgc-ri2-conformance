@@ -16,7 +16,6 @@
  },
  {
   "name": "K7: a binding places a record-keeping operation outside the domain's records",
-  "law": "K7",
   "project": "the web_fun domain owner",
   "steps": [
    {
