@@ -48,37 +48,129 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · When web_wallet or web_shop replies "settled", web_contacts settles the forget request the reply answers. The contacts administrator may settle one by hand, once the member's owner confirms that the member forgot the person.
+```yaml
+workflow: Settle forget request
+why: A member's answer closes the request, early or late.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `forget_request` | Forget request | The forget request's id | Yes | Refused | Refused |
+# The contacts administrator may settle a forget request.
+Who may · contacts administrator:
+  category: Grant
+  may:
+    who: the contacts administrator
+    workflow: settle a forget request
+  because: the administrator settles one by hand once the member's owner confirms that the member forgot the person
+  from: [Q3.5, Q4.28]
 
-### Refusals, checked in row order
+# It starts when the answer to the service forget from web_wallet is "settled".
+On its own · web_wallet settled:
+  category: Trigger
+  starts when:
+    service: the service forget from web_wallet
+    answer: settled
+  because: web_wallet holds nothing that names the person any more, and a late answer still counts
+  from: [Q4.18, Q4.26, Q4.27]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but the contacts administrator settles by hand | “Not authorized.” |
+# It starts when the answer to the service forget from web_shop is "settled".
+On its own · web_shop settled:
+  category: Trigger
+  starts when:
+    service: the service forget from web_shop
+    answer: settled
+  because: web_shop holds nothing that names the person any more, and a late answer still counts
+  from: [Q4.18, Q4.26, Q4.27]
 
-### What happens after the checks pass
+They give:
+  forget request: {is: a forget request, if left out: we refuse, means: the forget request's id}
 
-1. `step.settle` · web_contacts moves the request from asked or overdue to settled, and announces `event.forget_request_settled`. When no request of the person waits any more, every member has forgotten them.
+# The forget request must be at "asked" or "overdue".
+We check · waiting:
+  category: Guard
+  must be at:
+    record: forget request
+    stages: [asked, overdue]
+  otherwise: "This forget request waits for no answer."
+  from: [Q4.27, Q10.31]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.settled` | Forget request settled | “The forget request is settled.” | The request moves to settled |
-| `end.not_waiting` | Refused, not waiting | “This forget request waits for no answer.” | Nothing |
+# The forget request moves to "settled".
+# "forget request settled" is announced, with the forget request.
+Then, all or nothing:
+  category: Action
+  moves:
+    record: forget request
+    stage: settled
+  announced:
+    event: forget request settled
+    fields: [forget request]
+  from: [Q4.26, Q8.25]
+
+# They see "The forget request is settled."
+They see:
+  category: Response
+  says:
+    words: "The forget request is settled."
+
+# ---- Shared rules that also apply ----
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.settles` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | The administrator settles it | `end.settled` |
-| `case.member_settles` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | web_wallet replies "settled" | `end.settled` |
-| `case.settles_overdue` | The request of `mark_forget_request_overdue/case.marks`, overdue | The administrator settles it | `end.settled` |
-| `case.settled_once` | The request of `case.settles`, settled | The administrator settles it again | `end.not_waiting` |
-| `case.person_may_not_settle` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | Bachi Peachy settles it | `rule.permission` |
+```yaml
+cases:
+  case.settles:
+    title: The administrator settles a request by hand
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: forget asked
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    then: forget request settled
+    keeps: {stage: settled}
+    because: the member's owner confirmed that the member forgot the person
+    from: [Q4.28]
+  case.member_settles:
+    title: A member's answer settles its request
+    caller: web_wallet
+    start: forget asked
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    then: forget request settled
+    keeps: {stage: settled}
+    because: web_wallet holds nothing that names the person any more
+    from: [Q10.28]
+  case.settles_overdue:
+    title: An overdue request still settles
+    caller: Bhash Ganti
+    as: the contacts administrator
+    after: [register_contact/case.wants_wallet, complete_registration/case.notice_sent, forget_contact/case.person_forgets, ask_web_wallet_to_forget/case.asks_again, mark_forget_request_overdue/case.marks]
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    then: forget request settled
+    keeps: {stage: settled}
+    because: a late answer still counts
+    from: [Q10.30]
+  case.settled_once:
+    title: A settled request waits for nothing
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: forget settled
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    refused by: We check · waiting
+    because: the member already answered
+    from: [Q10.31]
+  case.person_may_not_settle:
+    title: A person may not settle a request
+    caller: Bachi Peachy
+    start: forget asked
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    refused by: no grant
+    because: only the contacts administrator settles by hand
+    from: [Q4.28]
+  case.web_shop_settles:
+    title: web_shop's answer settles its request
+    caller: web_shop
+    after: [register_contact/case.wants_wallet, complete_registration/case.notice_sent, forget_contact/case.person_forgets, ask_web_shop_to_forget/case.asks_again]
+    request: {forget request: the forget request of ask_web_shop_to_forget/case.asks_again}
+    then: forget request settled
+    keeps: {stage: settled}
+    because: web_shop holds nothing that names the person any more
+    from: [Q4.18]
+```

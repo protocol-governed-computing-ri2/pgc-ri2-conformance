@@ -1,0 +1,93 @@
+# Mistakes that somebody could make in the rules of web_contacts' CR_1, and faults that the generator could have. Each one must be
+# noticed. A mistake in the rules stops the build, and `says` holds part of the reason. A fault in an artifact fails a case on the engine.
+rules:
+  an administrator who decides their own KYC:
+    in: CR_1_PARENT_WEB_CONTACTS.md
+    from: "acts: [accept KYC for a contact, reject KYC for a contact]"
+    to: "acts: [reject KYC for a contact]"
+    says: may act on their own contact
+  a forget that leaves the KYC grounds:
+    in: CR_1_FORGET_CONTACT.md
+    from: "fields: [names, contact details, identity check, wallet link]"
+    to: "fields: [names, contact details, wallet link]"
+    says: as the KYC grounds
+  a forget that leaves the names:
+    in: CR_1_FORGET_CONTACT.md
+    from: "fields: [names, contact details,"
+    to: "fields: [contact details,"
+    says: first name
+  a change that forgets to restate how we forget:
+    in: CR_1_FORGET_CONTACT.md
+    from: "    record: contact\n    stage: forgotten\n"
+    to: "    record: contact\n    stage: deleted\n"
+    says: no rule declares the stage "deleted"
+  a reply that nobody waits for:
+    in: CR_1_REQUEST_WALLET_NOTICE.md
+    from: "service: the service enroll from web_wallet"
+    to: "service: the service enrol from web_wallet"
+    says: no rule declares the request for
+  a late reply without a place:
+    in: CR_1_COMPLETE_WALLET_NOTICE.md
+    from: "We check · wallet notice pending:\n  category: Guard\n  must be at:\n    record: contact\n    stages: [wallet notice pending]\n  otherwise: \"A late reply changes nothing.\"\n  from: [Q4.15]\n"
+    to: ""
+    says: no guard says at which stage
+  a reference for a rejected person:
+    in: CR_1_GIVE_PSEUDONYM.md
+    from: "value: the contact's reference, if it is at \"KYC accepted\","
+    to: "value: the contact's reference, if it is at \"KYC accepted\", \"KYC rejected\","
+    says: give_pseudonym/case.kyc_rejected
+  a shopper without a wallet:
+    in: CR_1_VOUCH_FOR_SHOPPER.md
+    from: "value: the contact's reference, if it is at \"wallet holder\""
+    to: "value: the contact's reference, if it is at \"wallet notice pending\" or \"wallet holder\""
+    says: vouch_for_shopper/case.wallet_notice_pending
+  a member that nobody trusts:
+    in: CR_1_PARENT_WEB_CONTACTS.md
+    from: "to know: [web_fun, web_mail_client, web_wallet, web_shop]"
+    to: "to know: [web_fun, web_mail_client, web_wallet]"
+    says: no rule says what we trust there
+  a forget that nobody follows:
+    in: CR_1_ASK_WEB_SHOP_TO_FORGET.md
+    from: "On its own · contact forgotten:\n  category: Trigger\n  starts when:\n    event: contact forgotten\n  because: web_shop keeps a record under our reference for the person, so it must forget them too\n  from: [Q4.18, Q7.5]\n"
+    to: ""
+    says: follows
+  a request to the wrong member:
+    in: CR_1_ASK_WEB_SHOP_TO_FORGET.md
+    from: "    service: the service forget from web_shop\n"
+    to: "    service: the service forget from web_wallet\n"
+    says: settle
+  a case that the change made wrong:
+    in: CR_1_FORGET_CONTACT.md
+    from: "  case.changed_email:\n"
+    to: "  case.changed_email_again:\n"
+    says: the case and the rules disagree on whether we keep the record
+  a list that hides overdue requests:
+    in: CR_1_LIST_FORGET_REQUESTS.md
+    from: "stages: [asked, overdue]"
+    to: "stages: [asked]"
+    says: list_forget_requests/case.overdue_shown
+artifacts:
+  a forget that keeps the grounds:
+    in: DBWF_FORGET_CONTACT
+    from: "      erases: [first_name, middle_name, last_name, current_email, registration_email, waiting_email, kyc_grounds, wallet_address]\n      on"
+    to: "      erases: [first_name, middle_name, last_name, current_email, registration_email, waiting_email, wallet_address]\n      on"
+  a pseudonym for anybody registered:
+    in: DBWF_GIVE_PSEUDONYM
+    from: "states: [kyc_accepted, "
+    to: "states: [kyc_rejected, kyc_accepted, "
+  a shopper before their notice:
+    in: DBWF_VOUCH_FOR_SHOPPER
+    from: "states: [wallet_holder]"
+    to: "states: [wallet_notice_pending, wallet_holder]"
+  a request about somebody who is still registered:
+    in: DBWF_ASK_WEB_WALLET_TO_FORGET
+    from: "      states: [forgotten]\n"
+    to: "      states: [forgotten, registered]\n"
+  a member that never hears of a forget:
+    in: DBWF_ASK_WEB_SHOP_TO_FORGET
+    from: "DBWF_FORGET_CONTACT#EV/contact_forgotten"
+    to: "DBWF_CONFIRM_CONTACT_EMAIL#EV/contact_email_changed"
+  an administrator who may decide their own KYC:
+    in: DPCN_WEB_CONTACTS
+    from: "      operations: [accept_kyc]\n      own_record: refused\n      says: You may not decide your own KYC. Ask another administrator.\n"
+    to: "      operations: [accept_kyc]\n      own_record: allowed\n"

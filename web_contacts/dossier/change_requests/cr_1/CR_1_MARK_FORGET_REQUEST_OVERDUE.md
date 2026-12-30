@@ -48,36 +48,102 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · When a forget request has stood at asked for `setting.forget_wait`, web_contacts marks it overdue. The contacts administrator may mark one by hand sooner.
+```yaml
+workflow: Mark forget request overdue
+why: A missing answer must show, so somebody follows it up.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `forget_request` | Forget request | The forget request's id | Yes | Refused | Refused |
+# The contacts administrator may mark a forget request overdue.
+Who may · contacts administrator:
+  category: Grant
+  may:
+    who: the contacts administrator
+    workflow: mark a forget request overdue
+  because: the administrator may know sooner that no answer comes
+  from: [Q3.5, Q4.28]
 
-### Refusals, checked in row order
+# It starts when a forget request has stood at "asked" for a day.
+On its own · no answer in time:
+  category: Trigger
+  starts when:
+    record: forget request
+    stage: asked
+    time: a day
+  because: a missing answer must show, so the contacts administrator follows it up
+  from: [Q4.27, Q4.30]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but the contacts administrator marks by hand | “Not authorized.” |
+They give:
+  forget request: {is: a forget request, if left out: we refuse, means: the forget request's id}
 
-### What happens after the checks pass
+# The forget request must be at "asked".
+We check · asked:
+  category: Guard
+  must be at:
+    record: forget request
+    stages: [asked]
+  otherwise: "This forget request waits for no answer."
+  from: [Q4.27]
 
-1. `step.mark` · web_contacts moves the request to overdue, and announces `event.forget_request_overdue`. The list keeps showing it until an answer settles it.
+# The forget request moves to "overdue".
+# "forget request overdue" is announced, with the forget request.
+Then, all or nothing:
+  category: Action
+  moves:
+    record: forget request
+    stage: overdue
+  announced:
+    event: forget request overdue
+    fields: [forget request]
+  from: [Q4.27, Q8.25]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.overdue` | Forget request overdue | “The forget request is overdue.” | The request moves to overdue |
-| `end.not_asked` | Refused, not waiting | “This forget request waits for no answer.” | Nothing |
+# They see "The forget request is overdue."
+They see:
+  category: Response
+  says:
+    words: "The forget request is overdue."
+
+# ---- Shared rules that also apply ----
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.marks` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | The administrator marks it overdue | `end.overdue` |
-| `case.waits_too_long` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again`, and `setting.forget_wait` passes with no answer | web_contacts marks it overdue | `end.overdue` |
-| `case.already_settled` | The request of `settle_forget_request/case.settles`, settled | The administrator marks it overdue | `end.not_asked` |
-| `case.person_may_not_mark` | A request at asked as in `ask_web_wallet_to_forget/case.asks_again` | Bachi Peachy marks it overdue | `rule.permission` |
+```yaml
+cases:
+  case.waits_too_long:
+    title: A request nobody answers for a day becomes overdue
+    caller: time
+    start: forget asked
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    then: forget request overdue
+    keeps: {stage: overdue}
+    because: no answer came in time, so web_contacts marks the request itself
+    from: [Q10.29]
+  case.marks:
+    title: The administrator marks a request overdue
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: forget asked
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    then: forget request overdue
+    keeps: {stage: overdue}
+    because: the administrator knows that no answer comes
+    from: [Q4.28]
+  case.already_settled:
+    title: A settled request never becomes overdue
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: forget settled
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    refused by: We check · asked
+    because: the member already answered
+    from: [Q4.27]
+  case.person_may_not_mark:
+    title: A person may not mark a request overdue
+    caller: Bachi Peachy
+    start: forget asked
+    request: {forget request: the forget request of ask_web_wallet_to_forget/case.asks_again}
+    refused by: no grant
+    because: only the contacts administrator marks by hand
+    from: [Q4.28]
+```

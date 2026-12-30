@@ -47,10 +47,32 @@
 
 ## Authoritative
 
+### Rules
+
+```yaml
+workflow: Confirm contact email
+
+# ---- Shared rules that also apply ----
+# Email address: An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside.
+# Same address: An email address is the same as another when only letter case or the spaces at either end differ.
+# One contact for each address: Two contacts must never hold the same current email or registration email.
+# Registration email never changes: We must never change a contact's registration email.
+# Address is proved first: A person must prove a contact's current email or registration email before we keep it.
+# Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
+# KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+```
+
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.after_kyc` | Bachi Peachy asked for a new address as in `change_contact_email/case.new_address_waits`, and the administrator then accepted their KYC | Bachi Peachy, signed in with the new address | `rule.stage`. The current email stays |
+```yaml
+cases:
+  case.after_kyc:
+    title: No address changes once KYC is decided
+    caller: Bachi Peachy
+    signed in with: bachi.peachy+new@omnibachi.org
+    after: [register_contact/case.wants_wallet, complete_registration/case.notice_sent, change_contact_email/case.new_address_waits, accept_kyc/case.administrator_accepts]
+    request: {contact: bachi.peachy@omnibachi.org}
+    refused by: We check · registered
+    because: the contact no longer stands at registered, so the current email stays
+    from: [Q10.32]
+```

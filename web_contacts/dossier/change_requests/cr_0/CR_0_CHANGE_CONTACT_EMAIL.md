@@ -207,4 +207,13 @@ cases:
     keeps: {waiting email: bachi.peachy@omnibachi.org, current email: bachi.peachy+new@omnibachi.org}
     because: the first address waits like any other
     from: [Q4.49]
+  case.administrators_address_waits:
+    title: A person may ask for the administrator's address
+    caller: Bachi Peachy
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: owner@omnibachi.org}
+    then: new email waiting
+    keeps: {waiting email: owner@omnibachi.org, current email: bachi.peachy@omnibachi.org}
+    because: the answer is the one any address gets, and only the administrator can confirm theirs
+    from: [Q4.49]
 ```

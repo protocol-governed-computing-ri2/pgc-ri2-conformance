@@ -79,34 +79,87 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The platform asks, on web_wallet's behalf, for web_contacts' reference for the person who signed in. The request holds the sign-in name.
+```yaml
+workflow: Give pseudonym
+why: web_wallet learns only its own reference for a signed-in person.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `current_email` | Current email | The name the person signed in with | Yes | Refused | Refused |
+# It starts when web_wallet asks for "pseudonym", giving the current email, and we answer within 30 seconds.
+On its own · web_wallet asks:
+  category: Trigger
+  starts when:
+    member: web_wallet
+    request: pseudonym
+    fields: [current email]
+    answer within: 30 seconds
+  because: a person signs in once, and web_wallet sees them only under its own reference
+  from: [Q3.1, Q3.2, Q4.9, Q4.31, Q8.12]
 
-### Refusals, checked in row order
+They give:
+  contact: {is: a contact, by: current email, if left out: we refuse}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller is not web_wallet | “Not authorized.” |
+# "pseudonym given" is announced.
+Then, all or nothing:
+  category: Action
+  announced:
+    event: pseudonym given
+  from: [Q8.8]
 
-### What happens after the checks pass
+# The answer is the contact's reference, if it is at "KYC accepted", "wallet notice pending" or "wallet holder".
+They see · reference:
+  category: Response
+  answers:
+    value: the contact's reference, if it is at "KYC accepted", "wallet notice pending" or "wallet holder"
+  examples:
+    a person at KYC rejected: nothing
+  from: [Q4.10, Q6.6, Q6.8]
 
-1. `step.find` · Find the contact at KYC accepted, wallet notice pending or wallet holder whose current email matches the name, ignoring case and repeated spaces.
-
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.given` | Pseudonym given | web_wallet's own reference for the person, or nothing when no contact matches | Nothing. `event.pseudonym_given` is announced |
+# ---- Shared rules that also apply ----
+# Email address: An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside.
+# Same address: An email address is the same as another when only letter case or the spaces at either end differ.
+# Registration email never changes: We must never change a contact's registration email.
+# Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
+# KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.kyc_accepted` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | web_wallet asks for its reference for `bachi.peachy@omnibachi.org` | Pseudonym given |
-| `case.person_may_not_ask` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | Bachi Peachy asks for a pseudonym herself | `rule.permission` |
-| `case.wallet_holder` | Bachi Peachy a wallet holder as in `complete_wallet_notice/case.notice_sent` | web_wallet asks for its reference for `bachi.peachy@omnibachi.org` | Pseudonym given |
+```yaml
+cases:
+  case.kyc_accepted:
+    title: web_wallet gets its reference for a person at KYC accepted
+    caller: web_wallet
+    start: KYC accepted
+    request: {contact: bachi.peachy@omnibachi.org}
+    then: pseudonym given
+    learns: the reference of register_contact/case.wants_wallet
+    because: a contact at KYC accepted has the address
+    from: [Q10.11]
+  case.person_may_not_ask:
+    title: Only web_wallet asks for a pseudonym
+    caller: Bachi Peachy
+    start: KYC accepted
+    request: {contact: bachi.peachy@omnibachi.org}
+    refused by: no grant
+    because: only web_wallet asks for a pseudonym
+    from: [Q10.12]
+  case.wallet_holder:
+    title: web_wallet gets its reference for a wallet holder
+    caller: web_wallet
+    start: wallet holder
+    request: {contact: bachi.peachy@omnibachi.org}
+    then: pseudonym given
+    learns: the reference of register_contact/case.wants_wallet
+    because: a wallet holder has the address
+    from: [Q10.19]
+  case.kyc_rejected:
+    title: web_wallet gets no reference for a rejected person
+    caller: web_wallet
+    start: KYC rejected
+    request: {contact: bachi.peachy@omnibachi.org}
+    then: pseudonym given
+    learns: nothing
+    because: the person holds no wallet
+    from: [Q4.10]
+```

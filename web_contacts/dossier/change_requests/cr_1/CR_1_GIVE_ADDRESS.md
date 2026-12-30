@@ -48,14 +48,48 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `step.wallet_notice` · This amends CR_0's give address: web_contacts gives the address for a contact awaiting its notice or at wallet notice pending.
+```yaml
+workflow: Give address
+
+# The contact must be at "awaiting notice" or "wallet notice pending".
+We check · awaiting notice:
+  category: Guard
+  must be at:
+    record: contact
+    stages: [awaiting notice, wallet notice pending]
+  otherwise: "notice not pending"
+  examples:
+    a contact whom we forgot while the notice waited: refused
+  from: [Q4.14]
+
+# ---- Shared rules that also apply ----
+# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
+# Registration email never changes: We must never change a contact's registration email.
+# Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
+# KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.wallet_notice_pending` | Bachi Peachy at wallet notice pending as in `request_wallet_notice/case.user_enrolled` | web_mail_client asks for her address | Her current email |
+```yaml
+cases:
+  case.forgotten_person:
+    title: No address for a forgotten person
+    caller: web_mail_client
+    after: [register_contact/case.wants_wallet, forget_contact/case.notice_waits]
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    refused by: We check · awaiting notice
+    because: the contact is forgotten, so no notice is pending for it
+    from: [Q4.14]
+  case.wallet_notice_pending:
+    title: web_mail_client gets the address for a wallet notice
+    caller: web_mail_client
+    start: wallet notice pending
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    then: address given
+    learns: bachi.peachy@omnibachi.org
+    because: the contact's wallet notice is pending
+    from: [Q10.18]
+```

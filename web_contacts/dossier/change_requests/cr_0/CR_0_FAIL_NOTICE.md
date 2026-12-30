@@ -172,4 +172,13 @@ cases:
     keeps: {stage: notice failed}
     because: web_mail_client refused the request, so it sent nothing
     from: [Q4.32]
+  case.no_reply_in_time:
+    title: A notice without a reply fails
+    caller: time
+    start: one contact
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    then: notice failed
+    keeps: {stage: notice failed}
+    because: nobody answered within 900 seconds
+    from: [Q4.42]
 ```

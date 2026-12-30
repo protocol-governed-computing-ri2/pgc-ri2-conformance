@@ -70,34 +70,119 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The contacts administrator accepts KYC for a registered contact, with the KYC grounds.
+```yaml
+workflow: Accept KYC
+why: The administrator accepts KYC, and web_wallet enrolls the person.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `contact` | Contact | Text, the contact's current email | Yes | Refused | Refused |
-| `kyc_grounds` | KYC grounds | A short note of what the KYC review checked | Yes | Refused | Refused |
+# The contacts administrator may accept KYC for anyone.
+Who may · contacts administrator:
+  category: Grant
+  may:
+    who: the contacts administrator
+    workflow: accept KYC
+    for: anyone
+  because: only the administrator reviews a person's identity, outside the service
+  from: [Q4.1, Q4.6]
 
-### Refusals, checked in row order
+They give:
+  contact: {is: a contact, by: current email, if left out: we refuse}
+  KYC grounds: {is: text, if left out: we refuse, means: a short note of what the KYC review checked}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller is not the contacts administrator | “Not authorized.” |
-| `rule.own_record` | The contact is the administrator's own, as `policy.own_kyc` says | “You may not decide your own KYC. Ask another administrator.” |
+# The contact must be at "registered".
+We check · registered:
+  category: Guard
+  must be at:
+    record: contact
+    stages: [registered]
+  otherwise: "Only a registered person's KYC is decided."
+  question: >-
+    What does the administrator read when the person is not at registered? No answer says so. The words above are a
+    proposal.
+  from: [Q4.1]
 
-### What happens after the checks pass
+# The contact moves to "KYC accepted", and keeps the KYC grounds.
+# "KYC accepted" is announced, with the contact.
+# The service enroll from web_wallet is asked for, with the reference.
+Then, all or nothing:
+  category: Action
+  moves:
+    record: contact
+    stage: KYC accepted
+    keeps: [KYC grounds]
+  announced:
+    event: KYC accepted
+    fields: [contact]
+  asked:
+    service: the service enroll from web_wallet
+    fields: [reference]
+  from: [Q4.1, Q4.2, Q6.1, Q7.1, Q8.2, Q8.4]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.accepted` | KYC accepted | “KYC is accepted. web_wallet opens the person's wallets.” | The contact moves to KYC accepted with its KYC grounds, and an enrollment request goes to web_wallet. `event.kyc_accepted` is announced |
+# They see "KYC is accepted. web_wallet opens the person's wallets."
+They see:
+  category: Response
+  says:
+    words: "KYC is accepted. web_wallet opens the person's wallets."
+
+# ---- Shared rules that also apply ----
+# Email address: An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside.
+# Same address: An email address is the same as another when only letter case or the spaces at either end differ.
+# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
+# Registration email never changes: We must never change a contact's registration email.
+# Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
+# KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+# Nobody decides their own KYC: Nobody may accept KYC for a contact or reject KYC for a contact for themselves.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.administrator_accepts` | Bachi Peachy registered as in `complete_registration/case.notice_sent` | The administrator accepts KYC, with the grounds `passport checked` | KYC accepted; an enrollment request to web_wallet |
-| `case.own_kyc` | Bhash Ganti, the administrator, registered as in `register_contact/case.administrator_registers` | The administrator accepts their own KYC | `rule.own_record` |
-| `case.person_may_not_accept` | Bachi Peachy registered as in `complete_registration/case.notice_sent` | Bachi Peachy accepts her own KYC | `rule.permission` |
+```yaml
+cases:
+  case.administrator_accepts:
+    title: The administrator accepts KYC
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, KYC grounds: passport checked}
+    then: KYC accepted
+    keeps: {stage: KYC accepted, KYC grounds: passport checked}
+    because: the person is registered, and the administrator runs KYC
+    from: [Q10.2]
+  case.person_may_not_accept:
+    title: Only the administrator accepts KYC
+    caller: Bachi Peachy
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, KYC grounds: passport checked}
+    refused by: no grant
+    because: only the administrator runs KYC
+    from: [Q10.3]
+  case.own_kyc:
+    title: An administrator never accepts their own KYC
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: administrator contact
+    request: {contact: owner@omnibachi.org, KYC grounds: passport checked}
+    refused by: Nobody decides their own KYC
+    because: nobody decides about themselves
+    from: [Q10.24]
+  case.waiting_address_decides_nothing:
+    title: A waiting address makes no contact the administrator's own
+    caller: Bhash Ganti
+    as: the contacts administrator
+    after: [register_contact/case.wants_wallet, complete_registration/case.notice_sent, change_contact_email/case.administrators_address_waits]
+    request: {contact: bachi.peachy@omnibachi.org, KYC grounds: passport checked}
+    then: KYC accepted
+    keeps: {stage: KYC accepted, KYC grounds: passport checked}
+    because: the contact is Bachi Peachy's until somebody proves the new address, so the administrator decides
+    from: [Q4.24]
+  case.notice_waits:
+    title: Nobody accepts KYC for a person who is not registered yet
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: one contact
+    request: {contact: bachi.peachy@omnibachi.org, KYC grounds: passport checked}
+    refused by: We check · registered
+    because: the notice has not reached the person
+    from: [Q4.1]
+```

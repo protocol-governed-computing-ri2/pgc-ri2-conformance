@@ -78,9 +78,6 @@ We check · notice uncertain:
     record: contact
     stages: [notice uncertain]
   otherwise: "Only an uncertain notice is confirmed as lost."
-  question: >-
-    What does the administrator read when the notice is not uncertain? No answer says so. The words above are a
-    proposal.
   from: [Q4.35]
 
 # The contact moves to "notice failed".

@@ -49,39 +49,135 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · web_contacts asks web_wallet when it hears `event.contact_forgotten`. It asks again when web_wallet replies "user enrolled" about a contact that is already forgotten, as `policy.late_enrollment` says. The contacts administrator may also ask by hand, with the contact id the list shows.
+```yaml
+workflow: Ask web_wallet to forget
+why: web_wallet keeps a record under our reference for the person, so it must forget them too.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `contact` | Contact | The contact id of a forgotten contact | Yes | Refused | Refused |
-| `member` | Member | web_wallet | No | web_wallet | web_wallet |
+# The contacts administrator may ask web_wallet to forget.
+Who may · contacts administrator:
+  category: Grant
+  may:
+    who: the contacts administrator
+    workflow: ask web_wallet to forget
+  because: the administrator answers for a missing reply, and may ask again
+  from: [Q3.5, Q4.28]
 
-### Refusals, checked in row order
+# It starts when "contact forgotten" is announced.
+On its own · contact forgotten:
+  category: Trigger
+  starts when:
+    event: contact forgotten
+  because: web_wallet keeps a record under our reference for the person, so it must forget them too
+  from: [Q4.18, Q7.5]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but the contacts administrator asks by hand | “Not authorized.” |
-| `rule.only_web_wallet` | The member is not web_wallet | “This operation asks only web_wallet.” |
+# It starts when the answer to the service enroll from web_wallet is "user enrolled".
+On its own · late enrollment:
+  category: Trigger
+  starts when:
+    service: the service enroll from web_wallet
+    answer: user enrolled
+  because: web_wallet enrolled a person whom we had already forgotten, so it must forget them again
+  from: [Q4.29]
 
-### What happens after the checks pass
+They give:
+  contact: {is: a contact, if left out: we refuse, means: the contact id of a forgotten contact}
+  member: {is: text, if left out: web_wallet, means: "the member to ask, web_wallet when it is left out"}
 
-1. `step.find_contact` · web_contacts finds the forgotten contact, and asks nothing when no forgotten contact has the id.
-2. `step.ask` · web_contacts records a forget request at asked, and asks web_wallet to forget the person in the same commit. The request to web_wallet holds only web_wallet's own reference for the person. It announces `event.web_wallet_asked`.
+# The member must be web_wallet.
+We check · member:
+  category: Guard
+  must be:
+    entry: member
+    value: web_wallet
+  otherwise: "This operation asks only web_wallet."
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.asked` | web_wallet asked | “web_wallet is asked to forget this person.” | A new forget request at asked, and a request to web_wallet |
-| `end.not_forgotten` | Refused, not forgotten | “No forgotten contact has this id.” | Nothing |
+# The contact must be at "forgotten".
+We check · forgotten:
+  category: Guard
+  must be at:
+    record: contact
+    stages: [forgotten]
+  otherwise: "No forgotten contact has this id."
+  from: [Q10.27]
+
+# A new forget request is saved, at "asked", with the contact and the member.
+# "web_wallet asked" is announced, with the forget request.
+# The service forget from web_wallet is asked for, with the reference.
+Then, all or nothing:
+  category: Action
+  saved:
+    record: forget request
+    stage: asked
+    fields: [contact, member]
+  announced:
+    event: web_wallet asked
+    fields: [forget request]
+  asked:
+    service: the service forget from web_wallet
+    fields: [reference]
+  from: [Q4.18, Q4.26, Q6.2, Q6.10, Q8.25]
+
+# They see "web_wallet is asked to forget this person."
+They see:
+  category: Response
+  says:
+    words: "web_wallet is asked to forget this person."
+
+# ---- Shared rules that also apply ----
+# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
+# Registration email never changes: We must never change a contact's registration email.
+# Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
+# KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.asks_again` | Bachi Peachy forgotten as in `forget_contact/case.person_forgets` | The administrator asks web_wallet again | `end.asked` |
-| `case.still_registered` | Bachi Peachy registered as in `complete_registration/case.notice_sent` | The administrator asks web_wallet to forget her | `end.not_forgotten` |
-| `case.other_member` | Bachi Peachy forgotten as in `forget_contact/case.person_forgets` | The administrator names web_shop as the member | `rule.only_web_wallet` |
-| `case.person_may_not_ask` | Bachi Peachy forgotten as in `forget_contact/case.person_forgets` | Bachi Peachy asks web_wallet herself | `rule.permission` |
+```yaml
+cases:
+  case.asks_again:
+    title: The administrator asks web_wallet again
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: forgotten
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    then: web_wallet asked
+    keeps: {stage: asked, member: web_wallet}
+    because: the administrator answers for a missing reply, and may ask again
+    from: [Q10.26]
+  case.still_registered:
+    title: web_wallet is not asked about a registered person
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: registered
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    refused by: We check · forgotten
+    because: web_contacts asks a member to forget only a person it forgot itself
+    from: [Q10.27]
+  case.other_member:
+    title: The workflow asks only web_wallet
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: forgotten
+    request: {contact: the contact of register_contact/case.wants_wallet, member: web_shop}
+    refused by: We check · member
+    because: each member has a workflow of its own
+  case.person_may_not_ask:
+    title: A person may not ask web_wallet to forget somebody
+    caller: Bachi Peachy
+    start: forgotten
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    refused by: no grant
+    because: only the contacts administrator asks by hand
+    from: [Q4.28]
+  case.late_enrollment:
+    title: A late enrollment asks web_wallet to forget again
+    caller: web_wallet
+    after: [register_contact/case.wants_wallet, complete_registration/case.notice_sent, accept_kyc/case.administrator_accepts, forget_contact/case.kyc_accepted]
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    then: web_wallet asked
+    keeps: {stage: asked, member: web_wallet}
+    because: web_wallet enrolled the person after we forgot them
+    from: [Q4.29]
+```

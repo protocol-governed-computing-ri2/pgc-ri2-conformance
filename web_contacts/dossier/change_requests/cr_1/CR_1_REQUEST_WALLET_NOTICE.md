@@ -59,31 +59,75 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · When web_wallet replies "user enrolled", web_contacts moves the contact the enrollment was about to wallet notice pending, and asks web_mail_client for the wallet notice in the same commit.
+```yaml
+workflow: Request wallet notice
+why: web_wallet's enrollment starts the wallet notice.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `contact` | Contact | The contact id | Yes | Refused | Refused |
+# It starts when the answer to the service enroll from web_wallet is "user enrolled".
+On its own · user enrolled:
+  category: Trigger
+  starts when:
+    service: the service enroll from web_wallet
+    answer: user enrolled
+  because: the person's wallets are open, so we tell them
+  from: [Q4.3, Q4.12]
 
-### Refusals, checked in row order
+They give:
+  contact: {is: a contact, if left out: we refuse}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller is not web_wallet | “Not authorized.” |
+# The contact must be at "KYC accepted".
+We check · KYC accepted:
+  category: Guard
+  must be at:
+    record: contact
+    stages: [KYC accepted]
+  otherwise: "A late reply changes nothing."
+  from: [Q4.12]
 
-### What happens after the checks pass
+# The contact moves to "wallet notice pending".
+# "wallet notice requested" is announced, with the contact.
+# A wallet notice from web_mail_client is asked for, with the reference.
+Then, all or nothing:
+  category: Action
+  moves:
+    record: contact
+    stage: wallet notice pending
+  announced:
+    event: wallet notice requested
+    fields: [contact]
+  asked:
+    service: a wallet notice from web_mail_client
+    fields: [reference]
+  from: [Q4.12, Q4.13, Q6.9, Q8.15]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.requested` | Wallet notice requested | Accepted | The contact moves to wallet notice pending, and a wallet notice request goes to web_mail_client. `event.wallet_notice_requested` is announced |
+# ---- Shared rules that also apply ----
+# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
+# Registration email never changes: We must never change a contact's registration email.
+# Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
+# KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.user_enrolled` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | web_wallet replies that it enrolled her | Wallet notice pending; a wallet notice request to web_mail_client |
-| `case.person_may_not_request` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | Bachi Peachy requests her own wallet notice | `rule.permission` |
+```yaml
+cases:
+  case.user_enrolled:
+    title: web_wallet's enrollment requests the wallet notice
+    caller: web_wallet
+    start: KYC accepted
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    then: wallet notice requested
+    keeps: {stage: wallet notice pending}
+    because: web_wallet opened the person's wallets
+    from: [Q10.14]
+  case.person_may_not_request:
+    title: Only web_wallet requests the wallet notice
+    caller: Bachi Peachy
+    start: KYC accepted
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    refused by: no grant
+    because: only web_wallet's reply starts the wallet notice
+    from: [Q10.15]
+```

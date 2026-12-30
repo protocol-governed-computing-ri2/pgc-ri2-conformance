@@ -47,15 +47,52 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `step.after_kyc` · This amends CR_0's verify: it answers yes for a registered contact and for a contact at KYC accepted, KYC rejected, wallet notice pending or wallet holder.
+```yaml
+workflow: Verify person
+
+# The answer is whether the contact is at "registered", "KYC accepted", "KYC rejected", "wallet notice pending" or "wallet holder".
+They see · registered:
+  category: Response
+  answers:
+    value: >-
+      whether the contact is at "registered", "KYC accepted", "KYC rejected", "wallet notice pending" or "wallet
+      holder"
+  examples:
+    an address that nobody registered: "no"
+    a contact whose notice waits, failed or is uncertain: "no"
+    a contact whose KYC was rejected: "yes"
+  from: [Q4.4, Q4.8, Q4.17]
+
+# ---- Shared rules that also apply ----
+# Email address: An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside.
+# Same address: An email address is the same as another when only letter case or the spaces at either end differ.
+# Registration email never changes: We must never change a contact's registration email.
+# Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
+# KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast of CR_0, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.kyc_accepted` | Bachi Peachy at KYC accepted as in `accept_kyc/case.administrator_accepts` | A member verifies `bachi.peachy@omnibachi.org` | Registered |
-| `case.kyc_rejected` | Bachi Peachy at KYC rejected as in `reject_kyc/case.administrator_rejects` | A member verifies `bachi.peachy@omnibachi.org` | Registered |
+```yaml
+cases:
+  case.kyc_accepted:
+    title: A member verifies a person at KYC accepted
+    caller: web_fun
+    start: KYC accepted
+    request: {contact: bachi.peachy@omnibachi.org}
+    then: person verified
+    learns: "yes"
+    because: KYC accepted counts as registered
+    from: [Q10.5]
+  case.kyc_rejected:
+    title: A member verifies a person at KYC rejected
+    caller: web_fun
+    start: KYC rejected
+    request: {contact: bachi.peachy@omnibachi.org}
+    then: person verified
+    learns: "yes"
+    because: KYC rejected counts as registered
+    from: [Q10.9]
+```
