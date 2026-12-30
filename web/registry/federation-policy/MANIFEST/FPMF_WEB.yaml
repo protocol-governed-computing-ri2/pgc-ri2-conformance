@@ -21,7 +21,7 @@ declaration:
       seal: bd63304c28b66fbee5a5d9b2e0e9630a882d4bed158eaf6e8f974f1cd609e3c7
     - domain: web_shop
       release: web_shop.0@signed_federated.0
-      seal: f7b8b9080716acd740165f589bddb58e8480ce34103d42e1bb1d07fa7bbb5ad5
+      seal: 955f8dd295674b9191159a65c6d6ab2888a076659d5eb667e1cc46596e8c083b
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}

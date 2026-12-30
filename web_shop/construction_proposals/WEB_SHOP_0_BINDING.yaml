@@ -1,0 +1,13 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_SHOP_0_BINDING
+name: web_shop.0@signed_federated.0
+baseline: a5d79ca31f299891c446eb7db9587709c90d7c739a5716c0b895a2223b8ab2db
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
+  policy:
+candidates:
+  - {identity: web_shop::DEID_SHOPKEEPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPKEEPER.yaml, sha256: 9b069019c6abd3043d25b4542962d0d87e3844d33648710c91a23b5b9114da80}
+  - {identity: web_shop::DEID_SHOPPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPPER.yaml, sha256: 8bd53f45aa9d42ed92f91dbc7132232129cc11747e1a177eddba065700d4b163}
+  - {identity: web_shop::DEID_WAREHOUSE, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WAREHOUSE.yaml, sha256: 690b84ee01b8362faf61b7bb0dee350240322f0b909c98ec50f38b22c1fc5b12}
+  - {identity: web_shop::DEID_WEB_CONTACTS, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_CONTACTS.yaml, sha256: 465f65ac75d3ee7ae20b24760db751fcf6e793f2d338ebf8795102523bff6813}

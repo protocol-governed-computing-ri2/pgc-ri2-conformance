@@ -8,4 +8,4 @@ closure:
   policy:
 candidates:
   - {identity: web::FPCN_WEB, file: ../registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml, sha256: 03120ec183ecddd8ba80268ec686dc59eed227426083ecbeda5587213399b07e}
-  - {identity: web::FPMF_WEB, file: ../registry/federation-policy/MANIFEST/FPMF_WEB.yaml, sha256: 874c12f8f9c4a72ca50050bbf6ce30e3d3e9606806672d2b08d9308a9b6e10e7}
+  - {identity: web::FPMF_WEB, file: ../registry/federation-policy/MANIFEST/FPMF_WEB.yaml, sha256: 9722b54c502ce44c2b44b20348eb0f4ac8c40b6470c10354c3e5a4ecb33eaac4}

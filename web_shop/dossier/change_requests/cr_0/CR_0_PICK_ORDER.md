@@ -51,37 +51,128 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The warehouse picks a paid order by its id.
+```yaml
+workflow: Pick an order
+why: The warehouse picks a paid order.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `order` | Order | The order's id | Yes | Refused | Refused |
+# The warehouse may pick an order for anyone, themselves included.
+Who may · warehouse:
+  category: Grant
+  may:
+    who: the warehouse
+    workflow: pick an order
+    for: anyone, themselves included
+  because: the warehouse holds the units, and each step follows what the customer already did
+  from: [Q3.3, Q3.8, Q4.46]
 
-### Refusals, checked in row order
+They give:
+  order: {is: an order, if left out: we refuse, means: the order's id}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but the warehouse asks | “Not authorized.” |
+# There must be such an order.
+We check · known order:
+  category: Guard
+  must exist:
+    record: order
+  otherwise: "No order has this id."
+  examples:
+    the id "99", which the shop never gave: refused
+  from: [Q4.17]
 
-### What happens after the checks pass
+# The order must be at "paid".
+We check · paid order:
+  category: Guard
+  must be at:
+    record: order
+    stages: [paid]
+  otherwise: "The order is not paid."
+  examples:
+    an order that waits for its payment: refused
+  from: [Q4.24]
 
-1. `step.pick` · The shop moves the order to picked, and announces `event.order_picked`.
+# The order moves to "picked".
+# "order picked" is announced, with the order.
+Then, all or nothing:
+  category: Action
+  moves:
+    record: order
+    stage: picked
+  announced:
+    event: order picked
+    fields: [order]
+  from: [Q4.17, Q4.46, Q7.9, Q8.2]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.picked` | Order picked | “The order is picked.” | The order moves to picked |
-| `end.unknown` | Refused, order unknown | “No order has this id.” | Nothing |
-| `end.not_paid` | Refused, not paid | “The order is not paid.” | Nothing |
+# They see "The order is picked."
+They see:
+  category: Response
+  says:
+    words: "The order is picked."
+  from: [Q4.25]
+
+# ---- Shared rules that also apply ----
+# One live order for each unit: Two orders must never hold the same unit, while both are at "ordered", "paid", "picked" or "shipped".
+# Nobody is both shopkeeper and warehouse: Nobody may hold the roles shopkeeper and warehouse together.
+# With every workflow: No record is deleted.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
-2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.picks` | The order of `pay_order/case.pays`, paid | The warehouse picks it | `end.picked` |
-| `case.unpaid_not_picked` | The order of `place_order/case.orders`, ordered and unpaid | The warehouse picks it | `end.not_paid` |
-| `case.shopper_may_not` | The order of `pay_order/case.pays`, paid | The customer picks it | `rule.permission` |
+```yaml
+cases:
+  case.picks:
+    title: The warehouse picks a paid order, and the shop ships it
+    caller: Liam Adams
+    as: the warehouse
+    start: paid
+    request: {order: the order of place_order/case.orders}
+    then: order picked
+    keeps: {stage: picked}
+    shows: The order is picked.
+    follows: [order shipped]
+    because: shipping waited for the pick
+    from: [Q10.50, Q7.3]
+  case.own_order:
+    title: The warehouse may pick an order of their own
+    caller: Liam Adams
+    as: the warehouse
+    known as: d4b81f37
+    start: paid
+    request: {order: the order of place_order/case.orders}
+    then: order picked
+    keeps: {stage: picked}
+    shows: The order is picked.
+    follows: [order shipped]
+    because: they paid like everybody else, and picking moves no money
+    from: [Q3.8]
+  case.unpaid:
+    title: Nobody picks an unpaid order
+    caller: Liam Adams
+    as: the warehouse
+    start: ordered
+    request: {order: the order of place_order/case.orders}
+    refused by: We check · paid order
+    shows: The order is not paid.
+    because: the order waits for its payment
+    from: [Q10.51]
+  case.unknown_order:
+    title: The warehouse names an order that the shop never had
+    caller: Liam Adams
+    as: the warehouse
+    start: an empty shop
+    request: {order: "99"}
+    refused by: We check · known order
+    shows: No order has this id.
+    because: nobody ordered anything
+    from: [Q4.17]
+  case.customer_refused:
+    title: A customer picks nothing
+    caller: Bachi Peachy
+    known as: d4b81f37
+    start: paid
+    request: {order: the order of place_order/case.orders}
+    refused by: no grant
+    shows: Not authorized.
+    because: only the warehouse picks
+    from: [Q10.52]
+```

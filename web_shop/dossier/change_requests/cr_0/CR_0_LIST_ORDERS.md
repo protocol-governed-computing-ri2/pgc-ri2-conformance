@@ -48,33 +48,122 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The shopkeeper or the warehouse lists the orders, and may give a stage.
+```yaml
+workflow: List the orders
+why: The shopkeeper and the warehouse list the orders.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `stage` | Stage | Ordered, paid, picked or shipped | No | List every order | List every order |
+# The shopkeeper may list the orders for anyone.
+Who may · shopkeeper:
+  category: Grant
+  may:
+    who: the shopkeeper
+    workflow: list the orders
+    for: anyone
+  because: the shopkeeper sees what sold
+  from: [Q3.1, Q4.50]
 
-### Refusals, checked in row order
+# The warehouse may list the orders for anyone.
+Who may · warehouse:
+  category: Grant
+  may:
+    who: the warehouse
+    workflow: list the orders
+    for: anyone
+  because: the warehouse finds what to pick
+  from: [Q4.50]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but the shopkeeper and the warehouse asks | “Not authorized.” |
+They give:
+  stage: {is: text, if left out: nothing, means: "the stage to list, or nothing for every order"}
 
-### What happens after the checks pass
+# "orders listed" is announced.
+Then, all or nothing:
+  category: Action
+  announced:
+    event: orders listed
+  from: [Q7.1, Q8.5]
 
-1. `step.list` · The shop shows the orders of that stage, or every order: at most 100, each with its id, unit and stage. It never shows a customer. It announces `event.orders_listed`.
+# They see the order card of each order, at "ordered", "paid", "picked" or "shipped", narrowed by the stage they give, the oldest first.
+They see:
+  category: Response
+  sees:
+    card: order card
+    of each: order
+    stages: [ordered, paid, picked, shipped]
+    narrowed by: [stage]
+    order: the oldest first
+  from: [Q4.50]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.listed` | Orders listed | The orders | Nothing |
+# ---- Shared rules that also apply ----
+# Order card: The order card shows: order id, unit, stage.
+# Most orders in a list: A list must never show more than 100 orders.
+# Nobody is both shopkeeper and warehouse: Nobody may hold the roles shopkeeper and warehouse together.
+# With every workflow: No record is deleted.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.warehouse_lists` | The order of `pay_order/case.pays`, paid | The warehouse lists the paid orders | `end.listed` |
-| `case.customer_may_not` | The order of `place_order/case.orders` | The customer lists every order | `rule.permission` |
+```yaml
+cases:
+  case.paid_orders:
+    title: The warehouse lists the paid orders
+    caller: Liam Adams
+    as: the warehouse
+    start: paid
+    request: {stage: paid}
+    then: orders listed
+    learns: [the order of place_order/case.orders]
+    because: the customer paid, and the warehouse picks next
+    from: [Q10.64]
+  case.every_order:
+    title: Without a stage, the list holds every live order
+    caller: Isha Adams
+    as: the shopkeeper
+    after: [add_item/case.lists, add_unit/case.on_shelf, join_shop/case.joins, place_order/case.orders, pay_order/case.pays]
+    request: {}
+    then: orders listed
+    learns: [the order of place_order/case.orders]
+    because: the shop has one order
+    from: [Q4.50]
+  case.none_at_a_stage:
+    title: A stage at which no order stands gives an empty list
+    caller: Liam Adams
+    as: the warehouse
+    start: ordered
+    request: {stage: paid}
+    then: orders listed
+    learns: []
+    because: the only order waits for its payment
+    from: [Q4.50]
+  case.unknown_stage:
+    title: A stage that does not exist gives an empty list
+    caller: Liam Adams
+    as: the warehouse
+    start: ordered
+    request: {stage: lost}
+    then: orders listed
+    learns: []
+    because: no order stands there
+    from: [Q4.50]
+  case.cancelled_left_out:
+    title: No list shows a cancelled order
+    caller: Isha Adams
+    as: the shopkeeper
+    start: cancelled
+    request: {}
+    then: orders listed
+    learns: []
+    because: it stays on record, and nobody works on it any more
+    from: [Q4.50]
+  case.customer_refused:
+    title: A customer never lists everybody's orders
+    caller: Bachi Peachy
+    known as: d4b81f37
+    start: ordered
+    request: {}
+    refused by: no grant
+    shows: Not authorized.
+    because: a customer sees only their own
+    from: [Q10.65]
+```

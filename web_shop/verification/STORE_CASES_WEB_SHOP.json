@@ -1,0 +1,5126 @@
+{
+ "domain": "web_shop",
+ "store_cases": [
+  {
+   "name": "add_item/case.lists",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_item/case.no_title",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "",
+      "price": "2400"
+     },
+     "expect": "refused",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_item/case.price_in_words",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "cheap"
+     },
+     "expect": "refused",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_item/case.no_price",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": ""
+     },
+     "expect": "refused",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_item/case.listed_before",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "3000"
+     },
+     "expect": "refused_title_not_free",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_item/case.same_title",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": " teapot ",
+      "price": "2400"
+     },
+     "expect": "refused_title_not_free",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_item/case.shopper_refused",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_unit/case.on_shelf",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_unit/case.unknown_item",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "99",
+      "barcode": "T-001"
+     },
+     "expect": "refused_item_unknown",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_unit/case.barcode_taken",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "refused_barcode_not_free",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_unit/case.same_barcode",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": " t-001 "
+     },
+     "expect": "refused_barcode_not_free",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_unit/case.no_barcode",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": ""
+     },
+     "expect": "refused",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "add_unit/case.shopper_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "place_order/case.orders",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "place_order/case.taken",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_second_person"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "refused_unit_not_free"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     },
+     {
+      "contact_reference": "7a90c2ee",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "place_order/case.sold",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.pick_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_picked",
+     "role": "warehouse"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "refused_unit_not_free"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "shipped"
+     }
+    ]
+   }
+  },
+  {
+   "name": "place_order/case.unknown_unit",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "99"
+     },
+     "expect": "refused_unit_unknown"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": []
+   }
+  },
+  {
+   "name": "place_order/case.not_joined",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "place_order/case.warehouse_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "refused",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "place_order/case.again",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_cancelled"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_again"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     },
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "place_order/case.after_expiry",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_second_person"
+    },
+    {
+     "time": "+3601"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_after_expiry"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     },
+     {
+      "contact_reference": "7a90c2ee",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     },
+     {
+      "unit": "#0",
+      "customer": "#1",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "place_order/case.forgotten",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "shop.forget",
+     "request": {
+      "customer": "d4b81f37"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pay_order/case.pays",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "paid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pay_order/case.twice",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_not_ordered"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "paid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pay_order/case.expired",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "time": "+3601"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_not_ordered"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pay_order/case.somebody_else",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_second_person"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_unknown"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     },
+     {
+      "contact_reference": "7a90c2ee",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pay_order/case.unknown_order",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "99"
+     },
+     "expect": "refused_order_unknown"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": []
+   }
+  },
+  {
+   "name": "pay_order/case.shopkeeper_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pay_order/case.not_joined",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pick_order/case.picks",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.pick_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_picked",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "shipped"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pick_order/case.own_order",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.pick_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_picked",
+     "role": "warehouse",
+     "known_as": "d4b81f37"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "shipped"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pick_order/case.unpaid",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.pick_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_not_paid",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pick_order/case.unknown_order",
+   "steps": [
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.pick_order",
+     "request": {
+      "order": "99"
+     },
+     "expect": "refused_order_unknown",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "pick_order/case.customer_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pick_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "paid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ship_order/case.shipped_already",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.pick_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_picked",
+     "role": "warehouse"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.ship_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_not_picked",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "shipped"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ship_order/case.unpicked",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.ship_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_not_picked",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "paid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ship_order/case.unknown_order",
+   "steps": [
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.ship_order",
+     "request": {
+      "order": "99"
+     },
+     "expect": "refused_order_unknown",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "ship_order/case.customer_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.pick_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_picked",
+     "role": "warehouse"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.ship_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "shipped"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cancel_order/case.cancels",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_cancelled"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cancel_order/case.paid",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_not_ordered"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "paid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cancel_order/case.somebody_else",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_second_person"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_unknown"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     },
+     {
+      "contact_reference": "7a90c2ee",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cancel_order/case.warehouse_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cancel_order/case.not_joined",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "expire_order/case.time_passes",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "time": "+3601"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "expire_order/case.by_hand",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.expire_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_expired",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "expire_order/case.own_order",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.expire_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_expired",
+     "role": "shopkeeper",
+     "known_as": "d4b81f37"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "expire_order/case.forgotten_customer",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "shop.forget",
+     "request": {
+      "customer": "d4b81f37"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "time": "+3601"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "expire_order/case.paid",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.expire_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused_order_not_ordered",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "paid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "expire_order/case.unknown_order",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.expire_order",
+     "request": {
+      "order": "99"
+     },
+     "expect": "refused_order_unknown",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "expire_order/case.customer_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.expire_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_customer/case.forgets",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "shop.forget",
+     "request": {
+      "customer": "d4b81f37"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "order": []
+   }
+  },
+  {
+   "name": "forget_customer/case.forgets_after_an_order",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "shop.forget",
+     "request": {
+      "customer": "d4b81f37"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_customer/case.not_a_customer",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "shop.forget",
+     "request": {
+      "customer": "7a90c2ee"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "forget_customer/case.asked_again",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "shop.forget",
+     "request": {
+      "customer": "d4b81f37"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "shop.forget",
+     "request": {
+      "customer": "d4b81f37"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_customer/case.shopkeeper_refused",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.forget",
+     "request": {
+      "customer": "d4b81f37"
+     },
+     "expect": "refused",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": []
+   }
+  },
+  {
+   "name": "view_unit/case.shopper_views",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.view_unit",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "unit_viewed"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "view_unit/case.shopkeeper_views",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.view_unit",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "unit_viewed",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "view_unit/case.warehouse_views",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.view_unit",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "unit_viewed",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "view_unit/case.unknown_unit",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.view_unit",
+     "request": {
+      "unit": "99"
+     },
+     "expect": "refused_unit_unknown"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "list_orders/case.paid_orders",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.list_orders",
+     "request": {
+      "stage": "paid"
+     },
+     "expect": "orders_listed",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "paid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_orders/case.every_order",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.pay_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_paid"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.list_orders",
+     "request": {},
+     "expect": "orders_listed",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "paid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_orders/case.none_at_a_stage",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.list_orders",
+     "request": {
+      "stage": "paid"
+     },
+     "expect": "orders_listed",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_orders/case.unknown_stage",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "assign": "warehouse",
+     "by": "owner@omnibachi.org",
+     "principal": "liam.adams@omnibachi.org"
+    },
+    {
+     "caller": "liam.adams@omnibachi.org",
+     "operation": "shop.list_orders",
+     "request": {
+      "stage": "lost"
+     },
+     "expect": "orders_listed",
+     "role": "warehouse"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_orders/case.cancelled_left_out",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_cancelled"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.list_orders",
+     "request": {},
+     "expect": "orders_listed",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_orders/case.customer_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.list_orders",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_orders/case.own_orders",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.my_orders",
+     "request": {},
+     "expect": "my_orders_listed"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_orders/case.somebody_else",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_second_person"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.my_orders",
+     "request": {},
+     "expect": "my_orders_listed"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     },
+     {
+      "contact_reference": "7a90c2ee",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_orders/case.by_stage",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.my_orders",
+     "request": {
+      "stage": "paid"
+     },
+     "expect": "my_orders_listed"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_orders/case.cancelled_left_out",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.cancel_order",
+     "request": {
+      "order": "@place_order_case_orders"
+     },
+     "expect": "order_cancelled"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.my_orders",
+     "request": {},
+     "expect": "my_orders_listed"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_orders/case.not_joined",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_item",
+     "request": {
+      "title": "Teapot",
+      "price": "2400"
+     },
+     "expect": "item_added",
+     "role": "shopkeeper",
+     "as": "add_item_case_lists"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.add_unit",
+     "request": {
+      "item": "@add_item_case_lists",
+      "barcode": "T-001"
+     },
+     "expect": "unit_added",
+     "role": "shopkeeper",
+     "as": "add_unit_case_on_shelf"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.place_order",
+     "request": {
+      "unit": "@add_unit_case_on_shelf"
+     },
+     "expect": "order_placed",
+     "as": "place_order_case_orders"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.my_orders",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "item": [
+     {
+      "title": "Teapot",
+      "price": "2400",
+      "stage": "listed"
+     }
+    ],
+    "unit": [
+     {
+      "item": "#0",
+      "barcode": "T-001",
+      "stage": "on_shelf"
+     }
+    ],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": [
+     {
+      "unit": "#0",
+      "customer": "#0",
+      "stage": "ordered"
+     }
+    ]
+   }
+  },
+  {
+   "name": "join_shop/case.joins",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": []
+   }
+  },
+  {
+   "name": "join_shop/case.twice",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "refused_contact_reference_not_free"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     }
+    ],
+    "order": []
+   }
+  },
+  {
+   "name": "join_shop/case.shopkeeper_refused",
+   "steps": [
+    {
+     "assign": "shopkeeper",
+     "by": "owner@omnibachi.org",
+     "principal": "isha.adams@omnibachi.org"
+    },
+    {
+     "caller": "isha.adams@omnibachi.org",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "refused",
+     "role": "shopkeeper"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [],
+    "order": []
+   }
+  },
+  {
+   "name": "join_shop/case.second_person",
+   "steps": [
+    {
+     "caller": "d4b81f37",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_joins"
+    },
+    {
+     "caller": "7a90c2ee",
+     "operation": "shop.join_shop",
+     "request": {},
+     "expect": "shop_joined",
+     "as": "join_shop_case_second_person"
+    }
+   ],
+   "leaves": {
+    "item": [],
+    "unit": [],
+    "customer": [
+     {
+      "contact_reference": "d4b81f37",
+      "stage": "joined"
+     },
+     {
+      "contact_reference": "7a90c2ee",
+      "stage": "joined"
+     }
+    ],
+    "order": []
+   }
+  }
+ ]
+}

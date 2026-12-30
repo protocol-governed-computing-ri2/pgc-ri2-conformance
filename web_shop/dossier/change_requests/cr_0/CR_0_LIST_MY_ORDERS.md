@@ -47,33 +47,106 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · A customer lists their own orders, and may give a stage.
+```yaml
+workflow: List my orders
+why: A customer lists their own orders.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `stage` | Stage | Ordered, paid, picked or shipped | No | List every order | List every order |
+# A shopper may list their own orders only as a customer at "joined".
+Who may · shopper:
+  category: Grant
+  may:
+    who: a shopper
+    workflow: list their own orders
+    as: customer
+    at: joined
+  otherwise: "Only a customer may do this. Join the shop first."
+  because: a customer sees only their own orders
+  from: [Q3.2, Q4.43, Q4.51]
 
-### Refusals, checked in row order
+They give:
+  stage: {is: text, if left out: nothing, means: "the stage to list, or nothing for every order"}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller is not a signed-in shopper who joined: the shopkeeper, the warehouse, a person nobody vouches for, or a wallet holder who never joined | “Only a customer may do this. Join the shop first.” |
+# "my orders listed" is announced.
+Then, all or nothing:
+  category: Action
+  announced:
+    event: my orders listed
+  from: [Q7.1, Q8.5]
 
-### What happens after the checks pass
+# They see the order card of each order that belongs to them, at "ordered", "paid", "picked" or "shipped", narrowed by the stage they give, the oldest first.
+They see:
+  category: Response
+  sees:
+    card: order card
+    of each: order
+    belonging to: them
+    stages: [ordered, paid, picked, shipped]
+    narrowed by: [stage]
+    order: the oldest first
+  from: [Q4.51]
 
-1. `step.list` · The shop shows the customer's own orders, in the same way as the list of orders. It announces `event.my_orders_listed`.
-
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.listed` | My orders listed | Their orders | Nothing |
+# ---- Shared rules that also apply ----
+# Order card: The order card shows: order id, unit, stage.
+# Most orders in a list: A list must never show more than 100 orders.
+# No reference in an announcement: An announcement must never carry a customer's contact reference.
+# Nobody sees a contact reference: Nobody may see a customer's contact reference.
+# With every workflow: No record is deleted.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.lists` | The order of `place_order/case.orders` | The customer lists their orders | `end.listed` |
-| `case.not_joined` | The order of `place_order/case.orders` | A wallet holder who never joined lists their orders | `rule.permission` |
+```yaml
+cases:
+  case.own_orders:
+    title: A customer lists their orders
+    caller: Bachi Peachy
+    known as: d4b81f37
+    start: ordered
+    request: {}
+    then: my orders listed
+    learns: [the order of place_order/case.orders]
+    because: they placed it
+    from: [Q10.66]
+  case.somebody_else:
+    title: Another customer's order stays out of the list
+    caller: Bachi
+    known as: 7a90c2ee
+    start: two customers
+    request: {}
+    then: my orders listed
+    learns: []
+    because: only the first customer ordered
+    from: [Q4.43]
+  case.by_stage:
+    title: A customer asks for one stage
+    caller: Bachi Peachy
+    known as: d4b81f37
+    start: ordered
+    request: {stage: paid}
+    then: my orders listed
+    learns: []
+    because: their only order is not paid
+    from: [Q4.51]
+  case.cancelled_left_out:
+    title: A cancelled order leaves the list
+    caller: Bachi Peachy
+    known as: d4b81f37
+    start: cancelled
+    request: {}
+    then: my orders listed
+    learns: []
+    because: the list shows only live orders
+    from: [Q4.51]
+  case.not_joined:
+    title: Somebody who never joined lists nothing
+    caller: Bachi
+    known as: 7a90c2ee
+    start: ordered
+    request: {}
+    refused by: Who may · shopper
+    shows: "Only a customer may do this. Join the shop first."
+    because: the shop has no customer with their reference
+    from: [Q10.67]
+```

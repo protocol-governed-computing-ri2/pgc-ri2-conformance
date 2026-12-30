@@ -62,41 +62,134 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The shopkeeper puts one unit of a listed item on the shelf, with its barcode.
+```yaml
+workflow: Add unit
+why: The shopkeeper puts one piece of a listed item on the shelf.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `item` | Item | The id of an item of the catalog | Yes | Refused | Refused |
-| `barcode` | Barcode | Text with a character other than a space | Yes | `rule.has_barcode` | `rule.has_barcode` |
+# The shopkeeper may add a unit.
+Who may · shopkeeper:
+  category: Grant
+  may:
+    who: the shopkeeper
+    workflow: add a unit
+  because: only the shopkeeper stocks the shelf
+  from: [Q3.1, Q4.10]
 
-### Refusals, checked in row order
+They give:
+  item: {is: an item, if left out: we refuse, means: the item's id}
+  barcode: {is: text, if left out: we refuse, means: the unit's barcode}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but the shopkeeper asks | “Not authorized.” |
-| `rule.has_barcode` | The barcode is empty | “A unit needs a barcode.” |
-| `rule.item_not_listed` | No item has the id | “No item of the catalog has this id.” |
-| `rule.barcode_in_use` | A unit has the barcode, as `policy.same_record` says | “A unit already has this barcode.” |
+# The barcode must be given.
+We check · barcode:
+  category: Guard
+  must be:
+    entry: barcode
+    value: given
+  otherwise: "A unit needs a barcode."
+  from: [Q4.12, Q4.13]
 
-### What happens after the checks pass
+# There must be such an item.
+We check · known item:
+  category: Guard
+  must exist:
+    record: item
+  otherwise: "No item of the catalog has this id."
+  examples:
+    the id "99", which the shop never gave: refused
+  from: [Q4.11, Q4.14]
 
-1. `step.shelve` · The shop puts the unit on the shelf, and announces `event.unit_added`.
+# A new unit is saved, at "on shelf", with the item and the barcode.
+# "unit added" is announced, with the unit.
+Then, all or nothing:
+  category: Action
+  saved:
+    record: unit
+    stage: on shelf
+    fields: [item, barcode]
+  announced:
+    event: unit added
+    fields: [unit]
+  from: [Q4.10, Q7.1, Q8.2]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.on_shelf` | Unit added | “The unit is on the shelf.” | A new unit, on shelf |
+# They see "The unit is on the shelf."
+They see:
+  category: Response
+  says:
+    words: "The unit is on the shelf."
+  from: [Q4.16]
+
+# ---- Shared rules that also apply ----
+# Same barcode: A barcode is the same as another when only letter case or the spaces at either end differ, and we keep each as given.
+# One barcode for each unit: Two units must never hold the same barcode.
+# Nobody is both shopkeeper and warehouse: Nobody may hold the roles shopkeeper and warehouse together.
+# With every workflow: No record is deleted.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently from the shop that `testing.shop` describes, with the records its setup names.
-2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.on_shelf` | The Teapot listed | The shopkeeper adds unit `T-001` of the Teapot | `end.on_shelf` |
-| `case.item_not_listed` | An empty shop | The shopkeeper adds a unit of item `99` | `rule.item_not_listed` |
-| `case.barcode_in_use` | Unit `T-001` on the shelf | The shopkeeper adds another unit `T-001` | `rule.barcode_in_use` |
-| `case.needs_barcode` | The Teapot listed | The shopkeeper adds a unit with an empty barcode | `rule.has_barcode` |
-| `case.shopper_may_not` | The Teapot listed | The shopper adds a unit of it | `rule.permission` |
+```yaml
+cases:
+  case.on_shelf:
+    title: The shopkeeper puts a unit on the shelf
+    caller: Isha Adams
+    as: the shopkeeper
+    start: one item
+    request: {item: the item of add_item/case.lists, barcode: T-001}
+    then: unit added
+    keeps: {item: the item of add_item/case.lists, barcode: T-001, stage: on shelf}
+    shows: The unit is on the shelf.
+    because: the item is in the catalog, and no unit has the barcode
+    from: [Q10.6]
+  case.unknown_item:
+    title: A unit belongs to a listed item
+    caller: Isha Adams
+    as: the shopkeeper
+    start: an empty shop
+    request: {item: "99", barcode: T-001}
+    refused by: We check · known item
+    shows: No item of the catalog has this id.
+    because: the catalog is empty
+    from: [Q10.7]
+  case.barcode_taken:
+    title: No two units share a barcode
+    caller: Isha Adams
+    as: the shopkeeper
+    start: one unit
+    request: {item: the item of add_item/case.lists, barcode: T-001}
+    refused by: One barcode for each unit
+    shows: A unit already has this barcode.
+    because: the barcode names one unit
+    from: [Q10.8]
+  case.same_barcode:
+    title: Letter case and outer spaces make no other barcode
+    caller: Isha Adams
+    as: the shopkeeper
+    start: one unit
+    request: {item: the item of add_item/case.lists, barcode: " t-001 "}
+    refused by: One barcode for each unit
+    shows: A unit already has this barcode.
+    because: the shop compares barcodes without them
+    from: [Q5.1]
+  case.no_barcode:
+    title: A unit needs a barcode
+    caller: Isha Adams
+    as: the shopkeeper
+    start: one item
+    request: {item: the item of add_item/case.lists, barcode: ""}
+    refused by: We check · barcode
+    shows: A unit needs a barcode.
+    because: the barcode is empty
+    from: [Q10.9]
+  case.shopper_refused:
+    title: A shopper stocks no shelf
+    caller: Bachi Peachy
+    known as: d4b81f37
+    start: one item
+    request: {item: the item of add_item/case.lists, barcode: T-001}
+    refused by: no grant
+    shows: Not authorized.
+    because: only the shopkeeper does
+    from: [Q10.24]
+```

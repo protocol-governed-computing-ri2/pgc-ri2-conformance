@@ -1,0 +1,78 @@
+# Faults that the generator could have, planted in the artifacts that it built from CR_0. Construction must refuse each one, and `rule` names
+# the condition that must refuse it.
+artifacts:
+  "T1: two paths of one workflow take the same event":
+    in: DBWF_SHIP_ORDER
+    from: "        event: \"web_shop::DBWF_PICK_ORDER#EV/order_picked\"\n"
+    to: "        event: \"web_shop::DBWF_PAY_ORDER#EV/order_paid\"\n"
+    rule: path_fills_inputs
+  "T2: an event path takes a record its event does not carry":
+    in: DBWF_SHIP_ORDER
+    from: "        event: \"web_shop::DBWF_PAY_ORDER#EV/order_paid\"\n        inputs:\n          - {input: order, carried: order}\n"
+    to: "        event: \"web_shop::DBWF_PAY_ORDER#EV/order_paid\"\n        inputs:\n          - {input: order, carried: nothing}\n"
+    rule: path_fills_inputs
+  "C1: an event path fills its workflow's key from no carried record":
+    in: DBWF_SHIP_ORDER
+    from: "        event: \"web_shop::DBWF_PAY_ORDER#EV/order_paid\"\n        inputs:\n          - {input: order, carried: order}\n"
+    to: "        event: \"web_shop::DBWF_PAY_ORDER#EV/order_paid\"\n        inputs:\n          - {input: unit_ref, carried: order}\n"
+    rule: path_fills_inputs
+  "W1: a join waits on a record its event does not carry":
+    in: DBWF_SHIP_ORDER
+    from: "        event: \"web_shop::DBWF_PAY_ORDER#EV/order_paid\"\n        inputs:\n          - {input: order, carried: order}\n        when:\n          carried: order\n"
+    to: "        event: \"web_shop::DBWF_PAY_ORDER#EV/order_paid\"\n        inputs:\n          - {input: order, carried: order}\n        when:\n          carried: nothing\n"
+    rule: coherent_wait
+  "K10: a change to every record of one owner names a field that does not hold the owner":
+    in: DBWF_CANCEL_ORDER
+    from: "from: ordered, to: cancelled}"
+    to: "from: ordered, to: cancelled, every: unit}"
+    rule: named_key
+  "K10: an event carries one of the records that a change to every record of one owner moves":
+    in: DBWF_PAY_ORDER
+    from: "from: ordered, to: paid}"
+    to: "from: ordered, to: paid, every: unit}"
+    rule: named_key
+  "D1: a deadline waits for no time":
+    in: DBWF_EXPIRE_ORDER
+    from: "after: 3600"
+    to: "after: 0"
+    rule: coherent_wait
+  "S11: a new order does not hold its unit":
+    in: DPRT_ORDER
+    from: "held_in: [ordered, paid, picked, shipped]"
+    to: "held_in: [paid, picked, shipped]"
+    rule: invariants_hold
+  "S11: a paid order does not hold its unit":
+    in: DPRT_ORDER
+    from: "held_in: [ordered, paid, picked, shipped]"
+    to: "held_in: [ordered]"
+    rule: invariants_hold
+  "S11: an order takes its unit back when it is picked":
+    in: DPRT_ORDER
+    from: "held_in: [ordered, paid, picked, shipped]"
+    to: "held_in: [ordered, picked, shipped]"
+    rule: invariants_hold
+  "S11: a unit is held in a state no order has":
+    in: DPRT_ORDER
+    from: "held_in: [ordered, paid, picked, shipped]"
+    to: "held_in: [ordered, paid, picked, shipped, lost]"
+    rule: invariants_hold
+  "G9: a separation names one role twice":
+    in: DPCN_WEB_SHOP
+    from: "roles: [shopkeeper, warehouse]"
+    to: "roles: [shopkeeper, shopkeeper]"
+    rule: roles_kept_apart
+  "W2: a payment that comes before the pick has no answer":
+    in: DBWF_SHIP_ORDER
+    from: "            - {in: [paid], answer: later_path, reason: \"\\\"order picked\\\" starts it later\"}\n"
+    to: ""
+    rule: no_lost_arrival
+  "W3: a shipped order ships itself again":
+    in: DBWF_SHIP_ORDER
+    from: "        event: \"web_shop::DBWF_PAY_ORDER#EV/order_paid\"\n"
+    to: "        event: \"web_shop::DBWF_SHIP_ORDER#EV/order_shipped\"\n"
+    rule: circles_pause
+  an event path names an outcome, and not the event of that name:
+    in: DBWF_SHIP_ORDER
+    from: "#EV/order_paid"
+    to: "#TE/order_paid"
+    rule: declaration_value_misfits_contract

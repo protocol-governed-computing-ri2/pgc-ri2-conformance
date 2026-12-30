@@ -65,37 +65,119 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · When web_contacts forgets a person, it asks web_shop to forget them. The request holds web_contacts' own reference for the person, and nothing else. web_shop trusts that decision.
+```yaml
+workflow: Forget a customer
+why: When web_contacts forgets a person, no shop record names them any more.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `customer` | Contact reference | Text, compared exactly with the customer's contact reference | Yes | Refused | Refused |
+# It starts when web_contacts asks for "forget", giving the contact reference, and we answer within 1 hour.
+On its own · web_contacts asks:
+  category: Trigger
+  starts when:
+    member: web_contacts
+    request: forget
+    fields: [contact reference]
+    answer within: 1 hour
+  because: web_contacts forgot the person, and we trust that decision
+  from: [Q3.9, Q4.52]
 
-### Refusals, checked in row order
+They give:
+  customer:
+    is: a customer
+    by: contact reference
+    if left out: we refuse
+    means: web_contacts' own reference for the person
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but web_contacts asks | “Not authorized.” |
+# The customer moves to "forgotten".
+# The customer's contact reference is erased.
+# "settled" is announced, with the customer.
+Then, all or nothing:
+  category: Action
+  moves:
+    record: customer
+    stage: forgotten
+  erased:
+    record: customer
+    fields: [contact reference]
+  announced:
+    event: settled
+    fields: [customer]
+  from: [Q4.52, Q8.7]
 
-### What happens after the checks pass
+# They see "The shop holds nothing that names this person."
+They see:
+  category: Response
+  says:
+    words: "The shop holds nothing that names this person."
+  from: [Q4.54]
 
-1. `step.erase` · The shop finds the customer who holds the reference, erases it, moves the customer to forgotten, and announces `event.settled`.
-2. `step.orders_stay` · The customer's orders stay on record, each with its unit and its stage. Nobody can name their customer. An unpaid order still expires after `setting.payment_wait`.
-3. `step.reply` · The reply says settled, whether or not the person was a customer. A repeated request says settled too.
+# When we keep no such customer, they see "The shop holds nothing that names this person."
+They see · unknown reference:
+  category: Response
+  says:
+    no such: customer
+    words: "The shop holds nothing that names this person."
+  examples:
+    7a90c2ee, who never joined: the same answer, and nothing changes
+  from: [Q4.54, Q10.69]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.settled` | Settled | “The shop holds nothing that names this person.” | The customer, when there is one, moves to forgotten without its contact reference |
+# ---- Shared rules that also apply ----
+# No reference in an announcement: An announcement must never carry a customer's contact reference.
+# Nobody sees a contact reference: Nobody may see a customer's contact reference.
+# With every workflow: No record is deleted.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.forgets` | The customer of `join_shop/case.joins` | web_contacts asks the shop to forget `d4b81f37` | `end.settled` |
-| `case.never_joined` | An empty shop | web_contacts asks the shop to forget `7a90c2ee` | `end.settled`; nothing changes |
-| `case.shopkeeper_may_not` | The customer of `join_shop/case.joins` | The shopkeeper asks to forget `d4b81f37` | `rule.permission` |
-| `case.forgotten_may_not_order` | A unit on the shelf, and the customer of `case.forgets`, forgotten | The person orders the unit | `place_order/rule.permission` |
+```yaml
+cases:
+  case.forgets:
+    title: web_contacts forgets a person, and so does the shop
+    caller: web_contacts
+    start: one customer
+    request: {customer: d4b81f37}
+    then: settled
+    keeps: {contact reference: nothing, stage: forgotten}
+    shows: The shop holds nothing that names this person.
+    because: nobody can tell any more who the customer was
+    from: [Q10.68]
+  case.forgets_after_an_order:
+    title: A forgotten customer's orders stay on record
+    caller: web_contacts
+    start: ordered
+    request: {customer: d4b81f37}
+    then: settled
+    keeps: {contact reference: nothing, stage: forgotten}
+    shows: The shop holds nothing that names this person.
+    because: the order names a customer whom nobody can name
+    from: [Q4.53]
+  case.not_a_customer:
+    title: A person who never joined gets the same answer
+    caller: web_contacts
+    start: an empty shop
+    request: {customer: 7a90c2ee}
+    then: settled
+    shows: The shop holds nothing that names this person.
+    because: the answer never tells whether the person was a customer
+    from: [Q10.69]
+  case.asked_again:
+    title: A second request gets the same answer
+    caller: web_contacts
+    start: forgotten
+    request: {customer: d4b81f37}
+    then: settled
+    shows: The shop holds nothing that names this person.
+    because: nothing here names the person any more
+    from: [Q4.54]
+  case.shopkeeper_refused:
+    title: The shopkeeper forgets nobody
+    caller: Isha Adams
+    as: the shopkeeper
+    start: one customer
+    request: {customer: d4b81f37}
+    refused by: no grant
+    shows: Not authorized.
+    because: only web_contacts asks the shop to forget
+    from: [Q10.70]
+```

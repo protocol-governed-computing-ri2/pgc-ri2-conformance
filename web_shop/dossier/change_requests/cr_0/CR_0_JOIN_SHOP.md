@@ -53,33 +53,113 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · A shopper joins with one click, and enters nothing. The shop keeps web_contacts' reference for them, and they may then order.
+```yaml
+workflow: Join the shop
+why: A wallet holder joins once, with one click.
 
-### Refusals, checked in row order
+# A shopper may join the shop only when they signed in with its contact reference.
+Who may · shopper:
+  category: Grant
+  may:
+    who: a shopper
+    workflow: join the shop
+    signed in with: contact reference
+  otherwise: "Only a person who holds a wallet may join."
+  because: web_contacts vouches for a wallet holder, and the shop trusts that
+  from: [Q2.5, Q3.5, Q4.41, Q4.42]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller is not a shopper web_contacts vouches for: the shopkeeper, the warehouse, or a person with no wallet | “Only a person who holds a wallet may join.” |
+# A shopper may learn that another customer holds the same contact reference.
+Who may learn · shopper:
+  category: Grant
+  may learn:
+    who: a shopper
+    another: customer
+    same: contact reference
+  because: the shopper learns that they can order at once
+  from: [Q4.42]
 
-### What happens after the checks pass
+# A new customer is saved, at "joined", with the contact reference.
+# "shop joined" is announced, with the customer.
+Then, all or nothing:
+  category: Action
+  saved:
+    record: customer
+    stage: joined
+    fields: [contact reference]
+  announced:
+    event: shop joined
+    fields: [customer]
+  from: [Q4.41, Q7.1, Q8.5]
 
-1. `step.keep` · The shop keeps the contact reference on a new customer, and announces `event.shop_joined`.
+# They see "Welcome to the shop. You may now order."
+They see:
+  category: Response
+  says:
+    words: "Welcome to the shop. You may now order."
+  from: [Q10.37]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.joined` | Shop joined | “Welcome to the shop. You may now order.” | A new customer at joined |
-| `end.already_joined` | Refused, already joined | “You have already joined the shop.” | Nothing |
+# ---- Shared rules that also apply ----
+# One customer for each person: Two customers must never hold the same contact reference.
+# No reference in an announcement: An announcement must never carry a customer's contact reference.
+# Nobody sees a contact reference: Nobody may see a customer's contact reference.
+# With every workflow: No record is deleted.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.joins` | An empty shop | A wallet holder joins | `end.joined` |
-| `case.joins_once` | The customer of `join_shop/case.joins` | The same person joins again | `end.already_joined` |
-| `case.no_wallet` | An empty shop | A person with no wallet joins | `rule.permission` |
-| `case.shopkeeper_may_not` | An empty shop | The shopkeeper joins | `rule.permission` |
-| `case.second_person` | An empty shop | Another wallet holder joins | `end.joined` |
+```yaml
+cases:
+  case.joins:
+    title: A wallet holder joins the shop
+    caller: Bachi Peachy
+    known as: d4b81f37
+    start: an empty shop
+    request: {}
+    then: shop joined
+    keeps: {contact reference: d4b81f37, stage: joined}
+    shows: Welcome to the shop. You may now order.
+    because: web_contacts vouches for them
+    from: [Q10.37]
+  case.twice:
+    title: Nobody joins twice
+    caller: Bachi Peachy
+    known as: d4b81f37
+    start: one customer
+    request: {}
+    refused by: One customer for each person
+    shows: You have already joined the shop.
+    because: they may order at once
+    from: [Q10.38]
+  case.no_wallet:
+    title: A person with no wallet cannot join
+    caller: nobody
+    start: an empty shop
+    request: {}
+    refused by: no grant
+    shows: Only a person who holds a wallet may join.
+    because: nobody vouches for them
+    from: [Q10.39]
+  case.shopkeeper_refused:
+    title: The shopkeeper joins as themselves, and never in the role
+    caller: Isha Adams
+    as: the shopkeeper
+    start: an empty shop
+    request: {}
+    refused by: no grant
+    shows: Only a person who holds a wallet may join.
+    because: a role holds no wallet
+    from: [Q10.40]
+  case.second_person:
+    title: Another wallet holder joins too
+    caller: Bachi
+    known as: 7a90c2ee
+    start: one customer
+    request: {}
+    then: shop joined
+    keeps: {contact reference: 7a90c2ee, stage: joined}
+    shows: Welcome to the shop. You may now order.
+    because: no customer has this reference
+    from: [Q10.46]
+```

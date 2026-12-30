@@ -1,0 +1,116 @@
+# Mistakes that somebody could make in web_shop's rules, and faults that the generator could have. Each one must be noticed.
+# A mistake in the rules stops the build, and `says` holds part of the reason. A fault in an artifact fails a case on the engine, or leaves
+# something in the store that the rules do not.
+rules:
+  a shipped order that frees its unit:
+    in: CR_0_PARENT_WEB_SHOP.md
+    from: "while at: [ordered, paid, picked, shipped]"
+    to: "while at: [ordered, paid, picked]"
+    says: "place_order/case.sold"
+  a ban that names one role twice:
+    in: CR_0_PARENT_WEB_SHOP.md
+    from: "roles: [shopkeeper, warehouse]"
+    to: "roles: [shopkeeper, shopkeeper]"
+    says: "it must name two roles"
+  a ban on a role that nobody declared:
+    in: CR_0_PARENT_WEB_SHOP.md
+    from: "roles: [shopkeeper, warehouse]"
+    to: "roles: [shopkeeper, cashier]"
+    says: "no rule declares the role"
+  a paid order that waits for an event that never comes:
+    in: CR_0_SHIP_ORDER.md
+    from: "# It starts when \"order picked\" is announced.\nOn its own · order picked:\n  category: Trigger\n  starts when:\n    event: order picked\n  because: a picked order that is paid for needs nothing more to ship\n  from: [Q7.3, Q7.10]\n\n"
+    to: ""
+    says: "nothing starts this workflow when Pick an order brings it to"
+  a shopper who could pay for every order:
+    in: CR_0_PAY_ORDER.md
+    from: "    as: customer\n    at: joined\n"
+    to: ""
+    says: "a shopper could reach every order, whoever it is about"
+  a customer who names the customer of a new order:
+    in: CR_0_PLACE_ORDER.md
+    from: "They give:\n"
+    to: "They give:\n  customer: {is: a customer, if left out: we refuse}\n"
+    says: "they could give the order to another customer"
+  a unit that nobody checks:
+    in: CR_0_PLACE_ORDER.md
+    from: "# There must be such a unit.\nWe check · known unit:\n  category: Guard\n  must exist:\n    record: unit\n  otherwise: \"No unit has this id.\"\n  examples:\n    the id \"99\", which the shop never gave: refused\n  from: [Q4.18, Q4.19]\n\n"
+    to: ""
+    says: "place_order/case.unknown_unit"
+  a customer's list that never says whose orders it shows:
+    in: CR_0_LIST_MY_ORDERS.md
+    from: "    belonging to: them\n"
+    to: ""
+    says: "would see every order, whoever it belongs to"
+  a warehouse whose own order nobody decided about:
+    in: CR_0_PICK_ORDER.md
+    from: "    for: anyone, themselves included\n"
+    to: ""
+    says: "no rule says whether the warehouse may act on their own order"
+  an hour that counts from the last stage:
+    in: CR_0_EXPIRE_ORDER.md
+    from: "    record: order\n    stage: ordered\n    time: 1 hour\n"
+    to: "    record: order\n    stage: shipped\n    time: 1 hour\n"
+    says: "no rule declares the stage"
+  a paid order that a customer cancels:
+    in: CR_0_CANCEL_ORDER.md
+    from: "    stages: [ordered]\n"
+    to: "    stages: [ordered, paid]\n"
+    says: "cancel_order/case.paid"
+  a new customer whose reference is announced:
+    in: CR_0_JOIN_SHOP.md
+    from: "    event: shop joined\n    fields: [customer]\n"
+    to: "    event: shop joined\n    fields: [customer, contact reference]\n"
+    says: "No reference in an announcement forbids it"
+  a forgotten customer who keeps the reference:
+    in: CR_0_FORGET_CUSTOMER.md
+    from: "  erased:\n    record: customer\n    fields: [contact reference]\n"
+    to: ""
+    says: "no workflow erases it"
+  a price for a title's comparison:
+    in: CR_0_PARENT_WEB_SHOP.md
+    from: "    thing: a title\n"
+    to: "    thing: a price\n"
+    says: "no rule declares the field that no two records share"
+  one person who acts in both roles:
+    in: CR_0_LIST_ORDERS.md
+    from: "    caller: Liam Adams\n    as: the warehouse\n    start: paid\n"
+    to: "    caller: Isha Adams\n    as: the warehouse\n    start: paid\n"
+    says: "acts in two roles, and Nobody is both shopkeeper and warehouse forbids it"
+artifacts:
+  an order that frees its unit once it ships:
+    in: DPRT_ORDER
+    from: "held_in: [ordered, paid, picked, shipped]"
+    to: "held_in: [ordered, paid, picked]"
+  an order that belongs to nobody:
+    in: DPRT_ORDER
+    from: "  object_owner: customer\n"
+    to: ""
+  a list that still shows cancelled orders:
+    in: DBWF_LIST_ORDERS
+    from: "states: [ordered, paid, picked, shipped]"
+    to: "states: [ordered, paid, picked, shipped, cancelled]"
+  a list that does not say which unit:
+    in: DBWF_LIST_MY_ORDERS
+    from: "visible: [unit, stage]"
+    to: "visible: [stage]"
+  an unpaid order that waits a day:
+    in: DBWF_EXPIRE_ORDER
+    from: "after: 3600"
+    to: "after: 86400"
+  words that tell whose order it is:
+    in: DBWF_PAY_ORDER
+    from: "says: You have no such order."
+    to: "says: This order is not yours."
+  an item without a price:
+    in: DPCN_WEB_SHOP
+    from: "price.matches('^[1-9][0-9]*$')"
+    to: "price.matches('^[0-9]*$')"
+  a view that leaves out the barcode:
+    in: DBWF_VIEW_UNIT
+    from: "visible: [item, barcode]"
+    to: "visible: [item]"
+  a forget that keeps the reference:
+    in: DBWF_FORGET_CUSTOMER
+    from: "      erases: [contact_reference]\n      on:"
+    to: "      on:"

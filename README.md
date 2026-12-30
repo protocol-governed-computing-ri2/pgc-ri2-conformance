@@ -2,9 +2,9 @@
 
 This repository holds RI-2's conformance suite. The suite is RI-2's regression. Each domain is built
 from the change requests its owner approved: a parent, and one child per workflow. web_contacts,
-web_mail_client and web_wallet hold their rules there (`pgc-ri2-transformation/catalogs/RULE_CATEGORIES.md`).
-web_shop and web_fun still hold contracts and a translation
-(`pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md`), until each moves to rules. Every case runs
+web_mail_client, web_wallet and web_shop hold their rules there (`pgc-ri2-transformation/catalogs/RULE_CATEGORIES.md`).
+web_fun still holds a contract and a translation
+(`pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md`), until it moves to rules. Every case runs
 against the sealed platform, and each planted defect must be noticed.
 
 The suite covers five domains and one federation. `web_contacts` has two releases, so the suite also
@@ -28,7 +28,7 @@ Each domain folder has the five folders that every RI-2 domain has:
 
 | Folder | Holds | Who writes it |
 |---|---|---|
-| `dossier/` | The manifest and the change requests. web_shop and web_fun also keep a ledger and a decision log | The owner, through a worker; a tool projects the ledger and the log from the approved change requests |
+| `dossier/` | The manifest and the change requests. web_fun also keeps a ledger and a decision log | The owner, through a worker; a tool projects the ledger and the log from the approved change requests |
 | `registry/` | The lane artifacts | The generators |
 | `implementation/` | Component source, when the domain needs a component | The generators for web_mail_client, a developer for web_fun |
 | `construction_proposals/` | What construction admits and seals | `tools/proposal/registry_to_proposal.py` |
@@ -99,10 +99,10 @@ without `--trial` needs that approval:
 python3 -I $G approve $CR --ri2 $W --by "the web_contacts owner"
 ```
 
-web_shop and web_fun still build from a translation:
+web_fun still builds from a translation:
 
 ```sh
-CR=$W/pgc-ri2-conformance/web_shop/dossier/change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
+CR=$W/pgc-ri2-conformance/web_fun/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
 python3 -I $W/pgc-ri2-transformation/tools/change_request/contract.py $CR --review
 python3 -I $W/pgc-ri2-transformation/tools/change_request/check_cr.py $CR $W $(dirname $CR)/carry
 ```
