@@ -142,42 +142,158 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · web_contacts asks web_mail_client for a notice about a person. The request holds one field, the reference: web_contacts' own reference for the person.
-2. `input.wallet_notice` · web_contacts asks for a wallet notice the same way, through the service `wallet notice`. The run takes the subject and text of `setting.wallet_notice_subject` and `setting.wallet_notice_text` in place of the notice's.
+```yaml
+workflow: Send notice
+why: web_contacts thanks each person it registers, through the owner's mailbox.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `reference` | Reference | web_contacts' own reference for the person | Yes | – | – |
-| `subject` | Subject | The notice's subject | No | `setting.notice_subject` | `setting.notice_subject` |
-| `text` | Text | The notice's plain text | No | `setting.notice_text` | `setting.notice_text` |
+# It starts when web_contacts asks for "notice", giving the reference, and we answer within 10 minutes.
+On its own · notice:
+  category: Trigger
+  starts when:
+    member: web_contacts
+    request: notice
+    fields: [reference]
+    answer within: 10 minutes
+  because: the mailbox owner lets web_contacts ask for a notice to each person it registers
+  from: [Q3.7, Q3.8, Q4.59, Q4.76]
 
-### Refusals, checked in row order
+# It starts when web_contacts asks for "wallet notice", giving the reference, and we answer within 10 minutes.
+On its own · wallet notice:
+  category: Trigger
+  starts when:
+    member: web_contacts
+    request: wallet notice
+    fields: [reference]
+    answer within: 10 minutes
+  because: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
+  from: [Q4.73, Q4.74, Q4.76]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller is not web_contacts. The service reaches neither web_contacts nor the mailbox | “Not authorized.” |
+They give:
+  reference: {is: text, if left out: we refuse, means: web_contacts' own reference for the person}
 
-### What happens after the checks pass
+# The service address from web_contacts must answer "address given", for the reference.
+# It gives the current email.
+We check · address:
+  category: Guard
+  must answer:
+    service: the service address from web_contacts
+    answer: address given
+    fields: [reference]
+    gives: [current email]
+  otherwise: "web_contacts gave no address, so no notice went out."
+  because: web_mail_client keeps no address, so it asks for one each time
+  from: [Q4.60, Q4.62, Q4.65, Q6.41]
 
-1. `step.ask_address` · web_mail_client asks web_contacts for the person's address at once, under the same reference, and waits as long as web_contacts' address service allows.
-2. `step.send` · When web_contacts gives the address, the mailbox sends the notice to it, with the subject and text of `setting.notice_subject` and `setting.notice_text`. An uncertain notice is never sent again.
-3. `step.reply` · web_mail_client's reply to web_contacts gives the outcome and nothing else.
+# The mail server is asked to send the message, with the current email and the words.
+# "notice sent" is announced.
+Then, all or nothing:
+  category: Action
+  asked:
+    who: the mail server
+    to: send the message
+    fields: [current email, words]
+  announced:
+    event: notice sent
+  from: [Q4.61, Q4.71, Q4.72, Q4.75, Q7.14]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.notice_sent` | Notice sent | The reply says notice sent | The sent folder gains the notice. `event.notice_sent` is announced |
-| `end.not_sent` | Notice not sent | “The notice was not sent.” | Nothing |
-| `end.uncertain` | Notice uncertain | “The mail server's answer does not say whether it took the notice.” The mail server took the request and its acknowledgement was lost | Unknown |
-| `end.no_address` | No address | “web_contacts gave no address, so no notice went out.” web_contacts refuses, or gives no answer in time | Nothing |
+# The answer is "notice sent".
+They see:
+  category: Response
+  answers:
+    words: "notice sent"
+  from: [Q4.64, Q4.76]
+
+# When the mail server gives "notice not sent", nothing was done, and they see "The notice was not sent."
+They see · notice not sent:
+  category: Response
+  says:
+    who: the mail server
+    answer: notice not sent
+    so: nothing was done
+    words: "The notice was not sent."
+  from: [Q4.63, Q4.76]
+
+# When the mail server gives "notice uncertain", nobody knows whether it was done, and they see "The mail server's answer does not say whether it took the notice."
+They see · notice uncertain:
+  category: Response
+  says:
+    who: the mail server
+    answer: notice uncertain
+    so: nobody knows whether it was done
+    words: "The mail server's answer does not say whether it took the notice."
+  from: [Q4.63, Q4.76]
+
+# ---- Shared rules that also apply ----
+# Notice: A notice reads "Thank you for registering with web_contacts. This email confirms your address, and your registration is complete.", under the subject "Welcome to web_contacts".
+# Wallet notice: A wallet notice reads "web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.", under the subject "Your wallets are open".
+# With every workflow: The mail server.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts with an empty inbox, and web_contacts asks unless the case names another caller.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.no_address` | web_contacts gives no address | Reference `9e1c47b2` | `end.no_address`: nothing is sent |
-| `case.only_web_contacts` | An empty inbox | Name `mailbox owner`, reference `9e1c47b2` | `rule.permission` |
-| `case.address_given` | web_contacts gives `bachi.peachy@omnibachi.org` for `9e1c47b2`. This case runs in the `web` federation | Reference `9e1c47b2` | `end.notice_sent`: the reply says notice sent, and holds no address |
+```yaml
+cases:
+  case.no_address:
+    title: web_contacts gives no address
+    caller: web_contacts
+    start: empty mailbox
+    request: {reference: 9e1c47b2}
+    asks for: notice
+    answers: {web_contacts: nothing}
+    refused by: "We check · address"
+    because: nothing is sent to an address that nobody gave
+    from: [Q10.40]
+  case.address_given:
+    title: web_contacts gives the address
+    caller: web_contacts
+    start: empty mailbox
+    request: {reference: 9e1c47b2}
+    asks for: notice
+    answers: {web_contacts: {current email: bachi.peachy@omnibachi.org}}
+    leaves: {sent: "1"}
+    then: notice sent
+    because: the reply says notice sent, and holds no address
+    from: [Q10.42]
+  case.wallet_notice:
+    title: The wallet notice has words of its own
+    caller: web_contacts
+    start: empty mailbox
+    request: {reference: 9e1c47b2}
+    asks for: wallet notice
+    answers: {web_contacts: {current email: bachi.peachy@omnibachi.org}}
+    leaves: {sent: "1"}
+    then: notice sent
+    because: one workflow sends both notices
+    from: [Q4.74, Q4.75]
+  case.password_refused:
+    title: The mail server refuses the password
+    caller: web_contacts
+    start: password refused
+    request: {reference: 9e1c47b2}
+    asks for: notice
+    answers: {web_contacts: {current email: bachi.peachy@omnibachi.org}, the mail server: notice not sent}
+    refused by: "They see · notice not sent"
+    because: web_contacts hears that the notice was not sent
+    from: [Q4.63]
+  case.answer_lost:
+    title: The mail server's acknowledgement is lost
+    caller: web_contacts
+    start: acknowledgement lost
+    request: {reference: 9e1c47b2}
+    asks for: notice
+    answers: {web_contacts: {current email: bachi.peachy@omnibachi.org}, the mail server: notice uncertain}
+    refused by: "They see · notice uncertain"
+    because: an uncertain notice is never sent again
+    from: [Q4.63]
+  case.only_web_contacts:
+    title: The mailbox owner may not ask for a notice
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {reference: 9e1c47b2}
+    refused by: no grant
+    because: only web_contacts asks for a notice
+    from: [Q10.41]
+```

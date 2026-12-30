@@ -2,11 +2,11 @@
  "component": "web_mail_client::DBCS_SEND_NOTICE",
  "input_sets": [
   {
-   "name": "a notice is sent",
+   "name": "web_contacts gives the address",
    "inputs": {
     "to": "bachi.peachy@omnibachi.org",
-    "subject": "Thank you for registering",
-    "text": "Thank you for registering with web_contacts."
+    "subject": "Welcome to web_contacts",
+    "text": "Thank you for registering with web_contacts. This email confirms your address, and your registration is complete."
    },
    "mailbox": {
     "inbox": []
@@ -18,11 +18,27 @@
    }
   },
   {
-   "name": "the password is refused",
+   "name": "The wallet notice has words of its own",
    "inputs": {
     "to": "bachi.peachy@omnibachi.org",
-    "subject": "Thank you for registering",
-    "text": "Thank you for registering with web_contacts."
+    "subject": "Your wallets are open",
+    "text": "web_wallet opened your ETH, BTC and USD wallets. Sign in to see them."
+   },
+   "mailbox": {
+    "inbox": []
+   },
+   "expect": "notice_sent",
+   "after": {
+    "inbox": [],
+    "sent": 1
+   }
+  },
+  {
+   "name": "The mail server refuses the password",
+   "inputs": {
+    "to": "bachi.peachy@omnibachi.org",
+    "subject": "Welcome to web_contacts",
+    "text": "Thank you for registering with web_contacts. This email confirms your address, and your registration is complete."
    },
    "mailbox": {
     "inbox": [],
@@ -35,21 +51,17 @@
    }
   },
   {
-   "name": "the server is closed",
+   "name": "The mail server's acknowledgement is lost",
    "inputs": {
     "to": "bachi.peachy@omnibachi.org",
-    "subject": "Thank you for registering",
-    "text": "Thank you for registering with web_contacts."
+    "subject": "Welcome to web_contacts",
+    "text": "Thank you for registering with web_contacts. This email confirms your address, and your registration is complete."
    },
    "mailbox": {
     "inbox": [],
-    "server": "closed"
+    "server": "loses_ack"
    },
-   "expect": "notice_not_sent",
-   "after": {
-    "inbox": [],
-    "sent": 0
-   }
+   "expect": "notice_uncertain"
   }
  ]
 }

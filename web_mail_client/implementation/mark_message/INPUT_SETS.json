@@ -2,7 +2,7 @@
  "component": "web_mail_client::DBCS_MARK_MESSAGE",
  "input_sets": [
   {
-   "name": "an unread message is marked read",
+   "name": "The person marks Bob's message read",
    "inputs": {
     "message": "2",
     "mark": "read"
@@ -45,7 +45,7 @@
    }
   },
   {
-   "name": "a read message marked read changes nothing",
+   "name": "The message has the mark already",
    "inputs": {
     "message": "1",
     "mark": "read"
@@ -88,7 +88,7 @@
    }
   },
   {
-   "name": "a message is flagged and stays unread",
+   "name": "A flag leaves the message unread",
    "inputs": {
     "message": "2",
     "mark": "flagged"
@@ -131,7 +131,7 @@
    }
   },
   {
-   "name": "a read message is marked unread",
+   "name": "The person marks Ann's message unread",
    "inputs": {
     "message": "1",
     "mark": "unread"
@@ -174,7 +174,7 @@
    }
   },
   {
-   "name": "a message the inbox lacks",
+   "name": "A message that the inbox lacks",
    "inputs": {
     "message": "7",
     "mark": "read"
@@ -217,7 +217,7 @@
    }
   },
   {
-   "name": "the password is refused",
+   "name": "The mail server refuses the password",
    "inputs": {
     "message": "1",
     "mark": "read"
@@ -226,10 +226,14 @@
     "inbox": [],
     "server": "rejects"
    },
-   "expect": "not_marked"
+   "expect": "not_marked",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
   },
   {
-   "name": "the server is closed",
+   "name": "The mail server cannot be reached",
    "inputs": {
     "message": "1",
     "mark": "read"
@@ -238,7 +242,11 @@
     "inbox": [],
     "server": "closed"
    },
-   "expect": "not_marked"
+   "expect": "not_marked",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
   }
  ]
 }

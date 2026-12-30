@@ -2,7 +2,7 @@
  "component": "web_mail_client::DBCS_SEND_MESSAGE",
  "input_sets": [
   {
-   "name": "a message is sent",
+   "name": "The person writes to a friend",
    "inputs": {
     "to": "friend@example.org",
     "subject": "Hello",
@@ -18,7 +18,7 @@
    }
   },
   {
-   "name": "a message to two addresses",
+   "name": "One message to two addresses",
    "inputs": {
     "to": "friend@example.org, other@example.org",
     "subject": "Hello",
@@ -34,7 +34,23 @@
    }
   },
   {
-   "name": "the password is refused",
+   "name": "A message without a subject and a text",
+   "inputs": {
+    "to": "friend@example.org",
+    "subject": "",
+    "text": ""
+   },
+   "mailbox": {
+    "inbox": []
+   },
+   "expect": "message_sent",
+   "after": {
+    "inbox": [],
+    "sent": 1
+   }
+  },
+  {
+   "name": "The mail server refuses the password",
    "inputs": {
     "to": "friend@example.org",
     "subject": "Hello",
@@ -51,7 +67,7 @@
    }
   },
   {
-   "name": "the server is closed",
+   "name": "The mail server cannot be reached",
    "inputs": {
     "to": "friend@example.org",
     "subject": "Hello",
@@ -66,6 +82,19 @@
     "inbox": [],
     "sent": 0
    }
+  },
+  {
+   "name": "The mail server's acknowledgement is lost",
+   "inputs": {
+    "to": "friend@example.org",
+    "subject": "Hello",
+    "text": ""
+   },
+   "mailbox": {
+    "inbox": [],
+    "server": "loses_ack"
+   },
+   "expect": "outcome_unknown"
   }
  ]
 }

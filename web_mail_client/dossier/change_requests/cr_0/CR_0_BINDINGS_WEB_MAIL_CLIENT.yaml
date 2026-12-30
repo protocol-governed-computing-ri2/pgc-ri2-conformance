@@ -1,0 +1,58 @@
+# What carries out web_mail_client's rules on RI-2. The machine proposed it, and the builder answers for it. It holds no business policy.
+domain: web_mail_client
+built by: forward_deployed_business_architect
+owners:
+  the web_mail_client owner: {role: web_mail_client_domain_owner, address: owner@omnibachi.org, because: "web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules."}
+platform: {profile: "platform::PPNP_SIGNED_FEDERATED", domains: "platform::PPAU_DOMAINS", not allowed: "Not authorized."}
+federations: {web: "web::FPNP_WEB"}
+
+# the workflows, and the name that a caller uses
+workflows:
+  List inbox: web_mail_client.list_inbox
+  Open message: web_mail_client.open_message
+  Mark message: web_mail_client.mark_message
+  Send message: web_mail_client.send_message
+  Send notice: web_mail_client.send_notice
+
+# the domain keeps no record, so all its workflows belong to one part
+parts:
+  web_mail_client: {keeps: [], holds: "one person's own mailbox, which stays at Gmail: read it, mark it and send from it"}
+
+# how the platform checks what we know somebody by
+proofs:
+  the email address they prove: {method: verified_credential, credential: mailed_link, proves: [controls_the_address], lasts: until the person signs out or the server stops}
+  its key: {method: verified_credential, credential: member_key, proves: [holds_the_key], lasts: one message}
+
+services:
+  notice: {delivery: queued}
+  wallet notice: {delivery: queued}
+
+# what another domain may answer, beside the answer that the rules wait for
+needs:
+  the service address from web_contacts: {other answers: ["refused, notice not pending", refused]}
+
+# the system outside, and what the platform promises about reaching it
+outside:
+  the mail server: {system: "platform::PPOS_MAIL_SERVER", place: mailbox, waits: 30 seconds, lists at most: "50"}
+
+# what each workflow asks through the platform's door, and what each answer of the door is called in the rules
+asks:
+  List inbox:
+    asks: list
+    answers: {answered: inbox listed, not_found: no such page, credentials_rejected: password refused, unreachable: no answer, timed_out: no answer}
+  Open message:
+    asks: open
+    answers: {answered: message opened, not_found: no such message, credentials_rejected: password refused, unreachable: no answer, timed_out: no answer}
+  Mark message:
+    asks: mark
+    answers: {mutated: message marked, unchanged: no change, not_mutated: not marked, unknown: outcome unknown}
+  Send message:
+    asks: send
+    answers: {mutated: message sent, not_mutated: not sent, unknown: outcome unknown}
+  Send notice:
+    asks: send
+    takes: {current email: to}
+    answers: {mutated: notice sent, not_mutated: notice not sent, unknown: notice uncertain}
+
+# the platform's names for what the mail server shows
+names: {message id: message, read: seen}

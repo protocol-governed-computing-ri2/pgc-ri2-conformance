@@ -16,8 +16,8 @@ on running domains and their data.
 
 ## The rules
 
-- **Every domain is specified by approved change requests.** web_contacts' hold its rules and cases, and a
-  generator builds the domain from them. The other domains' translations still project a ledger, a
+- **Every domain is specified by approved change requests.** Those of web_contacts and
+  web_mail_client hold their rules and cases, and a generator builds the domain from them. The other domains' translations still project a ledger, a
   decision log and case requests, until each moves to rules. Nobody edits what a machine writes.
 - **Every case draws its people from the cast.** No case makes up a person. A mistake in a case is
   one a cast member makes while typing.

@@ -96,46 +96,174 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The mailbox owner signs in, opens the inbox page and asks for the inbox. They may give a page.
-2. `input.prepare` · The service removes the spaces at either end of the page and keeps it as a whole number: ` 2 ` is page 2. An entry of spaces only counts as left out.
+```yaml
+workflow: List inbox
+why: The person sees what has arrived, newest first, and finds the message to open or mark.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `page` | Page | Plain digits that do not begin with 0: `1`, `2`, `12`. `0`, `two`, `-1`, `1.5` and `01` are not valid | No | Page 1 | Page 1 |
+# The mailbox owner may list the inbox.
+Who may · mailbox owner:
+  category: Grant
+  may:
+    who: the mailbox owner
+    workflow: list the inbox
+  because: only the mailbox owner reads the mailbox
+  from: [Q4.4, Q4.8]
 
-### Refusals, checked in row order
+They give:
+  page: {is: a page, if left out: "1", means: which page of the inbox to show}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller does not hold the role `mailbox owner`. The service does not reach the mail server | “Not authorized.” |
-| `rule.valid_page` | The page is not valid | “No such page.” |
+# The mail server is asked to list the inbox, with the page.
+# "inbox listed" is announced.
+Then, all or nothing:
+  category: Action
+  asked:
+    who: the mail server
+    to: list the inbox
+    fields: [page]
+  announced:
+    event: inbox listed
+  from: [Q4.6, Q4.13, Q7.1]
 
-### What happens after the checks pass
+# They see the message line of each message, the newest first, and whether older ones exist.
+They see:
+  category: Response
+  sees:
+    card: message line
+    of each: message
+    order: the newest first
+    and whether: older ones exist
+  from: [Q4.10]
 
-1. `step.ask` · The service asks the mail server for the page: `setting.page_size` messages, newest first. It waits at most `setting.longest_wait` for the answer. Listing changes no mark at Gmail.
+# When the mail server gives "no such page", nothing was done, and they see "No such page."
+They see · no such page:
+  category: Response
+  says:
+    who: the mail server
+    answer: no such page
+    so: nothing was done
+    words: "No such page."
+  from: [Q4.9]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.listed` | Inbox listed | The page's messages, newest first, each with its sender, subject, date, and its unread, flagged and attachment marks; and whether older messages exist. An empty inbox is listed as empty | Nothing. `event.inbox_listed` is announced |
-| `end.no_such_page` | No such page | “No such page.” The inbox has no such page | Nothing |
-| `end.password_refused` | The mailbox refused the password | “The mailbox refused the password.” | Nothing |
-| `end.no_answer` | The mail server did not answer | “The mail server did not answer.” The mail server cannot be reached, or does not answer within `setting.longest_wait` | Nothing |
+# When the mail server gives "password refused", nothing was done, and they see "The mailbox refused the password."
+They see · password refused:
+  category: Response
+  says:
+    who: the mail server
+    answer: password refused
+    so: nothing was done
+    words: "The mailbox refused the password."
+  from: [Q4.11]
+
+# When the mail server gives "no answer", nobody answered, and they see "The mail server did not answer."
+They see · no answer:
+  category: Response
+  says:
+    who: the mail server
+    answer: no answer
+    so: nobody answered
+    words: "The mail server did not answer."
+  from: [Q4.12]
+
+# ---- Shared rules that also apply ----
+# Page: A page has only digits and no 0 at the start between any spaces.
+# Message line: The message line shows: message id, from, subject, date, read, flagged, attachment.
+# Messages to a page: A list must never show more than 50 messages.
+# Nothing of a message in an announcement: An announcement must never carry a message's message id, from, to, subject, date or text.
+# With every workflow: The mail server.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently with the inbox `testing.stand_in` describes, and its caller holds the role `mailbox owner`.
-2. `testing.notation` · Quoted text keeps its spaces. A rule name expects that refusal and its exact message. Every request adds one entry to the activity trail.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.newest_first` | – | Page left out | `end.listed`: Bob's “The report” first, unread, with an attachment; then Ann's “Lunch on Friday”, read. No older messages. `event.inbox_listed` is announced, and the trail gains the time, the status and the announcement. No mark changes |
-| `case.empty_inbox` | An empty inbox | Page left out | `end.listed`: the inbox is empty |
-| `case.page_past_end` | – | Page `2` | `end.no_such_page`. The mail server has one page only |
-| `case.page_not_number` | An empty inbox | Page `two` | `rule.valid_page` |
-| `case.page_zero` | An empty inbox | Page `0` | `rule.valid_page` |
-| `case.page_with_spaces` | – | Page `" 1 "` | `end.listed`, as for page left out |
-| `case.password_refused` | The mail server refuses the app password | Page left out | `end.password_refused` |
-| `case.no_answer` | The mail server is closed | Page left out | `end.no_answer` |
-| `case.stranger` | – | Name `stranger`, page left out | `rule.permission`. The trail gains the time and the status |
+```yaml
+cases:
+  case.newest_first:
+    title: The newest message stands first
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: two messages
+    request: {}
+    learns: [{message id: "2", from: Bob <bob@example.org>, read: "no", attachment: "yes"}, {message id: "1", subject: Lunch on Friday, read: "yes"}]
+    then: inbox listed
+    because: no mark changes, and no older messages exist
+    from: [Q10.2]
+  case.empty_inbox:
+    title: An empty inbox is listed as empty
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {}
+    learns: []
+    then: inbox listed
+    because: an empty inbox still has a first page
+    from: [Q10.3]
+  case.page_past_end:
+    title: A page past the end
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: two messages
+    request: {page: "2"}
+    answers: {the mail server: no such page}
+    refused by: "They see · no such page"
+    because: two messages fit on one page
+    from: [Q10.4]
+  case.page_not_number:
+    title: A page that is no number
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {page: two}
+    shows: "No such page."
+    refused by: Page
+    because: a page is a whole number from 1
+    from: [Q10.5]
+  case.page_zero:
+    title: Page 0
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {page: "0"}
+    refused by: Page
+    because: pages count from 1
+    from: [Q10.6]
+  case.page_with_spaces:
+    title: A page with spaces around it
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: two messages
+    request: {page: " 1 "}
+    learns: [{message id: "2"}, {message id: "1"}]
+    then: inbox listed
+    because: spaces at either end do not count
+    from: [Q10.7]
+  case.password_refused:
+    title: The mail server refuses the password
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: password refused
+    request: {}
+    answers: {the mail server: password refused}
+    refused by: "They see · password refused"
+    because: the app password is wrong or gone
+    from: [Q10.8]
+  case.no_answer:
+    title: The mail server cannot be reached
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: server closed
+    request: {}
+    answers: {the mail server: no answer}
+    refused by: "They see · no answer"
+    because: nobody can list what nobody can reach
+    from: [Q10.9]
+  case.stranger:
+    title: A person without the role
+    caller: Gomer Adams
+    start: two messages
+    request: {}
+    shows: "Not authorized."
+    refused by: no grant
+    because: only the mailbox owner reads the mailbox
+    from: [Q10.10]
+```

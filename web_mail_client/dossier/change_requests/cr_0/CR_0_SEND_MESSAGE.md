@@ -111,45 +111,160 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The inbox page offers a form to send a message: to, subject and text. The person fills in the form and sends it. The request carries the addresses, the subject and the text.
+```yaml
+workflow: Send message
+why: The person writes to someone from their own mailbox, in plain text.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `to` | To | It starts with an email address, after any spaces. Several addresses are separated by commas | Yes | `rule.has_address` | `rule.has_address` |
-| `subject` | Subject | Any text | No | No subject | No subject |
-| `text` | Text | Any plain text | No | No text | No text |
+# The mailbox owner may send a message.
+Who may · mailbox owner:
+  category: Grant
+  may:
+    who: the mailbox owner
+    workflow: send a message
+  because: only the mailbox owner sends from the mailbox
+  from: [Q4.47, Q4.53]
 
-### Refusals, checked in row order
+They give:
+  to: {is: a list of addresses, if left out: we refuse, means: "one or more email addresses, separated by commas"}
+  subject: {is: text, if left out: nothing, means: the subject}
+  text: {is: text, if left out: nothing, means: the message's plain text}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller does not hold the role `mailbox owner`. The service does not reach the mail server | “Not authorized.” |
-| `rule.has_address` | To does not start with an email address. The service does not reach the mail server | “Enter at least one email address.” |
+# The mail server is asked to send the message, with the to, the subject and the text.
+# "message sent" is announced.
+Then, all or nothing:
+  category: Action
+  asked:
+    who: the mail server
+    to: send the message
+    fields: [to, subject, text]
+  announced:
+    event: message sent
+  from: [Q4.51, Q4.58, Q5.5, Q7.9]
 
-### What happens after the checks pass
+# They see "Message sent."
+They see:
+  category: Response
+  says:
+    words: "Message sent."
+  from: [Q4.55]
 
-1. `step.send` · The service asks the mail server to send the message, in plain text, from the Gmail address in the secrets file, under the name the secrets file holds. It waits at most `setting.longest_wait` for the answer. A sent message lands in the mailbox's sent folder, and the inbox stays as it was. Each request to send is its own message: when the same request arrives twice, the service sends two messages.
+# When the mail server gives "not sent", nothing was done, and they see "The message was not sent."
+They see · not sent:
+  category: Response
+  says:
+    who: the mail server
+    answer: not sent
+    so: nothing was done
+    words: "The message was not sent."
+  from: [Q4.56]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.sent` | Message sent | “Message sent.” | The sent folder gains the message. `event.message_sent` is announced |
-| `end.not_sent` | Not sent | “The message was not sent.” The mail server refuses the app password, or it cannot be reached | Nothing |
-| `end.outcome_unknown` | Outcome unknown | “The mail server's answer does not say whether it took the request.” | Unknown |
+# When the mail server gives "outcome unknown", nobody knows whether it was done, and they see "The mail server's answer does not say whether it took the request."
+They see · outcome unknown:
+  category: Response
+  says:
+    who: the mail server
+    answer: outcome unknown
+    so: nobody knows whether it was done
+    words: "The mail server's answer does not say whether it took the request."
+  from: [Q4.57]
+
+# ---- Shared rules that also apply ----
+# List of addresses: A list of addresses has an email address at the start.
+# With every workflow: The mail server.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts independently with an empty inbox and an empty sent folder, and its caller holds the role `mailbox owner`.
-2. `testing.notation` · A dash (`–`) omits an entry. A rule name expects that refusal and its exact message. Every request adds one entry to the activity trail.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.sends` | – | To `friend@example.org`, subject `Hello`, text `See you soon.` | `end.sent`: the sent folder holds one message. `event.message_sent` is announced |
-| `case.two_addresses` | – | To `friend@example.org, other@example.org`, subject `Hello`, text `See you soon.` | `end.sent`: the sent folder holds one message, to both |
-| `case.no_subject_no_text` | – | To `friend@example.org`, subject –, text – | `end.sent`: a message with no subject and no text |
-| `case.not_an_address` | – | To `nobody`, subject `Hello` | `rule.has_address` |
-| `case.no_address` | – | To –, subject `Hello` | `rule.has_address` |
-| `case.password_refused` | The mail server refuses the app password | To `friend@example.org`, subject `Hello` | `end.not_sent` |
-| `case.no_answer` | The mail server is closed | To `friend@example.org`, subject `Hello` | `end.not_sent` |
-| `case.stranger` | – | Name `stranger`, to `friend@example.org` | `rule.permission`. The trail gains the time and the status |
+```yaml
+cases:
+  case.sends:
+    title: The person writes to a friend
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {to: friend@example.org, subject: Hello, text: See you soon.}
+    leaves: {sent: "1"}
+    shows: "Message sent."
+    then: message sent
+    because: the sent folder holds one message
+    from: [Q10.31]
+  case.two_addresses:
+    title: One message to two addresses
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {to: "friend@example.org, other@example.org", subject: Hello, text: See you soon.}
+    leaves: {sent: "1"}
+    then: message sent
+    because: one message goes to both
+    from: [Q10.32]
+  case.no_subject_no_text:
+    title: A message without a subject and a text
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {to: friend@example.org}
+    leaves: {sent: "1"}
+    then: message sent
+    because: only the address must be there
+    from: [Q10.33]
+  case.not_an_address:
+    title: Words that are no address
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {to: nobody, subject: Hello}
+    shows: "Enter at least one email address."
+    refused by: List of addresses
+    because: the service checks the address before it reaches the mail server
+    from: [Q10.34]
+  case.no_address:
+    title: An address of spaces only
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: empty mailbox
+    request: {to: " ", subject: Hello}
+    refused by: List of addresses
+    because: spaces are no address
+    from: [Q10.35]
+  case.password_refused:
+    title: The mail server refuses the password
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: password refused
+    request: {to: friend@example.org, subject: Hello}
+    answers: {the mail server: not sent}
+    refused by: "They see · not sent"
+    because: the app password is wrong or gone
+    from: [Q10.36]
+  case.no_answer:
+    title: The mail server cannot be reached
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: server closed
+    request: {to: friend@example.org, subject: Hello}
+    answers: {the mail server: not sent}
+    refused by: "They see · not sent"
+    because: nobody can send through a server that nobody can reach
+    from: [Q10.37]
+  case.answer_lost:
+    title: The mail server's acknowledgement is lost
+    caller: Bachi Peachy
+    as: the mailbox owner
+    start: acknowledgement lost
+    request: {to: friend@example.org, subject: Hello}
+    answers: {the mail server: outcome unknown}
+    refused by: "They see · outcome unknown"
+    because: the server may have taken the message, so nobody can tell
+    from: [Q4.57]
+  case.stranger:
+    title: A person without the role
+    caller: Gomer Adams
+    start: empty mailbox
+    request: {to: friend@example.org}
+    refused by: no grant
+    because: only the mailbox owner sends from the mailbox
+    from: [Q10.38]
+```
