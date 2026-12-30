@@ -18,7 +18,7 @@ declaration:
       seal: 5c6a48b1786c1748fb65341f6b897ad3ae725415ea5b7ba716130b9812418715
     - domain: web_wallet
       release: web_wallet.0@signed_federated.0
-      seal: edcbb04fa8739367d120e0f312249964221f85b8f4a65902a908ffbfdbd83e62
+      seal: bd63304c28b66fbee5a5d9b2e0e9630a882d4bed158eaf6e8f974f1cd609e3c7
     - domain: web_shop
       release: web_shop.0@signed_federated.0
       seal: f7b8b9080716acd740165f589bddb58e8480ce34103d42e1bb1d07fa7bbb5ad5

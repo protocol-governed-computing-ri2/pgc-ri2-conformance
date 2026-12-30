@@ -1,0 +1,67 @@
+# Faults that the generator could have, planted in the artifacts that it built from CR_0. Construction must refuse each one, and `rule` names
+# the condition that must refuse it. `with` gives an artifact that the fault needs beside the others.
+artifacts:
+  "T1: a start path has no trigger":
+    in: DBWF_OPEN_ETH_WALLET
+    from: "    - path: event_user_enrolled\n      event:\n        event: \"web_wallet::DBWF_ENROLL_USER#EV/user_enrolled\"\n        inputs:\n          - {input: user, carried: user}\n"
+    to: "    - path: event_user_enrolled\n"
+    rule: path_has_grant
+  "U3: a grant names a condition its constitution does not state over the event":
+    in: DBWF_OPEN_ETH_WALLET
+    from: "{path: event_user_enrolled, reason:"
+    to: "{path: event_user_enrolled, refuses_when: {constitution: web_wallet::DPCN_WEB_WALLET, condition: no_such_condition}, reason:"
+    rule: grant_within_policy
+  "M1: a workflow names a subdomain the domain does not have":
+    in: DBWF_OPEN_WALLET
+    from: "subdomain: web_wallet::DPSD_WALLET"
+    to: "subdomain: web_wallet::DPSD_VAULT"
+    rule: reference_has_no_exact_match_in_index
+  "M2: a workflow changes a record type of another subdomain":
+    in: DBWF_OPEN_WALLET
+    from: "subdomain: web_wallet::DPSD_WALLET"
+    to: "subdomain: web_wallet::DPSD_IDENTITY"
+    rule: changes_stay_home
+  "M3: a link joins record types of two subdomains":
+    with:
+      registry/domain-policy/RELATION_TYPE/DPRL_HOLDS.yaml: "# A link that somebody planted.\nenvelope:\n  identity: web_wallet::DPRL_HOLDS\n  kind: relation_type\n  governance:\n    authority: web_wallet::DPAU_WEB_WALLET\n    governed_by: [web_wallet::DPNP_WEB_WALLET]\n    proposed_by: forward_deployed_business_architect\n    accepted_by: [web_wallet_domain_owner]\ndeclaration:\n  link: holds\n  subdomain: web_wallet::DPSD_WALLET\n  from: web_wallet::DPRT_USER\n  to: web_wallet::DPRT_WALLET\n  cardinality: one_to_many\n  when_from_goes: ends_the_link\n  when_to_goes: ends_the_link\n  provenance:\n    ledger: web_wallet::RULES_WEB_WALLET\n    answers:\n      - {question: RDEF/wallet, digest: 372eb3774802a8d97badd0f3afdabbf7a17ef8a1f900b394db99a460b893406c}\n"
+    rule: changes_stay_home
+  "S3: a link joins a record type the domain does not declare":
+    with:
+      registry/domain-policy/RELATION_TYPE/DPRL_HOLDS.yaml: "# A link that somebody planted.\nenvelope:\n  identity: web_wallet::DPRL_HOLDS\n  kind: relation_type\n  governance:\n    authority: web_wallet::DPAU_WEB_WALLET\n    governed_by: [web_wallet::DPNP_WEB_WALLET]\n    proposed_by: forward_deployed_business_architect\n    accepted_by: [web_wallet_domain_owner]\ndeclaration:\n  link: holds\n  subdomain: web_wallet::DPSD_WALLET\n  from: web_wallet::DPRT_WALLET\n  to: web_wallet::DPRT_PURSE\n  cardinality: one_to_many\n  when_from_goes: ends_the_link\n  when_to_goes: ends_the_link\n  provenance:\n    ledger: web_wallet::RULES_WEB_WALLET\n    answers:\n      - {question: RDEF/wallet, digest: 372eb3774802a8d97badd0f3afdabbf7a17ef8a1f900b394db99a460b893406c}\n"
+    rule: reference_has_no_exact_match_in_index
+  "S3: a link states no cardinality":
+    with:
+      registry/domain-policy/RELATION_TYPE/DPRL_HOLDS.yaml: "# A link that somebody planted.\nenvelope:\n  identity: web_wallet::DPRL_HOLDS\n  kind: relation_type\n  governance:\n    authority: web_wallet::DPAU_WEB_WALLET\n    governed_by: [web_wallet::DPNP_WEB_WALLET]\n    proposed_by: forward_deployed_business_architect\n    accepted_by: [web_wallet_domain_owner]\ndeclaration:\n  link: holds\n  subdomain: web_wallet::DPSD_WALLET\n  from: web_wallet::DPRT_WALLET\n  to: web_wallet::DPRT_WALLET\n  when_from_goes: ends_the_link\n  when_to_goes: ends_the_link\n  provenance:\n    ledger: web_wallet::RULES_WEB_WALLET\n    answers:\n      - {question: RDEF/wallet, digest: 372eb3774802a8d97badd0f3afdabbf7a17ef8a1f900b394db99a460b893406c}\n"
+    rule: declaration_value_misfits_contract
+  "X2: a workflow that rests on records changes an outside system":
+    in: DBWF_ENROLL_USER
+    from: "  ST:\n    - step: check_enroll_user\n"
+    to: "  ST:\n    - step: tell\n      contract: web_wallet::DBCS_TELL\n      inputs:\n        - {input: reference, from: request, field: reference}\n      on:\n        - {outcome: told, next: check_enroll_user}\n        - {outcome: lost, next: {end: refused}}\n    - step: check_enroll_user\n"
+    with:
+      registry/domain-behavior/SIDE_EFFECT/DBCS_TELL.yaml: "# A side effect that somebody planted.\nenvelope:\n  identity: web_wallet::DBCS_TELL\n  kind: side_effect\n  governance:\n    authority: web_wallet::DPAU_WEB_WALLET\n    governed_by: [web_wallet::DPNP_WEB_WALLET]\n    proposed_by: forward_deployed_business_architect\n    accepted_by: [web_wallet_domain_owner]\ndeclaration:\n  CC:\n    inputs:\n      reference: {holds: text, required: true}\n    outcomes:\n      - {outcome: told, failure: false, outputs: {}}\n      - {outcome: lost, failure: true, outputs: {}}\n  BH:\n    effect: {external: mutating, reaches: platform::PPOS_LOCAL_PLACE, mode: append_only, unknown: lost}\n    determinism: deterministic\n    idempotent: false\n    uses: [platform::PBCS_MUTATE_EXTERNAL]\n    blocks: [write]\n  provenance:\n    ledger: web_wallet::RULES_WEB_WALLET\n    answers:\n      - {question: RDEF/wallet, digest: 372eb3774802a8d97badd0f3afdabbf7a17ef8a1f900b394db99a460b893406c}\n"
+    rule: outside_change_accounted
+  "K11: a record type lists a move that no workflow takes":
+    in: DPRT_WALLET
+    from: "      - {from: open, to: closed}\n"
+    to: "      - {from: open, to: closed}\n      - {from: open, to: open}\n"
+    rule: one_owner_per_transition
+  "P2: the reference that names a person carries no protected class":
+    in: DPRT_USER
+    from: "      protected: [person_link]\n"
+    to: ""
+    rule: disclosed_by_rule
+  "P4: a member learns who is enrolled, and the constitution lets it learn that about itself alone":
+    in: DPCN_WEB_WALLET
+    from: "      to: web_contacts\n      about: anyone\n"
+    to: "      to: web_contacts\n      about: themselves\n"
+    rule: disclosed_by_rule
+  "G7: the constitution leaves out whether the wallet operator may open their own wallet":
+    in: DPCN_WEB_WALLET
+    from: "    - requirement: open_wallet_rban_nobody_opens_or_closes_their_own_wallet\n      operations: [open_wallet]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator.\n"
+    to: ""
+    rule: acts_kept_apart
+  "S13: a person's list finds their user by a field that names nobody":
+    in: DPRT_USER
+    from: "      names_principal: true\n"
+    to: ""
+    rule: owner_checked

@@ -18,7 +18,7 @@
      "path": "request_enroll",
      "operation": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
+      "reference": "a1f4e09c"
      },
      "expect": "user_enrolled",
      "as": "user"
@@ -60,7 +60,7 @@
      "path": "request_enroll",
      "operation": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
+      "reference": "a1f4e09c"
      },
      "expect": "user_enrolled",
      "as": "user"
@@ -75,7 +75,7 @@
      },
      "known_as": "a1f4e09c",
      "expect": "refused",
-     "refused_by": "web_wallet::DPCN_WEB_WALLET#WW-401",
+     "refused_by": "web_wallet::DPCN_WEB_WALLET#open_wallet_rban_nobody_opens_or_closes_their_own_wallet",
      "unchanged": true
     }
    ],

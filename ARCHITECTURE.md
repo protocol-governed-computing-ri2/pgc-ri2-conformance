@@ -16,9 +16,10 @@ on running domains and their data.
 
 ## The rules
 
-- **Every domain is specified by approved change requests.** Those of web_contacts and
-  web_mail_client hold their rules and cases, and a generator builds the domain from them. The other domains' translations still project a ledger, a
-  decision log and case requests, until each moves to rules. Nobody edits what a machine writes.
+- **Every domain is specified by approved change requests.** Those of web_contacts, web_mail_client and
+  web_wallet hold their rules and cases, and a generator builds the domain from them. The translations of
+  web_shop and web_fun still project a ledger, a decision log and case requests, until each moves to rules.
+  Nobody edits what a machine writes.
 - **Every case draws its people from the cast.** No case makes up a person. A mistake in a case is
   one a cast member makes while typing.
 - **web_contacts is the single source of people.** The other members know a person only by the reference
@@ -41,8 +42,11 @@ on running domains and their data.
   approval, an approval by anyone else, and a request that changed after its approval.
 - **Each guarantee of a state operation has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
   SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the
-  named test or planted defect instead. web_contacts holds most of them, and web_wallet's look inside its lists:
-  whose records a list shows, in which order, and what a filter matches.
+  named test or planted defect instead. web_contacts holds most of them. web_wallet's look inside its lists:
+  whose records a list shows, in which order and how many, and what a filter matches. They also show what a
+  request leaves that arrives twice, stops halfway or meets a user forgotten in the meantime.
+- **A duty has a report.** web_wallet owes each person it enrolls one wallet of each kind. After the
+  federation's story, `tools/rules/duties.py` reads its store and its activity trail, and must find nothing owed.
 - **Each member answers to its own authority.** Manifest version 0 composes Contacts R0 and Mail Client
   R0, the mail path. Version 1 composes Contacts R1, Mail Client R0, Wallet R0 and Shop R0, and adds the
   wallet and shop paths. Construction checks the service requests and permissions in both directions
@@ -50,7 +54,7 @@ on running domains and their data.
 - **The federation states one duty.** Forgetting a person reaches every member that keeps a record about
   them, and each one answers settled. Construction checks that the members can do it (F9, F10).
 - **Each federation law has a planted defect.** `web/verification/defects/` holds them, with controls that
-  construction must admit. Only explicit catalog law IDs on observed expected refusals earn law coverage.
+  construction must admit. Only an observed refusal at the expected check earns law coverage. The defect names its law.
 - **Each transport runs its own cases.** The runners read
   `web/verification/CASES_WEB.json` and give each case
   its own store and stand-in mail server. A declared open case that misses

@@ -1,2030 +1,2763 @@
 {
  "domain": "web_wallet",
- "from": {
-  "ledger": "web_wallet::DOMAIN_LEDGER_WEB_WALLET",
-  "question": "O-5",
-  "requests": "de547cff78022817d849fcd6b647c57e0dc5b276b2bfb713f1a954ee0c2a5077",
-  "tool": "tools/lanes/ledger_to_run_cases.py"
- },
- "planted_defects": [
-  {
-   "in": "web_wallet::DBWF_ENROLL_USER#GS/request_enroll",
-   "killed_by": [
-    3
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DBWF_OPEN_WALLET#GS/command",
-   "killed_by": [
-    5,
-    30,
-    31
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DPCN_WEB_WALLET#WW-1",
-   "killed_by": [
-    9
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DBWF_LIST_WALLETS#GS/command",
-   "killed_by": [
-    8
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DBWF_OPEN_ETH_WALLET#GS/command",
-   "killed_by": [
-    13
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DPCN_WEB_WALLET#WW-2",
-   "killed_by": [
-    16
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DBWF_OPEN_BTC_WALLET#GS/command",
-   "killed_by": [
-    14
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DPCN_WEB_WALLET#WW-3",
-   "killed_by": [
-    17
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DBWF_OPEN_USD_WALLET#GS/command",
-   "killed_by": [
-    15
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DPCN_WEB_WALLET#WW-4",
-   "killed_by": [
-    18
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DBWF_FORGET_USER#GS/request_forget",
-   "killed_by": [
-    25
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet::DBWF_CLOSE_WALLETS#GS/command",
-   "killed_by": [
-    35
-   ],
-   "kind": "rule_removed"
-  },
-  {
-   "in": "web_wallet: the caller's account",
-   "killed_by": [
-    20,
-    23
-   ],
-   "kind": "rule_removed",
-   "makes": "the run skips the check that the caller has an account (G1)"
-  },
-  {
-   "in": "web_wallet::DPCN_WEB_WALLET#WW-401",
-   "killed_by": [
-    6,
-    34
-   ],
-   "kind": "rule_removed",
-   "makes": "a role acts on its holder's own record where the constitution refuses it (G8)"
-  }
- ],
  "request_log": true,
- "rule_coverage": [
-  {
-   "holds_in": [
-    1,
-    2
-   ],
-   "refuses_in": [
-    3
-   ],
-   "rule": "web_wallet::DBWF_ENROLL_USER#GS/request_enroll"
-  },
-  {
-   "holds_in": [
-    4,
-    6,
-    9,
-    26,
-    36
-   ],
-   "refuses_in": [
-    5,
-    30,
-    31
-   ],
-   "rule": "web_wallet::DBWF_OPEN_WALLET#GS/command"
-  },
-  {
-   "holds_in": [
-    4,
-    5,
-    6,
-    26,
-    30,
-    31,
-    36
-   ],
-   "refuses_in": [
-    9
-   ],
-   "rule": "web_wallet::DPCN_WEB_WALLET#WW-1"
-  },
-  {
-   "holds_in": [
-    7
-   ],
-   "refuses_in": [
-    8
-   ],
-   "rule": "web_wallet::DBWF_LIST_WALLETS#GS/command"
-  },
-  {
-   "holds_in": [
-    10,
-    16,
-    27
-   ],
-   "refuses_in": [
-    13
-   ],
-   "rule": "web_wallet::DBWF_OPEN_ETH_WALLET#GS/command"
-  },
-  {
-   "holds_in": [
-    10,
-    13,
-    27
-   ],
-   "refuses_in": [
-    16
-   ],
-   "rule": "web_wallet::DPCN_WEB_WALLET#WW-2"
-  },
-  {
-   "holds_in": [
-    11,
-    17,
-    28
-   ],
-   "refuses_in": [
-    14
-   ],
-   "rule": "web_wallet::DBWF_OPEN_BTC_WALLET#GS/command"
-  },
-  {
-   "holds_in": [
-    11,
-    14,
-    28
-   ],
-   "refuses_in": [
-    17
-   ],
-   "rule": "web_wallet::DPCN_WEB_WALLET#WW-3"
-  },
-  {
-   "holds_in": [
-    12,
-    18,
-    29
-   ],
-   "refuses_in": [
-    15
-   ],
-   "rule": "web_wallet::DBWF_OPEN_USD_WALLET#GS/command"
-  },
-  {
-   "holds_in": [
-    12,
-    15,
-    29
-   ],
-   "refuses_in": [
-    18
-   ],
-   "rule": "web_wallet::DPCN_WEB_WALLET#WW-4"
-  },
-  {
-   "holds_in": [
-    22,
-    24
-   ],
-   "refuses_in": [
-    25
-   ],
-   "rule": "web_wallet::DBWF_FORGET_USER#GS/request_forget"
-  },
-  {
-   "holds_in": [
-    32,
-    33,
-    34
-   ],
-   "refuses_in": [
-    35
-   ],
-   "rule": "web_wallet::DBWF_CLOSE_WALLETS#GS/command"
-  },
-  {
-   "holds_in": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    21,
-    22,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36
-   ],
-   "refuses_in": [
-    20,
-    23
-   ],
-   "rule": "web_wallet: the caller's account"
-  },
-  {
-   "holds_in": [
-    4,
-    5,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    35,
-    36
-   ],
-   "refuses_in": [
-    6,
-    34
-   ],
-   "rule": "web_wallet::DPCN_WEB_WALLET#WW-401"
-  }
- ],
  "run_cases": [
   {
-   "answer": {
-    "digest": "8fb3ccea8f413c0c3226ed283516a13b8f03b378fd25f64df6faa636397ef23d",
-    "item": 1,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
    "case": 1,
+   "name": "enroll_user/case.enrolls",
+   "title": "web_contacts enrolls a person",
+   "workflow": "web_wallet::DBWF_ENROLL_USER",
+   "from": [
+    "Q10.2"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.enroll",
+   "request": {
+    "reference": "a1f4e09c"
+   },
+   "path": "request_enroll",
+   "given": [],
+   "stops_at": null,
    "expect": {
-    "announces": [
-     "web_wallet::DBWF_ENROLL_USER#EV/user_enrolled"
-    ],
+    "outcome": "user_enrolled",
+    "result_class": "accepted",
+    "shows": null,
     "changes": [
      {
+      "type": "user",
       "change": "created",
       "record": {
+       "reference": "a1f4e09c",
        "stage": "active"
-      },
-      "type": "user"
+      }
      }
+    ],
+    "announces": [
+     "web_wallet::DBWF_ENROLL_USER#EV/user_enrolled"
     ],
     "delivers": [
      "btc_wallet_opened",
      "eth_wallet_opened",
      "usd_wallet_opened"
-    ],
-    "gives": null,
-    "keeps": "a user at active with a new User_ID and the contact reference, and a trail entry",
-    "outcome": "user_enrolled",
-    "result_class": "accepted",
-    "shows": null
-   },
-   "given": [],
-   "path": "request_enroll",
-   "public_name": "wallet.enroll",
-   "request": {
-    "contact_reference": "a1f4e09c"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_ENROLL_USER"
+    ]
+   }
   },
   {
-   "answer": {
-    "digest": "9d3a2fcc969784310cd7a8f6c4f66b04e9d62fd57714cb806ec1886bf9f0ba4c",
-    "item": 2,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
    "case": 2,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused_already_enrolled",
-    "result_class": "refused",
-    "shows": {
-     "message": "This person is already enrolled."
-    }
+   "name": "enroll_user/case.enrolled_once",
+   "title": "Nobody is enrolled twice",
+   "workflow": "web_wallet::DBWF_ENROLL_USER",
+   "from": [
+    "Q10.3"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.enroll",
+   "request": {
+    "reference": "a1f4e09c"
    },
+   "path": "request_enroll",
    "given": [
     {
      "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
      "public_name": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
-     }
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
     }
    ],
-   "path": "request_enroll",
-   "public_name": "wallet.enroll",
-   "request": {
-    "contact_reference": "a1f4e09c"
-   },
-   "runs_against": "the component",
    "stops_at": null,
-   "workflow": "web_wallet::DBWF_ENROLL_USER"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "a7f4c34f784f43016b5e56f6d740e93cdf8800c8aacbc8840d257d9e5f97754a",
-    "item": 3,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 3,
    "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
+    "outcome": "refused_this_person_is_already_enrolled",
     "result_class": "refused",
     "shows": {
-     "message": "Not authorized."
-    }
+     "message": "This person is already enrolled."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 3,
+   "name": "enroll_user/case.only_web_contacts",
+   "title": "The wallet operator enrolls nobody",
+   "workflow": "web_wallet::DBWF_ENROLL_USER",
+   "from": [
+    "Q10.4"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.enroll",
+   "request": {
+    "reference": "a1f4e09c"
    },
-   "given": [],
+   "acting_as": "wallet operator",
    "holds": [
     {
      "principal": "gomer.adams@omnibachi.org",
      "role": "wallet operator"
     }
    ],
-   "public_name": "wallet.enroll",
-   "request": {
-    "contact_reference": "a1f4e09c"
-   },
-   "runs_against": "the component",
+   "given": [],
    "stops_at": "web_wallet::DBWF_ENROLL_USER#GS/command/role",
-   "workflow": "web_wallet::DBWF_ENROLL_USER"
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
   },
   {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "664b6f123630d35341df14a04713d389a40877dd0d8bb073f1e8f0f22c5780dd",
-    "item": 4,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
    "case": 4,
+   "name": "enroll_user/case.second_person",
+   "title": "Each person gets a user and wallets of their own",
+   "workflow": "web_wallet::DBWF_ENROLL_USER",
+   "from": [
+    "Q2.7",
+    "Q5.1"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.enroll",
+   "request": {
+    "reference": "5c7d2e81"
+   },
+   "path": "request_enroll",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
    "expect": {
-    "announces": [
-     "web_wallet::DBWF_OPEN_WALLET#EV/wallet_opened"
-    ],
+    "outcome": "user_enrolled",
+    "result_class": "accepted",
+    "shows": null,
     "changes": [
      {
+      "type": "user",
       "change": "created",
       "record": {
-       "stage": "open"
-      },
-      "type": "wallet"
+       "reference": "5c7d2e81",
+       "stage": "active"
+      }
      }
     ],
-    "gives": null,
-    "keeps": "a fourth wallet, of kind ETH, at open under the User_ID, and a trail entry",
+    "announces": [
+     "web_wallet::DBWF_ENROLL_USER#EV/user_enrolled"
+    ],
+    "delivers": [
+     "btc_wallet_opened",
+     "eth_wallet_opened",
+     "usd_wallet_opened"
+    ]
+   }
+  },
+  {
+   "case": 5,
+   "name": "enroll_user/case.after_forget",
+   "title": "A forgotten person's reference is free again",
+   "workflow": "web_wallet::DBWF_ENROLL_USER",
+   "from": [
+    "Q4.5",
+    "Q6.3"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.enroll",
+   "request": {
+    "reference": "a1f4e09c"
+   },
+   "path": "request_enroll",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "path": "request_forget",
+     "expect": "settled"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "user_enrolled",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [
+     {
+      "type": "user",
+      "change": "created",
+      "record": {
+       "reference": "a1f4e09c",
+       "stage": "active"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_ENROLL_USER#EV/user_enrolled"
+    ],
+    "delivers": [
+     "btc_wallet_opened",
+     "eth_wallet_opened",
+     "usd_wallet_opened"
+    ]
+   }
+  },
+  {
+   "case": 6,
+   "name": "enroll_user/case.no_reference",
+   "title": "A request without a reference enrolls nobody",
+   "workflow": "web_wallet::DBWF_ENROLL_USER",
+   "from": [
+    "Q4.1"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.enroll",
+   "request": {
+    "reference": "   "
+   },
+   "path": "request_enroll",
+   "given": [],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#enroll_user_rgua_reference",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "The request holds no reference."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 7,
+   "name": "open_wallet/case.another_wallet",
+   "title": "The wallet operator opens one more wallet",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q10.8"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "ETH"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
     "outcome": "wallet_opened",
     "result_class": "accepted",
     "shows": {
      "message": "The wallet is open."
-    }
+    },
+    "changes": [
+     {
+      "type": "wallet",
+      "change": "created",
+      "record": {
+       "user": "@enroll_user_case_enrolls",
+       "kind": "ETH",
+       "stage": "open"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_OPEN_WALLET#EV/wallet_opened"
+    ]
+   }
+  },
+  {
+   "case": 8,
+   "name": "open_wallet/case.only_operator",
+   "title": "web_contacts opens no wallet",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q10.10"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.open",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "ETH"
    },
    "given": [
     {
-     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
      "public_name": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
-     }
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
     }
    ],
+   "stops_at": "web_wallet::DBWF_OPEN_WALLET#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 9,
+   "name": "open_wallet/case.own_wallet",
+   "title": "The wallet operator opens no wallet for themselves",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q10.34"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "ETH"
+   },
+   "acting_as": "wallet operator",
+   "known_as": "a1f4e09c",
    "holds": [
     {
      "principal": "gomer.adams@omnibachi.org",
      "role": "wallet operator"
     }
    ],
-   "public_name": "wallet.open",
-   "request": {
-    "kind": "ETH",
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_WALLET"
-  },
-  {
-   "answer": {
-    "digest": "9cf26fa81abd354ee80c45c832148a33b94bb58e70791f4611ce983eb74f4f14",
-    "item": 5,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
-   "case": 5,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
    "given": [
     {
-     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
      "public_name": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
-     }
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
     }
    ],
-   "public_name": "wallet.open",
-   "request": {
-    "kind": "ETH",
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_WALLET#GS/command/role",
-   "workflow": "web_wallet::DBWF_OPEN_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "c17a61178080dfd604e99311448120d58b3de0ee7cc226eab5493c5b6a80d9de",
-    "item": 6,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 6,
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_wallet_rban_nobody_opens_or_closes_their_own_wallet",
    "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
      "message": "You may not open or close a wallet of your own. Ask another wallet operator."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 10,
+   "name": "open_wallet/case.own_wallet_first",
+   "title": "Whose wallet it is comes before which kind",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q3.6",
+    "Q4.8"
    ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "known_as": "a1f4e09c",
+   "caller": "gomer.adams@omnibachi.org",
    "public_name": "wallet.open",
    "request": {
-    "kind": "ETH",
-    "user": "@enroll_user_case_enrolls"
+    "user": "@enroll_user_case_enrolls",
+    "kind": "EUR"
    },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-401",
-   "workflow": "web_wallet::DBWF_OPEN_WALLET"
-  },
-  {
    "acting_as": "wallet operator",
-   "answer": {
-    "digest": "39d052b1841242418c8c20b252735f19d6da8dd3c84fd45cebca13da1a88411a",
-    "item": 7,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 7,
-   "expect": {
-    "announces": [
-     "web_wallet::DBWF_LIST_WALLETS#EV/wallets_listed"
-    ],
-    "changes": [],
-    "gives": null,
-    "keeps": "a trail entry",
-    "outcome": "wallets_listed",
-    "result_class": "accepted",
-    "shows": null
-   },
-   "given": [
-    {
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
+   "known_as": "a1f4e09c",
    "holds": [
     {
      "principal": "gomer.adams@omnibachi.org",
      "role": "wallet operator"
     }
    ],
-   "public_name": "wallet.list",
-   "request": {},
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_LIST_WALLETS"
-  },
-  {
-   "answer": {
-    "digest": "8f7dcec4a6e23c21a41ad60f286144e036951493d47a75a8f341327f8d5ce48a",
-    "item": 8,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
-   "case": 8,
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_wallet_rban_nobody_opens_or_closes_their_own_wallet",
    "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
-     "message": "Not authorized."
-    }
+     "message": "You may not open or close a wallet of your own. Ask another wallet operator."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 11,
+   "name": "open_wallet/case.unknown_kind",
+   "title": "No wallet opens for a kind that we do not know",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q10.13"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "EUR"
    },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
    "given": [
     {
      "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
      "public_name": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
-     }
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
     }
    ],
-   "public_name": "wallet.list",
-   "request": {},
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_LIST_WALLETS#GS/command/role",
-   "workflow": "web_wallet::DBWF_LIST_WALLETS"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "edc2a8af1421f4dd6d05a6b18623e644f06ab5b1af973c79ad3cbc34c8886d8b",
-    "item": 9,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 9,
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_wallet_rdef_kind",
    "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
      "message": "The kind is ETH, BTC or USD."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 12,
+   "name": "open_wallet/case.unknown_user",
+   "title": "No wallet opens for a User_ID that we never gave",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q10.30"
    ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
+   "caller": "gomer.adams@omnibachi.org",
    "public_name": "wallet.open",
    "request": {
-    "kind": "EUR",
-    "user": "@enroll_user_case_enrolls"
+    "user": "nobody",
+    "kind": "ETH"
    },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-1",
-   "workflow": "web_wallet::DBWF_OPEN_WALLET"
-  },
-  {
    "acting_as": "wallet operator",
-   "answer": {
-    "digest": "da381e14307dab12c6df7def5eb9a40c75f43df7ff5221a13c857c30cae78779",
-    "item": 10,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 10,
-   "expect": {
-    "announces": [
-     "web_wallet::DBWF_OPEN_ETH_WALLET#EV/eth_wallet_opened"
-    ],
-    "changes": [
-     {
-      "change": "created",
-      "record": {
-       "stage": "open"
-      },
-      "type": "wallet"
-     }
-    ],
-    "gives": null,
-    "keeps": "a fourth wallet, of kind ETH, at open under the User_ID, and a trail entry",
-    "outcome": "eth_wallet_opened",
-    "result_class": "accepted",
-    "shows": {
-     "message": "The ETH wallet is open."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
    "holds": [
     {
      "principal": "gomer.adams@omnibachi.org",
      "role": "wallet operator"
     }
    ],
-   "public_name": "wallet.open_eth",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
+   "given": [],
    "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "1dfbc57f6456a2224f3431b4cb0af5e6bda7c76f2740d4794272489e7c549d5f",
-    "item": 11,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 11,
    "expect": {
-    "announces": [
-     "web_wallet::DBWF_OPEN_BTC_WALLET#EV/btc_wallet_opened"
-    ],
-    "changes": [
-     {
-      "change": "created",
-      "record": {
-       "stage": "open"
-      },
-      "type": "wallet"
-     }
-    ],
-    "gives": null,
-    "keeps": "a fourth wallet, of kind BTC, at open under the User_ID, and a trail entry",
-    "outcome": "btc_wallet_opened",
-    "result_class": "accepted",
+    "outcome": "refused_user_not_active",
+    "result_class": "refused",
     "shows": {
-     "message": "The BTC wallet is open."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.open_btc",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
+     "message": "No user has this User_ID."
+    },
+    "changes": [],
+    "announces": []
+   }
   },
   {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "fae443b8bb5c0d1e9fc147a5f04f2712a6dbf867c83f9394b7bd112d21942cab",
-    "item": 12,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 12,
-   "expect": {
-    "announces": [
-     "web_wallet::DBWF_OPEN_USD_WALLET#EV/usd_wallet_opened"
-    ],
-    "changes": [
-     {
-      "change": "created",
-      "record": {
-       "stage": "open"
-      },
-      "type": "wallet"
-     }
-    ],
-    "gives": null,
-    "keeps": "a fourth wallet, of kind USD, at open under the User_ID, and a trail entry",
-    "outcome": "usd_wallet_opened",
-    "result_class": "accepted",
-    "shows": {
-     "message": "The USD wallet is open."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.open_usd",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
-  },
-  {
-   "answer": {
-    "digest": "a3c07fe73dc63bb66030a0eec1b25ed3d96d627ce8656ae9432b551696a39984",
-    "item": 13,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
    "case": 13,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
+   "name": "open_wallet/case.forgotten_user",
+   "title": "No wallet opens for a forgotten user",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q4.15",
+    "Q4.18"
    ],
-   "public_name": "wallet.open_eth",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_ETH_WALLET#GS/command/role",
-   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
-  },
-  {
-   "answer": {
-    "digest": "ae4140394d2eeb0babf945b073dca5a0bbf8c0c1f2a2c076815389e6fd48b105",
-    "item": 14,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
-   "case": 14,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "public_name": "wallet.open_btc",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_BTC_WALLET#GS/command/role",
-   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
-  },
-  {
-   "answer": {
-    "digest": "826f6142dd5c1e9f7ccba4e3d3e077b2d80c6c1069aeb1ce92ee0f598306ac4a",
-    "item": 15,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
-   "case": 15,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "public_name": "wallet.open_usd",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_OPEN_USD_WALLET#GS/command/role",
-   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "8b839d4c3138c95347bbe2541009a540d8bb83da5610798a59621eb27273d3f1",
-    "item": 16,
-    "question": "O-5"
-   },
    "caller": "gomer.adams@omnibachi.org",
-   "case": 16,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "This operation opens only ETH wallets."
-    }
+   "public_name": "wallet.open",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "ETH"
    },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
+   "acting_as": "wallet operator",
    "holds": [
     {
      "principal": "gomer.adams@omnibachi.org",
      "role": "wallet operator"
     }
    ],
-   "public_name": "wallet.open_eth",
-   "request": {
-    "kind": "BTC",
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-2",
-   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "c08db0151415492c8ee8c11a7a7c33f068dfec730cd46f6c2ec6afd4a3a4bfb3",
-    "item": 17,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 17,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "This operation opens only BTC wallets."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.open_btc",
-   "request": {
-    "kind": "USD",
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-3",
-   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "a1c0ca0dd7746acb227a16ad59bcab20f5cd21f0239b24dd1b587e62f422fd59",
-    "item": 18,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 18,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "This operation opens only USD wallets."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.open_usd",
-   "request": {
-    "kind": "BTC",
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-4",
-   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
-  },
-  {
-   "answer": {
-    "digest": "dd8b9e7f3bc9f10561fdbe9285b756af86d547eb8860cd85e411519acdcf148b",
-    "item": 19,
-    "question": "O-5"
-   },
-   "caller": "a1f4e09c",
-   "case": 19,
-   "expect": {
-    "announces": [
-     "web_wallet::DBWF_LIST_MY_WALLETS#EV/my_wallets_listed"
-    ],
-    "changes": [],
-    "gives": null,
-    "keeps": "a trail entry",
-    "outcome": "my_wallets_listed",
-    "result_class": "accepted",
-    "shows": null
-   },
    "given": [
     {
      "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
      "public_name": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "public_name": "wallet.my_wallets",
-   "request": {},
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
-  },
-  {
-   "answer": {
-    "digest": "1af79744431684c9a3ea47e32ec85f30c1d65417c90bb1196140b87778bce14d",
-    "item": 20,
-    "question": "O-5"
-   },
-   "caller": "5c7d2e81",
-   "case": 20,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
+      "reference": "a1f4e09c"
+     },
      "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "public_name": "wallet.my_wallets",
-   "request": {},
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/account",
-   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "31be67a280f0336e76d1088d4a804c07e436bd15c4ff907e1b0e72ee2eb759bb",
-    "item": 21,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 21,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "caller": "web_contacts",
      "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.my_wallets",
-   "request": {},
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/role",
-   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
-  },
-  {
-   "answer": {
-    "digest": "76d5acd2e6240ca978d4b8cea806bb7af7ba1d560cbb301189510e51fe7d3c29",
-    "item": 22,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
-   "case": 22,
-   "expect": {
-    "announces": [
-     "web_wallet::DBWF_FORGET_USER#EV/settled"
-    ],
-    "changes": [
-     {
-      "change": "updated",
-      "record": {
-       "stage": "forgotten"
-      },
-      "type": "user"
-     }
-    ],
-    "delivers": [
-     "wallets_closed"
-    ],
-    "gives": null,
-    "keeps": "the user at forgotten without its reference, the three wallets, which close in the run the event starts, and a trail entry",
-    "outcome": "settled",
-    "result_class": "accepted",
-    "shows": {
-     "message": "web_wallet holds nothing that names this person."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "path": "request_forget",
-   "public_name": "wallet.forget",
-   "request": {
-    "user": "a1f4e09c"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_FORGET_USER"
-  },
-  {
-   "answer": {
-    "digest": "df61df6c376e7f5a2f5a3265b2a02278b87716febbe502c16b8358e2433d94a3",
-    "item": 23,
-    "question": "O-5"
-   },
-   "caller": "a1f4e09c",
-   "case": 23,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
+     "as": "enroll_user_case_enrolls"
     },
     {
      "caller": "web_contacts",
-     "expect": "settled",
-     "path": "request_forget",
      "public_name": "wallet.forget",
      "request": {
       "user": "a1f4e09c"
-     }
+     },
+     "path": "request_forget",
+     "expect": "settled"
     }
    ],
-   "public_name": "wallet.my_wallets",
-   "request": {},
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/account",
-   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS"
-  },
-  {
-   "answer": {
-    "digest": "babfff2440ab1de157c3c5bff678d0c8c48dc4724c88f6e78f75936a9bab9c2c",
-    "item": 24,
-    "question": "O-5"
-   },
-   "caller": "web_contacts",
-   "case": 24,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "settled",
-    "result_class": "accepted",
-    "shows": {
-     "message": "web_wallet holds nothing that names this person."
-    }
-   },
-   "given": [
-    {
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "path": "request_forget",
-   "public_name": "wallet.forget",
-   "request": {
-    "user": "5c7d2e81"
-   },
-   "runs_against": "the component",
    "stops_at": null,
-   "workflow": "web_wallet::DBWF_FORGET_USER"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "0e2875649a3e9a167150db330236cb416d733dc34af16240353b0af9b8e5c613",
-    "item": 25,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 25,
    "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.forget",
-   "request": {
-    "user": "a1f4e09c"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_FORGET_USER#GS/command/role",
-   "workflow": "web_wallet::DBWF_FORGET_USER"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "64671f568f23796cab19b850b79a2b754a023c413ee0cd903aee3ee36ab2ee5b",
-    "item": 26,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 26,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "no new wallet, and a trail entry",
-    "outcome": "refused_user_unknown",
+    "outcome": "refused_user_not_active",
     "result_class": "refused",
     "shows": {
      "message": "No user has this User_ID."
-    }
-   },
-   "given": [],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 14,
+   "name": "open_wallet/case.role_never_held",
+   "title": "Somebody who never held the role opens no wallet",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q3.4"
    ],
+   "caller": "gomer.adams@omnibachi.org",
    "public_name": "wallet.open",
    "request": {
-    "kind": "ETH",
-    "user": "nobody"
+    "user": "@enroll_user_case_enrolls",
+    "kind": "ETH"
    },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_WALLET"
-  },
-  {
    "acting_as": "wallet operator",
-   "answer": {
-    "digest": "d86c1c2b581fe78b0499cf29239bfedc0bea42e03f032c423944c4d10aa95fec",
-    "item": 27,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 27,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "no new wallet, and a trail entry",
-    "outcome": "refused_user_unknown",
-    "result_class": "refused",
-    "shows": {
-     "message": "No user has this User_ID."
-    }
-   },
-   "given": [],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.open_eth",
-   "request": {
-    "kind": "ETH",
-    "user": "nobody"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "d7312306bdce88bc60b2894562032e4e514788078675860ab77eed28ea5e69af",
-    "item": 28,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 28,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "no new wallet, and a trail entry",
-    "outcome": "refused_user_unknown",
-    "result_class": "refused",
-    "shows": {
-     "message": "No user has this User_ID."
-    }
-   },
-   "given": [],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.open_btc",
-   "request": {
-    "kind": "BTC",
-    "user": "nobody"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "98f577c15096c819eb055373e650ef8f1b1e13acaab54735bd9968eff8150fae",
-    "item": 29,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 29,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "no new wallet, and a trail entry",
-    "outcome": "refused_user_unknown",
-    "result_class": "refused",
-    "shows": {
-     "message": "No user has this User_ID."
-    }
-   },
-   "given": [],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.open_usd",
-   "request": {
-    "kind": "USD",
-    "user": "nobody"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "a569980794b764d60188a3ee245b577238cf1ce309e5a21660230bb27f579d15",
-    "item": 30,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 30,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused",
-    "result_class": "refused",
-    "shows": {
-     "message": "You do not hold the role wallet operator."
-    }
-   },
    "given": [
     {
-     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
      "public_name": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
-     }
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
     }
    ],
-   "public_name": "wallet.open",
-   "request": {
-    "kind": "ETH",
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
    "stops_at": "web_wallet::DBWF_OPEN_WALLET#GS/command/role",
-   "workflow": "web_wallet::DBWF_OPEN_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "cfd063030d612181a2d4d5e0ee4a68b94b3e1298a2c0f25b2fa186c7a6198498",
-    "item": 31,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 31,
    "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
      "message": "You do not hold the role wallet operator."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 15,
+   "name": "open_wallet/case.role_taken_back",
+   "title": "Somebody whose role the owner took back opens no wallet",
+   "workflow": "web_wallet::DBWF_OPEN_WALLET",
+   "from": [
+    "Q3.4"
    ],
+   "caller": "gomer.adams@omnibachi.org",
    "public_name": "wallet.open",
    "request": {
-    "kind": "ETH",
-    "user": "@enroll_user_case_enrolls"
+    "user": "@enroll_user_case_enrolls",
+    "kind": "ETH"
    },
+   "acting_as": "wallet operator",
    "revoked": [
     {
      "principal": "gomer.adams@omnibachi.org",
      "role": "wallet operator"
     }
    ],
-   "runs_against": "the component",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
    "stops_at": "web_wallet::DBWF_OPEN_WALLET#GS/command/role",
-   "workflow": "web_wallet::DBWF_OPEN_WALLET"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "1ad4856657d72a745f9624848274f06dff879521d505d66a6d4258fc400ac68b",
-    "item": 32,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 32,
    "expect": {
-    "announces": [
-     "web_wallet::DBWF_CLOSE_WALLETS#EV/wallets_closed"
-    ],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "wallets_closed",
-    "result_class": "accepted",
-    "shows": {
-     "message": "Every wallet of this user is closed."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    },
-    {
-     "caller": "web_contacts",
-     "expect": "settled",
-     "path": "request_forget",
-     "public_name": "wallet.forget",
-     "request": {
-      "user": "a1f4e09c"
-     }
-    }
-   ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.close_wallets",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_CLOSE_WALLETS"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "5e7ee02c32c8ef7145b69ac799f3ba5737a66e1e146f98734f8ed0738b84f2bf",
-    "item": 33,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 33,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused_no_forgotten_user",
-    "result_class": "refused",
-    "shows": {
-     "message": "No forgotten user has this User_ID."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
-   ],
-   "holds": [
-    {
-     "principal": "gomer.adams@omnibachi.org",
-     "role": "wallet operator"
-    }
-   ],
-   "public_name": "wallet.close_wallets",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": null,
-   "workflow": "web_wallet::DBWF_CLOSE_WALLETS"
-  },
-  {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "0f3ce213f4af5356217ee4bfc6e48a31d8b51c2df3b04d0014e56d7f63bd95f1",
-    "item": 34,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 34,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
-     "message": "You may not open or close a wallet of your own. Ask another wallet operator."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    }
+     "message": "You do not hold the role wallet operator."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 16,
+   "name": "list_wallets/case.operator_lists",
+   "title": "The wallet operator lists the wallets",
+   "workflow": "web_wallet::DBWF_LIST_WALLETS",
+   "from": [
+    "Q10.11"
    ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.list",
+   "request": {},
+   "acting_as": "wallet operator",
    "holds": [
     {
      "principal": "gomer.adams@omnibachi.org",
      "role": "wallet operator"
     }
    ],
-   "known_as": "a1f4e09c",
-   "public_name": "wallet.close_wallets",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#WW-401",
-   "workflow": "web_wallet::DBWF_CLOSE_WALLETS"
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "wallets_listed",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_LIST_WALLETS#EV/wallets_listed"
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "kind": "BTC",
+       "user": "@enroll_user_case_enrolls"
+      },
+      {
+       "kind": "ETH",
+       "user": "@enroll_user_case_enrolls"
+      },
+      {
+       "kind": "USD",
+       "user": "@enroll_user_case_enrolls"
+      }
+     ]
+    }
+   }
   },
   {
-   "answer": {
-    "digest": "d9b50656f9f7960d0b723916bb87ab47513326806a518042944c0f5eed980a9b",
-    "item": 35,
-    "question": "O-5"
-   },
+   "case": 17,
+   "name": "list_wallets/case.only_operator",
+   "title": "web_contacts lists no wallets",
+   "workflow": "web_wallet::DBWF_LIST_WALLETS",
+   "from": [
+    "Q10.12"
+   ],
    "caller": "web_contacts",
-   "case": 35,
+   "public_name": "wallet.list",
+   "request": {},
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_LIST_WALLETS#GS/command/role",
    "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
     "outcome": "refused",
     "result_class": "refused",
     "shows": {
      "message": "Not authorized."
-    }
-   },
-   "given": [
-    {
-     "as": "enroll_user_case_enrolls",
-     "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
-     "public_name": "wallet.enroll",
-     "request": {
-      "contact_reference": "a1f4e09c"
-     }
     },
-    {
-     "caller": "web_contacts",
-     "expect": "settled",
-     "path": "request_forget",
-     "public_name": "wallet.forget",
-     "request": {
-      "user": "a1f4e09c"
-     }
-    }
-   ],
-   "public_name": "wallet.close_wallets",
-   "request": {
-    "user": "@enroll_user_case_enrolls"
-   },
-   "runs_against": "the component",
-   "stops_at": "web_wallet::DBWF_CLOSE_WALLETS#GS/command/role",
-   "workflow": "web_wallet::DBWF_CLOSE_WALLETS"
+    "changes": [],
+    "announces": []
+   }
   },
   {
-   "acting_as": "wallet operator",
-   "answer": {
-    "digest": "403f8f3b411dfd2130d1024abe30ece3c57f8eb814ccfb1b4b5d648195cab22d",
-    "item": 36,
-    "question": "O-5"
-   },
-   "caller": "gomer.adams@omnibachi.org",
-   "case": 36,
-   "expect": {
-    "announces": [],
-    "changes": [],
-    "gives": null,
-    "keeps": "only a trail entry",
-    "outcome": "refused_user_unknown",
-    "result_class": "refused",
-    "shows": {
-     "message": "No user has this User_ID."
-    }
-   },
+   "case": 18,
+   "name": "list_wallets/case.person_refused",
+   "title": "A person never lists everybody's wallets",
+   "workflow": "web_wallet::DBWF_LIST_WALLETS",
+   "from": [
+    "Q3.3",
+    "Q4.10"
+   ],
+   "caller": "a1f4e09c",
+   "public_name": "wallet.list",
+   "request": {},
    "given": [
     {
-     "as": "enroll_user_case_enrolls",
      "caller": "web_contacts",
-     "expect": "user_enrolled",
-     "path": "request_enroll",
      "public_name": "wallet.enroll",
      "request": {
-      "contact_reference": "a1f4e09c"
-     }
-    },
-    {
-     "caller": "web_contacts",
-     "expect": "settled",
-     "path": "request_forget",
-     "public_name": "wallet.forget",
-     "request": {
-      "user": "a1f4e09c"
-     }
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
     }
    ],
+   "stops_at": "web_wallet::DBWF_LIST_WALLETS#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 19,
+   "name": "list_wallets/case.every_user",
+   "title": "Without a User_ID, the list holds the open wallets of every user",
+   "workflow": "web_wallet::DBWF_LIST_WALLETS",
+   "from": [
+    "Q4.9"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.list",
+   "request": {},
+   "acting_as": "wallet operator",
    "holds": [
     {
      "principal": "gomer.adams@omnibachi.org",
      "role": "wallet operator"
     }
    ],
-   "public_name": "wallet.open",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "public_name": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "acting_as": "wallet operator",
+     "expect": "wallet_opened",
+     "as": "open_wallet_case_another_wallet"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "wallets_listed",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_LIST_WALLETS#EV/wallets_listed"
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "kind": "BTC",
+       "user": "@enroll_user_case_enrolls"
+      },
+      {
+       "kind": "ETH",
+       "user": "@enroll_user_case_enrolls"
+      },
+      {
+       "kind": "USD",
+       "user": "@enroll_user_case_enrolls"
+      },
+      {
+       "kind": "BTC",
+       "user": "@enroll_user_case_second_person"
+      },
+      {
+       "kind": "ETH",
+       "user": "@enroll_user_case_second_person"
+      },
+      {
+       "kind": "USD",
+       "user": "@enroll_user_case_second_person"
+      },
+      {
+       "kind": "ETH",
+       "user": "@enroll_user_case_enrolls"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": 20,
+   "name": "list_wallets/case.one_user",
+   "title": "With a User_ID, the list holds the wallets of that user",
+   "workflow": "web_wallet::DBWF_LIST_WALLETS",
+   "from": [
+    "Q4.9"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.list",
    "request": {
-    "kind": "ETH",
+    "user": "@enroll_user_case_second_person"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_second_person"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "wallets_listed",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_LIST_WALLETS#EV/wallets_listed"
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "kind": "BTC",
+       "user": "@enroll_user_case_second_person"
+      },
+      {
+       "kind": "ETH",
+       "user": "@enroll_user_case_second_person"
+      },
+      {
+       "kind": "USD",
+       "user": "@enroll_user_case_second_person"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": 21,
+   "name": "list_wallets/case.closed_left_out",
+   "title": "No list shows a closed wallet",
+   "workflow": "web_wallet::DBWF_LIST_WALLETS",
+   "from": [
+    "Q6.18"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.list",
+   "request": {},
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "path": "request_forget",
+     "expect": "settled"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "wallets_listed",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_LIST_WALLETS#EV/wallets_listed"
+    ],
+    "gives": []
+   }
+  },
+  {
+   "case": 22,
+   "name": "open_eth_wallet/case.opens",
+   "title": "The wallet operator opens an ETH wallet again",
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET",
+   "from": [
+    "Q10.14"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_eth",
+   "request": {
     "user": "@enroll_user_case_enrolls"
    },
-   "runs_against": "the component",
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
    "stops_at": null,
-   "workflow": "web_wallet::DBWF_OPEN_WALLET"
-  }
- ],
- "transition_coverage": [
-  {
-   "by": "enroll user",
-   "from": null,
-   "object": "user",
-   "taken_in": [
-    1,
-    2,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36
-   ],
-   "to": "active"
+   "expect": {
+    "outcome": "eth_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The ETH wallet is open."
+    },
+    "changes": [
+     {
+      "type": "wallet",
+      "change": "created",
+      "record": {
+       "user": "@enroll_user_case_enrolls",
+       "kind": "ETH",
+       "stage": "open"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_OPEN_ETH_WALLET#EV/eth_wallet_opened"
+    ]
+   }
   },
   {
-   "by": "forget user",
-   "from": "active",
-   "object": "user",
-   "taken_in": [
-    22,
-    23,
-    32,
-    35,
-    36
+   "case": 23,
+   "name": "open_eth_wallet/case.kind_given",
+   "title": "The wallet operator may name the kind",
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET",
+   "from": [
+    "Q4.4"
    ],
-   "to": "forgotten"
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_eth",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "ETH"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "eth_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The ETH wallet is open."
+    },
+    "changes": [
+     {
+      "type": "wallet",
+      "change": "created",
+      "record": {
+       "user": "@enroll_user_case_enrolls",
+       "kind": "ETH",
+       "stage": "open"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_OPEN_ETH_WALLET#EV/eth_wallet_opened"
+    ]
+   }
   },
   {
-   "by": "open wallet",
-   "from": null,
-   "object": "wallet",
-   "taken_in": [
-    4
+   "case": 24,
+   "name": "open_eth_wallet/case.only_operator",
+   "title": "web_contacts opens no ETH wallet",
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET",
+   "from": [
+    "Q10.17"
    ],
-   "to": "open"
+   "caller": "web_contacts",
+   "public_name": "wallet.open_eth",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_OPEN_ETH_WALLET#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
   },
   {
-   "by": "open eth wallet",
-   "from": null,
-   "object": "wallet",
-   "taken_in": [
-    1,
-    10
+   "case": 25,
+   "name": "open_eth_wallet/case.own_wallet",
+   "title": "The wallet operator opens no ETH wallet for themselves",
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET",
+   "from": [
+    "Q3.6"
    ],
-   "to": "open"
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_eth",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "acting_as": "wallet operator",
+   "known_as": "a1f4e09c",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_eth_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "You may not open or close a wallet of your own. Ask another wallet operator."
+    },
+    "changes": [],
+    "announces": []
+   }
   },
   {
-   "by": "open btc wallet",
-   "from": null,
-   "object": "wallet",
-   "taken_in": [
-    1,
-    11
+   "case": 26,
+   "name": "open_eth_wallet/case.other_kind",
+   "title": "It opens no wallet of another kind",
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET",
+   "from": [
+    "Q10.20"
    ],
-   "to": "open"
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_eth",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "BTC"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_eth_wallet_rgua_kind",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "This operation opens only ETH wallets."
+    },
+    "changes": [],
+    "announces": []
+   }
   },
   {
-   "by": "open usd wallet",
-   "from": null,
-   "object": "wallet",
-   "taken_in": [
-    1,
-    12
+   "case": 27,
+   "name": "open_eth_wallet/case.unknown_user",
+   "title": "No ETH wallet opens for a User_ID that we never gave",
+   "workflow": "web_wallet::DBWF_OPEN_ETH_WALLET",
+   "from": [
+    "Q10.31"
    ],
-   "to": "open"
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_eth",
+   "request": {
+    "user": "nobody",
+    "kind": "ETH"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [],
+   "stops_at": null,
+   "expect": {
+    "outcome": "refused_user_not_active",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    },
+    "changes": [],
+    "announces": []
+   }
   },
   {
-   "by": "close wallets",
-   "from": "open",
-   "object": "wallet",
-   "taken_in": [
-    22,
-    32
+   "case": 28,
+   "name": "open_btc_wallet/case.opens",
+   "title": "The wallet operator opens a BTC wallet again",
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET",
+   "from": [
+    "Q10.15"
    ],
-   "to": "closed"
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_btc",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "btc_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The BTC wallet is open."
+    },
+    "changes": [
+     {
+      "type": "wallet",
+      "change": "created",
+      "record": {
+       "user": "@enroll_user_case_enrolls",
+       "kind": "BTC",
+       "stage": "open"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_OPEN_BTC_WALLET#EV/btc_wallet_opened"
+    ]
+   }
+  },
+  {
+   "case": 29,
+   "name": "open_btc_wallet/case.kind_given",
+   "title": "The wallet operator may name the kind",
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET",
+   "from": [
+    "Q4.4"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_btc",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "BTC"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "btc_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The BTC wallet is open."
+    },
+    "changes": [
+     {
+      "type": "wallet",
+      "change": "created",
+      "record": {
+       "user": "@enroll_user_case_enrolls",
+       "kind": "BTC",
+       "stage": "open"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_OPEN_BTC_WALLET#EV/btc_wallet_opened"
+    ]
+   }
+  },
+  {
+   "case": 30,
+   "name": "open_btc_wallet/case.only_operator",
+   "title": "web_contacts opens no BTC wallet",
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET",
+   "from": [
+    "Q10.18"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.open_btc",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_OPEN_BTC_WALLET#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 31,
+   "name": "open_btc_wallet/case.own_wallet",
+   "title": "The wallet operator opens no BTC wallet for themselves",
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET",
+   "from": [
+    "Q3.6"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_btc",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "acting_as": "wallet operator",
+   "known_as": "a1f4e09c",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_btc_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "You may not open or close a wallet of your own. Ask another wallet operator."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 32,
+   "name": "open_btc_wallet/case.other_kind",
+   "title": "It opens no wallet of another kind",
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET",
+   "from": [
+    "Q10.21"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_btc",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "USD"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_btc_wallet_rgua_kind",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "This operation opens only BTC wallets."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 33,
+   "name": "open_btc_wallet/case.unknown_user",
+   "title": "No BTC wallet opens for a User_ID that we never gave",
+   "workflow": "web_wallet::DBWF_OPEN_BTC_WALLET",
+   "from": [
+    "Q10.32"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_btc",
+   "request": {
+    "user": "nobody",
+    "kind": "BTC"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [],
+   "stops_at": null,
+   "expect": {
+    "outcome": "refused_user_not_active",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 34,
+   "name": "open_usd_wallet/case.opens",
+   "title": "The wallet operator opens a USD wallet again",
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET",
+   "from": [
+    "Q10.16"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_usd",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "usd_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The USD wallet is open."
+    },
+    "changes": [
+     {
+      "type": "wallet",
+      "change": "created",
+      "record": {
+       "user": "@enroll_user_case_enrolls",
+       "kind": "USD",
+       "stage": "open"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_OPEN_USD_WALLET#EV/usd_wallet_opened"
+    ]
+   }
+  },
+  {
+   "case": 35,
+   "name": "open_usd_wallet/case.kind_given",
+   "title": "The wallet operator may name the kind",
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET",
+   "from": [
+    "Q4.4"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_usd",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "USD"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "usd_wallet_opened",
+    "result_class": "accepted",
+    "shows": {
+     "message": "The USD wallet is open."
+    },
+    "changes": [
+     {
+      "type": "wallet",
+      "change": "created",
+      "record": {
+       "user": "@enroll_user_case_enrolls",
+       "kind": "USD",
+       "stage": "open"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_OPEN_USD_WALLET#EV/usd_wallet_opened"
+    ]
+   }
+  },
+  {
+   "case": 36,
+   "name": "open_usd_wallet/case.only_operator",
+   "title": "web_contacts opens no USD wallet",
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET",
+   "from": [
+    "Q10.19"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.open_usd",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_OPEN_USD_WALLET#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 37,
+   "name": "open_usd_wallet/case.own_wallet",
+   "title": "The wallet operator opens no USD wallet for themselves",
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET",
+   "from": [
+    "Q3.6"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_usd",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "acting_as": "wallet operator",
+   "known_as": "a1f4e09c",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_usd_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "You may not open or close a wallet of your own. Ask another wallet operator."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 38,
+   "name": "open_usd_wallet/case.other_kind",
+   "title": "It opens no wallet of another kind",
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET",
+   "from": [
+    "Q10.22"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_usd",
+   "request": {
+    "user": "@enroll_user_case_enrolls",
+    "kind": "BTC"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_usd_wallet_rgua_kind",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "This operation opens only USD wallets."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 39,
+   "name": "open_usd_wallet/case.unknown_user",
+   "title": "No USD wallet opens for a User_ID that we never gave",
+   "workflow": "web_wallet::DBWF_OPEN_USD_WALLET",
+   "from": [
+    "Q10.33"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.open_usd",
+   "request": {
+    "user": "nobody",
+    "kind": "USD"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [],
+   "stops_at": null,
+   "expect": {
+    "outcome": "refused_user_not_active",
+    "result_class": "refused",
+    "shows": {
+     "message": "No user has this User_ID."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 40,
+   "name": "list_my_wallets/case.own_wallets",
+   "title": "A person lists their own wallets",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "from": [
+    "Q10.23"
+   ],
+   "caller": "a1f4e09c",
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "my_wallets_listed",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_LIST_MY_WALLETS#EV/my_wallets_listed"
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "kind": "BTC",
+       "stage": "open"
+      },
+      {
+       "kind": "ETH",
+       "stage": "open"
+      },
+      {
+       "kind": "USD",
+       "stage": "open"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": 41,
+   "name": "list_my_wallets/case.no_wallet",
+   "title": "A person who is not enrolled is refused",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "from": [
+    "Q10.24"
+   ],
+   "caller": "5c7d2e81",
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/account",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 42,
+   "name": "list_my_wallets/case.operator_refused",
+   "title": "The wallet operator, in that role, has no wallets of their own to list",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "from": [
+    "Q10.25"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 43,
+   "name": "list_my_wallets/case.forgotten",
+   "title": "A forgotten person is refused",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "from": [
+    "Q10.27"
+   ],
+   "caller": "a1f4e09c",
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "path": "request_forget",
+     "expect": "settled"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/account",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 44,
+   "name": "list_my_wallets/case.web_contacts_refused",
+   "title": "web_contacts lists nobody's wallets",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "from": [
+    "Q4.17"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_LIST_MY_WALLETS#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 45,
+   "name": "list_my_wallets/case.two_people",
+   "title": "Of two people, the first sees their four wallets",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "from": [
+    "Q4.16",
+    "Q6.19"
+   ],
+   "caller": "a1f4e09c",
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "public_name": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "acting_as": "wallet operator",
+     "expect": "wallet_opened",
+     "as": "open_wallet_case_another_wallet"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "my_wallets_listed",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_LIST_MY_WALLETS#EV/my_wallets_listed"
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "kind": "BTC",
+       "stage": "open"
+      },
+      {
+       "kind": "ETH",
+       "stage": "open"
+      },
+      {
+       "kind": "USD",
+       "stage": "open"
+      },
+      {
+       "kind": "ETH",
+       "stage": "open"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": 46,
+   "name": "list_my_wallets/case.the_other_person",
+   "title": "Of two people, the second sees their three wallets",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "from": [
+    "Q4.16",
+    "Q6.19"
+   ],
+   "caller": "5c7d2e81",
+   "public_name": "wallet.my_wallets",
+   "request": {},
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "public_name": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "acting_as": "wallet operator",
+     "expect": "wallet_opened",
+     "as": "open_wallet_case_another_wallet"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "my_wallets_listed",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_LIST_MY_WALLETS#EV/my_wallets_listed"
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "kind": "BTC",
+       "stage": "open"
+      },
+      {
+       "kind": "ETH",
+       "stage": "open"
+      },
+      {
+       "kind": "USD",
+       "stage": "open"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": 47,
+   "name": "list_my_wallets/case.one_kind",
+   "title": "A person asks for one kind",
+   "workflow": "web_wallet::DBWF_LIST_MY_WALLETS",
+   "from": [
+    "Q4.16"
+   ],
+   "caller": "a1f4e09c",
+   "public_name": "wallet.my_wallets",
+   "request": {
+    "kind": "ETH"
+   },
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "public_name": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "acting_as": "wallet operator",
+     "expect": "wallet_opened",
+     "as": "open_wallet_case_another_wallet"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "my_wallets_listed",
+    "result_class": "accepted",
+    "shows": null,
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_LIST_MY_WALLETS#EV/my_wallets_listed"
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "kind": "ETH",
+       "stage": "open"
+      },
+      {
+       "kind": "ETH",
+       "stage": "open"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": 48,
+   "name": "forget_user/case.forgets",
+   "title": "web_contacts forgets a person, and so do we",
+   "workflow": "web_wallet::DBWF_FORGET_USER",
+   "from": [
+    "Q10.26"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "a1f4e09c"
+   },
+   "path": "request_forget",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "web_wallet holds nothing that names this person."
+    },
+    "changes": [
+     {
+      "type": "user",
+      "change": "updated",
+      "id": "@enroll_user_case_enrolls",
+      "record": {
+       "stage": "forgotten"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_FORGET_USER#EV/settled"
+    ],
+    "delivers": [
+     "wallets_closed"
+    ]
+   }
+  },
+  {
+   "case": 49,
+   "name": "forget_user/case.not_enrolled",
+   "title": "A person whom we never enrolled gets the same answer",
+   "workflow": "web_wallet::DBWF_FORGET_USER",
+   "from": [
+    "Q10.28"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "5c7d2e81"
+   },
+   "path": "request_forget",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "web_wallet holds nothing that names this person."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 50,
+   "name": "forget_user/case.only_web_contacts",
+   "title": "The wallet operator forgets nobody",
+   "workflow": "web_wallet::DBWF_FORGET_USER",
+   "from": [
+    "Q10.29"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "a1f4e09c"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_FORGET_USER#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 51,
+   "name": "forget_user/case.asked_again",
+   "title": "A second request to forget gets the same answer",
+   "workflow": "web_wallet::DBWF_FORGET_USER",
+   "from": [
+    "Q4.6"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "a1f4e09c"
+   },
+   "path": "request_forget",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "path": "request_forget",
+     "expect": "settled"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "web_wallet holds nothing that names this person."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 52,
+   "name": "forget_user/case.after_an_unknown_one",
+   "title": "An unknown person and a known one get the same answer",
+   "workflow": "web_wallet::DBWF_FORGET_USER",
+   "from": [
+    "Q4.6"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "a1f4e09c"
+   },
+   "path": "request_forget",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "5c7d2e81"
+     },
+     "path": "request_forget",
+     "expect": "settled"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "web_wallet holds nothing that names this person."
+    },
+    "changes": [
+     {
+      "type": "user",
+      "change": "updated",
+      "id": "@enroll_user_case_enrolls",
+      "record": {
+       "stage": "forgotten"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_FORGET_USER#EV/settled"
+    ],
+    "delivers": [
+     "wallets_closed"
+    ]
+   }
+  },
+  {
+   "case": 53,
+   "name": "forget_user/case.one_of_two",
+   "title": "Forgetting one person leaves everybody else as they were",
+   "workflow": "web_wallet::DBWF_FORGET_USER",
+   "from": [
+    "Q4.5",
+    "Q4.15"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.forget",
+   "request": {
+    "user": "5c7d2e81"
+   },
+   "path": "request_forget",
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_second_person"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "settled",
+    "result_class": "accepted",
+    "shows": {
+     "message": "web_wallet holds nothing that names this person."
+    },
+    "changes": [
+     {
+      "type": "user",
+      "change": "updated",
+      "id": "@enroll_user_case_second_person",
+      "record": {
+       "stage": "forgotten"
+      }
+     }
+    ],
+    "announces": [
+     "web_wallet::DBWF_FORGET_USER#EV/settled"
+    ],
+    "delivers": [
+     "wallets_closed"
+    ]
+   }
+  },
+  {
+   "case": 54,
+   "name": "close_wallets/case.none_left",
+   "title": "Closing the wallets again changes nothing",
+   "workflow": "web_wallet::DBWF_CLOSE_WALLETS",
+   "from": [
+    "Q4.14",
+    "Q4.15"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.close_wallets",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "path": "request_forget",
+     "expect": "settled"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "wallets_closed",
+    "result_class": "accepted",
+    "shows": {
+     "message": "Every wallet of this user is closed."
+    },
+    "changes": [],
+    "announces": [
+     "web_wallet::DBWF_CLOSE_WALLETS#EV/wallets_closed"
+    ]
+   }
+  },
+  {
+   "case": 55,
+   "name": "close_wallets/case.own_wallets",
+   "title": "The wallet operator closes no wallets of their own",
+   "workflow": "web_wallet::DBWF_CLOSE_WALLETS",
+   "from": [
+    "Q3.6",
+    "Q4.14"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.close_wallets",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "acting_as": "wallet operator",
+   "known_as": "a1f4e09c",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#close_wallets_rban_nobody_opens_or_closes_their_own_wallet",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "You may not open or close a wallet of your own. Ask another wallet operator."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 56,
+   "name": "close_wallets/case.still_active",
+   "title": "Nobody closes the wallets of an active user",
+   "workflow": "web_wallet::DBWF_CLOSE_WALLETS",
+   "from": [
+    "Q10.35"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.close_wallets",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "refused_user_not_forgotten",
+    "result_class": "refused",
+    "shows": {
+     "message": "No forgotten user has this User_ID."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 57,
+   "name": "close_wallets/case.unknown_user",
+   "title": "A User_ID that we never gave gets the same words",
+   "workflow": "web_wallet::DBWF_CLOSE_WALLETS",
+   "from": [
+    "Q4.14"
+   ],
+   "caller": "gomer.adams@omnibachi.org",
+   "public_name": "wallet.close_wallets",
+   "request": {
+    "user": "nobody"
+   },
+   "acting_as": "wallet operator",
+   "holds": [
+    {
+     "principal": "gomer.adams@omnibachi.org",
+     "role": "wallet operator"
+    }
+   ],
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "stops_at": null,
+   "expect": {
+    "outcome": "refused_user_not_forgotten",
+    "result_class": "refused",
+    "shows": {
+     "message": "No forgotten user has this User_ID."
+    },
+    "changes": [],
+    "announces": []
+   }
+  },
+  {
+   "case": 58,
+   "name": "close_wallets/case.only_operator",
+   "title": "web_contacts closes no wallets",
+   "workflow": "web_wallet::DBWF_CLOSE_WALLETS",
+   "from": [
+    "Q4.10",
+    "Q4.14"
+   ],
+   "caller": "web_contacts",
+   "public_name": "wallet.close_wallets",
+   "request": {
+    "user": "@enroll_user_case_enrolls"
+   },
+   "given": [
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "path": "request_enroll",
+     "expect": "user_enrolled",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "public_name": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "path": "request_forget",
+     "expect": "settled"
+    }
+   ],
+   "stops_at": "web_wallet::DBWF_CLOSE_WALLETS#GS/command/role",
+   "expect": {
+    "outcome": "refused",
+    "result_class": "refused",
+    "shows": {
+     "message": "Not authorized."
+    },
+    "changes": [],
+    "announces": []
+   }
   }
  ]
 }

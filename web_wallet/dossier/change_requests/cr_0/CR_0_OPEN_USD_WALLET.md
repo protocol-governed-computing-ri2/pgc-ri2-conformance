@@ -53,41 +53,144 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The workflow runs when it hears `event.user_enrolled`, which fills the User_ID, because every enrolled user needs a USD wallet. The wallet operator may also start it for a User_ID. The kind is an optional entry that defaults to USD.
+```yaml
+workflow: Open USD wallet
+why: Every enrolled user needs a USD wallet, and nobody has to ask for it.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `user` | User_ID | Text, kept and compared exactly | Yes | Refused | Refused |
-| `kind` | Kind | USD | No | USD | USD |
+# The wallet operator may open a USD wallet.
+Who may · wallet operator:
+  category: Grant
+  may:
+    who: the wallet operator
+    workflow: open a USD wallet
+  because: enrollment opens a user's first one, and the wallet operator may open one again
+  from: [Q3.2, Q10.16]
 
-### Refusals, checked in row order
+# It starts when "user enrolled" is announced.
+On its own · user enrolled:
+  category: Trigger
+  starts when:
+    event: user enrolled
+  because: every enrolled user needs a USD wallet, and nobody has to ask for it
+  from: [Q4.4]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but the wallet operator asks, outside the event | “Not authorized.” |
-| `rule.own_record` | The user is the wallet operator themselves, as `policy.own_record` says | “You may not open or close a wallet of your own. Ask another wallet operator.” |
-| `rule.only_usd` | The kind is not USD | “This operation opens only USD wallets.” |
+They give:
+  user: {is: a user, if left out: we refuse, means: the User_ID that the wallet opens under}
+  kind: {is: text, if left out: USD, means: "the wallet's kind, USD when the entry is empty"}
 
-### What happens after the checks pass
+# The kind must be USD.
+We check · kind:
+  category: Guard
+  must be:
+    entry: kind
+    value: USD
+  otherwise: "This operation opens only USD wallets."
+  examples:
+    the kind BTC: refused
+  from: [Q4.4, Q10.22]
 
-1. `step.find_user` · The wallet subdomain finds the active user the User_ID names, and opens nothing when no active user has it. After enrollment the check always passes, since the event names the user just enrolled.
-2. `step.open` · The wallet subdomain opens a USD wallet under the User_ID, with a new wallet address, in a run of its own. It announces `event.usd_wallet_opened`.
+# The user must be at "active".
+We check · active user:
+  category: Guard
+  must be at:
+    record: user
+    stages: [active]
+  otherwise: "No user has this User_ID."
+  examples:
+    the User_ID nobody, which we never gave: refused
+  from: [Q4.18, Q10.33]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.opened` | USD wallet opened | “The USD wallet is open.” | A new USD wallet at open |
-| `end.user_unknown` | Refused, user unknown | “No user has this User_ID.” | Nothing |
+# A new wallet is saved, at "open", with the user and the kind.
+# "USD wallet opened" is announced, with the wallet.
+Then, all or nothing:
+  category: Action
+  saved:
+    record: wallet
+    stage: open
+    fields: [user, kind]
+  announced:
+    event: USD wallet opened
+    fields: [wallet]
+  from: [Q4.4, Q8.22]
+
+# They see "The USD wallet is open."
+They see:
+  category: Response
+  says:
+    words: "The USD wallet is open."
+
+# ---- Shared rules that also apply ----
+# Nobody opens or closes their own wallet: Nobody may open a wallet or close a wallet for themselves.
+# First wallet of each kind: When "user enrolled" is announced, we must open a wallet for each kind within a day.
+# With every workflow: No reference in an announcement · No record is deleted · Nobody sees a contact reference.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts with `a1f4e09c` enrolled, so its User_ID holds three wallets.
-2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.opens` | – | The wallet operator opens a USD wallet through `wallet.open_usd` | `end.opened`; the User_ID holds four wallets |
-| `case.only_operator` | – | web_contacts opens a USD wallet through `wallet.open_usd` | `rule.permission` |
-| `case.other_kind` | – | The wallet operator opens a wallet of kind BTC through `wallet.open_usd` | `rule.only_usd` |
-| `case.unknown_user` | No users | The wallet operator opens a USD wallet through `wallet.open_usd` of kind USD for the User_ID `nobody`, which web_wallet never assigns | `end.user_unknown` |
+```yaml
+cases:
+  case.opens:
+    title: The wallet operator opens a USD wallet again
+    caller: Gomer Adams
+    as: the wallet operator
+    start: enrolled
+    request: {user: the user of enroll_user/case.enrolls}
+    then: USD wallet opened
+    keeps: {user: the user of enroll_user/case.enrolls, kind: USD, stage: open}
+    shows: The USD wallet is open.
+    because: without a kind, this workflow opens its own
+    from: [Q10.16]
+  case.kind_given:
+    title: The wallet operator may name the kind
+    caller: Gomer Adams
+    as: the wallet operator
+    start: enrolled
+    request: {user: the user of enroll_user/case.enrolls, kind: USD}
+    then: USD wallet opened
+    keeps: {user: the user of enroll_user/case.enrolls, kind: USD, stage: open}
+    shows: The USD wallet is open.
+    because: it is the kind that this workflow opens
+    from: [Q4.4]
+  case.only_operator:
+    title: web_contacts opens no USD wallet
+    caller: web_contacts
+    start: enrolled
+    request: {user: the user of enroll_user/case.enrolls}
+    refused by: no grant
+    shows: Not authorized.
+    because: enrollment starts it, or the wallet operator does
+    from: [Q10.19]
+  case.own_wallet:
+    title: The wallet operator opens no USD wallet for themselves
+    caller: Gomer Adams
+    as: the wallet operator
+    known as: a1f4e09c
+    start: enrolled
+    request: {user: the user of enroll_user/case.enrolls}
+    refused by: Nobody opens or closes their own wallet
+    shows: You may not open or close a wallet of your own. Ask another wallet operator.
+    because: the ban holds for every way to open a wallet
+    from: [Q3.6]
+  case.other_kind:
+    title: It opens no wallet of another kind
+    caller: Gomer Adams
+    as: the wallet operator
+    start: enrolled
+    request: {user: the user of enroll_user/case.enrolls, kind: BTC}
+    refused by: We check · kind
+    shows: This operation opens only USD wallets.
+    because: each kind has a workflow of its own
+    from: [Q10.22]
+  case.unknown_user:
+    title: No USD wallet opens for a User_ID that we never gave
+    caller: Gomer Adams
+    as: the wallet operator
+    start: no users
+    request: {user: nobody, kind: USD}
+    refused by: We check · active user
+    shows: No user has this User_ID.
+    because: a wallet opens under a known user
+    from: [Q10.33]
+```

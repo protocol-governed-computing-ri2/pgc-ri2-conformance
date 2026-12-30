@@ -7392,7 +7392,21 @@
     "changes": [],
     "announces": [
      "web_contacts::DBWF_LIST_FORGET_REQUESTS#EV/forget_requests_listed"
-    ]
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "contact": "@register_contact_case_wants_wallet",
+       "member": "web_shop",
+       "stage": "asked"
+      },
+      {
+       "contact": "@register_contact_case_wants_wallet",
+       "member": "web_wallet",
+       "stage": "asked"
+      }
+     ]
+    }
    }
   },
   {
@@ -7527,7 +7541,21 @@
     "changes": [],
     "announces": [
      "web_contacts::DBWF_LIST_FORGET_REQUESTS#EV/forget_requests_listed"
-    ]
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "contact": "@register_contact_case_wants_wallet",
+       "member": "web_wallet",
+       "stage": "asked"
+      },
+      {
+       "contact": "@register_contact_case_wants_wallet",
+       "member": "web_wallet",
+       "stage": "overdue"
+      }
+     ]
+    }
    }
   },
   {
@@ -7589,7 +7617,16 @@
     "changes": [],
     "announces": [
      "web_contacts::DBWF_LIST_FORGET_REQUESTS#EV/forget_requests_listed"
-    ]
+    ],
+    "gives_each": {
+     "record": [
+      {
+       "contact": "@register_contact_case_wants_wallet",
+       "member": "web_shop",
+       "stage": "asked"
+      }
+     ]
+    }
    }
   },
   {

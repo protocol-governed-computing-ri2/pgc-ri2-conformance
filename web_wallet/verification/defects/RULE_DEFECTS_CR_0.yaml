@@ -1,0 +1,168 @@
+# Mistakes that somebody could make in web_wallet's rules, and faults that the generator could have. Each one must be noticed.
+# A mistake in the rules stops the build, and `says` holds part of the reason. A fault in an artifact fails a case on the engine, or leaves
+# something in the store that the rules do not. Under `duties`, one workflow fails, and `says` is what the domain then still owes.
+rules:
+  a new kind that no workflow opens:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "values: [ETH, BTC, USD]"
+    to: "values: [ETH, BTC, USD, EUR]"
+    says: no workflow does this for EUR
+  leave to learn, and nothing that web_contacts may start:
+    in: CR_0_ENROLL_USER.md
+    from: "# It starts when web_contacts asks for \"enroll\", giving the reference, and we answer within 1 hour.\nOn its own · web_contacts asks:\n  category: Trigger\n  starts when:\n    member: web_contacts\n    request: enroll\n    fields: [reference]\n    answer within: 1 hour\n  because: KYC accepted the person at web_contacts, and we trust that decision\n  from: [Q3.1, Q4.1]\n\n"
+    to: ""
+    says: "Who may learn · web_contacts: no rule declares the party \"web_contacts\""
+  an enrollment without its guard on the reference:
+    in: CR_0_ENROLL_USER.md
+    from: "# The reference must be given.\nWe check · reference:\n  category: Guard\n  must be:\n    entry: reference\n    value: given\n  otherwise: \"The request holds no reference.\"\n  examples:\n    spaces only: refused, and no wallet opens\n  from: [Q4.1]\n\n"
+    to: ""
+    says: They give says that we refuse a request without the reference, and no guard does
+  a personal list that never says whose wallets it shows:
+    in: CR_0_LIST_MY_WALLETS.md
+    from: "    belonging to: them\n"
+    to: ""
+    says: would see every wallet, whoever it belongs to
+  a personal list for anybody who signed in:
+    in: CR_0_LIST_MY_WALLETS.md
+    from: "    as: user\n    at: active\n"
+    to: ""
+    says: a person could reach every wallet, whoever it is about
+  a personal list for a forgotten user:
+    in: CR_0_LIST_MY_WALLETS.md
+    from: "    at: active\n"
+    to: "    at: forgotten\n"
+    says: the platform finds a person as user at active
+  a wallet operator who may open their own wallet:
+    in: CR_0_OPEN_WALLET.md
+    from: "    workflow: open a wallet\n"
+    to: "    workflow: open a wallet\n    for: anyone, themselves included\n"
+    says: it lets the wallet operator act on their own wallet, and a ban forbids it
+  a ban that leaves out opening:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "acts: [open a wallet, close a wallet]"
+    to: "acts: [close a wallet]"
+    says: no rule says whether the wallet operator may act on their own wallet
+  an announcement with the reference:
+    in: CR_0_ENROLL_USER.md
+    from: "    fields: [user]\n"
+    to: "    fields: [user, reference]\n"
+    says: No reference in an announcement forbids it
+  an answer that shows the reference:
+    in: CR_0_CLOSE_WALLETS.md
+    from: "  says:\n    words: \"Every wallet of this user is closed.\"\n"
+    to: "  answers:\n    value: the user's reference\n"
+    says: Nobody sees a contact reference forbids it
+  a user whom we delete:
+    in: CR_0_FORGET_USER.md
+    from: "    record: user\n    fields: [reference]\n"
+    to: "    what: everything it holds\n"
+    says: No record is deleted forbids it
+  a forgotten user who keeps the reference:
+    in: CR_0_FORGET_USER.md
+    from: "  erased:\n    record: user\n    fields: [reference]\n"
+    to: ""
+    says: no workflow erases it
+  an ETH workflow that opens another kind:
+    in: CR_0_OPEN_ETH_WALLET.md
+    from: "if left out: ETH"
+    to: "if left out: USD"
+    says: no workflow does this for ETH
+  an ETH workflow that refuses ETH:
+    in: CR_0_OPEN_ETH_WALLET.md
+    from: "    value: ETH\n"
+    to: "    value: BTC\n"
+    says: "enroll_user/case.enrolls: the case says"
+  a wallet for a user whom nobody checks:
+    in: CR_0_OPEN_WALLET.md
+    from: "    stages: [active]\n"
+    to: "    stages: [active, forgotten]\n"
+    says: "open_wallet/case.forgotten_user: the case says refused by We check · active user"
+  wallets that close under an active user:
+    in: CR_0_CLOSE_WALLETS.md
+    from: "    stages: [forgotten]\n"
+    to: "    stages: [active, forgotten]\n"
+    says: "close_wallets/case.still_active"
+  a case that does not say who the person is here:
+    in: CR_0_LIST_MY_WALLETS.md
+    from: "    caller: Bachi Peachy\n    known as: a1f4e09c\n    start: enrolled\n"
+    to: "    caller: Bachi Peachy\n    start: enrolled\n"
+    says: say what Bachi Peachy is known as here
+  a list longer than the rule allows a number to be:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "    number: \"100\"\n"
+    to: "    number: a hundred\n"
+    says: "this is no number"
+artifacts:
+  a person's list without their user:
+    in: DBWF_LIST_MY_WALLETS
+    from: "      account: {record_type: web_wallet::DPRT_USER, field: reference, if_none: refuse}\n"
+    to: ""
+  a wallet that belongs to nobody:
+    in: DPRT_WALLET
+    from: "  object_owner: user\n"
+    to: ""
+  a list that still shows closed wallets:
+    in: DBWF_LIST_WALLETS
+    from: "states: [open]"
+    to: "states: [open, closed]"
+  a list that does not say whose wallet it is:
+    in: DBWF_LIST_WALLETS
+    from: "visible: [kind, user]"
+    to: "visible: [kind]"
+  a list that ends too soon:
+    in: DBWF_LIST_MY_WALLETS
+    from: "at_most: 100"
+    to: "at_most: 3"
+  a wallet operator who opens their own USD wallet:
+    in: DPCN_WEB_WALLET
+    from: "operations: [open_usd_wallet]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator."
+    to: "operations: [open_usd_wallet]\n      own_record: allowed"
+  a blank reference that enrolls somebody:
+    in: DPCN_WEB_WALLET
+    from: "check: \"reference != ''\""
+    to: "check: \"reference != 'nothing'\""
+  an active user whose wallets close:
+    in: DBWF_CLOSE_WALLETS
+    from: "states: [forgotten]"
+    to: "states: [forgotten, active]"
+  a forgotten user's wallets that nobody closes:
+    in: DBWF_CLOSE_WALLETS
+    from: "web_wallet::DBWF_FORGET_USER#EV/settled"
+    to: "web_wallet::DBWF_ENROLL_USER#EV/user_enrolled"
+  a USD wallet that opens as an ETH wallet:
+    in: DBWF_OPEN_USD_WALLET
+    from: "when_empty: USD"
+    to: "when_empty: ETH"
+  an unknown reference that gets another answer:
+    in: DBWF_FORGET_USER
+    from: "{outcome: [updated, not_found, out_of_state], next: {end: settled}}"
+    to: "{outcome: [updated, out_of_state], next: {end: settled}}\n        - {outcome: not_found, next: {end: refused}}"
+  other words:
+    in: DBWF_OPEN_ETH_WALLET
+    from: "says: No user has this User_ID."
+    to: "says: This user is forgotten."
+duties:
+  ETH and BTC open, and USD fails:
+    in: DBWF_OPEN_USD_WALLET
+    from: "when_empty: USD"
+    to: "when_empty: ETH"
+    after: [enroll_user/case.enrolls]
+    says: 2 met, 1 owed, 0 over
+  a retry that fails too, and moves no deadline:
+    in: DBWF_OPEN_USD_WALLET
+    from: "when_empty: USD"
+    to: "when_empty: ETH"
+    after: [enroll_user/case.enrolls, open_usd_wallet/case.other_kind]
+    says: 2 met, 1 owed, 0 over
+  the wallet operator opens the USD wallet by hand:
+    in: DBWF_OPEN_USD_WALLET
+    from: "when_empty: USD"
+    to: "when_empty: ETH"
+    after: [enroll_user/case.enrolls, open_usd_wallet/case.kind_given]
+    says: 3 met, 0 owed, 0 over
+  the user is forgotten before their USD wallet opens:
+    in: DBWF_OPEN_USD_WALLET
+    from: "when_empty: USD"
+    to: "when_empty: ETH"
+    after: [enroll_user/case.enrolls, forget_user/case.forgets]
+    says: 2 met, 0 owed, 1 over

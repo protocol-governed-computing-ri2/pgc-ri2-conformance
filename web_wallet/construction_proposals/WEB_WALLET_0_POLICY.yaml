@@ -1,0 +1,16 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_WALLET_0_POLICY
+name: web_wallet.0@signed_federated.0
+baseline: 55ba1536ab2f31352d7ab267f65e90804d89a402f64c046372734719eb4c92cf
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
+  policy:
+candidates:
+  - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: 3c048ebaf0e51cdc3d35ceea85eb2eee953920661e7396b191d88e3ad990d4f7}
+  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 06db0a1e2ccf7481faca51aa6f76c6711abbae54e0fe09c8eade8ae0b0be86ab}
+  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: 3c8f2c2052c3f23c0299a421bc1e07104178db91dbf405811dc2e4d2e27e1c59}
+  - {identity: web_wallet::DPRT_USER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_USER.yaml, sha256: fd43113224e28dbabc4585c47b658396b50daf8f085cc7dc3c915b64455e6a8e}
+  - {identity: web_wallet::DPRT_WALLET, file: ../registry/domain-policy/RECORD_TYPE/DPRT_WALLET.yaml, sha256: 2c4522e9665f396e1a826e14053aa5f82d0e9b623c12140428e67983c544e869}
+  - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: a94273dc5a1a0e89d51339842f7fbc24f37992a060a629b47d58c2cf4ce45489}
+  - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: 6c9452825bacd9bf0aac032270caf35b16ca6aeef912732acf6e0f3206c6d9c3}

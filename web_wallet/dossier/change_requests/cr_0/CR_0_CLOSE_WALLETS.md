@@ -57,40 +57,118 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The workflow runs when it hears `event.settled`, which fills the User_ID. The wallet operator may also start it by hand for a forgotten user.
+```yaml
+workflow: Close wallets
+why: A forgotten user's wallets close on their own, and nobody has to ask for it.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `user` | User_ID | Text, kept and compared exactly | Yes | Refused | Refused |
+# The wallet operator may close wallets.
+Who may · wallet operator:
+  category: Grant
+  may:
+    who: the wallet operator
+    workflow: close wallets
+  because: they close on their own, and the wallet operator closes by hand any that did not
+  from: [Q3.2, Q4.14]
 
-### Refusals, checked in row order
+# It starts when "settled" is announced.
+On its own · settled:
+  category: Trigger
+  starts when:
+    event: settled
+  because: nobody may use a wallet once its user is forgotten, and nobody has to ask for it
+  from: [Q4.15]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | Anyone but the wallet operator asks, outside the event | “Not authorized.” |
-| `rule.own_record` | The user is the wallet operator themselves, as `policy.own_record` says | “You may not open or close a wallet of your own. Ask another wallet operator.” |
+They give:
+  user: {is: a user, if left out: we refuse, means: the User_ID of a forgotten user}
 
-### What happens after the checks pass
+# The user must be at "forgotten".
+We check · forgotten user:
+  category: Guard
+  must be at:
+    record: user
+    stages: [forgotten]
+  otherwise: "No forgotten user has this User_ID."
+  examples:
+    an active user: refused, and their wallets stay open
+  from: [Q4.14, Q6.6, Q10.35]
 
-1. `step.find_user` · The wallet subdomain finds the forgotten user the User_ID names, and closes nothing when no forgotten user has it. So an active user's wallets stay open.
-2. `step.close` · The wallet subdomain closes every open wallet under the User_ID, all in one commit. It announces `event.wallets_closed`. No wallet opens after that, because every opening needs an active user.
+# Every wallet of the user moves to "closed".
+# "wallets closed" is announced.
+Then, all or nothing:
+  category: Action
+  moves:
+    every: wallet
+    of: user
+    stage: closed
+  announced:
+    event: wallets closed
+  from: [Q4.15, Q6.8, Q8.30]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.closed` | Wallets closed | “Every wallet of this user is closed.” | Each open wallet of the user moves to closed. When none is open, nothing changes |
-| `end.no_forgotten_user` | Refused, no forgotten user | “No forgotten user has this User_ID.” | Nothing |
+# They see "Every wallet of this user is closed."
+They see:
+  category: Response
+  says:
+    words: "Every wallet of this user is closed."
+
+# ---- Shared rules that also apply ----
+# Nobody opens or closes their own wallet: Nobody may open a wallet or close a wallet for themselves.
+# With every workflow: No reference in an announcement · No record is deleted · Nobody sees a contact reference.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts with `a1f4e09c` enrolled, so its User_ID holds three wallets.
-2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.none_left` | `forget_user/case.forgets` | The wallet operator closes the wallets of the forgotten user again | `end.closed`; nothing is left to close |
-| `case.own_wallets` | web_contacts knows the wallet operator as `a1f4e09c` | The wallet operator closes the wallets of its User_ID | `rule.own_record` |
-| `case.still_active` | – | The wallet operator closes the wallets of an active user | `end.no_forgotten_user`; the wallets stay open |
-| `case.only_operator` | `forget_user/case.forgets` | web_contacts closes the wallets of the forgotten user | `rule.permission` |
-| `case.none_opens_after` | `forget_user/case.forgets` | The wallet operator opens another ETH wallet for the forgotten user | `open_wallet/end.user_unknown` |
+```yaml
+cases:
+  case.none_left:
+    title: Closing the wallets again changes nothing
+    caller: Gomer Adams
+    as: the wallet operator
+    start: forgotten
+    request: {user: the user of enroll_user/case.enrolls}
+    then: wallets closed
+    shows: Every wallet of this user is closed.
+    because: they closed on their own when the user was forgotten, so none is left
+    from: [Q4.14, Q4.15]
+  case.own_wallets:
+    title: The wallet operator closes no wallets of their own
+    caller: Gomer Adams
+    as: the wallet operator
+    known as: a1f4e09c
+    start: enrolled
+    request: {user: the user of enroll_user/case.enrolls}
+    refused by: Nobody opens or closes their own wallet
+    shows: You may not open or close a wallet of your own. Ask another wallet operator.
+    because: web_contacts knows them by the reference that this user holds
+    from: [Q3.6, Q4.14]
+  case.still_active:
+    title: Nobody closes the wallets of an active user
+    caller: Gomer Adams
+    as: the wallet operator
+    start: enrolled
+    request: {user: the user of enroll_user/case.enrolls}
+    refused by: We check · forgotten user
+    shows: No forgotten user has this User_ID.
+    because: the user is active, so their wallets stay open
+    from: [Q10.35]
+  case.unknown_user:
+    title: A User_ID that we never gave gets the same words
+    caller: Gomer Adams
+    as: the wallet operator
+    start: enrolled
+    request: {user: nobody}
+    refused by: We check · forgotten user
+    shows: No forgotten user has this User_ID.
+    because: nothing shows whether an active user or nobody holds it
+    from: [Q4.14]
+  case.only_operator:
+    title: web_contacts closes no wallets
+    caller: web_contacts
+    start: forgotten
+    request: {user: the user of enroll_user/case.enrolls}
+    refused by: no grant
+    shows: Not authorized.
+    because: the event closes them, or the wallet operator does
+    from: [Q4.10, Q4.14]
+```

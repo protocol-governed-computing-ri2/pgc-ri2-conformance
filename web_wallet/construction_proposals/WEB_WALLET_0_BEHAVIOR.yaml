@@ -1,0 +1,23 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_WALLET_0_BEHAVIOR
+name: web_wallet.0@signed_federated.0
+baseline: f2400f0f8272eb828824cfc09602e6c8fa5d70f9a8aec2293866efd0a1d6a6a4
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
+  policy:
+candidates:
+  - {identity: web_wallet::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 3135fd609f3187e872557d28842885d02953691205317c2ebc9ac5f9d539338b}
+  - {identity: web_wallet::DBAC_WALLET_OPERATOR, file: ../registry/domain-behavior/ACTOR/DBAC_WALLET_OPERATOR.yaml, sha256: ed5d3af7fbf2551e06e8ceea5a5f11fd2dbf59d5181ac3ea4b78a2048ebc0509}
+  - {identity: web_wallet::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 1fcca7745f97ee4813886762b96ff2533c0a1db1bdfd35f82e0f8ae46e6ab6ff}
+  - {identity: web_wallet::DBSC_ENROLL, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_ENROLL.yaml, sha256: c25f19ef58d54822ec5dc3dd54de0698c905dcf566c5fb25a8ba9d859a653d50}
+  - {identity: web_wallet::DBSC_FORGET, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_FORGET.yaml, sha256: 5fef54172ddd618dd5aac58c1f81d6d4db7308b7476f99211fb9ad7191b668b4}
+  - {identity: web_wallet::DBWF_CLOSE_WALLETS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CLOSE_WALLETS.yaml, sha256: d5e5b93656a6ffc0feec4ee0107af4a3969c98f63b934a6cb6975c047296eb20}
+  - {identity: web_wallet::DBWF_ENROLL_USER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ENROLL_USER.yaml, sha256: 9add9e9cad8427cc9ea0119bfe359c81b6956c83d4e4ed2351a1bf01512747ad}
+  - {identity: web_wallet::DBWF_FORGET_USER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_FORGET_USER.yaml, sha256: 68c432dc224a4ea8a8771d8e3e2ff5b649d4cec1667cf34b754757abeeca45ce}
+  - {identity: web_wallet::DBWF_LIST_MY_WALLETS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_MY_WALLETS.yaml, sha256: 5844229ae2af32171baaae05c0f7a483143ea9e2291a832289c4acd72c28273a}
+  - {identity: web_wallet::DBWF_LIST_WALLETS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_WALLETS.yaml, sha256: 537a844367125f5c78bee12f06b741b570095de9a661c8ec32b01108705f7b1d}
+  - {identity: web_wallet::DBWF_OPEN_BTC_WALLET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_OPEN_BTC_WALLET.yaml, sha256: 4801f7ff7abd78d97162637ba1c209d9bd741036426c27dfdabedcba34d00222}
+  - {identity: web_wallet::DBWF_OPEN_ETH_WALLET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_OPEN_ETH_WALLET.yaml, sha256: 76c143a7d12f0cd057c5e1a4fc8999422c4c09a91312c028b4352164bec2c87a}
+  - {identity: web_wallet::DBWF_OPEN_USD_WALLET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_OPEN_USD_WALLET.yaml, sha256: fc906c12c5f9450b94e798ebd468b3ba3db6b12ec4bcd8cba8662505083ab9ca}
+  - {identity: web_wallet::DBWF_OPEN_WALLET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_OPEN_WALLET.yaml, sha256: 72d39e6394660e4c9d6418b78e4d320ba26e4fca3cde7dd3c507795e7e2453d7}

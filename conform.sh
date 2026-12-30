@@ -8,7 +8,7 @@
 #   add --serial to either                        run the streams one after another, to read a failure in order
 #
 # After the platforms seal, the platform's own checks run and the five members build at once, each in
-# a stream of its own. Then the federation, web_contacts' planted mistakes, the web interface,
+# a stream of its own. Then the federation, the planted mistakes, the web interface,
 # the release test and the other store format run at once. Last come the regenerated files and the
 # measures. Each stream prints its lines whole, in a fixed order. One run holds the workspace at a
 # time: a second run refuses to start.
@@ -21,17 +21,18 @@
 # the platform's planted defects through both readers, and checks that each proof a constitution cites
 # is a test that exists.
 #
-# web_contacts and web_mail_client build from the rules in their change requests (pgc-ri2-transformation/tools/rules/).
-# Their registries and cases must equal what the rules give, and their owners must have approved them.
-# web_contacts' two releases seal one on the other, the cases of each run, and after each case the store must hold what the
-# rules leave there. Then it runs the refusals of a stale sentence and of a missing, wrong or outdated
-# approval, the state cases (SW), the scenario, and the planted mistakes in its rules and artifacts.
-# web_wallet, web_shop and web_fun hold one change request each. They still build from
-# their translations (pgc-ri2-transformation/tools/build.py), until each moves to rules.
+# web_contacts, web_mail_client and web_wallet build from the rules in their change requests
+# (pgc-ri2-transformation/tools/rules/). Their owners must have approved the rules, and their
+# registries and cases must equal what the rules give. Every case runs, and the store must then hold what the
+# rules leave there. Each mistake planted in the rules or the artifacts must be noticed.
+# web_contacts seals its two releases one on the other. It also runs the refusals of a stale sentence and of
+# a missing, wrong or outdated approval, the state cases (SW) and the scenario.
+# web_shop and web_fun still build from their translations (pgc-ri2-transformation/tools/build.py), until
+# each moves to rules. The checks of a ledger and of a release package run on them.
 #
 # The web federation then seals its two manifest versions on those releases, and runs its planted
 # defects, its recovery, privacy, enrollment and forgetting cases (SF), the same cases over the
-# link, and one server that runs the four members.
+# link, and one server that runs the four members. After the federation's story, web_wallet must owe nobody a wallet.
 #
 # The platform declares the format of its stores (C3-4), and every check above uses that one. So the
 # script also builds web_contacts on a copy of the platform that declares the other format, and runs
@@ -268,6 +269,7 @@ join_streams() {
 SNAP=$INTO/snapshots/signed_federated.0/web_contacts/releases/0/binding
 MD=$C/web_mail_client
 WD=$C/web_wallet
+WCR=$WD/dossier/change_requests/cr_0
 SD=$C/web_shop
 FD=$C/web_fun
 F=$C/web
@@ -356,24 +358,14 @@ check "the inspector gives the fuel each component of web_mail_client used, with
 
 stream_wallet() {
 section "web_wallet"
-CRW=$WD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
-check "web_wallet CR_0's contracts read clean: every clause carries a permanent name" "clauses in 10 contracts" \
-  python3 -I "$T/change_request/contract.py" "$CRW"
-check "every web_wallet name survives a new note, heading, message and refusal" "contract cases: 9 run, 0 failed" \
-  python3 -I "$T/tests/contract_cases.py" "$WD" open_wallet rule.valid_kind
-check "web_wallet's CR_0 checks clean" " 0 problems" \
-  python3 -I "$T/change_request/check_cr.py" "$CRW" "$W" "$TMP/carry_wallet"
-check "web_wallet's release 0 builds from CR_0: enrollment opens one ETH, one BTC and one USD wallet, a person lists their own, and a forgotten user keeps no link to the person while one run closes their wallets" "^release [0-9a-f]{64}" \
-  python3 -I "$T/build.py" domain "$WD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/wallet_releases"
-R0=$TMP/wallet_releases/$(ls "$TMP/wallet_releases" | head -1)
-check "web_wallet's package verifies, runs from an empty folder and traces every artifact to its ledger, and each altered copy is refused" "^[0-9]+ cases, 0 failed" \
-  python3 -I "$T/tests/release_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$X/run-cases" "$R0" --fuel $FUEL --trust "$TRUSTED"
-check "the inspector draws each reading view of web_wallet as the authoring tool does" "^[0-9]+ views, 0 failed" \
-  python3 -I "$T/tests/view_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$R0"
-check "construction refuses a start path with no trigger, and one whose condition its constitution lacks" "cases, 0 failed" \
-  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WD $PL $W $WD/verification/defects/BUILD_DEFECTS.json"
-check "the build refuses each planted breach of a ledger law in web_wallet's CR_0: subdomains and links" "cases, 0 failed" \
-  bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $WD $PL $W $WD/verification/defects/CR_DEFECTS.json"
+WAL=$TMP/wallet
+check "web_wallet builds from its rules, which their owner approved: enrollment opens one ETH, one BTC and one USD wallet, a person lists their own, and a forgotten user keeps no link to the person while one run closes their wallets" "^[0-9]+ artifacts and [0-9]+ cases" \
+  python3 -I "$RULES/generate.py" build "$WCR" --ri2 "$W" --into "$WAL/0"
+check "web_wallet's registry and cases are what its rules give" "^the same$" bash -c \
+  "diff -r -x .DS_Store '$WAL/0/registry' '$WD/registry' && for f in RUN STORE; do diff '$WAL/0/verification/'\$f'_CASES_WEB_WALLET.json' '$WD/verification/' || exit 1; done; echo the same"
+check "it seals, every case runs as its rules say, and each store then holds what the rules leave" "^sealed [0-9a-f]{64}" \
+  python3 -I "$RULES/checks/seal_and_run.py" "$W" "$WAL/sealed" "$WAL/0" --store "$INTO"
+cp "$WAL"/sealed/web_wallet/construction_proposals/*.yaml "$WD/construction_proposals/"
 # the owner assigns and revokes the role in a store of its own; only the owner may, and only a role
 # the domain declares (`3g` §5)
 WW=$INTO/snapshots/signed_federated.0/web_wallet/releases/0/binding
@@ -381,13 +373,6 @@ RD=$TMP/wallet_roles
 mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW" --data "$RD" > /dev/null 2>&1
 check "the inspector answers what web_wallet's release declares, and refuses every other question" "^[0-9]+ cases, 0 failed" \
   python3 -I "$T/tests/inspector_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$WW"
-stale_wallet() {
-  local c=$TMP/copies/wallet_stale
-  mkdir -p "$c" && cp -R "$WD" "$c/"
-  sed -i.bak 's/refuses_with: You may not open or close a wallet of your own\./refuses_with: Not your own wallet./' "$c/web_wallet/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_WALLET.yaml"
-  python3 -I "$T/build.py" domain "$c/web_wallet" --platform "$PL" --workspace "$W" --into "$c/into" 2>&1; true
-}
-check "the build refuses a ledger the contracts no longer project" "differs from what change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md projects" stale_wallet
 OWNER=owner@omnibachi.org
 GOMER=gomer.adams@omnibachi.org
 held_run() { "$X/run" "$WW" wallet.list --signed-in "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL; }
@@ -406,7 +391,7 @@ check "web_wallet's store keeps each holding under a keyed reference, and no sig
   bash -c "grep -rq gomer '$RD' && echo plain || echo keyed"
 check "the runtime refuses a wallet operator who opens a wallet for themselves (G8), and lets them open one for somebody else" "cases, 0 failed" \
   python3 -I "$T/tests/runtime_cases.py" "$X/run-state-cases" "$WW" "$WD/verification/defects/RUNTIME_DEFECTS.json" --evidence "$INTO/evidence" --fuel $FUEL
-check "each person lists only their own wallets, every list keeps the order the wallets opened in, and a filter compares exactly (SW)" "cases run, 0 failed" \
+check "web_wallet's state cases pass: whose wallets a list shows, in which order and how many, and what a request leaves that arrives twice, stops halfway or meets a forgotten user (SW)" "cases run, 0 failed" \
   "$X/run-state-cases" "$WW" "$WD/verification/STATE_CASES_WEB_WALLET.json" --evidence "$INTO/evidence" --fuel $FUEL
 }
 
@@ -421,6 +406,11 @@ check "web_shop's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRS" "$W" "$TMP/carry_shop"
 check "web_shop's release 0 builds from CR_0: a wallet holder joins and owns their orders, a cancelled order stays and frees its unit, and a forgotten customer's orders stay" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$SD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/shop_releases"
+RS0=$TMP/shop_releases/$(ls "$TMP/shop_releases" | head -1)
+check "web_shop's package verifies, runs from an empty folder and traces every artifact to its ledger, and each altered copy is refused" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/release_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$X/run-cases" "$RS0" --fuel $FUEL --trust "$TRUSTED"
+check "the inspector draws each reading view of web_shop as the authoring tool does" "^[0-9]+ views, 0 failed" \
+  python3 -I "$T/tests/view_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$RS0"
 check "construction refuses each planted breach of an event path, a join or a deadline" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $SD $PL $W $SD/verification/defects/BUILD_DEFECTS.json"
 # the owner gives Isha the shopkeeper role; the warehouse role is kept apart from it, so the owner
@@ -443,7 +433,7 @@ stream_fun() {
 section "web_fun"
 CRF=$FD/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
 GAME=$INTO/snapshots/signed_federated.0/web_fun/releases/0/binding
-check "web_fun's contracts read clean: every clause carries a permanent name" "clauses in 2 contracts" \
+check "web_fun CR_0's contracts read clean: every clause carries a permanent name" "clauses in 2 contracts" \
   python3 -I "$T/change_request/contract.py" "$CRF"
 check "every web_fun name survives a new note, heading, message and refusal" "contract cases: 9 run, 0 failed" \
   python3 -I "$T/tests/contract_cases.py" "$FD" compute_sequence rule.valid_start
@@ -451,6 +441,13 @@ check "web_fun's CR_0 checks clean" " 0 problems" \
   python3 -I "$T/change_request/check_cr.py" "$CRF" "$W" "$TMP/carry_fun"
 check "web_fun's release 0 builds from CR_0: the Collatz game runs its 28 cases, the planted loop included, and only a person who holds the collatz user role plays" "^release [0-9a-f]{64}" \
   python3 -I "$T/build.py" domain "$FD" --platform "$PL" --workspace "$W" --into "$INTO" --package "$TMP/fun_releases"
+stale_fun() {
+  local c=$TMP/copies/fun_stale
+  mkdir -p "$c" && cp -R "$FD" "$c/"
+  sed -i.bak 's/refuses_with: Enter a positive integer\./refuses_with: Enter a number./' "$c/web_fun/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_FUN.yaml"
+  python3 -I "$T/build.py" domain "$c/web_fun" --platform "$PL" --workspace "$W" --into "$c/into" 2>&1; true
+}
+check "the build refuses a ledger the contracts no longer project" "differs from what change_requests/cr_0/CR_0_PARENT_WEB_FUN.md projects" stale_fun
 check "the build refuses each planted breach of a ledger law in web_fun's CR_0: capability bindings" "cases, 0 failed" \
   bash -c "cd $W/pgc-ri2-transformation && python3 -I tools/tests/build_cases.py $FD $PL $W $FD/verification/defects/CR_DEFECTS.json"
 check "construction refuses a realization binding that gives its component no base fuel" "cases, 0 failed" \
@@ -461,14 +458,16 @@ check "the game's scenario leaves its trail and its result log in data/web_fun" 
   "$X/run-scenario" "$GAME" "$FD/verification/SCENARIO_WEB_FUN.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 }
 
-# web_contacts' planted mistakes run beside the federation: they read only its change requests, and write
+# the planted mistakes run beside the federation: they read only the change requests, and write
 # only to scratch folders
 stream_defects() {
-section "web_contacts' planted mistakes"
-planted() { python3 -I "$RULES/checks/check_planted.py" "$CRS_WC/$1" "$D/verification/defects/$2.yaml" --ri2 "$W" --scratch "$TMP/planted_$2"; }
-check "construction refuses each fault planted in web_contacts' artifacts, under the condition it breaks" "^([0-9]+) of \\1 planted mistakes are noticed" planted cr_0 CONSTRUCTION_DEFECTS_CR_0
-check "each mistake planted in CR_0's rules stops the build, and each other fault in its artifacts fails a case or shows in a store" "^([0-9]+) of \\1 planted mistakes are noticed" planted cr_0 RULE_DEFECTS_CR_0
-check "each mistake planted in CR_1 is noticed the same way" "^([0-9]+) of \\1 planted mistakes are noticed" planted cr_1 RULE_DEFECTS_CR_1
+section "the planted mistakes of web_contacts and web_wallet"
+planted() { python3 -I "$RULES/checks/check_planted.py" "$C/$1/dossier/change_requests/$2" "$C/$1/verification/defects/$3.yaml" --ri2 "$W" --scratch "$TMP/planted_$1_$3"; }
+check "construction refuses each fault planted in web_contacts' artifacts, under the condition it breaks" "^([0-9]+) of \\1 planted mistakes are noticed" planted web_contacts cr_0 CONSTRUCTION_DEFECTS_CR_0
+check "each mistake planted in web_contacts' CR_0 stops the build, and each other fault in its artifacts fails a case or shows in a store" "^([0-9]+) of \\1 planted mistakes are noticed" planted web_contacts cr_0 RULE_DEFECTS_CR_0
+check "each mistake planted in web_contacts' CR_1 is noticed the same way" "^([0-9]+) of \\1 planted mistakes are noticed" planted web_contacts cr_1 RULE_DEFECTS_CR_1
+check "construction refuses a start path with no trigger, and each other fault planted in web_wallet's artifacts, under the condition it breaks" "^([0-9]+) of \\1 planted mistakes are noticed" planted web_wallet cr_0 CONSTRUCTION_DEFECTS_CR_0
+check "each mistake planted in web_wallet's rules stops the build, each other fault in its artifacts is noticed, and a wallet that failed to open stays owed" "^([0-9]+) of \\1 planted mistakes are noticed" planted web_wallet cr_0 RULE_DEFECTS_CR_0
 check "the runtime refuses a caller who names another person's record (G3) and a caller who only states their name (G6), and a run that stops halfway leaves nothing (K6)" "cases, 0 failed" \
   python3 -I "$T/tests/runtime_cases.py" "$X/run-state-cases" "$SNAP" "$D/verification/defects/RUNTIME_DEFECTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 }
@@ -530,6 +529,8 @@ federation_probe() {
 }
 check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
   "^serve takes both members" federation_probe
+check "after the federation's story, web_wallet owes nobody a wallet: every person it enrolled got one of each kind" "^[1-9][0-9]* met, 0 owed, 0 over$" \
+  python3 -I "$RULES/duties.py" "$WCR" --ri2 "$W" --data "$INTO/data/federations/web/web_wallet"
 # the runtime chooses in which order members take deliveries, how often it relays, and when it notices a
 # deadline. The same story has to leave the same records whatever it chooses
 varied_probe() {
@@ -871,8 +872,8 @@ check "every decision this regression recorded follows again from its record and
   python3 -I "$T/evidence/rejudge_records.py" "$INTO/snapshots" "$INTO/evidence" --plant
 check "every planted defect is refused and every removed rule noticed" "^escapes: 0 unplanned" \
   python3 -I "$T/tests/measures.py" "$W/pgc-ri2-transformation/catalogs/COHERENCE_LAWS.md" "$TMP/out" --repeats format \
-  --run-cases "$C/web_wallet/verification/RUN_CASES_WEB_WALLET.json" "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" "$C/web_fun/verification/RUN_CASES_WEB_FUN.json" \
-  --defects "$WD/verification/defects/BUILD_DEFECTS.json" "$SD/verification/defects/BUILD_DEFECTS.json" "$FD/verification/defects/BUILD_DEFECTS.json" "$WD/verification/defects/CR_DEFECTS.json" "$FD/verification/defects/CR_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json" "$F/verification/defects/MEMBER_EVENT_DEFECTS.json" "$D/verification/defects/RELEASE_DEFECTS.json" "$D/verification/defects/RUNTIME_DEFECTS.json" "$WD/verification/defects/RUNTIME_DEFECTS.json" "$SD/verification/defects/RUNTIME_DEFECTS.json"
+  --run-cases "$C/web_shop/verification/RUN_CASES_WEB_SHOP.json" "$C/web_fun/verification/RUN_CASES_WEB_FUN.json" \
+  --defects "$SD/verification/defects/BUILD_DEFECTS.json" "$FD/verification/defects/BUILD_DEFECTS.json" "$FD/verification/defects/CR_DEFECTS.json" "$F/verification/defects/FEDERATION_DEFECTS.json" "$F/verification/defects/MEMBER_EVENT_DEFECTS.json" "$D/verification/defects/RELEASE_DEFECTS.json" "$D/verification/defects/RUNTIME_DEFECTS.json" "$WD/verification/defects/RUNTIME_DEFECTS.json" "$SD/verification/defects/RUNTIME_DEFECTS.json"
 sed 's/^/      /' "$TMP/out/$STREAM-$NCHK.txt"
 
 section_end
