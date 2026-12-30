@@ -1,0 +1,146 @@
+# Mistakes that somebody could make in web_fun's rules, and faults that the generator could have. Each one must be noticed.
+rules:
+  a step that gives the same number again:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "of it, an odd number into 3 times it plus 1]"
+    to: "of it, an odd number into 1 times it]"
+    says: "the rules say stopped by a loop"
+  a step that forgets to add 1:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "3 times it plus 1]"
+    to: "3 times it]"
+    says: "compute_sequence/case.seven"
+  a step for even numbers alone:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "numbers: [an even number into half of it, an odd number into 3 times it plus 1]"
+    to: "numbers: [an even number into half of it]"
+    says: "what becomes of an even number, and once of an odd one"
+  a step that the machine does not know:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "into 3 times it plus 1]"
+    to: "into its square]"
+    says: "the machine knows no phrase"
+  a sequence that could go on forever:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "ends when: [it reaches 1, a number comes twice, the step budget runs out, a number is too large]"
+    to: "ends when: [it reaches 1, a number is too large]"
+    says: "could go on forever"
+  a sequence that no rule keeps small:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "the step budget runs out, a number is too large]"
+    to: "the step budget runs out]"
+    says: "no ending says when a number is too large"
+  a larger number than the platform carries:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "condition: it is more than 9007199254740991"
+    to: "condition: it is more than 9007199254740992"
+    says: "the platform carries none above"
+  a smaller limit:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "condition: it is more than 9007199254740991"
+    to: "condition: it is more than 50"
+    says: "the rules say stopped, number too large"
+  a budget that ends the game before 1 does:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "ends when: [it reaches 1, a number comes twice, the step budget runs out,"
+    to: "ends when: [the step budget runs out, a number comes twice, it reaches 1,"
+    says: "case.last_allowed_step"
+  an ending without a response:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "They see · stopped, number too large:\n  category: Response\n  says:\n    when: a number is too large\n    words: \"Number too large to continue.\"\n    card: result\n  from: [Q4.4]\n\n"
+    to: ""
+    says: "may end because a number is too large, and no rules say what they see then"
+  two responses for one ending:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "    when: a number comes twice\n"
+    to: "    when: the step budget runs out\n"
+    says: "no rules say what they see then"
+  a default budget of another size:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "if left out: \"1000\""
+    to: "if left out: \"100\""
+    says: "compute_sequence/case.seven"
+  a start that may be any text:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "start: {is: a positive integer,"
+    to: "start: {is: text,"
+    says: "needs a whole number from 1 as the start"
+  a log that never gets the largest value:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "fields: [start, step budget, sequence, largest value]"
+    to: "fields: [start, step budget, sequence]"
+    says: "the platform has lost it by then"
+  a log that may lose an entry:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "The log only grows:\n  category: Constraint\n  never deleted:\n    what: an entry of the result log\n  because: a person cleans up the log by hand\n  from: [Q5.1, Q6.1]\n\n"
+    to: ""
+    says: "no rule says that we never delete an entry of it"
+  a lost entry that claims nothing was done:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "so: nobody knows whether it was done"
+    to: "so: nothing was done"
+    says: "exactly the answer that the door calls unknown"
+  an answer of the log that nobody explains:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "    answer: not saved\n"
+    to: "    answer: full\n"
+    says: "do not name the same answers"
+  an announcement that names the start:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "    event: sequence computed\n"
+    to: "    event: sequence computed\n    fields: [start]\n"
+    says: "Nothing of a result in an announcement forbids it"
+  a way to pick a number that the machine does not know:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "    the: largest\n"
+    to: "    the: middle\n"
+    says: "no rule declares the way to pick a number \"middle\""
+  words that no case shows:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "words: \"Result not saved.\""
+    to: "words: \"Lost.\""
+    says: "the case shows \"Result not saved.\""
+  a zero that counts as positive:
+    in: CR_0_PARENT_WEB_FUN.md
+    from: "tests: [only digits and no 0 at the start between any spaces]"
+    to: "tests: [at most 25 characters]"
+    says: "needs a whole number from 1"
+artifacts:
+  a component that gives the start again after each step:
+    in: implementation/sequence/src/lib.rs
+    from: "        next = after(next);"
+    to: "        next = first;"
+    says: "outcome `a_number_comes_twice` leads to stopped_by_a_loop"
+  a component with a limit that is one too low:
+    in: implementation/sequence/src/lib.rs
+    from: "if next > 9007199254740991 {"
+    to: "if next >= 9007199254740991 {"
+    says: "no output equals what the case gives"
+  a component that takes one step too many:
+    in: implementation/sequence/src/lib.rs
+    from: "budget.saturating_add(1)"
+    to: "budget.saturating_add(2)"
+    says: "no output equals what the case gives"
+  a component that keeps the default to itself:
+    in: implementation/sequence/src/lib.rs
+    from: "\"step_budget\", \"1000\")"
+    to: "\"step_budget\", \"10\")"
+    says: "expects `sequence_computed`"
+  a component that saves without a word about a failure:
+    in: implementation/compute_sequence/src/lib.rs
+    from: "(\"not_mutated\", \"not_saved\", \"Result not saved.\")"
+    to: "(\"not_mutated\", \"saved\", \"\")"
+    says: "expects `not_saved`"
+  other words for a number that is too large:
+    in: DBWF_COMPUTE_SEQUENCE
+    from: "says: Number too large to continue."
+    to: "says: Stop."
+  a budget that runs out and counts as a loop:
+    in: DBWF_COMPUTE_SEQUENCE
+    from: "{outcome: the_step_budget_runs_out, next: {end: stopped_by_the_step_budget}}"
+    to: "{outcome: the_step_budget_runs_out, next: {end: stopped_by_a_loop}}"
+    says: "outcome `the_step_budget_runs_out` leads to stopped_by_a_loop"
+  a start in place of the budget:
+    in: DBWF_COMPUTE_SEQUENCE
+    from: "{input: step_budget, from: request, field: step_budget}"
+    to: "{input: step_budget, from: request, field: start}"

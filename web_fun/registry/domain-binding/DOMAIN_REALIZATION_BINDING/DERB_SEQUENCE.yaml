@@ -1,0 +1,23 @@
+# web_fun::DERB_SEQUENCE: generated from the rules of web_fun. Nobody edits this file.
+envelope:
+  identity: web_fun::DERB_SEQUENCE
+  kind: domain_realization_binding
+  governance:
+    authority: web_fun::DPAU_WEB_FUN
+    governed_by: [web_fun::DPNP_WEB_FUN]
+    proposed_by: forward_deployed_business_architect
+    accepted_by: [web_fun_domain_owner]
+declaration:
+  capability: web_fun::DBCT_SEQUENCE
+  component:
+    digest: d3a93a0af31b6a6695b2262eca447f0851ce7905a3104d17baaf4be88a70473d
+  basis:
+    check: 4ca28c05b5797acf9dd16411e20442300dc8d617100b66dd085cfed98c7beb9c
+  place: local
+  base: 678303
+  per_record: 0
+  per_byte: 156684
+  provenance:
+    ledger: web_fun::RULES_WEB_FUN
+    answers:
+      - {question: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}

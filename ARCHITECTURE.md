@@ -16,18 +16,18 @@ on running domains and their data.
 
 ## The rules
 
-- **Every domain is specified by approved change requests.** Those of web_contacts, web_mail_client,
-  web_wallet and web_shop hold their rules and cases, and a generator builds the domain from them. The
-  translation of web_fun still projects a ledger, a decision log and case requests, until it moves to rules.
-  Nobody edits what a machine writes.
+- **Every domain is specified by approved change requests.** They hold its rules and cases, and a generator
+  builds the domain from them. Nobody edits what a machine writes.
+- **One old form stays for the tools that read it.** `old_form/` holds web_fun as a contract with a
+  translation. The regression runs the checks of a contract, a ledger and a release package on it, in a store of its own.
 - **Every case draws its people from the cast.** No case makes up a person. A mistake in a case is
   one a cast member makes while typing.
 - **web_contacts is the single source of people.** The other members know a person only by the reference
   web_contacts gives them, and ask it through a service contract.
 - **Records change only through the eight state operations** (D104). A member domain
   holds no storage code.
-- **web_fun stands alone.** It is a domain of its own, outside the federation, and shows a game whose
-  component logs to an outside file.
+- **web_fun stands alone.** It is a domain of its own, outside the federation, and shows a game that
+  works out a sequence and adds the result to a file. The generator writes both components from the rules.
 - **The suite is the regression.** `conform.sh` builds every member from what people write, runs
   every case, and reports each count and the four measures: law coverage, defect detection,
   mutation detection and unplanned escapes.
@@ -38,7 +38,7 @@ on running domains and their data.
   each release at the revision readiness reports. It checks that every record migrated, that the
   note's record type retires, and that a note left in a copy of the store holds the retirement back.
 - **The owner approves each change request.** The dossier's manifest records the approval: the
-  owner, and the digest of the request's rules, or of the package its translation gives. The build refuses a missing
+  owner, and the digest of the request's rules. The build refuses a missing
   approval, an approval by anyone else, and a request that changed after its approval.
 - **Each guarantee of a state operation has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
   SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the

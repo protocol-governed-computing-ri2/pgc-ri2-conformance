@@ -1,0 +1,23 @@
+# web_fun::DERB_COMPUTE_SEQUENCE: generated from the rules of web_fun. Nobody edits this file.
+envelope:
+  identity: web_fun::DERB_COMPUTE_SEQUENCE
+  kind: domain_realization_binding
+  governance:
+    authority: web_fun::DPAU_WEB_FUN
+    governed_by: [web_fun::DPNP_WEB_FUN]
+    proposed_by: forward_deployed_business_architect
+    accepted_by: [web_fun_domain_owner]
+declaration:
+  capability: web_fun::DBCS_COMPUTE_SEQUENCE
+  component:
+    digest: 5307db8d66c4051ad39325369ce4dfdaaaa64d79d8a6f5e147158573e7a1e331
+  basis:
+    check: 5a60b388ef9e40481f74d4c6f904ea35a4f06c46c201ff6640c30c4c359f45f2
+  place: result_log
+  base: 57697
+  per_record: 0
+  per_byte: 24
+  provenance:
+    ledger: web_fun::RULES_WEB_FUN
+    answers:
+      - {question: RACT, digest: e7d4f8f1d0ca4c3c8159acc019227a2aaf7fbba25d5f0343a9ac293151ffa778}

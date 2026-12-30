@@ -1,10 +1,8 @@
 # pgc-ri2-conformance
 
 This repository holds RI-2's conformance suite. The suite is RI-2's regression. Each domain is built
-from the change requests its owner approved: a parent, and one child per workflow. web_contacts,
-web_mail_client, web_wallet and web_shop hold their rules there (`pgc-ri2-transformation/catalogs/RULE_CATEGORIES.md`).
-web_fun still holds a contract and a translation
-(`pgc-ri2-transformation/catalogs/CR_AUTHORING_GUIDELINES.md`), until it moves to rules. Every case runs
+from the change requests its owner approved: a parent, and one child per workflow. They hold the domain's
+rules (`pgc-ri2-transformation/catalogs/RULE_CATEGORIES.md`). Every case runs
 against the sealed platform, and each planted defect must be noticed.
 
 The suite covers five domains and one federation. `web_contacts` has two releases, so the suite also
@@ -21,6 +19,7 @@ upgrades a filled store. Every other domain has one.
 | `web_wallet/` | Enrollment and wallets | Its owner, through a worker |
 | `web_shop/` | Inventory and orders for wallet holders | Its owner, through a worker |
 | `web_fun/` | A number game, on its own outside the federation | Its owner, through a worker |
+| `old_form/` | web_fun as a contract with a translation, the input for the checks of the tools that read this form | Nobody edits it |
 | `testdrive.sh`, `testdrive.txt` | The federation in a browser, and its walk-through | People |
 | `web/` | The four-member web federation: its dossier, scenarios, cases, planted defects, and `deployment/`, the files that place it on one node or two | The federation steward, through a worker |
 
@@ -28,9 +27,9 @@ Each domain folder has the five folders that every RI-2 domain has:
 
 | Folder | Holds | Who writes it |
 |---|---|---|
-| `dossier/` | The manifest and the change requests. web_fun also keeps a ledger and a decision log | The owner, through a worker; a tool projects the ledger and the log from the approved change requests |
+| `dossier/` | The manifest and the change requests | The owner, through a worker |
 | `registry/` | The lane artifacts | The generators |
-| `implementation/` | Component source, when the domain needs a component | The generators for web_mail_client, a developer for web_fun |
+| `implementation/` | Component source, when the domain needs a component | The generators |
 | `construction_proposals/` | What construction admits and seals | `tools/proposal/registry_to_proposal.py` |
 | `verification/` | The run cases, and what the store holds after each; the scenario; the state cases (SW); the planted defects | The generators, and people for the rest |
 
@@ -98,18 +97,6 @@ without `--trial` needs that approval:
 ```sh
 python3 -I $G approve $CR --ri2 $W --by "the web_contacts owner"
 ```
-
-web_fun still builds from a translation:
-
-```sh
-CR=$W/pgc-ri2-conformance/web_fun/dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md
-python3 -I $W/pgc-ri2-transformation/tools/change_request/contract.py $CR --review
-python3 -I $W/pgc-ri2-transformation/tools/change_request/check_cr.py $CR $W $(dirname $CR)/carry
-```
-
-The review shows each workflow's refusals in the order they are checked, its ends and its cases,
-by permanent name. The check projects the change into the ledger, the decision log and the case
-requests, and writes its report to `carry/`. It reports no problem before the owner approves.
 
 ## See what a domain still owes
 

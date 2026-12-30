@@ -1,0 +1,13 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_FUN_0_BEHAVIOR
+name: web_fun.0@signed_federated.0
+baseline: 452866dec259cd1825165e23d9457301347413bc9637658df29a9955eb0d7552
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
+  policy:
+candidates:
+  - {identity: web_fun::DBAC_COLLATZ_USER, file: ../registry/domain-behavior/ACTOR/DBAC_COLLATZ_USER.yaml, sha256: c4944a98f04e64fdcc83a32e59d40efea1294a322a63a5b6f01d7c187f1c2283}
+  - {identity: web_fun::DBCS_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_COMPUTE_SEQUENCE.yaml, sha256: 6f2db50122519f84ce4f6a0d67c9e78fdf92e1b96fb5dd1abf128bbb79001036}
+  - {identity: web_fun::DBCT_SEQUENCE, file: ../registry/domain-behavior/TRANSFORM/DBCT_SEQUENCE.yaml, sha256: cd7eaacb979f0e394066cb833330fcabdf20b546bd25983b61ec43e330820b3e}
+  - {identity: web_fun::DBWF_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPUTE_SEQUENCE.yaml, sha256: 2464efebb6271a60829f029bead038bf577e4ad79c83b711ecb855c7bfbb4cec}

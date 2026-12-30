@@ -76,86 +76,387 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · The player signs in as the parent describes, chooses **Compute sequence** on the local web page, fills in the entries below and submits. The sign-in identifies the caller, separately from the two entries. Each press of Compute starts a fresh request.
-2. `input.retry` · Show the outcome and its feedback on the page. The player can change the entries and try again.
+```yaml
+workflow: Compute sequence
+why: The player picks a start and watches its sequence fall to 1.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `start` | Start | Text | Yes | `rule.valid_start` | `rule.valid_start` |
-| `step_budget` | Step budget | Text | No | Use 1000 | Use 1000 |
+# The collatz user may compute a sequence.
+Who may · collatz user:
+  category: Grant
+  may:
+    who: the collatz user
+    workflow: compute a sequence
+  otherwise: "Not authorized."
+  because: only a person who holds the role plays
+  from: [Q3.1, Q4.3]
 
-### Refusals, checked in row order
+They give:
+  start: {is: a positive integer, if left out: we refuse, means: the first number of the sequence}
+  step budget: {is: a positive integer, if left out: "1000", means: the most steps that the run may take}
 
-1. `input.positive_integer` · For the two entries only, ignore ordinary spaces at either end. Empty text after this is blank. A positive integer here uses just digits `0` through `9` and starts with `1` through `9`. The player may set any positive step budget, with no upper limit.
+# The sequence is worked out, and the rest happens only when it reaches 1.
+# The result log is asked to append the result, with the start, the step budget, the sequence and the largest value.
+# "sequence computed" is announced.
+Then, all or nothing:
+  category: Action
+  worked out:
+    what: sequence
+    when: it reaches 1
+  asked:
+    who: the result log
+    to: append the result
+    fields: [start, step budget, sequence, largest value]
+  announced:
+    event: sequence computed
+  from: [Q4.2, Q6.1, Q6.2, Q7.1, Q8.2]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The parent denies the caller permission | “Not authorized.” |
-| `rule.valid_start` | Start is missing, blank or not a positive integer | “Enter a positive integer.” |
-| `rule.valid_budget` | A supplied, nonblank step budget is not a positive integer | “Enter a positive integer.” |
+# They see the result.
+They see:
+  category: Response
+  sees:
+    card: result
+  from: [Q4.4, Q6.3]
 
-### What happens after the checks pass
+# When the step budget runs out, they see "The step budget of {step budget} was reached." and the result.
+They see · stopped by the step budget:
+  category: Response
+  says:
+    when: the step budget runs out
+    words: "The step budget of {step budget} was reached."
+    card: result
+  from: [Q4.4, Q10.3]
 
-1. `step.limit` · Use only the two entries with the default applied. The largest allowed **sequence value** is 9007199254740991. If the start exceeds it, stop as Too large before putting anything in the list.
-2. `step.first` · Put the start in the list at step 0. It costs no step. At each point use the first matching row below, including just after the last allowed step.
-3. `step.next` · For `branch.even` and `branch.odd`, if the proposed number exceeds the limit, stop as `end.too_large`. Never round, wrap or include an out-of-range number. Otherwise append the new number, count one step and return to `branch.complete`. Tripling and adding 1 together count as one step.
-4. `step.graph` · Each of the four ends below is accepted. For a graph, plot the list in order, step number horizontally and value vertically. Join consecutive points and mark and label the largest value. A one-number list shows one marked point.
-5. `step.save` · Apply the parent's log and event rules. If saving the result fails, keep the same outcome and display the extra note “Result not saved.” If nobody can tell whether the result was saved, keep the same outcome and display the extra note “We can't tell whether the result was saved.”
+# When a number comes twice, they see "Loop detected." and the result.
+They see · stopped by a loop:
+  category: Response
+  says:
+    when: a number comes twice
+    words: "Loop detected."
+    card: result
+  because: nobody knows a start that loops, and nobody has proved that there is none
+  from: [Q4.4]
 
-| Name | When | What to do |
-| --- | --- | --- |
-| `branch.complete` | The current number is 1 | Finish as `end.complete` |
-| `branch.loop` | The current number has appeared earlier in this run | Stop as `end.loop` |
-| `branch.budget` | The number of steps taken equals the budget | Stop as `end.budget` |
-| `branch.even` | The current number is even | Halve it |
-| `branch.odd` | The current number is odd | Triple it and add 1 |
+# When a number is too large, they see "Number too large to continue." and the result.
+They see · stopped, number too large:
+  category: Response
+  says:
+    when: a number is too large
+    words: "Number too large to continue."
+    card: result
+  from: [Q4.4]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.complete` | Sequence computed | The full sequence and its graph | The result log gains the result. `event.sequence_computed` is announced |
-| `end.budget` | Stopped by the step budget | “The step budget of {budget} was reached.” Substitute the budget used. Show the last number and the graph so far | Nothing |
-| `end.loop` | Stopped by a loop | “Loop detected.” | Nothing |
-| `end.too_large` | Stopped, number too large | “Number too large to continue.” Show the last number only if the list has one | Nothing |
+# When the result log gives "not saved", nothing was done, and they also see "Result not saved."
+They see · not saved:
+  category: Response
+  adds:
+    who: the result log
+    answer: not saved
+    so: nothing was done
+    words: "Result not saved."
+  from: [Q6.3]
+
+# When the result log gives "nobody can tell", nobody knows whether it was done, and they also see "We can't tell whether the result was saved."
+They see · nobody can tell:
+  category: Response
+  adds:
+    who: the result log
+    answer: nobody can tell
+    so: nobody knows whether it was done
+    words: "We can't tell whether the result was saved."
+  from: [Q6.3]
+
+# ---- Shared rules that also apply ----
+# With every workflow: Positive integer · Collatz step · Too large · Sequence · Largest value · Result · The result log · The log only grows · Nothing of a result in an announcement.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Start each case independently with empty logs and a fresh request unless the case says otherwise. Use the permitted caller unless a name is supplied. A dash omits an entry. Read inputs as text. In quoted inputs, use exactly what is between the quotes, including spaces. `""` is empty text.
-2. `testing.notation` · Check the named outcome, feedback, graph where required, both logs and event against the rules. A rule name expects refusal by that rule with its exact message. Saving works unless specified.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.seven` | – | Start 7, step budget – | Complete in 16 steps. Save budget 1000. Mark 52 at step 5. Show and save `7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1` |
-| `case.zero` | – | Start 0, step budget – | `rule.valid_start` |
-| `case.budget_reached` | – | Start 27, step budget 50 | Budget. Last 566. Plot 51 points and mark 1780 at step 38 |
-| `case.one` | – | Start 1, step budget – | Complete in zero steps. Show and save `1`. Mark 1 |
-| `case.negative` | – | Start `-3`, step budget – | `rule.valid_start` |
-| `case.fraction` | – | Start `7.5`, step budget – | `rule.valid_start` |
-| `case.letters` | – | Start `abc`, step budget – | `rule.valid_start` |
-| `case.empty_start` | – | Start `""`, step budget – | `rule.valid_start` |
-| `case.loop` | For this test only, force the first step to return the start again | Start 7, step budget – | Loop |
-| `case.budget_zero` | – | Start 7, step budget 0 | `rule.valid_budget` |
-| `case.budget_negative` | – | Start 7, step budget `-5` | `rule.valid_budget` |
-| `case.budget_fraction` | – | Start 7, step budget `7.5` | `rule.valid_budget` |
-| `case.budget_letters` | – | Start 7, step budget `abc` | `rule.valid_budget` |
-| `case.spaces_around` | – | Start `" 7 "`, step budget – | Complete as in `case.seven`. Save start 7 |
-| `case.leading_zero` | – | Start `007`, step budget – | `rule.valid_start` |
-| `case.plus_sign` | – | Start `+7`, step budget – | `rule.valid_start` |
-| `case.comma` | – | Start `7,000`, step budget – | `rule.valid_start` |
-| `case.exponent` | – | Start `1e3`, step budget – | `rule.valid_start` |
-| `case.too_large_first_step` | – | Start 9007199254740991, step budget – | Too large on the first step. Last 9007199254740991 |
-| `case.too_large_start` | – | Start 100000000000000000000, step budget – | Too large before the first step. No last number |
-| `case.stranger` | – | Caller name `someone else`, start 7, step budget – | `rule.permission` |
-| `case.no_name` | – | Caller name `""`, start 7, step budget – | `rule.permission` |
-| `case.wrong_case` | – | Caller name `Collatz User`, start 7, step budget – | `rule.permission` |
-| `case.spaces_in_name` | – | Caller name `" collatz user "`, start 7, step budget – | `rule.permission` |
-| `case.last_allowed_step` | – | Start 2, step budget `" 1 "` | Complete on the last allowed step. Show and save `2, 1`. Mark 2 |
-| `case.blank_budget` | – | Start 27, step budget `"   "` | Complete in 111 steps. Mark 9232 at step 77. Save budget 1000 |
-| `case.save_fails` | Force the result log append to fail | Start 7, step budget – | Complete with `case.seven`'s display plus the save failure note. One event, no saved result |
-| `case.save_unknown` | Force the result log to take the entry and give no answer | Start 7, step budget – | Complete with `case.seven`'s display plus the note that nobody can tell. One event |
-| `case.runs_twice` | Run `case.seven` first | Start 7, step budget – | Complete again. Two identical results, two trail entries and two events in total |
-| `case.stranger_first` | Use caller `someone else` | Start 0, step budget 0 | `rule.permission` |
-| `case.start_before_budget` | – | Start 0, step budget 0 | `rule.valid_start` |
-| `case.same_identity` | Run `case.seven` with identity A, then reuse A | Start 7, step budget 1000 | Repeat `case.seven`'s outcome and its plain values, without the sequence. One result, one trail entry and one event in total |
-| `case.identity_reused` | Run `case.seven` with identity A, then reuse A | Start 7, step budget 5 | The parent's identity refusal. One result, one trail entry and one event in total |
+```yaml
+cases:
+  case.seven:
+    title: A start of 7 reaches 1 in 16 steps
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7"}
+    learns: {sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
+    then: sequence computed
+    because: the sequence reaches 1 within the default budget of 1000 steps, and the log takes the result
+    from: [Q10.1, Q4.2]
+  case.one:
+    title: A start of 1 needs no step
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "1"}
+    learns: {sequence: [1], largest value: "1"}
+    then: sequence computed
+    because: the sequence begins with the start, which is 1 already
+    from: [Q4.4]
+  case.last_allowed_step:
+    title: The last allowed step reaches 1
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "2", step budget: " 1 "}
+    learns: {sequence: [2, 1], step budget: "1"}
+    then: sequence computed
+    because: reaching 1 comes before the budget, and spaces around an entry do not count
+    from: [Q4.4]
+  case.spaces_around:
+    title: Spaces around the start
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: " 7 "}
+    learns: {sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
+    then: sequence computed
+    because: spaces at either end do not count
+    from: [Q4.3]
+  case.blank_budget:
+    title: A budget of spaces alone
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "27", step budget: "   "}
+    learns: {largest value: "9232", step budget: "1000"}
+    then: sequence computed
+    because: a budget of spaces counts as left out, so it is 1000. The sequence takes 111 steps
+    from: [Q4.3]
+  case.save_fails:
+    title: The log refuses the entry
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7"}
+    answers: {the result log: not saved}
+    learns: {sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
+    shows: "Result not saved."
+    then: sequence computed
+    because: the player still sees the sequence when nobody could save it
+    from: [Q6.3]
+  case.save_unknown:
+    title: The log gives no answer
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7"}
+    answers: {the result log: nobody can tell}
+    learns: {sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
+    shows: "We can't tell whether the result was saved."
+    then: sequence computed
+    because: the entry may be there, so the player reads that nobody can tell
+    from: [Q6.3]
+  case.budget_reached:
+    title: The step budget runs out
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "27", step budget: "50"}
+    learns: {sequence: [27, 82, 41, 124, 62, 31, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566], largest value: "1780"}
+    shows: "The step budget of 50 was reached."
+    then: stopped by the step budget
+    because: 50 steps bring 27 to 566, and the log takes only results that reach 1
+    from: [Q10.3, Q4.4]
+  case.too_large_first_step:
+    title: The first step grows too large
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "9007199254740991"}
+    learns: {sequence: [9007199254740991], largest value: "9007199254740991"}
+    shows: "Number too large to continue."
+    then: "stopped, number too large"
+    because: three times the start is more than the largest number allowed
+    from: [Q4.4]
+  case.too_large_start:
+    title: The start is too large
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "100000000000000000000"}
+    learns: {sequence: []}
+    shows: "Number too large to continue."
+    then: "stopped, number too large"
+    because: no number that is too large joins the sequence, so it stays empty
+    from: [Q4.4]
+  case.zero:
+    title: A start of 0
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "0"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: 0 is no positive integer
+    from: [Q10.2, Q4.3]
+  case.negative:
+    title: A start below 0
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "-3"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: only digits count
+    from: [Q4.3]
+  case.fraction:
+    title: A start that is no whole number
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7.5"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: only digits count
+    from: [Q4.3]
+  case.letters:
+    title: A start of letters
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "abc"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: only digits count
+    from: [Q4.3]
+  case.empty_start:
+    title: No start
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: ""}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: the player must give a start
+    from: [Q4.3]
+  case.leading_zero:
+    title: A start with zeros before it
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "007"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: a positive integer begins with 1 to 9
+    from: [Q4.3]
+  case.plus_sign:
+    title: A start with a plus sign
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "+7"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: only digits count
+    from: [Q4.3]
+  case.comma:
+    title: A start with a comma
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7,000"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: only digits count
+    from: [Q4.3]
+  case.exponent:
+    title: A start in short form
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "1e3"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: only digits count
+    from: [Q4.3]
+  case.budget_zero:
+    title: A budget of 0
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7", step budget: "0"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: a budget is a positive integer too
+    from: [Q4.3]
+  case.budget_negative:
+    title: A budget below 0
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7", step budget: "-5"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: a budget is a positive integer too
+    from: [Q4.3]
+  case.budget_fraction:
+    title: A budget that is no whole number
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7", step budget: "7.5"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: a budget is a positive integer too
+    from: [Q4.3]
+  case.budget_letters:
+    title: A budget of letters
+    caller: Liam Adams
+    as: the collatz user
+    start: empty log
+    request: {start: "7", step budget: "abc"}
+    shows: "Enter a positive integer."
+    refused by: Positive integer
+    because: a budget is a positive integer too
+    from: [Q4.3]
+  case.stranger:
+    title: A person without the role
+    caller: Gomer Adams
+    start: empty log
+    request: {start: "7"}
+    shows: "Not authorized."
+    refused by: no grant
+    because: only a collatz user plays
+    from: [Q10.4, Q4.3]
+  case.no_name:
+    title: Somebody who did not sign in
+    caller: nobody
+    start: empty log
+    request: {start: "7"}
+    shows: "Not authorized."
+    refused by: no grant
+    because: nobody knows who asks
+    from: [Q3.2, Q4.3]
+  case.stranger_first:
+    title: A person without the role, with a wrong start
+    caller: Gomer Adams
+    start: empty log
+    request: {start: "0", step budget: "0"}
+    shows: "Not authorized."
+    refused by: no grant
+    because: whoever may not play learns nothing about their entries
+    from: [Q4.3]
+  case.role_never_held:
+    title: A person who acts in a role that they never had
+    caller: Gomer Adams
+    as: the collatz user
+    holds the role: never
+    start: empty log
+    request: {start: "7"}
+    refused by: no grant
+    because: the owner assigns the role
+    from: [Q3.1]
+  case.role_taken_back:
+    title: A person whose role the owner took back
+    caller: Liam Adams
+    as: the collatz user
+    holds the role: no longer
+    start: empty log
+    request: {start: "7"}
+    refused by: no grant
+    because: the owner revokes the role
+    from: [Q3.1]
+```

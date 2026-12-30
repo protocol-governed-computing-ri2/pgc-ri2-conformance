@@ -1,4 +1,4 @@
-"""Run the contract's multi-request and file-failure cases on the sealed binding.
+"""Run what needs several requests on one store, or a file that takes no entry, on the sealed binding.
 
 Usage: python3 -I check_game.py <execution target/release> <binding>
 
@@ -127,7 +127,7 @@ class Game(unittest.TestCase):
         expected = dict(start=7, step_budget="1000", largest_value=52,
                         sequence=[7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])
         if failed:
-            expected["save_note"] = "Result not saved."
+            expected["note"] = "Result not saved."
         self.assertEqual(result, expected)
         return result
 
