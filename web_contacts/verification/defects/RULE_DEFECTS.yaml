@@ -1,0 +1,131 @@
+# Mistakes that somebody could make in web_contacts' rules, and faults that the generator could have. Each one must be noticed.
+# A mistake in the rules stops the build, and `says` holds part of the reason. A fault in an artifact fails a case on the engine.
+rules:
+  a stage that no contact has:
+    in: CR_0_RETRY_NOTICE.md
+    from: "stages: [notice failed]"
+    to: "stages: [notice lost]"
+    says: no rule declares the stage "notice lost"
+  a guard without words:
+    in: CR_0_RETRY_NOTICE.md
+    from: "  otherwise: \"Only a failed notice is retried.\"\n"
+    to: ""
+    says: a guard says what people see when it fails
+  a card that shows a wallet address:
+    in: CR_0_PARENT_WEB_CONTACTS.md
+    from: "web wallet, stage]\n"
+    to: "web wallet, wallet address, stage]\n"
+    says: KYC grounds and wallet address stay hidden forbids it
+  an announcement that names a person:
+    in: CR_0_REGISTER_CONTACT.md
+    from: "fields: [contact, web wallet]"
+    to: "fields: [contact, first name]"
+    says: Nothing personal in an announcement forbids it
+  a person who may forget anybody:
+    in: CR_0_FORGET_CONTACT.md
+    from: "    signed in with: current email\n"
+    to: ""
+    says: could reach every contact
+  an address that nobody proved:
+    in: CR_0_REGISTER_CONTACT.md
+    from: "    signed in with: current email\n"
+    to: ""
+    says: Address is proved first forbids it
+  a sight that no grant opens:
+    in: CR_0_VIEW_CONTACT.md
+    from: "    what: [names, contact details]\n    of: their own contact"
+    to: "    what: [names]\n    of: their own contact"
+    says: no grant lets them learn it
+  a caller who learns that an address is taken:
+    in: CR_0_CONFIRM_CONTACT_EMAIL.md
+    from: "Who may learn · person:\n  category: Grant\n  may learn:\n    who: a person\n    another: contact\n    same: [current email, registration email]\n  because: they proved the address, so they learn this about their own address alone\n  from: [Q4.48]\n"
+    to: ""
+    says: no grant lets them learn it
+  a registration email that changes:
+    in: CR_0_CONFIRM_CONTACT_EMAIL.md
+    from: "field: current email\n    value"
+    to: "field: registration email\n    value"
+    says: a shared rule forbids it
+  an administrator whose own contact nobody settles:
+    in: CR_0_FORGET_CONTACT.md
+    from: "for: anyone, themselves included"
+    to: "for: anyone"
+    says: may act on their own contact
+  a test that the machine cannot make:
+    in: CR_0_PARENT_WEB_CONTACTS.md
+    from: "tests: [at most 100 characters"
+    to: "tests: [at most a hundred characters"
+    says: the machine knows no test called
+  names that may hold every mark:
+    in: CR_0_PARENT_WEB_CONTACTS.md
+    from: "tests: [at most 100 characters, none of < > @]"
+    to: "tests: [at most 100 characters]"
+    says: case.name_symbols
+  registration without its guard:
+    in: CR_0_REGISTER_CONTACT.md
+    from: "value: given"
+    to: "value: free"
+    says: no rule says that two records may not share the first name
+  an email change at any stage:
+    in: CR_0_CHANGE_CONTACT_EMAIL.md
+    from: "stages: [registered]"
+    to: "stages: [awaiting notice]"
+    says: change_contact_email/case
+  a confirmation of a notice that failed:
+    in: CR_0_CONFIRM_NON_DELIVERY.md
+    from: "stages: [notice uncertain]"
+    to: "stages: [notice failed]"
+    says: refused by We check · notice uncertain
+  two answers at the end:
+    in: CR_0_FORGET_CONTACT.md
+    from: "They see:\n"
+    to: "They see · twice:\n  category: Response\n  says:\n    words: \"Goodbye.\"\n\nThey see:\n"
+    says: 2 rules say what they see at the end
+  an answer that nobody gave:
+    in: CR_0_FORGET_CONTACT.md
+    from: "Q6.31, Q8.11]"
+    to: "Q6.31, Q8.99]"
+    says: no answer has that number
+  a rule in the wrong file:
+    in: CR_0_FORGET_CONTACT.md
+    from: "They give:\n"
+    to: "Longest reason:\n  category: Constraint\n  list limit:\n    number: \"3\"\n    record: contact\n\nThey give:\n"
+    says: belongs in the parent
+  a sentence that no longer fits:
+    in: CR_0_FORGET_CONTACT.md
+    from: "# They see \"The contact is deleted.\""
+    to: "# They see \"The contact is gone.\""
+    says: its sentences are out of date
+artifacts:
+  a former address forgets a contact:
+    in: DBWF_FORGET_CONTACT
+    from: "field: current_email, equals: caller"
+    to: "field: registration_email, equals: caller"
+  a waiting address opens a contact:
+    in: DBWF_VIEW_CONTACT
+    from: "field: current_email, equals: caller"
+    to: "field: waiting_email, equals: caller"
+  an address for a settled notice:
+    in: DBWF_GIVE_ADDRESS
+    from: "states: [awaiting_notice]"
+    to: "states: [awaiting_notice, registered]"
+  an answer yes while the notice waits:
+    in: DBWF_VERIFY_PERSON
+    from: "states: [registered]"
+    to: "states: [registered, awaiting_notice]"
+  a list without a field:
+    in: DBWF_LIST_CONTACTS
+    from: "waiting_email, "
+    to: ""
+  a card without a field:
+    in: DBWF_VIEW_CONTACT
+    from: "web_wallet, stage]"
+    to: "stage]"
+  other words:
+    in: DBWF_RETRY_NOTICE
+    from: "says: Only a failed notice is retried."
+    to: "says: No."
+  a name of three letters at most:
+    in: DPCN_WEB_CONTACTS
+    from: "size(first_name) <= 100"
+    to: "size(first_name) <= 3"

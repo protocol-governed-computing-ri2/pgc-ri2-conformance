@@ -57,44 +57,154 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · A person names their own contact by its current email address, as `policy.found_by_email` says, and gives the new email address. The service prepares it as `policy.email_prepared` says.
+```yaml
+workflow: Change contact email
+why: A person moves to a new mailbox and keeps their contact. The new address counts only once they prove it.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `contact` | Contact | Text, the contact's current email | Yes | `rule.permission` | `rule.permission` |
-| `waiting_email` | New email address | Text | Yes | `rule.valid_email` | `rule.valid_email` |
+# A person may change a contact email only when they signed in with its current email.
+Who may · person:
+  category: Grant
+  may:
+    who: a person
+    workflow: change a contact email
+    signed in with: current email
+  because: only the person asks for a new address of their own
+  from: [Q3.1, Q3.4, Q4.21]
 
-### Refusals, checked in row order
+They give:
+  contact: {is: a contact, by: current email, if left out: we refuse}
+  waiting email: {is: an email address, if left out: we refuse, means: the new email address}
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The platform cannot name the caller, the contact does not exist, or it is not the caller's own | “Not authorized.” |
-| `rule.valid_email` | The new address is not valid, as `register_contact/rule.valid_email` says | “Please check your current email.” |
-| `rule.stage` | The contact does not stand at registered | “You cannot change your email at this stage.” |
+# The contact must be at "registered".
+We check · registered:
+  category: Guard
+  must be at:
+    record: contact
+    stages: [registered]
+  otherwise: "You cannot change your email at this stage."
+  from: [Q4.21, Q4.39]
 
-### What happens after the checks pass
+# The contact's waiting email becomes what they give.
+# "new email waiting" is announced, with the contact.
+Then, all or nothing:
+  category: Action
+  becomes:
+    record: contact
+    field: waiting email
+    value: what they give
+  announced:
+    event: new email waiting
+    fields: [contact]
+  examples:
+    another person already holds the address: it waits all the same, and nobody learns that it is taken
+  from: [Q4.21, Q4.49, Q8.43]
 
-1. `step.wait` · The service keeps the new address as the contact's waiting email, in place of any that waited before. The current email, the registration email and the stage stay. It announces `event.new_email_waiting`.
-2. `step.tells_nothing` · The answer is the same whether or not anybody holds the new address.
+# They see "Sign in with your new address, and confirm it. Until then, nothing changes."
+They see:
+  category: Response
+  says:
+    words: "Sign in with your new address, and confirm it. Until then, nothing changes."
+  from: [Q4.21]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.waiting` | New email waiting | “Sign in with your new address, and confirm it. Until then, nothing changes.” | The contact's waiting email |
+# ---- Shared rules that also apply ----
+# Email address: An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside.
+# Same address: An email address is the same as another when only letter case or the spaces at either end differ.
+# With every workflow: Registration email never changes · Nothing personal in an announcement · KYC grounds and wallet address stay hidden.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
-2. `testing.notation` · A rule name expects that refusal and its exact message. A refusal changes nothing.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.new_address_waits` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | New email `bachi.peachy+new@omnibachi.org` | `end.waiting`. The current email and the registration email stay `bachi.peachy@omnibachi.org` |
-| `case.taken_address_waits` | Bachi Peachy and Gomer registered, Bachi Peachy completed | New email `gomer.adams@omnibachi.org` | `end.waiting`, word for word the answer of the case above. Gomer's contact stays as it is |
-| `case.another_request` | Bachi Peachy asked for a new address as in `case.new_address_waits` | New email `bachi.peachy+other@omnibachi.org` | `end.waiting`. Only the second address waits |
-| `case.invalid_email` | Bachi Peachy registered and completed | New email `bachi.peachy@omnibachi` | `rule.valid_email` |
-| `case.wrong_stage` | Bachi Peachy registered, awaiting notice | New email `bachi.peachy+new@omnibachi.org` | `rule.stage` |
-| `case.unnamed_caller` | Bachi Peachy registered | A caller the platform cannot name asks for a new address on Bachi Peachy's contact | `rule.permission` |
-| `case.another_contact` | Bachi Peachy and Gomer registered | Bachi Peachy asks for a new address on Gomer's contact | `rule.permission` |
-| `case.unknown_contact` | Bachi Peachy registered | Bachi Peachy asks for a new address on the contact of `liam.adams@omnibachi.org`, whom nobody registered | `rule.permission`, word for word the answer of the case above |
+```yaml
+cases:
+  case.new_address_waits:
+    title: A new address waits for its proof
+    caller: Bachi Peachy
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    then: new email waiting
+    keeps:
+      waiting email: bachi.peachy+new@omnibachi.org
+      current email: bachi.peachy@omnibachi.org
+      registration email: bachi.peachy@omnibachi.org
+    because: the person has not signed in with the new address yet
+    from: [Q10.17]
+  case.taken_address_waits:
+    title: Nobody learns that a new address is taken
+    caller: Bachi Peachy
+    after: [register_contact/case.wants_wallet, register_contact/case.wallet_left_out, complete_registration/case.notice_sent]
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: gomer.adams@omnibachi.org}
+    then: new email waiting
+    keeps: {waiting email: gomer.adams@omnibachi.org, current email: bachi.peachy@omnibachi.org}
+    because: the answer is the one a free address gets, and only Gomer can confirm theirs
+    from: [Q10.18]
+  case.another_request:
+    title: The last request counts
+    caller: Bachi Peachy
+    start: new address waits
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy+other@omnibachi.org}
+    then: new email waiting
+    keeps: {waiting email: bachi.peachy+other@omnibachi.org}
+    because: one contact has one waiting address
+    from: [Q4.49]
+  case.free_address_waits:
+    title: An address nobody registered waits too
+    caller: Bachi Peachy
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: gomer.adams@omnibachi.org}
+    then: new email waiting
+    keeps: {waiting email: gomer.adams@omnibachi.org, current email: bachi.peachy@omnibachi.org}
+    because: Gomer has not registered, and the answer is the same
+    from: [Q10.18]
+  case.invalid_email:
+    title: A new email address must be valid
+    caller: Bachi Peachy
+    start: registered
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy@omnibachi}
+    refused by: Email address
+    because: the domain holds no dot
+    from: [Q10.19]
+  case.wrong_stage:
+    title: A person changes their email only once they are registered
+    caller: Bachi Peachy
+    start: one contact
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    refused by: We check · registered
+    because: the contact still awaits its notice
+    from: [Q10.57]
+  case.unnamed_caller:
+    title: A caller the platform cannot name may not change an email
+    caller: nobody
+    start: one contact
+    request: {contact: bachi.peachy@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    refused by: no grant
+    because: the authorization refuses a request with no name
+    from: [Q10.20]
+  case.another_contact:
+    title: A person may not change another's email
+    caller: Bachi Peachy
+    start: two contacts
+    request: {contact: gomer.adams@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    refused by: Who may · person
+    because: the guard refuses a contact whose current email is not the caller's, at every stage
+    from: [Q4.24]
+  case.unknown_contact:
+    title: The answer is the same for an address with no contact
+    caller: Bachi Peachy
+    start: one contact
+    request: {contact: liam.adams@omnibachi.org, waiting email: bachi.peachy+new@omnibachi.org}
+    refused by: no such contact
+    because: the answer is the one another person's contact gets
+    from: [Q4.24]
+  case.first_address_again:
+    title: A person asks for their registration email again
+    caller: Bachi Peachy
+    signed in with: bachi.peachy+new@omnibachi.org
+    start: email changed
+    request: {contact: bachi.peachy+new@omnibachi.org, waiting email: bachi.peachy@omnibachi.org}
+    then: new email waiting
+    keeps: {waiting email: bachi.peachy@omnibachi.org, current email: bachi.peachy+new@omnibachi.org}
+    because: the first address waits like any other
+    from: [Q4.49]
+```

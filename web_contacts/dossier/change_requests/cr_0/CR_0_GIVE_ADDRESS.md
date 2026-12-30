@@ -61,34 +61,102 @@
 
 ## Authoritative
 
-### What the caller does
+### Rules
 
-1. `input.start` · web_mail_client asks for the address under web_contacts' reference. web_contacts finds the contact the reference names, and gives its current email only while the contact awaits its notice. web_mail_client keeps the address nowhere.
+```yaml
+workflow: Give address
+why: web_mail_client learns the address only to send a pending notice.
 
-| Field | Label | Kind | Required | If missing | If blank |
-| --- | --- | --- | --- | --- | --- |
-| `contact` | Contact | The contact web_mail_client names by web_contacts' reference | Yes | Refused | Refused |
+# web_mail_client may learn the current email of any contact.
+Who may learn · web_mail_client:
+  category: Grant
+  may learn:
+    who: web_mail_client
+    what: [current email]
+    of: any contact
+  because: the notice needs the person's address when web_mail_client sends it
+  from: [Q3.6, Q4.30, Q6.14, Q6.27, Q6.34]
 
-### Refusals, checked in row order
+# It starts when web_mail_client asks for "address", giving the reference, and we answer within 30 seconds.
+On its own · web_mail_client asks:
+  category: Trigger
+  starts when:
+    member: web_mail_client
+    request: address
+    fields: [reference]
+    answer within: 30 seconds
+  because: web_mail_client sends the notice we asked for, to the address we hold
+  from: [Q3.6, Q3.7, Q4.30, Q4.43, Q8.35]
 
-| Name | Refuse if | Exact message |
-| --- | --- | --- |
-| `rule.permission` | The caller is not web_mail_client | “Not authorized.” |
+They give:
+  contact: {is: a contact, by: reference, if left out: we refuse}
 
-### What happens after the checks pass
+# The contact must be at "awaiting notice".
+We check · awaiting notice:
+  category: Guard
+  must be at:
+    record: contact
+    stages: [awaiting notice]
+  otherwise: "notice not pending"
+  examples:
+    a contact whom we forgot while the notice waited: refused
+  from: [Q4.30, Q4.45, Q9.16]
 
-| Name | Outcome | What the caller sees | What changes |
-| --- | --- | --- | --- |
-| `end.given` | Address given | The current email, to the sending run alone | Nothing. `event.address_given` is announced |
-| `end.not_pending` | Refused, notice not pending | Refused | Nothing |
+# "address given" is announced.
+Then, all or nothing:
+  category: Action
+  announced:
+    event: address given
+  from: [Q4.30, Q8.33]
+
+# The answer is the contact's current email.
+They see · current email:
+  category: Response
+  answers:
+    value: the contact's current email
+  from: [Q4.30, Q9.16]
+
+# ---- Shared rules that also apply ----
+# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
+# With every workflow: Registration email never changes · Nothing personal in an announcement · KYC grounds and wallet address stay hidden.
+```
 
 ### Test cases
 
-1. `testing.defaults` · Each case starts from the cast, after the earlier cases it names.
-
-| Name | Setup or earlier requests | Entries | Expected result and visible effects |
-| --- | --- | --- | --- |
-| `case.pending_notice` | Bachi Peachy registered, awaiting notice | web_mail_client asks for her address | Her current email |
-| `case.notice_settled` | Bachi Peachy registered and completed as in `complete_registration/case.notice_sent` | web_mail_client asks for her address | `end.not_pending` |
-| `case.administrator_may_not_ask` | Bachi Peachy registered, awaiting notice | The administrator asks for her address | `rule.permission` |
-| `case.forgotten_person` | Bachi Peachy forgotten as in `forget_contact/case.notice_waits` while her notice waited | web_mail_client asks for her address | `end.not_pending` |
+```yaml
+cases:
+  case.pending_notice:
+    title: web_mail_client gets the address of a pending notice
+    caller: web_mail_client
+    start: one contact
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    then: address given
+    learns: bachi.peachy@omnibachi.org
+    because: the contact awaits its notice
+    from: [Q10.42]
+  case.notice_settled:
+    title: No address once the notice settled
+    caller: web_mail_client
+    start: registered
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    refused by: We check · awaiting notice
+    because: web_contacts gives the address only for a pending notice
+    from: [Q10.43]
+  case.administrator_may_not_ask:
+    title: Only web_mail_client gets an address
+    caller: Bhash Ganti
+    as: the contacts administrator
+    start: one contact
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    refused by: no grant
+    because: only web_mail_client asks for an address
+    from: [Q10.44]
+  case.forgotten_person:
+    title: No address for a forgotten person
+    caller: web_mail_client
+    after: [register_contact/case.wants_wallet, forget_contact/case.notice_waits]
+    request: {contact: the contact of register_contact/case.wants_wallet}
+    refused by: We check · awaiting notice
+    because: the contact is deleted, so no notice is pending for it
+    from: [Q10.51]
+```
