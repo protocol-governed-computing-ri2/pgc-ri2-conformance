@@ -3,6 +3,49 @@
 ## Non-authoritative
 
 > web_wallet keeps a record under web_contacts' reference for the person, so it must forget them too.
+>
+> ## Problem statement · Ask web_wallet to forget
+>
+> The [parent](CR_1_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> `Q4.29` **A late enrollment.** web_wallet may report an enrollment after web_contacts forgot the
+> person, because the two requests travel apart. web_contacts then asks web_wallet to forget the
+> person again.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.26` Bachi Peachy forgotten | The administrator asks web_wallet again | web_wallet asked |
+> | `Q10.27` Bachi Peachy registered | The administrator asks web_wallet to forget her | Refused: "No forgotten contact has this id." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

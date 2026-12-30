@@ -4,6 +4,59 @@
 
 > A person proves that a new address is theirs by signing in with it. Only then does their contact take it. Nobody can
 > confirm an address for somebody else, and nobody types the new address here.
+>
+> ## Problem statement · Confirm contact email
+>
+> The [parent](CR_0_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> `Q4.47` **Confirm a new email.** The person signs in with the new address, and names their contact
+> by its current email. The new address becomes the current email, and no address waits any more.
+> The registration email and the stage stay. The person reads "Your email address is changed."
+>
+> `Q4.48` The service refuses to confirm when the caller did not sign in with the waiting address:
+> "Not authorized." It refuses a contact that no longer stands at registered: "You cannot change
+> your email at this stage." It refuses an address that is already registered: "This email address
+> is already registered."
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.10` Event | "contact email changed" |
+> | `Q8.42` Workflow | `DBWF_CONFIRM_CONTACT_EMAIL` |
+> | `Q8.44` Public name | `contacts.confirm_email` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.54` Bachi Peachy asked for `bachi.peachy+new@omnibachi.org` | Bachi Peachy, signed in with the new address, confirms it | Changed; the registration email stays `bachi.peachy@omnibachi.org` |
+> | `Q10.55` Bachi Peachy asked for `bachi.peachy+new@omnibachi.org` | Liam, signed in with their own address, confirms it for Bachi Peachy's contact | Refused: "Not authorized." |
+> | `Q10.56` Bachi Peachy asked for Gomer's address | Gomer confirms it for Bachi Peachy's contact | Refused: "This email address is already registered." Both contacts stay as they are |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

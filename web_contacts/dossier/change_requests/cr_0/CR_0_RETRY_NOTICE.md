@@ -3,6 +3,53 @@
 ## Non-authoritative
 
 > The administrator retries a failed notice.
+>
+> ## Problem statement · Retry notice
+>
+> The [parent](CR_0_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.34` **Retry.** The contacts administrator retries a failed notice. The contact moves back to
+>    awaiting notice, and web_contacts asks for a new notice.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.25` Workflow | `DBWF_RETRY_NOTICE` |
+> | `Q8.31` Event | "notice retried" |
+> | `Q8.39` Public name | `contacts.retry_notice` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.37` Bachi Peachy's notice failed | The administrator retries it | Awaiting notice again; a new notice request |
+> | `Q10.38` Bachi Peachy's notice failed | Bachi Peachy retries it | Refused: "Not authorized." |
+> | `Q10.39` Bachi Peachy registered, awaiting notice | The administrator retries the notice | Refused: "Only a failed notice is retried." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

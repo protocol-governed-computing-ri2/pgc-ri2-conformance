@@ -3,6 +3,57 @@
 ## Non-authoritative
 
 > A forgotten user's wallets close on their own, and nobody has to ask for it.
+>
+> ## Problem statement · Close wallets
+>
+> The [parent](CR_0_PARENT_WEB_WALLET.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | Operation | Who | What happens | Refused when, and what the caller is told |
+> | --- | --- | --- | --- |
+> | `Q4.14` Close wallets | The wallet operator, for the User_ID of a forgotten user, when the wallets did not close on their own (Q4.15) | The wallet subdomain closes every open wallet under the User_ID | No forgotten user has the User_ID: "No forgotten user has this User_ID." The wallets are the operator's own, as for Q4.8. See also Q4.10 |
+>
+> 1. `Q4.15` **Close the wallets.** The wallet subdomain hears that a user is forgotten, and closes
+>    every wallet the user holds, all at once. No wallet opens under that User_ID again.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> | Term | Meaning | Not to be confused with |
+> | --- | --- | --- |
+> | `Q6.18` Close | End a wallet for good. It stays on record, and no list shows it | Delete a wallet |
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.27` Workflow | `DBWF_CLOSE_WALLETS` |
+> | `Q8.30` Event | wallets closed |
+> | `Q8.34` Public name | `wallet.close_wallets` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.35` `a1f4e09c` enrolled | The wallet operator closes the wallets of its User_ID | Refused: "No forgotten user has this User_ID." The wallets stay open |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

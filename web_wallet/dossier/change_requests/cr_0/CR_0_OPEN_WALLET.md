@@ -3,6 +3,56 @@
 ## Non-authoritative
 
 > The wallet operator opens one more wallet for a user who needs it.
+>
+> ## Problem statement · Open wallet
+>
+> The [parent](CR_0_PARENT_WEB_WALLET.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | Operation | Who | What happens | Refused when, and what the caller is told |
+> | --- | --- | --- | --- |
+> | `Q4.8` Open wallet | The wallet operator, for a User_ID and a kind | The wallet subdomain opens another wallet of that kind under the User_ID, with a new wallet address. It announces that the wallet is open | The kind is none of ETH, BTC and USD: "The kind is ETH, BTC or USD." No active user has the User_ID: "No user has this User_ID." The wallet would be the operator's own: "You may not open or close a wallet of your own. Ask another wallet operator." See also Q4.10 |
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.3` Workflow | `DBWF_OPEN_WALLET` |
+> | `Q8.7` Event | wallet opened |
+> | `Q8.13` Public name | `wallet.open` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.8` `a1f4e09c` enrolled | The wallet operator opens another ETH wallet for its User_ID | Opened; the User_ID holds four wallets |
+> | `Q10.10` `a1f4e09c` enrolled | web_contacts opens a wallet for its User_ID | Refused: "Not authorized." |
+> | `Q10.13` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind EUR for its User_ID | Refused: "The kind is ETH, BTC or USD." |
+> | `Q10.30` No users | The wallet operator asks to open wallet for the User_ID `nobody`, of kind ETH | Refused: "No user has this User_ID." |
+> | `Q10.34` web_contacts knows the wallet operator as `a1f4e09c` | The wallet operator opens another ETH wallet for its User_ID | Refused: "You may not open or close a wallet of your own. Ask another wallet operator." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

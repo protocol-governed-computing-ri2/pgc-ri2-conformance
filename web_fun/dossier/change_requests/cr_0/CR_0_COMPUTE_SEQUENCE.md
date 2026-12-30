@@ -3,6 +3,76 @@
 ## Non-authoritative
 
 > The player picks a start and watches its sequence fall to 1.
+>
+> ## Problem statement · Compute sequence
+>
+> The [parent](CR_0_PARENT_WEB_FUN.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> | Who | What they do | What they must never be able to do |
+> | --- | --- | --- |
+> | `Q3.1` The collatz user, a role that the owner assigns and revokes | Computes a sequence | Use the game under any other name |
+>
+> `Q3.2` The player signs in with a link mailed to their address. The link works once, within 15 minutes, and the
+> sign-in lasts until they sign out or the server stops.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.1` **One Collatz step.** Halve the current number if it is even. If it is odd, triple it and add 1.
+>    Both operations on an odd number together count as one step.
+> 2. `Q4.2` **Playing the game.** The player enters a positive whole number on a simple web page and sees
+>    its sequence. The step budget is the most steps a run may take. The service repeats the step
+>    in a loop. It must never use recursion or run forever.
+> 3. `Q4.3` The service refuses anyone without the role: "Not authorized." It refuses a start or a step budget that
+>    is not a positive whole number: "Enter a positive integer." A step budget left out is 1000.
+> 4. `Q4.4` The game ends in one of four ways: the sequence reaches 1, the step budget runs out, a number comes
+>    twice, or a number grows larger than 9007199254740991. The player sees the numbers so far, and a graph
+>    of them.
+>
+> ### Q5 · When are two the same?
+>
+> `Q5.1` Two games with the same start are two results. The game never looks at earlier ones.
+>
+> `Q5.2` A request that arrives again under the same request identity repeats the first outcome, without the
+> sequence, and changes nothing. The identity lasts 30 days.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> 1. `Q6.1` **Keeping results.** For each run that reaches 1, the service tries to append the start and its
+>    sequence to the result log. A person cleans up the log by hand.
+> 2. `Q6.2` Each result keeps the start, the step budget, the sequence and its largest value.
+> 3. `Q6.3` When the result is not saved, or nobody can tell, the player still sees the sequence, with a note that
+>    says so.
+> 4. `Q6.4` The activity trail keeps every request, and never the player's name, the entries or the sequence.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> `Q7.1` A sequence that reaches 1 announces "sequence computed", which carries nothing. Nobody hears it.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.1` Workflow | `DBWF_COMPUTE_SEQUENCE` |
+> | `Q8.2` Event | "sequence computed" |
+> | `Q8.3` Actor | `DBAC_COLLATZ_USER` |
+> | `Q8.4` Public name | `collatz.sequence` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.1` Nothing | Start 7, no step budget | `7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1`, in 16 steps. The result is saved |
+> | `Q10.2` Nothing | Start 0 | Refused: "Enter a positive integer." |
+> | `Q10.3` Nothing | Start 27, step budget 50 | Stopped: "The step budget of 50 was reached." The last number is 566. Nothing is saved |
+> | `Q10.4` Nothing | Somebody without the role, start 7 | Refused: "Not authorized." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> `Q11.1` None.
 
 ## Authoritative
 

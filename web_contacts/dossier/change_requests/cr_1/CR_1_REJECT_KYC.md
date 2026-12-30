@@ -3,6 +3,56 @@
 ## Non-authoritative
 
 > The administrator rejects KYC, and web_wallet hears nothing.
+>
+> ## Problem statement · Reject KYC
+>
+> The [parent](CR_1_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.7` **Reject KYC.** The contacts administrator reviews a registered person who wants a wallet,
+>    outside the service. When the review fails, the administrator rejects KYC for the contact and
+>    records the KYC grounds. The contact moves to KYC rejected, and web_wallet hears nothing.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> 1. `Q6.5` The contact's stage gains one value, KYC rejected. Reject KYC writes the KYC grounds, and
+>    forget still erases them.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.5` Workflow | `DBWF_REJECT_KYC` |
+> | `Q8.7` Event | "KYC rejected" |
+> | `Q8.9` Public name | `contacts.reject_kyc` |
+>
+> ### Q10 · Can you give examples?
+>
+> `Q10.6` The examples use the cast of `CR_0`.
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.7` Bachi Peachy registered | The administrator rejects KYC, with the grounds "document expired" | KYC rejected |
+> | `Q10.8` Bachi Peachy registered | Bachi Peachy rejects her own KYC | Refused: "Not authorized." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

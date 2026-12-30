@@ -3,6 +3,52 @@
 ## Non-authoritative
 
 > A lost answer leaves the notice uncertain.
+>
+> ## Problem statement · Mark notice uncertain
+>
+> The [parent](CR_0_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.33` **Uncertain.** When web_mail_client replies that the mail server's answer was lost, the
+>    contact moves to notice uncertain. Nobody sends that notice again on their own.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.24` Workflow | `DBWF_MARK_NOTICE_UNCERTAIN` |
+> | `Q8.30` Event | "notice uncertain" |
+> | `Q8.38` Public name | `contacts.mark_notice_uncertain` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.36` Bachi Peachy registered, awaiting notice | web_mail_client replies that the server's answer was lost | Notice uncertain |
+> | `Q10.46` Bachi Peachy registered, awaiting notice | The administrator marks her notice uncertain | Refused: "Not authorized." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

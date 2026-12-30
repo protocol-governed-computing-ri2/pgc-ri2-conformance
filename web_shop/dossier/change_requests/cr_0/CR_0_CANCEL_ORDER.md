@@ -3,6 +3,55 @@
 ## Non-authoritative
 
 > A customer cancels an order until they pay.
+>
+> ## Problem statement · Cancel an order
+>
+> The [parent](CR_0_PARENT_WEB_SHOP.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | When | The person is told |
+> | --- | --- |
+> | `Q4.28` The order is cancelled, and its unit may be ordered again | "The order is cancelled." |
+>
+> 1. `Q4.47` **Cancel.** A customer cancels an order until they pay. The shop keeps the order and
+>    moves it to cancelled, and the unit may be ordered again.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.28` The order of Q10.41, ordered | The warehouse cancels it | Refused: "Only a customer may do this. Join the shop first." |
+> | `Q10.55` The order of Q10.41, ordered | The customer cancels | The order is cancelled. |
+> | `Q10.56` The order of Q10.47, paid | The customer cancels | Refused: "The order is not awaiting payment." |
+> | `Q10.57` The order of Q10.41, and a second customer | The second customer cancels it | Refused: "You have no such order." |
+> | `Q10.58` The order of Q10.41 | A wallet holder who never joined cancels it | Refused: "Only a customer may do this. Join the shop first." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

@@ -3,6 +3,53 @@
 ## Non-authoritative
 
 > A sent wallet notice makes a wallet holder.
+>
+> ## Problem statement · Complete wallet notice
+>
+> The [parent](CR_1_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.15` **Complete the wallet notice.** web_mail_client's reply "notice sent" moves the contact
+>    from wallet notice pending to wallet holder. Every other reply leaves the contact at wallet
+>    notice pending, and the administrator sees that stage in the list.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.14` Workflow | `DBWF_COMPLETE_WALLET_NOTICE` |
+> | `Q8.16` Event | "wallet notice sent" |
+> | `Q8.18` Public name | `contacts.complete_wallet_notice` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.16` Bachi Peachy at wallet notice pending | web_mail_client replies that the notice was sent | Wallet holder |
+> | `Q10.17` Bachi Peachy at wallet notice pending | Bachi Peachy completes her own wallet notice | Refused: "Not authorized." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

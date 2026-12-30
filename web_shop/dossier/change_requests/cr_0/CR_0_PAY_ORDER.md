@@ -3,6 +3,54 @@
 ## Non-authoritative
 
 > Payment moves no money.
+>
+> ## Problem statement · Pay for an order
+>
+> The [parent](CR_0_PARENT_WEB_SHOP.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | When | The person is told |
+> | --- | --- |
+> | `Q4.23` The order is paid | "The order is paid." |
+>
+> 1. `Q4.45` **Pay.** Payment still moves no money.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.26` The order of Q10.41, ordered | The shopkeeper pays for it | Refused: "Only a customer may do this. Join the shop first." |
+> | `Q10.47` The order of Q10.41, ordered | The customer pays | The order is paid. |
+> | `Q10.48` The order of Q10.47, paid | The customer pays again | Refused: "The order is not awaiting payment." |
+> | `Q10.49` The order of Q10.41, and a second customer | The second customer pays for it | Refused: "You have no such order." |
+> | `Q10.59` The order of Q10.41 | A wallet holder who never joined pays | Refused: "Only a customer may do this. Join the shop first." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

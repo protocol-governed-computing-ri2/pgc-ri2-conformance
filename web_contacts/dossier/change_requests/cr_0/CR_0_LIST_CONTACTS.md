@@ -3,6 +3,55 @@
 ## Non-authoritative
 
 > The administrator sees who is registered, and finds the contact to view or forget.
+>
+> ## Problem statement · List contacts
+>
+> The [parent](CR_0_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | Operation | Who | What happens | Refused when, and what the caller is told |
+> | --- | --- | --- | --- |
+> | `Q4.20` List | The administrator | The service shows the contacts at the stage the administrator gives, or every contact when they give none: at most 100, in the order they registered, each with the fields a view shows. It announces "contacts listed" | See Q4.24 |
+>
+> 1. `Q4.38` **List** shows contacts at every stage but deleted.
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.3` Workflow | `DBWF_LIST_CONTACTS` |
+> | `Q8.9` Event | "contacts listed" |
+> | `Q8.18` Public name | `contacts.list` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.15` Bachi Peachy and Gomer registered | Bhash, as the administrator, lists contacts | Both contacts |
+> | `Q10.16` Bachi Peachy registered | Bachi Peachy lists contacts | Refused: "Not authorized." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

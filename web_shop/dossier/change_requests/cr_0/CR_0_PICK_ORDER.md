@@ -3,6 +3,51 @@
 ## Non-authoritative
 
 > The warehouse picks a paid order.
+>
+> ## Problem statement · Pick an order
+>
+> The [parent](CR_0_PARENT_WEB_SHOP.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | When | The person is told |
+> | --- | --- |
+> | `Q4.24` A pick names an order that is not paid | "The order is not paid." |
+> | `Q4.25` The order is picked | "The order is picked." |
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.50` The order of Q10.47, paid | The warehouse picks it | The order is picked. |
+> | `Q10.51` The order of Q10.41, ordered and unpaid | The warehouse picks it | Refused: "The order is not paid." |
+> | `Q10.52` The order of Q10.47, paid | The customer picks it | Refused: "Not authorized." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

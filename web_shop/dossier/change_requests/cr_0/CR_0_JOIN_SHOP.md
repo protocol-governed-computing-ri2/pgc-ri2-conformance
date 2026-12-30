@@ -3,6 +3,53 @@
 ## Non-authoritative
 
 > A wallet holder joins once, with one click.
+>
+> ## Problem statement · Join the shop
+>
+> The [parent](CR_0_PARENT_WEB_SHOP.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.41` **Join the shop.** A wallet holder joins once, with one click. The shop keeps
+>    web_contacts' reference for them, and they may then order.
+> 2. `Q4.42` A person nobody vouches for cannot join: "Only a person who holds a wallet may join." A
+>    person who joined before hears "You have already joined the shop."
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.37` An empty shop | A wallet holder joins | Welcome to the shop. You may now order. |
+> | `Q10.38` The customer of Q10.37 | The same person joins again | Refused: "You have already joined the shop." |
+> | `Q10.39` An empty shop | A person with no wallet joins | Refused: "Only a person who holds a wallet may join." |
+> | `Q10.40` An empty shop | The shopkeeper joins | Refused: "Only a person who holds a wallet may join." |
+> | `Q10.46` An empty shop | Another wallet holder joins | Welcome to the shop. You may now order. |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

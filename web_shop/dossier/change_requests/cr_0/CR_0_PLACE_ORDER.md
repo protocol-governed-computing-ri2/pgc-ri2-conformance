@@ -3,6 +3,61 @@
 ## Non-authoritative
 
 > A customer orders a unit nobody has ordered.
+>
+> ## Problem statement · Place an order
+>
+> The [parent](CR_0_PARENT_WEB_SHOP.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | Field | Required? | When left out | Valid when |
+> | --- | --- | --- | --- |
+> | `Q4.18` Unit, for an order | Yes | Refused | The id of a unit the shop holds |
+>
+> | When | The person is told |
+> | --- | --- |
+> | `Q4.21` The unit is ordered | "The unit is ordered for you." |
+>
+> 1. `Q4.44` **Place an order.** A customer orders a unit nobody has ordered. For any other unit
+>    they hear "This unit is already ordered."
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.41` The unit of Q10.6, and the customer of Q10.37 | The customer orders the unit | The unit is ordered for you. |
+> | `Q10.42` The order of Q10.41, and a second customer | The second customer orders the same unit | Refused: "This unit is already ordered." |
+> | `Q10.43` The customer of Q10.37, and no units | The customer orders unit `99` | Refused: "No unit has this id." |
+> | `Q10.44` The unit of Q10.6, and no customers | A wallet holder orders before joining | Refused: "Only a customer may do this. Join the shop first." |
+> | `Q10.45` The unit of Q10.6 | The warehouse orders the unit | Refused: "Only a customer may do this. Join the shop first." |
+> | `Q10.60` The unit of Q10.55, whose order was cancelled | The customer orders the unit again | The unit is ordered for you. |
+> | `Q10.71` A unit on the shelf, and the customer of Q10.37, forgotten | The person orders the unit | Refused: "Only a customer may do this. Join the shop first." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

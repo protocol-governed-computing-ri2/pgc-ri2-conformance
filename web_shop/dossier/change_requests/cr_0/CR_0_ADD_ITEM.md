@@ -3,6 +3,62 @@
 ## Non-authoritative
 
 > The shopkeeper lists a thing the shop sells.
+>
+> ## Problem statement · Add item
+>
+> The [parent](CR_0_PARENT_WEB_SHOP.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> `Q4.2` **Add an item.** The shopkeeper gives the item's title and price.
+>
+> | Field | Required? | When left out | Valid when |
+> | --- | --- | --- | --- |
+> | `Q4.3` Title | Yes | Refused | It holds a character other than a space, and no item of the catalog has it |
+> | `Q4.4` Price | Yes | Refused | A whole number of pence, such as `2400` for £24 |
+>
+> | When | The person is told |
+> | --- | --- |
+> | `Q4.6` The title is empty | "An item needs a title." |
+> | `Q4.7` The price is not a whole number of pence | "A price is a whole number of pence, such as 2400." |
+> | `Q4.8` An item of the catalog has the title | "This item is already in the catalog." |
+> | `Q4.9` The item is listed | "The item is listed." |
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.2` An empty shop | The shopkeeper adds the Teapot at `2400` | The item is listed |
+> | `Q10.3` An empty shop | The shopkeeper adds an item with an empty title | Refused: "An item needs a title." |
+> | `Q10.4` An empty shop | The shopkeeper adds the Teapot at `cheap` | Refused: "A price is a whole number of pence, such as 2400." |
+> | `Q10.5` The Teapot of Q10.2 | The shopkeeper adds the Teapot again | Refused: "This item is already in the catalog." |
+> | `Q10.22` An empty shop | The shopper adds the Teapot | Refused: "Not authorized." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

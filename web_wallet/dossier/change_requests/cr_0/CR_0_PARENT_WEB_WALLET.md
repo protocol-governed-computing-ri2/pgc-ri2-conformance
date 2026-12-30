@@ -1,4 +1,4 @@
-# CR_0 Contract · web_wallet
+# CR_0 · web_wallet
 
 ## Non-authoritative
 
@@ -15,12 +15,21 @@
 >
 > ## Problem statement · `web_wallet`
 >
-> The business analyst answers these questions with the business staff. Each `Clarify` table names
-> a question the worker asked about the lines above it, and the lines that answer it.
->
-> | Domain | Change | Workflow | Answered by | Confirmed by |
+> | Domain | Change | Owner | Answered by | Confirmed by |
 > | --- | --- | --- | --- | --- |
-> | `web_wallet` | `CR_0`: the domain, its identity and wallet subdomains, enrollment, the three wallets a user holds: ETH, BTC and USD, a person's own list of them, and a forget that closes them | `DBWF_ENROLL_USER`, `DBWF_OPEN_WALLET`, `DBWF_OPEN_ETH_WALLET`, `DBWF_OPEN_BTC_WALLET`, `DBWF_OPEN_USD_WALLET`, `DBWF_LIST_WALLETS`, `DBWF_LIST_MY_WALLETS`, `DBWF_FORGET_USER`, `DBWF_CLOSE_WALLETS` | The worker, as the owner's proxy | Owner, at instance 7 |
+> | `web_wallet` | `CR_0`: the domain, its identity and wallet subdomains, enrollment, the three wallets a user holds: ETH, BTC and USD, a person's own list of them, and a forget that closes them | The web_wallet owner | The worker, as the owner's proxy | Owner, at instance 7 |
+>
+> | Workflow | Why it exists | Its change request |
+> | --- | --- | --- |
+> | Enroll user | KYC has accepted a person who asked for a wallet, and web_contacts hands web_wallet a reference that names nobody to anyone but web_contacts. | [CR_0_ENROLL_USER.md](CR_0_ENROLL_USER.md) |
+> | Open wallet | The wallet operator opens one more wallet for a user who needs it. | [CR_0_OPEN_WALLET.md](CR_0_OPEN_WALLET.md) |
+> | List wallets | The wallet operator sees which wallets exist, by User_ID and never by person. | [CR_0_LIST_WALLETS.md](CR_0_LIST_WALLETS.md) |
+> | Open ETH wallet | Every enrolled user needs a ETH wallet, and nobody has to ask for it. | [CR_0_OPEN_ETH_WALLET.md](CR_0_OPEN_ETH_WALLET.md) |
+> | Open BTC wallet | Every enrolled user needs a BTC wallet, and nobody has to ask for it. | [CR_0_OPEN_BTC_WALLET.md](CR_0_OPEN_BTC_WALLET.md) |
+> | Open USD wallet | Every enrolled user needs a USD wallet, and nobody has to ask for it. | [CR_0_OPEN_USD_WALLET.md](CR_0_OPEN_USD_WALLET.md) |
+> | List my wallets | A person who signed in sees their own wallets, and never another person's. | [CR_0_LIST_MY_WALLETS.md](CR_0_LIST_MY_WALLETS.md) |
+> | Forget user | When web_contacts forgets a person, web_wallet forgets them too, so no record links the User_ID to them. | [CR_0_FORGET_USER.md](CR_0_FORGET_USER.md) |
+> | Close wallets | A forgotten user's wallets close on their own, and nobody has to ask for it. | [CR_0_CLOSE_WALLETS.md](CR_0_CLOSE_WALLETS.md) |
 >
 > ---
 >
@@ -75,15 +84,10 @@
 > | --- | --- | --- |
 > | `Q3.1` web_contacts, the contacts service | Asks web_wallet to enroll a person KYC accepted, and to forget a person web_contacts forgot | Learn a User_ID or a wallet address |
 > | `Q3.2` The wallet operator, one of the support staff | Lists the wallets; opens another wallet for a User_ID; closes a forgotten user's wallets by hand | See a user's contact reference; enroll anyone; close an active user's wallet; open or close a wallet of their own |
-> | `Q3.3` A person who holds wallets | Lists their own wallets | See another person's wallets, or learn which contact a reference names |
 >
 > `Q3.4` web_contacts reaches web_wallet through a service request, which the platform relays and
 > names by its sender. It knows web_contacts by its key. The wallet operator is a role: the owner
 > assigns it and revokes it, and a person acts in it only while they hold it.
->
-> `Q3.5` A person signs in once, with a link mailed to their address. When they open web_wallet's
-> pages, the platform asks web_contacts for web_wallet's reference for them, and web_wallet sees
-> them only under that reference. web_wallet never learns their name or email address.
 >
 > `Q3.6` A wallet operator never opens or closes a wallet of their own, because nobody decides about
 > their own money. Another operator does it.
@@ -91,55 +95,22 @@
 > | Clarify | Question | Answered in |
 > | --- | --- | --- |
 > | C3.1 | Who calls web_wallet, and who must never reach a reference? | Q3.1 to Q3.6 |
-> | C3.2 | Who sees their own wallets, and how does web_wallet know them? | Q3.3, Q3.5 |
 >
 > ### Q4 · How does the interaction start and end?
 >
-> 1. `Q4.1` **Enroll.** KYC accepts a person who asked for a wallet. web_contacts then asks web_wallet
->    to enroll them. The request holds one field, the reference: web_contacts' own reference for the
->    person, which no other member shares.
-> 2. `Q4.2` The identity subdomain checks that no user holds the reference (Q5.1). If one
->    does, it refuses with "This person is already enrolled.", and announces nothing.
-> 3. `Q4.3` Otherwise it creates a user with a new User_ID, and the user keeps the reference. It
->    announces that the user is enrolled, with the User_ID alone. Its reply to web_contacts gives
->    the outcome and nothing else.
-> 4. `Q4.4` **Open the three wallets.** The wallet subdomain hears that the user is enrolled, and
+> 1. `Q4.4` **Open the three wallets.** The wallet subdomain hears that the user is enrolled, and
 >    opens three wallets under the User_ID, each with a new wallet address: one of kind ETH, one BTC
 >    and one USD. Each opens in a run of its own, by an operation of its own: open ETH wallet, open
 >    BTC wallet and open USD wallet. Each takes the kind as an optional entry that defaults to its
 >    own kind. Each refuses any other kind, for instance with "This operation opens only ETH
 >    wallets."
-> 5. `Q4.5` **Forget.** When web_contacts forgets a person, it asks web_wallet to forget them. The
->    request holds web_contacts' own reference for the person, and nothing else. The platform finds
->    the user whose contact reference matches. web_wallet erases the reference and moves the user to
->    forgotten. Nobody can then link the User_ID to the person.
-> 6. `Q4.6` web_wallet replies "settled", whether or not it knew the person: nothing here names them
->    any more. A repeated request gets the same answer. It refuses anyone but web_contacts with "Not
->    authorized." The reply gives the outcome only.
-> 7. `Q4.7` **Staff upkeep.**
->
->    | Operation | Who | What happens | Refused when, and what the caller is told |
->    | --- | --- | --- | --- |
->    | `Q4.8` Open wallet | The wallet operator, for a User_ID and a kind | The wallet subdomain opens another wallet of that kind under the User_ID, with a new wallet address. It announces that the wallet is open | The kind is none of ETH, BTC and USD: "The kind is ETH, BTC or USD." No active user has the User_ID: "No user has this User_ID." The wallet would be the operator's own: "You may not open or close a wallet of your own. Ask another wallet operator." See also Q4.10 |
->    | `Q4.9` List wallets | The wallet operator | The service shows the open wallets of the User_ID the operator gives, or every open wallet when they give none: at most 100, in the order they opened, each with its wallet address, kind and User_ID. It announces that the wallets are listed | See Q4.10 |
->    | `Q4.14` Close wallets | The wallet operator, for the User_ID of a forgotten user, when the wallets did not close on their own (Q4.15) | The wallet subdomain closes every open wallet under the User_ID | No forgotten user has the User_ID: "No forgotten user has this User_ID." The wallets are the operator's own, as for Q4.8. See also Q4.10 |
->
-> 8. `Q4.10` The service refuses a caller who may not perform the operation with "Not authorized."
-> 9. `Q4.11` The service keeps each reference and User_ID exactly as given, and compares them exactly.
-> 10. `Q4.15` **Close the wallets.** The wallet subdomain hears that a user is forgotten, and closes
->     every wallet the user holds, all at once. No wallet opens under that User_ID again.
-> 11. `Q4.16` **List my wallets.** A person who signed in lists their wallets. The platform finds
->     the person's user by the reference web_wallet sees, and the list shows only the open wallets
->     that user holds: at most 100, in the order they opened, each with its kind and stage. The
->     person may ask for one kind. The wallet subdomain reads only wallets. The platform resolves
->     the person to their user through the identity subdomain's record before the operation runs, so
->     no wallet workflow reads a reference.
-> 12. `Q4.17` A person whose reference names no user is refused with "Not authorized." So is anyone
->     else who is not a person: the wallet operator and web_contacts.
-> 13. `Q4.18` **A wallet opens under a known user.** Before web_wallet opens a wallet, it finds the
->     user the User_ID names. When no active user has it, web_wallet refuses with "No user has this
->     User_ID." and opens nothing. The check covers all four operations that open a wallet. After
->     enrollment it always passes, since the event names the user just enrolled.
+> 2. `Q4.7` **Staff upkeep.**
+> 3. `Q4.10` The service refuses a caller who may not perform the operation with "Not authorized."
+> 4. `Q4.11` The service keeps each reference and User_ID exactly as given, and compares them exactly.
+> 5. `Q4.18` **A wallet opens under a known user.** Before web_wallet opens a wallet, it finds the
+>    user the User_ID names. When no active user has it, web_wallet refuses with "No user has this
+>    User_ID." and opens nothing. The check covers all four operations that open a wallet. After
+>    enrollment it always passes, since the event names the user just enrolled.
 >
 > `Q4.12` **Values.** The business may change this value without changing the rules above.
 >
@@ -152,15 +123,10 @@
 > | C4.1 | How does enrollment start, what does forget leave, and what does web_contacts hear back? | Q4.1 to Q4.6 |
 > | C4.2 | What may the wallet operator do? | Q4.7 to Q4.10, Q4.14 |
 > | C4.3 | Which settings may the business change? | Q4.12, Q4.13 |
-> | C4.4 | What does a person see, and who is refused? | Q4.16, Q4.17 |
 > | C4.5 | Under which User_ID may a wallet open? | Q4.18 |
 > | C4.6 | What does web_wallet erase, and what stays? | Q4.5, Q4.15 |
-> | C4.7 | Who may ask it to forget, and what does the reply give? | Q4.6 |
 >
 > ### Q5 · When are two the same?
->
-> `Q5.1` Two users are the same person when their contact references match exactly. The service
-> refuses a second user for a reference, so each person holds one User_ID.
 >
 > `Q5.2` A request may carry a request identity. When a request arrives again under the same
 > identity, the platform repeats the first outcome, and changes nothing. A repeated enrollment
@@ -217,11 +183,8 @@
 > | `Q6.11` Contact reference | web_contacts' own reference for a person, which it gives web_wallet alone. Only web_contacts can tell which contact it names | The contact id |
 > | `Q6.12` User | One enrolled person, as web_wallet knows them. As an input, its User_ID | A contact |
 > | `Q6.13` User_ID | The opaque identifier the service assigns a user at enrollment. It never changes | The wallet address |
-> | `Q6.14` Enroll | Create a user, with a new User_ID, for web_contacts' reference | Open a wallet |
 > | `Q6.15` Wallet | One account a user holds. As an input, its wallet address | The user |
 > | `Q6.16` Wallet address | The identifier the service assigns a wallet when it opens | The User_ID |
-> | `Q6.17` Forget | web_contacts forgets a person and asks web_wallet to forget them. web_wallet erases its reference for the person and closes their wallets | Delete a user |
-> | `Q6.18` Close | End a wallet for good. It stays on record, and no list shows it | Delete a wallet |
 >
 > | Clarify | Question | Answered in |
 > | --- | --- | --- |
@@ -250,40 +213,10 @@
 >
 > ### Q8 · What does the business call this workflow, the request, what happened, and the people?
 >
-> | Kind | Name |
+> | What | Its name |
 > | --- | --- |
-> | `Q8.1` Workflow | `DBWF_ENROLL_USER` |
-> | `Q8.2` Workflow | `DBWF_LIST_MY_WALLETS` |
-> | `Q8.3` Workflow | `DBWF_OPEN_WALLET` |
-> | `Q8.4` Workflow | `DBWF_LIST_WALLETS` |
-> | `Q8.5` Event | user enrolled |
-> | `Q8.7` Event | wallet opened |
-> | `Q8.8` Event | wallets listed |
 > | `Q8.9` Actor | `DBAC_WEB_CONTACTS` |
 > | `Q8.10` Actor | `DBAC_WALLET_OPERATOR` |
-> | `Q8.11` Public name | `wallet.enroll` |
-> | `Q8.13` Public name | `wallet.open` |
-> | `Q8.14` Public name | `wallet.list` |
-> | `Q8.15` Service | `enroll` |
-> | `Q8.17` Workflow | `DBWF_OPEN_ETH_WALLET` |
-> | `Q8.18` Workflow | `DBWF_OPEN_BTC_WALLET` |
-> | `Q8.19` Workflow | `DBWF_OPEN_USD_WALLET` |
-> | `Q8.20` Event | ETH wallet opened |
-> | `Q8.21` Event | BTC wallet opened |
-> | `Q8.22` Event | USD wallet opened |
-> | `Q8.23` Public name | `wallet.open_eth` |
-> | `Q8.24` Public name | `wallet.open_btc` |
-> | `Q8.25` Public name | `wallet.open_usd` |
-> | `Q8.26` Workflow | `DBWF_FORGET_USER` |
-> | `Q8.27` Workflow | `DBWF_CLOSE_WALLETS` |
-> | `Q8.28` Event | my wallets listed |
-> | `Q8.29` Event | settled |
-> | `Q8.30` Event | wallets closed |
-> | `Q8.31` Actor | `DBAC_PERSON` |
-> | `Q8.32` Public name | `wallet.my_wallets` |
-> | `Q8.33` Public name | `wallet.forget` |
-> | `Q8.34` Public name | `wallet.close_wallets` |
-> | `Q8.35` Service | `forget`, which web_wallet serves |
 >
 > | Clarify | Question | Answered in |
 > | --- | --- | --- |
@@ -334,97 +267,15 @@
 > example names a person to web_wallet. Bachi holds no wallet. The User_ID `nobody` is one that
 > web_wallet never assigns.
 >
-> | Given | Request, with values | What happens | Runs in |
-> | --- | --- | --- | --- |
-> | `Q10.2` No users | web_contacts enrolls `a1f4e09c` | Enrolled under a new User_ID; three wallets open under it, ETH, BTC and USD | This change |
-> | `Q10.3` `a1f4e09c` enrolled | web_contacts enrolls `a1f4e09c` again | Refused: "This person is already enrolled." No second wallet | This change |
-> | `Q10.4` No users | The wallet operator enrolls `a1f4e09c` | Refused: "Not authorized." | This change |
-> | `Q10.8` `a1f4e09c` enrolled | The wallet operator opens another ETH wallet for its User_ID | Opened; the User_ID holds four wallets | This change |
-> | `Q10.10` `a1f4e09c` enrolled | web_contacts opens a wallet for its User_ID | Refused: "Not authorized." | This change |
-> | `Q10.11` `a1f4e09c` enrolled | The wallet operator lists the wallets | Three wallets, each with its kind and User_ID | This change |
-> | `Q10.12` `a1f4e09c` enrolled | web_contacts lists the wallets | Refused: "Not authorized." | This change |
-> | `Q10.13` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind EUR for its User_ID | Refused: "The kind is ETH, BTC or USD." | This change |
-> | `Q10.14` `a1f4e09c` enrolled | The wallet operator opens an ETH wallet through `wallet.open_eth` | Opened; the User_ID holds four wallets | This change |
-> | `Q10.15` `a1f4e09c` enrolled | The wallet operator opens a BTC wallet through `wallet.open_btc` | Opened; the User_ID holds four wallets | This change |
-> | `Q10.16` `a1f4e09c` enrolled | The wallet operator opens a USD wallet through `wallet.open_usd` | Opened; the User_ID holds four wallets | This change |
-> | `Q10.17` `a1f4e09c` enrolled | web_contacts opens an ETH wallet through `wallet.open_eth` | Refused: "Not authorized." | This change |
-> | `Q10.18` `a1f4e09c` enrolled | web_contacts opens a BTC wallet through `wallet.open_btc` | Refused: "Not authorized." | This change |
-> | `Q10.19` `a1f4e09c` enrolled | web_contacts opens a USD wallet through `wallet.open_usd` | Refused: "Not authorized." | This change |
-> | `Q10.20` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind BTC through `wallet.open_eth` | Refused: "This operation opens only ETH wallets." | This change |
-> | `Q10.21` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind USD through `wallet.open_btc` | Refused: "This operation opens only BTC wallets." | This change |
-> | `Q10.22` `a1f4e09c` enrolled | The wallet operator opens a wallet of kind BTC through `wallet.open_usd` | Refused: "This operation opens only USD wallets." | This change |
-> | `Q10.23` `a1f4e09c` enrolled | The person under `a1f4e09c` lists their wallets | Their three wallets, ETH, BTC and USD | This change |
-> | `Q10.24` `a1f4e09c` enrolled | The person under `5c7d2e81`, who holds no wallet, lists their wallets | Refused: "Not authorized." | This change |
-> | `Q10.25` `a1f4e09c` enrolled | The wallet operator lists their own wallets as a person would | Refused: "Not authorized." | This change |
-> | `Q10.26` `a1f4e09c` enrolled | web_contacts asks web_wallet to forget `a1f4e09c` | Settled. The reference is erased, and the three wallets close | This change |
-> | `Q10.27` `a1f4e09c` forgotten | The person under `a1f4e09c` lists their wallets | Refused: "Not authorized." | This change |
-> | `Q10.28` `a1f4e09c` enrolled | web_contacts asks web_wallet to forget `5c7d2e81` | Settled. Nothing changes | This change |
-> | `Q10.29` `a1f4e09c` enrolled | The wallet operator asks to forget `a1f4e09c` | Refused: "Not authorized." | This change |
-> | `Q10.30` No users | The wallet operator asks to open wallet for the User_ID `nobody`, of kind ETH | Refused: "No user has this User_ID." | This change |
-> | `Q10.31` No users | The wallet operator asks to open ETH wallet for the User_ID `nobody`, of kind ETH | Refused: "No user has this User_ID." | This change |
-> | `Q10.32` No users | The wallet operator asks to open BTC wallet for the User_ID `nobody`, of kind BTC | Refused: "No user has this User_ID." | This change |
-> | `Q10.33` No users | The wallet operator asks to open USD wallet for the User_ID `nobody`, of kind USD | Refused: "No user has this User_ID." | This change |
-> | `Q10.34` web_contacts knows the wallet operator as `a1f4e09c` | The wallet operator opens another ETH wallet for its User_ID | Refused: "You may not open or close a wallet of your own. Ask another wallet operator." | This change |
-> | `Q10.35` `a1f4e09c` enrolled | The wallet operator closes the wallets of its User_ID | Refused: "No forgotten user has this User_ID." The wallets stay open | This change |
->
 > | Clarify | Question | Answered in |
 > | --- | --- | --- |
 > | C10.1 | Which successes and refusals show the rules, with real values? | Q10.1 to Q10.35 |
-> | C10.2 | Which successes and refusals show a person's own wallets, with real values? | Q10.23 to Q10.25 |
 > | C10.3 | Which successes and refusals show the forget, with real values? | Q10.26 to Q10.29 |
 > | C10.4 | Which refusals show the check of the User_ID, with real values? | Q10.30 to Q10.33 |
 >
 > ### Q11 · Would you like to add any other information about this problem?
 >
 > `Q11.1` None.
->
-> **Where each answer came from.** This statement joins the four requests of instance 7, `CR_0` to
-> `CR_3`, which `dev/13` holds as one `CR_0`.
->
-> | Instance 7 | Its answers | Here | What later decisions changed |
-> | --- | --- | --- | --- |
-> | `CR_0` | All but the rows below | The same number | Nothing |
-> | `CR_0` | Q2.10, Q2.12, Q3.1 to Q3.4, Q4.3 to Q4.9, Q5.2, Q6.2, Q6.3, Q6.5 to Q6.9, Q6.17, Q7.1 to Q7.3, Q7.5, Q8.5, Q8.7, Q8.8, Q8.20 to Q8.22, Q9.2, Q9.3, Q9.5, Q9.10, Q9.11, Q10.1 | The same number | Brought up to date |
-> | `CR_0` | Q7.4, Q9.16, Q9.17 | Q4.5, Q4.18 | Done, so no longer waiting |
-> | `CR_1` | Q2.1 | Q2.12 | Nothing |
-> | `CR_1` | Q3.1 | Q3.3 | Nothing |
-> | `CR_1` | Q3.2 | Q3.5 | Sign-in is by a mailed link, no longer by name |
-> | `CR_1` | Q4.1 | Q4.16 | The list shows open wallets, without their addresses |
-> | `CR_1` | Q4.2 | Q4.17 | Nothing |
-> | `CR_1` | Q4.3 | Q4.16 | Nothing |
-> | `CR_1` | Q6.1 | Q6.19 | The operator's list shows open wallets |
-> | `CR_1` | Q6.2 | Q6.19 | Nothing |
-> | `CR_1` | Q7.1 | Q7.1 | Nothing |
-> | `CR_1` | Q8.1 to Q8.4 | Q8.2, Q8.28, Q8.31, Q8.32 | Nothing |
-> | `CR_1` | Q9.1, Q9.2 | Q9.1, Q9.3 | Nothing |
-> | `CR_1` | Q9.3 | Q3.5 | Done: sign-in by link |
-> | `CR_1` | Q9.4 | Q9.15 | Nothing |
-> | `CR_1` | Q10.1 | Q10.1 | Nothing |
-> | `CR_1` | Q10.2 to Q10.4 | Q10.23 to Q10.25 | Nothing |
-> | `CR_2` | Q2.1 | Q2.12 | Nothing |
-> | `CR_2` | Q4.1, Q4.2 | Q4.5 | web_wallet erases the reference, and no longer deletes the user |
-> | `CR_2` | Q4.3 | Q4.15 | The wallets now close |
-> | `CR_2` | Q4.4 | Q4.6 | An unknown reference now gets "settled", not a refusal |
-> | `CR_2` | Q4.5 | Q4.6 | Nothing |
-> | `CR_2` | Q5.1 | Q6.8 | Forgotten takes the place of deleted |
-> | `CR_2` | Q6.1 | Q6.2, Q6.3 | Nothing |
-> | `CR_2` | Q6.2 | Q6.9 | Nothing |
-> | `CR_2` | Q7.1 | Q6.7, Q8.29 | The event carries the User_ID, and closing the wallets hears it |
-> | `CR_2` | Q8.1 to Q8.4 | Q8.26, Q8.29, Q8.33, Q8.35 | Nothing |
-> | `CR_2` | Q9.1, Q9.2 | Q4.15, Q9.5 | Closing is done. What happens to money still waits |
-> | `CR_2` | Q9.3 | Q9.3 | Nothing |
-> | `CR_2` | Q9.4 | Q9.15 | Nothing |
-> | `CR_2` | Q10.1 | Q10.1 | Nothing |
-> | `CR_2` | Q10.2 to Q10.5 | Q10.26 to Q10.29 | Q10.26 and Q10.28 follow the new forget |
-> | `CR_3` | Q4.1, Q4.2 | Q4.18 | Nothing |
-> | `CR_3` | Q7.1 | Q7.1 | Nothing |
-> | `CR_3` | Q9.1 | Q4.15 | The wallets of a forgotten user now close |
-> | `CR_3` | Q9.2 | Q9.15 | Nothing |
-> | `CR_3` | Q10.1 | Q10.1 | Nothing |
-> | `CR_3` | Q10.2 to Q10.5 | Q10.30 to Q10.33 | Nothing |
->
-> Decisions after instance 7 added Q3.6, Q4.14, Q6.18, Q8.27, Q8.30, Q8.34, Q10.34 and Q10.35:
-> nobody opens or closes a wallet of their own, and the wallets of a forgotten user close.
 
 ## Authoritative
 

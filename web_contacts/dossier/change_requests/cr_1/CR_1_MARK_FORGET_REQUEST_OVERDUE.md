@@ -3,6 +3,48 @@
 ## Non-authoritative
 
 > A missing answer must show, so somebody follows it up.
+>
+> ## Problem statement · Mark forget request overdue
+>
+> The [parent](CR_1_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | Value | Current setting |
+> | --- | --- |
+> | `Q4.30` How long a member may take to settle a forget request | One day, 86,400 seconds |
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.29` A forget request at asked, and one day passes with no answer | web_contacts marks it overdue | Forget request overdue |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

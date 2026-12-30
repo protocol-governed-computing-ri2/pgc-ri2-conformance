@@ -4,6 +4,54 @@
 
 > A person checks what the service holds about them. The administrator looks up any contact
 > to help someone.
+>
+> ## Problem statement · View contact
+>
+> The [parent](CR_0_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> | Operation | Who | What happens | Refused when, and what the caller is told |
+> | --- | --- | --- | --- |
+> | `Q4.19` View | A person, for their own contact; the administrator, for any | The service shows the contact's names, email addresses, the waiting one too, web wallet choice and stage. It never shows the KYC grounds or the wallet address. It announces "contact viewed" | See Q4.24 |
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> None of its own.
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> | What | Its name |
+> | --- | --- |
+> | `Q8.2` Workflow | `DBWF_VIEW_CONTACT` |
+> | `Q8.8` Event | "contact viewed" |
+> | `Q8.17` Public name | `contacts.view` |
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.12` Bachi Peachy registered | Bachi Peachy views her contact | Shown |
+> | `Q10.13` Bachi Peachy and Gomer registered | Bachi Peachy views Gomer's contact | Refused: "Not authorized." |
+> | `Q10.14` Bachi Peachy registered | A caller the platform cannot name views Bachi Peachy's contact | Refused: "Not authorized." |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 

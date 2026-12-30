@@ -3,6 +3,55 @@
 ## Non-authoritative
 
 > A forget now reaches every member that keeps a record about the person.
+>
+> ## Problem statement · Forget contact
+>
+> The [parent](CR_1_PARENT_WEB_CONTACTS.md) answers what concerns the domain or several workflows.
+>
+> ---
+>
+> ### Q3 · Who takes part?
+>
+> None of its own.
+>
+> ### Q4 · How does the interaction start and end?
+>
+> `Q4.25` **What forget leaves.** Forget erases the contact's names, every email address, the KYC
+> grounds and the wallet address. The addresses are free again. The contact keeps its id, its web
+> wallet choice and the stage forgotten, which takes the place of deleted, and none of them names
+> the person. The person reads "The contact is forgotten."
+>
+> ### Q5 · When are two the same?
+>
+> None of its own.
+>
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> `Q6.15` web_mail_client keeps no record about a person, so web_contacts asks it nothing.
+>
+> | Term | Meaning | Not to be confused with |
+> | --- | --- | --- |
+> | `Q6.16` Forget | Erase every personal detail of a contact for good, which frees its addresses, and ask each member that keeps a record about the person to forget them | Erase some fields |
+>
+> ### Q7 · Who should hear about it, and what comes next?
+>
+> None of its own.
+>
+> ### Q8 · What does the business call this workflow, the request, what happened, and the people?
+>
+> None of its own.
+>
+> ### Q10 · Can you give examples?
+>
+> | Given | Request, with values | What happens |
+> | --- | --- | --- |
+> | `Q10.4` Bachi Peachy at KYC accepted | Bachi Peachy asks to be forgotten | Contact forgotten |
+> | `Q10.10` Bachi Peachy at KYC rejected | Bachi Peachy asks to be forgotten | Contact forgotten |
+> | `Q10.20` Bachi Peachy a wallet holder | Bachi Peachy asks to be forgotten | Contact forgotten; a forget request to web_wallet, and one to web_shop |
+>
+> ### Q11 · Would you like to add any other information about this problem?
+>
+> None of its own.
 
 ## Authoritative
 
