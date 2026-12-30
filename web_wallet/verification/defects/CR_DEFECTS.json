@@ -103,5 +103,19 @@
   ],
   "expect": "refused at stage 1, declare: the cause is the designer's ledger",
   "names": "O-1  DPRT_USER: P2: contact_reference of web_wallet::DPRT_USER names a person, awaits their proof or can be erased, and the record type marks no class that protects it"
+ },
+ {
+  "name": "O-1: a filter ignores letter case on a field the record keeps as given",
+  "project": "the web_wallet domain owner",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "domain/dossier/change_requests/cr_0/CR_0_TRANSLATION_WEB_WALLET.yaml",
+    "old": "        kind: kind\n      same_when: exactly\n",
+    "new": "        kind: kind\n      same_when: ignoring case and repeated spaces\n"
+   }
+  ],
+  "expect": "refused at stage 1, declare: the cause is the designer's ledger",
+  "names": "O-1  'list my wallets' compares 'kind' ignoring case and repeated spaces, and 'wallet' keeps it as given; the filter and the field must agree"
  }
 ]

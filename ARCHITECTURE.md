@@ -40,7 +40,8 @@ on running domains and their data.
   approval, an approval by anyone else, and a request that changed after its approval.
 - **Each guarantee of a state operation has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
   SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the
-  named test or planted defect instead.
+  named test or planted defect instead. web_contacts holds most of them, and web_wallet's look inside its lists:
+  whose records a list shows, in which order, and what a filter matches.
 - **Each member answers to its own authority.** Manifest version 0 composes Contacts R0 and Mail Client
   R0, the mail path. Version 1 composes Contacts R1, Mail Client R0, Wallet R0 and Shop R0, and adds the
   wallet and shop paths. Construction checks the service requests and permissions in both directions

@@ -426,6 +426,8 @@ check "web_wallet's store keeps each holding under a keyed reference, and no sig
   bash -c "grep -rq gomer '$RD' && echo plain || echo keyed"
 check "the runtime refuses a wallet operator who opens a wallet for themselves (G8), and lets them open one for somebody else" "cases, 0 failed" \
   python3 -I "$T/tests/runtime_cases.py" "$X/run-state-cases" "$WW" "$WD/verification/defects/RUNTIME_DEFECTS.json" --evidence "$INTO/evidence" --fuel $FUEL
+check "each person lists only their own wallets, every list keeps the order the wallets opened in, and a filter compares exactly (SW)" "cases run, 0 failed" \
+  "$X/run-state-cases" "$WW" "$WD/verification/STATE_CASES_WEB_WALLET.json" --evidence "$INTO/evidence" --fuel $FUEL
 }
 
 stream_shop() {
