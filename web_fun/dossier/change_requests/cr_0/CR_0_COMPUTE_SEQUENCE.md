@@ -167,7 +167,7 @@ They see · nobody can tell:
   from: [Q6.3]
 
 # ---- Shared rules that also apply ----
-# With every workflow: Positive integer · Collatz step · Too large · Sequence · Largest value · Result · The result log · The log only grows · Nothing of a result in an announcement · Nobody starts a workflow without a grant.
+# With every workflow: Positive integer · Sequence · Result · The result log · The log only grows · Nothing of a result in an announcement · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases
@@ -180,7 +180,7 @@ cases:
     as: the collatz user
     start: empty log
     request: {start: "7"}
-    learns: {sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
+    learns: {start: "7", sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
     then: sequence computed
     because: the sequence reaches 1 within the default budget of 1000 steps, and the log takes the result
     from: [Q10.1, Q4.2]
@@ -190,7 +190,7 @@ cases:
     as: the collatz user
     start: empty log
     request: {start: "1"}
-    learns: {sequence: [1], largest value: "1"}
+    learns: {start: "1", sequence: [1], largest value: "1", step budget: "1000"}
     then: sequence computed
     because: the sequence begins with the start, which is 1 already
     from: [Q4.4]
@@ -200,7 +200,7 @@ cases:
     as: the collatz user
     start: empty log
     request: {start: "2", step budget: " 1 "}
-    learns: {sequence: [2, 1], step budget: "1"}
+    learns: {start: "2", sequence: [2, 1], largest value: "2", step budget: "1"}
     then: sequence computed
     because: reaching 1 comes before the budget, and spaces around an entry do not count
     from: [Q4.4]
@@ -210,7 +210,7 @@ cases:
     as: the collatz user
     start: empty log
     request: {start: " 7 "}
-    learns: {sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
+    learns: {start: "7", sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
     then: sequence computed
     because: spaces at either end do not count
     from: [Q4.3]
@@ -220,7 +220,7 @@ cases:
     as: the collatz user
     start: empty log
     request: {start: "27", step budget: "   "}
-    learns: {largest value: "9232", step budget: "1000"}
+    learns: {start: "27", sequence: [27, 82, 41, 124, 62, 31, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566, 283, 850, 425, 1276, 638, 319, 958, 479, 1438, 719, 2158, 1079, 3238, 1619, 4858, 2429, 7288, 3644, 1822, 911, 2734, 1367, 4102, 2051, 6154, 3077, 9232, 4616, 2308, 1154, 577, 1732, 866, 433, 1300, 650, 325, 976, 488, 244, 122, 61, 184, 92, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "9232", step budget: "1000"}
     then: sequence computed
     because: a budget of spaces counts as left out, so it is 1000. The sequence takes 111 steps
     from: [Q4.3]
@@ -231,7 +231,7 @@ cases:
     start: empty log
     request: {start: "7"}
     answers: {the result log: not saved}
-    learns: {sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
+    learns: {start: "7", sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
     shows: "Result not saved."
     then: sequence computed
     because: the player still sees the sequence when nobody could save it
@@ -243,7 +243,7 @@ cases:
     start: empty log
     request: {start: "7"}
     answers: {the result log: nobody can tell}
-    learns: {sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
+    learns: {start: "7", sequence: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], largest value: "52", step budget: "1000"}
     shows: "We can't tell whether the result was saved."
     then: sequence computed
     because: the entry may be there, so the player reads that nobody can tell
@@ -254,7 +254,7 @@ cases:
     as: the collatz user
     start: empty log
     request: {start: "27", step budget: "50"}
-    learns: {sequence: [27, 82, 41, 124, 62, 31, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566], largest value: "1780"}
+    learns: {start: "27", sequence: [27, 82, 41, 124, 62, 31, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566], largest value: "1780", step budget: "50"}
     shows: "The step budget of 50 was reached."
     then: stopped by the step budget
     because: 50 steps bring 27 to 566, and the log takes only results that reach 1
@@ -265,7 +265,7 @@ cases:
     as: the collatz user
     start: empty log
     request: {start: "9007199254740991"}
-    learns: {sequence: [9007199254740991], largest value: "9007199254740991"}
+    learns: {start: "9007199254740991", sequence: [9007199254740991], largest value: "9007199254740991", step budget: "1000"}
     shows: "Number too large to continue."
     then: "stopped, number too large"
     because: three times the start is more than the largest number allowed
@@ -276,7 +276,7 @@ cases:
     as: the collatz user
     start: empty log
     request: {start: "100000000000000000000"}
-    learns: {sequence: []}
+    learns: {sequence: [], step budget: "1000"}
     shows: "Number too large to continue."
     then: "stopped, number too large"
     because: no number that is too large joins the sequence, so it stays empty

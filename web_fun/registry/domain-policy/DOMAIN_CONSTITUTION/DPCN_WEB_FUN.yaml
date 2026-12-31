@@ -10,7 +10,7 @@ envelope:
 declaration:
   restates:
     rules: web_fun::RULES_WEB_FUN
-    digest: e4b4116c5a2df59c9c1b7677ee1598c51017d0d18a4485c4a3c80b854ac5a13d
+    digest: 0507e9773f8ad1bf162eb7d676dc8472f114228dd07410790e13c6d037d99875
   applies_to: [domain_behavior]
   enforcement:
     - requirement: rdef_positive_integer
@@ -32,10 +32,7 @@ declaration:
     rules: web_fun::RULES_WEB_FUN
     from:
       - {rule: RDEF/positive_integer, digest: d1d65466aae77b8ab4f17f960d9ee454bfd8f3f053f21d676c890c2389687129}
-      - {rule: RDEF/collatz_step, digest: 0fcb5ab00ba8e158d4b4e0e5271589cfe0027cd8c7e598aa8ad1af6d2ba9c92a}
-      - {rule: RDEF/too_large, digest: 9d63f2a85e1afc3d89eecf26af0791a63914f0ea7b15f3daddaf404619916c27}
-      - {rule: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}
-      - {rule: RDEF/largest_value, digest: 26c61bc0ac43910dee6f01d2997766d6f2e3e2d6e1443bf2019206af3f8c7269}
+      - {rule: RDEF/sequence, digest: c272ab0813febd53d56b275f2ee63a3f9b71d557cce045eb96e508d991ed2d09}
       - {rule: RDEF/result, digest: 830f73bcc7dcf49eb6ad873a3b2a14bb5f805eb02b8f60936dfc81f2090de62e}
       - {rule: RDEF/the_result_log, digest: 03d0f17035ca0cbeacad86b2e59751fb9ae21834b91afa9eff34b9baaa3f3edb}
       - {rule: RDEF/collatz_user, digest: 7388de7e0f15dda3244dffa1817df771f662146673e225ff1070542aa959e84f}

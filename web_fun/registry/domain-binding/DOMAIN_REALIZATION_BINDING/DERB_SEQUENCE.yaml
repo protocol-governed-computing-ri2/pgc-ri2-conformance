@@ -10,14 +10,14 @@ envelope:
 declaration:
   capability: web_fun::DBCT_SEQUENCE
   component:
-    digest: d3a93a0af31b6a6695b2262eca447f0851ce7905a3104d17baaf4be88a70473d
+    digest: 86fad427ccb13a496693cd6de1732c2197a6894747386d7fd52e6ea06c5a26ba
   basis:
-    check: 3501f12c910c117be665419f9ac759587b47fb2aaec8a1656bb5b1cd8ca43c28
+    check: 88f3c9b039e43e8840d7968e75cbeaeea595451ea3f9758a054e28a242e8b197
   place: local
-  base: 678303
+  base: 563826
   per_record: 0
-  per_byte: 156684
+  per_byte: 125733
   provenance:
     rules: web_fun::RULES_WEB_FUN
     from:
-      - {rule: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}
+      - {rule: RDEF/sequence, digest: c272ab0813febd53d56b275f2ee63a3f9b71d557cce045eb96e508d991ed2d09}

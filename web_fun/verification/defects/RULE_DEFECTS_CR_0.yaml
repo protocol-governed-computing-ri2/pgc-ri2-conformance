@@ -1,50 +1,45 @@
 # Mistakes that somebody could make in web_fun's rules, and faults that the generator could have. Each one must be noticed.
 rules:
-  a step that gives the same number again:
+  a computation whose source nobody wrote:
+    in: CR_0_WORK_SEQUENCE.rs
+    gone: "yes"
+    says: "nobody wrote its source, CR_0_WORK_SEQUENCE.rs"
+  source for something that no rule computes:
+    in: CR_0_WORK_SEQUENCE.rs
+    copy as: CR_0_WORK_PRIMES
+    from: "use std::collections::BTreeSet;"
+    to: "use std::collections::BTreeSet;"
+    says: "somebody wrote source for it, and no rule says that it is computed"
+  an ending that the definition names twice:
     in: CR_0_PARENT_WEB_FUN.md
-    from: "of it, an odd number into 3 times it plus 1]"
-    to: "of it, an odd number into 1 times it]"
-    says: "the rules say stopped by a loop"
-  a step that forgets to add 1:
+    from: "    ends when: [it reaches 1, a number comes twice,"
+    to: "    ends when: [it reaches 1, it reaches 1,"
+    says: "it names one ending twice: it reaches 1"
+  a value of a kind that no computation gives:
     in: CR_0_PARENT_WEB_FUN.md
-    from: "3 times it plus 1]"
-    to: "3 times it]"
-    says: "compute_sequence/case.seven"
-  a step for even numbers alone:
+    from: "sequence: {is: a list of whole numbers,"
+    to: "sequence: {is: a picture,"
+    says: "no rule declares the kind of value \"a picture\""
+  a value that is missing at an ending nobody named:
     in: CR_0_PARENT_WEB_FUN.md
-    from: "numbers: [an even number into half of it, an odd number into 3 times it plus 1]"
-    to: "numbers: [an even number into half of it]"
-    says: "what becomes of an even number, and once of an odd one"
-  a step that the machine does not know:
+    from: "largest value: {is: a whole number, always there: except when a number is too large}"
+    to: "largest value: {is: a whole number, always there: except when it rains}"
+    says: "no rule declares the ending \"it rains\""
+  a value that the log needs and the computation may leave out:
     in: CR_0_PARENT_WEB_FUN.md
-    from: "into 3 times it plus 1]"
-    to: "into its square]"
-    says: "the machine knows no phrase"
-  a sequence that could go on forever:
-    in: CR_0_PARENT_WEB_FUN.md
-    from: "ends when: [it reaches 1, a number comes twice, the step budget runs out, a number is too large]"
-    to: "ends when: [it reaches 1, a number is too large]"
-    says: "could go on forever"
-  a sequence that no rule keeps small:
-    in: CR_0_PARENT_WEB_FUN.md
-    from: "the step budget runs out, a number is too large]"
-    to: "the step budget runs out]"
-    says: "no ending says when a number is too large"
-  a larger number than the platform carries:
-    in: CR_0_PARENT_WEB_FUN.md
-    from: "condition: it is more than 9007199254740991"
-    to: "condition: it is more than 9007199254740992"
-    says: "the platform carries none above"
-  a smaller limit:
-    in: CR_0_PARENT_WEB_FUN.md
-    from: "condition: it is more than 9007199254740991"
-    to: "condition: it is more than 50"
-    says: "the rules say stopped, number too large"
-  a budget that ends the game before 1 does:
-    in: CR_0_PARENT_WEB_FUN.md
-    from: "ends when: [it reaches 1, a number comes twice, the step budget runs out,"
-    to: "ends when: [the step budget runs out, a number comes twice, it reaches 1,"
-    says: "case.last_allowed_step"
+    from: "largest value: {is: a whole number, always there: except when a number is too large}"
+    to: "largest value: {is: a whole number, always there: except when it reaches 1}"
+    says: "gets the largest value, and the sequence gives none when it reaches 1"
+  a case that leaves out a value:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "sequence: [1], largest value: \"1\", step budget"
+    to: "sequence: [1], step budget"
+    says: "the machine cannot work out the largest value, so the case must say it"
+  a case with an ending that no response has:
+    in: CR_0_COMPUTE_SEQUENCE.md
+    from: "    then: stopped by the step budget\n"
+    to: "    then: stopped by the rain\n"
+    says: "no rule refuses it, so it says how the sequence ends"
   an ending without a response:
     in: CR_0_COMPUTE_SEQUENCE.md
     from: "They see · stopped, number too large:\n  category: Response\n  says:\n    when: a number is too large\n    words: \"Number too large to continue.\"\n    card: result\n  from: [Q4.4]\n\n"
@@ -90,11 +85,6 @@ rules:
     from: "    event: sequence computed\n"
     to: "    event: sequence computed\n    fields: [start]\n"
     says: "Nothing of a result in an announcement forbids it"
-  a way to pick a number that the machine does not know:
-    in: CR_0_PARENT_WEB_FUN.md
-    from: "    the: largest\n"
-    to: "    the: middle\n"
-    says: "no rule declares the way to pick a number \"middle\""
   words that no case shows:
     in: CR_0_COMPUTE_SEQUENCE.md
     from: "words: \"Result not saved.\""
@@ -106,18 +96,28 @@ rules:
     to: "tests: [at most 25 characters]"
     says: "needs a whole number from 1"
 artifacts:
+  a component that forgets to add 1:
+    in: implementation/sequence/src/work.rs
+    from: "n.saturating_mul(3).saturating_add(1)"
+    to: "n.saturating_mul(3)"
+    says: "no output equals what the case gives"
+  a component that gives the last number as the largest:
+    in: implementation/sequence/src/work.rs
+    from: "numbers.iter().max().copied()"
+    to: "numbers.last().copied()"
+    says: "no output equals what the case gives"
   a component that gives the start again after each step:
-    in: implementation/sequence/src/lib.rs
+    in: implementation/sequence/src/work.rs
     from: "        next = after(next);"
-    to: "        next = first;"
+    to: "        next = start;"
     says: "outcome `a_number_comes_twice` leads to stopped_by_a_loop"
   a component with a limit that is one too low:
-    in: implementation/sequence/src/lib.rs
-    from: "if next > 9007199254740991 {"
-    to: "if next >= 9007199254740991 {"
+    in: implementation/sequence/src/work.rs
+    from: "if next > LARGEST {"
+    to: "if next >= LARGEST {"
     says: "no output equals what the case gives"
   a component that takes one step too many:
-    in: implementation/sequence/src/lib.rs
+    in: implementation/sequence/src/work.rs
     from: "budget.saturating_add(1)"
     to: "budget.saturating_add(2)"
     says: "no output equals what the case gives"

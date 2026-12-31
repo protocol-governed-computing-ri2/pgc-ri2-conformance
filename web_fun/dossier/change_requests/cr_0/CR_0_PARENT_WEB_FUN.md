@@ -68,52 +68,30 @@ Positive integer:
     0, -3, 7.5, 007, +7, 1e3 and 7,000: none
   from: [Q4.2, Q4.3]
 
-# A Collatz step turns an even number into half of it and an odd number into 3 times it plus 1.
-# Moat: every workflow.
-Collatz step:
-  category: Definition
-  turns:
-    word: Collatz step
-    numbers: [an even number into half of it, an odd number into 3 times it plus 1]
-  examples:
-    "12": "6"
-    "7": 22, in one step
-  from: [Q4.1]
-
-# A number is too large when it is more than 9007199254740991.
-# Moat: every workflow.
-Too large:
-  category: Definition
-  true when:
-    thing: a number
-    word: too large
-    condition: it is more than 9007199254740991
-  from: [Q4.4]
-
-# A sequence begins with the start, and each Collatz step adds the next number.
-# It ends at the first of these: it reaches 1, a number comes twice, the step budget runs out, a number is too large.
+# The sequence is worked out from the start and the step budget.
+# It gives the start, the sequence and the largest value.
+# It ends in one of these ways: it reaches 1, a number comes twice, the step budget runs out, a number is too large.
+# The machine cannot read how, and the cases judge it: it begins with the start. An even number is followed by half of it, and an odd number by 3 times it plus 1. Each number after the start takes one step. Before a number joins, it looks for its endings in this order. A number above 9007199254740991 is too large, and never joins. A sequence that stays empty has no start and no largest value.
 # Moat: every workflow.
 Sequence:
   category: Definition
-  grows:
+  computed:
     word: sequence
-    from: start
-    by: Collatz step
+    from: [start, step budget]
+    gives:
+      start: {is: a whole number, always there: except when a number is too large}
+      sequence: {is: a list of whole numbers, always there: "yes"}
+      largest value: {is: a whole number, always there: except when a number is too large}
     ends when: [it reaches 1, a number comes twice, the step budget runs out, a number is too large]
+    how: >-
+      it begins with the start. An even number is followed by half of it, and an odd number by 3 times it plus 1. Each
+      number after the start takes one step. Before a number joins, it looks for its endings in this order. A number
+      above 9007199254740991 is too large, and never joins. A sequence that stays empty has no start and no largest
+      value
   because: the game never runs forever, and no number that is too large joins the sequence
   examples:
     "12": 12, 6, 3, 10, 5, 16, 8, 4, 2, 1
-  from: [Q4.2, Q4.4]
-
-# The largest value is the largest number in the sequence.
-# Moat: every workflow.
-Largest value:
-  category: Definition
-  is:
-    word: largest value
-    the: largest
-    of: sequence
-  from: [Q6.2]
+  from: [Q4.1, Q4.2, Q4.4, Q6.2]
 
 # The result shows: start, step budget, sequence, largest value.
 # Moat: every workflow.

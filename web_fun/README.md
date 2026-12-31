@@ -7,15 +7,16 @@ no federation.
 
 The domain is one change request, `CR_0`:
 
-- [the parent](dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md) says what a step is, how a sequence grows and
-  ends, who plays, and what the result log holds;
+- [the parent](dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md) says what the sequence takes, gives and ends
+  with, who plays, and what the result log holds;
 - [Compute sequence](dossier/change_requests/cr_0/CR_0_COMPUTE_SEQUENCE.md) holds the workflow's rules and its
   28 cases;
-- [the bindings](dossier/change_requests/cr_0/CR_0_BINDINGS_WEB_FUN.yaml) say what carries the rules out on RI-2.
+- [the bindings](dossier/change_requests/cr_0/CR_0_BINDINGS_WEB_FUN.yaml) say what carries the rules out on RI-2;
+- [the algorithm](dossier/change_requests/cr_0/CR_0_WORK_SEQUENCE.rs) works out the sequence. Somebody wrote it, and the cases judge it.
 
-The [dossier manifest](dossier/MANIFEST_WEB_FUN.yaml) records the owner's approval of the rules.
+The [dossier manifest](dossier/MANIFEST_WEB_FUN.yaml) records the owner's approval of the rules and the algorithm.
 
-**The generator writes both components from the rules:** `implementation/sequence` works out the sequence, and
+**The generator writes both components:** `implementation/sequence` puts a shell around the algorithm, and
 `implementation/compute_sequence` hands the result to the log. Nobody edits them.
 
 ## Play locally
