@@ -13,6 +13,7 @@ declaration:
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
+      - {rule: RDEF/shop_subdomain, digest: 00c289e85cbdf9d30217bac0f534f24e4778782234ec686abf22318b681169c4}
       - {rule: RDEF/item, digest: e2455569f31ceba49d0f5d33e51087f0edd50a8e3929362508dde1fcfde3677d}
       - {rule: RDEF/unit, digest: 824bc64b68bf42f1c34ceab9dbd4c4283bff22b6f0d01ff49fbae56b1c3cbbe8}
       - {rule: RDEF/customer, digest: 504790f7b8caa27f73a2c04990ed26c4ec33be2dcd3c0b80047bd5828de27f04}

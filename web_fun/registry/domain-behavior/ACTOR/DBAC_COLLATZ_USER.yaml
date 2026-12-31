@@ -14,4 +14,4 @@ declaration:
   provenance:
     rules: web_fun::RULES_WEB_FUN
     from:
-      - {rule: RDEF/collatz_user, digest: cf63e3eded6e68311385e8becaf6849aa02d85622e71714a261ecb4892aca81f}
+      - {rule: RDEF/collatz_user, digest: 7388de7e0f15dda3244dffa1817df771f662146673e225ff1070542aa959e84f}

@@ -22,4 +22,4 @@ declaration:
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
-      - {rule: front, digest: 524c2e8591fe8e52eb786321ce367551d9d38da03b7499e455d1ce66b4c06acc}
+      - {rule: front, digest: a3c4601971f15255c12b5067ae81a0d2d2a0cea4f02e9091ab6d276f24e47ac6}

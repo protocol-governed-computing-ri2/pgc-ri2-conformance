@@ -112,6 +112,7 @@ They see:
     words: "The forget request is settled."
 
 # ---- Shared rules that also apply ----
+# With every workflow: Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

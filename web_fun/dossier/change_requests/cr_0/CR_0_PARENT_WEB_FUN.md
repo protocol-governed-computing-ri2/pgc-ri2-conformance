@@ -48,6 +48,8 @@ why: >-
   web_fun is a collection of games. Its first game is the Collatz conjecture: a player picks a start and watches its
   sequence fall to 1.
 owner: the web_fun owner
+owner decides because: >-
+  web_fun keeps the results that its players ask for, so its owner decides every change to its rules.
 federation: none
 trail read by: the platform operator
 
@@ -135,6 +137,7 @@ The result log:
 
 # The collatz user is a role.
 # We know the collatz user by the email address they prove.
+# That lasts until the person signs out or the server stops.
 # Moat: every workflow.
 Collatz user:
   category: Definition
@@ -142,7 +145,18 @@ Collatz user:
     who: the collatz user
     as: a role
     by: the email address they prove
+    lasts: until the person signs out or the server stops
   from: [Q3.1, Q3.2]
+
+# The collatz_conjecture subdomain keeps no record.
+# It holds the game that follows the Collatz rule within the player's step budget.
+# Moat: every workflow.
+Collatz subdomain:
+  category: Definition
+  subdomain:
+    subdomain: collatz_conjecture
+    holds: the game that follows the Collatz rule within the player's step budget
+  from: [Q2.1]
 
 # ---- What is always true ----
 
@@ -164,6 +178,19 @@ Nothing of a result in an announcement:
     field: [start, step budget, sequence, largest value]
   because: the activity trail keeps every announcement, and never the entries or the sequence
   from: [Q6.4, Q7.1]
+
+# ---- What nobody may do or see ----
+
+# Nobody may ask for a workflow unless a grant lets them.
+# Moat: every workflow.
+Nobody starts a workflow without a grant:
+  category: Ban
+  nobody may ask:
+    what: a workflow
+    unless: a grant lets them
+  otherwise: "Not authorized."
+  because: every request needs its own permission, and a stranger learns nothing more
+  from: [Q4.3]
 
 # ---- What we trust ----
 

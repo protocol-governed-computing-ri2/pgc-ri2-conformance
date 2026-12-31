@@ -13,4 +13,5 @@ declaration:
   provenance:
     rules: web_wallet::RULES_WEB_WALLET
     from:
+      - {rule: RDEF/identity_subdomain, digest: 8967113232f5c96f71a1906718d0c2dec78ec13e02b89558bf23839664bb7007}
       - {rule: RDEF/user, digest: 72cecef466d49cc930d96e4bb4d5f95f3c1355afffa583cf75c3ec84078e9833}

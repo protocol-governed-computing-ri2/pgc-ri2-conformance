@@ -48,7 +48,7 @@ declaration:
   provenance:
     rules: web_wallet::RULES_WEB_WALLET
     from:
-      - {rule: RTRG/web_contacts_asks, digest: c99fa4bd142e762c4caeaa84ce29b88e1bfedd59d827386c92c26b9e8759b602}
+      - {rule: RTRG/web_contacts_asks, digest: 94517687c85406dfaa36efda8f86a8991dd29317a2c26a4e16c9685de7cbe8a4}
       - {rule: RACT, digest: 9b9c24c594e335b2b1a8ec5b9fe1f5e4aee78a317f017b72cc054ce571201ade}
       - {rule: RRSP, digest: 03959848130aeed352dd70ad03bc70ac5bc594a34e815973fdd59779bf096528}
       - {rule: RRSP/unknown_reference, digest: ae166f00ba865a803e3b690883bcf9a37f63834989b887a6b948758f6033f788}

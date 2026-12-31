@@ -20,6 +20,6 @@ declaration:
   provenance:
     rules: web_contacts::RULES_WEB_CONTACTS
     from:
-      - {rule: RDEF/contacts_administrator, digest: cd9c4621a38946d3b6793aaa16b576c15c31ebbc69ad0469c59aa2ac9c20359b}
+      - {rule: RDEF/contacts_administrator, digest: 3e3516cebe44abda87f43df4c21826bf196d8910a061892a7430ad4edba231ae}
       - rule: RTRT/only_the_person_reads_their_mail
         digest: 2336117bfad012520eba7453a546bb56991529ef1eebf9b658a17d2435ae950f

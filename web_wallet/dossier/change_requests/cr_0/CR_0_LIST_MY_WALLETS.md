@@ -124,7 +124,7 @@ They see:
 # ---- Shared rules that also apply ----
 # Own wallet card: The own wallet card shows: kind, stage.
 # Most wallets in a list: A list must never show more than 100 wallets.
-# With every workflow: No reference in an announcement · No record is deleted · Nobody sees a contact reference.
+# With every workflow: No reference in an announcement · No record is deleted · Nobody starts a workflow without a grant · Nobody sees a contact reference.
 ```
 
 ### Test cases

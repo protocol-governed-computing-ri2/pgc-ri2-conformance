@@ -148,7 +148,7 @@
 workflow: Send notice
 why: web_contacts thanks each person it registers, through the owner's mailbox.
 
-# It starts when web_contacts asks for "notice", giving the reference, and we answer within 10 minutes.
+# It starts when web_contacts asks for "notice", giving the reference, and we answer within 10 minutes, while the asker goes on.
 On its own · notice:
   category: Trigger
   starts when:
@@ -156,10 +156,11 @@ On its own · notice:
     request: notice
     fields: [reference]
     answer within: 10 minutes
+    the asker: goes on
   because: the mailbox owner lets web_contacts ask for a notice to each person it registers
   from: [Q3.7, Q3.8, Q4.59, Q4.76]
 
-# It starts when web_contacts asks for "wallet notice", giving the reference, and we answer within 10 minutes.
+# It starts when web_contacts asks for "wallet notice", giving the reference, and we answer within 10 minutes, while the asker goes on.
 On its own · wallet notice:
   category: Trigger
   starts when:
@@ -167,6 +168,7 @@ On its own · wallet notice:
     request: wallet notice
     fields: [reference]
     answer within: 10 minutes
+    the asker: goes on
   because: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
   from: [Q4.73, Q4.74, Q4.76]
 
@@ -228,7 +230,7 @@ They see · notice uncertain:
 # ---- Shared rules that also apply ----
 # Notice: A notice reads "Thank you for registering with web_contacts. This email confirms your address, and your registration is complete.", under the subject "Welcome to web_contacts".
 # Wallet notice: A wallet notice reads "web_wallet opened your ETH, BTC and USD wallets. Sign in to see them.", under the subject "Your wallets are open".
-# With every workflow: The mail server.
+# With every workflow: The mail server · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

@@ -22,4 +22,4 @@ declaration:
   provenance:
     rules: web_contacts::RULES_WEB_CONTACTS
     from:
-      - {rule: front, digest: 12dc68bb2bc759cf7f5486ce02ef12b812ddbb4f4196e6b59f598b688b099a8f}
+      - {rule: front, digest: fe4db1e693cf0049f6d436bf3fd9f4fae8440f35fc980a0e52aa317b42eec243}

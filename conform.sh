@@ -558,6 +558,17 @@ federation_probe() {
 }
 check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
   "^serve takes both members" federation_probe
+# each member's part in the story: a run names who began it and its correlation, across members too
+federation_envelopes() {
+  local m seals
+  for m in web_contacts web_mail_client web_wallet web_shop; do
+    seals=$(seal_named "$m.0@signed_federated.0:binding")
+    [ $m = web_contacts ] && seals=$seals,$(seal_named "$m.1@signed_federated.0:binding")
+    python3 -I "$T/evidence/check_envelopes.py" "$INTO/data/federations/web/$m" $m "$seals" "$PL"/registry/platform-behavior/EVIDENCE_STORE/*.yaml || return 1
+  done
+  echo "4 members keep whole envelopes"
+}
+check "after the federation's story, each event names who began its run and what correlates it, across the members too" "^4 members keep whole envelopes$" federation_envelopes
 check "after the federation's story, web_wallet owes nobody a wallet: every person it enrolled got one of each kind" "^[1-9][0-9]* met, 0 owed, 0 over$" \
   python3 -I "$RULES/duties.py" "$WCR" --ri2 "$W" --data "$INTO/data/federations/web/web_wallet"
 # the runtime chooses in which order members take deliveries, how often it relays, and when it notices a

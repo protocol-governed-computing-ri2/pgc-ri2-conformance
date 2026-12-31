@@ -19,4 +19,4 @@ declaration:
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
-      - {rule: RTRG/web_contacts_asks, digest: 2e7f736f59e2df04ba9a41f87cf48ec16808920602d5bd55cfb2857cdf464a40}
+      - {rule: RTRG/web_contacts_asks, digest: 098fb8f4194ed95e473c59e54079b50622a3a30e40ea06f52ba5f96e748a00c7}

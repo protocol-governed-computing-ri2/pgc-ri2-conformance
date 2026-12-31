@@ -75,6 +75,17 @@ Note:
     fields:
       text: {is: text, always there: "yes"}
   from: [Q6.3]
+
+# The contacts subdomain keeps each contact and note.
+# It holds who the registered people are, and how to reach them.
+# Moat: every workflow.
+Contacts subdomain:
+  category: Definition
+  subdomain:
+    subdomain: contacts
+    keeps: [contact, note]
+    holds: who the registered people are, and how to reach them
+  from: [Q6.3]
 ```
 
 ### Where test cases start

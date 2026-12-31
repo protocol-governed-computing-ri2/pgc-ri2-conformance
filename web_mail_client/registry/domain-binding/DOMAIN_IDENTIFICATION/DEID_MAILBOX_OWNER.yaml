@@ -20,6 +20,6 @@ declaration:
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: RDEF/mailbox_owner, digest: 1d1ebf560092dc708ed61d05caaef58c3ada160cfc343587383b4215a5e88bff}
+      - {rule: RDEF/mailbox_owner, digest: 5425ead585d6c6b29bf0300c69e597a5da1e0278652ecc7cd62fef980d5f7d0a}
       - rule: RTRT/only_the_person_reads_their_mail
         digest: cb95741992e97614b70167bcf6d89f40b6fe2ba62e0426ec5e183aeddc9b0385

@@ -21,4 +21,4 @@ declaration:
   provenance:
     rules: web_contacts::RULES_WEB_CONTACTS
     from:
-      - {rule: RTRG/web_fun_asks, digest: 9676c69c66afa51b07a9e7e2232705f071813ae4063ef1a9a34a7d4a4b5efb73}
+      - {rule: RTRG/web_fun_asks, digest: 48570c2c116a86030db4bdf33fb1c6ef05ade418b8d08a8ded48544faa30463c}

@@ -14,4 +14,4 @@ declaration:
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
-      - {rule: RDEF/web_contacts, digest: 88c97eb4febc2f384fde49d05d55ec60750e6057dd68b38ce76bd227e80697e0}
+      - {rule: RDEF/web_contacts, digest: 7c6e4a8313ad7a72a981f376925d7bf4949aa566fb7b3ad4de3a9fd7686d7603}

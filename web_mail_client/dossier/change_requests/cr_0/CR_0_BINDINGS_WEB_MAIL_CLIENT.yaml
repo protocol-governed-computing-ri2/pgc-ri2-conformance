@@ -1,10 +1,8 @@
-# What carries out web_mail_client's rules on RI-2. The machine proposed it, and the builder answers for it. It holds no business policy.
+# What carries out web_mail_client's rules on RI-2. The machine proposed it, and the builder answers for it.
+# It gives names and doors. Every decision of the owner stands in the rules.
 domain: web_mail_client
-built by: forward_deployed_business_architect
-owners:
-  the web_mail_client owner: {role: web_mail_client_domain_owner, address: owner@omnibachi.org, because: "web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules."}
-platform: {profile: "platform::PPNP_SIGNED_FEDERATED", domains: "platform::PPAU_DOMAINS", not allowed: "Not authorized."}
-federations: {web: "web::FPNP_WEB"}
+platform: signed_federated
+owner's address: owner@omnibachi.org
 
 # the workflows, and the name that a caller uses
 workflows:
@@ -13,19 +11,6 @@ workflows:
   Mark message: web_mail_client.mark_message
   Send message: web_mail_client.send_message
   Send notice: web_mail_client.send_notice
-
-# the domain keeps no record, so all its workflows belong to one part
-parts:
-  web_mail_client: {keeps: [], holds: "one person's own mailbox, which stays at Gmail: read it, mark it and send from it"}
-
-# how the platform checks what we know somebody by
-proofs:
-  the email address they prove: {method: verified_credential, credential: mailed_link, proves: [controls_the_address], lasts: until the person signs out or the server stops}
-  its key: {method: verified_credential, credential: member_key, proves: [holds_the_key], lasts: one message}
-
-services:
-  notice: {delivery: queued}
-  wallet notice: {delivery: queued}
 
 # what another domain may answer, beside the answer that the rules wait for
 needs:

@@ -171,7 +171,7 @@ They see · no answer:
 # Message line: The message line shows: message id, from, subject, date, read, flagged, attachment.
 # Messages to a page: A list must never show more than 50 messages.
 # Nothing of a message in an announcement: An announcement must never carry a message's message id, from, to, subject, date or text.
-# With every workflow: The mail server.
+# With every workflow: The mail server · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

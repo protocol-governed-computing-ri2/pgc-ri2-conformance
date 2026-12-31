@@ -1,15 +1,15 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_1_BINDING
 name: web_contacts.1@signed_federated.0
-baseline: eb9670008a4b84dd12a55deba1e45de16e95a82b7dbbcc04b021c5e4bc7f83b1
+baseline: 8af15d34e68bc472f82e9c77cc4c53cf5e221f872949b0551d55514f556764f6
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_contacts::DEID_CONTACTS_ADMINISTRATOR, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_CONTACTS_ADMINISTRATOR.yaml, sha256: d5f9765e041c03e35ca33b02dfd0847b27dcb5b339615d62ac1327a76b25ef3c}
-  - {identity: web_contacts::DEID_PERSON, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_PERSON.yaml, sha256: 0d142cef292df13668110f2e93ba6f058787728f33d04939bd7243b4b5bfe65c}
-  - {identity: web_contacts::DEID_WEB_FUN, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_FUN.yaml, sha256: 3207c74bfba5fb5aeb0361b2a068b2d2d815d7ecc25ea14816f682fc2bdf5850}
-  - {identity: web_contacts::DEID_WEB_MAIL_CLIENT, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_MAIL_CLIENT.yaml, sha256: 6b1ba28fc2750d1b3045720513c110515e58c2c742d41a2fb142e13d3eff14a4}
-  - {identity: web_contacts::DEID_WEB_SHOP, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_SHOP.yaml, sha256: f8a48934541fc2189fb8e9354db2ea107ffe11b6154c5440178d09545420f827}
-  - {identity: web_contacts::DEID_WEB_WALLET, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_WALLET.yaml, sha256: 88e492e8445a7735d697a558f8e41c0521bfeafadc36aed582dbb6c001c8f03c}
+  - {identity: web_contacts::DEID_CONTACTS_ADMINISTRATOR, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_CONTACTS_ADMINISTRATOR.yaml, sha256: e57cb5ecaeb98c202bb3579a459401174030a334774d8a6d090e097f1530c4e6}
+  - {identity: web_contacts::DEID_PERSON, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_PERSON.yaml, sha256: d3b9dec74fbece0b39d232a165c6d92efab44740d4a4d59147c4d685b79a65d7}
+  - {identity: web_contacts::DEID_WEB_FUN, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_FUN.yaml, sha256: ade117fee4f3c2b81dadff0a312073ac45debdebb2a8d42b86ff57f66abeb515}
+  - {identity: web_contacts::DEID_WEB_MAIL_CLIENT, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_MAIL_CLIENT.yaml, sha256: 1f3fdc9eaf4c671d53c0fd9b6de5bea1cfcb44a127b2837acd54d1aadfa4886f}
+  - {identity: web_contacts::DEID_WEB_SHOP, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_SHOP.yaml, sha256: 6a68ae2ae644bb4cd8ba941bab19582d607dd056c1a35f0303f0be9bd5a6524b}
+  - {identity: web_contacts::DEID_WEB_WALLET, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_WALLET.yaml, sha256: 64349f3be7f2b9d27a690d2b45783aa0f6fd392dc403baeb28bac5d05245d5ff}

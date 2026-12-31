@@ -295,6 +295,7 @@ Forget request card:
 
 # web_wallet is another domain.
 # We know web_wallet by its key.
+# That lasts one message.
 # Moat: 4 of the 24 workflows.
 web_wallet:
   category: Definition
@@ -302,10 +303,12 @@ web_wallet:
     who: web_wallet
     as: another domain
     by: its key
+    lasts: one message
   from: [Q3.1, Q3.2]
 
 # web_shop is another domain.
 # We know web_shop by its key.
+# That lasts one message.
 # Moat: 2 of the 24 workflows.
 web_shop:
   category: Definition
@@ -313,7 +316,19 @@ web_shop:
     who: web_shop
     as: another domain
     by: its key
+    lasts: one message
   from: [Q3.3, Q3.4]
+
+# The contacts subdomain keeps each contact and forget request.
+# It holds who the registered people are, and how to reach them.
+# Moat: every workflow.
+Contacts subdomain:
+  category: Definition
+  subdomain:
+    subdomain: contacts
+    keeps: [contact, forget request]
+    holds: who the registered people are, and how to reach them
+  from: [Q6.14]
 
 # ---- What is always true ----
 

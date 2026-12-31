@@ -172,7 +172,7 @@ They see · outcome unknown:
 
 # ---- Shared rules that also apply ----
 # List of addresses: A list of addresses has an email address at the start.
-# With every workflow: The mail server.
+# With every workflow: The mail server · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

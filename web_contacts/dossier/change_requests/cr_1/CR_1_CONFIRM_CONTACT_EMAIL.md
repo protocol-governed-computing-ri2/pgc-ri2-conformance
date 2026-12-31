@@ -60,6 +60,7 @@ workflow: Confirm contact email
 # Address is proved first: A person must prove a contact's current email or registration email before we keep it.
 # Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
 # KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+# With every workflow: Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

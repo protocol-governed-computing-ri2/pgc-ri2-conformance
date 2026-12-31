@@ -14,4 +14,4 @@ declaration:
   provenance:
     rules: web_contacts::RULES_WEB_CONTACTS
     from:
-      - {rule: RDEF/web_mail_client, digest: 72f29edd9f138711bdbf59903e03c9d9f35ed0eebe2ee31f6e8fc58178e95e4d}
+      - {rule: RDEF/web_mail_client, digest: 80dce1f583c36765ef03a7ab75c9ca6113221417a79d0dbf6c20d1f7c3f12179}

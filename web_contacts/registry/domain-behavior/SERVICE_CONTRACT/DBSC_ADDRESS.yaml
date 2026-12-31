@@ -22,4 +22,4 @@ declaration:
   provenance:
     rules: web_contacts::RULES_WEB_CONTACTS
     from:
-      - {rule: RTRG/web_mail_client_asks, digest: 21496a5bbe5a6a87f1012c9233f4ee46fcbb4c523b33a36bf35216bac7f00066}
+      - {rule: RTRG/web_mail_client_asks, digest: 73fc0066990d80c2c1166172b39bc0d6fa62192db5a06efc06561eb90db90d79}

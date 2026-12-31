@@ -206,6 +206,8 @@ why: >-
   One person reads and sends mail from their own Gmail account, and the mailbox sends the notices that web_contacts
   asks for. The mailbox stays at Gmail.
 owner: the web_mail_client owner
+owner decides because: >-
+  web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
 federation: web
 trail read by: support staff
 
@@ -334,6 +336,7 @@ Wallet notice:
 
 # The mailbox owner is a role.
 # We know the mailbox owner by the email address they prove.
+# That lasts until the person signs out or the server stops.
 # Moat: 4 of the 5 workflows.
 Mailbox owner:
   category: Definition
@@ -341,10 +344,12 @@ Mailbox owner:
     who: the mailbox owner
     as: a role
     by: the email address they prove
+    lasts: until the person signs out or the server stops
   from: [Q3.1, Q6.17, Q6.18]
 
 # web_contacts is another domain.
 # We know web_contacts by its key.
+# That lasts one message.
 # Moat: Send notice.
 web_contacts:
   category: Definition
@@ -352,7 +357,18 @@ web_contacts:
     who: web_contacts
     as: another domain
     by: its key
+    lasts: one message
   from: [Q2.6]
+
+# The web_mail_client subdomain keeps no record.
+# It holds one person's own mailbox, which stays at Gmail: read it, mark it and send from it.
+# Moat: every workflow.
+Mailbox subdomain:
+  category: Definition
+  subdomain:
+    subdomain: web_mail_client
+    holds: "one person's own mailbox, which stays at Gmail: read it, mark it and send from it"
+  from: [Q6.1]
 
 # ---- What is always true ----
 
@@ -374,6 +390,19 @@ Nothing of a message in an announcement:
     field: [message id, from, to, subject, date, text]
   because: the activity trail keeps every announcement, and support staff read it
   from: [Q3.3, Q6.3, Q6.5, Q6.6]
+
+# ---- What nobody may do or see ----
+
+# Nobody may ask for a workflow unless a grant lets them.
+# Moat: every workflow.
+Nobody starts a workflow without a grant:
+  category: Ban
+  nobody may ask:
+    what: a workflow
+    unless: a grant lets them
+  otherwise: "Not authorized."
+  because: every request needs its own permission, and a stranger learns nothing more
+  from: [Q4.8, Q4.24, Q4.37, Q4.53, Q4.66]
 
 # ---- What we trust ----
 

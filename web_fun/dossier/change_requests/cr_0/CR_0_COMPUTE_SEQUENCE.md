@@ -88,7 +88,6 @@ Who may · collatz user:
   may:
     who: the collatz user
     workflow: compute a sequence
-  otherwise: "Not authorized."
   because: only a person who holds the role plays
   from: [Q3.1, Q4.3]
 
@@ -168,7 +167,7 @@ They see · nobody can tell:
   from: [Q6.3]
 
 # ---- Shared rules that also apply ----
-# With every workflow: Positive integer · Collatz step · Too large · Sequence · Largest value · Result · The result log · The log only grows · Nothing of a result in an announcement.
+# With every workflow: Positive integer · Collatz step · Too large · Sequence · Largest value · Result · The result log · The log only grows · Nothing of a result in an announcement · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

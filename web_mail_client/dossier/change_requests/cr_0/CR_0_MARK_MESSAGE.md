@@ -178,7 +178,7 @@ They see · outcome unknown:
 # ---- Shared rules that also apply ----
 # Message id: A message id has only digits and no 0 at the start.
 # Mark: A mark is one of: read, unread, flagged, unflagged.
-# With every workflow: The mail server.
+# With every workflow: The mail server · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

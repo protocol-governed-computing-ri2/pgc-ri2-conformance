@@ -116,7 +116,7 @@ They see:
 # One live order for each unit: Two orders must never hold the same unit, while both are at "ordered", "paid", "picked" or "shipped".
 # No reference in an announcement: An announcement must never carry a customer's contact reference.
 # Nobody sees a contact reference: Nobody may see a customer's contact reference.
-# With every workflow: No record is deleted.
+# With every workflow: No record is deleted · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

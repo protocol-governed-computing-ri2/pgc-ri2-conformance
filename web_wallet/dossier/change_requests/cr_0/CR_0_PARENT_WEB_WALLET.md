@@ -283,6 +283,7 @@
 domain: web_wallet
 why: web_wallet opens and keeps wallets for people whom KYC accepted, and knows each one only by a User_ID.
 owner: the web_wallet owner
+owner decides because: web_wallet keeps people's financial identities, so its owner decides every change to its rules.
 federation: web
 trail read by: the wallet operator
 
@@ -371,6 +372,7 @@ Own wallet card:
 
 # web_contacts is another domain.
 # We know web_contacts by its key.
+# That lasts one message.
 # Moat: 2 of the 9 workflows.
 web_contacts:
   category: Definition
@@ -378,10 +380,12 @@ web_contacts:
     who: web_contacts
     as: another domain
     by: its key
+    lasts: one message
   from: [Q3.1, Q3.4]
 
 # The wallet operator is a role.
 # We know the wallet operator by the email address they prove.
+# That lasts until the person signs out or the server stops.
 # Moat: 6 of the 9 workflows.
 Wallet operator:
   category: Definition
@@ -389,10 +393,12 @@ Wallet operator:
     who: the wallet operator
     as: a role
     by: the email address they prove
+    lasts: until the person signs out or the server stops
   from: [Q3.2, Q3.4]
 
 # A person is somebody who signed in.
 # We know a person by the reference that web_contacts gives.
+# That lasts one request. The platform asks web_contacts each time.
 # Moat: List my wallets.
 Person:
   category: Definition
@@ -400,7 +406,30 @@ Person:
     who: a person
     as: somebody who signed in
     by: the reference that web_contacts gives
+    lasts: one request. The platform asks web_contacts each time
   from: [Q3.3, Q3.5, Q9.11]
+
+# The identity subdomain keeps each user.
+# It holds the users, each with its User_ID and web_contacts' reference for the person.
+# Moat: every workflow.
+Identity subdomain:
+  category: Definition
+  subdomain:
+    subdomain: identity
+    keeps: [user]
+    holds: the users, each with its User_ID and web_contacts' reference for the person
+  from: [Q2.6, Q6.1]
+
+# The wallet subdomain keeps each wallet.
+# It holds the wallets each User_ID holds.
+# Moat: 7 of the 9 workflows.
+Wallet subdomain:
+  category: Definition
+  subdomain:
+    subdomain: wallet
+    keeps: [wallet]
+    holds: the wallets each User_ID holds
+  from: [Q6.1]
 
 # ---- What is always true ----
 
@@ -446,6 +475,17 @@ No record is deleted:
   from: [Q6.8]
 
 # ---- What nobody may do or see ----
+
+# Nobody may ask for a workflow unless a grant lets them.
+# Moat: every workflow.
+Nobody starts a workflow without a grant:
+  category: Ban
+  nobody may ask:
+    what: a workflow
+    unless: a grant lets them
+  otherwise: "Not authorized."
+  because: every request needs its own permission, and a stranger learns nothing more
+  from: [Q4.10]
 
 # Nobody may open a wallet or close a wallet for themselves.
 # Moat: 5 of the 9 workflows.

@@ -1,6 +1,3 @@
 # What carries out the rules of this test change on RI-2.
 workflows:
   Add note: contacts.add_note
-
-parts:
-  contacts: {keeps: [contact, note], holds: "who the registered people are, and how to reach them"}

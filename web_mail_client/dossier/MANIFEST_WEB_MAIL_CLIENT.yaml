@@ -4,4 +4,4 @@ changes:
     request: change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md
     approval:
       by: the web_mail_client owner
-      rules: 6c163f5d1f847e8ebb4e814d4463c20d31ad27aad48c3b034435d3bcd96f63ff
+      rules: 6ad2e6cd9bb380dee558fb47facef0b7fb308959adc118c336375d71dacc6c47

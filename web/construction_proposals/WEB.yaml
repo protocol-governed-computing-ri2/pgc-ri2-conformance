@@ -1,11 +1,11 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB
 name: web.1@signed_federated.0
-baseline: 02b41e6cdcccc41833086da1d58376cde0296df5cf9fcf4a2e97013c8ba7c006
+baseline: 458c22dfd23035fd924fac4421670862b0e7da08cbbd629638a3624c6dc51317
 proposed_by: federation_steward
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
   - {identity: web::FPCN_WEB, file: ../registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml, sha256: 03120ec183ecddd8ba80268ec686dc59eed227426083ecbeda5587213399b07e}
-  - {identity: web::FPMF_WEB, file: ../registry/federation-policy/MANIFEST/FPMF_WEB.yaml, sha256: e207d71d3589d17490e8c2fdc9dc9c9a348f8e6e6aa20b13bcafd532dd4c5342}
+  - {identity: web::FPMF_WEB, file: ../registry/federation-policy/MANIFEST/FPMF_WEB.yaml, sha256: e67c6ce3fc59f33cf78547de701e8dbfb6789cdbb299546c3680da4ac66d6991}

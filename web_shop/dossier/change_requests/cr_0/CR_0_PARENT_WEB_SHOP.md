@@ -282,6 +282,7 @@ why: >-
   web_shop is a small online shop, made to test how a process waits. It knows each customer only by web_contacts'
   reference.
 owner: the web_shop owner
+owner decides because: The shop takes customers' orders, so its owner decides every change to its rules.
 federation: web
 trail read by: support staff
 
@@ -404,6 +405,7 @@ Order card:
 
 # The shopkeeper is a role.
 # We know the shopkeeper by the email address they prove.
+# That lasts until the person signs out or the server stops.
 # Moat: 5 of the 13 workflows.
 Shopkeeper:
   category: Definition
@@ -411,10 +413,12 @@ Shopkeeper:
     who: the shopkeeper
     as: a role
     by: the email address they prove
+    lasts: until the person signs out or the server stops
   from: [Q3.1, Q3.6, Q6.16]
 
 # The warehouse is a role.
 # We know the warehouse by the email address they prove.
+# That lasts until the person signs out or the server stops.
 # Moat: 4 of the 13 workflows.
 Warehouse:
   category: Definition
@@ -422,10 +426,12 @@ Warehouse:
     who: the warehouse
     as: a role
     by: the email address they prove
+    lasts: until the person signs out or the server stops
   from: [Q3.3, Q3.6, Q6.18]
 
 # A shopper is somebody who signed in.
 # We know a shopper by the reference that web_contacts gives.
+# That lasts one request. The platform asks web_contacts each time.
 # Moat: 6 of the 13 workflows.
 Shopper:
   category: Definition
@@ -433,10 +439,12 @@ Shopper:
     who: a shopper
     as: somebody who signed in
     by: the reference that web_contacts gives
+    lasts: one request. The platform asks web_contacts each time
   from: [Q3.2, Q3.5, Q6.31]
 
 # web_contacts is another domain.
 # We know web_contacts by its key.
+# That lasts one message.
 # Moat: Forget a customer.
 web_contacts:
   category: Definition
@@ -444,7 +452,19 @@ web_contacts:
     who: web_contacts
     as: another domain
     by: its key
+    lasts: one message
   from: [Q3.9]
+
+# The shop subdomain keeps each item, unit, customer and order.
+# It holds the catalog, the units on the shelf with their orders, and the customers.
+# Moat: every workflow.
+Shop subdomain:
+  category: Definition
+  subdomain:
+    subdomain: shop
+    keeps: [item, unit, customer, order]
+    holds: the catalog, the units on the shelf with their orders, and the customers
+  from: [Q6.1, Q6.24, Q6.25, Q6.26]
 
 # ---- What is always true ----
 
@@ -522,6 +542,17 @@ No record is deleted:
   from: [Q4.53, Q6.24, Q6.26]
 
 # ---- What nobody may do or see ----
+
+# Nobody may ask for a workflow unless a grant lets them.
+# Moat: every workflow.
+Nobody starts a workflow without a grant:
+  category: Ban
+  nobody may ask:
+    what: a workflow
+    unless: a grant lets them
+  otherwise: "Not authorized."
+  because: every request needs its own permission, and a stranger learns nothing more
+  from: [Q4.5]
 
 # Nobody may see a customer's contact reference.
 # Moat: 6 of the 13 workflows.

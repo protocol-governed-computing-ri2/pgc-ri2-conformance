@@ -4,4 +4,4 @@ changes:
     request: change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
     approval:
       by: the web_wallet owner
-      rules: 785f2064face3a94bab47d43086d495ec8edbc9872e84600293048a1e2feeacf
+      rules: f7b5d260cf3621a9ef13226b7a044eb3781967f0541496a7ff6b2531d1f9f04c

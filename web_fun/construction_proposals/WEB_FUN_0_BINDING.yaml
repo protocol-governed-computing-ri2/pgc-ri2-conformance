@@ -1,12 +1,12 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_0_BINDING
 name: web_fun.0@signed_federated.0
-baseline: a0fc46978e82f3ab2d0507fa74fd915f2d6532acaf24a864289836a8de503fd1
+baseline: 6ae3ef772db38e396d6624b429d409006a2d9822af5e77cdaad6885da0726bb7
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_fun::DEID_COLLATZ_USER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_COLLATZ_USER.yaml, sha256: f49b31cda598e5484fdf416d13bd94d6dca78da75035172c1465f9bad9ae451f}
-  - {identity: web_fun::DERB_COMPUTE_SEQUENCE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_COMPUTE_SEQUENCE.yaml, sha256: 53aa510fc806f7933e772a756de85a1ae5c28b2187e78e26cebd634690089c0b}
-  - {identity: web_fun::DERB_SEQUENCE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_SEQUENCE.yaml, sha256: eed98893ec9f06bd43b4d3473d4660d1faac0b838f722a296fc7e174e37bc0f4}
+  - {identity: web_fun::DEID_COLLATZ_USER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_COLLATZ_USER.yaml, sha256: 570caa1075bf086ea4f17f4d6f401fb1397d7eb1ed87ebab066a8a356883acd0}
+  - {identity: web_fun::DERB_COMPUTE_SEQUENCE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_COMPUTE_SEQUENCE.yaml, sha256: 5b700f87f0e84296e3ef4e1abd82cc293887f59dbbaa251300ef5f60617da151}
+  - {identity: web_fun::DERB_SEQUENCE, file: ../registry/domain-binding/DOMAIN_REALIZATION_BINDING/DERB_SEQUENCE.yaml, sha256: a1b614e590c782de881b53e02935a4ef8ea2ae70d9130f956c9f7dfdebcda23a}

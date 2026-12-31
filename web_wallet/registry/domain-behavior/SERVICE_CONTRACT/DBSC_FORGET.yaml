@@ -19,4 +19,4 @@ declaration:
   provenance:
     rules: web_wallet::RULES_WEB_WALLET
     from:
-      - {rule: RTRG/web_contacts_asks, digest: c99fa4bd142e762c4caeaa84ce29b88e1bfedd59d827386c92c26b9e8759b602}
+      - {rule: RTRG/web_contacts_asks, digest: 94517687c85406dfaa36efda8f86a8991dd29317a2c26a4e16c9685de7cbe8a4}

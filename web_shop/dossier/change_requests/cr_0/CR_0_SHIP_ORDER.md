@@ -133,7 +133,7 @@ They see:
 # ---- Shared rules that also apply ----
 # One live order for each unit: Two orders must never hold the same unit, while both are at "ordered", "paid", "picked" or "shipped".
 # Nobody is both shopkeeper and warehouse: Nobody may hold the roles shopkeeper and warehouse together.
-# With every workflow: No record is deleted.
+# With every workflow: No record is deleted · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

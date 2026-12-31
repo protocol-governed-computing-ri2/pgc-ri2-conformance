@@ -1,23 +1,23 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_0_BEHAVIOR
 name: web_mail_client.0@signed_federated.0
-baseline: 8d9db001a31253fcf42396d13242a7a705c70669ad348e7eee1d24299bb00dae
+baseline: 59bd4b32b62da948980fb67148d9810b7a9951c56387939dcc502a5aad748958
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_mail_client::DBAC_MAILBOX_OWNER, file: ../registry/domain-behavior/ACTOR/DBAC_MAILBOX_OWNER.yaml, sha256: ee175f76780082ae54b7afbd5b67634189b5698a71c06b6a7b73a0f7846051d9}
-  - {identity: web_mail_client::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: fee30401f5c0985d0efe6ac4a8f45cbc6a00753d074c82ae877509b5e5e91442}
+  - {identity: web_mail_client::DBAC_MAILBOX_OWNER, file: ../registry/domain-behavior/ACTOR/DBAC_MAILBOX_OWNER.yaml, sha256: 034792fa8b2ef1eb4f29e917a1fe91a1f994b608ba8a00786788b24e55a6b4c1}
+  - {identity: web_mail_client::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: c9194526b0904346240cffaa8bbdba7d7967c8b6e639d665eb06b88a399c6917}
   - {identity: web_mail_client::DBCS_LIST_INBOX, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_LIST_INBOX.yaml, sha256: 37d6974214a1eed43536f45b26be5c424d1370867d541ef154ce118d5b94c935}
   - {identity: web_mail_client::DBCS_MARK_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_MARK_MESSAGE.yaml, sha256: 630688d34edc180f922e0c49635b95736527e5e388d92d0733ea6b0016b2d56d}
   - {identity: web_mail_client::DBCS_OPEN_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_OPEN_MESSAGE.yaml, sha256: 875476dfe2ed6a7b9c9a93e6a7173b08d102d0901c9487fe7226d7a216f50651}
   - {identity: web_mail_client::DBCS_SEND_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_SEND_MESSAGE.yaml, sha256: 41295672a15760dc8f6e21ed30100a439c2bceaf9a26bcf862a46e879bf3fa4a}
   - {identity: web_mail_client::DBCS_SEND_NOTICE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_SEND_NOTICE.yaml, sha256: 1bc49fa784b9884ec4a4770f72626f87e6a9345b84b8e0679ee472e56ef3e865}
-  - {identity: web_mail_client::DBSC_NOTICE, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_NOTICE.yaml, sha256: e7ac14f8ada374a3a935fcc37813a38b07ecc6a8db9c6c2984a496d70efd2074}
-  - {identity: web_mail_client::DBSC_WALLET_NOTICE, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_WALLET_NOTICE.yaml, sha256: 9129b14f2899935698896430bc7771823aae928540a5770d2fd4dee086547096}
+  - {identity: web_mail_client::DBSC_NOTICE, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_NOTICE.yaml, sha256: de74275db576e35d8cc130aacaf9a7bad310bc3482fbc9bea67aaf1b912f7beb}
+  - {identity: web_mail_client::DBSC_WALLET_NOTICE, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_WALLET_NOTICE.yaml, sha256: 51b82e9846a3cc5fb0ed570d6c0f3f44eea7db32b98f1e1d31134ad6bbcd7cc9}
   - {identity: web_mail_client::DBWF_LIST_INBOX, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_INBOX.yaml, sha256: 85ba63080d8ed804e15fe24acfdcd4fe49ec6b19ad12b9ec19426d7c0b298bb3}
   - {identity: web_mail_client::DBWF_MARK_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_MESSAGE.yaml, sha256: 365f120a14893263d4306a9ca728b1ca5cd28ac8b1c06af70be38822a884560e}
   - {identity: web_mail_client::DBWF_OPEN_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_OPEN_MESSAGE.yaml, sha256: 6e033c377a23171c3a325e5045a35a3cfa7c180ee06214deb4a295a40fcf2e19}
   - {identity: web_mail_client::DBWF_SEND_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SEND_MESSAGE.yaml, sha256: 8c0cb26c4124613379f1efaf1fec435706a26206b4233b3222b4be39c3c186ea}
-  - {identity: web_mail_client::DBWF_SEND_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SEND_NOTICE.yaml, sha256: 158b2d80d83c3788089e7b619e06ba866fdaa4064848dec31ad9b21172b53aa4}
+  - {identity: web_mail_client::DBWF_SEND_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SEND_NOTICE.yaml, sha256: aea0c56668a3ae1c5169835552f8beaa3ca3bb5fa1969588ea3784d3b131020f}

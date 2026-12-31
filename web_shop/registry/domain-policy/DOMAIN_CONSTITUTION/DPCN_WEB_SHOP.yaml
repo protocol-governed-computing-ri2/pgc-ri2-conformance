@@ -10,7 +10,7 @@ envelope:
 declaration:
   restates:
     rules: web_shop::RULES_WEB_SHOP
-    digest: d300c39f066d2b7be091fcfb9113c4755b4154e44110fb16004b7f61f39a72b0
+    digest: c7e850aa016307e4bf7577956cc0c6dddaf2e90fdcd62267ca785b62f9930ead
   applies_to: [domain_behavior]
   enforcement:
     - requirement: rdef_price
@@ -77,10 +77,11 @@ declaration:
       - {rule: RDEF/order, digest: 19a205497266ec1c605dcfbdd85635c7717173b24eb5ba53ccf382e5f274aebc}
       - {rule: RDEF/unit_card, digest: 2b159a1c7470c628033fd73d1f4817a3174c8005823a44e00f08cad88ee265bf}
       - {rule: RDEF/order_card, digest: 39e6ae2fde375d56042efcf294fe46e0efc6cdeff722fc35e3e68bab39800bda}
-      - {rule: RDEF/shopkeeper, digest: 67056d44d3bc1434f08a46ae3daf4693e861d5fe27f39c55dce70c259788d0fb}
-      - {rule: RDEF/warehouse, digest: cfa8ec7b21ef4f2e782a2215ebcc407af3c7b619f00576d28df82bc5a4b53fb1}
-      - {rule: RDEF/shopper, digest: f0b839f745093aa8e46b39381c8e3f4819fe79fe2c0e198fbb7ddfe7f06b8692}
-      - {rule: RDEF/web_contacts, digest: 88c97eb4febc2f384fde49d05d55ec60750e6057dd68b38ce76bd227e80697e0}
+      - {rule: RDEF/shopkeeper, digest: 6430c1dc6fb5dcb2ce60d0d94938d938bedca148e8915e9a2915c0c7592522bb}
+      - {rule: RDEF/warehouse, digest: e4e16b82f218ffd37a2ee174c7e5b7aac954614d5596e81c45a6b5f58d692344}
+      - {rule: RDEF/shopper, digest: e478c740798bcf50d31baecae9f1027f58f3038b338b81a5b852d1edbc5a2bc2}
+      - {rule: RDEF/web_contacts, digest: 7c6e4a8313ad7a72a981f376925d7bf4949aa566fb7b3ad4de3a9fd7686d7603}
+      - {rule: RDEF/shop_subdomain, digest: 00c289e85cbdf9d30217bac0f534f24e4778782234ec686abf22318b681169c4}
       - {rule: RCON/one_title_for_each_item, digest: 47c83eedd40e5365a9cae291d9943eaa564064ead3669153cf6e13d3ee9f0f9a}
       - {rule: RCON/one_barcode_for_each_unit, digest: f1ec46dbe8104abc448d91d18b544f9656d82e57ed6cb9ce647acf1d1115ac30}
       - rule: RCON/one_customer_for_each_person
@@ -91,6 +92,8 @@ declaration:
       - rule: RCON/no_reference_in_an_announcement
         digest: 2ffb4f6634ce1d12b0a7a2c91f6f21f29dcd445548d2753e1e252098ff43ba7f
       - {rule: RCON/no_record_is_deleted, digest: 655efcb489997f944df27691eeb26cb75391954d46dd0a0c6e319d94d0c3e6a8}
+      - rule: RBAN/nobody_starts_a_workflow_without_a_grant
+        digest: f8b2723eacc82f988a051a0f2c774ad010c200d8343b1638cf65e19e32f1fd9a
       - rule: RBAN/nobody_sees_a_contact_reference
         digest: d79a51837de499b29111c4c32a4f8a4797e92f9783f249fc96da34f91dc1e82c
       - rule: RBAN/nobody_is_both_shopkeeper_and_warehouse

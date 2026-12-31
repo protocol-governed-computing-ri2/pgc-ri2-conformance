@@ -99,7 +99,7 @@ They see:
 # Order card: The order card shows: order id, unit, stage.
 # Most orders in a list: A list must never show more than 100 orders.
 # Nobody is both shopkeeper and warehouse: Nobody may hold the roles shopkeeper and warehouse together.
-# With every workflow: No record is deleted.
+# With every workflow: No record is deleted · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

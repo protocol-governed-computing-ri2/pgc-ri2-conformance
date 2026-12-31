@@ -369,6 +369,8 @@
 domain: web_contacts
 why: web_contacts keeps one contact for each person who registers, and tells the other services who is registered.
 owner: the web_contacts owner
+owner decides because: >-
+  web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
 federation: web
 trail read by: the contacts administrator
 
@@ -456,6 +458,7 @@ Reference:
 
 # A person is somebody who signed in.
 # We know a person by the email address they prove.
+# That lasts until the person signs out or the server stops.
 # Moat: 5 of the 13 workflows.
 Person:
   category: Definition
@@ -463,10 +466,12 @@ Person:
     who: a person
     as: somebody who signed in
     by: the email address they prove
-  from: [Q3.1, Q3.4]
+    lasts: until the person signs out or the server stops
+  from: [Q3.1, Q3.4, Q3.9]
 
 # The contacts administrator is a role.
 # We know the contacts administrator by the email address they prove.
+# That lasts until the person signs out or the server stops.
 # Moat: 5 of the 13 workflows.
 Contacts administrator:
   category: Definition
@@ -474,10 +479,12 @@ Contacts administrator:
     who: the contacts administrator
     as: a role
     by: the email address they prove
-  from: [Q3.2]
+    lasts: until the person signs out or the server stops
+  from: [Q3.2, Q3.9]
 
 # web_fun is another domain.
 # We know web_fun by its key.
+# That lasts one message.
 # Moat: Verify person.
 web_fun:
   category: Definition
@@ -485,10 +492,12 @@ web_fun:
     who: web_fun
     as: another domain
     by: its key
+    lasts: one message
   from: [Q3.3]
 
 # web_mail_client is another domain.
 # We know web_mail_client by its key.
+# That lasts one message.
 # Moat: 4 of the 13 workflows.
 web_mail_client:
   category: Definition
@@ -496,7 +505,19 @@ web_mail_client:
     who: web_mail_client
     as: another domain
     by: its key
+    lasts: one message
   from: [Q3.6, Q3.7]
+
+# The contacts subdomain keeps each contact.
+# It holds who the registered people are, and how to reach them.
+# Moat: every workflow.
+Contacts subdomain:
+  category: Definition
+  subdomain:
+    subdomain: contacts
+    keeps: [contact]
+    holds: who the registered people are, and how to reach them
+  from: [Q6.1]
 
 # ---- What is always true ----
 
@@ -555,6 +576,17 @@ Nothing personal in an announcement:
   from: [Q6.14]
 
 # ---- What nobody may do or see ----
+
+# Nobody may ask for a workflow unless a grant lets them.
+# Moat: every workflow.
+Nobody starts a workflow without a grant:
+  category: Ban
+  nobody may ask:
+    what: a workflow
+    unless: a grant lets them
+  otherwise: "Not authorized."
+  because: every request needs its own permission, and a stranger learns nothing more
+  from: [Q4.40]
 
 # Nobody may see a contact's KYC grounds or wallet address.
 # Moat: every workflow.

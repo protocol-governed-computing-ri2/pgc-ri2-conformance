@@ -10,7 +10,7 @@ envelope:
 declaration:
   restates:
     rules: web_wallet::RULES_WEB_WALLET
-    digest: 18e92437c9bf2b82b23d62021d9615098ce75a5b9a3ef5754acd427abcb73191
+    digest: f82b834786c6180215cfc43a0a64105d6655fb8e2821b06acdb4d85a2d113508
   applies_to: [domain_behavior]
   enforcement:
     - requirement: rdef_kind
@@ -60,14 +60,18 @@ declaration:
       - {rule: RDEF/wallet, digest: f9752993fac78bd8f8574d93710f2dded92c41470498fb1e687fd3342e54b5e6}
       - {rule: RDEF/wallet_card, digest: 95d7600520f69413d4f2ea02e0b627b7494390366063f125bebe843566a8d1e6}
       - {rule: RDEF/own_wallet_card, digest: 3ebfc1460e0ed103fe85ff9d016375116fae32746bc07799c1e3141665bf2361}
-      - {rule: RDEF/web_contacts, digest: 01784572ba841240540bc571e9c7295d01c22d32afe607d17bf05611bf8d8f29}
-      - {rule: RDEF/wallet_operator, digest: 50c3019622d8e57f73dbd8e9c9ef95219807568db1525e58ed35ebdb278b3b7e}
-      - {rule: RDEF/person, digest: 07098fc113d1f114e082b0cf5b884a08cd4a141a04328b6ae1694c982059af8c}
+      - {rule: RDEF/web_contacts, digest: 7ca39076e37ff29c5e458ac7a93050f0814bb78a7909a85d31339ba1da4527ca}
+      - {rule: RDEF/wallet_operator, digest: c1e67d4428d9639155fcf00012e05194240c4045e8b72be95d0e9da5cb419bc7}
+      - {rule: RDEF/person, digest: e16b8701c562f12faa245f8e7bea7bf1adbdda5c5d4f7d2c99e28641cdcaccab}
+      - {rule: RDEF/identity_subdomain, digest: 8967113232f5c96f71a1906718d0c2dec78ec13e02b89558bf23839664bb7007}
+      - {rule: RDEF/wallet_subdomain, digest: 7ddad72c8caffc95a62a0349977cfabf5f8cf23f29db5c47bd5b260642881acf}
       - {rule: RCON/one_user_for_each_person, digest: f643d604e3c5ec2b66027152e8740d2c528439920f5b9adf1175b66e42c087d9}
       - {rule: RCON/most_wallets_in_a_list, digest: 444d3d27c4bed7f9e5d1e399edb488d8c2f8edb4264320af481cca57bd489041}
       - rule: RCON/no_reference_in_an_announcement
         digest: 04d9678ce0276566312463a6c5b713757f6e053062f0acf96ceea95459f5287f
       - {rule: RCON/no_record_is_deleted, digest: ba06fa041eaec37f682139111851fa14b4dc6914a13c811f4936ef853c01101f}
+      - rule: RBAN/nobody_starts_a_workflow_without_a_grant
+        digest: eedef6625059df70a084ca67fe0eed0e3d436444dfe9e48f5bf17d9e9fd55a8c
       - rule: RBAN/nobody_opens_or_closes_their_own_wallet
         digest: 1d5cd8f28b947da1ea811a570fcd1f0306e3fc1b96155f32b8480dd0aaba8262
       - rule: RBAN/nobody_sees_a_contact_reference

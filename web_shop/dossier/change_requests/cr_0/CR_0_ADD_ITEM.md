@@ -115,7 +115,7 @@ They see:
 # Same title: A title is the same as another when only letter case or the spaces at either end differ, and we keep each as given.
 # One title for each item: Two items must never hold the same title.
 # Nobody is both shopkeeper and warehouse: Nobody may hold the roles shopkeeper and warehouse together.
-# With every workflow: No record is deleted.
+# With every workflow: No record is deleted · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

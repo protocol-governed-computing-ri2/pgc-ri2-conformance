@@ -85,7 +85,7 @@
 workflow: Give pseudonym
 why: web_wallet learns only its own reference for a signed-in person.
 
-# It starts when web_wallet asks for "pseudonym", giving the current email, and we answer within 30 seconds.
+# It starts when web_wallet asks for "pseudonym", giving the current email, and we answer within 30 seconds, while the asker waits.
 On its own · web_wallet asks:
   category: Trigger
   starts when:
@@ -93,6 +93,7 @@ On its own · web_wallet asks:
     request: pseudonym
     fields: [current email]
     answer within: 30 seconds
+    the asker: waits
   because: a person signs in once, and web_wallet sees them only under its own reference
   from: [Q3.1, Q3.2, Q4.9, Q4.31, Q8.12]
 
@@ -121,6 +122,7 @@ They see · reference:
 # Registration email never changes: We must never change a contact's registration email.
 # Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
 # KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+# With every workflow: Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

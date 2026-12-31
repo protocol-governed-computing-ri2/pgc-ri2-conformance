@@ -20,6 +20,6 @@ declaration:
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
-      - {rule: RDEF/shopper, digest: f0b839f745093aa8e46b39381c8e3f4819fe79fe2c0e198fbb7ddfe7f06b8692}
+      - {rule: RDEF/shopper, digest: e478c740798bcf50d31baecae9f1027f58f3038b338b81a5b852d1edbc5a2bc2}
       - rule: RTRT/web_contacts_names_the_right_person
         digest: f8dcf51d4304dc5a767eab25cbb8a1b7dd302cd30fdca1be1cc928877194d860
