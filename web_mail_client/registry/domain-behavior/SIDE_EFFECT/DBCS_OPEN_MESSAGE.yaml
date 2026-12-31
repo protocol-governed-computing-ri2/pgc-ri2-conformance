@@ -35,9 +35,9 @@ declaration:
     uses: [platform::PBCS_OBSERVE_EXTERNAL]
     blocks: [read]
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RACT, digest: 9ef53b1c7ce5b4a8fe747397a5f472574a3d80edacdf23431d855fd848c833e7}
-      - {question: RRSP/no_such_message, digest: 225cc20bf470b5b7f872ddfd5d28628a71533b809cc1f3cf3574d304580fc726}
-      - {question: RRSP/password_refused, digest: 49d896b1b754ddae07abaaa30353e1539dd1cb15bcfc08d5bfd7f34946e046ff}
-      - {question: RRSP/no_answer, digest: 2a95d458bd26e93665e5c5e5125e17e5916c387585a49b978abc54687222b3c3}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RACT, digest: 9ef53b1c7ce5b4a8fe747397a5f472574a3d80edacdf23431d855fd848c833e7}
+      - {rule: RRSP/no_such_message, digest: 225cc20bf470b5b7f872ddfd5d28628a71533b809cc1f3cf3574d304580fc726}
+      - {rule: RRSP/password_refused, digest: 49d896b1b754ddae07abaaa30353e1539dd1cb15bcfc08d5bfd7f34946e046ff}
+      - {rule: RRSP/no_answer, digest: 2a95d458bd26e93665e5c5e5125e17e5916c387585a49b978abc54687222b3c3}

@@ -12,6 +12,6 @@ declaration:
   declared_as: web_contacts
   kind: member
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RDEF/web_contacts, digest: 0f96b72fafd8d9b69ef3df2cb71130cca7eacd6b7bac1a4a1d32b4479075993c}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RDEF/web_contacts, digest: 0f96b72fafd8d9b69ef3df2cb71130cca7eacd6b7bac1a4a1d32b4479075993c}

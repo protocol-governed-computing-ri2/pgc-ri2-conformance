@@ -55,10 +55,9 @@ declaration:
     carries:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RGNT/person, digest: b782263d82dd07c0690b3dee1a00bcc2a8e7fee3f2cde5506a09b92b0a10e9eb}
-      - question: RGNT/contacts_administrator
-        digest: cd6e0581c396e2c2e808a699457eecf611560197eca0ae6f6c3c84e4c49c432c
-      - {question: RACT, digest: 2c1a9741bdab7f7a85ca6a51564cc7c13a4654d443f1aee20f36ff001ef86501}
-      - {question: RRSP, digest: 7116af7c2594f0a9ed01e797e56c527fd28a28e6764ff3215338bc543e12d3bf}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/person, digest: b782263d82dd07c0690b3dee1a00bcc2a8e7fee3f2cde5506a09b92b0a10e9eb}
+      - {rule: RGNT/contacts_administrator, digest: cd6e0581c396e2c2e808a699457eecf611560197eca0ae6f6c3c84e4c49c432c}
+      - {rule: RACT, digest: 2c1a9741bdab7f7a85ca6a51564cc7c13a4654d443f1aee20f36ff001ef86501}
+      - {rule: RRSP, digest: 7116af7c2594f0a9ed01e797e56c527fd28a28e6764ff3215338bc543e12d3bf}

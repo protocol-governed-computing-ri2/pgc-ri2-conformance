@@ -19,7 +19,6 @@ upgrades a filled store. Every other domain has one.
 | `web_wallet/` | Enrollment and wallets | Its owner, through a worker |
 | `web_shop/` | Inventory and orders for wallet holders | Its owner, through a worker |
 | `web_fun/` | A number game, on its own outside the federation | Its owner, through a worker |
-| `old_form/` | web_fun as a contract with a translation, the input for the checks of the tools that read this form | Nobody edits it |
 | `testdrive.sh`, `testdrive.txt` | The federation in a browser, and its walk-through | People |
 | `web/` | The four-member web federation: its dossier, scenarios, cases, planted defects, and `deployment/`, the files that place it on one node or two | The federation steward, through a worker |
 

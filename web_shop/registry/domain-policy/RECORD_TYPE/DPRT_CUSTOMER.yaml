@@ -29,6 +29,6 @@ declaration:
       - {to: joined}
       - {from: joined, to: forgotten}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RDEF/customer, digest: 504790f7b8caa27f73a2c04990ed26c4ec33be2dcd3c0b80047bd5828de27f04}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RDEF/customer, digest: 504790f7b8caa27f73a2c04990ed26c4ec33be2dcd3c0b80047bd5828de27f04}

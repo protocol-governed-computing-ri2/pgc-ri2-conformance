@@ -54,11 +54,11 @@ declaration:
     meaning: "The mail server is asked to list the inbox, with the page."
     carries: {}
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RGNT/mailbox_owner, digest: bef4cab580cfc15d8635abc3e447c043b36ca3215bfd16019897598bf8fe73ee}
-      - {question: RACT, digest: 6f9a9ceda02094a7221c01a49fa7f3389a02d394ae8ff6fcae299253793b94df}
-      - {question: RRSP, digest: 10f018cdcea12d8d5a44baf0f2fa81dcae817905e517efef71e6c6ee7c926b2f}
-      - {question: RRSP/no_such_page, digest: 1546ccb3f91c1a6329cd90f4140d883484d8b44e6065151f2077ab8edea2c61e}
-      - {question: RRSP/password_refused, digest: d88130577d2cf7fd639533503c4f5feca64a39c3d57ed8c0b314a130ba2601eb}
-      - {question: RRSP/no_answer, digest: f633060de629e88d1ffd0a48396ff4679a152fa457368694801be6a1d473f78f}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RGNT/mailbox_owner, digest: bef4cab580cfc15d8635abc3e447c043b36ca3215bfd16019897598bf8fe73ee}
+      - {rule: RACT, digest: 6f9a9ceda02094a7221c01a49fa7f3389a02d394ae8ff6fcae299253793b94df}
+      - {rule: RRSP, digest: 10f018cdcea12d8d5a44baf0f2fa81dcae817905e517efef71e6c6ee7c926b2f}
+      - {rule: RRSP/no_such_page, digest: 1546ccb3f91c1a6329cd90f4140d883484d8b44e6065151f2077ab8edea2c61e}
+      - {rule: RRSP/password_refused, digest: d88130577d2cf7fd639533503c4f5feca64a39c3d57ed8c0b314a130ba2601eb}
+      - {rule: RRSP/no_answer, digest: f633060de629e88d1ffd0a48396ff4679a152fa457368694801be6a1d473f78f}

@@ -50,8 +50,8 @@ declaration:
     meaning: "A person who signed in sees their own wallets, and never another person's."
     carries: {}
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RGNT/person, digest: 945f8a35cf9c92a5ee94ae9f7765d9cffc4790c328ff721ed887d33834d7ffa7}
-      - {question: RACT, digest: 246dab9c46057211f565e4a178d6cec916092ac1a460ac2d103072713d241723}
-      - {question: RRSP, digest: 842e2785fbca5d8bce41ccaa8e975258206af82611b42b73e279fce14ea4966c}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RGNT/person, digest: 945f8a35cf9c92a5ee94ae9f7765d9cffc4790c328ff721ed887d33834d7ffa7}
+      - {rule: RACT, digest: 246dab9c46057211f565e4a178d6cec916092ac1a460ac2d103072713d241723}
+      - {rule: RRSP, digest: 842e2785fbca5d8bce41ccaa8e975258206af82611b42b73e279fce14ea4966c}

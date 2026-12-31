@@ -11,8 +11,6 @@
 > marking need. Sending comes next, because it is the only workflow the person starts that changes
 > the mailbox beyond a mark. The notice comes last, because web_contacts starts it.
 >
-> Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
->
 > ## Problem statement · `web_mail_client`
 >
 > | Domain | Change | Owner | Answered by | Confirmed by |

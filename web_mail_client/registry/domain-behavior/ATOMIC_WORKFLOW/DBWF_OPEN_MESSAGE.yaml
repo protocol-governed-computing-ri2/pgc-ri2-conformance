@@ -62,11 +62,11 @@ declaration:
     meaning: "The mail server is asked to open the message, with the message."
     carries: {}
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RGNT/mailbox_owner, digest: 6c40355cae62ea2fd1de6fc8b9c0ef3d1abf1c7d6cdb65a26fc617e372e3e490}
-      - {question: RACT, digest: 9ef53b1c7ce5b4a8fe747397a5f472574a3d80edacdf23431d855fd848c833e7}
-      - {question: RRSP, digest: 956096ec6f2ccb2547153eba925bb29891b8f1657a2bab5fe491ba64d7ebe546}
-      - {question: RRSP/no_such_message, digest: 225cc20bf470b5b7f872ddfd5d28628a71533b809cc1f3cf3574d304580fc726}
-      - {question: RRSP/password_refused, digest: 49d896b1b754ddae07abaaa30353e1539dd1cb15bcfc08d5bfd7f34946e046ff}
-      - {question: RRSP/no_answer, digest: 2a95d458bd26e93665e5c5e5125e17e5916c387585a49b978abc54687222b3c3}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RGNT/mailbox_owner, digest: 6c40355cae62ea2fd1de6fc8b9c0ef3d1abf1c7d6cdb65a26fc617e372e3e490}
+      - {rule: RACT, digest: 9ef53b1c7ce5b4a8fe747397a5f472574a3d80edacdf23431d855fd848c833e7}
+      - {rule: RRSP, digest: 956096ec6f2ccb2547153eba925bb29891b8f1657a2bab5fe491ba64d7ebe546}
+      - {rule: RRSP/no_such_message, digest: 225cc20bf470b5b7f872ddfd5d28628a71533b809cc1f3cf3574d304580fc726}
+      - {rule: RRSP/password_refused, digest: 49d896b1b754ddae07abaaa30353e1539dd1cb15bcfc08d5bfd7f34946e046ff}
+      - {rule: RRSP/no_answer, digest: 2a95d458bd26e93665e5c5e5125e17e5916c387585a49b978abc54687222b3c3}

@@ -12,6 +12,6 @@ declaration:
   declared_as: collatz user
   kind: role
   provenance:
-    ledger: web_fun::RULES_WEB_FUN
-    answers:
-      - {question: RDEF/collatz_user, digest: cf63e3eded6e68311385e8becaf6849aa02d85622e71714a261ecb4892aca81f}
+    rules: web_fun::RULES_WEB_FUN
+    from:
+      - {rule: RDEF/collatz_user, digest: cf63e3eded6e68311385e8becaf6849aa02d85622e71714a261ecb4892aca81f}

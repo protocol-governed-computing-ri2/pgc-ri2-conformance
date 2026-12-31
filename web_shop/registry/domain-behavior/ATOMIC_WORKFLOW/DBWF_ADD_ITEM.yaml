@@ -58,9 +58,9 @@ declaration:
     carries:
       item: {holds: reference, of: web_shop::DPRT_ITEM, required: true}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RGNT/shopkeeper, digest: e5f0be7119f2cc47fa03369f8c18fc46e8d3e7d36bb22f587ae5d5b9137bbf3a}
-      - {question: RGUA/title, digest: cd44d5caeb93a00c1d8a39c6a7237f9d7061608b96e00a33939390a6460aec22}
-      - {question: RACT, digest: 52bfdce35fd9aa52a35d820f6cb3dde10d6e96b8421ebcdd538193d18802b841}
-      - {question: RRSP, digest: 3db2596a88d5563dd52e5148f7976799b2db2bbce3f34b88d284228964f44a42}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RGNT/shopkeeper, digest: e5f0be7119f2cc47fa03369f8c18fc46e8d3e7d36bb22f587ae5d5b9137bbf3a}
+      - {rule: RGUA/title, digest: cd44d5caeb93a00c1d8a39c6a7237f9d7061608b96e00a33939390a6460aec22}
+      - {rule: RACT, digest: 52bfdce35fd9aa52a35d820f6cb3dde10d6e96b8421ebcdd538193d18802b841}
+      - {rule: RRSP, digest: 3db2596a88d5563dd52e5148f7976799b2db2bbce3f34b88d284228964f44a42}

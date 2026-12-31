@@ -49,9 +49,8 @@ declaration:
     meaning: The administrator sees which members still owe an answer.
     carries: {}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - question: RGNT/contacts_administrator
-        digest: 80a15a2d9480d840fef99f5852dd66d70b2e31b74bb936245efb5c424f94493b
-      - {question: RACT, digest: 9d9850b6a682629cf5238f70ec4f362e5f979de602e552e9e3f6b7f2df105f22}
-      - {question: RRSP, digest: e0eb515d4ce5542d7bebcf7e004bd4321df18bcffa8f683215eb89201706ff73}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/contacts_administrator, digest: 80a15a2d9480d840fef99f5852dd66d70b2e31b74bb936245efb5c424f94493b}
+      - {rule: RACT, digest: 9d9850b6a682629cf5238f70ec4f362e5f979de602e552e9e3f6b7f2df105f22}
+      - {rule: RRSP, digest: e0eb515d4ce5542d7bebcf7e004bd4321df18bcffa8f683215eb89201706ff73}

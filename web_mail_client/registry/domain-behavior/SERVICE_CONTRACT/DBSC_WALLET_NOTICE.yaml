@@ -23,6 +23,6 @@ declaration:
     - {outcome: no_address, gives: {}}
     - {outcome: refused, gives: {}}
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RTRG/wallet_notice, digest: fbf8803b04c76096f7aae10775ae32790ec84e6f138a94cb28a05d3b7abac545}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RTRG/wallet_notice, digest: fbf8803b04c76096f7aae10775ae32790ec84e6f138a94cb28a05d3b7abac545}

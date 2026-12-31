@@ -24,9 +24,9 @@ declaration:
     uses: [platform::PBCS_MUTATE_EXTERNAL]
     blocks: [change]
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RACT, digest: fb3304a7bae1384937e4cec69174d7d832a3d3c05446ba4f682fd33d95208423}
-      - {question: RRSP/no_change, digest: a230df4aa5f6de007b6d0ed07ffc589d4ca9ae436139abe30da78d48cbcc36af}
-      - {question: RRSP/not_marked, digest: 59efe31e76451886bc56b1614eccf5767cbad30289e871d12aef296f3e4fc628}
-      - {question: RRSP/outcome_unknown, digest: ec4a59b36e24eb2ef03dcf5e4738adc0471f1039c2c99ac6d31b79e09774fe33}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RACT, digest: fb3304a7bae1384937e4cec69174d7d832a3d3c05446ba4f682fd33d95208423}
+      - {rule: RRSP/no_change, digest: a230df4aa5f6de007b6d0ed07ffc589d4ca9ae436139abe30da78d48cbcc36af}
+      - {rule: RRSP/not_marked, digest: 59efe31e76451886bc56b1614eccf5767cbad30289e871d12aef296f3e4fc628}
+      - {rule: RRSP/outcome_unknown, digest: ec4a59b36e24eb2ef03dcf5e4738adc0471f1039c2c99ac6d31b79e09774fe33}

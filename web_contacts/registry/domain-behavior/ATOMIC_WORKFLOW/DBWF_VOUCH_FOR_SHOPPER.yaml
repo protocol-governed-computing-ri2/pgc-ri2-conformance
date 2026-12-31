@@ -50,8 +50,8 @@ declaration:
     meaning: web_shop learns only its own reference for a wallet holder.
     carries: {}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RTRG/web_shop_asks, digest: c80ff73563d8203bb2e03c96758bb2c9c7bd8251eecad8994fb985dd30af6601}
-      - {question: RACT, digest: ca2c7cd9315231bdb252180f3ac0bc75b835ce0c3db52156da6b807d8b292a4e}
-      - {question: RRSP/reference, digest: 3e4d2f026beac13def8497037a834bc0ca7440d9aefe509412a7d3687db6ff72}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RTRG/web_shop_asks, digest: c80ff73563d8203bb2e03c96758bb2c9c7bd8251eecad8994fb985dd30af6601}
+      - {rule: RACT, digest: ca2c7cd9315231bdb252180f3ac0bc75b835ce0c3db52156da6b807d8b292a4e}
+      - {rule: RRSP/reference, digest: 3e4d2f026beac13def8497037a834bc0ca7440d9aefe509412a7d3687db6ff72}

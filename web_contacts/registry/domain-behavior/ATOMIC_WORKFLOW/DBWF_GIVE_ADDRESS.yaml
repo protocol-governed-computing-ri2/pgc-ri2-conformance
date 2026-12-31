@@ -47,10 +47,10 @@ declaration:
     meaning: web_mail_client learns the address only to send a pending notice.
     carries: {}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RGNT/learn_web_mail_client, digest: d3fe8684a24bd6bd66f6f7e9620c67da12baf511a4f8c682428c1f769a654581}
-      - {question: RTRG/web_mail_client_asks, digest: 21496a5bbe5a6a87f1012c9233f4ee46fcbb4c523b33a36bf35216bac7f00066}
-      - {question: RGUA/pending_notice, digest: f3864c8bca4afa816e49f6841c5b04f95f1faeb9c9b31c541979e0454d0c3293}
-      - {question: RACT, digest: 55d27eda336ac84974214ec43c41eebdd13253705455a9307464ed0c752079ec}
-      - {question: RRSP/current_email, digest: 19e3675517d9996091c776662eeb08d79351de3fc231c385e5b1b1d349fec5ef}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/learn_web_mail_client, digest: d3fe8684a24bd6bd66f6f7e9620c67da12baf511a4f8c682428c1f769a654581}
+      - {rule: RTRG/web_mail_client_asks, digest: 21496a5bbe5a6a87f1012c9233f4ee46fcbb4c523b33a36bf35216bac7f00066}
+      - {rule: RGUA/pending_notice, digest: f3864c8bca4afa816e49f6841c5b04f95f1faeb9c9b31c541979e0454d0c3293}
+      - {rule: RACT, digest: 55d27eda336ac84974214ec43c41eebdd13253705455a9307464ed0c752079ec}
+      - {rule: RRSP/current_email, digest: 19e3675517d9996091c776662eeb08d79351de3fc231c385e5b1b1d349fec5ef}

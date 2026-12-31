@@ -92,6 +92,11 @@ rules:
     from: "if left out: ETH"
     to: "if left out: USD"
     says: no workflow does this for ETH
+  a rule that names an identity a machine builds:
+    in: CR_0_OPEN_ETH_WALLET.md
+    from: "    value: ETH\n"
+    to: "    value: \"web_wallet::DBWF_OPEN_WALLET\"\n"
+    says: "it names web_wallet::DBWF_OPEN_WALLET, an identity that a machine builds"
   an ETH workflow that refuses ETH:
     in: CR_0_OPEN_ETH_WALLET.md
     from: "    value: ETH\n"

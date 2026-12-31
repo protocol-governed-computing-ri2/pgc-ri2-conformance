@@ -12,6 +12,6 @@ declaration:
   declared_as: web_contacts
   kind: member
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RDEF/web_contacts, digest: 01784572ba841240540bc571e9c7295d01c22d32afe607d17bf05611bf8d8f29}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RDEF/web_contacts, digest: 01784572ba841240540bc571e9c7295d01c22d32afe607d17bf05611bf8d8f29}

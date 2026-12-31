@@ -30,10 +30,10 @@
     "per_record": 0,
     "per_byte": null,
     "provenance": {
-     "ledger": "web_fun::RULES_WEB_FUN",
-     "answers": [
+     "rules": "web_fun::RULES_WEB_FUN",
+     "from": [
       {
-       "question": "RDEF/sequence",
+       "rule": "RDEF/sequence",
        "digest": "5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474"
       }
      ]

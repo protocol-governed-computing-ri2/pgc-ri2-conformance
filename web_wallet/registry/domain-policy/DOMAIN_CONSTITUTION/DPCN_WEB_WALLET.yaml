@@ -9,7 +9,7 @@ envelope:
     accepted_by: [web_wallet_domain_owner]
 declaration:
   restates:
-    ledger: web_wallet::RULES_WEB_WALLET
+    rules: web_wallet::RULES_WEB_WALLET
     digest: 2508d24f8538dea3fa04d4e500ed515b9dc507b9cda951f3367c7df0d10c3643
   applies_to: [domain_behavior]
   enforcement:
@@ -143,34 +143,31 @@ declaration:
       to: web_contacts
       about: anyone
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RDEF/kind, digest: 37dc911169fcc720ab0ce0bff43e8996043cc6cf1d3aa7f8ee0e59856212e813}
-      - {question: RDEF/open_a_wallet, digest: a48e3f57e90be9a56aa6cc7dd8bc379732d16e89845b8bffa87e0ec46bc09908}
-      - {question: RDEF/close_a_wallet, digest: 6954a36cd12ca21b48057fef8fa48c4999c123501b373dd9d31d7053afce0d42}
-      - {question: RDEF/user, digest: 72cecef466d49cc930d96e4bb4d5f95f3c1355afffa583cf75c3ec84078e9833}
-      - {question: RDEF/wallet, digest: f9752993fac78bd8f8574d93710f2dded92c41470498fb1e687fd3342e54b5e6}
-      - {question: RDEF/wallet_card, digest: 95d7600520f69413d4f2ea02e0b627b7494390366063f125bebe843566a8d1e6}
-      - {question: RDEF/own_wallet_card, digest: 3ebfc1460e0ed103fe85ff9d016375116fae32746bc07799c1e3141665bf2361}
-      - {question: RDEF/web_contacts, digest: 01784572ba841240540bc571e9c7295d01c22d32afe607d17bf05611bf8d8f29}
-      - {question: RDEF/wallet_operator, digest: 50c3019622d8e57f73dbd8e9c9ef95219807568db1525e58ed35ebdb278b3b7e}
-      - {question: RDEF/person, digest: 07098fc113d1f114e082b0cf5b884a08cd4a141a04328b6ae1694c982059af8c}
-      - question: RCON/one_user_for_each_person
-        digest: f643d604e3c5ec2b66027152e8740d2c528439920f5b9adf1175b66e42c087d9
-      - question: RCON/most_wallets_in_a_list
-        digest: 444d3d27c4bed7f9e5d1e399edb488d8c2f8edb4264320af481cca57bd489041
-      - question: RCON/no_reference_in_an_announcement
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RDEF/kind, digest: 37dc911169fcc720ab0ce0bff43e8996043cc6cf1d3aa7f8ee0e59856212e813}
+      - {rule: RDEF/open_a_wallet, digest: a48e3f57e90be9a56aa6cc7dd8bc379732d16e89845b8bffa87e0ec46bc09908}
+      - {rule: RDEF/close_a_wallet, digest: 6954a36cd12ca21b48057fef8fa48c4999c123501b373dd9d31d7053afce0d42}
+      - {rule: RDEF/user, digest: 72cecef466d49cc930d96e4bb4d5f95f3c1355afffa583cf75c3ec84078e9833}
+      - {rule: RDEF/wallet, digest: f9752993fac78bd8f8574d93710f2dded92c41470498fb1e687fd3342e54b5e6}
+      - {rule: RDEF/wallet_card, digest: 95d7600520f69413d4f2ea02e0b627b7494390366063f125bebe843566a8d1e6}
+      - {rule: RDEF/own_wallet_card, digest: 3ebfc1460e0ed103fe85ff9d016375116fae32746bc07799c1e3141665bf2361}
+      - {rule: RDEF/web_contacts, digest: 01784572ba841240540bc571e9c7295d01c22d32afe607d17bf05611bf8d8f29}
+      - {rule: RDEF/wallet_operator, digest: 50c3019622d8e57f73dbd8e9c9ef95219807568db1525e58ed35ebdb278b3b7e}
+      - {rule: RDEF/person, digest: 07098fc113d1f114e082b0cf5b884a08cd4a141a04328b6ae1694c982059af8c}
+      - {rule: RCON/one_user_for_each_person, digest: f643d604e3c5ec2b66027152e8740d2c528439920f5b9adf1175b66e42c087d9}
+      - {rule: RCON/most_wallets_in_a_list, digest: 444d3d27c4bed7f9e5d1e399edb488d8c2f8edb4264320af481cca57bd489041}
+      - rule: RCON/no_reference_in_an_announcement
         digest: 04d9678ce0276566312463a6c5b713757f6e053062f0acf96ceea95459f5287f
-      - {question: RCON/no_record_is_deleted, digest: ba06fa041eaec37f682139111851fa14b4dc6914a13c811f4936ef853c01101f}
-      - question: RBAN/nobody_opens_or_closes_their_own_wallet
+      - {rule: RCON/no_record_is_deleted, digest: ba06fa041eaec37f682139111851fa14b4dc6914a13c811f4936ef853c01101f}
+      - rule: RBAN/nobody_opens_or_closes_their_own_wallet
         digest: 1d5cd8f28b947da1ea811a570fcd1f0306e3fc1b96155f32b8480dd0aaba8262
-      - question: RBAN/nobody_sees_a_contact_reference
+      - rule: RBAN/nobody_sees_a_contact_reference
         digest: de572a2f34bd9f76abd12f156fd33a7b73171b6a6a6a944b2841a8a17f53b8b4
-      - question: RDTY/first_wallet_of_each_kind
-        digest: 7fb6e14b3849126a953a7f01d1489fbbd6c4cc79dd5bfc44963a9b1df4beca15
-      - question: RTRT/web_contacts_names_the_right_person
+      - {rule: RDTY/first_wallet_of_each_kind, digest: 7fb6e14b3849126a953a7f01d1489fbbd6c4cc79dd5bfc44963a9b1df4beca15}
+      - rule: RTRT/web_contacts_names_the_right_person
         digest: b6bcf191b2b5bb0ea4d242b0f73b1c1b4d44cea3eca18269b8097e9143fad3b3
-      - question: RTRT/only_the_member_holds_its_key
+      - rule: RTRT/only_the_member_holds_its_key
         digest: c55f65a0698859c97e1cb6f82abaea9863cacb8fa496b5b8d57c710815e17c5c
-      - question: RTRT/only_the_person_reads_their_mail
+      - rule: RTRT/only_the_person_reads_their_mail
         digest: 493e1f2c732b42834699540f0e304c3a18cc1d0b0a893b3e15c5c0f9e6d0ea5f

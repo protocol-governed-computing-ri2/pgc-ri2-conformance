@@ -18,8 +18,8 @@ declaration:
     looked_at: "the link works once, within 15 minutes, and the browser keeps only the session's random identifier"
     look_again: when wallets hold money
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RDEF/wallet_operator, digest: 50c3019622d8e57f73dbd8e9c9ef95219807568db1525e58ed35ebdb278b3b7e}
-      - question: RTRT/only_the_person_reads_their_mail
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RDEF/wallet_operator, digest: 50c3019622d8e57f73dbd8e9c9ef95219807568db1525e58ed35ebdb278b3b7e}
+      - rule: RTRT/only_the_person_reads_their_mail
         digest: 493e1f2c732b42834699540f0e304c3a18cc1d0b0a893b3e15c5c0f9e6d0ea5f

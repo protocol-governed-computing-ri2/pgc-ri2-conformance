@@ -49,8 +49,8 @@ declaration:
     meaning: "The wallet operator sees which wallets exist, by User_ID and never by person."
     carries: {}
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RGNT/wallet_operator, digest: 631fb3ef670554c7be5fa8113da61be838376852ea50a615612088afa2e61b0b}
-      - {question: RACT, digest: 7bb61fb123c409330613cc0d20dfe9b266a0e0d7d9dd1f7cadce6139b7f97eb9}
-      - {question: RRSP, digest: 052a5b3c723712536260b80e4cca37b2dc181cc42596c0db3bc6fbebc3444e13}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RGNT/wallet_operator, digest: 631fb3ef670554c7be5fa8113da61be838376852ea50a615612088afa2e61b0b}
+      - {rule: RACT, digest: 7bb61fb123c409330613cc0d20dfe9b266a0e0d7d9dd1f7cadce6139b7f97eb9}
+      - {rule: RRSP, digest: 052a5b3c723712536260b80e4cca37b2dc181cc42596c0db3bc6fbebc3444e13}

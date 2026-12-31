@@ -71,6 +71,6 @@ declaration:
       - {from: kyc_accepted, to: wallet_notice_pending}
       - {from: wallet_notice_pending, to: wallet_holder}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RDEF/contact, digest: 5c68597186d305c61481a337bc9972ff61de3a2fe0f1f10be3cc174ff0ee0b1a}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/contact, digest: 5c68597186d305c61481a337bc9972ff61de3a2fe0f1f10be3cc174ff0ee0b1a}

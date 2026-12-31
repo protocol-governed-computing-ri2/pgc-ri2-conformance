@@ -18,8 +18,8 @@ declaration:
     looked_at: "web_contacts proves an address with a mailed link, and one contact holds each address"
     look_again: when web_contacts changes how it knows people
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RDEF/person, digest: 07098fc113d1f114e082b0cf5b884a08cd4a141a04328b6ae1694c982059af8c}
-      - question: RTRT/web_contacts_names_the_right_person
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RDEF/person, digest: 07098fc113d1f114e082b0cf5b884a08cd4a141a04328b6ae1694c982059af8c}
+      - rule: RTRT/web_contacts_names_the_right_person
         digest: b6bcf191b2b5bb0ea4d242b0f73b1c1b4d44cea3eca18269b8097e9143fad3b3

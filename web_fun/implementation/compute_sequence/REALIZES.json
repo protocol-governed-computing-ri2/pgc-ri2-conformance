@@ -31,10 +31,10 @@
     "per_record": 0,
     "per_byte": null,
     "provenance": {
-     "ledger": "web_fun::RULES_WEB_FUN",
-     "answers": [
+     "rules": "web_fun::RULES_WEB_FUN",
+     "from": [
       {
-       "question": "RACT",
+       "rule": "RACT",
        "digest": "e7d4f8f1d0ca4c3c8159acc019227a2aaf7fbba25d5f0343a9ac293151ffa778"
       }
      ]

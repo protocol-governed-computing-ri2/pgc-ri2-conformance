@@ -80,11 +80,11 @@ declaration:
     carries:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RTRG/notice_not_sent, digest: e54c189fda63899c9b74647ba37782bcb4ef4d534de00e14a8ebfe8ccc86ce9e}
-      - {question: RTRG/no_address, digest: 84d2e09173ca9ed33ab6fc4a42e734e8392457bc3f7cb81030fe1a0892132a27}
-      - {question: RTRG/refused, digest: ec4201fcdee2cbef02510242acca6f302d4cd4370b41e7172394865b1910ab3c}
-      - {question: RTRG/no_reply_in_time, digest: bd003ffefafd7251f088082df8b213b7694544ec9abcded16711f0b89d724a23}
-      - {question: RGUA/awaiting_notice, digest: 345e51cbac13fc523108daa4eefd63eeba36525cf7d72a004c77e9ec7a5d818d}
-      - {question: RACT, digest: 4b0d8bd355f2402323830c04ecb09892371a22ea7fb9df8bae08b10e9e8d59aa}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RTRG/notice_not_sent, digest: e54c189fda63899c9b74647ba37782bcb4ef4d534de00e14a8ebfe8ccc86ce9e}
+      - {rule: RTRG/no_address, digest: 84d2e09173ca9ed33ab6fc4a42e734e8392457bc3f7cb81030fe1a0892132a27}
+      - {rule: RTRG/refused, digest: ec4201fcdee2cbef02510242acca6f302d4cd4370b41e7172394865b1910ab3c}
+      - {rule: RTRG/no_reply_in_time, digest: bd003ffefafd7251f088082df8b213b7694544ec9abcded16711f0b89d724a23}
+      - {rule: RGUA/awaiting_notice, digest: 345e51cbac13fc523108daa4eefd63eeba36525cf7d72a004c77e9ec7a5d818d}
+      - {rule: RACT, digest: 4b0d8bd355f2402323830c04ecb09892371a22ea7fb9df8bae08b10e9e8d59aa}

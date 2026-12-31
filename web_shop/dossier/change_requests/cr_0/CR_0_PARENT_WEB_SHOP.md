@@ -10,8 +10,6 @@
 > next, because the shop takes an order only from a customer who joined. The order's
 > stages follow in the order they happen, and viewing a unit comes last.
 >
-> Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
->
 > ## Problem statement · `web_shop`
 >
 > | Domain | Change | Owner | Answered by | Confirmed by |

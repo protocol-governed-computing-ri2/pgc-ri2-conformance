@@ -9,7 +9,7 @@ envelope:
     accepted_by: [web_shop_domain_owner]
 declaration:
   restates:
-    ledger: web_shop::RULES_WEB_SHOP
+    rules: web_shop::RULES_WEB_SHOP
     digest: b68ceb4353125de4f91094b145f161368de2299b0b3e3a2df102f60087d396a9
   applies_to: [domain_behavior]
   enforcement:
@@ -102,40 +102,38 @@ declaration:
       to: shopper
       about: themselves
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RDEF/price, digest: cbbf1b49422378db25423a4bdb73f52801416f8e8e9a81b4af0268c413606ec8}
-      - {question: RDEF/same_title, digest: 362c68dde010c40c01fc46e566171c86e73e096050175d7023ba219b2ec62235}
-      - {question: RDEF/same_barcode, digest: 34801ebe17cc26203b32e18aefd1f478bd3b73e43731085f61b55cfd561a68a0}
-      - {question: RDEF/item, digest: e2455569f31ceba49d0f5d33e51087f0edd50a8e3929362508dde1fcfde3677d}
-      - {question: RDEF/unit, digest: 824bc64b68bf42f1c34ceab9dbd4c4283bff22b6f0d01ff49fbae56b1c3cbbe8}
-      - {question: RDEF/customer, digest: 504790f7b8caa27f73a2c04990ed26c4ec33be2dcd3c0b80047bd5828de27f04}
-      - {question: RDEF/order, digest: 19a205497266ec1c605dcfbdd85635c7717173b24eb5ba53ccf382e5f274aebc}
-      - {question: RDEF/unit_card, digest: 2b159a1c7470c628033fd73d1f4817a3174c8005823a44e00f08cad88ee265bf}
-      - {question: RDEF/order_card, digest: 39e6ae2fde375d56042efcf294fe46e0efc6cdeff722fc35e3e68bab39800bda}
-      - {question: RDEF/shopkeeper, digest: 67056d44d3bc1434f08a46ae3daf4693e861d5fe27f39c55dce70c259788d0fb}
-      - {question: RDEF/warehouse, digest: cfa8ec7b21ef4f2e782a2215ebcc407af3c7b619f00576d28df82bc5a4b53fb1}
-      - {question: RDEF/shopper, digest: f0b839f745093aa8e46b39381c8e3f4819fe79fe2c0e198fbb7ddfe7f06b8692}
-      - {question: RDEF/web_contacts, digest: 88c97eb4febc2f384fde49d05d55ec60750e6057dd68b38ce76bd227e80697e0}
-      - question: RCON/one_title_for_each_item
-        digest: 47c83eedd40e5365a9cae291d9943eaa564064ead3669153cf6e13d3ee9f0f9a
-      - question: RCON/one_barcode_for_each_unit
-        digest: f1ec46dbe8104abc448d91d18b544f9656d82e57ed6cb9ce647acf1d1115ac30
-      - question: RCON/one_customer_for_each_person
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RDEF/price, digest: cbbf1b49422378db25423a4bdb73f52801416f8e8e9a81b4af0268c413606ec8}
+      - {rule: RDEF/same_title, digest: 362c68dde010c40c01fc46e566171c86e73e096050175d7023ba219b2ec62235}
+      - {rule: RDEF/same_barcode, digest: 34801ebe17cc26203b32e18aefd1f478bd3b73e43731085f61b55cfd561a68a0}
+      - {rule: RDEF/item, digest: e2455569f31ceba49d0f5d33e51087f0edd50a8e3929362508dde1fcfde3677d}
+      - {rule: RDEF/unit, digest: 824bc64b68bf42f1c34ceab9dbd4c4283bff22b6f0d01ff49fbae56b1c3cbbe8}
+      - {rule: RDEF/customer, digest: 504790f7b8caa27f73a2c04990ed26c4ec33be2dcd3c0b80047bd5828de27f04}
+      - {rule: RDEF/order, digest: 19a205497266ec1c605dcfbdd85635c7717173b24eb5ba53ccf382e5f274aebc}
+      - {rule: RDEF/unit_card, digest: 2b159a1c7470c628033fd73d1f4817a3174c8005823a44e00f08cad88ee265bf}
+      - {rule: RDEF/order_card, digest: 39e6ae2fde375d56042efcf294fe46e0efc6cdeff722fc35e3e68bab39800bda}
+      - {rule: RDEF/shopkeeper, digest: 67056d44d3bc1434f08a46ae3daf4693e861d5fe27f39c55dce70c259788d0fb}
+      - {rule: RDEF/warehouse, digest: cfa8ec7b21ef4f2e782a2215ebcc407af3c7b619f00576d28df82bc5a4b53fb1}
+      - {rule: RDEF/shopper, digest: f0b839f745093aa8e46b39381c8e3f4819fe79fe2c0e198fbb7ddfe7f06b8692}
+      - {rule: RDEF/web_contacts, digest: 88c97eb4febc2f384fde49d05d55ec60750e6057dd68b38ce76bd227e80697e0}
+      - {rule: RCON/one_title_for_each_item, digest: 47c83eedd40e5365a9cae291d9943eaa564064ead3669153cf6e13d3ee9f0f9a}
+      - {rule: RCON/one_barcode_for_each_unit, digest: f1ec46dbe8104abc448d91d18b544f9656d82e57ed6cb9ce647acf1d1115ac30}
+      - rule: RCON/one_customer_for_each_person
         digest: 11ce75c71972aea408f52cf1b49fce5908728d06e41980dc0a7acd75a5febb4f
-      - question: RCON/one_live_order_for_each_unit
+      - rule: RCON/one_live_order_for_each_unit
         digest: 271ae66dbc05933280898f430ec131942d2b64766f5d4b0de87b79ac2d0e0ecc
-      - {question: RCON/most_orders_in_a_list, digest: 5a1c3664eab6016155b71dbddee8f1b0665812eae12965c6411d428d818e9326}
-      - question: RCON/no_reference_in_an_announcement
+      - {rule: RCON/most_orders_in_a_list, digest: 5a1c3664eab6016155b71dbddee8f1b0665812eae12965c6411d428d818e9326}
+      - rule: RCON/no_reference_in_an_announcement
         digest: 2ffb4f6634ce1d12b0a7a2c91f6f21f29dcd445548d2753e1e252098ff43ba7f
-      - {question: RCON/no_record_is_deleted, digest: 655efcb489997f944df27691eeb26cb75391954d46dd0a0c6e319d94d0c3e6a8}
-      - question: RBAN/nobody_sees_a_contact_reference
+      - {rule: RCON/no_record_is_deleted, digest: 655efcb489997f944df27691eeb26cb75391954d46dd0a0c6e319d94d0c3e6a8}
+      - rule: RBAN/nobody_sees_a_contact_reference
         digest: d79a51837de499b29111c4c32a4f8a4797e92f9783f249fc96da34f91dc1e82c
-      - question: RBAN/nobody_is_both_shopkeeper_and_warehouse
+      - rule: RBAN/nobody_is_both_shopkeeper_and_warehouse
         digest: 0087e21cccbedacdce56012ef7dee1bdf9f0f85944cab7a869092fc8a196e70a
-      - question: RTRT/web_contacts_names_the_right_person
+      - rule: RTRT/web_contacts_names_the_right_person
         digest: f8dcf51d4304dc5a767eab25cbb8a1b7dd302cd30fdca1be1cc928877194d860
-      - question: RTRT/only_the_member_holds_its_key
+      - rule: RTRT/only_the_member_holds_its_key
         digest: 146b78335ee94ba77f2c8ccf8f772c1b68a95d390d5206e8643defc326c28b1a
-      - question: RTRT/only_the_person_reads_their_mail
+      - rule: RTRT/only_the_person_reads_their_mail
         digest: f2ba82d38393f685831c8c9223e837bbde285b8f8e7394eb5373b2d7709e25fc

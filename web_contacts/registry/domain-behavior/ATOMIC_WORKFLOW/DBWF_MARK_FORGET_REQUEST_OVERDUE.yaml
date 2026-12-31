@@ -56,11 +56,10 @@ declaration:
     carries:
       forget_request: {holds: reference, of: web_contacts::DPRT_FORGET_REQUEST, required: true}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - question: RGNT/contacts_administrator
-        digest: 285926d1af7792afe9e55f527f9abc6abc9242b1913f1306eff3d7c3d9bd3930
-      - {question: RTRG/no_answer_in_time, digest: fba33ce9dc66dbc5ef133240c89a16f4aab685a74ca6689f3a4e35a8b7b1e23b}
-      - {question: RGUA/asked, digest: 7a524bb0d4432adc2e7e81c813c07835b4a406a23353c4ee36ae1b9a806c9a5e}
-      - {question: RACT, digest: 022d14ad5693dfbcf601ad0c9253e7a00c56133c6938f580645e200483dca679}
-      - {question: RRSP, digest: ee80c4d7e3802abf221d61ec58e102c40a1856d2858213dd17422db3706ed8d1}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/contacts_administrator, digest: 285926d1af7792afe9e55f527f9abc6abc9242b1913f1306eff3d7c3d9bd3930}
+      - {rule: RTRG/no_answer_in_time, digest: fba33ce9dc66dbc5ef133240c89a16f4aab685a74ca6689f3a4e35a8b7b1e23b}
+      - {rule: RGUA/asked, digest: 7a524bb0d4432adc2e7e81c813c07835b4a406a23353c4ee36ae1b9a806c9a5e}
+      - {rule: RACT, digest: 022d14ad5693dfbcf601ad0c9253e7a00c56133c6938f580645e200483dca679}
+      - {rule: RRSP, digest: ee80c4d7e3802abf221d61ec58e102c40a1856d2858213dd17422db3706ed8d1}

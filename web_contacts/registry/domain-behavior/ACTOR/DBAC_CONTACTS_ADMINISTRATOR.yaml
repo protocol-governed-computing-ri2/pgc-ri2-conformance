@@ -12,7 +12,6 @@ declaration:
   declared_as: contacts administrator
   kind: role
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - question: RDEF/contacts_administrator
-        digest: cd9c4621a38946d3b6793aaa16b576c15c31ebbc69ad0469c59aa2ac9c20359b
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/contacts_administrator, digest: cd9c4621a38946d3b6793aaa16b576c15c31ebbc69ad0469c59aa2ac9c20359b}

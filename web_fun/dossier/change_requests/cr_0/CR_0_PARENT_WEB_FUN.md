@@ -6,8 +6,6 @@
 > positive whole number eventually reaches 1 by repeating the same rule. The conjecture remains
 > unsolved. Starting at 12, it takes nine steps to reach 1: `12, 6, 3, 10, 5, 16, 8, 4, 2, 1`.
 >
-> Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
->
 > ## Problem statement · `web_fun`
 >
 > | Domain | Change | Owner | Answered by | Confirmed by |

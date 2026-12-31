@@ -50,8 +50,8 @@ declaration:
     meaning: web_wallet learns only its own reference for a signed-in person.
     carries: {}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RTRG/web_wallet_asks, digest: d9e81b15d66110a4b6429195828385e425e57e9bd5372df1066433fbe7309f85}
-      - {question: RACT, digest: 094c22ce06f99c56e645b688211248ca87f443422ac9c69769634217a10d4c77}
-      - {question: RRSP/reference, digest: 94b335fc3259d5ad964c66bfb9189516ac2bb6113017a4e09bb3534f493e61e1}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RTRG/web_wallet_asks, digest: d9e81b15d66110a4b6429195828385e425e57e9bd5372df1066433fbe7309f85}
+      - {rule: RACT, digest: 094c22ce06f99c56e645b688211248ca87f443422ac9c69769634217a10d4c77}
+      - {rule: RRSP/reference, digest: 94b335fc3259d5ad964c66bfb9189516ac2bb6113017a4e09bb3534f493e61e1}

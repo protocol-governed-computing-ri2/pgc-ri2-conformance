@@ -34,6 +34,6 @@ declaration:
       - {from: picked, to: shipped}
       - {from: ordered, to: cancelled}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RDEF/order, digest: 19a205497266ec1c605dcfbdd85635c7717173b24eb5ba53ccf382e5f274aebc}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RDEF/order, digest: 19a205497266ec1c605dcfbdd85635c7717173b24eb5ba53ccf382e5f274aebc}

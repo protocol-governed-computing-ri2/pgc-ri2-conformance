@@ -9,7 +9,7 @@ envelope:
     accepted_by: [web_fun_domain_owner]
 declaration:
   restates:
-    ledger: web_fun::RULES_WEB_FUN
+    rules: web_fun::RULES_WEB_FUN
     digest: 69bed55219f0d5e3346bc418482f61fe6f6ae6fd8891b2cd869b70f47db2b971
   applies_to: [domain_behavior]
   enforcement:
@@ -30,18 +30,18 @@ declaration:
   facts_needed:
     - {operation: compute_sequence, facts: [controls_the_address]}
   provenance:
-    ledger: web_fun::RULES_WEB_FUN
-    answers:
-      - {question: RDEF/positive_integer, digest: d1d65466aae77b8ab4f17f960d9ee454bfd8f3f053f21d676c890c2389687129}
-      - {question: RDEF/collatz_step, digest: 0fcb5ab00ba8e158d4b4e0e5271589cfe0027cd8c7e598aa8ad1af6d2ba9c92a}
-      - {question: RDEF/too_large, digest: 9d63f2a85e1afc3d89eecf26af0791a63914f0ea7b15f3daddaf404619916c27}
-      - {question: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}
-      - {question: RDEF/largest_value, digest: 26c61bc0ac43910dee6f01d2997766d6f2e3e2d6e1443bf2019206af3f8c7269}
-      - {question: RDEF/result, digest: 830f73bcc7dcf49eb6ad873a3b2a14bb5f805eb02b8f60936dfc81f2090de62e}
-      - {question: RDEF/the_result_log, digest: 03d0f17035ca0cbeacad86b2e59751fb9ae21834b91afa9eff34b9baaa3f3edb}
-      - {question: RDEF/collatz_user, digest: cf63e3eded6e68311385e8becaf6849aa02d85622e71714a261ecb4892aca81f}
-      - {question: RCON/the_log_only_grows, digest: b8dff98644e4a91a8a318107e08ad94de15daa2286253c2081607ddcb7fd880b}
-      - question: RCON/nothing_of_a_result_in_an_announcement
+    rules: web_fun::RULES_WEB_FUN
+    from:
+      - {rule: RDEF/positive_integer, digest: d1d65466aae77b8ab4f17f960d9ee454bfd8f3f053f21d676c890c2389687129}
+      - {rule: RDEF/collatz_step, digest: 0fcb5ab00ba8e158d4b4e0e5271589cfe0027cd8c7e598aa8ad1af6d2ba9c92a}
+      - {rule: RDEF/too_large, digest: 9d63f2a85e1afc3d89eecf26af0791a63914f0ea7b15f3daddaf404619916c27}
+      - {rule: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}
+      - {rule: RDEF/largest_value, digest: 26c61bc0ac43910dee6f01d2997766d6f2e3e2d6e1443bf2019206af3f8c7269}
+      - {rule: RDEF/result, digest: 830f73bcc7dcf49eb6ad873a3b2a14bb5f805eb02b8f60936dfc81f2090de62e}
+      - {rule: RDEF/the_result_log, digest: 03d0f17035ca0cbeacad86b2e59751fb9ae21834b91afa9eff34b9baaa3f3edb}
+      - {rule: RDEF/collatz_user, digest: cf63e3eded6e68311385e8becaf6849aa02d85622e71714a261ecb4892aca81f}
+      - {rule: RCON/the_log_only_grows, digest: b8dff98644e4a91a8a318107e08ad94de15daa2286253c2081607ddcb7fd880b}
+      - rule: RCON/nothing_of_a_result_in_an_announcement
         digest: f0e356b6e6952d0bead37a4c913cf724449e78775052dd325888145ea7655357
-      - question: RTRT/only_the_person_reads_their_mail
+      - rule: RTRT/only_the_person_reads_their_mail
         digest: 3cf646c96193e1098fcf9020891bc2b9f0be84cf24dea63192756bba39da27ee

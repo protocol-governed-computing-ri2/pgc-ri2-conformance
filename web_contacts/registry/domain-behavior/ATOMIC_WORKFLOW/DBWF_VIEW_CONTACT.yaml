@@ -49,13 +49,12 @@ declaration:
     meaning: "A person checks what we keep about them, and the administrator looks up any contact to help someone."
     carries: {}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RGNT/person, digest: 07c4223820eba688f6b45e475029f96cd924d10a9c2b643ed4ac4856ba7fb1f1}
-      - question: RGNT/contacts_administrator
-        digest: 87b65a4d8315e349cbf0583d23269122b6867641cb84ce1ccff2c137a95845b4
-      - {question: RGNT/learn_person, digest: 0721f550f5179138f517517558bd113020196d2756837d9ca0c8b9b2d41f94dc}
-      - question: RGNT/learn_contacts_administrator
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/person, digest: 07c4223820eba688f6b45e475029f96cd924d10a9c2b643ed4ac4856ba7fb1f1}
+      - {rule: RGNT/contacts_administrator, digest: 87b65a4d8315e349cbf0583d23269122b6867641cb84ce1ccff2c137a95845b4}
+      - {rule: RGNT/learn_person, digest: 0721f550f5179138f517517558bd113020196d2756837d9ca0c8b9b2d41f94dc}
+      - rule: RGNT/learn_contacts_administrator
         digest: 8054ea9d80c5adb0564af1d99ace010615b2a11249d188ee883a22037691793a
-      - {question: RACT, digest: 9b45e3b83ca1882a4ea2c19848d615d87fcd4a1b0fb2eee86fcc008ff12ee2ee}
-      - {question: RRSP, digest: 5b84666b300334a33cc3b420dce1a621d23292ff0e4f73e8d4e5b1f564f67234}
+      - {rule: RACT, digest: 9b45e3b83ca1882a4ea2c19848d615d87fcd4a1b0fb2eee86fcc008ff12ee2ee}
+      - {rule: RRSP, digest: 5b84666b300334a33cc3b420dce1a621d23292ff0e4f73e8d4e5b1f564f67234}

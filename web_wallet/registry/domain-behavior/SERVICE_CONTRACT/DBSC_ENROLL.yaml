@@ -21,6 +21,6 @@ declaration:
     - {outcome: refused_this_person_is_already_enrolled, gives: {}}
     - {outcome: refused, gives: {}}
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RTRG/web_contacts_asks, digest: 6a6ca65ee19bf7471ab28e5292a85f2763fb440be7f0e900ac9756d7c74de8e3}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RTRG/web_contacts_asks, digest: 6a6ca65ee19bf7471ab28e5292a85f2763fb440be7f0e900ac9756d7c74de8e3}

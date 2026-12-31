@@ -12,6 +12,6 @@ declaration:
   declared_as: wallet operator
   kind: role
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RDEF/wallet_operator, digest: 50c3019622d8e57f73dbd8e9c9ef95219807568db1525e58ed35ebdb278b3b7e}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RDEF/wallet_operator, digest: 50c3019622d8e57f73dbd8e9c9ef95219807568db1525e58ed35ebdb278b3b7e}

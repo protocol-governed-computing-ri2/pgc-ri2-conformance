@@ -72,12 +72,12 @@ declaration:
     carries:
       order: {holds: reference, of: web_shop::DPRT_ORDER, required: true}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RGNT/warehouse, digest: dc9b1ea1257314770a16b4010a603c06623c10a6dd6b5364f151fcb65d5b2085}
-      - {question: RTRG/order_paid, digest: e6f239c8ae50094e657fe8e27e54065b342a6480880b91eafeea5dfd9bbb12cf}
-      - {question: RTRG/order_picked, digest: 2e0a87cceca3eb4034783af638f9feb2be90219ba1ed1edbaf5ddad90313a489}
-      - {question: RGUA/known_order, digest: 01c053eff91a91a451d5aecbc46381301018c97356ab587fc9e7bc028d22450c}
-      - {question: RGUA/picked_order, digest: 4e9f88749b433cc612e3369049ba2856d9c85a157038c772856edade46c4a881}
-      - {question: RACT, digest: 45063d0fa250586e739204f0025c5cd36762dd05ff6dfa9322ba2db4e0eadaa8}
-      - {question: RRSP, digest: 52a2da0037372bfa0cefa0a9976af74b93701bda2d80c4172cf5bcf83e0159e3}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RGNT/warehouse, digest: dc9b1ea1257314770a16b4010a603c06623c10a6dd6b5364f151fcb65d5b2085}
+      - {rule: RTRG/order_paid, digest: e6f239c8ae50094e657fe8e27e54065b342a6480880b91eafeea5dfd9bbb12cf}
+      - {rule: RTRG/order_picked, digest: 2e0a87cceca3eb4034783af638f9feb2be90219ba1ed1edbaf5ddad90313a489}
+      - {rule: RGUA/known_order, digest: 01c053eff91a91a451d5aecbc46381301018c97356ab587fc9e7bc028d22450c}
+      - {rule: RGUA/picked_order, digest: 4e9f88749b433cc612e3369049ba2856d9c85a157038c772856edade46c4a881}
+      - {rule: RACT, digest: 45063d0fa250586e739204f0025c5cd36762dd05ff6dfa9322ba2db4e0eadaa8}
+      - {rule: RRSP, digest: 52a2da0037372bfa0cefa0a9976af74b93701bda2d80c4172cf5bcf83e0159e3}

@@ -90,13 +90,12 @@ declaration:
       takes:
         - {field: reference, from: contact}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - question: RGNT/contacts_administrator
-        digest: 9387e4ac233534b22501d4d6b9fa98673d5b91d69cc45008f20776bf3a0796f1
-      - {question: RTRG/contact_forgotten, digest: 99f7ccaaf30519d04dde2a3c6e1e94a96f338c28a7aef8b5c8e2d9b799ed565c}
-      - {question: RTRG/late_enrollment, digest: 4060fed7abc8731c5d1d0e6f63bccc3f18663e5c2efdb8e722f2a22b982525bc}
-      - {question: RGUA/member, digest: 49c8c71ac6176fc781b732a9b20b8d861bf569a4dc6b0f23c04040c40188a17c}
-      - {question: RGUA/forgotten, digest: ace8eaae288aa283b8102c0f4784b0ba809c777d1d10bc6f0d589f8bcbc5475e}
-      - {question: RACT, digest: 5f95f41beefa143b7c38f91b676543c429c5653a29f89ecb506598ca7a0ec777}
-      - {question: RRSP, digest: 14bc29b96fa7b4441b71de69379ebfba282197dce4cd076e7e11e58da071849f}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/contacts_administrator, digest: 9387e4ac233534b22501d4d6b9fa98673d5b91d69cc45008f20776bf3a0796f1}
+      - {rule: RTRG/contact_forgotten, digest: 99f7ccaaf30519d04dde2a3c6e1e94a96f338c28a7aef8b5c8e2d9b799ed565c}
+      - {rule: RTRG/late_enrollment, digest: 4060fed7abc8731c5d1d0e6f63bccc3f18663e5c2efdb8e722f2a22b982525bc}
+      - {rule: RGUA/member, digest: 49c8c71ac6176fc781b732a9b20b8d861bf569a4dc6b0f23c04040c40188a17c}
+      - {rule: RGUA/forgotten, digest: ace8eaae288aa283b8102c0f4784b0ba809c777d1d10bc6f0d589f8bcbc5475e}
+      - {rule: RACT, digest: 5f95f41beefa143b7c38f91b676543c429c5653a29f89ecb506598ca7a0ec777}
+      - {rule: RRSP, digest: 14bc29b96fa7b4441b71de69379ebfba282197dce4cd076e7e11e58da071849f}

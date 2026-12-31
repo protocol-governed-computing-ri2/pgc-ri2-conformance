@@ -12,6 +12,6 @@ declaration:
   declared_as: shopper
   kind: person
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RDEF/shopper, digest: f0b839f745093aa8e46b39381c8e3f4819fe79fe2c0e198fbb7ddfe7f06b8692}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RDEF/shopper, digest: f0b839f745093aa8e46b39381c8e3f4819fe79fe2c0e198fbb7ddfe7f06b8692}

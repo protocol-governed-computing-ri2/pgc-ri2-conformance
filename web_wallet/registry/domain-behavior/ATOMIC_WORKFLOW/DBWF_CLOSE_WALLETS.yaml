@@ -60,10 +60,10 @@ declaration:
     meaning: "Every wallet of the user moves to \"closed\"."
     carries: {}
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RGNT/wallet_operator, digest: 4aaea8c99bd7349ce623508394db19affe82bc4260256d068826c4b52de71252}
-      - {question: RTRG/settled, digest: fc8d4bb2949dab908da71f0aea2c190e8b73154f76d61c6163ad65dc3baa1ded}
-      - {question: RGUA/forgotten_user, digest: 0cc46a8d93d1e69d2c01f82d572d8ae4fb4bcc958a647864eeaf71a78f8a1d20}
-      - {question: RACT, digest: 7bd9ea65b2417b286498cfa10d6461111d09651b2ed62569b52a8564b32e5ad2}
-      - {question: RRSP, digest: 683a70259b6b64e57e570419af8bb71618c03c170a831daaaa43f3d31541b92d}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RGNT/wallet_operator, digest: 4aaea8c99bd7349ce623508394db19affe82bc4260256d068826c4b52de71252}
+      - {rule: RTRG/settled, digest: fc8d4bb2949dab908da71f0aea2c190e8b73154f76d61c6163ad65dc3baa1ded}
+      - {rule: RGUA/forgotten_user, digest: 0cc46a8d93d1e69d2c01f82d572d8ae4fb4bcc958a647864eeaf71a78f8a1d20}
+      - {rule: RACT, digest: 7bd9ea65b2417b286498cfa10d6461111d09651b2ed62569b52a8564b32e5ad2}
+      - {rule: RRSP, digest: 683a70259b6b64e57e570419af8bb71618c03c170a831daaaa43f3d31541b92d}

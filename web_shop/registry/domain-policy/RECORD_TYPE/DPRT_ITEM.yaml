@@ -27,6 +27,6 @@ declaration:
     moves:
       - {to: listed}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RDEF/item, digest: e2455569f31ceba49d0f5d33e51087f0edd50a8e3929362508dde1fcfde3677d}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RDEF/item, digest: e2455569f31ceba49d0f5d33e51087f0edd50a8e3929362508dde1fcfde3677d}

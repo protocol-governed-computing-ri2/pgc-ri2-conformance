@@ -45,9 +45,9 @@ declaration:
     carries:
       customer: {holds: reference, of: web_shop::DPRT_CUSTOMER, required: true}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RGNT/shopper, digest: 63639559d4a478fa3411ab33f2feb29d12aa70c10902a1b0aa0a75fe61bf72d4}
-      - {question: RGNT/learn_shopper, digest: f2fd685c9a4d30863f387e6d7bb6bf979e31f2001c5c24fa47572de6e57f0e06}
-      - {question: RACT, digest: 6ff22a9618da1b0da7504bcedb23c92a79363927aff2dab25d1e5e1f446b9d8e}
-      - {question: RRSP, digest: c5b233951f9384aeef8da32ac6a9e105d68f4d290ed7060373760fccfb0971d4}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RGNT/shopper, digest: 63639559d4a478fa3411ab33f2feb29d12aa70c10902a1b0aa0a75fe61bf72d4}
+      - {rule: RGNT/learn_shopper, digest: f2fd685c9a4d30863f387e6d7bb6bf979e31f2001c5c24fa47572de6e57f0e06}
+      - {rule: RACT, digest: 6ff22a9618da1b0da7504bcedb23c92a79363927aff2dab25d1e5e1f446b9d8e}
+      - {rule: RRSP, digest: c5b233951f9384aeef8da32ac6a9e105d68f4d290ed7060373760fccfb0971d4}

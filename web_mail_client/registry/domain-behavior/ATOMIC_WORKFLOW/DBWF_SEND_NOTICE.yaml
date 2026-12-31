@@ -73,12 +73,12 @@ declaration:
     meaning: "The mail server is asked to send the message, with the current email and the words."
     carries: {}
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RTRG/notice, digest: bc749386b493434a225ba05bdcb34293da11837e242f208275d8b5c1d3decd19}
-      - {question: RTRG/wallet_notice, digest: fbf8803b04c76096f7aae10775ae32790ec84e6f138a94cb28a05d3b7abac545}
-      - {question: RGUA/address, digest: 822ce9631a2cba3be155abe8bf89f961777405b66b02fb010ef41bba820d9c0d}
-      - {question: RACT, digest: a9d1665b712a9b8c3b16d29589b672c3e7c15db135ec0255f0618e7f4607dca8}
-      - {question: RRSP, digest: fa0306a3fe494e03b87b1840c09c4e63d6c3be971a1b1dc56236ae64c649df6c}
-      - {question: RRSP/notice_not_sent, digest: 69bdb74171ae502390ba0a97f983f935239bcaafc3d3b9b61959ea4f35358a5c}
-      - {question: RRSP/notice_uncertain, digest: d2fa71fbee772992ec138d276c8eb4cfe830dfbc68ee42fa86d8a3faa764b70a}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RTRG/notice, digest: bc749386b493434a225ba05bdcb34293da11837e242f208275d8b5c1d3decd19}
+      - {rule: RTRG/wallet_notice, digest: fbf8803b04c76096f7aae10775ae32790ec84e6f138a94cb28a05d3b7abac545}
+      - {rule: RGUA/address, digest: 822ce9631a2cba3be155abe8bf89f961777405b66b02fb010ef41bba820d9c0d}
+      - {rule: RACT, digest: a9d1665b712a9b8c3b16d29589b672c3e7c15db135ec0255f0618e7f4607dca8}
+      - {rule: RRSP, digest: fa0306a3fe494e03b87b1840c09c4e63d6c3be971a1b1dc56236ae64c649df6c}
+      - {rule: RRSP/notice_not_sent, digest: 69bdb74171ae502390ba0a97f983f935239bcaafc3d3b9b61959ea4f35358a5c}
+      - {rule: RRSP/notice_uncertain, digest: d2fa71fbee772992ec138d276c8eb4cfe830dfbc68ee42fa86d8a3faa764b70a}

@@ -46,11 +46,11 @@ declaration:
     meaning: "Anyone who signs in sees a unit's item and barcode, and never who ordered it."
     carries: {}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RGNT/shopkeeper, digest: 8a123819eaf3362a839c0222acd1e78425b65feee0c0d6f424b5080f470dfca0}
-      - {question: RGNT/warehouse, digest: 2f5761f2cfdd36992b37152a273f383c5230ca692a97138360c5bd5964a0a3e6}
-      - {question: RGNT/shopper, digest: 8503048beda41ffc74a87476dee71f0730e8b53f4c79204749658536845ec3cb}
-      - {question: RGUA/known_unit, digest: 8539290842745cfd0fdd93082ae032cb8f314f437fd2666b502c84ead5ba61f9}
-      - {question: RACT, digest: a3eaf564c14dcb95f4c5a8740884474bb7335478e12a31e79223130b3f3f616e}
-      - {question: RRSP, digest: b1353909c6528ff56d365ff556b276db8be27baa44798d18c1cfce1a252c29d5}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RGNT/shopkeeper, digest: 8a123819eaf3362a839c0222acd1e78425b65feee0c0d6f424b5080f470dfca0}
+      - {rule: RGNT/warehouse, digest: 2f5761f2cfdd36992b37152a273f383c5230ca692a97138360c5bd5964a0a3e6}
+      - {rule: RGNT/shopper, digest: 8503048beda41ffc74a87476dee71f0730e8b53f4c79204749658536845ec3cb}
+      - {rule: RGUA/known_unit, digest: 8539290842745cfd0fdd93082ae032cb8f314f437fd2666b502c84ead5ba61f9}
+      - {rule: RACT, digest: a3eaf564c14dcb95f4c5a8740884474bb7335478e12a31e79223130b3f3f616e}
+      - {rule: RRSP, digest: b1353909c6528ff56d365ff556b276db8be27baa44798d18c1cfce1a252c29d5}

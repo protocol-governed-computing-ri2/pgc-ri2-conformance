@@ -18,8 +18,6 @@ on running domains and their data.
 
 - **Every domain is specified by approved change requests.** They hold its rules and cases, and a generator
   builds the domain from them. Nobody edits what a machine writes.
-- **One old form stays for the tools that read it.** `old_form/` holds web_fun as a contract with a
-  translation. The regression runs the checks of a contract and a ledger on it, in a store of its own.
 - **Every case draws its people from the cast.** No case makes up a person. A mistake in a case is
   one a cast member makes while typing.
 - **web_contacts is the single source of people.** The other members know a person only by the reference

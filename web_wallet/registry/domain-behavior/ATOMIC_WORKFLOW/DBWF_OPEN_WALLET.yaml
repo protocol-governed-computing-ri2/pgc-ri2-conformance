@@ -67,9 +67,9 @@ declaration:
     carries:
       wallet: {holds: reference, of: web_wallet::DPRT_WALLET, required: true}
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RGNT/wallet_operator, digest: c10b3d3f3716d18b28034b62bfe09432492fa1cabd203faace7dbb1e29d6ed1f}
-      - {question: RGUA/active_user, digest: 2323dec94d3909d86e90aa6c141ce0a070b7a67f3eb15b7946499b5181fc01c6}
-      - {question: RACT, digest: 8742cc15d6a915a854dc18c0ef3286d27f0806801e2f7ee7cd7915bd77af8c50}
-      - {question: RRSP, digest: 5b87a8848513ffe8f7efb33764a7af9638d49acb204d7871169717991dcae562}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RGNT/wallet_operator, digest: c10b3d3f3716d18b28034b62bfe09432492fa1cabd203faace7dbb1e29d6ed1f}
+      - {rule: RGUA/active_user, digest: 2323dec94d3909d86e90aa6c141ce0a070b7a67f3eb15b7946499b5181fc01c6}
+      - {rule: RACT, digest: 8742cc15d6a915a854dc18c0ef3286d27f0806801e2f7ee7cd7915bd77af8c50}
+      - {rule: RRSP, digest: 5b87a8848513ffe8f7efb33764a7af9638d49acb204d7871169717991dcae562}

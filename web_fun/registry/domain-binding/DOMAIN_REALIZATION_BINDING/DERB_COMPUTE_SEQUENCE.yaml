@@ -12,12 +12,12 @@ declaration:
   component:
     digest: 5307db8d66c4051ad39325369ce4dfdaaaa64d79d8a6f5e147158573e7a1e331
   basis:
-    check: 5a60b388ef9e40481f74d4c6f904ea35a4f06c46c201ff6640c30c4c359f45f2
+    check: 5b2431862e20ba01ca3dcbcf88879bfd189c734d760f932da873658ec2e150c0
   place: result_log
   base: 57697
   per_record: 0
   per_byte: 24
   provenance:
-    ledger: web_fun::RULES_WEB_FUN
-    answers:
-      - {question: RACT, digest: e7d4f8f1d0ca4c3c8159acc019227a2aaf7fbba25d5f0343a9ac293151ffa778}
+    rules: web_fun::RULES_WEB_FUN
+    from:
+      - {rule: RACT, digest: e7d4f8f1d0ca4c3c8159acc019227a2aaf7fbba25d5f0343a9ac293151ffa778}

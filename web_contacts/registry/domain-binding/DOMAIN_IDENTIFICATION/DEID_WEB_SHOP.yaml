@@ -18,8 +18,8 @@ declaration:
     looked_at: "the key signs every message and every answer between two platforms. When one platform runs both members, it reads the message from the sender's own store"
     look_again: when somebody else runs the platform of a member
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RDEF/web_shop, digest: 35c974d51b4958a3055755cca73e0b36003bf0b0805202cde51ae3385f5d189b}
-      - question: RTRT/only_the_member_holds_its_key
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/web_shop, digest: 35c974d51b4958a3055755cca73e0b36003bf0b0805202cde51ae3385f5d189b}
+      - rule: RTRT/only_the_member_holds_its_key
         digest: a013a16e918887b3591c2646a009fc603928abc2c6fc1783af8199924772c6cd

@@ -20,6 +20,6 @@ declaration:
     - {outcome: settled, gives: {}}
     - {outcome: refused, gives: {}}
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RTRG/web_contacts_asks, digest: c99fa4bd142e762c4caeaa84ce29b88e1bfedd59d827386c92c26b9e8759b602}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RTRG/web_contacts_asks, digest: c99fa4bd142e762c4caeaa84ce29b88e1bfedd59d827386c92c26b9e8759b602}

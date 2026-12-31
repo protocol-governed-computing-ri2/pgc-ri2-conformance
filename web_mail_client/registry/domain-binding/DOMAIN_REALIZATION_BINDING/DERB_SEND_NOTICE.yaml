@@ -12,12 +12,12 @@ declaration:
   component:
     digest: 02ad9cea208f58f9f5dc055b2fbce71fc3bbaf191d91a0224f7ac4a59cbce020
   basis:
-    check: 28f8d15e7065e06189456835027287360f50e8d30e180be628e0c29d459db6c9
+    check: 0300ce5d82020c301e098dcc48716f1ef837b6fe91a64c160eca096bf73c1d79
   place: mailbox
   base: 56435
   per_record: 0
   per_byte: 11
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RACT, digest: a9d1665b712a9b8c3b16d29589b672c3e7c15db135ec0255f0618e7f4607dca8}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RACT, digest: a9d1665b712a9b8c3b16d29589b672c3e7c15db135ec0255f0618e7f4607dca8}

@@ -11,6 +11,6 @@ declaration:
   subdomain: identity
   purpose: "the users, each with its User_ID and web_contacts' reference for the person"
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RDEF/user, digest: 72cecef466d49cc930d96e4bb4d5f95f3c1355afffa583cf75c3ec84078e9833}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RDEF/user, digest: 72cecef466d49cc930d96e4bb4d5f95f3c1355afffa583cf75c3ec84078e9833}

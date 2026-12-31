@@ -48,14 +48,13 @@ declaration:
     uses: none
     blocks: [form]
   provenance:
-    ledger: web_fun::RULES_WEB_FUN
-    answers:
-      - {question: RDEF/collatz_step, digest: 0fcb5ab00ba8e158d4b4e0e5271589cfe0027cd8c7e598aa8ad1af6d2ba9c92a}
-      - {question: RDEF/too_large, digest: 9d63f2a85e1afc3d89eecf26af0791a63914f0ea7b15f3daddaf404619916c27}
-      - {question: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}
-      - {question: RDEF/largest_value, digest: 26c61bc0ac43910dee6f01d2997766d6f2e3e2d6e1443bf2019206af3f8c7269}
-      - question: RRSP/stopped_by_the_step_budget
+    rules: web_fun::RULES_WEB_FUN
+    from:
+      - {rule: RDEF/collatz_step, digest: 0fcb5ab00ba8e158d4b4e0e5271589cfe0027cd8c7e598aa8ad1af6d2ba9c92a}
+      - {rule: RDEF/too_large, digest: 9d63f2a85e1afc3d89eecf26af0791a63914f0ea7b15f3daddaf404619916c27}
+      - {rule: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}
+      - {rule: RDEF/largest_value, digest: 26c61bc0ac43910dee6f01d2997766d6f2e3e2d6e1443bf2019206af3f8c7269}
+      - rule: RRSP/stopped_by_the_step_budget
         digest: 9ca320aff7fe29bf322037a12bbbcc31610efc9e993fae5cf6eaacb4f9530c33
-      - {question: RRSP/stopped_by_a_loop, digest: 9ece41b3b40f0db87080c2b8b57a504da090f21114321cfee6e5573ee095f2e7}
-      - question: RRSP/stopped_number_too_large
-        digest: eec596b85225670763c6f3dff18ecc192a6d7caac8c34a13b8c793d7f6ed20b4
+      - {rule: RRSP/stopped_by_a_loop, digest: 9ece41b3b40f0db87080c2b8b57a504da090f21114321cfee6e5573ee095f2e7}
+      - {rule: RRSP/stopped_number_too_large, digest: eec596b85225670763c6f3dff18ecc192a6d7caac8c34a13b8c793d7f6ed20b4}

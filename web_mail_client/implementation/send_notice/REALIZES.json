@@ -31,10 +31,10 @@
     "per_record": 0,
     "per_byte": null,
     "provenance": {
-     "ledger": "web_mail_client::RULES_WEB_MAIL_CLIENT",
-     "answers": [
+     "rules": "web_mail_client::RULES_WEB_MAIL_CLIENT",
+     "from": [
       {
-       "question": "RACT",
+       "rule": "RACT",
        "digest": "a9d1665b712a9b8c3b16d29589b672c3e7c15db135ec0255f0618e7f4607dca8"
       }
      ]

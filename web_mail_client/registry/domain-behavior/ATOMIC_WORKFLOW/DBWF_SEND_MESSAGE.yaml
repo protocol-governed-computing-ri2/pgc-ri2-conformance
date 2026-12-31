@@ -57,10 +57,10 @@ declaration:
     meaning: "The mail server is asked to send the message, with the to, the subject and the text."
     carries: {}
   provenance:
-    ledger: web_mail_client::RULES_WEB_MAIL_CLIENT
-    answers:
-      - {question: RGNT/mailbox_owner, digest: 269a13e497882a0e17e3a48839fe45f3397a43cb0e75b411eb188a72b69d6b27}
-      - {question: RACT, digest: 6610275d3a0803a16a11e51de5c3a817dbefc547822cba4bb25a43aa76a2f6f5}
-      - {question: RRSP, digest: a21fe3b36d545f176f82f48293ffec482c519e5c18ab373d90512be56c5a7345}
-      - {question: RRSP/not_sent, digest: fd437f2b938b708c758434608176cac64caa44a029e5d82389b59ae4eb571aae}
-      - {question: RRSP/outcome_unknown, digest: bd3c9656921eaf537428b12abdcf7fee4adefee82ed3189e84446cbc55e39a79}
+    rules: web_mail_client::RULES_WEB_MAIL_CLIENT
+    from:
+      - {rule: RGNT/mailbox_owner, digest: 269a13e497882a0e17e3a48839fe45f3397a43cb0e75b411eb188a72b69d6b27}
+      - {rule: RACT, digest: 6610275d3a0803a16a11e51de5c3a817dbefc547822cba4bb25a43aa76a2f6f5}
+      - {rule: RRSP, digest: a21fe3b36d545f176f82f48293ffec482c519e5c18ab373d90512be56c5a7345}
+      - {rule: RRSP/not_sent, digest: fd437f2b938b708c758434608176cac64caa44a029e5d82389b59ae4eb571aae}
+      - {rule: RRSP/outcome_unknown, digest: bd3c9656921eaf537428b12abdcf7fee4adefee82ed3189e84446cbc55e39a79}

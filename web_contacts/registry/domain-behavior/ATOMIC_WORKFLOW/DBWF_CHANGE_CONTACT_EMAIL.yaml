@@ -74,9 +74,9 @@ declaration:
     carries:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RGNT/person, digest: bacb87198282287910ea39796c5e7a52a6d85d0cc5e935425132d5006232400f}
-      - {question: RGUA/registered, digest: 1b4f2d100c9212ce19e661adc5acaceb9ac4fea5a31b4eaffa47fab29ee3fe91}
-      - {question: RACT, digest: f0432d36130b66e0aecc9aaad5e1e196166c11edf936ca57ca335f56109c2514}
-      - {question: RRSP, digest: 4c76e637831d802d30b459ab79d2b87950cd7e98aab2af8e6502faa44e5bd7b2}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/person, digest: bacb87198282287910ea39796c5e7a52a6d85d0cc5e935425132d5006232400f}
+      - {rule: RGUA/registered, digest: 1b4f2d100c9212ce19e661adc5acaceb9ac4fea5a31b4eaffa47fab29ee3fe91}
+      - {rule: RACT, digest: f0432d36130b66e0aecc9aaad5e1e196166c11edf936ca57ca335f56109c2514}
+      - {rule: RRSP, digest: 4c76e637831d802d30b459ab79d2b87950cd7e98aab2af8e6502faa44e5bd7b2}

@@ -20,6 +20,6 @@ declaration:
     reviewed_by: wallet_operator
     removed_by: "nobody; the trail keeps every entry"
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: front, digest: 8e7c3ddd175cc00784a46c0e49fb8dd00f888233587167abe83ce662a8e10071}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: front, digest: 8e7c3ddd175cc00784a46c0e49fb8dd00f888233587167abe83ce662a8e10071}

@@ -12,12 +12,12 @@ declaration:
   component:
     digest: d3a93a0af31b6a6695b2262eca447f0851ce7905a3104d17baaf4be88a70473d
   basis:
-    check: 4ca28c05b5797acf9dd16411e20442300dc8d617100b66dd085cfed98c7beb9c
+    check: 2d4ce1800db057fdd1f7ffb2421f7225bc51b997c169dc0892fbd9f9cfa0da4a
   place: local
   base: 678303
   per_record: 0
   per_byte: 156684
   provenance:
-    ledger: web_fun::RULES_WEB_FUN
-    answers:
-      - {question: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}
+    rules: web_fun::RULES_WEB_FUN
+    from:
+      - {rule: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}

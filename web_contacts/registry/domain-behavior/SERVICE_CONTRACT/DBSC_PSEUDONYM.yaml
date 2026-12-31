@@ -22,6 +22,6 @@ declaration:
         reference: {holds: text, required: true}
     - {outcome: refused, gives: {}}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RTRG/web_wallet_asks, digest: d9e81b15d66110a4b6429195828385e425e57e9bd5372df1066433fbe7309f85}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RTRG/web_wallet_asks, digest: d9e81b15d66110a4b6429195828385e425e57e9bd5372df1066433fbe7309f85}

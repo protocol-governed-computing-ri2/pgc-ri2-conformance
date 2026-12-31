@@ -49,8 +49,8 @@ declaration:
     carries:
       contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RTRG/notice_uncertain, digest: b58aab63611d7ac4246c6742b3667202a23d0eebf7310b86f5ad2c402ea056e6}
-      - {question: RGUA/awaiting_notice, digest: 345e51cbac13fc523108daa4eefd63eeba36525cf7d72a004c77e9ec7a5d818d}
-      - {question: RACT, digest: 35d857da511184098cbf9738eaee93aaad62c942c89695359b0c7105e7960c02}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RTRG/notice_uncertain, digest: b58aab63611d7ac4246c6742b3667202a23d0eebf7310b86f5ad2c402ea056e6}
+      - {rule: RGUA/awaiting_notice, digest: 345e51cbac13fc523108daa4eefd63eeba36525cf7d72a004c77e9ec7a5d818d}
+      - {rule: RACT, digest: 35d857da511184098cbf9738eaee93aaad62c942c89695359b0c7105e7960c02}

@@ -73,12 +73,11 @@ declaration:
     carries:
       forget_request: {holds: reference, of: web_contacts::DPRT_FORGET_REQUEST, required: true}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - question: RGNT/contacts_administrator
-        digest: 42714fa5ea9f8a585c1dbdca4c38fce5632370e5cf825d33dadbbeeafd3ff04b
-      - {question: RTRG/web_wallet_settled, digest: ea1118f4a81576f6b277bb02bd26cd6d037202bc875b0bc0ebc6e66213ded1b1}
-      - {question: RTRG/web_shop_settled, digest: ab62b493c9cbc31a0f2f904e9ae8c5c1a3571ec45b552b598eb7a0c8636e39d7}
-      - {question: RGUA/waiting, digest: 29602416004955be2b4c825aca9dcdaad878685f45c7401a2ef65e46ccafaeb3}
-      - {question: RACT, digest: 825ceb15e5ff117970818e18dc7517461d3c670f5a7aabb0de2a1f1d78028f3b}
-      - {question: RRSP, digest: 5fa33263480d3f19f0ad548e6979e9d04bed0e36e5d38f5dc3042aabef122739}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/contacts_administrator, digest: 42714fa5ea9f8a585c1dbdca4c38fce5632370e5cf825d33dadbbeeafd3ff04b}
+      - {rule: RTRG/web_wallet_settled, digest: ea1118f4a81576f6b277bb02bd26cd6d037202bc875b0bc0ebc6e66213ded1b1}
+      - {rule: RTRG/web_shop_settled, digest: ab62b493c9cbc31a0f2f904e9ae8c5c1a3571ec45b552b598eb7a0c8636e39d7}
+      - {rule: RGUA/waiting, digest: 29602416004955be2b4c825aca9dcdaad878685f45c7401a2ef65e46ccafaeb3}
+      - {rule: RACT, digest: 825ceb15e5ff117970818e18dc7517461d3c670f5a7aabb0de2a1f1d78028f3b}
+      - {rule: RRSP, digest: 5fa33263480d3f19f0ad548e6979e9d04bed0e36e5d38f5dc3042aabef122739}

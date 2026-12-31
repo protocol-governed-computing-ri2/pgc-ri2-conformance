@@ -11,8 +11,6 @@
 > and listing the wallets, comes after. Then a person's own wallets, and the forget that follows
 > web_contacts'.
 >
-> Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
->
 > ## Problem statement · `web_wallet`
 >
 > | Domain | Change | Owner | Answered by | Confirmed by |

@@ -50,8 +50,8 @@ declaration:
     meaning: A customer lists their own orders.
     carries: {}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RGNT/shopper, digest: 9f80d788707515414bf7a59a574cc4e3cce48b7c9cce462b74268d34ad9138b1}
-      - {question: RACT, digest: ed521e82a432580b8a4b8c3adceee65a72f2ff4d300dc11c46ffca44b5754adb}
-      - {question: RRSP, digest: b27401ffdfa08c63d01321b31d70ee196ab631b0f14c3b8ff688afd9fd5a1989}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RGNT/shopper, digest: 9f80d788707515414bf7a59a574cc4e3cce48b7c9cce462b74268d34ad9138b1}
+      - {rule: RACT, digest: ed521e82a432580b8a4b8c3adceee65a72f2ff4d300dc11c46ffca44b5754adb}
+      - {rule: RRSP, digest: b27401ffdfa08c63d01321b31d70ee196ab631b0f14c3b8ff688afd9fd5a1989}

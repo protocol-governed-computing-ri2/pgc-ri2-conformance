@@ -23,6 +23,6 @@ declaration:
     - {outcome: refused_notice_not_pending, gives: {}}
     - {outcome: refused, gives: {}}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RTRG/web_mail_client_asks, digest: 21496a5bbe5a6a87f1012c9233f4ee46fcbb4c523b33a36bf35216bac7f00066}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RTRG/web_mail_client_asks, digest: 21496a5bbe5a6a87f1012c9233f4ee46fcbb4c523b33a36bf35216bac7f00066}

@@ -12,6 +12,6 @@ declaration:
   declared_as: web_fun
   kind: member
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RDEF/web_fun, digest: d303d4130275023f0310236582ca7978f0d558e74d6992f8ae2538202f083585}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/web_fun, digest: d303d4130275023f0310236582ca7978f0d558e74d6992f8ae2538202f083585}

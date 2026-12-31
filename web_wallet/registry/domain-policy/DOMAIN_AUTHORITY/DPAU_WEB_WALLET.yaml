@@ -15,6 +15,6 @@ declaration:
     decisions: [accept_domain_policy_change, accept_domain_behavior_change, accept_federation]
   owner: owner@omnibachi.org
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: front, digest: 8e7c3ddd175cc00784a46c0e49fb8dd00f888233587167abe83ce662a8e10071}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: front, digest: 8e7c3ddd175cc00784a46c0e49fb8dd00f888233587167abe83ce662a8e10071}

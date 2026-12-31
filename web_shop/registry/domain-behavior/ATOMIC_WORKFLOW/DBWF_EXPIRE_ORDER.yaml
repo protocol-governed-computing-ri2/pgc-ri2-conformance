@@ -57,11 +57,11 @@ declaration:
     carries:
       order: {holds: reference, of: web_shop::DPRT_ORDER, required: true}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RGNT/shopkeeper, digest: 4c0cada3a908c3c9a0dc60924f0c315cb5e0eaf968a8bbcdb1d96f7b88f6fba7}
-      - {question: RTRG/unpaid_for_an_hour, digest: 974633111dab4631090576562f866e9794bdd068498bdbb4a7e6497a7b761abb}
-      - {question: RGUA/known_order, digest: 01c053eff91a91a451d5aecbc46381301018c97356ab587fc9e7bc028d22450c}
-      - {question: RGUA/unpaid_order, digest: e6165a9a64a8ad9c7415514da2cebaf195b516c3745c729de402678658ec20e7}
-      - {question: RACT, digest: ec50f9158abee84f9214a8525940995232e1495df44592659cdcc7704f1543c2}
-      - {question: RRSP, digest: cd1211425b1a25c7b0a20fbf1b8a22cabc0be409bb3cef2e7a065f4ec57059bb}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RGNT/shopkeeper, digest: 4c0cada3a908c3c9a0dc60924f0c315cb5e0eaf968a8bbcdb1d96f7b88f6fba7}
+      - {rule: RTRG/unpaid_for_an_hour, digest: 974633111dab4631090576562f866e9794bdd068498bdbb4a7e6497a7b761abb}
+      - {rule: RGUA/known_order, digest: 01c053eff91a91a451d5aecbc46381301018c97356ab587fc9e7bc028d22450c}
+      - {rule: RGUA/unpaid_order, digest: e6165a9a64a8ad9c7415514da2cebaf195b516c3745c729de402678658ec20e7}
+      - {rule: RACT, digest: ec50f9158abee84f9214a8525940995232e1495df44592659cdcc7704f1543c2}
+      - {rule: RRSP, digest: cd1211425b1a25c7b0a20fbf1b8a22cabc0be409bb3cef2e7a065f4ec57059bb}

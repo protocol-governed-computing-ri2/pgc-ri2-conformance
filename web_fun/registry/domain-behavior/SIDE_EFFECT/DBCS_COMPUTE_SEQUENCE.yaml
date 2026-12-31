@@ -50,8 +50,8 @@ declaration:
     uses: [platform::PBCS_MUTATE_EXTERNAL]
     blocks: [write]
   provenance:
-    ledger: web_fun::RULES_WEB_FUN
-    answers:
-      - {question: RACT, digest: e7d4f8f1d0ca4c3c8159acc019227a2aaf7fbba25d5f0343a9ac293151ffa778}
-      - {question: RRSP/not_saved, digest: 327e2761c3745e83bf2022426761b9ec3002e562081b862870a94d159ffda9ad}
-      - {question: RRSP/nobody_can_tell, digest: 8042d5acf38d03a81b2ef1052b1c1acca71acd759ad84653d81438a61c4e3818}
+    rules: web_fun::RULES_WEB_FUN
+    from:
+      - {rule: RACT, digest: e7d4f8f1d0ca4c3c8159acc019227a2aaf7fbba25d5f0343a9ac293151ffa778}
+      - {rule: RRSP/not_saved, digest: 327e2761c3745e83bf2022426761b9ec3002e562081b862870a94d159ffda9ad}
+      - {rule: RRSP/nobody_can_tell, digest: 8042d5acf38d03a81b2ef1052b1c1acca71acd759ad84653d81438a61c4e3818}

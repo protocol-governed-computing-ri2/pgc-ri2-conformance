@@ -18,8 +18,8 @@ declaration:
     looked_at: "the link works once, within 15 minutes, and the browser keeps only the session's random identifier"
     look_again: when a game keeps something about its player
   provenance:
-    ledger: web_fun::RULES_WEB_FUN
-    answers:
-      - {question: RDEF/collatz_user, digest: cf63e3eded6e68311385e8becaf6849aa02d85622e71714a261ecb4892aca81f}
-      - question: RTRT/only_the_person_reads_their_mail
+    rules: web_fun::RULES_WEB_FUN
+    from:
+      - {rule: RDEF/collatz_user, digest: cf63e3eded6e68311385e8becaf6849aa02d85622e71714a261ecb4892aca81f}
+      - rule: RTRT/only_the_person_reads_their_mail
         digest: 3cf646c96193e1098fcf9020891bc2b9f0be84cf24dea63192756bba39da27ee

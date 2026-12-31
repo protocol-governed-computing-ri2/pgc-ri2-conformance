@@ -65,11 +65,10 @@ declaration:
       takes:
         - {field: reference, from: reference}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - question: RGNT/contacts_administrator
-        digest: 27cc0ff7d79e205592743b5cbfbb542294e0b1a75fcc207c7b5120007db65acf
-      - {question: RGUA/kyc_grounds, digest: 8733d27f70629e9eb64849ca01cc2ea30d335641ba5aaf71ad314f8bdb45bb7c}
-      - {question: RGUA/registered, digest: 4d997e4e957e71ccc6fa1f57eeed5b7ce0322129b8c359b6ed05309974771b78}
-      - {question: RACT, digest: f550bb8d50aeb39af61b4ef35f993092aa20a97d3331f673c082f62faa2d1fec}
-      - {question: RRSP, digest: 7eb5301d3d152e1ff71210b40f0f7aeed6b018bc3695578de826859e91020cda}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/contacts_administrator, digest: 27cc0ff7d79e205592743b5cbfbb542294e0b1a75fcc207c7b5120007db65acf}
+      - {rule: RGUA/kyc_grounds, digest: 8733d27f70629e9eb64849ca01cc2ea30d335641ba5aaf71ad314f8bdb45bb7c}
+      - {rule: RGUA/registered, digest: 4d997e4e957e71ccc6fa1f57eeed5b7ce0322129b8c359b6ed05309974771b78}
+      - {rule: RACT, digest: f550bb8d50aeb39af61b4ef35f993092aa20a97d3331f673c082f62faa2d1fec}
+      - {rule: RRSP, digest: 7eb5301d3d152e1ff71210b40f0f7aeed6b018bc3695578de826859e91020cda}

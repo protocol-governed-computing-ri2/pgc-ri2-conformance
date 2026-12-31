@@ -55,8 +55,8 @@ declaration:
       takes:
         - {field: reference, from: reference}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RTRG/user_enrolled, digest: 773bda079fdc761ad6cfda74c34503130f8e23031838afc6e76129c41b6b80d3}
-      - {question: RGUA/kyc_accepted, digest: 2cf3784e24ab6f3dee9fa1e9b53a126fc887088a85bbc7063ea2622c22912fff}
-      - {question: RACT, digest: 3b31a6f541a0279eafa7de6481e8d3725eb0b8248ec36a215db2e4ada4d5a916}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RTRG/user_enrolled, digest: 773bda079fdc761ad6cfda74c34503130f8e23031838afc6e76129c41b6b80d3}
+      - {rule: RGUA/kyc_accepted, digest: 2cf3784e24ab6f3dee9fa1e9b53a126fc887088a85bbc7063ea2622c22912fff}
+      - {rule: RACT, digest: 3b31a6f541a0279eafa7de6481e8d3725eb0b8248ec36a215db2e4ada4d5a916}

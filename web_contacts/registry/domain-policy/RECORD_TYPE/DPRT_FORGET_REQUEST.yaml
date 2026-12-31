@@ -25,6 +25,6 @@ declaration:
       - {from: overdue, to: settled}
       - {from: asked, to: overdue}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RDEF/forget_request, digest: a9354d2310df95380bde68c5730a458b804447cab83302bbcdca635e4d06a0b9}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/forget_request, digest: a9354d2310df95380bde68c5730a458b804447cab83302bbcdca635e4d06a0b9}

@@ -55,10 +55,10 @@ declaration:
     carries:
       user: {holds: reference, of: web_wallet::DPRT_USER, required: true}
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RGNT/learn_web_contacts, digest: d5892378ca436c8afea38d3efae7e35e777035c59fb40b4468951335437b321c}
-      - {question: RTRG/web_contacts_asks, digest: 6a6ca65ee19bf7471ab28e5292a85f2763fb440be7f0e900ac9756d7c74de8e3}
-      - {question: RGUA/reference, digest: def5ebaf81a0d2ca545a437860b636bb34e80cbbf2f6899e3a0c7b32f4b46ef9}
-      - {question: RACT, digest: bfef8accbf06a59016a56eb97dd46374e7c7a74909fce50db306c24c3b448a12}
-      - {question: RRSP, digest: 0d3911c725602001805456cbf0517854cc2bb51f13c015cc660e8bc4552494b8}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RGNT/learn_web_contacts, digest: d5892378ca436c8afea38d3efae7e35e777035c59fb40b4468951335437b321c}
+      - {rule: RTRG/web_contacts_asks, digest: 6a6ca65ee19bf7471ab28e5292a85f2763fb440be7f0e900ac9756d7c74de8e3}
+      - {rule: RGUA/reference, digest: def5ebaf81a0d2ca545a437860b636bb34e80cbbf2f6899e3a0c7b32f4b46ef9}
+      - {rule: RACT, digest: bfef8accbf06a59016a56eb97dd46374e7c7a74909fce50db306c24c3b448a12}
+      - {rule: RRSP, digest: 0d3911c725602001805456cbf0517854cc2bb51f13c015cc660e8bc4552494b8}

@@ -24,6 +24,6 @@ declaration:
       - {to: open}
       - {from: open, to: closed}
   provenance:
-    ledger: web_wallet::RULES_WEB_WALLET
-    answers:
-      - {question: RDEF/wallet, digest: f9752993fac78bd8f8574d93710f2dded92c41470498fb1e687fd3342e54b5e6}
+    rules: web_wallet::RULES_WEB_WALLET
+    from:
+      - {rule: RDEF/wallet, digest: f9752993fac78bd8f8574d93710f2dded92c41470498fb1e687fd3342e54b5e6}

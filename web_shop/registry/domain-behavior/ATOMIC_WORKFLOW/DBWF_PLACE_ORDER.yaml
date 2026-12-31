@@ -61,9 +61,9 @@ declaration:
     carries:
       order: {holds: reference, of: web_shop::DPRT_ORDER, required: true}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RGNT/shopper, digest: 59638d44d09befb8832661990cde21e82094f4498d96ed419928d122115a8743}
-      - {question: RGUA/known_unit, digest: af3a7469cbdfb656fa62810f2ccf84af3788f0460a0af494b62fd91058e9ad74}
-      - {question: RACT, digest: b444c08a49e657cb10e70d36e4a6e90d69d2a83e9339c38d654aebdc2fcf3021}
-      - {question: RRSP, digest: 32ed1f52af25c7faf673cc296e4165f3ca97bbeb7388d9e7e1b18f7d6f64b973}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RGNT/shopper, digest: 59638d44d09befb8832661990cde21e82094f4498d96ed419928d122115a8743}
+      - {rule: RGUA/known_unit, digest: af3a7469cbdfb656fa62810f2ccf84af3788f0460a0af494b62fd91058e9ad74}
+      - {rule: RACT, digest: b444c08a49e657cb10e70d36e4a6e90d69d2a83e9339c38d654aebdc2fcf3021}
+      - {rule: RRSP, digest: 32ed1f52af25c7faf673cc296e4165f3ca97bbeb7388d9e7e1b18f7d6f64b973}

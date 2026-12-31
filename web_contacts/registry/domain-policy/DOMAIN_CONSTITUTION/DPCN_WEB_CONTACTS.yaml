@@ -9,7 +9,7 @@ envelope:
     accepted_by: [web_contacts_domain_owner]
 declaration:
   restates:
-    ledger: web_contacts::RULES_WEB_CONTACTS
+    rules: web_contacts::RULES_WEB_CONTACTS
     digest: 63249790ebe75234b47dd7a8c85fd7c82589b78684cc338a478f973936a735f7
   applies_to: [domain_behavior]
   enforcement:
@@ -218,41 +218,39 @@ declaration:
       to: web_mail_client
       about: anyone
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RDEF/name, digest: 0affc4acc892e0c6875fb24ccb47dace6c6e8321e62fb5f20dba2cb228b9fcdc}
-      - {question: RDEF/email_address, digest: 3ec86327ac97a4ddb498c1282d91eecaf539d7984d82ecb2775128d0047aa5b6}
-      - {question: RDEF/same_address, digest: 63f18bb2ecc0ff0a56b3ab8fed84f55c5f7cf464334535efc1090916bd30bb78}
-      - {question: RDEF/contact, digest: 5c68597186d305c61481a337bc9972ff61de3a2fe0f1f10be3cc174ff0ee0b1a}
-      - {question: RDEF/contact_card, digest: 1ebad3ec89c408eb1fc4723a31dcf3cdd2023eb327c42f1e0472ad55254647e1}
-      - {question: RDEF/reference, digest: 12708c9cd31c19ea6573def8d808d18d047a4f1f0159ddc898680258fa2f1a17}
-      - {question: RDEF/person, digest: 076728adad9db638347882bce1e422747d23f7eb6a279aa0fb88125bdfd71a59}
-      - question: RDEF/contacts_administrator
-        digest: cd9c4621a38946d3b6793aaa16b576c15c31ebbc69ad0469c59aa2ac9c20359b
-      - {question: RDEF/web_fun, digest: d303d4130275023f0310236582ca7978f0d558e74d6992f8ae2538202f083585}
-      - {question: RDEF/web_mail_client, digest: 72f29edd9f138711bdbf59903e03c9d9f35ed0eebe2ee31f6e8fc58178e95e4d}
-      - question: RCON/one_contact_for_each_address
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/name, digest: 0affc4acc892e0c6875fb24ccb47dace6c6e8321e62fb5f20dba2cb228b9fcdc}
+      - {rule: RDEF/email_address, digest: 3ec86327ac97a4ddb498c1282d91eecaf539d7984d82ecb2775128d0047aa5b6}
+      - {rule: RDEF/same_address, digest: 63f18bb2ecc0ff0a56b3ab8fed84f55c5f7cf464334535efc1090916bd30bb78}
+      - {rule: RDEF/contact, digest: 5c68597186d305c61481a337bc9972ff61de3a2fe0f1f10be3cc174ff0ee0b1a}
+      - {rule: RDEF/contact_card, digest: 1ebad3ec89c408eb1fc4723a31dcf3cdd2023eb327c42f1e0472ad55254647e1}
+      - {rule: RDEF/reference, digest: 12708c9cd31c19ea6573def8d808d18d047a4f1f0159ddc898680258fa2f1a17}
+      - {rule: RDEF/person, digest: 076728adad9db638347882bce1e422747d23f7eb6a279aa0fb88125bdfd71a59}
+      - {rule: RDEF/contacts_administrator, digest: cd9c4621a38946d3b6793aaa16b576c15c31ebbc69ad0469c59aa2ac9c20359b}
+      - {rule: RDEF/web_fun, digest: d303d4130275023f0310236582ca7978f0d558e74d6992f8ae2538202f083585}
+      - {rule: RDEF/web_mail_client, digest: 72f29edd9f138711bdbf59903e03c9d9f35ed0eebe2ee31f6e8fc58178e95e4d}
+      - rule: RCON/one_contact_for_each_address
         digest: d74a716519f4e416385847fdcc193a9904c7add0b5c46521762d3259773a0982
-      - question: RCON/registration_email_never_changes
+      - rule: RCON/registration_email_never_changes
         digest: 9956a4fc3c8fed1d98d011e4c2e4b056f101dd40ae5f95b3d970fac17dad224e
-      - question: RCON/address_is_proved_first
-        digest: 4aa5777b3f41b7f8681a386c893cb7bd83987eb1145d64d1d00765e60ed340f1
-      - {question: RCON/longest_list, digest: a6b5a994771ffde142e63c93d7c611024b2ae88d88e25ed4fe5ed04926413fd4}
-      - question: RCON/nothing_personal_in_an_announcement
+      - {rule: RCON/address_is_proved_first, digest: 4aa5777b3f41b7f8681a386c893cb7bd83987eb1145d64d1d00765e60ed340f1}
+      - {rule: RCON/longest_list, digest: a6b5a994771ffde142e63c93d7c611024b2ae88d88e25ed4fe5ed04926413fd4}
+      - rule: RCON/nothing_personal_in_an_announcement
         digest: fd991b4a64e70a3ddec26a0241ff8b3a1c2c8b11316ec562cd26367ddb0fad54
-      - question: RBAN/kyc_grounds_and_wallet_address_stay_hidden
+      - rule: RBAN/kyc_grounds_and_wallet_address_stay_hidden
         digest: 37198787eedbf6e9c1dbec81f9e5331076f09198a9bb644100fa6556dfddd71a
-      - question: RTRT/only_the_person_reads_their_mail
+      - rule: RTRT/only_the_person_reads_their_mail
         digest: 2336117bfad012520eba7453a546bb56991529ef1eebf9b658a17d2435ae950f
-      - question: RTRT/only_the_member_holds_its_key
+      - rule: RTRT/only_the_member_holds_its_key
         digest: a013a16e918887b3591c2646a009fc603928abc2c6fc1783af8199924772c6cd
-      - {question: RDEF/accept_kyc, digest: 94826b484bccfcb9fbe92a32df9888cfafc247897f1065b8014bcad80a4a502f}
-      - {question: RDEF/reject_kyc, digest: 31da316f6ab2cac67c08e8d1b42690057e5a983433d1e42e535a40d60ddc0788}
-      - {question: RDEF/forget_request, digest: a9354d2310df95380bde68c5730a458b804447cab83302bbcdca635e4d06a0b9}
-      - {question: RDEF/forget_request_card, digest: 19352126ff2b77e38f63885fc4eb4bf24491753b17ab84bdb3d4e9baf5fdcfff}
-      - {question: RDEF/web_wallet, digest: d26bc32407bd4556d80093129d5f0ac90562d9f79cfca7ac975f04234bce00ff}
-      - {question: RDEF/web_shop, digest: 35c974d51b4958a3055755cca73e0b36003bf0b0805202cde51ae3385f5d189b}
-      - question: RCON/longest_list_of_forget_requests
+      - {rule: RDEF/accept_kyc, digest: 94826b484bccfcb9fbe92a32df9888cfafc247897f1065b8014bcad80a4a502f}
+      - {rule: RDEF/reject_kyc, digest: 31da316f6ab2cac67c08e8d1b42690057e5a983433d1e42e535a40d60ddc0788}
+      - {rule: RDEF/forget_request, digest: a9354d2310df95380bde68c5730a458b804447cab83302bbcdca635e4d06a0b9}
+      - {rule: RDEF/forget_request_card, digest: 19352126ff2b77e38f63885fc4eb4bf24491753b17ab84bdb3d4e9baf5fdcfff}
+      - {rule: RDEF/web_wallet, digest: d26bc32407bd4556d80093129d5f0ac90562d9f79cfca7ac975f04234bce00ff}
+      - {rule: RDEF/web_shop, digest: 35c974d51b4958a3055755cca73e0b36003bf0b0805202cde51ae3385f5d189b}
+      - rule: RCON/longest_list_of_forget_requests
         digest: 9ea9959a3dd74ad7b99d1c30ad48b976900c87f688f4abb0bc7d6d8a62bb1b91
-      - question: RBAN/nobody_decides_their_own_kyc
+      - rule: RBAN/nobody_decides_their_own_kyc
         digest: 3b20cbd330a804b689b3cc933fbe6d98c1566dc6554e1528e406dc17ccbdf75d

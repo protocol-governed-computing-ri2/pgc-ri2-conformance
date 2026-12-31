@@ -12,6 +12,6 @@ declaration:
   declared_as: web_shop
   kind: member
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RDEF/web_shop, digest: 35c974d51b4958a3055755cca73e0b36003bf0b0805202cde51ae3385f5d189b}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/web_shop, digest: 35c974d51b4958a3055755cca73e0b36003bf0b0805202cde51ae3385f5d189b}

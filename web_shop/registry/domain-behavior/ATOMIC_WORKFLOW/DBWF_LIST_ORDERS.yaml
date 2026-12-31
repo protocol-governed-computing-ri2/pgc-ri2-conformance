@@ -49,9 +49,9 @@ declaration:
     meaning: The shopkeeper and the warehouse list the orders.
     carries: {}
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RGNT/shopkeeper, digest: 9e194973fa8f76b7893eb5e6a42574d10a066b7d9a75b082c03f2fed3df9dc0c}
-      - {question: RGNT/warehouse, digest: fe3258c9ea1f97d5e1df81260475f908401782a312215c08b1168f2019a78aec}
-      - {question: RACT, digest: 68f1d42b89315730a27f90af9bdc102efa8029b85321fd03ca29e9c42f5b8cdb}
-      - {question: RRSP, digest: 6842cbf2beab8fa5df9b7aeb3cc926aad6c15ca80c7e451e6f9ec3dc7a78de03}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RGNT/shopkeeper, digest: 9e194973fa8f76b7893eb5e6a42574d10a066b7d9a75b082c03f2fed3df9dc0c}
+      - {rule: RGNT/warehouse, digest: fe3258c9ea1f97d5e1df81260475f908401782a312215c08b1168f2019a78aec}
+      - {rule: RACT, digest: 68f1d42b89315730a27f90af9bdc102efa8029b85321fd03ca29e9c42f5b8cdb}
+      - {rule: RRSP, digest: 6842cbf2beab8fa5df9b7aeb3cc926aad6c15ca80c7e451e6f9ec3dc7a78de03}

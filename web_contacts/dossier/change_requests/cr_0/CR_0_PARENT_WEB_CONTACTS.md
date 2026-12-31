@@ -14,8 +14,6 @@
 > because the administrator learns from it which contact to view or forget. Workflows that only look
 > come before those that change something. Forget comes last, because nobody can undo it.
 >
-> Diagrams: [workflow map](diagrams/workflow_map.md) · [lifecycles](diagrams/lifecycles.md) · [records](diagrams/records.md) · [rules](diagrams/rules.md) · [run cases](diagrams/run_cases.md). The machine draws them from this change with `draw_diagrams.py`, and `check_cr.py` proves they match it.
->
 > ## Problem statement · `web_contacts`
 >
 > | Domain | Change | Owner | Answered by | Confirmed by |

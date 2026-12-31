@@ -18,8 +18,8 @@ declaration:
     looked_at: "the link works once, within 15 minutes, and the browser keeps only the session's random identifier"
     look_again: "when web_contacts keeps more about a person than their names, addresses and KYC grounds"
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RDEF/person, digest: 076728adad9db638347882bce1e422747d23f7eb6a279aa0fb88125bdfd71a59}
-      - question: RTRT/only_the_person_reads_their_mail
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/person, digest: 076728adad9db638347882bce1e422747d23f7eb6a279aa0fb88125bdfd71a59}
+      - rule: RTRT/only_the_person_reads_their_mail
         digest: 2336117bfad012520eba7453a546bb56991529ef1eebf9b658a17d2435ae950f

@@ -54,10 +54,9 @@ declaration:
       takes:
         - {field: reference, from: reference}
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - question: RGNT/contacts_administrator
-        digest: a43d32e5aab442ac67af0008c17624aebc660a26d7cf63cd84c72b03d895cb2e
-      - {question: RGUA/notice_failed, digest: e848e18b6c159d8fcdab6c2b7e8327a81a66360a3b37f19f3ff9e0591853b5da}
-      - {question: RACT, digest: 255b09ec8e61a82866b39c2d9e3530bb088b4147993499a13efe2cba3b989ca3}
-      - {question: RRSP, digest: 00c93ef83841bee5c2237edd6beebdfc09b150e899eba0f1ff8131329ade2dc1}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/contacts_administrator, digest: a43d32e5aab442ac67af0008c17624aebc660a26d7cf63cd84c72b03d895cb2e}
+      - {rule: RGUA/notice_failed, digest: e848e18b6c159d8fcdab6c2b7e8327a81a66360a3b37f19f3ff9e0591853b5da}
+      - {rule: RACT, digest: 255b09ec8e61a82866b39c2d9e3530bb088b4147993499a13efe2cba3b989ca3}
+      - {rule: RRSP, digest: 00c93ef83841bee5c2237edd6beebdfc09b150e899eba0f1ff8131329ade2dc1}

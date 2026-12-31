@@ -12,6 +12,6 @@ declaration:
   declared_as: person
   kind: person
   provenance:
-    ledger: web_contacts::RULES_WEB_CONTACTS
-    answers:
-      - {question: RDEF/person, digest: 076728adad9db638347882bce1e422747d23f7eb6a279aa0fb88125bdfd71a59}
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RDEF/person, digest: 076728adad9db638347882bce1e422747d23f7eb6a279aa0fb88125bdfd71a59}

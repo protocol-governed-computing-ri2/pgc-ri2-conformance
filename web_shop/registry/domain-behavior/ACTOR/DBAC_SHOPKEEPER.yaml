@@ -12,6 +12,6 @@ declaration:
   declared_as: shopkeeper
   kind: role
   provenance:
-    ledger: web_shop::RULES_WEB_SHOP
-    answers:
-      - {question: RDEF/shopkeeper, digest: 67056d44d3bc1434f08a46ae3daf4693e861d5fe27f39c55dce70c259788d0fb}
+    rules: web_shop::RULES_WEB_SHOP
+    from:
+      - {rule: RDEF/shopkeeper, digest: 67056d44d3bc1434f08a46ae3daf4693e861d5fe27f39c55dce70c259788d0fb}
