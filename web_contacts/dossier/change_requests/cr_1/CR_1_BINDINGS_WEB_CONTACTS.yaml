@@ -1,0 +1,24 @@
+# What carries out the rules that CR_1 adds to web_contacts. The machine proposed it, and the builder answers for it.
+# Everything that CR_0's bindings say stays, unless a line here names it again.
+domain: web_contacts
+
+workflows:
+  Accept KYC: contacts.accept_kyc
+  Reject KYC: contacts.reject_kyc
+  Give pseudonym: contacts.give_pseudonym
+  Request wallet notice: contacts.request_wallet_notice
+  Complete wallet notice: contacts.complete_wallet_notice
+  Ask web_wallet to forget: contacts.ask_web_wallet_to_forget
+  Ask web_shop to forget: contacts.ask_web_shop_to_forget
+  Settle forget request: contacts.settle_forget_request
+  Mark forget request overdue: contacts.mark_forget_request_overdue
+  List forget requests: contacts.list_forget_requests
+  Vouch for shopper: contacts.vouch_for_shopper
+
+parts:
+  contacts: {keeps: [contact, forget request], holds: "who the registered people are, and how to reach them"}
+
+# the platform signs a person in through another member, and always sends the address under the word name
+services:
+  pseudonym: {delivery: interactive, takes: {current email: name}, because: web_wallet serves a signed-in person only under its own reference for them}
+  shopper: {delivery: interactive, takes: {current email: name}, because: "a person needs a wallet to shop, and web_shop never learns who they are"}

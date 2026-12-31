@@ -28,7 +28,7 @@
       "stage": ""
      },
      "expect": "refused",
-     "refused_by": "web_shop::DEGS_LIST_ORDERS#role"
+     "refused_by": "web_shop::DBWF_LIST_ORDERS#GS/command/role"
     }
    ]
   }

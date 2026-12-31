@@ -54,7 +54,7 @@
     {"run": "contacts.register", "domain": "web_contacts", "signed_in": "bachi.peachy@omnibachi.org", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_uncertain"}, {"operation": "web_contacts.mark_notice_uncertain", "outcome": "notice_uncertain"}]},
     {"check": {"stage": "notice_uncertain", "domain": "web_contacts", "type": "contact", "id": "@bachi"}},
-    {"run": "contacts.retry_notice", "domain": "web_contacts", "signed_in": "owner@omnibachi.org", "role": "contacts administrator", "request": {"contact": "bachi.peachy@omnibachi.org"}, "expect": "refused_notice_not_failed"},
+    {"run": "contacts.retry_notice", "domain": "web_contacts", "signed_in": "owner@omnibachi.org", "role": "contacts administrator", "request": {"contact": "bachi.peachy@omnibachi.org"}, "expect": "refused_contact_not_notice_failed"},
     {"settle": true, "expect": []},
     {"check": {"sends": 1}}
    ]
@@ -80,7 +80,8 @@
     {"assign": "contacts administrator", "domain": "web_contacts", "principal": "owner@omnibachi.org", "by": "owner@omnibachi.org"},
     {"run": "contacts.register", "domain": "web_contacts", "signed_in": "bachi.peachy@omnibachi.org", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered", "as": "bachi"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
-    {"run": "contacts.change_email", "domain": "web_contacts", "signed_in": "bachi.peachy@omnibachi.org", "request": {"contact": "bachi.peachy@omnibachi.org", "current_email": "bachi.peachy+new@omnibachi.org"}, "expect": "contact_email_changed"},
+    {"run": "contacts.change_email", "domain": "web_contacts", "signed_in": "bachi.peachy@omnibachi.org", "request": {"contact": "bachi.peachy@omnibachi.org", "waiting_email": "bachi.peachy+new@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"run": "contacts.confirm_email", "domain": "web_contacts", "signed_in": "bachi.peachy+new@omnibachi.org", "request": {"contact": "bachi.peachy@omnibachi.org"}, "expect": "contact_email_changed"},
     {"run": "contacts.forget", "domain": "web_contacts", "signed_in": "owner@omnibachi.org", "role": "contacts administrator", "request": {"contact": "bachi.peachy+new@omnibachi.org"}, "expect": "contact_forgotten"},
     {"run": "contacts.register", "domain": "web_contacts", "signed_in": "bachi.peachy@omnibachi.org", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}, {"operation": "web_shop.forget_customer", "outcome": "settled"}, {"operation": "web_wallet.forget_user", "outcome": "settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}, {"operation": "web_contacts.settle_forget_request", "outcome": "forget_request_settled"}]},
@@ -120,7 +121,7 @@
     {"run": "contacts.forget", "domain": "web_contacts", "signed_in": "bachi.peachy@omnibachi.org", "request": {"contact": "bachi.peachy@omnibachi.org"}, "expect": "contact_forgotten"},
     {"settle": true, "expect": []},
     {"upgrade": true},
-    {"settle": true, "expect": [{"operation": "web_contacts.ask_web_shop_to_forget", "outcome": "refused_not_forgotten"}, {"operation": "web_contacts.ask_web_wallet_to_forget", "outcome": "refused_not_forgotten"}]},
+    {"settle": true, "expect": [{"operation": "web_contacts.ask_web_shop_to_forget", "outcome": "refused_contact_not_forgotten"}, {"operation": "web_contacts.ask_web_wallet_to_forget", "outcome": "refused_contact_not_forgotten"}]},
     {"check": {"count": {"domain": "web_contacts", "type": "forget_request", "stage": "asked", "count": 0}}},
     {"check": {"sends": 1}}
    ]
@@ -179,7 +180,7 @@
     {"run": "contacts.register", "domain": "web_contacts", "signed_in": "bachi.peachy@omnibachi.org", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": false}, "expect": "contact_registered"},
     {"check": {"stage": "awaiting_notice", "domain": "web_contacts", "type": "contact"}},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
-    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact"}}
+    {"check": {"stage": "registered", "domain": "web_contacts", "type": "contact", "sent": [{"to": "bachi.peachy@omnibachi.org", "subject": "Welcome to web_contacts"}]}}
    ]
   },
   {

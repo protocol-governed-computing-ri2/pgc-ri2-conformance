@@ -1,0 +1,89 @@
+# Mistakes that somebody could make in web_mail_client's rules, and faults that the generator could have. Each one must be noticed.
+rules:
+  an outside system that nobody describes:
+    in: CR_0_LIST_INBOX.md
+    from: "    who: the mail server\n    to: list"
+    to: "    who: the print server\n    to: list"
+    says: "no rule declares the outside system \"the print server\""
+  an answer that nobody explains:
+    in: CR_0_OPEN_MESSAGE.md
+    from: "They see · no answer:\n  category: Response\n  says:\n    who: the mail server\n    answer: no answer\n    so: nobody answered\n    words: \"The mail server did not answer.\"\n  from: [Q4.28]\n\n"
+    to: ""
+    says: "do not name the same answers"
+  an answer that means nothing the machine knows:
+    in: CR_0_MARK_MESSAGE.md
+    from: "so: nothing had to change"
+    to: "so: all is well"
+    says: "no rule declares the meaning of an answer \"all is well\""
+  an uncertain answer that claims nothing was done:
+    in: CR_0_SEND_MESSAGE.md
+    from: "so: nobody knows whether it was done"
+    to: "so: nothing was done"
+    says: "exactly the answer that the door calls unknown"
+  a mark that the mail server does not take:
+    in: CR_0_PARENT_WEB_MAIL_CLIENT.md
+    from: "values: [read, unread, flagged, unflagged]"
+    to: "values: [read, unread, flagged, unflagged, starred]"
+    says: "the outside system takes read, unread, flagged, unflagged as the mark"
+  a page of another size:
+    in: CR_0_PARENT_WEB_MAIL_CLIENT.md
+    from: "number: \"50\""
+    to: "number: \"20\""
+    says: "the outside system lists at most 50"
+  a longer wait than the platform's:
+    in: CR_0_PARENT_WEB_MAIL_CLIENT.md
+    from: "wait: 30 seconds"
+    to: "wait: 2 minutes"
+    says: "the platform waits 30 seconds"
+  a card without a mark:
+    in: CR_0_PARENT_WEB_MAIL_CLIENT.md
+    from: "fields: [message id, from, subject, date, read, flagged, attachment]"
+    to: "fields: [message id, from, subject, date, read, flagged]"
+    says: "differ in attachment"
+  an oldest message first:
+    in: CR_0_LIST_INBOX.md
+    from: "order: the newest first"
+    to: "order: the oldest first"
+    says: "lists at most 50, the newest first"
+  an announcement that names the receiver:
+    in: CR_0_SEND_MESSAGE.md
+    from: "    event: message sent\n"
+    to: "    event: message sent\n    fields: [to]\n"
+    says: "Nothing of a message in an announcement forbids it"
+  a request without its words:
+    in: CR_0_PARENT_WEB_MAIL_CLIENT.md
+    from: "    word: wallet notice\n"
+    to: "    word: purse notice\n"
+    says: "no rule declares the text of \"wallet notice\""
+  an address that nobody uses:
+    in: CR_0_SEND_NOTICE.md
+    from: "fields: [current email, words]"
+    to: "fields: [words]"
+    says: "nobody uses the current email that it gives"
+  a page that may begin with 0:
+    in: CR_0_PARENT_WEB_MAIL_CLIENT.md
+    from: "    word: page\n    tests: [only digits and no 0 at the start between any spaces]"
+    to: "    word: page\n    tests: [at most 9 characters]"
+    says: "list_inbox/case.page_not_number"
+  words that a case does not show:
+    in: CR_0_MARK_MESSAGE.md
+    from: "words: \"Message marked.\""
+    to: "words: \"Done.\""
+    says: "the case shows \"Message marked.\""
+artifacts:
+  other words for a wrong password:
+    in: DBWF_LIST_INBOX
+    from: "says: The mailbox refused the password."
+    to: "says: No."
+  a mark that is sent as the message:
+    in: DBWF_MARK_MESSAGE
+    from: "{input: mark, from: request, field: mark}"
+    to: "{input: mark, from: request, field: message}"
+  a list that nobody may see:
+    in: DBWF_LIST_INBOX
+    from: "actors: [web_mail_client::DBAC_MAILBOX_OWNER]"
+    to: "actors: [web_mail_client::DBAC_WEB_CONTACTS]"
+  a subject in place of the text:
+    in: DBWF_SEND_MESSAGE
+    from: "{input: to, from: request, field: to}"
+    to: "{input: to, from: request, field: subject}"

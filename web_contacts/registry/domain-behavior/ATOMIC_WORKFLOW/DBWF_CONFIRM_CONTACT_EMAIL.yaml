@@ -1,0 +1,81 @@
+# web_contacts::DBWF_CONFIRM_CONTACT_EMAIL: generated from the rules of web_contacts. Nobody edits this file.
+envelope:
+  identity: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL
+  kind: atomic_workflow
+  governance:
+    authority: web_contacts::DPAU_WEB_CONTACTS
+    governed_by: [web_contacts::DPNP_WEB_CONTACTS]
+    proposed_by: forward_deployed_business_architect
+    accepted_by: [web_contacts_domain_owner]
+declaration:
+  subdomain: web_contacts::DPSD_CONTACTS
+  intent:
+    operation: confirm_contact_email
+    inputs:
+      contact: {by: current_email, holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
+    key: contact
+    affects:
+      - target: web_contacts::DPRT_CONTACT
+        change: current email
+        from: registered
+        to: registered
+        erases: [waiting_email]
+  operation_identity: contacts.confirm_email
+  refuses_with: Not authorized.
+  TI:
+    - path: command
+      command:
+        normalization:
+          - {input: contact, from: "the contact's current email"}
+  GS:
+    - path: command
+      actors: [web_contacts::DBAC_PERSON]
+      needs: [controls_the_address]
+      reason: only somebody who signed in with the new address has proved that it is theirs
+  ST:
+    - step: read_contact
+      state: platform::PBSW_READ_RECORD
+      record_type: web_contacts::DPRT_CONTACT
+      visible: [waiting_email]
+      on:
+        - {outcome: found, next: update_contact}
+        - {outcome: [listed, not_found, refused], next: {end: refused}}
+    - step: update_contact
+      state: platform::PBSW_UPDATE_RECORD
+      record_type: web_contacts::DPRT_CONTACT
+      inputs:
+        - {input: current_email, from: read_contact, field: waiting_email}
+      erases: [waiting_email]
+      on:
+        - {outcome: updated, next: {end: contact_email_changed}}
+        - {outcome: [not_found, conflict, refused], next: {end: refused}}
+        - {outcome: out_of_state, next: {end: refused_contact_not_registered}}
+        - {outcome: duplicate, next: {end: refused_current_email_not_free}}
+  GD:
+    - step: read_contact
+      any_of:
+        - {field: waiting_email, equals: caller}
+    - step: update_contact
+      any_of:
+        - {field: waiting_email, equals: caller}
+  TE:
+    - {outcome: contact_email_changed, result_class: accepted, says: Your email address is changed.}
+    - outcome: refused_contact_not_registered
+      result_class: refused
+      says: You cannot change your email at this stage.
+    - {outcome: refused_current_email_not_free, result_class: refused, says: This email address is already registered.}
+    - {outcome: refused, result_class: refused, says: Not authorized.}
+  EV:
+    event: contact_email_changed
+    meaning: "The contact's current email becomes its waiting email. The contact's waiting email is erased."
+    subject: contact
+    carries:
+      contact: {holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
+  provenance:
+    rules: web_contacts::RULES_WEB_CONTACTS
+    from:
+      - {rule: RGNT/person, digest: 61049880b6c3e21aeafa6e51aeeb3cc41cd89729d896c1334c05d37e79a831bb}
+      - {rule: RGNT/learn_person, digest: 8c237951d13f2193d4702c59e5678ea51cb76f8b4eba52805476c6ea1638f60e}
+      - {rule: RGUA/registered, digest: a2ca2f41e5e6e80f36ed7991467140a5dfbb0d1b5e038a26d969e593e6e54eee}
+      - {rule: RACT, digest: 2bf50ed92956446ff10ed7f344ccca9e57484f070a5e0b8542e2fba55263918c}
+      - {rule: RRSP, digest: 94f0040723350dcec011a9959c088aa2022cedfd3be456a4fd5898320a7e85d8}

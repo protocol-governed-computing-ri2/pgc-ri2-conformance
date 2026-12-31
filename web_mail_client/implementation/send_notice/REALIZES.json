@@ -1,0 +1,45 @@
+{
+ "workflow": "web_mail_client::DBWF_SEND_NOTICE",
+ "side_effect": "web_mail_client::DBCS_SEND_NOTICE",
+ "door": "platform::PBCS_MUTATE_EXTERNAL",
+ "binding": {
+  "DERB_SEND_NOTICE": {
+   "envelope": {
+    "identity": "web_mail_client::DERB_SEND_NOTICE",
+    "kind": "domain_realization_binding",
+    "governance": {
+     "authority": "web_mail_client::DPAU_WEB_MAIL_CLIENT",
+     "governed_by": [
+      "web_mail_client::DPNP_WEB_MAIL_CLIENT"
+     ],
+     "proposed_by": "forward_deployed_business_architect",
+     "accepted_by": [
+      "web_mail_client_domain_owner"
+     ]
+    }
+   },
+   "declaration": {
+    "capability": "web_mail_client::DBCS_SEND_NOTICE",
+    "component": {
+     "digest": null
+    },
+    "basis": {
+     "check": null
+    },
+    "place": "mailbox",
+    "base": null,
+    "per_record": 0,
+    "per_byte": null,
+    "provenance": {
+     "rules": "web_mail_client::RULES_WEB_MAIL_CLIENT",
+     "from": [
+      {
+       "rule": "RACT",
+       "digest": "a9d1665b712a9b8c3b16d29589b672c3e7c15db135ec0255f0618e7f4607dca8"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

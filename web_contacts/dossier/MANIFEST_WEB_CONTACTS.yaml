@@ -1,17 +1,12 @@
 system: web_contacts
-decisions: DOMAIN_DECISIONS_WEB_CONTACTS.md
-also: []
 changes:
   - cr: 0
     request: change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md
-    ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
     approval:
-      by: the web_contacts domain owner
-      package: d403966a111b197051ddc180485b94c0358650373a356f08a2c18b1d814221c6
+      by: the web_contacts owner
+      rules: 2ac095413e150148a5038f1413c3fa6a0e34aae43df5e5949c70f38a9251cec8
   - cr: 1
     request: change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md
-    diff: CR_1_DIFF_WEB_CONTACTS.md
-    ledger: CR_1_FULL_DOMAIN_LEDGER_WEB_CONTACTS.md
     approval:
-      by: the web_contacts domain owner
-      package: 2d69defa738be6fc4aac8fdac4f4683e0a2f13043fcb8f9870f68bd828b20acc
+      by: the web_contacts owner
+      rules: 497350790b61677a3e3e82f2343171d111307251cfee01649bb34f5d8aa52288

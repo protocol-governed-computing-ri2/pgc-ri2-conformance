@@ -1,4 +1,4 @@
-"""Run the contract's multi-request and file-failure cases on the sealed binding.
+"""Run what needs several requests on one store, or a file that takes no entry, on the sealed binding.
 
 Usage: python3 -I check_game.py <execution target/release> <binding>
 
@@ -64,7 +64,7 @@ class Launcher(unittest.TestCase):
                             "--data", root / "data", "--evidence", root / "evidence",
                             "--fuel", "1000000", "start=7"], check=True, stdout=subprocess.PIPE)
             store = root / "data/web_fun"
-            files = sorted(store.glob("*.db")) + [store / "result_log"]
+            files = stores.files(store) + [store / "result_log"]
             before = [p.read_bytes() for p in files]
             launch()
             self.assertEqual([p.read_bytes() for p in files], before)
@@ -116,7 +116,7 @@ class Game(unittest.TestCase):
             announced = row.get("announced", [])
             self.assertEqual(len(announced), int(row["outcome"] == "sequence_computed"))
             for event in announced:
-                self.assertEqual(event["event"], "web_fun::DBEV_SEQUENCE_COMPUTED")
+                self.assertEqual(event["event"], "web_fun::DBWF_COMPUTE_SEQUENCE#EV/sequence_computed")
                 self.assertEqual(event["carries"], [])
                 events.append(event["event_id"])
         self.assertEqual(len(set(events)), len(events))
@@ -127,7 +127,7 @@ class Game(unittest.TestCase):
         expected = dict(start=7, step_budget="1000", largest_value=52,
                         sequence=[7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])
         if failed:
-            expected["save_note"] = "Result not saved."
+            expected["note"] = "Result not saved."
         self.assertEqual(result, expected)
         return result
 
@@ -155,7 +155,7 @@ class Game(unittest.TestCase):
     def test_32_same_identity_other_request(self):
         first = self.seven(identity="A")
         answer, fields = self.submit(identity="A", budget=5)
-        self.assertIn("#request_identity: This request identity already names another request.", answer)
+        self.assertIn("#TI/command/request_identity: This request identity already names another request.", answer)
         self.assertEqual(fields, {})
         self.assertEqual(self.saved(), [first])
         self.trail("sequence_computed")

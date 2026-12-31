@@ -1,0 +1,45 @@
+{
+ "workflow": "web_fun::DBWF_COMPUTE_SEQUENCE",
+ "side_effect": "web_fun::DBCS_COMPUTE_SEQUENCE",
+ "door": "platform::PBCS_MUTATE_EXTERNAL",
+ "binding": {
+  "DERB_COMPUTE_SEQUENCE": {
+   "envelope": {
+    "identity": "web_fun::DERB_COMPUTE_SEQUENCE",
+    "kind": "domain_realization_binding",
+    "governance": {
+     "authority": "web_fun::DPAU_WEB_FUN",
+     "governed_by": [
+      "web_fun::DPNP_WEB_FUN"
+     ],
+     "proposed_by": "forward_deployed_business_architect",
+     "accepted_by": [
+      "web_fun_domain_owner"
+     ]
+    }
+   },
+   "declaration": {
+    "capability": "web_fun::DBCS_COMPUTE_SEQUENCE",
+    "component": {
+     "digest": null
+    },
+    "basis": {
+     "check": null
+    },
+    "place": "result_log",
+    "base": null,
+    "per_record": 0,
+    "per_byte": null,
+    "provenance": {
+     "rules": "web_fun::RULES_WEB_FUN",
+     "from": [
+      {
+       "rule": "RACT",
+       "digest": "e7d4f8f1d0ca4c3c8159acc019227a2aaf7fbba25d5f0343a9ac293151ffa778"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

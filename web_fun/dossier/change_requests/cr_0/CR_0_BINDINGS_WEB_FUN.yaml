@@ -1,0 +1,28 @@
+# What carries out web_fun's rules on RI-2. The machine proposed it, and the builder answers for it. It holds no business policy.
+domain: web_fun
+built by: forward_deployed_business_architect
+owners:
+  the web_fun owner: {role: web_fun_domain_owner, address: owner@omnibachi.org, because: "web_fun keeps the results that its players ask for, so its owner decides every change to its rules."}
+platform: {profile: "platform::PPNP_SIGNED_FEDERATED", domains: "platform::PPAU_DOMAINS", not allowed: "Not authorized."}
+
+# the workflows, and the name that a caller uses
+workflows:
+  Compute sequence: collatz.sequence
+
+# each game is a part of its own. The domain keeps no record
+parts:
+  collatz_conjecture: {keeps: [], holds: "the game that follows the Collatz rule within the player's step budget"}
+
+# how the platform checks what we know somebody by
+proofs:
+  the email address they prove: {method: verified_credential, credential: mailed_link, proves: [controls_the_address], lasts: until the person signs out or the server stops}
+
+# the system outside: the file data/web_fun/result_log
+outside:
+  the result log: {system: "platform::PPOS_LOCAL_PLACE", place: result_log, removed by: a person by hand}
+
+# the platform's door to it, and what each answer of the door is called in the rules
+asks:
+  Compute sequence:
+    door: "platform::PBCS_MUTATE_EXTERNAL"
+    answers: {mutated: saved, unchanged: saved, not_mutated: not saved, unknown: nobody can tell}

@@ -1,0 +1,3195 @@
+{
+ "domain": "web_wallet",
+ "store_cases": [
+  {
+   "name": "enroll_user/case.enrolls",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "enroll_user/case.enrolled_once",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "refused_this_person_is_already_enrolled",
+     "path": "request_enroll"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "enroll_user/case.only_web_contacts",
+   "steps": [
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [],
+    "wallet": []
+   }
+  },
+  {
+   "name": "enroll_user/case.second_person",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_second_person"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     },
+     {
+      "reference": "5c7d2e81",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "enroll_user/case.after_forget",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_after_forget"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     },
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     },
+     {
+      "user": "#1",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "enroll_user/case.no_reference",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "   "
+     },
+     "expect": "refused",
+     "path": "request_enroll"
+    }
+   ],
+   "leaves": {
+    "user": [],
+    "wallet": []
+   }
+  },
+  {
+   "name": "open_wallet/case.another_wallet",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "wallet_opened",
+     "role": "wallet operator",
+     "as": "open_wallet_case_another_wallet"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_wallet/case.only_operator",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_wallet/case.own_wallet",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "refused",
+     "role": "wallet operator",
+     "known_as": "a1f4e09c"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_wallet/case.own_wallet_first",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "EUR"
+     },
+     "expect": "refused",
+     "role": "wallet operator",
+     "known_as": "a1f4e09c"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_wallet/case.unknown_kind",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "EUR"
+     },
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_wallet/case.unknown_user",
+   "steps": [
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "nobody",
+      "kind": "ETH"
+     },
+     "expect": "refused_user_not_active",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [],
+    "wallet": []
+   }
+  },
+  {
+   "name": "open_wallet/case.forgotten_user",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "refused_user_not_active",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_wallet/case.role_never_held",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_wallet/case.role_taken_back",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_wallets/case.operator_lists",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.list",
+     "request": {},
+     "expect": "wallets_listed",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_wallets/case.only_operator",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.list",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_wallets/case.person_refused",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "a1f4e09c",
+     "operation": "wallet.list",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_wallets/case.every_user",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "wallet_opened",
+     "role": "wallet operator",
+     "as": "open_wallet_case_another_wallet"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.list",
+     "request": {},
+     "expect": "wallets_listed",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     },
+     {
+      "reference": "5c7d2e81",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_wallets/case.one_user",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.list",
+     "request": {
+      "user": "@enroll_user_case_second_person"
+     },
+     "expect": "wallets_listed",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     },
+     {
+      "reference": "5c7d2e81",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_wallets/case.closed_left_out",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.list",
+     "request": {},
+     "expect": "wallets_listed",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_eth_wallet/case.opens",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_eth",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "eth_wallet_opened",
+     "role": "wallet operator",
+     "as": "open_eth_wallet_case_opens"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_eth_wallet/case.kind_given",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_eth",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "eth_wallet_opened",
+     "role": "wallet operator",
+     "as": "open_eth_wallet_case_kind_given"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_eth_wallet/case.only_operator",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.open_eth",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_eth_wallet/case.own_wallet",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_eth",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused",
+     "role": "wallet operator",
+     "known_as": "a1f4e09c"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_eth_wallet/case.other_kind",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_eth",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "BTC"
+     },
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_eth_wallet/case.unknown_user",
+   "steps": [
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_eth",
+     "request": {
+      "user": "nobody",
+      "kind": "ETH"
+     },
+     "expect": "refused_user_not_active",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [],
+    "wallet": []
+   }
+  },
+  {
+   "name": "open_btc_wallet/case.opens",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_btc",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "btc_wallet_opened",
+     "role": "wallet operator",
+     "as": "open_btc_wallet_case_opens"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_btc_wallet/case.kind_given",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_btc",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "BTC"
+     },
+     "expect": "btc_wallet_opened",
+     "role": "wallet operator",
+     "as": "open_btc_wallet_case_kind_given"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_btc_wallet/case.only_operator",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.open_btc",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_btc_wallet/case.own_wallet",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_btc",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused",
+     "role": "wallet operator",
+     "known_as": "a1f4e09c"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_btc_wallet/case.other_kind",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_btc",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "USD"
+     },
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_btc_wallet/case.unknown_user",
+   "steps": [
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_btc",
+     "request": {
+      "user": "nobody",
+      "kind": "BTC"
+     },
+     "expect": "refused_user_not_active",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [],
+    "wallet": []
+   }
+  },
+  {
+   "name": "open_usd_wallet/case.opens",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_usd",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "usd_wallet_opened",
+     "role": "wallet operator",
+     "as": "open_usd_wallet_case_opens"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_usd_wallet/case.kind_given",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_usd",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "USD"
+     },
+     "expect": "usd_wallet_opened",
+     "role": "wallet operator",
+     "as": "open_usd_wallet_case_kind_given"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_usd_wallet/case.only_operator",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.open_usd",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_usd_wallet/case.own_wallet",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_usd",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused",
+     "role": "wallet operator",
+     "known_as": "a1f4e09c"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_usd_wallet/case.other_kind",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_usd",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "BTC"
+     },
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "open_usd_wallet/case.unknown_user",
+   "steps": [
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open_usd",
+     "request": {
+      "user": "nobody",
+      "kind": "USD"
+     },
+     "expect": "refused_user_not_active",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [],
+    "wallet": []
+   }
+  },
+  {
+   "name": "list_my_wallets/case.own_wallets",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "a1f4e09c",
+     "operation": "wallet.my_wallets",
+     "request": {},
+     "expect": "my_wallets_listed"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_wallets/case.no_wallet",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "5c7d2e81",
+     "operation": "wallet.my_wallets",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_wallets/case.operator_refused",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.my_wallets",
+     "request": {},
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_wallets/case.forgotten",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "caller": "a1f4e09c",
+     "operation": "wallet.my_wallets",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_wallets/case.web_contacts_refused",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.my_wallets",
+     "request": {},
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_wallets/case.two_people",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "wallet_opened",
+     "role": "wallet operator",
+     "as": "open_wallet_case_another_wallet"
+    },
+    {
+     "caller": "a1f4e09c",
+     "operation": "wallet.my_wallets",
+     "request": {},
+     "expect": "my_wallets_listed"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     },
+     {
+      "reference": "5c7d2e81",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_wallets/case.the_other_person",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "wallet_opened",
+     "role": "wallet operator",
+     "as": "open_wallet_case_another_wallet"
+    },
+    {
+     "caller": "5c7d2e81",
+     "operation": "wallet.my_wallets",
+     "request": {},
+     "expect": "my_wallets_listed"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     },
+     {
+      "reference": "5c7d2e81",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list_my_wallets/case.one_kind",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.open",
+     "request": {
+      "user": "@enroll_user_case_enrolls",
+      "kind": "ETH"
+     },
+     "expect": "wallet_opened",
+     "role": "wallet operator",
+     "as": "open_wallet_case_another_wallet"
+    },
+    {
+     "caller": "a1f4e09c",
+     "operation": "wallet.my_wallets",
+     "request": {
+      "kind": "ETH"
+     },
+     "expect": "my_wallets_listed"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     },
+     {
+      "reference": "5c7d2e81",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_user/case.forgets",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_user/case.not_enrolled",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "5c7d2e81"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_user/case.only_web_contacts",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "refused",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_user/case.asked_again",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_user/case.after_an_unknown_one",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "5c7d2e81"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forget_user/case.one_of_two",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "5c7d2e81"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_second_person"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "5c7d2e81"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     },
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     },
+     {
+      "user": "#1",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#1",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#1",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "close_wallets/case.none_left",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.close_wallets",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "wallets_closed",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "close_wallets/case.own_wallets",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.close_wallets",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused",
+     "role": "wallet operator",
+     "known_as": "a1f4e09c"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "close_wallets/case.still_active",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.close_wallets",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused_user_not_forgotten",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "close_wallets/case.unknown_user",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "assign": "wallet operator",
+     "by": "owner@omnibachi.org",
+     "principal": "gomer.adams@omnibachi.org"
+    },
+    {
+     "caller": "gomer.adams@omnibachi.org",
+     "operation": "wallet.close_wallets",
+     "request": {
+      "user": "nobody"
+     },
+     "expect": "refused_user_not_forgotten",
+     "role": "wallet operator"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "reference": "a1f4e09c",
+      "stage": "active"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "open"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "open"
+     }
+    ]
+   }
+  },
+  {
+   "name": "close_wallets/case.only_operator",
+   "steps": [
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.enroll",
+     "request": {
+      "reference": "a1f4e09c"
+     },
+     "expect": "user_enrolled",
+     "path": "request_enroll",
+     "as": "enroll_user_case_enrolls"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.forget",
+     "request": {
+      "user": "a1f4e09c"
+     },
+     "expect": "settled",
+     "path": "request_forget"
+    },
+    {
+     "caller": "web_contacts",
+     "operation": "wallet.close_wallets",
+     "request": {
+      "user": "@enroll_user_case_enrolls"
+     },
+     "expect": "refused"
+    }
+   ],
+   "leaves": {
+    "user": [
+     {
+      "stage": "forgotten"
+     }
+    ],
+    "wallet": [
+     {
+      "user": "#0",
+      "kind": "BTC",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "ETH",
+      "stage": "closed"
+     },
+     {
+      "user": "#0",
+      "kind": "USD",
+      "stage": "closed"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -16,7 +16,7 @@
    "steps": [
     {"ready": "created"},
     {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": true}, "expect": "contact_registered"},
-    {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": " Bachi.Peachy@Omnibachi.org ", "first_name": "Isha", "web_wallet": false}, "expect": "refused_email_already_registered", "unchanged": true}
+    {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": " Bachi.Peachy@Omnibachi.org ", "first_name": "Isha", "web_wallet": false}, "expect": "refused_current_email_not_free", "unchanged": true}
    ],
    "expect": {"records": {"contact": 1}, "last_announced": 0}
   },
@@ -25,20 +25,21 @@
    "about": "Two registrations of one email address commit at most once",
    "steps": [
     {"ready": "created"},
-    {"race": [{"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": true}, "expect": "refused_email_already_registered"}, {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Peachy", "web_wallet": false}, "expect": "contact_registered"}]}
+    {"race": [{"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": true}, "expect": "refused_current_email_not_free"}, {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Peachy", "web_wallet": false}, "expect": "contact_registered"}]}
    ],
    "expect": {"records": {"contact": 1}, "view": {"contacts": {"contact": ["bachi.peachy@omnibachi.org"]}}}
   },
   {
    "case": "SW-04",
-   "about": "Two changes of one contact's email address at the same revision commit at most once, and the loser runs again against the new revision",
+   "about": "Two confirmations of one new address at the same revision commit at most once, and the loser runs again against the new revision",
    "steps": [
     {"ready": "created"},
     {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
-    {"race": [{"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "current_email": "liam.one@omnibachi.org"}, "expect": "refused"}, {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "current_email": "liam.two@omnibachi.org"}, "expect": "contact_email_changed"}]}
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "liam.one@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"race": [{"caller": "liam.one@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "refused"}, {"caller": "liam.one@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "contact_email_changed"}]}
    ],
-   "expect": {"revision": {"contact": {"@liam": 3}}, "fields": {"contact": {"@liam": {"current_email": "liam.two@omnibachi.org"}}}}
+   "expect": {"revision": {"contact": {"@liam": 4}}, "fields": {"contact": {"@liam": {"current_email": "liam.one@omnibachi.org"}}}}
   },
   {
    "case": "SW-05",
@@ -93,12 +94,13 @@
   },
   {
    "case": "SW-10",
-   "about": "Changing the current email address keeps the registration email",
+   "about": "A new address changes nothing until its owner confirms it, and the registration email always stays",
    "steps": [
     {"ready": "created"},
     {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
-    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "current_email": "liam@omnibachi.org"}, "expect": "contact_email_changed"}
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "liam@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"caller": "liam@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "contact_email_changed"}
    ],
    "expect": {"fields": {"contact": {"@liam": {"current_email": "liam@omnibachi.org", "registration_email": "liam.adams@omnibachi.org"}}}, "view": {"contacts": {"contact": ["liam.adams@omnibachi.org"]}}}
   },
@@ -120,7 +122,7 @@
     {"ready": "created"},
     {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": true}, "expect": "contact_registered", "as": "peachy"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@peachy"}, "expect": "registration_completed"},
-    {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.view", "request": {"contact": "bachi.peachy@omnibachi.org"}, "expect": "contact_viewed", "shows_only": ["first_name", "middle_name", "last_name", "current_email", "registration_email", "web_wallet", "stage"], "count": 1},
+    {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.view", "request": {"contact": "bachi.peachy@omnibachi.org"}, "expect": "contact_viewed", "shows_only": ["first_name", "middle_name", "last_name", "current_email", "waiting_email", "registration_email", "web_wallet", "stage"], "count": 1},
     {"caller": "web_fun", "path": "request_registration", "operation": "contacts.verify", "request": {"current_email": "bachi.peachy@omnibachi.org"}, "expect": "person_verified", "response": {"registered": true}}
    ],
    "expect": {"records": {"contact": 1}}
@@ -166,11 +168,13 @@
     {"ready": "created"},
     {"caller": "person@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "person@omnibachi.org", "first_name": "Ann", "web_wallet": false}, "expect": "contact_registered", "as": "ann"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@ann"}, "expect": "registration_completed"},
-    {"caller": "person@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "person@omnibachi.org", "current_email": "second@omnibachi.org"}, "expect": "contact_email_changed"},
+    {"caller": "person@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "person@omnibachi.org", "waiting_email": "second@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"caller": "second@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "person@omnibachi.org"}, "expect": "contact_email_changed"},
     {"caller": "third@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "third@omnibachi.org", "first_name": "Bea", "web_wallet": false}, "expect": "contact_registered", "as": "bea"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@bea"}, "expect": "registration_completed"},
-    {"caller": "third@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "third@omnibachi.org", "current_email": "PERSON@omnibachi.org"}, "expect": "refused_email_already_registered", "unchanged": true},
-    {"caller": "person@omnibachi.org", "operation": "contacts.register", "request": {"current_email": " Person@Omnibachi.org ", "first_name": "Cy", "web_wallet": false}, "expect": "refused_email_already_registered", "unchanged": true}
+    {"caller": "third@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "third@omnibachi.org", "waiting_email": "PERSON@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"caller": "person@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "third@omnibachi.org"}, "expect": "refused_current_email_not_free", "unchanged": true},
+    {"caller": "person@omnibachi.org", "operation": "contacts.register", "request": {"current_email": " Person@Omnibachi.org ", "first_name": "Cy", "web_wallet": false}, "expect": "refused_current_email_not_free", "unchanged": true}
    ],
    "expect": {"records": {"contact": 2}}
   },
@@ -182,7 +186,8 @@
     {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": " Liam.Adams@OmniBachi.org ", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
     {"caller": "LIAM.ADAMS@omnibachi.org", "operation": "contacts.view", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "contact_viewed"},
-    {"caller": "Liam.Adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "current_email": "Liam@OmniBachi.org"}, "expect": "contact_email_changed"}
+    {"caller": "Liam.Adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "Liam@OmniBachi.org"}, "expect": "new_email_waiting"},
+    {"caller": "LIAM@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": " Liam.Adams@omnibachi.org "}, "expect": "contact_email_changed"}
    ],
    "expect": {"fields": {"contact": {"@liam": {"current_email": "liam@omnibachi.org", "registration_email": "liam.adams@omnibachi.org"}}}}
   },
@@ -202,9 +207,9 @@
     {"ready": "created"},
     {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "revision": 1, "as": "liam"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed", "revision": 2},
-    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "current_email": "liam.two@omnibachi.org"}, "expect": "contact_email_changed", "revision": 3},
-    {"caller": "liam.two@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.two@omnibachi.org", "current_email": "liam.three@omnibachi.org"}, "expect": "contact_email_changed", "revision": 4},
-    {"caller": "liam.three@omnibachi.org", "operation": "contacts.view", "request": {"contact": "liam.three@omnibachi.org"}, "expect": "contact_viewed", "revision": 4}
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "liam.two@omnibachi.org"}, "expect": "new_email_waiting", "revision": 3},
+    {"caller": "liam.two@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "contact_email_changed", "revision": 4},
+    {"caller": "liam.two@omnibachi.org", "operation": "contacts.view", "request": {"contact": "liam.two@omnibachi.org"}, "expect": "contact_viewed", "revision": 4}
    ],
    "expect": {"revision": {"contact": {"@liam": 4}}}
   },
@@ -222,15 +227,15 @@
   },
   {
    "case": "SW-21",
-   "about": "A view that cannot write leaves the commit, and the next run writes it; a commit that cannot write its subdomain's database shows nothing it staged (F6)",
+   "about": "A view that cannot write leaves the commit, and the next run writes it; a commit that cannot write its subdomain's store shows nothing it staged (F6)",
    "steps": [
     {"ready": "created"},
     {"block": "contacts.json"},
     {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "response": {"id": "1"}},
     {"unblock": "contacts.json"},
-    {"block": "contacts.db"},
+    {"commits": "blocked", "of": "contacts"},
     {"caller": "bachi.peachy@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "web_wallet": true}, "expect": "stopped", "response": {}},
-    {"unblock": "contacts.db"},
+    {"commits": "free", "of": "contacts"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "1"}, "expect": "registration_completed"},
     {"caller": "web_fun", "path": "request_registration", "operation": "contacts.verify", "request": {"current_email": "liam.adams@omnibachi.org"}, "expect": "person_verified", "response": {"registered": true}}
    ],
@@ -238,16 +243,16 @@
   },
   {
    "case": "SW-23",
-   "about": "Two changes of email address on different contacts race, and both commit: the first commits on top of the second without running again (`3f` §6)",
+   "about": "Two people ask for a new address on different contacts at once, and both commit: the first commits on top of the second without running again (`3f` §6)",
    "steps": [
     {"ready": "created"},
     {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
     {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha.adams@omnibachi.org", "first_name": "Isha", "web_wallet": false}, "expect": "contact_registered", "as": "isha"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@isha"}, "expect": "registration_completed"},
-    {"race": [{"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "current_email": "liam.one@omnibachi.org"}, "expect": "contact_email_changed", "attempts": 1}, {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "isha.adams@omnibachi.org", "current_email": "isha.one@omnibachi.org"}, "expect": "contact_email_changed"}]}
+    {"race": [{"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "liam.one@omnibachi.org"}, "expect": "new_email_waiting", "attempts": 1}, {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "isha.adams@omnibachi.org", "waiting_email": "isha.one@omnibachi.org"}, "expect": "new_email_waiting"}]}
    ],
-   "expect": {"fields": {"contact": {"@liam": {"current_email": "liam.one@omnibachi.org"}, "@isha": {"current_email": "isha.one@omnibachi.org"}}}, "revision": {"contact": {"@liam": 3, "@isha": 3}}}
+   "expect": {"fields": {"contact": {"@liam": {"waiting_email": "liam.one@omnibachi.org", "current_email": "liam.adams@omnibachi.org"}, "@isha": {"waiting_email": "isha.one@omnibachi.org", "current_email": "isha.adams@omnibachi.org"}}}, "revision": {"contact": {"@liam": 3, "@isha": 3}}}
   },
   {
    "case": "SW-22",
@@ -257,8 +262,124 @@
     {"ready": "created"},
     {"caller": "test@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "test@omnibachi.org", "first_name": "Test", "web_wallet": false}, "expect": "contact_registered", "as": "t"},
     {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@t"}, "expect": "registration_completed"},
-    {"caller": "test@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "test@omnibachi.org", "current_email": "next@omnibachi.org"}, "expect": "contact_email_changed"}
+    {"caller": "test@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "test@omnibachi.org", "waiting_email": "next@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"caller": "next@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "test@omnibachi.org"}, "expect": "contact_email_changed"}
    ]
+  },
+  {
+   "case": "SW-24",
+   "about": "A blank of any kind inside an address is refused, at registration and for a new address; blanks at either end count as left out",
+   "steps": [
+    {"ready": "created"},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha .adams@omnibachi.org", "first_name": "Isha", "web_wallet": false}, "expect": "refused", "refused_by": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rdef_email_address", "unchanged": true},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha\t.adams@omnibachi.org", "first_name": "Isha", "web_wallet": false}, "expect": "refused", "refused_by": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rdef_email_address", "unchanged": true},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha.adams@omni\nbachi.org", "first_name": "Isha", "web_wallet": false}, "expect": "refused", "refused_by": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rdef_email_address", "unchanged": true},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha .adams@omnibachi.org", "first_name": "Isha", "web_wallet": false}, "expect": "refused", "refused_by": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rdef_email_address", "unchanged": true},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha.adams @omnibachi.org", "first_name": "Isha", "web_wallet": false}, "expect": "refused", "refused_by": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rdef_email_address", "unchanged": true},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": " \tisha.adams@omnibachi.org\r\n", "first_name": "Isha", "web_wallet": false}, "expect": "contact_registered", "as": "isha"},
+    {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@isha"}, "expect": "registration_completed"},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "isha.adams@omnibachi.org", "waiting_email": "isha　new@omnibachi.org"}, "expect": "refused", "refused_by": "web_contacts::DPCN_WEB_CONTACTS#change_contact_email_rdef_email_address", "unchanged": true}
+   ],
+   "expect": {"records": {"contact": 1}, "fields": {"contact": {"@isha": {"current_email": "isha.adams@omnibachi.org"}}}}
+  },
+  {
+   "case": "SW-25",
+   "about": "A registration and a confirmation of one address race: the registration commits, and the confirmation runs again and finds the address taken",
+   "steps": [
+    {"ready": "created"},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
+    {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "gomer.adams@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"race": [{"caller": "gomer.adams@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "refused_current_email_not_free", "attempts": 2}, {"caller": "gomer.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "gomer.adams@omnibachi.org", "first_name": "Gomer", "web_wallet": false}, "expect": "contact_registered"}]}
+   ],
+   "expect": {"records": {"contact": 2}, "revision": {"contact": {"@liam": 3}}, "fields": {"contact": {"@liam": {"current_email": "liam.adams@omnibachi.org", "waiting_email": "gomer.adams@omnibachi.org"}}}}
+  },
+  {
+   "case": "SW-26",
+   "about": "A person asks for another address while the first is being confirmed: the last request counts, and the first address confirms nothing",
+   "steps": [
+    {"ready": "created"},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
+    {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "liam.one@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"race": [{"caller": "liam.one@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "refused", "attempts": 2}, {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "liam.two@omnibachi.org"}, "expect": "new_email_waiting"}]},
+    {"caller": "liam.two@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "contact_email_changed"}
+   ],
+   "expect": {"fields": {"contact": {"@liam": {"current_email": "liam.two@omnibachi.org", "registration_email": "liam.adams@omnibachi.org"}}}}
+  },
+  {
+   "case": "SW-27",
+   "about": "Another member knows a person by the address they confirmed, and by no other",
+   "steps": [
+    {"ready": "created"},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
+    {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "liam@omnibachi.org"}, "expect": "new_email_waiting"},
+    {"caller": "web_fun", "path": "request_registration", "operation": "contacts.verify", "request": {"current_email": "liam@omnibachi.org"}, "expect": "person_verified", "response": {"registered": false}},
+    {"caller": "web_fun", "path": "request_registration", "operation": "contacts.verify", "request": {"current_email": "liam.adams@omnibachi.org"}, "expect": "person_verified", "response": {"registered": true}},
+    {"caller": "liam@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "contact_email_changed"},
+    {"caller": "web_fun", "path": "request_registration", "operation": "contacts.verify", "request": {"current_email": "liam@omnibachi.org"}, "expect": "person_verified", "response": {"registered": true}},
+    {"caller": "web_fun", "path": "request_registration", "operation": "contacts.verify", "request": {"current_email": "liam.adams@omnibachi.org"}, "expect": "person_verified", "response": {"registered": false}}
+   ]
+  },
+  {
+   "case": "SW-28",
+   "about": "A stranger learns nothing at any stage: another person's contact, one that awaits its notice and one that does not exist all give the same answer",
+   "steps": [
+    {"ready": "created"},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
+    {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
+    {"caller": "gomer.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "gomer.adams@omnibachi.org", "first_name": "Gomer", "web_wallet": false}, "expect": "contact_registered"},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.view", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.view", "request": {"contact": "gomer.adams@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.view", "request": {"contact": "nobody@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "isha.one@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "gomer.adams@omnibachi.org", "waiting_email": "isha.one@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "nobody@omnibachi.org", "waiting_email": "isha.one@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "gomer.adams@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.confirm_email", "request": {"contact": "nobody@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.forget", "request": {"contact": "liam.adams@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.forget", "request": {"contact": "gomer.adams@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.forget", "request": {"contact": "nobody@omnibachi.org"}, "expect": "refused", "unchanged": true, "response": {}}
+   ],
+   "expect": {"records": {"contact": 2}}
+  },
+  {
+   "case": "SW-29",
+   "about": "Whose contact it is comes before the entries: a stranger with a wrong address, a blank one or none hears what they hear for a good one, whoever's contact they name, and a contact's own person hears about the entry",
+   "steps": [
+    {"ready": "created"},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "liam.adams@omnibachi.org", "first_name": "Liam", "web_wallet": false}, "expect": "contact_registered", "as": "liam"},
+    {"caller": "web_mail_client", "path": "reply_notice_notice_sent", "operation": "contacts.complete_registration", "request": {"contact": "@liam"}, "expect": "registration_completed"},
+    {"caller": "gomer.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "gomer.adams@omnibachi.org", "first_name": "Gomer", "web_wallet": false}, "expect": "contact_registered"},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "isha@omnibachi"}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": ""}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "   "}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "gomer.adams@omnibachi.org", "waiting_email": "isha@omnibachi"}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "gomer.adams@omnibachi.org", "waiting_email": ""}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "gomer.adams@omnibachi.org", "waiting_email": "   "}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "nobody@omnibachi.org", "waiting_email": "isha@omnibachi"}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "nobody@omnibachi.org", "waiting_email": ""}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "nobody@omnibachi.org", "waiting_email": "   "}, "expect": "refused", "unchanged": true, "response": {}, "says": "Not authorized."},
+    {"caller": "liam.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "liam.adams@omnibachi.org", "waiting_email": "isha@omnibachi"}, "expect": "refused", "refused_by": "web_contacts::DPCN_WEB_CONTACTS#change_contact_email_rdef_email_address", "unchanged": true, "says": "Please check your current email."},
+    {"caller": "gomer.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "gomer.adams@omnibachi.org", "waiting_email": "gomer@omnibachi"}, "expect": "refused", "refused_by": "web_contacts::DPCN_WEB_CONTACTS#change_contact_email_rdef_email_address", "unchanged": true, "says": "Please check your current email."},
+    {"caller": "gomer.adams@omnibachi.org", "operation": "contacts.change_email", "request": {"contact": "gomer.adams@omnibachi.org", "waiting_email": "gomer@omnibachi.org"}, "expect": "refused_contact_not_registered", "unchanged": true, "says": "You cannot change your email at this stage."}
+   ],
+   "expect": {"records": {"contact": 2}, "revision": {"contact": {"@liam": 2}}}
+  },
+  {
+   "case": "SW-30",
+   "about": "An entry of only white space counts as left out: a required one is asked for, and an optional one takes its value when empty",
+   "steps": [
+    {"ready": "created"},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha.adams@omnibachi.org", "first_name": "  ", "web_wallet": false}, "expect": "refused", "unchanged": true, "says": "Please enter your first name and current email."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha.adams@omnibachi.org", "first_name": "\t \n", "web_wallet": false}, "expect": "refused", "unchanged": true, "says": "Please enter your first name and current email."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": " ", "first_name": "Isha", "web_wallet": false}, "expect": "refused", "unchanged": true, "says": "Please enter your first name and current email."},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.register", "request": {"current_email": "isha.adams@omnibachi.org", "first_name": "Isha", "web_wallet": " ", "middle_name": "   ", "last_name": "\t"}, "expect": "contact_registered", "as": "isha"},
+    {"caller": "isha.adams@omnibachi.org", "operation": "contacts.view", "request": {"contact": "  "}, "expect": "refused", "unchanged": true, "says": "Not authorized."}
+   ],
+   "expect": {"records": {"contact": 1}, "fields": {"contact": {"@isha": {"first_name": "Isha", "middle_name": "", "last_name": "", "web_wallet": false}}}}
   }
  ]
 }

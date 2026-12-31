@@ -15,7 +15,7 @@ declaration:
       concerns: link_to_a_person
       covers: "each field that ties a member's record to the person it is about"
       action: erase
-      starts: {member: web_contacts, event: web_contacts::DBEV_CONTACT_FORGOTTEN}
+      starts: {member: web_contacts, event: "web_contacts::DBWF_FORGET_CONTACT#EV/contact_forgotten"}
       binds:
         - {member: web_wallet, contract: web_wallet::DBSC_FORGET, owes: settled}
         - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}

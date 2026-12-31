@@ -1,0 +1,13 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_MAIL_CLIENT_0_POLICY
+name: web_mail_client.0@signed_federated.0
+baseline: 8b710660969e2e63599535acdd06ab5ff76d3af79018ce990b5abac1b9a3858a
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
+  policy:
+candidates:
+  - {identity: web_mail_client::DPAU_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_MAIL_CLIENT.yaml, sha256: 2b204dbb867bdaf7680d404e3eb108f8cb2c14eb2d44fe552b8d2df3876ed3f3}
+  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: b6b4372dd913d094b5e95e75ca0a20e75dfe1a7cea0b157bd8e4ca839b1335b3}
+  - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: 10e6f33adb63567e4040649cdd433d30466c2657308068678955b55820fc61f7}
+  - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: 234ee22d9818b87e6668dc1a1f7371b627f913a32388bf06f7babab42e854c0a}

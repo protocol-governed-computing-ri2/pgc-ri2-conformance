@@ -1,0 +1,51 @@
+# Faults that the generator could have, planted in the artifacts that it built from CR_0. Construction must refuse each one, and `rule` names
+# the condition that must refuse it.
+artifacts:
+  "B1: a binding gives its component no base fuel":
+    in: DERB_SEQUENCE
+    from: "  base: "
+    to: "  base: -"
+    once bound: "yes"
+    rule: stated_fitness
+  "X1: an append has no outcome for an answer that never came":
+    in: DBCS_COMPUTE_SEQUENCE
+    from: "      unknown: nobody_can_tell\n"
+    to: ""
+    rule: safe_outside_effect
+  "A1: two workflows call one transform":
+    in: DBWF_COMPUTE_SEQUENCE
+    from: "  identity: web_fun::DBWF_COMPUTE_SEQUENCE\n"
+    to: "  identity: web_fun::DBWF_COMPUTE_SEQUENCE_AGAIN\n"
+    copy as: DBWF_COMPUTE_SEQUENCE_AGAIN
+    rule: relation_count_wrong
+  "N1: a binding's name differs from its component's":
+    in: implementation/sequence/REALIZES.json
+    from: "DERB_SEQUENCE"
+    to: "DERB_SEQUENCE_TWICE"
+    every: "yes"
+    rule: name_mirrors_its_reference
+  "a step calls a transform that its domain does not hold":
+    in: DBWF_COMPUTE_SEQUENCE
+    from: "contract: web_fun::DBCT_SEQUENCE"
+    to: "contract: web_fun::DBCT_NUMBERS"
+    rule: reference_has_no_exact_match_in_index
+  "a side effect that changes an outside system calls itself an observation":
+    in: DBCS_COMPUTE_SEQUENCE
+    from: "external: mutating"
+    to: "external: observing"
+    rule: declared_effects
+  "a transform that holds no component contract":
+    in: DBCT_SEQUENCE
+    from: "declaration:\n  CC:\n"
+    to: "declaration:\n  CX:\n"
+    rule: declaration_value_misfits_contract
+  "a transform that holds a field beside its fragments":
+    in: DBCT_SEQUENCE
+    from: "  provenance:\n"
+    to: "  outputs: {}\n  provenance:\n"
+    rule: declaration_field_not_defined_by_kind
+  "K5: nothing carries out a side effect":
+    in: DERB_COMPUTE_SEQUENCE
+    gone: "yes"
+    once bound: "yes"
+    rule: relation_count_wrong

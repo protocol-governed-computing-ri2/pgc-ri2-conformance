@@ -1,10 +1,7 @@
 system: web_shop
-decisions: DOMAIN_DECISIONS_WEB_SHOP.md
-also: []
 changes:
   - cr: 0
     request: change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
-    ledger: CR_0_FULL_DOMAIN_LEDGER_WEB_SHOP.md
     approval:
-      by: the web_shop domain owner
-      package: ed28f2a3022ed482758012048809e030e21c4415a1916d15fdd521742b18fe46
+      by: the web_shop owner
+      rules: bda85a5fb4fd2c0605a6359df3eb81c57b892689b70c03b954bfacf275890ab3

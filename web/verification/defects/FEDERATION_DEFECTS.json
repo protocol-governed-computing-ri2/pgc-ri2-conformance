@@ -170,12 +170,12 @@
      "do": "replace",
      "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
      "old": "  requests:\n",
-     "new": "  subscriptions:\n    - {publisher: web_contacts, event: web_contacts::DBEV_REGISTRATION_COMPLETED, subscriber: web_wallet}\n  requests:\n"
+     "new": "  subscriptions:\n    - {publisher: web_contacts, event: \"web_contacts::DBWF_COMPLETE_REGISTRATION#EV/registration_completed\", subscriber: web_wallet}\n  requests:\n"
     }
    ],
    "law": "F3",
    "rule": "permitted_crossing",
-   "expect": "F3: web_wallet subscribes to web_contacts::DBEV_REGISTRATION_COMPLETED, which web_contacts's seal does not publish"
+   "expect": "F3: web_wallet subscribes to web_contacts::DBWF_COMPLETE_REGISTRATION#EV/registration_completed, which web_contacts's seal does not publish"
   },
   {
    "name": "F3: a subscription names a subscriber that is no member",
@@ -184,12 +184,12 @@
      "do": "replace",
      "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
      "old": "  requests:\n",
-     "new": "  subscriptions:\n    - {publisher: web_contacts, event: web_contacts::DBEV_REGISTRATION_COMPLETED, subscriber: web_stranger}\n  requests:\n"
+     "new": "  subscriptions:\n    - {publisher: web_contacts, event: \"web_contacts::DBWF_COMPLETE_REGISTRATION#EV/registration_completed\", subscriber: web_stranger}\n  requests:\n"
     }
    ],
    "law": "F3",
    "rule": "permitted_crossing",
-   "expect": "F3: the subscription to web_contacts::DBEV_REGISTRATION_COMPLETED names web_contacts and web_stranger, and the manifest lists no such member"
+   "expect": "F3: the subscription to web_contacts::DBWF_COMPLETE_REGISTRATION#EV/registration_completed names web_contacts and web_stranger, and the manifest lists no such member"
   },
   {
    "name": "F9: a duty starts on an event its member does not announce",
@@ -197,13 +197,13 @@
     {
      "do": "replace",
      "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
-     "old": "event: web_contacts::DBEV_CONTACT_FORGOTTEN}",
-     "new": "event: web_contacts::DBEV_CONTACT_ERASED}"
+     "old": "event: \"web_contacts::DBWF_FORGET_CONTACT#EV/contact_forgotten\"}",
+     "new": "event: \"web_contacts::DBWF_FORGET_CONTACT#EV/contact_erased\"}"
     }
    ],
    "law": "F9",
    "rule": "duty_discharged",
-   "expect": "F9: forget_a_person: it starts on web_contacts::DBEV_CONTACT_ERASED, which the seal of web_contacts does not hold"
+   "expect": "F9: forget_a_person: it starts on web_contacts::DBWF_FORGET_CONTACT#EV/contact_erased, which the seal of web_contacts does not hold"
   },
   {
    "name": "F9: a duty binds a member through a reply its service never gives",
@@ -231,7 +231,7 @@
    ],
    "law": "F9",
    "rule": "duty_discharged",
-   "expect": "F9: forget_a_person: no workflow of web_contacts hears web_contacts::DBEV_CONTACT_FORGOTTEN and requests web_mail_client::DBSC_NOTICE"
+   "expect": "F9: forget_a_person: no workflow of web_contacts hears web_contacts::DBWF_FORGET_CONTACT#EV/contact_forgotten and requests web_mail_client::DBSC_NOTICE"
   },
   {
    "name": "F9: the member that joins the answers waits longer than the duty allows",
@@ -268,7 +268,7 @@
      "do": "replace",
      "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
      "old": "  provenance:\n",
-     "new": "    - duty: keep_a_person\n      rule: \"When web_contacts forgets a person, web_shop keeps the link on the orders it still owes.\"\n      concerns: link_to_a_person\n      covers: \"each field that ties a member's record to the person it is about\"\n      action: keep\n      starts: {member: web_contacts, event: web_contacts::DBEV_CONTACT_FORGOTTEN}\n      binds:\n        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n      within: 86400\n      exceptions: []\n      answers: contacts_administrator\n      reason: \"A planted duty that opposes the first.\"\n  provenance:\n"
+     "new": "    - duty: keep_a_person\n      rule: \"When web_contacts forgets a person, web_shop keeps the link on the orders it still owes.\"\n      concerns: link_to_a_person\n      covers: \"each field that ties a member's record to the person it is about\"\n      action: keep\n      starts: {member: web_contacts, event: \"web_contacts::DBWF_FORGET_CONTACT#EV/contact_forgotten\"}\n      binds:\n        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n      within: 86400\n      exceptions: []\n      answers: contacts_administrator\n      reason: \"A planted duty that opposes the first.\"\n  provenance:\n"
     }
    ],
    "law": "F10",
@@ -282,7 +282,7 @@
      "do": "replace",
      "file": "registry/federation-policy/FEDERATION_CONSTITUTION/FPCN_WEB.yaml",
      "old": "  provenance:\n",
-     "new": "    - duty: keep_a_person\n      rule: \"When web_contacts forgets a person, web_shop keeps the link on the orders it still owes.\"\n      concerns: link_to_a_person\n      covers: \"each field that ties a member's record to the person it is about\"\n      action: keep\n      starts: {member: web_contacts, event: web_contacts::DBEV_CONTACT_FORGOTTEN}\n      binds:\n        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n      within: 86400\n      exceptions: [forget_a_person]\n      answers: contacts_administrator\n      reason: \"A planted duty that opposes the first.\"\n  provenance:\n"
+     "new": "    - duty: keep_a_person\n      rule: \"When web_contacts forgets a person, web_shop keeps the link on the orders it still owes.\"\n      concerns: link_to_a_person\n      covers: \"each field that ties a member's record to the person it is about\"\n      action: keep\n      starts: {member: web_contacts, event: \"web_contacts::DBWF_FORGET_CONTACT#EV/contact_forgotten\"}\n      binds:\n        - {member: web_shop, contract: web_shop::DBSC_FORGET, owes: settled}\n      within: 86400\n      exceptions: [forget_a_person]\n      answers: contacts_administrator\n      reason: \"A planted duty that opposes the first.\"\n  provenance:\n"
     }
    ],
    "expect": null

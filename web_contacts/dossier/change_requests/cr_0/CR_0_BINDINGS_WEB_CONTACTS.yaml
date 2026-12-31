@@ -1,0 +1,37 @@
+# What carries out web_contacts' rules on RI-2. The machine proposed it, and the builder answers for it. It holds no business policy.
+domain: web_contacts
+built by: forward_deployed_business_architect
+owners:
+  the web_contacts owner: {role: web_contacts_domain_owner, address: owner@omnibachi.org, because: "web_contacts holds people's names and email addresses, so its owner decides every change to its rules."}
+platform: {profile: "platform::PPNP_SIGNED_FEDERATED", domains: "platform::PPAU_DOMAINS", not allowed: "Not authorized."}
+federations: {web: "web::FPNP_WEB"}
+
+# the workflows, and the name that a caller uses
+workflows:
+  Register contact: contacts.register
+  List contacts: contacts.list
+  View contact: contacts.view
+  Verify person: contacts.verify
+  Change contact email: contacts.change_email
+  Confirm contact email: contacts.confirm_email
+  Forget contact: contacts.forget
+  Complete registration: contacts.complete_registration
+  Fail notice: contacts.fail_notice
+  Mark notice uncertain: contacts.mark_notice_uncertain
+  Retry notice: contacts.retry_notice
+  Confirm non-delivery: contacts.confirm_non_delivery
+  Give address: contacts.give_address
+
+# which part of the domain keeps a record
+parts:
+  contacts: {keeps: [contact], holds: "who the registered people are, and how to reach them"}
+records: {identified by: assigned}
+
+# how the platform checks what we know somebody by
+proofs:
+  the email address they prove: {method: verified_credential, credential: mailed_link, proves: [controls_the_address], lasts: until the person signs out or the server stops}
+  its key: {method: verified_credential, credential: member_key, proves: [holds_the_key], lasts: one message}
+
+services:
+  registration: {delivery: interactive, because: web_contacts says only whether a registered contact has this current email}
+  address: {delivery: interactive, because: "web_contacts gives a pending contact's current email to the run that asked, and nothing keeps it"}

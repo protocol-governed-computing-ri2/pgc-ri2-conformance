@@ -2,7 +2,7 @@
  "component": "web_mail_client::DBCS_OPEN_MESSAGE",
  "input_sets": [
   {
-   "name": "an unread message opens and stays unread",
+   "name": "The person opens Bob's message",
    "inputs": {
     "message": "2"
    },
@@ -44,7 +44,7 @@
    }
   },
   {
-   "name": "a message the inbox lacks",
+   "name": "A message that the inbox lacks",
    "inputs": {
     "message": "7"
    },
@@ -57,6 +57,14 @@
       "date": "Mon, 2 Mar 2026 10:00:00 +0000",
       "text": "Shall we meet at noon?",
       "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
      }
     ]
    },
@@ -67,13 +75,18 @@
       "message": "1",
       "seen": true,
       "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": false
      }
     ],
     "sent": 0
    }
   },
   {
-   "name": "the password is refused",
+   "name": "The mail server refuses the password",
    "inputs": {
     "message": "1"
    },
@@ -81,10 +94,14 @@
     "inbox": [],
     "server": "rejects"
    },
-   "expect": "mailbox_refused_the_password"
+   "expect": "password_refused",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
   },
   {
-   "name": "the server is closed",
+   "name": "The mail server cannot be reached",
    "inputs": {
     "message": "1"
    },
@@ -92,7 +109,11 @@
     "inbox": [],
     "server": "closed"
    },
-   "expect": "mail_server_did_not_answer"
+   "expect": "no_answer",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
   }
  ]
 }

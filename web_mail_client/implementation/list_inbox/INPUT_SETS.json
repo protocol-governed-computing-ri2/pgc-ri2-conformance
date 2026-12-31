@@ -2,7 +2,7 @@
  "component": "web_mail_client::DBCS_LIST_INBOX",
  "input_sets": [
   {
-   "name": "a page of two messages",
+   "name": "The newest message stands first",
    "inputs": {
     "page": "1"
    },
@@ -44,17 +44,21 @@
    }
   },
   {
-   "name": "a page that is no number",
+   "name": "An empty inbox is listed as empty",
    "inputs": {
-    "page": "two"
+    "page": "1"
    },
    "mailbox": {
     "inbox": []
    },
-   "expect": "no_such_page"
+   "expect": "inbox_listed",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
   },
   {
-   "name": "a page past the last message",
+   "name": "A page past the end",
    "inputs": {
     "page": "2"
    },
@@ -96,7 +100,49 @@
    }
   },
   {
-   "name": "the password is refused",
+   "name": "A page with spaces around it",
+   "inputs": {
+    "page": " 1 "
+   },
+   "mailbox": {
+    "inbox": [
+     {
+      "from": "Ann <ann@example.org>",
+      "to": "owner@example.org",
+      "subject": "Lunch on Friday",
+      "date": "Mon, 2 Mar 2026 10:00:00 +0000",
+      "text": "Shall we meet at noon?",
+      "seen": true
+     },
+     {
+      "from": "Bob <bob@example.org>",
+      "to": "owner@example.org",
+      "subject": "The report",
+      "date": "Tue, 3 Mar 2026 09:30:00 +0000",
+      "text": "Attached.",
+      "attachment": true
+     }
+    ]
+   },
+   "expect": "inbox_listed",
+   "after": {
+    "inbox": [
+     {
+      "message": "1",
+      "seen": true,
+      "flagged": false
+     },
+     {
+      "message": "2",
+      "seen": false,
+      "flagged": false
+     }
+    ],
+    "sent": 0
+   }
+  },
+  {
+   "name": "The mail server refuses the password",
    "inputs": {
     "page": "1"
    },
@@ -104,10 +150,14 @@
     "inbox": [],
     "server": "rejects"
    },
-   "expect": "mailbox_refused_the_password"
+   "expect": "password_refused",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
   },
   {
-   "name": "the server is closed",
+   "name": "The mail server cannot be reached",
    "inputs": {
     "page": "1"
    },
@@ -115,7 +165,11 @@
     "inbox": [],
     "server": "closed"
    },
-   "expect": "mail_server_did_not_answer"
+   "expect": "no_answer",
+   "after": {
+    "inbox": [],
+    "sent": 0
+   }
   }
  ]
 }

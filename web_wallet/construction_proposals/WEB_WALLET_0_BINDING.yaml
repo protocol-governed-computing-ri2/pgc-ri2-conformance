@@ -1,0 +1,12 @@
+# Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
+proposal: WEB_WALLET_0_BINDING
+name: web_wallet.0@signed_federated.0
+baseline: b5131a678db2cbc3a56a437104d1e12978aa54bbe56b3a5188a5155b616110bc
+proposed_by: forward_deployed_business_architect
+closure:
+  claimed_profile: platform::PPNP_SIGNED_FEDERATED
+  policy:
+candidates:
+  - {identity: web_wallet::DEID_PERSON, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_PERSON.yaml, sha256: db563468890398234b736d1ef97d7be79299946385c4342a83add88978a83ccb}
+  - {identity: web_wallet::DEID_WALLET_OPERATOR, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WALLET_OPERATOR.yaml, sha256: e120efea31e61dd3138fa36d240315756ca28b4da89938199290f4ef221e0ddc}
+  - {identity: web_wallet::DEID_WEB_CONTACTS, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_CONTACTS.yaml, sha256: af17083c664b665ecb1e9d5c5af93a40275534e1670c9deeba82477090ca0aa3}
