@@ -40,7 +40,7 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_fun
@@ -52,8 +52,12 @@ owner decides because: >-
   web_fun keeps the results that its players ask for, so its owner decides every change to its rules.
 federation: none
 trail read by: the platform operator
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
+
+```yaml
+# ---- What values are valid ----
 
 # A positive integer has only digits and no 0 at the start between any spaces.
 # Moat: every workflow.
@@ -67,6 +71,35 @@ Positive integer:
     7 and 7 with a space at either end: positive integers
     0, -3, 7.5, 007, +7, 1e3 and 7,000: none
   from: [Q4.2, Q4.3]
+
+# ---- What we keep, and how it may change ----
+
+# The collatz_conjecture subdomain keeps no record.
+# It holds the game that follows the Collatz rule within the player's step budget.
+# Moat: every workflow.
+Collatz subdomain:
+  category: Definition
+  subdomain:
+    subdomain: collatz_conjecture
+    holds: the game that follows the Collatz rule within the player's step budget
+  from: [Q2.1]
+
+# ---- What is always true of it ----
+
+# We must never delete an entry of the result log.
+# Moat: every workflow.
+The log only grows:
+  category: Constraint
+  never deleted:
+    what: an entry of the result log
+  because: a person cleans up the log by hand
+  from: [Q5.1, Q6.1]
+```
+
+### Shared rules
+
+```yaml
+# ---- What other words mean, and who is who ----
 
 # The sequence is worked out from the start and the step budget.
 # It gives the start, the sequence and the largest value.
@@ -126,26 +159,7 @@ Collatz user:
     lasts: until the person signs out or the server stops
   from: [Q3.1, Q3.2]
 
-# The collatz_conjecture subdomain keeps no record.
-# It holds the game that follows the Collatz rule within the player's step budget.
-# Moat: every workflow.
-Collatz subdomain:
-  category: Definition
-  subdomain:
-    subdomain: collatz_conjecture
-    holds: the game that follows the Collatz rule within the player's step budget
-  from: [Q2.1]
-
 # ---- What is always true ----
-
-# We must never delete an entry of the result log.
-# Moat: every workflow.
-The log only grows:
-  category: Constraint
-  never deleted:
-    what: an entry of the result log
-  because: a person cleans up the log by hand
-  from: [Q5.1, Q6.1]
 
 # An announcement must never carry a result's start, step budget, sequence or largest value.
 # Moat: every workflow.

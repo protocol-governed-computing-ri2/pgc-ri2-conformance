@@ -4,9 +4,9 @@ changes:
     request: change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md
     approval:
       by: the web_contacts owner
-      rules: 3136518bda37e18f58fce9c097e64f93820ceb13f7bc0a8033206dc4fed1a535
+      rules: 153f4214e8389275d2b90498b93228449b4e390b5c54e9fa402ffb6a9c5d508f
   - cr: 1
     request: change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md
     approval:
       by: the web_contacts owner
-      rules: a42420b4e5f8a0372e4cb558216b9fed59b44cc1b390c8e1dc3e865aa34eba19
+      rules: 1b39f4b4423837791d11f17e04e6afe3ddd4cd6ea08f8b9cc94d98da887ba7eb

@@ -8,9 +8,9 @@ closure:
   policy:
 candidates:
   - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: a598266bff22a3415364ea0e6df7486fcab710b558d6cd3799cefd58f2a178f8}
-  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 84fe757ecfd99d918d337c55451658b55b613ee95a68b9ff17d7bb62ec1542cc}
+  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 03f76ffdcc5f4b7d0d3f0b036bd12a2976888ec92623b87f537d86ddfc5db2e7}
   - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: ceaee1917b0484afb23069c1e5d9cb6b6a2864b8bf72bc045f6c015719f20033}
-  - {identity: web_wallet::DPRT_USER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_USER.yaml, sha256: 5b8688bd9322ccdada7a72360d0c48f1084e93e4b171c4a45d6d419183cc472f}
-  - {identity: web_wallet::DPRT_WALLET, file: ../registry/domain-policy/RECORD_TYPE/DPRT_WALLET.yaml, sha256: 55e497eac5258c6b68d738904615bce3fb1bf88f5dd24f70369c262821b34b8b}
-  - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: b8badbeb78f8ed64a3a5b2e95ffbe86cbe8ba15cfb1d9d62a7610ba1a7f4d148}
-  - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: c5bf1df4502e479d3c593baf78c00262316123b6102a1fd14d92a6fb70eb5cd5}
+  - {identity: web_wallet::DPRT_USER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_USER.yaml, sha256: 873c96646be6f9282e553867d44e16b729a365552fb055a73dfea28a9a882367}
+  - {identity: web_wallet::DPRT_WALLET, file: ../registry/domain-policy/RECORD_TYPE/DPRT_WALLET.yaml, sha256: 636c6d93b2a240b12b6fe8faaeee064d10a3685b7308e9a94128e2329240bc22}
+  - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: a3c1a6e770498b1ff5009e4fd8889bc5340399416b9e78122a522b249272b70b}
+  - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: 8876787f72c387c7f3d2b72c4b9af02a00ebce608636c35f27d0bc7f5a426b03}

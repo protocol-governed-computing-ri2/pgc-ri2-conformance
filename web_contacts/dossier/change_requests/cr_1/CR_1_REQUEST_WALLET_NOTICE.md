@@ -103,8 +103,8 @@ Then, all or nothing:
   from: [Q4.12, Q4.13, Q6.9, Q8.15]
 
 # ---- Shared rules that also apply ----
-# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
 # Registration email never changes: We must never change a contact's registration email.
+# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
 # Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
 # KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
 # With every workflow: Nobody starts a workflow without a grant.

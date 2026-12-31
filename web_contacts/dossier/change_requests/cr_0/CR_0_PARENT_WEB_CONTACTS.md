@@ -91,97 +91,6 @@
 > | C2.1 | May the worker add a one-paragraph summary of the requirements? | Q2.19 |
 > | C2.2 | Who decides web_contacts' rules, and which federation may compose it? | Q2.21, Q2.22 |
 >
-> ### Q3 · Who takes part?
->
-> | Who | What they do | What they must never be able to do |
-> | --- | --- | --- |
-> | `Q3.1` A person | Registers; views their own contact; asks for a new current email and confirms it; asks to be forgotten | See another person's contact; change their registration email |
-> | `Q3.2` The contacts administrator, one of the support staff. It is a role: the owner assigns it and revokes it. In the cast, Bhash Ganti | Lists contacts; views any contact; forgets any contact | Register a person; change a person's names or email addresses |
->
-> `Q3.4` The person proves their email address: the platform mails a sign-in link to it, and only a
-> person who reads that mail can open the link. They register the address they signed in with, and
-> no other. After registration the service knows a person by the address they signed in with: their
-> current email.
->
-> `Q3.5` The KYC reviewer is the contacts administrator, who decides in `CR_1`. web_mail_client asks
-> web_contacts for the address alone (Q3.6).
->
-> | Who | What they do | What they must never be able to do |
-> | --- | --- | --- |
-> | `Q3.6` web_mail_client, the mail service | Sends the notice web_contacts asks for, and replies with the outcome. Asks web_contacts for the person's address at send time | Learn a person's names, keep their address, or ask for the address of a person whose notice is not pending |
->
-> `Q3.7` web_mail_client reaches web_contacts through a reply to its notice request and through an
-> interactive request for the address. The platform relays each and names its sender.
->
-> `Q3.8` web_mail_client hears no event to send the notice. web_contacts asks for the notice itself,
-> under its own service authority, so sending it needs no registered person.
->
-> `Q3.9` The sign-in link works once, within 15 minutes, and the sign-in lasts until the person
-> signs out or the server stops. A caller who only states a name starts nothing. A person with two
-> addresses counts as two people.
->
-> `Q3.10` The administrator may forget their own contact, because every person may ask to be
-> forgotten. They may also try their own notice again, or confirm that it never arrived, because
-> neither step decides anything about them.
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C3.1 | What may a person do, and never do? Who else takes part? | Q3.1 to Q3.3 |
-> | C3.2 | How does the service know who asks? | Q3.4 |
-> | C3.3 | Do web_mail_client or the KYC reviewer call web_contacts? | Q3.5 |
-> | C3.4 | Who sends the notice, and how does it learn where to send it? | Q3.6 to Q3.8 |
->
-> ### Q4 · How does the interaction start and end?
->
-> 1. `Q4.18` **Upkeep.** Each upkeep operation names a contact by its current email address.
-> 2. `Q4.24` The service refuses an upkeep caller who may not perform the operation, or who names a
->    contact that does not exist or is not theirs, with "Not authorized." The caller cannot tell these
->    apart.
-> 3. `Q4.25` CR_0 lets no other field change. A later change may let the names or the web wallet
->    choice change.
-> 4. `Q4.36` A reply or a deadline settles a contact only while it awaits its notice. A late reply
->    changes nothing.
-> 5. `Q4.39` Asking for a new current email and confirming it both start from registered. At any
->    other stage the person reads "You cannot change your email at this stage."
-> 6. `Q4.40` web_contacts refuses a caller who may not perform an operation with "Not authorized."
->
-> `Q4.49` A waiting address claims nothing and opens nothing. A new request replaces it. It waits
-> until the person confirms it, asks for another or is forgotten.
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C4.4 | Which upkeep operations exist, and may any other field change? | Q4.18 to Q4.22, Q4.24, Q4.25 |
-> | C4.7 | How does registration wait for its notice, and how does it settle? | Q4.29 to Q4.36 |
-> | C4.8 | What does verify answer while the notice waits, and what does list show? | Q4.37, Q4.38 |
-> | C4.9 | Which settings may the business change? | Q4.42, Q4.43 |
->
-> ### Q5 · When are two the same?
->
-> `Q5.1` Two registrations are the same person when their email addresses match, ignoring letter case
-> and the spaces at either end. The service refuses an address that matches any contact's
-> registration email or current email.
->
-> `Q5.2` The registration email is the contact's key. It is unique, and it never changes.
->
-> `Q5.4` The service compares email addresses as written. `bachi.peachy+new@omnibachi.org` and
-> `b.peachy@omnibachi.org` differ from `bachi.peachy@omnibachi.org`, even where the mail provider
-> delivers them to one mailbox.
->
-> `Q5.5` A request may carry a request identity. When a request arrives again under the same
-> identity, the platform repeats the first outcome and message, and changes nothing. The repeat
-> gives back the contact id a registration gave, and never a personal field, even after the contact
-> is forgotten. The platform refuses the same identity with other input. It keeps an identity good
-> for 30 days, and refuses a repeat that comes later.
->
-> `Q5.6` Nobody holds an address, as a registration email or a current email, before they prove it
-> with a sign-in link.
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C5.1 | When are two registrations the same person? Which field is the key? | Q5.1 to Q5.3 |
-> | C5.2 | Do plus tags and dots make a different address? | Q5.4 |
-> | C5.3 | What happens when the same request arrives twice, or after the contact is forgotten? | Q5.5 |
->
 > ### Q6 · What does the service keep, and what must stay private?
 >
 > `Q6.1` **What it keeps.** The service keeps one record type, the contact, in one subdomain,
@@ -262,6 +171,97 @@
 > | C6.8 | Which stages does the notice add, and with which contacts does the service start? | Q6.1, Q6.24 |
 > | C6.9 | How does a member know a person, and where may the address appear? | Q6.26, Q6.27 |
 > | C6.10 | Which words could a reader take two ways? | Q6.28 to Q6.30 |
+>
+> ### Q5 · When are two the same?
+>
+> `Q5.1` Two registrations are the same person when their email addresses match, ignoring letter case
+> and the spaces at either end. The service refuses an address that matches any contact's
+> registration email or current email.
+>
+> `Q5.2` The registration email is the contact's key. It is unique, and it never changes.
+>
+> `Q5.4` The service compares email addresses as written. `bachi.peachy+new@omnibachi.org` and
+> `b.peachy@omnibachi.org` differ from `bachi.peachy@omnibachi.org`, even where the mail provider
+> delivers them to one mailbox.
+>
+> `Q5.5` A request may carry a request identity. When a request arrives again under the same
+> identity, the platform repeats the first outcome and message, and changes nothing. The repeat
+> gives back the contact id a registration gave, and never a personal field, even after the contact
+> is forgotten. The platform refuses the same identity with other input. It keeps an identity good
+> for 30 days, and refuses a repeat that comes later.
+>
+> `Q5.6` Nobody holds an address, as a registration email or a current email, before they prove it
+> with a sign-in link.
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C5.1 | When are two registrations the same person? Which field is the key? | Q5.1 to Q5.3 |
+> | C5.2 | Do plus tags and dots make a different address? | Q5.4 |
+> | C5.3 | What happens when the same request arrives twice, or after the contact is forgotten? | Q5.5 |
+>
+> ### Q3 · Who takes part?
+>
+> | Who | What they do | What they must never be able to do |
+> | --- | --- | --- |
+> | `Q3.1` A person | Registers; views their own contact; asks for a new current email and confirms it; asks to be forgotten | See another person's contact; change their registration email |
+> | `Q3.2` The contacts administrator, one of the support staff. It is a role: the owner assigns it and revokes it. In the cast, Bhash Ganti | Lists contacts; views any contact; forgets any contact | Register a person; change a person's names or email addresses |
+>
+> `Q3.4` The person proves their email address: the platform mails a sign-in link to it, and only a
+> person who reads that mail can open the link. They register the address they signed in with, and
+> no other. After registration the service knows a person by the address they signed in with: their
+> current email.
+>
+> `Q3.5` The KYC reviewer is the contacts administrator, who decides in `CR_1`. web_mail_client asks
+> web_contacts for the address alone (Q3.6).
+>
+> | Who | What they do | What they must never be able to do |
+> | --- | --- | --- |
+> | `Q3.6` web_mail_client, the mail service | Sends the notice web_contacts asks for, and replies with the outcome. Asks web_contacts for the person's address at send time | Learn a person's names, keep their address, or ask for the address of a person whose notice is not pending |
+>
+> `Q3.7` web_mail_client reaches web_contacts through a reply to its notice request and through an
+> interactive request for the address. The platform relays each and names its sender.
+>
+> `Q3.8` web_mail_client hears no event to send the notice. web_contacts asks for the notice itself,
+> under its own service authority, so sending it needs no registered person.
+>
+> `Q3.9` The sign-in link works once, within 15 minutes, and the sign-in lasts until the person
+> signs out or the server stops. A caller who only states a name starts nothing. A person with two
+> addresses counts as two people.
+>
+> `Q3.10` The administrator may forget their own contact, because every person may ask to be
+> forgotten. They may also try their own notice again, or confirm that it never arrived, because
+> neither step decides anything about them.
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C3.1 | What may a person do, and never do? Who else takes part? | Q3.1 to Q3.3 |
+> | C3.2 | How does the service know who asks? | Q3.4 |
+> | C3.3 | Do web_mail_client or the KYC reviewer call web_contacts? | Q3.5 |
+> | C3.4 | Who sends the notice, and how does it learn where to send it? | Q3.6 to Q3.8 |
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.18` **Upkeep.** Each upkeep operation names a contact by its current email address.
+> 2. `Q4.24` The service refuses an upkeep caller who may not perform the operation, or who names a
+>    contact that does not exist or is not theirs, with "Not authorized." The caller cannot tell these
+>    apart.
+> 3. `Q4.25` CR_0 lets no other field change. A later change may let the names or the web wallet
+>    choice change.
+> 4. `Q4.36` A reply or a deadline settles a contact only while it awaits its notice. A late reply
+>    changes nothing.
+> 5. `Q4.39` Asking for a new current email and confirming it both start from registered. At any
+>    other stage the person reads "You cannot change your email at this stage."
+> 6. `Q4.40` web_contacts refuses a caller who may not perform an operation with "Not authorized."
+>
+> `Q4.49` A waiting address claims nothing and opens nothing. A new request replaces it. It waits
+> until the person confirms it, asks for another or is forgotten.
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C4.4 | Which upkeep operations exist, and may any other field change? | Q4.18 to Q4.22, Q4.24, Q4.25 |
+> | C4.7 | How does registration wait for its notice, and how does it settle? | Q4.29 to Q4.36 |
+> | C4.8 | What does verify answer while the notice waits, and what does list show? | Q4.37, Q4.38 |
+> | C4.9 | Which settings may the business change? | Q4.42, Q4.43 |
 >
 > ### Q7 · Who should hear about it, and what comes next?
 >
@@ -363,7 +363,7 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_contacts
@@ -373,8 +373,12 @@ owner decides because: >-
   web_contacts holds people's names and email addresses, so its owner decides every change to its rules.
 federation: web
 trail read by: the contacts administrator
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
+
+```yaml
+# ---- What values are valid ----
 
 # A name has at most 100 characters and none of < > @.
 # Moat: every workflow.
@@ -415,8 +419,22 @@ Same address:
     bachi.peachy+new@omnibachi.org and bachi.peachy@omnibachi.org: two addresses
   from: [Q4.8, Q5.1, Q5.4]
 
+# ---- What we keep, and how it may change ----
+
+# The contacts subdomain keeps each contact.
+# It holds who the registered people are, and how to reach them.
+# Moat: every workflow.
+Contacts subdomain:
+  category: Definition
+  subdomain:
+    subdomain: contacts
+    keeps: [contact]
+    holds: who the registered people are, and how to reach them
+  from: [Q6.1]
+
 # We keep each contact under a contact id, which we give and which never changes.
 # It is at "awaiting notice", "registered", "notice failed", "notice uncertain" or "deleted", and "deleted" is final.
+# It starts at "awaiting notice", and may move from "awaiting notice" to "registered", "notice failed" or "notice uncertain"; from "notice failed" to "awaiting notice"; from "notice uncertain" to "notice failed"; from any other stage to "deleted".
 # Moat: every workflow.
 Contact:
   category: Definition
@@ -424,7 +442,12 @@ Contact:
     record: contact
     under: contact id
     stages: [awaiting notice, registered, notice failed, notice uncertain, deleted]
-    final: [deleted]
+    starts at: awaiting notice
+    moves:
+      awaiting notice: [registered, notice failed, notice uncertain]
+      notice failed: [awaiting notice]
+      notice uncertain: [notice failed]
+      any other stage: [deleted]
     fields:
       first name: {is: a name, always there: "yes", personal: names}
       middle name: {is: a name, always there: "no", personal: names}
@@ -436,6 +459,38 @@ Contact:
       KYC grounds: {is: text, always there: "no", personal: identity check}
       wallet address: {is: text, always there: "no", personal: wallet link}
   from: [Q6.1, Q6.2, Q6.3, Q6.4, Q6.5, Q6.6, Q6.7, Q6.8, Q6.9, Q6.10, Q6.11, Q6.24, Q6.33]
+
+# ---- What is always true of it ----
+
+# Two contacts must never hold the same current email or registration email.
+# Moat: 2 of the 13 workflows.
+One contact for each address:
+  category: Constraint
+  unique:
+    record: contact
+    field: [current email, registration email]
+  otherwise: "This email address is already registered."
+  because: two registrations with one address are the same person
+  examples:
+    Bachi Peachy registers again: refused
+    one contact holds the same address in both fields: allowed
+  from: [Q5.1, Q5.2, Q4.48]
+
+# We must never change a contact's registration email.
+# Moat: every workflow.
+Registration email never changes:
+  category: Constraint
+  never changed:
+    record: contact
+    field: registration email
+  because: it is the contact's key
+  from: [Q2.8, Q5.2, Q6.7]
+```
+
+### Shared rules
+
+```yaml
+# ---- What other words mean, and who is who ----
 
 # The contact card shows: first name, middle name, last name, current email, waiting email, registration email, web wallet, stage.
 # Moat: 2 of the 13 workflows.
@@ -508,42 +563,7 @@ web_mail_client:
     lasts: one message
   from: [Q3.6, Q3.7]
 
-# The contacts subdomain keeps each contact.
-# It holds who the registered people are, and how to reach them.
-# Moat: every workflow.
-Contacts subdomain:
-  category: Definition
-  subdomain:
-    subdomain: contacts
-    keeps: [contact]
-    holds: who the registered people are, and how to reach them
-  from: [Q6.1]
-
 # ---- What is always true ----
-
-# Two contacts must never hold the same current email or registration email.
-# Moat: 2 of the 13 workflows.
-One contact for each address:
-  category: Constraint
-  unique:
-    record: contact
-    field: [current email, registration email]
-  otherwise: "This email address is already registered."
-  because: two registrations with one address are the same person
-  examples:
-    Bachi Peachy registers again: refused
-    one contact holds the same address in both fields: allowed
-  from: [Q5.1, Q5.2, Q4.48]
-
-# We must never change a contact's registration email.
-# Moat: every workflow.
-Registration email never changes:
-  category: Constraint
-  never changed:
-    record: contact
-    field: registration email
-  because: it is the contact's key
-  from: [Q2.8, Q5.2, Q6.7]
 
 # A person must prove a contact's current email or registration email before we keep it.
 # Moat: 2 of the 13 workflows.

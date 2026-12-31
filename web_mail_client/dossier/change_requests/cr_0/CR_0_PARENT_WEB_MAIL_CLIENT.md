@@ -62,33 +62,6 @@
 > | C2.1 | Who decides web_mail_client's rules, and which federation may compose it? | Q2.5, Q2.6 |
 > | C2.2 | Which notices may web_contacts ask for, under which federation? | Q2.7 |
 >
-> ### Q3 · Who takes part?
->
-> | Who | What they do | What they must never be able to do |
-> | --- | --- | --- |
-> | `Q3.1` Mailbox owner, `DBAC_MAILBOX_OWNER` | Sets up the mailbox once, at first start, and lists the inbox. It is a role: the owner assigns it and revokes it, and a person acts in it only while they hold it. They sign in with a link mailed to their address | Use the service under any other name |
-> | `Q3.2` Gmail, the mail server | Keeps the messages and their marks, checks the app password, and answers each request | Receive a request the service has not admitted |
-> | `Q3.3` Support staff | Read the activity trail and the platform's debug log | See a message's sender, subject, text or the app password |
->
-> ### Q4 · How does the interaction start and end?
->
-> 1. `Q4.1` At first start, the page asks for the person's name, Gmail address and Gmail app
->    password, and the platform writes them to the mailbox's secrets file. Every later start opens
->    the inbox page. Gmail lets the service in through IMAP with an app password: the person turns
->    on 2-Step Verification, creates an app password, and checks that IMAP is on.
->
-> `Q4.15` **Values.** The business may change these values without changing the rules above.
->
-> | Value | Current setting |
-> | --- | --- |
-> | `Q4.17` Longest wait for the mail server | 30 seconds |
->
-> ### Q5 · When are two the same?
->
-> `Q5.1` The service keeps no record of people, and compares no request with what came before. When
-> the same request arrives twice, the service asks the mail server twice. The two answers may
-> differ, because the inbox may change between them.
->
 > ### Q6 · What does the service keep, and what must stay private?
 >
 > `Q6.1` **What it keeps.** The service remembers nothing between requests. Gmail keeps the messages,
@@ -131,6 +104,33 @@
 > | `Q6.18` Name | The name the platform knows a caller by: the email address they signed in with | Mailbox owner |
 > | `Q6.19` Debug log | The platform's timestamped log of each run's start and end, for troubleshooting | Activity trail |
 > | `Q6.20` Activity trail | The list of every request, admitted or refused, in order, with its time, status and event. It holds no page, content or name | Debug log |
+>
+> ### Q5 · When are two the same?
+>
+> `Q5.1` The service keeps no record of people, and compares no request with what came before. When
+> the same request arrives twice, the service asks the mail server twice. The two answers may
+> differ, because the inbox may change between them.
+>
+> ### Q3 · Who takes part?
+>
+> | Who | What they do | What they must never be able to do |
+> | --- | --- | --- |
+> | `Q3.1` Mailbox owner, `DBAC_MAILBOX_OWNER` | Sets up the mailbox once, at first start, and lists the inbox. It is a role: the owner assigns it and revokes it, and a person acts in it only while they hold it. They sign in with a link mailed to their address | Use the service under any other name |
+> | `Q3.2` Gmail, the mail server | Keeps the messages and their marks, checks the app password, and answers each request | Receive a request the service has not admitted |
+> | `Q3.3` Support staff | Read the activity trail and the platform's debug log | See a message's sender, subject, text or the app password |
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.1` At first start, the page asks for the person's name, Gmail address and Gmail app
+>    password, and the platform writes them to the mailbox's secrets file. Every later start opens
+>    the inbox page. Gmail lets the service in through IMAP with an app password: the person turns
+>    on 2-Step Verification, creates an app password, and checks that IMAP is on.
+>
+> `Q4.15` **Values.** The business may change these values without changing the rules above.
+>
+> | Value | Current setting |
+> | --- | --- |
+> | `Q4.17` Longest wait for the mail server | 30 seconds |
 >
 > ### Q7 · Who should hear about it, and what comes next?
 >
@@ -198,7 +198,7 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_mail_client
@@ -210,20 +210,12 @@ owner decides because: >-
   web_mail_client sends mail from the owner's mailbox, so its owner decides every change to its rules.
 federation: web
 trail read by: support staff
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
 
-# The mail server is Gmail's server, which no domain runs.
-# We reach it through the secrets file that the person fills in once, and wait at most 30 seconds for an answer.
-# Moat: every workflow.
-The mail server:
-  category: Definition
-  reached:
-    who: the mail server
-    as: Gmail's server
-    through: the secrets file that the person fills in once
-    wait: 30 seconds
-  from: [Q4.1, Q4.17, Q6.2, Q6.14]
+```yaml
+# ---- What values are valid ----
 
 # A page has only digits and no 0 at the start between any spaces.
 # Moat: List inbox.
@@ -273,6 +265,36 @@ List of addresses:
     friend@example.org, other@example.org: two addresses
     nobody: none
   from: [Q11.1]
+
+# ---- What we keep, and how it may change ----
+
+# The web_mail_client subdomain keeps no record.
+# It holds one person's own mailbox, which stays at Gmail: read it, mark it and send from it.
+# Moat: every workflow.
+Mailbox subdomain:
+  category: Definition
+  subdomain:
+    subdomain: web_mail_client
+    holds: "one person's own mailbox, which stays at Gmail: read it, mark it and send from it"
+  from: [Q6.1]
+```
+
+### Shared rules
+
+```yaml
+# ---- What other words mean, and who is who ----
+
+# The mail server is Gmail's server, which no domain runs.
+# We reach it through the secrets file that the person fills in once, and wait at most 30 seconds for an answer.
+# Moat: every workflow.
+The mail server:
+  category: Definition
+  reached:
+    who: the mail server
+    as: Gmail's server
+    through: the secrets file that the person fills in once
+    wait: 30 seconds
+  from: [Q4.1, Q4.17, Q6.2, Q6.14]
 
 # Each message comes from the mail server, and we keep none of it.
 # Moat: 2 of the 5 workflows.
@@ -359,16 +381,6 @@ web_contacts:
     by: its key
     lasts: one message
   from: [Q2.6]
-
-# The web_mail_client subdomain keeps no record.
-# It holds one person's own mailbox, which stays at Gmail: read it, mark it and send from it.
-# Moat: every workflow.
-Mailbox subdomain:
-  category: Definition
-  subdomain:
-    subdomain: web_mail_client
-    holds: "one person's own mailbox, which stays at Gmail: read it, mark it and send from it"
-  from: [Q6.1]
 
 # ---- What is always true ----
 

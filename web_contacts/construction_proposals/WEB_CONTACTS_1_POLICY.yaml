@@ -1,16 +1,16 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_1_POLICY
 name: web_contacts.1@signed_federated.0
-baseline: 4924567e49b5dc5277de2d1a89ab0c8adead2de2b1f61e9febbe685361c0099a
+baseline: 7283568dff675a2e24faf268fd0dff66da4c316ec099499f718fca245184586d
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 2a2fe482a4b5394ef668c9e7e37605cecd0031a2c19a1717ec8ce7ec96fd0089}
-  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: fd0539bed61964270c7413284531a167d3cce0d7b96127bfb8f8f10d1eb61192}
-  - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: 953355f08dd451c467ba6f3346f2a3e46bda81d8bdf66979262146f6b359068e}
-  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: ea50266b4bb8af2d08d2e1afa613467853b3d5d06ebad7b36edd49af0cbd349b}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: b3b3a16d2a872d36329e7adf407fa4fe47d90ee970450639c2dbd4d431cd1cb1}
+  - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: 6e68ac475dfbd6ed39f0373999893cb7ca41799c230cf8dea31c06e22e149e53}
+  - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: b807040dbdf30ecea9ab6a61f888b3ff0e07489ba1ea7cd096da183aa14c5afa}
+  - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: da3636ad1ca75bd92a186185813f19f4dd3f0d77c306e58c20e03e6bfadcea96}
 removes:
   - web_contacts::DBAC_CONTACTS_ADMINISTRATOR
   - web_contacts::DBAC_PERSON

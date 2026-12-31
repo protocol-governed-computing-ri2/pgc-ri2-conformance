@@ -26,9 +26,14 @@ rules:
     from: "service: the service enroll from web_wallet"
     to: "service: the service enrol from web_wallet"
     says: no rule declares the request for
-  a late reply without a place:
+  a late reply that skips a stage:
     in: CR_1_COMPLETE_WALLET_NOTICE.md
     from: "We check · wallet notice pending:\n  category: Guard\n  must be at:\n    record: contact\n    stages: [wallet notice pending]\n  otherwise: \"A late reply changes nothing.\"\n  from: [Q4.15]\n"
+    to: ""
+    says: "a contact may not move from \"awaiting notice\" to \"wallet holder\""
+  a late reply without a place:
+    in: CR_1_SETTLE_FORGET_REQUEST.md
+    from: "We check · waiting:\n  category: Guard\n  must be at:\n    record: forget request\n    stages: [asked, overdue]\n  otherwise: \"This forget request waits for no answer.\"\n  from: [Q4.27, Q10.31]\n"
     to: ""
     says: no guard says at which stage
   a reference for a rejected person:

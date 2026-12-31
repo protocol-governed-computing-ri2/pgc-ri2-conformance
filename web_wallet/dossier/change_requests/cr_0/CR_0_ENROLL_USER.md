@@ -131,7 +131,7 @@ They see:
 # ---- Shared rules that also apply ----
 # One user for each person: Two users must never hold the same reference.
 # First wallet of each kind: When "user enrolled" is announced, we must open a wallet for each kind within a day.
-# With every workflow: No reference in an announcement · No record is deleted · Nobody starts a workflow without a grant · Nobody sees a contact reference.
+# With every workflow: No record is deleted · No reference in an announcement · Nobody starts a workflow without a grant · Nobody sees a contact reference.
 ```
 
 ### Test cases

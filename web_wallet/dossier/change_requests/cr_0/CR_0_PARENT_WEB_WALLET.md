@@ -76,68 +76,6 @@
 > | C2.2 | What may web_wallet ask of another member? | Q2.12 |
 > | C2.3 | What may web_contacts now ask of web_wallet? | Q2.12 |
 >
-> ### Q3 · Who takes part?
->
-> | Who | What they do | What they must never be able to do |
-> | --- | --- | --- |
-> | `Q3.1` web_contacts, the contacts service | Asks web_wallet to enroll a person KYC accepted, and to forget a person web_contacts forgot | Learn a User_ID or a wallet address |
-> | `Q3.2` The wallet operator, one of the support staff | Lists the wallets; opens another wallet for a User_ID; closes a forgotten user's wallets by hand | See a user's contact reference; enroll anyone; close an active user's wallet; open or close a wallet of their own |
->
-> `Q3.4` web_contacts reaches web_wallet through a service request, which the platform relays and
-> names by its sender. It knows web_contacts by its key. The wallet operator is a role: the owner
-> assigns it and revokes it, and a person acts in it only while they hold it.
->
-> `Q3.6` A wallet operator never opens or closes a wallet of their own, because nobody decides about
-> their own money. Another operator does it.
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C3.1 | Who calls web_wallet, and who must never reach a reference? | Q3.1 to Q3.6 |
->
-> ### Q4 · How does the interaction start and end?
->
-> 1. `Q4.4` **Open the three wallets.** The wallet subdomain hears that the user is enrolled, and
->    opens three wallets under the User_ID, each with a new wallet address: one of kind ETH, one BTC
->    and one USD. Each opens in a run of its own, by an operation of its own: open ETH wallet, open
->    BTC wallet and open USD wallet. Each takes the kind as an optional entry that defaults to its
->    own kind. Each refuses any other kind, for instance with "This operation opens only ETH
->    wallets."
-> 2. `Q4.7` **Staff upkeep.**
-> 3. `Q4.10` The service refuses a caller who may not perform the operation with "Not authorized."
-> 4. `Q4.11` The service keeps each reference and User_ID exactly as given, and compares them exactly.
-> 5. `Q4.18` **A wallet opens under a known user.** Before web_wallet opens a wallet, it finds the
->    user the User_ID names. When no active user has it, web_wallet refuses with "No user has this
->    User_ID." and opens nothing. The check covers all four operations that open a wallet. After
->    enrollment it always passes, since the event names the user just enrolled.
->
-> `Q4.12` **Values.** The business may change this value without changing the rules above.
->
-> | Value | Current setting |
-> | --- | --- |
-> | `Q4.13` Most wallets a list shows | 100 |
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C4.1 | How does enrollment start, what does forget leave, and what does web_contacts hear back? | Q4.1 to Q4.6 |
-> | C4.2 | What may the wallet operator do? | Q4.7 to Q4.10, Q4.14 |
-> | C4.3 | Which settings may the business change? | Q4.12, Q4.13 |
-> | C4.5 | Under which User_ID may a wallet open? | Q4.18 |
-> | C4.6 | What does web_wallet erase, and what stays? | Q4.5, Q4.15 |
->
-> ### Q5 · When are two the same?
->
-> `Q5.2` A request may carry a request identity. When a request arrives again under the same
-> identity, the platform repeats the first outcome, and changes nothing. A repeated enrollment
-> therefore keeps one User_ID and opens one wallet of each kind. The platform refuses the same
-> identity with other input, and refuses a repeat that comes more than 30 days later.
->
-> `Q5.3` web_contacts never reuses a contact id, so a person who returns after forget gets a new
-> reference and a new User_ID.
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C5.1 | When are two users the same, and what of the same request twice? | Q5.1 to Q5.3 |
->
 > ### Q6 · What does the service keep, and what must stay private?
 >
 > `Q6.1` **Two subdomains.** The identity subdomain keeps the users: each User_ID and its contact
@@ -191,6 +129,68 @@
 > | C6.3 | Who owns a wallet, and how does a person reach only their own? | Q6.19 |
 > | C6.4 | Which stages does a user now pass through? | Q6.8 |
 > | C6.5 | Which records does forget write? | Q6.2, Q6.3, Q6.9 |
+>
+> ### Q5 · When are two the same?
+>
+> `Q5.2` A request may carry a request identity. When a request arrives again under the same
+> identity, the platform repeats the first outcome, and changes nothing. A repeated enrollment
+> therefore keeps one User_ID and opens one wallet of each kind. The platform refuses the same
+> identity with other input, and refuses a repeat that comes more than 30 days later.
+>
+> `Q5.3` web_contacts never reuses a contact id, so a person who returns after forget gets a new
+> reference and a new User_ID.
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C5.1 | When are two users the same, and what of the same request twice? | Q5.1 to Q5.3 |
+>
+> ### Q3 · Who takes part?
+>
+> | Who | What they do | What they must never be able to do |
+> | --- | --- | --- |
+> | `Q3.1` web_contacts, the contacts service | Asks web_wallet to enroll a person KYC accepted, and to forget a person web_contacts forgot | Learn a User_ID or a wallet address |
+> | `Q3.2` The wallet operator, one of the support staff | Lists the wallets; opens another wallet for a User_ID; closes a forgotten user's wallets by hand | See a user's contact reference; enroll anyone; close an active user's wallet; open or close a wallet of their own |
+>
+> `Q3.4` web_contacts reaches web_wallet through a service request, which the platform relays and
+> names by its sender. It knows web_contacts by its key. The wallet operator is a role: the owner
+> assigns it and revokes it, and a person acts in it only while they hold it.
+>
+> `Q3.6` A wallet operator never opens or closes a wallet of their own, because nobody decides about
+> their own money. Another operator does it.
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C3.1 | Who calls web_wallet, and who must never reach a reference? | Q3.1 to Q3.6 |
+>
+> ### Q4 · How does the interaction start and end?
+>
+> 1. `Q4.4` **Open the three wallets.** The wallet subdomain hears that the user is enrolled, and
+>    opens three wallets under the User_ID, each with a new wallet address: one of kind ETH, one BTC
+>    and one USD. Each opens in a run of its own, by an operation of its own: open ETH wallet, open
+>    BTC wallet and open USD wallet. Each takes the kind as an optional entry that defaults to its
+>    own kind. Each refuses any other kind, for instance with "This operation opens only ETH
+>    wallets."
+> 2. `Q4.7` **Staff upkeep.**
+> 3. `Q4.10` The service refuses a caller who may not perform the operation with "Not authorized."
+> 4. `Q4.11` The service keeps each reference and User_ID exactly as given, and compares them exactly.
+> 5. `Q4.18` **A wallet opens under a known user.** Before web_wallet opens a wallet, it finds the
+>    user the User_ID names. When no active user has it, web_wallet refuses with "No user has this
+>    User_ID." and opens nothing. The check covers all four operations that open a wallet. After
+>    enrollment it always passes, since the event names the user just enrolled.
+>
+> `Q4.12` **Values.** The business may change this value without changing the rules above.
+>
+> | Value | Current setting |
+> | --- | --- |
+> | `Q4.13` Most wallets a list shows | 100 |
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C4.1 | How does enrollment start, what does forget leave, and what does web_contacts hear back? | Q4.1 to Q4.6 |
+> | C4.2 | What may the wallet operator do? | Q4.7 to Q4.10, Q4.14 |
+> | C4.3 | Which settings may the business change? | Q4.12, Q4.13 |
+> | C4.5 | Under which User_ID may a wallet open? | Q4.18 |
+> | C4.6 | What does web_wallet erase, and what stays? | Q4.5, Q4.15 |
 >
 > ### Q7 · Who should hear about it, and what comes next?
 >
@@ -277,7 +277,7 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_wallet
@@ -286,8 +286,12 @@ owner: the web_wallet owner
 owner decides because: web_wallet keeps people's financial identities, so its owner decides every change to its rules.
 federation: web
 trail read by: the wallet operator
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
+
+```yaml
+# ---- What values are valid ----
 
 # A kind is one of: ETH, BTC, USD.
 # Moat: 8 of the 9 workflows. Its reach beyond them is unknown, because exact words name ETH, BTC, USD too.
@@ -301,6 +305,30 @@ Kind:
     ETH: a kind
     EUR: not a kind
   from: [Q2.7, Q4.8, Q6.5, Q10.13]
+
+# ---- What we keep, and how it may change ----
+
+# The identity subdomain keeps each user.
+# It holds the users, each with its User_ID and web_contacts' reference for the person.
+# Moat: every workflow.
+Identity subdomain:
+  category: Definition
+  subdomain:
+    subdomain: identity
+    keeps: [user]
+    holds: the users, each with its User_ID and web_contacts' reference for the person
+  from: [Q2.6, Q6.1]
+
+# The wallet subdomain keeps each wallet.
+# It holds the wallets each User_ID holds.
+# Moat: 7 of the 9 workflows.
+Wallet subdomain:
+  category: Definition
+  subdomain:
+    subdomain: wallet
+    keeps: [wallet]
+    holds: the wallets each User_ID holds
+  from: [Q6.1]
 
 # To open a wallet is to bring it to "open".
 # Moat: 6 of the 9 workflows.
@@ -324,6 +352,7 @@ Close a wallet:
 
 # We keep each user under a User_ID, which we give and which never changes.
 # It is at "active" or "forgotten", and "forgotten" is final.
+# It starts at "active", and may move from "active" to "forgotten".
 # Moat: every workflow.
 User:
   category: Definition
@@ -331,13 +360,16 @@ User:
     record: user
     under: User_ID
     stages: [active, forgotten]
-    final: [forgotten]
+    starts at: active
+    moves:
+      active: [forgotten]
     fields:
       reference: {is: text, always there: until it is erased, personal: person link, names: a person}
   from: [Q2.5, Q4.11, Q6.2, Q6.3, Q6.8, Q6.13]
 
 # We keep each wallet under a wallet address, which we give and which never changes. It belongs to its user.
 # It is at "open" or "closed", and "closed" is final.
+# It starts at "open", and may move from "open" to "closed".
 # Moat: 8 of the 9 workflows.
 Wallet:
   category: Definition
@@ -346,11 +378,43 @@ Wallet:
     under: wallet address
     belongs to: user
     stages: [open, closed]
-    final: [closed]
+    starts at: open
+    moves:
+      open: [closed]
     fields:
       user: {is: a user, always there: "yes"}
       kind: {is: a kind, always there: "yes"}
   from: [Q2.7, Q6.5, Q6.8, Q6.16, Q6.19]
+
+# ---- What is always true of it ----
+
+# Two users must never hold the same reference.
+# Moat: Enroll user.
+One user for each person:
+  category: Constraint
+  unique:
+    record: user
+    field: reference
+  otherwise: "This person is already enrolled."
+  because: each person holds one User_ID
+  examples:
+    web_contacts enrolls a1f4e09c again: refused
+    a1f4e09c once more, after its user was forgotten: allowed, because no user holds it any more
+  from: [Q4.2, Q5.1, Q10.3]
+
+# We must never delete a record.
+# Moat: every workflow.
+No record is deleted:
+  category: Constraint
+  never deleted:
+    what: a record
+  from: [Q6.8]
+```
+
+### Shared rules
+
+```yaml
+# ---- What other words mean, and who is who ----
 
 # The wallet card shows: wallet address, kind, user.
 # Moat: List wallets.
@@ -409,43 +473,7 @@ Person:
     lasts: one request. The platform asks web_contacts each time
   from: [Q3.3, Q3.5, Q9.11]
 
-# The identity subdomain keeps each user.
-# It holds the users, each with its User_ID and web_contacts' reference for the person.
-# Moat: every workflow.
-Identity subdomain:
-  category: Definition
-  subdomain:
-    subdomain: identity
-    keeps: [user]
-    holds: the users, each with its User_ID and web_contacts' reference for the person
-  from: [Q2.6, Q6.1]
-
-# The wallet subdomain keeps each wallet.
-# It holds the wallets each User_ID holds.
-# Moat: 7 of the 9 workflows.
-Wallet subdomain:
-  category: Definition
-  subdomain:
-    subdomain: wallet
-    keeps: [wallet]
-    holds: the wallets each User_ID holds
-  from: [Q6.1]
-
 # ---- What is always true ----
-
-# Two users must never hold the same reference.
-# Moat: Enroll user.
-One user for each person:
-  category: Constraint
-  unique:
-    record: user
-    field: reference
-  otherwise: "This person is already enrolled."
-  because: each person holds one User_ID
-  examples:
-    web_contacts enrolls a1f4e09c again: refused
-    a1f4e09c once more, after its user was forgotten: allowed, because no user holds it any more
-  from: [Q4.2, Q5.1, Q10.3]
 
 # A list must never show more than 100 wallets.
 # Moat: 2 of the 9 workflows.
@@ -465,14 +493,6 @@ No reference in an announcement:
     field: reference
   because: whoever holds it could link a wallet to a person
   from: [Q6.7]
-
-# We must never delete a record.
-# Moat: every workflow.
-No record is deleted:
-  category: Constraint
-  never deleted:
-    what: a record
-  from: [Q6.8]
 
 # ---- What nobody may do or see ----
 

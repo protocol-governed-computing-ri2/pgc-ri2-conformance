@@ -65,6 +65,71 @@
 > | C2.1 | Who may shop, and does the shop take money? | Q2.3, Q2.5 |
 > | C2.2 | What may web_shop ask of another member? | Q2.7 |
 >
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> `Q6.1` **The catalog.** Each item keeps its title and its price.
+>
+> `Q6.3` **The activity trail.** The shop keeps an activity trail, as every domain does. Each
+> request, admitted or refused, adds one entry: who asked, the operation, its position and time, the
+> request identity, the ids of the records it changed, and the outcome. Support staff review it, and
+> nobody changes or removes an entry.
+>
+> `Q6.4` **The debug log.** The platform keeps a debug log for troubleshooting: a line with a timestamp
+> when each run starts, naming the public operation, and one when it ends, with its outcome. It holds
+> no inputs, results or names.
+>
+> `Q6.5` **What stays private.** The shop keeps no name, no email address and no wallet address.
+> Only web_contacts can tell which person its reference names. No event and no result shows a
+> reference, and viewing a unit never shows who ordered it.
+>
+> `Q6.6` **Terms.**
+>
+> | Term | Meaning | Not to be confused with |
+> | --- | --- | --- |
+> | `Q6.7` Catalog | Every item the shop lists | Shelf |
+> | `Q6.8` Item | A thing the shop sells, listed in the catalog with its title and price | Unit |
+> | `Q6.9` Title | The name of an item, as the catalog shows it. No two items share one | Barcode |
+> | `Q6.10` Price | What an item costs, as a whole number of pence, such as `2400` for £24 | Payment |
+> | `Q6.11` Unit | One physical piece of an item, which sells once | Item |
+> | `Q6.12` Barcode | The label that names one unit. No two units share one | Title |
+> | `Q6.16` Shopkeeper | The person who lists items and adds units: one who holds the role `shopkeeper` | Customer |
+> | `Q6.18` Warehouse | The person who picks and ships: one who holds the role `warehouse` | Shopkeeper |
+> | `Q6.19` Activity trail | The list of every request, admitted or refused, in order | Debug log |
+> | `Q6.20` Debug log | The platform's timestamped log of each run's start and end | Activity trail |
+>
+> 1. `Q6.24` **The unit** keeps its barcode and its item, and stays on the shelf's list for good.
+> 2. `Q6.25` **The customer** keeps web_contacts' reference for the person, and nothing else about
+>    them. A wallet address no longer reaches the shop.
+> 3. `Q6.26` **The order** keeps its unit, its customer and its stage: ordered, paid, picked,
+>    shipped or cancelled. A cancelled order stays on record.
+> 4. `Q6.27` The activity trail keeps no contact reference. No event and no list shows one.
+>
+> | Term | Meaning | Not to be confused with |
+> | --- | --- | --- |
+> | `Q6.29` Contact reference | web_contacts' own reference for a person, which it gives web_shop alone | The reference web_wallet gets for the same person |
+> | `Q6.30` Customer | A shopper who joined the shop | Shopper |
+> | `Q6.31` Shopper | A person who signed in, and for whom web_contacts vouches because they hold a wallet | Customer |
+> | `Q6.32` Order | A customer's claim on one unit. As an input, its id | Unit |
+> | `Q6.33` Stage | Where an order stands: ordered, paid, picked, shipped or cancelled | Status |
+> | `Q6.34` Shelf | The units the shop holds | Catalog |
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C6.1 | What does the shop keep about a unit and a customer, and what stays private? | Q6.1, Q6.3 to Q6.5, Q6.24 to Q6.26 |
+> | C6.2 | Which words could a reader take two ways? | Q6.6 to Q6.12, Q6.16, Q6.18 to Q6.20 |
+> | C6.3 | Which record keeps what, and what stays private? | Q6.24 to Q6.27 |
+> | C6.4 | Which words change their meaning? | Q6.29 to Q6.34 |
+>
+> ### Q5 · When are two the same?
+>
+> `Q5.1` Two items are the same when their titles are the same. Two units are the same when their
+> barcodes are the same, and each of these comparisons ignores letter case and the spaces at either
+> end. Two customers are the same when their contact references match exactly.
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C5.1 | When are two items, units or customers the same? | Q5.1 |
+>
 > ### Q3 · Who takes part?
 >
 > | Who | What they do | What they must never be able to do |
@@ -129,71 +194,6 @@
 > | C4.2 | What does a person do before they order, and whose orders do they reach? | Q4.40 to Q4.45 |
 > | C4.3 | How does an order end? | Q4.46 to Q4.48 |
 > | C4.4 | Who sees which orders? | Q4.49 to Q4.51 |
->
-> ### Q5 · When are two the same?
->
-> `Q5.1` Two items are the same when their titles are the same. Two units are the same when their
-> barcodes are the same, and each of these comparisons ignores letter case and the spaces at either
-> end. Two customers are the same when their contact references match exactly.
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C5.1 | When are two items, units or customers the same? | Q5.1 |
->
-> ### Q6 · What does the service keep, and what must stay private?
->
-> `Q6.1` **The catalog.** Each item keeps its title and its price.
->
-> `Q6.3` **The activity trail.** The shop keeps an activity trail, as every domain does. Each
-> request, admitted or refused, adds one entry: who asked, the operation, its position and time, the
-> request identity, the ids of the records it changed, and the outcome. Support staff review it, and
-> nobody changes or removes an entry.
->
-> `Q6.4` **The debug log.** The platform keeps a debug log for troubleshooting: a line with a timestamp
-> when each run starts, naming the public operation, and one when it ends, with its outcome. It holds
-> no inputs, results or names.
->
-> `Q6.5` **What stays private.** The shop keeps no name, no email address and no wallet address.
-> Only web_contacts can tell which person its reference names. No event and no result shows a
-> reference, and viewing a unit never shows who ordered it.
->
-> `Q6.6` **Terms.**
->
-> | Term | Meaning | Not to be confused with |
-> | --- | --- | --- |
-> | `Q6.7` Catalog | Every item the shop lists | Shelf |
-> | `Q6.8` Item | A thing the shop sells, listed in the catalog with its title and price | Unit |
-> | `Q6.9` Title | The name of an item, as the catalog shows it. No two items share one | Barcode |
-> | `Q6.10` Price | What an item costs, as a whole number of pence, such as `2400` for £24 | Payment |
-> | `Q6.11` Unit | One physical piece of an item, which sells once | Item |
-> | `Q6.12` Barcode | The label that names one unit. No two units share one | Title |
-> | `Q6.16` Shopkeeper | The person who lists items and adds units: one who holds the role `shopkeeper` | Customer |
-> | `Q6.18` Warehouse | The person who picks and ships: one who holds the role `warehouse` | Shopkeeper |
-> | `Q6.19` Activity trail | The list of every request, admitted or refused, in order | Debug log |
-> | `Q6.20` Debug log | The platform's timestamped log of each run's start and end | Activity trail |
->
-> 1. `Q6.24` **The unit** keeps its barcode and its item, and stays on the shelf's list for good.
-> 2. `Q6.25` **The customer** keeps web_contacts' reference for the person, and nothing else about
->    them. A wallet address no longer reaches the shop.
-> 3. `Q6.26` **The order** keeps its unit, its customer and its stage: ordered, paid, picked,
->    shipped or cancelled. A cancelled order stays on record.
-> 4. `Q6.27` The activity trail keeps no contact reference. No event and no list shows one.
->
-> | Term | Meaning | Not to be confused with |
-> | --- | --- | --- |
-> | `Q6.29` Contact reference | web_contacts' own reference for a person, which it gives web_shop alone | The reference web_wallet gets for the same person |
-> | `Q6.30` Customer | A shopper who joined the shop | Shopper |
-> | `Q6.31` Shopper | A person who signed in, and for whom web_contacts vouches because they hold a wallet | Customer |
-> | `Q6.32` Order | A customer's claim on one unit. As an input, its id | Unit |
-> | `Q6.33` Stage | Where an order stands: ordered, paid, picked, shipped or cancelled | Status |
-> | `Q6.34` Shelf | The units the shop holds | Catalog |
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C6.1 | What does the shop keep about a unit and a customer, and what stays private? | Q6.1, Q6.3 to Q6.5, Q6.24 to Q6.26 |
-> | C6.2 | Which words could a reader take two ways? | Q6.6 to Q6.12, Q6.16, Q6.18 to Q6.20 |
-> | C6.3 | Which record keeps what, and what stays private? | Q6.24 to Q6.27 |
-> | C6.4 | Which words change their meaning? | Q6.29 to Q6.34 |
 >
 > ### Q7 · Who should hear about it, and what comes next?
 >
@@ -274,7 +274,7 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_shop
@@ -285,8 +285,12 @@ owner: the web_shop owner
 owner decides because: The shop takes customers' orders, so its owner decides every change to its rules.
 federation: web
 trail read by: support staff
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
+
+```yaml
+# ---- What values are valid ----
 
 # A price has only digits and no 0 at the start.
 # Moat: 2 of the 13 workflows.
@@ -325,8 +329,22 @@ Same barcode:
     T-001 and t-001: the same
   from: [Q5.1]
 
+# ---- What we keep, and how it may change ----
+
+# The shop subdomain keeps each item, unit, customer and order.
+# It holds the catalog, the units on the shelf with their orders, and the customers.
+# Moat: every workflow.
+Shop subdomain:
+  category: Definition
+  subdomain:
+    subdomain: shop
+    keeps: [item, unit, customer, order]
+    holds: the catalog, the units on the shelf with their orders, and the customers
+  from: [Q6.1, Q6.24, Q6.25, Q6.26]
+
 # We keep each item under an item id, which we give and which never changes.
 # It is at "listed", and "listed" is final.
+# It starts at "listed".
 # Moat: 2 of the 13 workflows.
 Item:
   category: Definition
@@ -334,7 +352,7 @@ Item:
     record: item
     under: item id
     stages: [listed]
-    final: [listed]
+    starts at: listed
     fields:
       title: {is: text, always there: "yes"}
       price: {is: a price, always there: "yes"}
@@ -342,6 +360,7 @@ Item:
 
 # We keep each unit under a unit id, which we give and which never changes.
 # It is at "on shelf", and "on shelf" is final.
+# It starts at "on shelf".
 # Moat: 3 of the 13 workflows.
 Unit:
   category: Definition
@@ -349,7 +368,7 @@ Unit:
     record: unit
     under: unit id
     stages: [on shelf]
-    final: [on shelf]
+    starts at: on shelf
     fields:
       barcode: {is: text, always there: "yes"}
       item: {is: an item, always there: "yes"}
@@ -357,6 +376,7 @@ Unit:
 
 # We keep each customer under a customer id, which we give and which never changes.
 # It is at "joined" or "forgotten", and "forgotten" is final.
+# It starts at "joined", and may move from "joined" to "forgotten".
 # Moat: 10 of the 13 workflows.
 Customer:
   category: Definition
@@ -364,13 +384,16 @@ Customer:
     record: customer
     under: customer id
     stages: [joined, forgotten]
-    final: [forgotten]
+    starts at: joined
+    moves:
+      joined: [forgotten]
     fields:
       contact reference: {is: text, always there: until it is erased, personal: person link, names: a shopper}
   from: [Q4.52, Q6.25, Q6.29, Q6.30]
 
 # We keep each order under an order id, which we give and which never changes. It belongs to its customer.
 # It is at "ordered", "paid", "picked", "shipped" or "cancelled", and "shipped" or "cancelled" is final.
+# It starts at "ordered", and may move from "ordered" to "paid" or "cancelled"; from "paid" to "picked"; from "picked" to "shipped".
 # Moat: 8 of the 13 workflows.
 Order:
   category: Definition
@@ -379,11 +402,77 @@ Order:
     under: order id
     belongs to: customer
     stages: [ordered, paid, picked, shipped, cancelled]
-    final: [shipped, cancelled]
+    starts at: ordered
+    moves:
+      ordered: [paid, cancelled]
+      paid: [picked]
+      picked: [shipped]
     fields:
       unit: {is: a unit, always there: "yes"}
       customer: {is: a customer, always there: "yes"}
   from: [Q4.40, Q4.43, Q6.26, Q6.33]
+
+# ---- What is always true of it ----
+
+# Two items must never hold the same title.
+# Moat: Add item.
+One title for each item:
+  category: Constraint
+  unique:
+    record: item
+    field: title
+  otherwise: "This item is already in the catalog."
+  from: [Q4.3, Q4.8, Q5.1]
+
+# Two units must never hold the same barcode.
+# Moat: Add unit.
+One barcode for each unit:
+  category: Constraint
+  unique:
+    record: unit
+    field: barcode
+  otherwise: "A unit already has this barcode."
+  from: [Q4.12, Q4.15, Q5.1]
+
+# Two customers must never hold the same contact reference.
+# Moat: Join the shop.
+One customer for each person:
+  category: Constraint
+  unique:
+    record: customer
+    field: contact reference
+  otherwise: "You have already joined the shop."
+  because: a person joins once
+  from: [Q4.41, Q4.42, Q5.1]
+
+# Two orders must never hold the same unit, while both are at "ordered", "paid", "picked" or "shipped".
+# Moat: 6 of the 13 workflows.
+One live order for each unit:
+  category: Constraint
+  unique:
+    record: order
+    field: unit
+    while at: [ordered, paid, picked, shipped]
+  otherwise: "This unit is already ordered."
+  because: each unit sells once
+  examples:
+    a unit whose order was cancelled: anybody may order it again
+    a unit whose order shipped: nobody orders it again
+  from: [Q2.3, Q4.17, Q4.44, Q4.46]
+
+# We must never delete a record.
+# Moat: every workflow.
+No record is deleted:
+  category: Constraint
+  never deleted:
+    what: a record
+  from: [Q4.53, Q6.24, Q6.26]
+```
+
+### Shared rules
+
+```yaml
+# ---- What other words mean, and who is who ----
 
 # The unit card shows: item, barcode.
 # Moat: View unit.
@@ -455,64 +544,7 @@ web_contacts:
     lasts: one message
   from: [Q3.9]
 
-# The shop subdomain keeps each item, unit, customer and order.
-# It holds the catalog, the units on the shelf with their orders, and the customers.
-# Moat: every workflow.
-Shop subdomain:
-  category: Definition
-  subdomain:
-    subdomain: shop
-    keeps: [item, unit, customer, order]
-    holds: the catalog, the units on the shelf with their orders, and the customers
-  from: [Q6.1, Q6.24, Q6.25, Q6.26]
-
 # ---- What is always true ----
-
-# Two items must never hold the same title.
-# Moat: Add item.
-One title for each item:
-  category: Constraint
-  unique:
-    record: item
-    field: title
-  otherwise: "This item is already in the catalog."
-  from: [Q4.3, Q4.8, Q5.1]
-
-# Two units must never hold the same barcode.
-# Moat: Add unit.
-One barcode for each unit:
-  category: Constraint
-  unique:
-    record: unit
-    field: barcode
-  otherwise: "A unit already has this barcode."
-  from: [Q4.12, Q4.15, Q5.1]
-
-# Two customers must never hold the same contact reference.
-# Moat: Join the shop.
-One customer for each person:
-  category: Constraint
-  unique:
-    record: customer
-    field: contact reference
-  otherwise: "You have already joined the shop."
-  because: a person joins once
-  from: [Q4.41, Q4.42, Q5.1]
-
-# Two orders must never hold the same unit, while both are at "ordered", "paid", "picked" or "shipped".
-# Moat: 6 of the 13 workflows.
-One live order for each unit:
-  category: Constraint
-  unique:
-    record: order
-    field: unit
-    while at: [ordered, paid, picked, shipped]
-  otherwise: "This unit is already ordered."
-  because: each unit sells once
-  examples:
-    a unit whose order was cancelled: anybody may order it again
-    a unit whose order shipped: nobody orders it again
-  from: [Q2.3, Q4.17, Q4.44, Q4.46]
 
 # A list must never show more than 100 orders.
 # Moat: 2 of the 13 workflows.
@@ -532,14 +564,6 @@ No reference in an announcement:
     field: contact reference
   because: whoever holds it could link an order to a person
   from: [Q6.5, Q6.27]
-
-# We must never delete a record.
-# Moat: every workflow.
-No record is deleted:
-  category: Constraint
-  never deleted:
-    what: a record
-  from: [Q4.53, Q6.24, Q6.26]
 
 # ---- What nobody may do or see ----
 

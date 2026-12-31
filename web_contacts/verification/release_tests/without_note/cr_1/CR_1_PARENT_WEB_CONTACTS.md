@@ -27,15 +27,20 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_contacts
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
+
+```yaml
+# ---- What we keep, and how it may change ----
 
 # We keep each contact under a contact id, which we give and which never changes.
 # It is at "awaiting notice", "registered", "notice failed", "notice uncertain" or "deleted", and "deleted" is final.
+# It starts at "awaiting notice", and may move from "awaiting notice" to "registered", "notice failed" or "notice uncertain"; from "notice failed" to "awaiting notice"; from "notice uncertain" to "notice failed"; from any other stage to "deleted".
 # Moat: every workflow.
 Contact:
   category: Definition
@@ -43,7 +48,12 @@ Contact:
     record: contact
     under: contact id
     stages: [awaiting notice, registered, notice failed, notice uncertain, deleted]
-    final: [deleted]
+    starts at: awaiting notice
+    moves:
+      awaiting notice: [registered, notice failed, notice uncertain]
+      notice failed: [awaiting notice]
+      notice uncertain: [notice failed]
+      any other stage: [deleted]
     fields:
       first name: {is: a name, always there: "yes", personal: names}
       middle name: {is: a name, always there: "no", personal: names}
@@ -56,6 +66,11 @@ Contact:
       wallet address: {is: text, always there: "no", personal: wallet link}
       phone: {is: text, always there: "no", personal: contact details}
   from: [Q6.1, Q6.2]
+```
+
+### Shared rules
+
+```yaml
 ```
 
 ### Where test cases start

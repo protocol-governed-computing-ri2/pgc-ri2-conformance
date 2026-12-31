@@ -8,6 +8,6 @@ closure:
   policy:
 candidates:
   - {identity: web_fun::DPAU_WEB_FUN, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_FUN.yaml, sha256: cd2611dd0725cce18af67ebae77f521eaa583643b9df46b56a5eaa9ce3e55861}
-  - {identity: web_fun::DPCN_WEB_FUN, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_FUN.yaml, sha256: 1398433536a7bc745d2b9003dcbcc1867b47094748118a82d8051626b2c80993}
+  - {identity: web_fun::DPCN_WEB_FUN, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_FUN.yaml, sha256: b5d46e9cafe91f939132dc7509a512f63038faffe4f21ed7106101bfea608cbc}
   - {identity: web_fun::DPNP_WEB_FUN, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_FUN.yaml, sha256: b915026c6f3109c799d36abc09128eee2075ae519bbc8ba8fb509a7905c3678b}
   - {identity: web_fun::DPSD_COLLATZ_CONJECTURE, file: ../registry/domain-policy/SUBDOMAIN/DPSD_COLLATZ_CONJECTURE.yaml, sha256: fc72bc65be7a1358e3c61a0c202522d8b2b76ac889494d14dca20a094b103564}

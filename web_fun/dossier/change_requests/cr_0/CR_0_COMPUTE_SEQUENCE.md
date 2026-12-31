@@ -167,7 +167,7 @@ They see · nobody can tell:
   from: [Q6.3]
 
 # ---- Shared rules that also apply ----
-# With every workflow: Positive integer · Sequence · Result · The result log · The log only grows · Nothing of a result in an announcement · Nobody starts a workflow without a grant.
+# With every workflow: Positive integer · The log only grows · Sequence · Result · The result log · Nothing of a result in an announcement · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

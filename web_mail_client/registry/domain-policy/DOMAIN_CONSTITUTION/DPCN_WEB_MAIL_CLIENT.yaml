@@ -52,11 +52,12 @@ declaration:
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: RDEF/the_mail_server, digest: 730a75d253348dcf3ebf3467135b9046609d1878f4963dc797605379877b1503}
       - {rule: RDEF/page, digest: 19ae95f9badb4a6cf06bda27e854e5678fa66c01c9e6095ecb48f65fdc2b0afa}
       - {rule: RDEF/message_id, digest: b258f40a9085b630ee9d5c55e634288b569d3b613ac82c1af147714bced95345}
       - {rule: RDEF/mark, digest: 78138650efce19efc2e40bc3d07a206e6f61a174abd7593db978915c9283ad18}
       - {rule: RDEF/list_of_addresses, digest: 8aee3d0b2184be0d0efa11666cd19d2b7b0f6e2aa1214fe5147003be743e799b}
+      - {rule: RDEF/mailbox_subdomain, digest: 3faa26f2777e6a0e84eef487daa0bab36a9f1993282f78bbdb7bf375c11b0651}
+      - {rule: RDEF/the_mail_server, digest: 730a75d253348dcf3ebf3467135b9046609d1878f4963dc797605379877b1503}
       - {rule: RDEF/message, digest: 5f99e5368f1e37be2d593b6679cad87ec70c66a7fd7f4066b726fe1c6c753adb}
       - {rule: RDEF/message_line, digest: 5148bbeedd89241e0e7306d740d60a8f7ccb4498f19cc5df76fac1b41b569a04}
       - {rule: RDEF/whole_message, digest: d12f55dcaaeb8f8fb59cb7dd4f7669b5756d5bee615054af772f9f3b4bb79f9a}
@@ -64,7 +65,6 @@ declaration:
       - {rule: RDEF/wallet_notice, digest: 3b10057712914955406af76cca9b95d338e74699a46a5c44a0bd19600ffc834e}
       - {rule: RDEF/mailbox_owner, digest: 5425ead585d6c6b29bf0300c69e597a5da1e0278652ecc7cd62fef980d5f7d0a}
       - {rule: RDEF/web_contacts, digest: 1e9db356f141062198cfa754b66ca14a33198188983e32e0e069748566a8c020}
-      - {rule: RDEF/mailbox_subdomain, digest: 3faa26f2777e6a0e84eef487daa0bab36a9f1993282f78bbdb7bf375c11b0651}
       - {rule: RCON/messages_to_a_page, digest: 9d09e490e55380ad3da16a7fecc98e13dba06b825c747a7e0a7daa274bb4b84e}
       - rule: RCON/nothing_of_a_message_in_an_announcement
         digest: a20ac38efb54ff3da0a0263f224e8c44d1a35ca3abe27064a6750ee654d3664a

@@ -8,6 +8,6 @@ closure:
   policy:
 candidates:
   - {identity: web_mail_client::DPAU_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_MAIL_CLIENT.yaml, sha256: 23ab9e097630a03bb4e7d4daa354e59889f4e699464956f4c8871a7ac32918bc}
-  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: 9425f560c535da10cd31897a11f3b2f120b44d800aea2b568936b54c8c8b26d8}
+  - {identity: web_mail_client::DPCN_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_MAIL_CLIENT.yaml, sha256: 91cb5c646e6e197de221e5b68da10b8def480e44ad71237481e5f6e5661c06c3}
   - {identity: web_mail_client::DPNP_WEB_MAIL_CLIENT, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_MAIL_CLIENT.yaml, sha256: d14d833ce0e163ba141cf7101cdfdbdbb4fc3e08c88e840b2a8f1eb141f911c4}
   - {identity: web_mail_client::DPSD_WEB_MAIL_CLIENT, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WEB_MAIL_CLIENT.yaml, sha256: aa7e0d602b4de807a7c644cf5d252fd375bc1d24ecf3625ad7e0ffdd87dc9fcc}

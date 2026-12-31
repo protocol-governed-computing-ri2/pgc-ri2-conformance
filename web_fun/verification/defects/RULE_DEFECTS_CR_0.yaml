@@ -67,7 +67,7 @@ rules:
     says: "the platform has lost it by then"
   a log that may lose an entry:
     in: CR_0_PARENT_WEB_FUN.md
-    from: "The log only grows:\n  category: Constraint\n  never deleted:\n    what: an entry of the result log\n  because: a person cleans up the log by hand\n  from: [Q5.1, Q6.1]\n\n"
+    from: "The log only grows:\n  category: Constraint\n  never deleted:\n    what: an entry of the result log\n  because: a person cleans up the log by hand\n  from: [Q5.1, Q6.1]\n"
     to: ""
     says: "no rule says that we never delete an entry of it"
   a lost entry that claims nothing was done:

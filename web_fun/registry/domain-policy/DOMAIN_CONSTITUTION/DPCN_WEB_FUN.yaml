@@ -32,12 +32,12 @@ declaration:
     rules: web_fun::RULES_WEB_FUN
     from:
       - {rule: RDEF/positive_integer, digest: d1d65466aae77b8ab4f17f960d9ee454bfd8f3f053f21d676c890c2389687129}
+      - {rule: RDEF/collatz_subdomain, digest: 6a5030055517c318625c7839f3ac77d5fc333f6aa96d62c2b6595fb66051a1af}
+      - {rule: RCON/the_log_only_grows, digest: b8dff98644e4a91a8a318107e08ad94de15daa2286253c2081607ddcb7fd880b}
       - {rule: RDEF/sequence, digest: c272ab0813febd53d56b275f2ee63a3f9b71d557cce045eb96e508d991ed2d09}
       - {rule: RDEF/result, digest: 830f73bcc7dcf49eb6ad873a3b2a14bb5f805eb02b8f60936dfc81f2090de62e}
       - {rule: RDEF/the_result_log, digest: 03d0f17035ca0cbeacad86b2e59751fb9ae21834b91afa9eff34b9baaa3f3edb}
       - {rule: RDEF/collatz_user, digest: 7388de7e0f15dda3244dffa1817df771f662146673e225ff1070542aa959e84f}
-      - {rule: RDEF/collatz_subdomain, digest: 6a5030055517c318625c7839f3ac77d5fc333f6aa96d62c2b6595fb66051a1af}
-      - {rule: RCON/the_log_only_grows, digest: b8dff98644e4a91a8a318107e08ad94de15daa2286253c2081607ddcb7fd880b}
       - rule: RCON/nothing_of_a_result_in_an_announcement
         digest: f0e356b6e6952d0bead37a4c913cf724449e78775052dd325888145ea7655357
       - rule: RBAN/nobody_starts_a_workflow_without_a_grant
