@@ -29,7 +29,7 @@ bash pgc-ri2-conformance/web_fun/serve.sh
 
 It prints the address of the page, who may sign in, and where the sign-in link waits. Choose
 **Compute sequence**. Start at 7 with an empty budget: the sequence reaches 1 in 16 steps,
-and its largest value is 52. Start at 27 with a budget of 50: the run stops at the budget, at 566.
+and its largest value is 52. The page draws the sequence as a graph, above its numbers. Start at 27 with a budget of 50: the run stops at the budget, at 566.
 Ctrl-C stops the server. Set `PORT` to use another port.
 
 A result adds one entry to `data/web_fun/result_log`: the start, the step budget, the
