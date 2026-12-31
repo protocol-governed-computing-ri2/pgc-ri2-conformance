@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: open_wallet
     inputs:
-      kind: {holds: text, required: true}
+      kind: {holds: text, required: true, word: rdef_kind}
       user: {holds: reference, of: web_wallet::DPRT_USER, required: true}
     reads: [web_wallet::DPRT_USER]
     affects:
@@ -56,6 +56,10 @@ declaration:
       on:
         - {outcome: created, next: {end: wallet_opened}}
         - {outcome: [duplicate, refused], next: {end: refused}}
+  GD:
+    - step: check_open_wallet
+      tests:
+        - {guard: rdef_kind, constitution: web_wallet::DPCN_WEB_WALLET, entries: [kind]}
   TE:
     - {outcome: wallet_opened, result_class: accepted, says: The wallet is open.}
     - {outcome: refused_user_not_active, result_class: refused, says: No user has this User_ID.}

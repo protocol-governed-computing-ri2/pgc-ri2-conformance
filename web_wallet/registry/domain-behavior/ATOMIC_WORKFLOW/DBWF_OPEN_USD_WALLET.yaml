@@ -62,6 +62,10 @@ declaration:
       on:
         - {outcome: created, next: {end: usd_wallet_opened}}
         - {outcome: [duplicate, refused], next: {end: refused}}
+  GD:
+    - step: check_open_usd_wallet
+      tests:
+        - {guard: kind, check: "kind == 'USD'", says: This operation opens only USD wallets.}
   TE:
     - {outcome: usd_wallet_opened, result_class: accepted, says: The USD wallet is open.}
     - {outcome: refused_user_not_active, result_class: refused, says: No user has this User_ID.}

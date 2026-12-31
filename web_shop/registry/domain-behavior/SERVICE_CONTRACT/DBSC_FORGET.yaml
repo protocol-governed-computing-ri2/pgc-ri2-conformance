@@ -11,9 +11,6 @@ declaration:
   service: forget
   delivery: queued
   reply_within: 3600
-  rule:
-    constitution: web_shop::DPCN_WEB_SHOP
-    requirement: forget_customer_rtrg_web_contacts_asks
   takes:
     reference: {holds: text, required: true}
   replies:

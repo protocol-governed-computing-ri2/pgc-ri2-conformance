@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: add_item
     inputs:
-      price: {holds: text, required: true}
+      price: {holds: text, required: true, word: rdef_price}
       title: {holds: text, required: true}
     affects:
       - {target: web_shop::DPRT_ITEM, change: created, to: listed}
@@ -47,6 +47,11 @@ declaration:
         - {outcome: created, next: {end: item_added}}
         - {outcome: duplicate, next: {end: refused_title_not_free}}
         - {outcome: refused, next: {end: refused}}
+  GD:
+    - step: check_add_item
+      tests:
+        - {guard: title, check: "title != ''", says: An item needs a title.}
+        - {guard: rdef_price, constitution: web_shop::DPCN_WEB_SHOP, entries: [price]}
   TE:
     - {outcome: item_added, result_class: accepted, says: The item is listed.}
     - {outcome: refused_title_not_free, result_class: refused, says: This item is already in the catalog.}

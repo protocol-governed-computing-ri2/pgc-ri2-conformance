@@ -11,9 +11,6 @@ declaration:
   service: registration
   delivery: interactive
   reply_within: 30
-  rule:
-    constitution: web_contacts::DPCN_WEB_CONTACTS
-    requirement: verify_person_rtrg_web_fun_asks
   takes:
     current_email: {holds: text, required: true}
   replies:

@@ -56,6 +56,10 @@ declaration:
         - {outcome: created, next: {end: unit_added}}
         - {outcome: duplicate, next: {end: refused_barcode_not_free}}
         - {outcome: refused, next: {end: refused}}
+  GD:
+    - step: check_add_unit
+      tests:
+        - {guard: barcode, check: "barcode != ''", says: A unit needs a barcode.}
   TE:
     - {outcome: unit_added, result_class: accepted, says: The unit is on the shelf.}
     - {outcome: refused_barcode_not_free, result_class: refused, says: A unit already has this barcode.}

@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: open_message
     inputs:
-      message: {holds: text, required: true}
+      message: {holds: text, required: true, word: rdef_message_id}
   operation_identity: web_mail_client.open_message
   refuses_with: Not authorized.
   returns:
@@ -51,6 +51,10 @@ declaration:
         - {outcome: no_such_message, next: {end: no_such_message}}
         - {outcome: password_refused, next: {end: password_refused}}
         - {outcome: no_answer, next: {end: no_answer}}
+  GD:
+    - step: check_open_message
+      tests:
+        - {guard: rdef_message_id, constitution: web_mail_client::DPCN_WEB_MAIL_CLIENT, entries: [message]}
   TE:
     - {outcome: message_opened, result_class: accepted}
     - {outcome: no_such_message, result_class: refused, says: No such message.}

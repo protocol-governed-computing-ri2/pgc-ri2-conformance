@@ -225,7 +225,7 @@
     }
    ],
    "given": null,
-   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#list_inbox_rdef_page",
+   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#rdef_page",
    "mailbox": {
     "place": "mailbox",
     "given": {
@@ -266,7 +266,7 @@
     }
    ],
    "given": null,
-   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#list_inbox_rdef_page",
+   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#rdef_page",
    "mailbox": {
     "place": "mailbox",
     "given": {
@@ -689,7 +689,7 @@
     }
    ],
    "given": null,
-   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#open_message_rdef_message_id",
+   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#rdef_message_id",
    "mailbox": {
     "place": "mailbox",
     "given": {
@@ -758,7 +758,7 @@
     }
    ],
    "given": null,
-   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#open_message_rdef_message_id",
+   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#rdef_message_id",
    "mailbox": {
     "place": "mailbox",
     "given": {
@@ -1330,7 +1330,7 @@
     }
    ],
    "given": null,
-   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#mark_message_rdef_message_id",
+   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#rdef_message_id",
    "mailbox": {
     "place": "mailbox",
     "given": {
@@ -1400,7 +1400,7 @@
     }
    ],
    "given": null,
-   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#mark_message_rdef_mark",
+   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#rdef_mark",
    "mailbox": {
     "place": "mailbox",
     "given": {
@@ -1752,7 +1752,7 @@
     }
    ],
    "given": null,
-   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#send_message_rdef_list_of_addresses",
+   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#rdef_list_of_addresses",
    "mailbox": {
     "place": "mailbox",
     "given": {
@@ -1794,7 +1794,7 @@
     }
    ],
    "given": null,
-   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#send_message_rdef_list_of_addresses",
+   "stops_at": "web_mail_client::DPCN_WEB_MAIL_CLIENT#rdef_list_of_addresses",
    "mailbox": {
     "place": "mailbox",
     "given": {

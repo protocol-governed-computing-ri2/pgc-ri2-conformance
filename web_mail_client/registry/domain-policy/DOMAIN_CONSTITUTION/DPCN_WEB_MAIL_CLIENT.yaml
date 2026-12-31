@@ -10,78 +10,45 @@ envelope:
 declaration:
   restates:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
-    digest: 7baa4eab123f73ead7fb28706b312770b5121b78b3133163756745be80fa495c
+    digest: 0a129c4552f6d48f7ed395b9710a2aa237efe19ce06e30ed73c4d64cbd1f00f2
   applies_to: [domain_behavior]
   enforcement:
-    - requirement: list_inbox_rdef_page
+    - requirement: rdef_mark
       checked: execution
-      refuses_when: list_inbox_rdef_page
-      evidence: observational
-      title: A page has only digits and no 0 at the start between any spaces.
-    - requirement: open_message_rdef_message_id
-      checked: execution
-      refuses_when: open_message_rdef_message_id
-      evidence: observational
-      title: A message id has only digits and no 0 at the start.
-    - requirement: mark_message_rdef_mark
-      checked: execution
-      refuses_when: mark_message_rdef_mark
+      refuses_when: rdef_mark
       evidence: observational
       title: "A mark is one of: read, unread, flagged, unflagged."
-    - requirement: mark_message_rdef_message_id
+    - requirement: rdef_page
       checked: execution
-      refuses_when: mark_message_rdef_message_id
+      refuses_when: rdef_page
+      evidence: observational
+      title: A page has only digits and no 0 at the start between any spaces.
+    - requirement: rdef_message_id
+      checked: execution
+      refuses_when: rdef_message_id
       evidence: observational
       title: A message id has only digits and no 0 at the start.
-    - requirement: send_message_rdef_list_of_addresses
+    - requirement: rdef_list_of_addresses
       checked: execution
-      refuses_when: send_message_rdef_list_of_addresses
+      refuses_when: rdef_list_of_addresses
       evidence: observational
       title: A list of addresses has an email address at the start.
-    - requirement: send_notice_rtrg_notice
-      checked: execution
-      evidence: observational
-      title: "It starts when web_contacts asks for \"notice\", giving the reference, and we answer within 10 minutes."
-      reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
-    - requirement: send_notice_rtrg_wallet_notice
-      checked: execution
-      evidence: observational
-      title: "It starts when web_contacts asks for \"wallet notice\", giving the reference, and we answer within 10 minutes."
-      reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
   conditions:
-    - condition: list_inbox_rdef_page
-      over: request
-      operation: list_inbox
-      check: "page.matches('^ *[1-9][0-9]* *$')"
-      says: "'No such page.'"
-    - condition: open_message_rdef_message_id
-      over: request
-      operation: open_message
-      check: "message.matches('^[1-9][0-9]*$')"
-      says: "'No such message.'"
-    - condition: mark_message_rdef_mark
-      over: request
-      operation: mark_message
-      check: "(mark == 'read' || mark == 'unread' || mark == 'flagged' || mark == 'unflagged')"
+    - condition: rdef_mark
+      over: value
+      check: "value == 'read' || value == 'unread' || value == 'flagged' || value == 'unflagged'"
       says: "'Choose read, unread, flagged or unflagged.'"
-    - condition: mark_message_rdef_message_id
-      over: request
-      operation: mark_message
-      check: "message.matches('^[1-9][0-9]*$')"
-      says: "'No such message.'"
-    - condition: send_message_rdef_list_of_addresses
-      over: request
-      operation: send_message
-      check: "to.matches('^ *[^@ ,]+@[^@ ,]+')"
+    - {condition: rdef_page, over: value, check: "value.matches('^ *[1-9][0-9]* *$')", says: "'No such page.'"}
+    - {condition: rdef_message_id, over: value, check: "value.matches('^[1-9][0-9]*$')", says: "'No such message.'"}
+    - condition: rdef_list_of_addresses
+      over: value
+      check: "value.matches('^ *[^@ ,]+@[^@ ,]+')"
       says: "'Enter at least one email address.'"
   capabilities:
     required: [list_inbox, open_message, mark_message, send_message, send_notice]
     permitted: []
   facts_needed:
-    - {operation: list_inbox, facts: [controls_the_address]}
-    - {operation: open_message, facts: [controls_the_address]}
-    - {operation: mark_message, facts: [controls_the_address]}
-    - {operation: send_message, facts: [controls_the_address]}
+    - {facts: [controls_the_address], operations: [list_inbox, open_message, mark_message, send_message]}
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:

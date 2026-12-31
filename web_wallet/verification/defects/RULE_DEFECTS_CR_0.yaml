@@ -123,6 +123,10 @@ rules:
     to: "    number: a hundred\n"
     says: "this is no number"
 artifacts:
+  a workflow that drops the guard it holds for itself:
+    in: DBWF_OPEN_ETH_WALLET
+    from: "check: \"kind == 'ETH'\""
+    to: "check: \"kind != ''\""
   a person's list without their user:
     in: DBWF_LIST_MY_WALLETS
     from: "      account: {record_type: web_wallet::DPRT_USER, field: reference, if_none: refuse}\n"
@@ -145,10 +149,10 @@ artifacts:
     to: "at_most: 3"
   a wallet operator who opens their own USD wallet:
     in: DPCN_WEB_WALLET
-    from: "operations: [open_usd_wallet]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator."
-    to: "operations: [open_usd_wallet]\n      own_record: allowed"
+    from: "operations: [open_wallet, open_eth_wallet, open_btc_wallet, open_usd_wallet, close_wallets]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator."
+    to: "operations: [open_wallet, open_eth_wallet, open_btc_wallet, close_wallets]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator.\n    - {requirement: rban_nobody_opens_or_closes_their_own_wallet, operations: [open_usd_wallet], own_record: allowed}"
   a blank reference that enrolls somebody:
-    in: DPCN_WEB_WALLET
+    in: DBWF_ENROLL_USER
     from: "check: \"reference != ''\""
     to: "check: \"reference != 'nothing'\""
   an active user whose wallets close:

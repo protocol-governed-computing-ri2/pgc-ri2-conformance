@@ -10,29 +10,14 @@ envelope:
 declaration:
   restates:
     rules: web_shop::RULES_WEB_SHOP
-    digest: b68ceb4353125de4f91094b145f161368de2299b0b3e3a2df102f60087d396a9
+    digest: d300c39f066d2b7be091fcfb9113c4755b4154e44110fb16004b7f61f39a72b0
   applies_to: [domain_behavior]
   enforcement:
-    - requirement: add_item_rgua_title
+    - requirement: rdef_price
       checked: execution
-      refuses_when: add_item_rgua_title
-      evidence: observational
-      title: The title must be given.
-    - requirement: add_item_rdef_price
-      checked: execution
-      refuses_when: add_item_rdef_price
+      refuses_when: rdef_price
       evidence: observational
       title: A price has only digits and no 0 at the start.
-    - requirement: add_unit_rgua_barcode
-      checked: execution
-      refuses_when: add_unit_rgua_barcode
-      evidence: observational
-      title: The barcode must be given.
-    - requirement: forget_customer_rtrg_web_contacts_asks
-      checked: execution
-      evidence: observational
-      title: "It starts when web_contacts asks for \"forget\", giving the contact reference, and we answer within 1 hour."
-      reason: "web_contacts forgot the person, and we trust that decision"
     - requirement: pick_order_rgnt_warehouse
       checked: execution
       evidence: observational
@@ -59,37 +44,16 @@ declaration:
       title: A shopper may learn that another customer holds the same contact reference.
       reason: the shopper learns that they can order at once
   conditions:
-    - condition: add_item_rgua_title
-      over: request
-      operation: add_item
-      check: "title != ''"
-      says: "'An item needs a title.'"
-    - condition: add_item_rdef_price
-      over: request
-      operation: add_item
-      check: "price.matches('^[1-9][0-9]*$')"
+    - condition: rdef_price
+      over: value
+      check: "value.matches('^[1-9][0-9]*$')"
       says: "'A price is a whole number of pence, such as 2400.'"
-    - condition: add_unit_rgua_barcode
-      over: request
-      operation: add_unit
-      check: "barcode != ''"
-      says: "'A unit needs a barcode.'"
   capabilities:
     required: [add_item, add_unit, place_order, pay_order, pick_order, ship_order, cancel_order, expire_order, forget_customer, view_unit, list_orders, list_my_orders, join_shop]
     permitted: []
   facts_needed:
-    - {operation: add_item, facts: [controls_the_address]}
-    - {operation: add_unit, facts: [controls_the_address]}
-    - {operation: place_order, facts: [controls_the_address]}
-    - {operation: pay_order, facts: [controls_the_address]}
-    - {operation: pick_order, facts: [controls_the_address]}
-    - {operation: ship_order, facts: [controls_the_address]}
-    - {operation: cancel_order, facts: [controls_the_address]}
-    - {operation: expire_order, facts: [controls_the_address]}
-    - {operation: view_unit, facts: [controls_the_address]}
-    - {operation: list_orders, facts: [controls_the_address]}
-    - {operation: list_my_orders, facts: [controls_the_address]}
-    - {operation: join_shop, facts: [controls_the_address]}
+    - facts: [controls_the_address]
+      operations: [add_item, add_unit, place_order, pay_order, pick_order, ship_order, cancel_order, expire_order, view_unit, list_orders, list_my_orders, join_shop]
   separations:
     - {requirement: pick_order_rgnt_warehouse, operations: [pick_order], own_record: allowed}
     - {requirement: ship_order_rgnt_warehouse, operations: [ship_order], own_record: allowed}

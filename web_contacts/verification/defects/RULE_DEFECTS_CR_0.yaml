@@ -192,5 +192,5 @@ artifacts:
     to: "says: No."
   a name of three letters at most:
     in: DPCN_WEB_CONTACTS
-    from: "size(first_name) <= 100"
-    to: "size(first_name) <= 3"
+    from: "size(value) <= 100"
+    to: "size(value) <= 3"

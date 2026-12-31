@@ -11,9 +11,6 @@ declaration:
   service: pseudonym
   delivery: interactive
   reply_within: 30
-  rule:
-    constitution: web_contacts::DPCN_WEB_CONTACTS
-    requirement: give_pseudonym_rtrg_web_wallet_asks
   takes:
     name: {holds: text, required: true}
   replies:

@@ -10,65 +10,15 @@ envelope:
 declaration:
   restates:
     rules: web_wallet::RULES_WEB_WALLET
-    digest: 2508d24f8538dea3fa04d4e500ed515b9dc507b9cda951f3367c7df0d10c3643
+    digest: 18e92437c9bf2b82b23d62021d9615098ce75a5b9a3ef5754acd427abcb73191
   applies_to: [domain_behavior]
   enforcement:
-    - requirement: enroll_user_rgua_reference
+    - requirement: rdef_kind
       checked: execution
-      refuses_when: enroll_user_rgua_reference
-      evidence: observational
-      title: The reference must be given.
-    - requirement: open_wallet_rdef_kind
-      checked: execution
-      refuses_when: open_wallet_rdef_kind
+      refuses_when: rdef_kind
       evidence: observational
       title: "A kind is one of: ETH, BTC, USD."
-    - requirement: open_eth_wallet_rgua_kind
-      checked: execution
-      refuses_when: open_eth_wallet_rgua_kind
-      evidence: observational
-      title: The kind must be ETH.
-    - requirement: open_btc_wallet_rgua_kind
-      checked: execution
-      refuses_when: open_btc_wallet_rgua_kind
-      evidence: observational
-      title: The kind must be BTC.
-    - requirement: open_usd_wallet_rgua_kind
-      checked: execution
-      refuses_when: open_usd_wallet_rgua_kind
-      evidence: observational
-      title: The kind must be USD.
-    - requirement: enroll_user_rtrg_web_contacts_asks
-      checked: execution
-      evidence: observational
-      title: "It starts when web_contacts asks for \"enroll\", giving the reference, and we answer within 1 hour."
-      reason: "KYC accepted the person at web_contacts, and we trust that decision"
-    - requirement: forget_user_rtrg_web_contacts_asks
-      checked: execution
-      evidence: observational
-      title: "It starts when web_contacts asks for \"forget\", giving the reference, and we answer within 1 hour."
-      reason: "web_contacts forgot the person, and we trust that decision"
-    - requirement: open_wallet_rban_nobody_opens_or_closes_their_own_wallet
-      checked: execution
-      evidence: observational
-      title: Nobody may open a wallet or close a wallet for themselves.
-      reason: nobody decides about their own money
-    - requirement: open_eth_wallet_rban_nobody_opens_or_closes_their_own_wallet
-      checked: execution
-      evidence: observational
-      title: Nobody may open a wallet or close a wallet for themselves.
-      reason: nobody decides about their own money
-    - requirement: open_btc_wallet_rban_nobody_opens_or_closes_their_own_wallet
-      checked: execution
-      evidence: observational
-      title: Nobody may open a wallet or close a wallet for themselves.
-      reason: nobody decides about their own money
-    - requirement: open_usd_wallet_rban_nobody_opens_or_closes_their_own_wallet
-      checked: execution
-      evidence: observational
-      title: Nobody may open a wallet or close a wallet for themselves.
-      reason: nobody decides about their own money
-    - requirement: close_wallets_rban_nobody_opens_or_closes_their_own_wallet
+    - requirement: rban_nobody_opens_or_closes_their_own_wallet
       checked: execution
       evidence: observational
       title: Nobody may open a wallet or close a wallet for themselves.
@@ -79,61 +29,19 @@ declaration:
       title: web_contacts may learn that another user holds the same reference.
       reason: "it gave the reference and asked for the enrollment, so it must hear how the request ended"
   conditions:
-    - condition: enroll_user_rgua_reference
-      over: request
-      operation: enroll_user
-      check: "reference != ''"
-      says: "'The request holds no reference.'"
-    - condition: open_wallet_rdef_kind
-      over: request
-      operation: open_wallet
-      check: "(kind == 'ETH' || kind == 'BTC' || kind == 'USD')"
+    - condition: rdef_kind
+      over: value
+      check: "value == 'ETH' || value == 'BTC' || value == 'USD'"
       says: "'The kind is ETH, BTC or USD.'"
-    - condition: open_eth_wallet_rgua_kind
-      over: request
-      operation: open_eth_wallet
-      check: "kind == 'ETH'"
-      says: "'This operation opens only ETH wallets.'"
-    - condition: open_btc_wallet_rgua_kind
-      over: request
-      operation: open_btc_wallet
-      check: "kind == 'BTC'"
-      says: "'This operation opens only BTC wallets.'"
-    - condition: open_usd_wallet_rgua_kind
-      over: request
-      operation: open_usd_wallet
-      check: "kind == 'USD'"
-      says: "'This operation opens only USD wallets.'"
   capabilities:
     required: [enroll_user, open_wallet, list_wallets, open_eth_wallet, open_btc_wallet, open_usd_wallet, list_my_wallets, forget_user, close_wallets]
     permitted: []
   facts_needed:
-    - {operation: open_wallet, facts: [controls_the_address]}
-    - {operation: list_wallets, facts: [controls_the_address]}
-    - {operation: open_eth_wallet, facts: [controls_the_address]}
-    - {operation: open_btc_wallet, facts: [controls_the_address]}
-    - {operation: open_usd_wallet, facts: [controls_the_address]}
-    - {operation: list_my_wallets, facts: [controls_the_address]}
-    - {operation: close_wallets, facts: [controls_the_address]}
+    - facts: [controls_the_address]
+      operations: [open_wallet, list_wallets, open_eth_wallet, open_btc_wallet, open_usd_wallet, list_my_wallets, close_wallets]
   separations:
-    - requirement: open_wallet_rban_nobody_opens_or_closes_their_own_wallet
-      operations: [open_wallet]
-      own_record: refused
-      says: You may not open or close a wallet of your own. Ask another wallet operator.
-    - requirement: open_eth_wallet_rban_nobody_opens_or_closes_their_own_wallet
-      operations: [open_eth_wallet]
-      own_record: refused
-      says: You may not open or close a wallet of your own. Ask another wallet operator.
-    - requirement: open_btc_wallet_rban_nobody_opens_or_closes_their_own_wallet
-      operations: [open_btc_wallet]
-      own_record: refused
-      says: You may not open or close a wallet of your own. Ask another wallet operator.
-    - requirement: open_usd_wallet_rban_nobody_opens_or_closes_their_own_wallet
-      operations: [open_usd_wallet]
-      own_record: refused
-      says: You may not open or close a wallet of your own. Ask another wallet operator.
-    - requirement: close_wallets_rban_nobody_opens_or_closes_their_own_wallet
-      operations: [close_wallets]
+    - requirement: rban_nobody_opens_or_closes_their_own_wallet
+      operations: [open_wallet, open_eth_wallet, open_btc_wallet, open_usd_wallet, close_wallets]
       own_record: refused
       says: You may not open or close a wallet of your own. Ask another wallet operator.
   disclosures:

@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_0_BEHAVIOR
 name: web_shop.0@signed_federated.0
-baseline: 813c0c4ff507c0443626c7a5a7425fa6b3b7b9fe0e774847e38401d394f2524a
+baseline: dbdb038bd8ad98926b6565090d0babb96f4941ad8a58afd8a2b47567c3fb5ea8
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
@@ -11,9 +11,9 @@ candidates:
   - {identity: web_shop::DBAC_SHOPPER, file: ../registry/domain-behavior/ACTOR/DBAC_SHOPPER.yaml, sha256: 2f667936cc990c7c9cabae14bca9a408b2e1eb773ac4b7c6a47e26cc49274082}
   - {identity: web_shop::DBAC_WAREHOUSE, file: ../registry/domain-behavior/ACTOR/DBAC_WAREHOUSE.yaml, sha256: 8fbdab3451cabf0db879181d53bacd656ee49c63716a4321af186f729676e29f}
   - {identity: web_shop::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: b1eb5045619602a85faa56c2e2457f97d658b83a8163a553d605916305920311}
-  - {identity: web_shop::DBSC_FORGET, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_FORGET.yaml, sha256: c8bcd3cef9ae5dab80385a780c748386b21e811dd8b78f69311c52ec84cf7577}
-  - {identity: web_shop::DBWF_ADD_ITEM, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ADD_ITEM.yaml, sha256: 00f1b105e77046d03a7a1341e7fd8237e7f35bed4a7b1dec2a1844310dbf9614}
-  - {identity: web_shop::DBWF_ADD_UNIT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ADD_UNIT.yaml, sha256: 7d8c9b6485a0de980d8830fc6eba0226505c4edd2a878bd88001c8b551e0b7ca}
+  - {identity: web_shop::DBSC_FORGET, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_FORGET.yaml, sha256: 842bf3e692b012635b5836503bd9482c608233d660764be2588e5623f4df4ff1}
+  - {identity: web_shop::DBWF_ADD_ITEM, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ADD_ITEM.yaml, sha256: 139c1c3df6351f790dfdd8c2bb5d07f3b89aadb10a9a6a18b0d10642f04ec85e}
+  - {identity: web_shop::DBWF_ADD_UNIT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ADD_UNIT.yaml, sha256: 60bd8869da306059ff62d858d223427e205abcd67405467c01ec5751855039bf}
   - {identity: web_shop::DBWF_CANCEL_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CANCEL_ORDER.yaml, sha256: 72edc1cef58121e367e406a5741f0597e261832366cbc44d1760a5b6bc6d2aed}
   - {identity: web_shop::DBWF_EXPIRE_ORDER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_EXPIRE_ORDER.yaml, sha256: de9d2b0c47e8b1bff7cd62e48a11f76291d557bfd6dbb333b5f757c5cc96fa30}
   - {identity: web_shop::DBWF_FORGET_CUSTOMER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_FORGET_CUSTOMER.yaml, sha256: 9269383fe4ca4b9304cb3a56475c4d7df88117e3015e1b23898b9eb68fccfc34}

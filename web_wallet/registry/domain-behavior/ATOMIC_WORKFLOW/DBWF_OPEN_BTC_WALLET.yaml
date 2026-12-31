@@ -62,6 +62,10 @@ declaration:
       on:
         - {outcome: created, next: {end: btc_wallet_opened}}
         - {outcome: [duplicate, refused], next: {end: refused}}
+  GD:
+    - step: check_open_btc_wallet
+      tests:
+        - {guard: kind, check: "kind == 'BTC'", says: This operation opens only BTC wallets.}
   TE:
     - {outcome: btc_wallet_opened, result_class: accepted, says: The BTC wallet is open.}
     - {outcome: refused_user_not_active, result_class: refused, says: No user has this User_ID.}

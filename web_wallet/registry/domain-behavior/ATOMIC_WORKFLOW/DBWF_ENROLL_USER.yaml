@@ -44,6 +44,10 @@ declaration:
         - {outcome: created, next: {end: user_enrolled}}
         - {outcome: duplicate, next: {end: refused_this_person_is_already_enrolled}}
         - {outcome: refused, next: {end: refused}}
+  GD:
+    - step: check_enroll_user
+      tests:
+        - {guard: reference, check: "reference != ''", says: The request holds no reference.}
   TE:
     - {outcome: user_enrolled, result_class: accepted}
     - {outcome: refused_this_person_is_already_enrolled, result_class: refused, says: This person is already enrolled.}

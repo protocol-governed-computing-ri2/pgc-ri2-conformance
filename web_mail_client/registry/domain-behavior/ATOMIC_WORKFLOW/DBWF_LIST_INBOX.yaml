@@ -12,7 +12,7 @@ declaration:
   intent:
     operation: list_inbox
     inputs:
-      page: {holds: text, required: false, when_empty: "1"}
+      page: {holds: text, required: false, when_empty: "1", word: rdef_page}
   operation_identity: web_mail_client.list_inbox
   refuses_with: Not authorized.
   returns:
@@ -43,6 +43,10 @@ declaration:
         - {outcome: no_such_page, next: {end: no_such_page}}
         - {outcome: password_refused, next: {end: password_refused}}
         - {outcome: no_answer, next: {end: no_answer}}
+  GD:
+    - step: check_list_inbox
+      tests:
+        - {guard: rdef_page, constitution: web_mail_client::DPCN_WEB_MAIL_CLIENT, entries: [page]}
   TE:
     - {outcome: inbox_listed, result_class: accepted}
     - {outcome: no_such_page, result_class: refused, says: No such page.}

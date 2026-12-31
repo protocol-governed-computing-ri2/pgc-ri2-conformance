@@ -45,6 +45,10 @@ declaration:
         - {outcome: updated, next: {end: kyc_accepted}}
         - {outcome: [not_found, duplicate, conflict, refused], next: {end: refused}}
         - {outcome: out_of_state, next: {end: refused_contact_not_registered}}
+  GD:
+    - step: check_accept_kyc
+      tests:
+        - {guard: kyc_grounds, check: "kyc_grounds != ''", says: Please enter the KYC grounds.}
   TE:
     - {outcome: kyc_accepted, result_class: accepted, says: "KYC is accepted. web_wallet opens the person's wallets."}
     - outcome: refused_contact_not_registered

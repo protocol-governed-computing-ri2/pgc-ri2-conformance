@@ -13,7 +13,7 @@ declaration:
     operation: change_contact_email
     inputs:
       contact: {by: current_email, holds: reference, of: web_contacts::DPRT_CONTACT, required: true}
-      waiting_email: {holds: text, required: true}
+      waiting_email: {holds: text, required: true, word: rdef_email_address}
     key: contact
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: waiting email, from: registered, to: registered}
@@ -53,6 +53,9 @@ declaration:
         - {outcome: [not_found, duplicate, conflict, refused], next: {end: refused}}
         - {outcome: out_of_state, next: {end: refused_contact_not_registered}}
   GD:
+    - step: check_change_contact_email
+      tests:
+        - {guard: rdef_email_address, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [waiting_email]}
     - step: read_contact
       any_of:
         - {field: current_email, equals: caller}

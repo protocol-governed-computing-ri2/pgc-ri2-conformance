@@ -12,10 +12,10 @@ declaration:
   intent:
     operation: register_contact
     inputs:
-      current_email: {holds: text, required: true}
-      first_name: {holds: text, required: true}
-      last_name: {holds: text, required: false, when_empty: ""}
-      middle_name: {holds: text, required: false, when_empty: ""}
+      current_email: {holds: text, required: true, word: rdef_email_address}
+      first_name: {holds: text, required: true, word: rdef_name}
+      last_name: {holds: text, required: false, when_empty: "", word: rdef_name}
+      middle_name: {holds: text, required: false, when_empty: "", word: rdef_name}
       web_wallet: {holds: yes_no, required: false, when_empty: false}
     affects:
       - {target: web_contacts::DPRT_CONTACT, change: created, to: awaiting_notice}
@@ -58,6 +58,15 @@ declaration:
         - {outcome: duplicate, next: {end: refused_current_email_not_free}}
         - {outcome: refused, next: {end: refused}}
   GD:
+    - step: check_register_contact
+      tests:
+        - guard: first_name_and_current_email
+          check: "first_name != '' && current_email != ''"
+          says: Please enter your first name and current email.
+        - guard: rdef_name
+          constitution: web_contacts::DPCN_WEB_CONTACTS
+          entries: [first_name, middle_name, last_name]
+        - {guard: rdef_email_address, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [current_email]}
     - step: create_contact
       any_of:
         - {field: current_email, equals: caller}

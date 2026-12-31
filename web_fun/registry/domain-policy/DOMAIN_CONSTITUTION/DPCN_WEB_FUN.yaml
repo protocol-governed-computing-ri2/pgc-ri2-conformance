@@ -10,25 +10,24 @@ envelope:
 declaration:
   restates:
     rules: web_fun::RULES_WEB_FUN
-    digest: 69bed55219f0d5e3346bc418482f61fe6f6ae6fd8891b2cd869b70f47db2b971
+    digest: 2d82f0915d81aa47f319ced62aa684680b351b8d5055f8cd80a498bf82753b36
   applies_to: [domain_behavior]
   enforcement:
-    - requirement: compute_sequence_rdef_positive_integer
+    - requirement: rdef_positive_integer
       checked: execution
-      refuses_when: compute_sequence_rdef_positive_integer
+      refuses_when: rdef_positive_integer
       evidence: observational
       title: A positive integer has only digits and no 0 at the start between any spaces.
   conditions:
-    - condition: compute_sequence_rdef_positive_integer
-      over: request
-      operation: compute_sequence
-      check: "start.matches('^ *[1-9][0-9]* *$') && step_budget.matches('^ *[1-9][0-9]* *$')"
+    - condition: rdef_positive_integer
+      over: value
+      check: "value.matches('^ *[1-9][0-9]* *$')"
       says: "'Enter a positive integer.'"
   capabilities:
     required: [compute_sequence]
     permitted: []
   facts_needed:
-    - {operation: compute_sequence, facts: [controls_the_address]}
+    - {facts: [controls_the_address], operations: [compute_sequence]}
   provenance:
     rules: web_fun::RULES_WEB_FUN
     from:

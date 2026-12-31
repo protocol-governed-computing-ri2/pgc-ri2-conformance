@@ -11,9 +11,6 @@ declaration:
   service: wallet_notice
   delivery: queued
   reply_within: 600
-  rule:
-    constitution: web_mail_client::DPCN_WEB_MAIL_CLIENT
-    requirement: send_notice_rtrg_wallet_notice
   takes:
     reference: {holds: text, required: true}
   replies:

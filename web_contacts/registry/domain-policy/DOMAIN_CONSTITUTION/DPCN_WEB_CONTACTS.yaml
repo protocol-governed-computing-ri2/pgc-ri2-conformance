@@ -10,69 +10,24 @@ envelope:
 declaration:
   restates:
     rules: web_contacts::RULES_WEB_CONTACTS
-    digest: 63249790ebe75234b47dd7a8c85fd7c82589b78684cc338a478f973936a735f7
+    digest: 612004a9498a8e5759d4d999c97c5d58b01b211e26c242f9ed63d42840faf59b
   applies_to: [domain_behavior]
   enforcement:
-    - requirement: register_contact_rgua_first_name_and_current_email
+    - requirement: rdef_name
       checked: execution
-      refuses_when: register_contact_rgua_first_name_and_current_email
-      evidence: observational
-      title: The first name and current email must be given.
-    - requirement: register_contact_rdef_name
-      checked: execution
-      refuses_when: register_contact_rdef_name
+      refuses_when: rdef_name
       evidence: observational
       title: A name has at most 100 characters and none of < > @.
-    - requirement: register_contact_rdef_email_address
+    - requirement: rdef_email_address
       checked: execution
-      refuses_when: register_contact_rdef_email_address
+      refuses_when: rdef_email_address
       evidence: observational
       title: "An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside."
-    - requirement: change_contact_email_rdef_email_address
-      checked: execution
-      refuses_when: change_contact_email_rdef_email_address
-      evidence: observational
-      title: "An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside."
-    - requirement: accept_kyc_rgua_kyc_grounds
-      checked: execution
-      refuses_when: accept_kyc_rgua_kyc_grounds
-      evidence: observational
-      title: The KYC grounds must be given.
-    - requirement: reject_kyc_rgua_kyc_grounds
-      checked: execution
-      refuses_when: reject_kyc_rgua_kyc_grounds
-      evidence: observational
-      title: The KYC grounds must be given.
-    - requirement: ask_web_wallet_to_forget_rgua_member
-      checked: execution
-      refuses_when: ask_web_wallet_to_forget_rgua_member
-      evidence: observational
-      title: The member must be web_wallet.
-    - requirement: ask_web_shop_to_forget_rgua_member
-      checked: execution
-      refuses_when: ask_web_shop_to_forget_rgua_member
-      evidence: observational
-      title: The member must be web_shop.
-    - requirement: verify_person_rtrg_web_fun_asks
+    - requirement: rban_nobody_decides_their_own_kyc
       checked: execution
       evidence: observational
-      title: "It starts when web_fun asks for \"registration\", giving the current email, and we answer within 30 seconds."
-      reason: "web_fun serves only a registered person, and web_contacts alone knows who is registered"
-    - requirement: give_address_rtrg_web_mail_client_asks
-      checked: execution
-      evidence: observational
-      title: "It starts when web_mail_client asks for \"address\", giving the reference, and we answer within 30 seconds."
-      reason: "web_mail_client sends the notice we asked for, to the address we hold"
-    - requirement: give_pseudonym_rtrg_web_wallet_asks
-      checked: execution
-      evidence: observational
-      title: "It starts when web_wallet asks for \"pseudonym\", giving the current email, and we answer within 30 seconds."
-      reason: "a person signs in once, and web_wallet sees them only under its own reference"
-    - requirement: vouch_for_shopper_rtrg_web_shop_asks
-      checked: execution
-      evidence: observational
-      title: "It starts when web_shop asks for \"shopper\", giving the current email, and we answer within 30 seconds."
-      reason: "a person signs in once, and web_shop sees them only under its own reference"
+      title: Nobody may accept KYC for a contact or reject KYC for a contact for themselves.
+      reason: nobody decides about themselves
     - requirement: forget_contact_rgnt_contacts_administrator
       checked: execution
       evidence: observational
@@ -88,16 +43,6 @@ declaration:
       evidence: observational
       title: "The contacts administrator may confirm non-delivery for anyone, themselves included."
       reason: "the administrator checked with the person, and this decides nothing about them"
-    - requirement: accept_kyc_rban_nobody_decides_their_own_kyc
-      checked: execution
-      evidence: observational
-      title: Nobody may accept KYC for a contact or reject KYC for a contact for themselves.
-      reason: nobody decides about themselves
-    - requirement: reject_kyc_rban_nobody_decides_their_own_kyc
-      checked: execution
-      evidence: observational
-      title: Nobody may accept KYC for a contact or reject KYC for a contact for themselves.
-      reason: nobody decides about themselves
     - requirement: register_contact_rgnt_learn_person
       checked: construction.composition
       evidence: observational
@@ -124,79 +69,30 @@ declaration:
       title: web_mail_client may learn the current email of any contact.
       reason: "the notice needs the person's address when web_mail_client sends it"
   conditions:
-    - condition: register_contact_rgua_first_name_and_current_email
-      over: request
-      operation: register_contact
-      check: "first_name != '' && current_email != ''"
-      says: "'Please enter your first name and current email.'"
-    - condition: register_contact_rdef_name
-      over: request
-      operation: register_contact
-      check: "size(first_name) <= 100 && !first_name.matches('[<>@]') && size(middle_name) <= 100 && !middle_name.matches('[<>@]') && size(last_name) <= 100 && !last_name.matches('[<>@]')"
+    - condition: rdef_name
+      over: value
+      check: "size(value) <= 100 && !value.matches('[<>@]')"
       says: "'Please check your name.'"
-    - condition: register_contact_rdef_email_address
-      over: request
-      operation: register_contact
-      check: "current_email.matches('^[^@]*[@][^@]*$') && current_email.matches('[^@ ][@]') && current_email.matches('[@].*[^@ ][.][^@ ]') && !blank_inside(current_email)"
+    - condition: rdef_email_address
+      over: value
+      check: "value.matches('^[^@]*[@][^@]*$') && value.matches('[^@ ][@]') && value.matches('[@].*[^@ ][.][^@ ]') && !blank_inside(value)"
       says: "'Please check your current email.'"
-    - condition: change_contact_email_rdef_email_address
-      over: request
-      operation: change_contact_email
-      check: "waiting_email.matches('^[^@]*[@][^@]*$') && waiting_email.matches('[^@ ][@]') && waiting_email.matches('[@].*[^@ ][.][^@ ]') && !blank_inside(waiting_email)"
-      says: "'Please check your current email.'"
-    - condition: accept_kyc_rgua_kyc_grounds
-      over: request
-      operation: accept_kyc
-      check: "kyc_grounds != ''"
-      says: "'Please enter the KYC grounds.'"
-    - condition: reject_kyc_rgua_kyc_grounds
-      over: request
-      operation: reject_kyc
-      check: "kyc_grounds != ''"
-      says: "'Please enter the KYC grounds.'"
-    - condition: ask_web_wallet_to_forget_rgua_member
-      over: request
-      operation: ask_web_wallet_to_forget
-      check: "member == 'web_wallet'"
-      says: "'This operation asks only web_wallet.'"
-    - condition: ask_web_shop_to_forget_rgua_member
-      over: request
-      operation: ask_web_shop_to_forget
-      check: "member == 'web_shop'"
-      says: "'This operation asks only web_shop.'"
   capabilities:
     required: [register_contact, list_contacts, view_contact, verify_person, change_contact_email, confirm_contact_email, forget_contact, complete_registration, fail_notice, mark_notice_uncertain, retry_notice, confirm_non_delivery, give_address, accept_kyc, reject_kyc, give_pseudonym, request_wallet_notice, complete_wallet_notice, ask_web_wallet_to_forget, ask_web_shop_to_forget, settle_forget_request, mark_forget_request_overdue, list_forget_requests, vouch_for_shopper]
     permitted: []
   facts_needed:
-    - {operation: register_contact, facts: [controls_the_address]}
-    - {operation: list_contacts, facts: [controls_the_address]}
-    - {operation: view_contact, facts: [controls_the_address]}
-    - {operation: change_contact_email, facts: [controls_the_address]}
-    - {operation: confirm_contact_email, facts: [controls_the_address]}
-    - {operation: forget_contact, facts: [controls_the_address]}
-    - {operation: retry_notice, facts: [controls_the_address]}
-    - {operation: confirm_non_delivery, facts: [controls_the_address]}
-    - {operation: accept_kyc, facts: [controls_the_address]}
-    - {operation: reject_kyc, facts: [controls_the_address]}
-    - {operation: ask_web_wallet_to_forget, facts: [controls_the_address]}
-    - {operation: ask_web_shop_to_forget, facts: [controls_the_address]}
-    - {operation: settle_forget_request, facts: [controls_the_address]}
-    - {operation: mark_forget_request_overdue, facts: [controls_the_address]}
-    - {operation: list_forget_requests, facts: [controls_the_address]}
+    - facts: [controls_the_address]
+      operations: [register_contact, list_contacts, view_contact, change_contact_email, confirm_contact_email, forget_contact, retry_notice, confirm_non_delivery, accept_kyc, reject_kyc, ask_web_wallet_to_forget, ask_web_shop_to_forget, settle_forget_request, mark_forget_request_overdue, list_forget_requests]
   separations:
+    - requirement: rban_nobody_decides_their_own_kyc
+      operations: [accept_kyc, reject_kyc]
+      own_record: refused
+      says: You may not decide your own KYC. Ask another administrator.
     - {requirement: forget_contact_rgnt_contacts_administrator, operations: [forget_contact], own_record: allowed}
     - {requirement: retry_notice_rgnt_contacts_administrator, operations: [retry_notice], own_record: allowed}
     - requirement: confirm_non_delivery_rgnt_contacts_administrator
       operations: [confirm_non_delivery]
       own_record: allowed
-    - requirement: accept_kyc_rban_nobody_decides_their_own_kyc
-      operations: [accept_kyc]
-      own_record: refused
-      says: You may not decide your own KYC. Ask another administrator.
-    - requirement: reject_kyc_rban_nobody_decides_their_own_kyc
-      operations: [reject_kyc]
-      own_record: refused
-      says: You may not decide your own KYC. Ask another administrator.
   disclosures:
     - requirement: register_contact_rgnt_learn_person
       operation: register_contact

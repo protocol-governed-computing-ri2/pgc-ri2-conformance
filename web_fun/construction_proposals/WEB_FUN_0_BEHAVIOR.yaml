@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_0_BEHAVIOR
 name: web_fun.0@signed_federated.0
-baseline: f7d5708c7857d1d94540e1348dc296cdb3d93a5eda05dab3afad61945d5ea495
+baseline: 6ce7173b56b735babef9048165c8ffc62e92eea7b59af9b8f44b2a2ddda94694
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
@@ -10,4 +10,4 @@ candidates:
   - {identity: web_fun::DBAC_COLLATZ_USER, file: ../registry/domain-behavior/ACTOR/DBAC_COLLATZ_USER.yaml, sha256: e8f99b001aaae80be1c2e6badaf09113d87916482770512f6d3e9c4838e09e27}
   - {identity: web_fun::DBCS_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_COMPUTE_SEQUENCE.yaml, sha256: 26fafc37d8a68c72067f17bbeb81795c61982432a3d6ab95aabf1d64dd1920b1}
   - {identity: web_fun::DBCT_SEQUENCE, file: ../registry/domain-behavior/TRANSFORM/DBCT_SEQUENCE.yaml, sha256: 25a62792d81a04ee4f25a05d7217531023400b51d78b844b8f6f3144f364b92a}
-  - {identity: web_fun::DBWF_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPUTE_SEQUENCE.yaml, sha256: 9e492b611f1251146149f89bb512591f8fae997c9e578158b7aadce70c70d614}
+  - {identity: web_fun::DBWF_COMPUTE_SEQUENCE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPUTE_SEQUENCE.yaml, sha256: 552ecf44efd00c979e44a568c6f9cc080e4407d7bdf092a1a748a39dcbfc190c}

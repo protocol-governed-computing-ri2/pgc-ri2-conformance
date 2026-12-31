@@ -104,8 +104,8 @@ artifacts:
     to: "says: This order is not yours."
   an item without a price:
     in: DPCN_WEB_SHOP
-    from: "price.matches('^[1-9][0-9]*$')"
-    to: "price.matches('^[0-9]*$')"
+    from: "value.matches('^[1-9][0-9]*$')"
+    to: "value.matches('^[0-9]*$')"
   a view that leaves out the barcode:
     in: DBWF_VIEW_UNIT
     from: "visible: [item, barcode]"

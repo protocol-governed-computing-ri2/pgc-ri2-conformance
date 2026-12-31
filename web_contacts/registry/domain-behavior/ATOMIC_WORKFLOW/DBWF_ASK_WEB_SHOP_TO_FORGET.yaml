@@ -63,6 +63,10 @@ declaration:
       on:
         - {outcome: created, next: {end: web_shop_asked}}
         - {outcome: [duplicate, refused], next: {end: refused}}
+  GD:
+    - step: check_ask_web_shop_to_forget
+      tests:
+        - {guard: member, check: "member == 'web_shop'", says: This operation asks only web_shop.}
   TE:
     - {outcome: web_shop_asked, result_class: accepted, says: web_shop is asked to forget this person.}
     - {outcome: refused_contact_not_forgotten, result_class: refused, says: No forgotten contact has this id.}

@@ -64,13 +64,13 @@ artifacts:
     rule: closed_contract
   "S6: two steps take one identity":
     in: DBWF_REGISTER_CONTACT
-    from: "- step: check_register_contact"
-    to: "- step: create_contact"
+    from: "- step: check_register_contact\n      check:"
+    to: "- step: create_contact\n      check:"
     rule: declaration_value_misfits_contract
   "S6: a step takes the word an input uses for the request":
     in: DBWF_REGISTER_CONTACT
-    from: "- step: check_register_contact"
-    to: "- step: request"
+    from: "- step: check_register_contact\n      check:"
+    to: "- step: request\n      check:"
     rule: resolved_step
   "S6: a route names no step of its workflow":
     in: DBWF_REGISTER_CONTACT
@@ -132,8 +132,8 @@ artifacts:
     rule: relation_count_wrong
   "O2: a guard stands beside no step":
     in: DBWF_REGISTER_CONTACT
-    from: "  GD:\n    - step: create_contact\n"
-    to: "  GD:\n    - step: read_ledger\n"
+    from: "- step: create_contact\n      any_of:"
+    to: "- step: read_ledger\n      any_of:"
     rule: relation_count_wrong
   "T3: a grant of a request names no member":
     in: DBWF_GIVE_ADDRESS
@@ -264,8 +264,8 @@ artifacts:
     rule: one_subdomain
   "K4: an optional input states no value when empty":
     in: DBWF_REGISTER_CONTACT
-    from: "last_name: {holds: text, required: false, when_empty: \"\"}"
-    to: "last_name: {holds: text, required: false}"
+    from: "last_name: {holds: text, required: false, when_empty: \"\", word: rdef_name}"
+    to: "last_name: {holds: text, required: false, word: rdef_name}"
     rule: inputs_serve_decision
   "U2: a command grant admits a member":
     in: DBWF_LIST_CONTACTS
@@ -279,8 +279,8 @@ artifacts:
     rule: identification_within_boundary
   "G5: a grant needs other facts than the constitution sets":
     in: DPCN_WEB_CONTACTS
-    from: "    - {operation: view_contact, facts: [controls_the_address]}\n"
-    to: ""
+    from: "operations: [register_contact, "
+    to: "operations: ["
     rule: known_well_enough
   "G5: a command needs a fact that no identification of its actor proves":
     in: DEID_PERSON
@@ -337,20 +337,50 @@ artifacts:
     from: "      classes: [names, contact_details]\n      to: contacts_administrator"
     to: "      classes: [names, contact_details]\n      outcome: refused\n      to: contacts_administrator"
     rule: disclosed_by_rule
+  "K9: a workflow drops the only test of its check step":
+    in: DBWF_CHANGE_CONTACT_EMAIL
+    from: "      tests:\n        - {guard: rdef_email_address, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [waiting_email]}\n"
+    to: "      any_of:\n        - {caller_is: contacts administrator}\n"
+    rule: check_has_rules
+  "K9: a workflow runs a test that no constitution states":
+    in: DBWF_REGISTER_CONTACT
+    from: "        - {guard: rdef_email_address, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [current_email]}\n"
+    to: "        - {guard: rdef_no_such_word, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [current_email]}\n"
+    rule: check_has_rules
+  "K9: a guard of the workflow's own gives no check":
+    in: DBWF_REGISTER_CONTACT
+    from: "          check: \"first_name != '' && current_email != ''\"\n"
+    to: ""
+    rule: check_has_rules
+  "K15: a workflow takes an email address and leaves out its test":
+    in: DBWF_REGISTER_CONTACT
+    from: "        - {guard: rdef_email_address, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [current_email]}\n"
+    to: ""
+    rule: check_has_rules
+  "K15: a workflow runs the test of a word on another entry":
+    in: DBWF_REGISTER_CONTACT
+    from: "entries: [current_email]}\n"
+    to: "entries: [last_name]}\n"
+    rule: check_has_rules
+  "K14: a guard of the workflow's own reads an entry it does not take":
+    in: DBWF_REGISTER_CONTACT
+    from: "          check: \"first_name != '' && current_email != ''\"\n"
+    to: "          check: \"first_name != '' && nickname != ''\"\n"
+    rule: condition_has_no_home
   "K14: a sealed rule calls a function the engine lacks, on a branch no case reaches":
     in: DPCN_WEB_CONTACTS
-    from: " && !blank_inside(waiting_email)\"\n"
-    to: " && !blank_inside(waiting_email) && (true || contains('a', 'a'))\"\n"
+    from: " && !blank_inside(value)\"\n"
+    to: " && !blank_inside(value) && (true || contains('a', 'a'))\"\n"
     rule: condition_has_no_home
   "K14: a sealed rule matches a pattern outside the subset, on a branch no case reaches":
     in: DPCN_WEB_CONTACTS
-    from: " && !blank_inside(waiting_email)\"\n"
-    to: " && !blank_inside(waiting_email) && (true || 'a'.matches('(a|b)'))\"\n"
+    from: " && !blank_inside(value)\"\n"
+    to: " && !blank_inside(value) && (true || 'a'.matches('(a|b)'))\"\n"
     rule: condition_has_no_home
   "K14: a sealed rule reads an entry its workflow does not take, on a branch no case reaches":
     in: DPCN_WEB_CONTACTS
-    from: " && !blank_inside(waiting_email)\"\n"
-    to: " && !blank_inside(waiting_email) && (true || nickname == 'a')\"\n"
+    from: " && !blank_inside(value)\"\n"
+    to: " && !blank_inside(value) && (true || nickname == 'a')\"\n"
     rule: condition_has_no_home
   "K3: an outcome has no result class":
     in: DBWF_VIEW_CONTACT

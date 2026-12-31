@@ -72,6 +72,10 @@ declaration:
       on:
         - {outcome: created, next: {end: web_wallet_asked}}
         - {outcome: [duplicate, refused], next: {end: refused}}
+  GD:
+    - step: check_ask_web_wallet_to_forget
+      tests:
+        - {guard: member, check: "member == 'web_wallet'", says: This operation asks only web_wallet.}
   TE:
     - {outcome: web_wallet_asked, result_class: accepted, says: web_wallet is asked to forget this person.}
     - {outcome: refused_contact_not_forgotten, result_class: refused, says: No forgotten contact has this id.}

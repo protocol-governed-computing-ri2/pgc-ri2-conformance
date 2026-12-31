@@ -1,13 +1,13 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_1_POLICY
 name: web_contacts.1@signed_federated.0
-baseline: c1436a5e83cf37ddc56c4794b8b5231056dfa49601efd9c77b48b7317f99bc29
+baseline: 4bffbdd5a16c98d3df3b49224ac9b2dbb373675cfd8fa3904bbc19ca2d4bddb3
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: 2904152bd1d54756d058c22a87936a1786de5df2c0e51e3d2f6ae89c0a594c29}
+  - {identity: web_contacts::DPCN_WEB_CONTACTS, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_CONTACTS.yaml, sha256: d0baddbc04563baa8af5dea503b24a9beadb0daa66e9f1a3d69881f4323dfdc0}
   - {identity: web_contacts::DPRT_CONTACT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CONTACT.yaml, sha256: fd0539bed61964270c7413284531a167d3cce0d7b96127bfb8f8f10d1eb61192}
   - {identity: web_contacts::DPRT_FORGET_REQUEST, file: ../registry/domain-policy/RECORD_TYPE/DPRT_FORGET_REQUEST.yaml, sha256: 953355f08dd451c467ba6f3346f2a3e46bda81d8bdf66979262146f6b359068e}
   - {identity: web_contacts::DPSD_CONTACTS, file: ../registry/domain-policy/SUBDOMAIN/DPSD_CONTACTS.yaml, sha256: a7a91acb54ed6adc8ce096ee4ada67031fda6abb44bedc02f50702a7e293a71b}

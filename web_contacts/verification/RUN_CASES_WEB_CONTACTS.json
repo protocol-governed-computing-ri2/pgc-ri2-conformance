@@ -186,7 +186,7 @@
     "current_email": "isha.adams@omnibachi.org"
    },
    "given": [],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rgua_first_name_and_current_email",
+   "stops_at": "web_contacts::DBWF_REGISTER_CONTACT#GD/check_register_contact/first_name_and_current_email",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -213,7 +213,7 @@
     "current_email": "isha.adams@omnibachi"
    },
    "given": [],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rdef_email_address",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#rdef_email_address",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -240,7 +240,7 @@
     "current_email": "isha\t.adams@omnibachi.org"
    },
    "given": [],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rdef_email_address",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#rdef_email_address",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -267,7 +267,7 @@
     "current_email": "liam.adams@omnibachi.org"
    },
    "given": [],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#register_contact_rdef_name",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#rdef_name",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -2079,7 +2079,7 @@
      "expect": "registration_completed"
     }
    ],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#change_contact_email_rdef_email_address",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#rdef_email_address",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -4990,7 +4990,7 @@
      "as": "register_contact_case_administrator_registers"
     }
    ],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#accept_kyc_rban_nobody_decides_their_own_kyc",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#rban_nobody_decides_their_own_kyc",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -5167,7 +5167,7 @@
      "expect": "registration_completed"
     }
    ],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#accept_kyc_rgua_kyc_grounds",
+   "stops_at": "web_contacts::DBWF_ACCEPT_KYC#GD/check_accept_kyc/kyc_grounds",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -5328,7 +5328,7 @@
      "as": "register_contact_case_administrator_registers"
     }
    ],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#reject_kyc_rban_nobody_decides_their_own_kyc",
+   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#rban_nobody_decides_their_own_kyc",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -5448,7 +5448,7 @@
      "expect": "registration_completed"
     }
    ],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#reject_kyc_rgua_kyc_grounds",
+   "stops_at": "web_contacts::DBWF_REJECT_KYC#GD/check_reject_kyc/kyc_grounds",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -6213,7 +6213,7 @@
      "expect": "contact_forgotten"
     }
    ],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#ask_web_wallet_to_forget_rgua_member",
+   "stops_at": "web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET#GD/check_ask_web_wallet_to_forget/member",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -6541,7 +6541,7 @@
      "expect": "contact_forgotten"
     }
    ],
-   "stops_at": "web_contacts::DPCN_WEB_CONTACTS#ask_web_shop_to_forget_rgua_member",
+   "stops_at": "web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET#GD/check_ask_web_shop_to_forget/member",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",

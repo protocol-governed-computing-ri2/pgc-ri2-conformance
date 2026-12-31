@@ -57,8 +57,8 @@ artifacts:
     rule: disclosed_by_rule
   "G7: the constitution leaves out whether the wallet operator may open their own wallet":
     in: DPCN_WEB_WALLET
-    from: "    - requirement: open_wallet_rban_nobody_opens_or_closes_their_own_wallet\n      operations: [open_wallet]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator.\n"
-    to: ""
+    from: "operations: [open_wallet, open_eth_wallet, open_btc_wallet, open_usd_wallet, close_wallets]"
+    to: "operations: [open_eth_wallet, open_btc_wallet, open_usd_wallet, close_wallets]"
     rule: acts_kept_apart
   "S13: a person's list finds their user by a field that names nobody":
     in: DPRT_USER

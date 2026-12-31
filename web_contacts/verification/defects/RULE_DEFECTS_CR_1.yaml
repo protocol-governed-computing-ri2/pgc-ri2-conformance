@@ -89,5 +89,5 @@ artifacts:
     to: "DBWF_CONFIRM_CONTACT_EMAIL#EV/contact_email_changed"
   an administrator who may decide their own KYC:
     in: DPCN_WEB_CONTACTS
-    from: "      operations: [accept_kyc]\n      own_record: refused\n      says: You may not decide your own KYC. Ask another administrator.\n"
-    to: "      operations: [accept_kyc]\n      own_record: allowed\n"
+    from: "      operations: [accept_kyc, reject_kyc]\n      own_record: refused\n      says: You may not decide your own KYC. Ask another administrator.\n"
+    to: "      operations: [reject_kyc]\n      own_record: refused\n      says: You may not decide your own KYC. Ask another administrator.\n    - {requirement: rban_nobody_decides_their_own_kyc, operations: [accept_kyc], own_record: allowed}\n"
