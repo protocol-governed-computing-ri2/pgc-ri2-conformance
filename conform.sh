@@ -309,7 +309,7 @@ check "every condition has a planted defect that it refuses" "^([0-9]+) of \\1 c
 check "one plain sentence and one refused example explain each condition of the platform as it stands" "^[0-9]+ conditions explained, 0 findings$" \
   python3 -I "$T/lanes/check_explained.py" "$R" "$W/pgc-ri2-platforms/CONDITIONS.md"
 check "the platform map shows every artifact of the genesis under one concern, as the catalog places it" "^PLATFORM_MAP.md is what the platform holds$" \
-  python3 -I "$T/lanes/draw_platform_map.py" "$K/PLATFORM_CONCERNS.md" "$K/CAPABILITY_MAP.md" $G "$W/pgc-ri2-platforms/PLATFORM_MAP.md" --check
+  python3 -I "$T/lanes/draw_platform_map.py" "$W/pgc-ri2-transformation/catalogs/PLATFORM_CONCERNS.md" "$K/CAPABILITY_MAP.md" $G "$W/pgc-ri2-platforms/PLATFORM_MAP.md" --check
 check "every proof a constitution cites is a test that exists" "^[0-9]+ proofs cited, 0 name no test" \
   python3 -I "$T/lanes/check_proofs.py" "$W" "$R/platform-policy/PLATFORM_CONSTITUTION"
 # the standard stands beside RI-2 where its people work on both. PGC_STANDARD names its folder elsewhere
@@ -412,8 +412,8 @@ cp "$WAL"/sealed/web_wallet/construction_proposals/*.yaml "$WD/construction_prop
 WW=$INTO/snapshots/signed_federated.0/web_wallet/releases/0/binding
 RD=$TMP/wallet_roles
 mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW" --data "$RD" > /dev/null 2>&1
-check "the inspector answers what web_wallet's release declares, refuses every other question, and shows each explanation of a platform condition beside that condition" "^[0-9]+ cases, 0 failed" \
-  python3 -I "$T/tests/inspector_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$WW" "$W/pgc-ri2-platforms/CONDITIONS.md"
+check "the inspector answers what web_wallet's release declares, refuses every other question, shows each explanation of a platform condition beside that condition, and shows the whole platform by its concerns" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/inspector_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$WW" "$W/pgc-ri2-platforms/CONDITIONS.md" "$W/pgc-ri2-transformation/catalogs/PLATFORM_CONCERNS.md"
 OWNER=owner@omnibachi.org
 GOMER=gomer.adams@omnibachi.org
 held_run() { "$X/run" "$WW" wallet.list --signed-in "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL; }
