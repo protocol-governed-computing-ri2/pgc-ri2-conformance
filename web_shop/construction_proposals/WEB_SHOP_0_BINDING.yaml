@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_0_BINDING
 name: web_shop.0@signed_federated.0
-baseline: 12ade719c8e03a473b388f336e7094cdf4794e823312c24a38eb88bcc57d0460
+baseline: 66d188391bab6f04ecf20645b5bd3e93c59733ba1ae90fdc8cbd2ecaa9bc3da1
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
