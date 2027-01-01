@@ -374,7 +374,7 @@ check "the build refuses rules that changed after the owner approved them" "its 
 check "the state cases pass on release 0 (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation of release 0" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 check "every record and every event that the scenario left carries the envelope that the platform declares" "^[1-9][0-9]* records, [1-9][0-9]* events, 0 problems" \
-  python3 -I "$T/evidence/check_envelopes.py" "$INTO/data/web_contacts" web_contacts "$(seal_named web_contacts.0@signed_federated.0:binding)" "$PL"/registry/platform-behavior/EVIDENCE_STORE/*.yaml
+  python3 -I "$T/evidence/check_envelopes.py" "$INTO/data/web_contacts" web_contacts "$(seal_named web_contacts.0@signed_federated.0:binding)" "$PL"/registry/platform-behavior/OPERATING_MODEL/*.yaml
 check "each execution record of the scenario names the one before it, back to the first" "execution records chained, none missing" \
   python3 -I "$T/evidence/check_chain.py" "$INTO/data" web_contacts.contacts "$INTO/evidence"
 }
@@ -568,7 +568,7 @@ federation_envelopes() {
   for m in web_contacts web_mail_client web_wallet web_shop; do
     seals=$(seal_named "$m.0@signed_federated.0:binding")
     [ $m = web_contacts ] && seals=$seals,$(seal_named "$m.1@signed_federated.0:binding")
-    python3 -I "$T/evidence/check_envelopes.py" "$INTO/data/federations/web/$m" $m "$seals" "$PL"/registry/platform-behavior/EVIDENCE_STORE/*.yaml || return 1
+    python3 -I "$T/evidence/check_envelopes.py" "$INTO/data/federations/web/$m" $m "$seals" "$PL"/registry/platform-behavior/OPERATING_MODEL/*.yaml || return 1
   done
   echo "4 members keep whole envelopes"
 }
