@@ -308,6 +308,8 @@ check "every condition has a planted defect that it refuses" "^([0-9]+) of \\1 c
   --defects $Q/PARITY_CASES.json $Q/BASELINE_CASES.json $Q/LEDGER_DEFECTS.json "$C"/*/verification/defects/*.json "$C"/*/verification/defects/*.yaml
 check "one plain sentence and one refused example explain each condition of the platform as it stands" "^[0-9]+ conditions explained, 0 findings$" \
   python3 -I "$T/lanes/check_explained.py" "$R" "$W/pgc-ri2-platforms/CONDITIONS.md"
+check "the platform map shows every artifact of the genesis under one concern, as the catalog places it" "^PLATFORM_MAP.md is what the platform holds$" \
+  python3 -I "$T/lanes/draw_platform_map.py" "$K/PLATFORM_CONCERNS.md" "$K/CAPABILITY_MAP.md" $G "$W/pgc-ri2-platforms/PLATFORM_MAP.md" --check
 check "every proof a constitution cites is a test that exists" "^[0-9]+ proofs cited, 0 name no test" \
   python3 -I "$T/lanes/check_proofs.py" "$W" "$R/platform-policy/PLATFORM_CONSTITUTION"
 # the standard stands beside RI-2 where its people work on both. PGC_STANDARD names its folder elsewhere
