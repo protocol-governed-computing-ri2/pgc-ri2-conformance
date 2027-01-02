@@ -359,6 +359,8 @@ copy_build() {
     missing) sed -i.bak '/approval:/,/signature:/d' "$m" ;;
     signer) python3 -I "$RULES/generate.py" key "$c/other.key" --ri2 "$W" > /dev/null
       sed -i.bak "s/^key: .*/key: $("$W/pgc-ri2-construction/target/release/construct" --public-key "$c/other.key")/" "$m" ;;
+    forged) python3 -I "$RULES/generate.py" key "$c/other.key" --ri2 "$W" > /dev/null
+      sed -i.bak "s/^      signature: .*/      signature: $("$W/pgc-ri2-construction/target/release/construct" --sign-statement "$c/other.key" "approve web_contacts CR_0 $(sed -n 's/^      rules: //p' "$m" | head -1)")/" "$m" ;;
     changed) sed -i.bak 's/The contact is deleted\./The contact is gone./' "$f" ;;
     open) python3 -I - "$f" <<'PY'
 import sys
@@ -374,20 +376,29 @@ PY
   rm -f "$f.bak"
   python3 -I "$RULES/generate.py" build "$c/dossier/change_requests/cr_0" --ri2 "$W" --into "$c/into" 2>&1; true
 }
-# somebody with a key of their own approves in a copy: refused while the manifest names the owner's key, and counted once it names none
+# somebody with a key of their own approves in a copy: refused until the owner of that workspace appoints the key. Their own appointment counts nowhere
 new_key() {
   local c=$TMP/copies/new_key cr; mkdir -p "$c"; cp -R "$D/dossier" "$c/"
-  python3 -I "$RULES/generate.py" key "$c/person.key" --ri2 "$W" > /dev/null
-  python3 -I "$RULES/generate.py" approve "$c/dossier/change_requests/cr_0" --ri2 "$W" --key "$c/person.key" 2>&1 | grep -q "it names another key" || return 1
-  sed -i.bak '/^key: /d' "$c/dossier/MANIFEST_WEB_CONTACTS.yaml"
-  for cr in cr_0 cr_1; do python3 -I "$RULES/generate.py" approve "$c/dossier/change_requests/$cr" --ri2 "$W" --key "$c/person.key" > /dev/null || return 1; done
-  python3 -I "$RULES/generate.py" build "$c/dossier/change_requests/cr_1" --ri2 "$W" --into "$c/into" > /dev/null && echo "refused, then built"
+  local R0=$c/dossier/change_requests/cr_0 w=$c/workspace who public construct=$W/pgc-ri2-construction/target/release/construct
+  for who in person owner; do python3 -I "$RULES/generate.py" key "$c/$who.key" --ri2 "$W" > /dev/null || return 1; done
+  public=$("$construct" --public-key "$c/person.key")
+  python3 -I "$RULES/generate.py" approve "$R0" --ri2 "$W" --key "$c/person.key" 2>&1 | grep -q "the owner appointed another key" || return 1
+  python3 -I "$RULES/generate.py" appoint "$R0" "$public" --ri2 "$W" --key "$c/person.key" 2>&1 | grep -q "only the owner appoints" || return 1
+  # a workspace whose owner holds a key made here
+  mkdir -p "$w/pgc-ri2-platforms"; ln -s "$W"/pgc-ri2-{construction,conformance} "$w/"; ln -s "$W"/pgc-ri2-platforms/{platforms,registry} "$w/pgc-ri2-platforms/"
+  "$construct" --public-key "$c/owner.key" > "$w/pgc-ri2-platforms/OWNER.pub"
+  python3 -I "$RULES/generate.py" appoint "$R0" "$public" --ri2 "$w" --key "$c/owner.key" > /dev/null || return 1
+  python3 -I "$RULES/generate.py" build "$R0" --ri2 "$w" --into "$c/into" 2>&1 | grep -q "has not approved its rules" || return 1
+  for cr in cr_0 cr_1; do python3 -I "$RULES/generate.py" approve "$c/dossier/change_requests/$cr" --ri2 "$w" --key "$c/person.key" > /dev/null || return 1; done
+  python3 -I "$RULES/generate.py" build "$c/dossier/change_requests/cr_1" --ri2 "$w" --into "$c/into" > /dev/null || return 1
+  python3 -I "$RULES/generate.py" build "$c/dossier/change_requests/cr_1" --ri2 "$W" --into "$c/into" 2>&1 | grep -q "the owner did not appoint the key" && echo "refused, then built, and refused under another owner"
 }
 check "the build refuses a sentence that its rule no longer says" "its sentences are out of date" copy_build stale
 check "the build refuses rules with an open question" "1 open question. The first, in CR_0_FORGET_CONTACT.md, They see: Do they also get a letter\?" copy_build open
 check "the build refuses a change the owner has not approved: its rules carry no approval" "the web_contacts owner has not approved its rules" copy_build missing
-check "the build refuses an approval by someone other than the owner" "its approval is not from the key that the manifest names for the web_contacts owner: the signature does not hold" copy_build signer
-check "only the key that the manifest names approves a change, and a new key starts every approval again" "^refused, then built$" new_key
+check "the build refuses a manifest that names a key the owner did not appoint" "the owner did not appoint the key that its manifest names: the signature does not hold" copy_build signer
+check "the build refuses an approval that the appointed key did not sign" "its approval is not from the key that the owner appointed: the signature does not hold" copy_build forged
+check "only the owner appoints who approves, only that key approves, and a new key starts every approval again" "^refused, then built, and refused under another owner$" new_key
 check "the build refuses rules that changed after the owner approved them" "its rules changed after the web_contacts owner approved them" copy_build changed
 check "the state cases pass on release 0 (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation of release 0" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL

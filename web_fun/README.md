@@ -60,8 +60,8 @@ file that refuses the entry.
 
 ## Change the game
 
-Change a rule, then let the machine write its sentence again, build, and approve the rules. `$KEY` is the owner's
-private key, which `generate.py key` makes once:
+Change a rule, then let the machine write its sentence again, build, and approve the rules. `$KEY` is the
+private key that the owner appointed for the game (`WRITING_A_DOMAIN.md` in `pgc-ri2-transformation`):
 
 ```sh
 python3 -I $T/generate.py say $CR
