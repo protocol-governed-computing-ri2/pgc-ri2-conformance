@@ -329,6 +329,13 @@ check "every artifact the platform's answers can give fits its kind definition" 
   $S/SEED_BINDING_SIGNED_FEDERATED.yaml "$R"/platform-policy/*/*.md $(find registry -name '*.md' | sort)
 }
 
+# the operator names the owner of a fresh store, and the owner takes the place of a domain's stakeholder too
+seat() {
+  local snap=$1 auth=$2::DPAU_$(printf %s "$2" | tr a-z A-Z) who=owner@omnibachi.org; shift 2
+  "$X/roles" appoint "$snap" --data "$1" --evidence "$2" platform::PPAU_OWNER "$who" > /dev/null &&
+    "$X/roles" appoint "$snap" --data "$1" --evidence "$2" --by "$who" "$auth" "$who" > /dev/null
+}
+
 stream_contacts() {
 section "web_contacts"
 WC=$TMP/contacts
@@ -417,7 +424,10 @@ check "the inspector answers what web_wallet's release declares, refuses every o
 OWNER=owner@omnibachi.org
 GOMER=gomer.adams@omnibachi.org
 held_run() { "$X/run" "$WW" wallet.list --signed-in "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL; }
-check "only web_wallet's owner assigns a role" "Only the owner of web_wallet assigns or revokes its roles" \
+seat "$WW" web_wallet "$RD" "$INTO/evidence"
+check "only the owner appoints web_wallet's stakeholder" "Only the owner of platform::PPAU_OWNER appoints or ends the stakeholder of web_wallet::DPAU_WEB_WALLET" \
+  bash -c "'$X/roles' appoint '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$GOMER' web_wallet::DPAU_WEB_WALLET '$GOMER'; [ \$? -eq 1 ]"
+check "only web_wallet's owner assigns a role" "Only the stakeholder of web_wallet assigns or revokes its roles" \
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$GOMER' '$GOMER' 'wallet operator'; [ \$? -eq 1 ]"
 check "the owner assigns only a role web_wallet declares" "web_wallet declares no role shopkeeper" \
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' shopkeeper; [ \$? -eq 1 ]"
@@ -428,6 +438,8 @@ check "the owner assigns the role, and the person then lists the wallets as the 
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --signed-in '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
 check "the owner revokes the role, and the next request is refused" "#GS/command/role: You do not hold the role wallet operator" \
   bash -c "'$X/roles' revoke '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --signed-in '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
+check "an ended appointment assigns nothing" "Only the stakeholder of web_wallet assigns or revokes its roles" \
+  bash -c "'$X/roles' end '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' web_wallet::DPAU_WEB_WALLET > /dev/null && '$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator'; [ \$? -eq 1 ]"
 check "web_wallet's store keeps each holding under a keyed reference, and no sign-in name" "^keyed$" \
   bash -c "grep -rq gomer '$RD' && echo plain || echo keyed"
 check "the runtime refuses a wallet operator who opens a wallet for themselves (G8), and lets them open one for somebody else" "cases, 0 failed" \
@@ -456,6 +468,7 @@ WS=$INTO/snapshots/signed_federated.0/web_shop/releases/0/binding
 SRD=$TMP/shop_roles
 mkdir -p "$SRD/platform/secrets" && cp "$INTO/data/platform/secrets/web_shop.secret" "$SRD/platform/secrets/" && "$X/activate" "$WS" --data "$SRD" > /dev/null 2>&1
 shop_role() { "$X/roles" "$1" "$WS" --data "$SRD" --evidence "$INTO/evidence" --by owner@omnibachi.org "$2" "$3"; }
+seat "$WS" web_shop "$SRD" "$INTO/evidence"
 check "the owner gives Isha the shopkeeper role" "shopkeeper is assigned" shop_role assign isha.adams@omnibachi.org shopkeeper
 check "the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper" "keeps apart from warehouse" \
   bash -c "'$X/roles' assign '$WS' --data '$SRD' --evidence '$INTO/evidence' --by owner@omnibachi.org isha.adams@omnibachi.org warehouse; [ \$? -eq 1 ]"
@@ -634,6 +647,7 @@ front_door() {
   for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
   for r in "$WC1" "$MC1" "$WW1" "$WS1"; do "$X/activate" "$r" --data "$d/data" > /dev/null 2>&1; done
   give() { "$X/roles" assign "$1" --data "$d/data" --evidence "$INTO/evidence" --by owner@omnibachi.org "$2" "$3" > /dev/null; }
+  seat "$WC1" web_contacts "$d/data" "$INTO/evidence" && seat "$WW1" web_wallet "$d/data" "$INTO/evidence" && seat "$WS1" web_shop "$d/data" "$INTO/evidence"
   give "$WC1" owner@omnibachi.org "contacts administrator"
   give "$WW1" gomer.adams@omnibachi.org "wallet operator"
   give "$WS1" isha.adams@omnibachi.org shopkeeper
@@ -701,7 +715,7 @@ front_door() {
   people "$A" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=warehouse --data-urlencode do=assign \
     | grep -q "keeps apart from warehouse" && n=$((n + 1)) && echo "the page refuses Isha the warehouse role, which web_shop keeps apart from the shopkeeper"
   people "$K" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=warehouse --data-urlencode do=assign \
-    | grep -q "You own no domain web_shop" && n=$((n + 1)) && echo "a person who owns no domain changes no holding"
+    | grep -q "You are not the stakeholder of web_shop" && n=$((n + 1)) && echo "a person who owns no domain changes no holding"
   people "$A" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=shopkeeper --data-urlencode do=revoke \
     | grep -q "shopkeeper is revoked" && ask "$K" shop.add_item --data-urlencode in.title=Kettle --data-urlencode in.price=1800 | grep -q "Not authorized" \
     && n=$((n + 1)) && echo "once the owner revokes Isha's shopkeeper role on the page, her next request is refused"
@@ -723,6 +737,7 @@ web_probe() {
   # the server changes no store, so it refuses one that activation has not brought in line (decision 7)
   "$X/serve" "$R" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port 2>&1 | grep -q "is not ready" && n=$((n + 1)) && echo "the server refuses a store no activation readied"
   "$X/activate" "$R" --data "$d/data" > "$d/activate.log" 2>&1
+  seat "$R" web_contacts "$d/data" "$d/evidence"
   "$X/roles" assign "$R" --data "$d/data" --evidence "$d/evidence" --by owner@omnibachi.org owner@omnibachi.org "contacts administrator" > /dev/null
   signin_door "$d/door"
   "$X/serve" "$R" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port --signin-mail "$d/door/signin.secrets" > "$d/serve.log" 2>&1 &

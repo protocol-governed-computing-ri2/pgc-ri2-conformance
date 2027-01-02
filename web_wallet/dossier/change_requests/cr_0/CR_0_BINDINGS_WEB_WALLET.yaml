@@ -2,7 +2,6 @@
 # It gives names and doors. Every decision of the owner stands in the rules.
 domain: web_wallet
 platform: signed_federated
-owner's address: owner@omnibachi.org
 
 # the workflows, and the name that a caller uses
 workflows:

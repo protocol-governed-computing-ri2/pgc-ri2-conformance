@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_0_BINDING
 name: web_wallet.0@signed_federated.0
-baseline: aeb241a3c062d14642539fef7f0e452c890e88db8eb327e80661bac3f4965a7d
+baseline: aa3c2eaf190b45f0026fc61e3670a2d977fb58c11f71dd9b919bce3aa05e3f5a
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED

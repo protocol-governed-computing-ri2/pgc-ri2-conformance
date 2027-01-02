@@ -254,7 +254,7 @@
    "steps": [
     {"run": "contacts.register", "domain": "web_contacts", "signed_in": "bachi.peachy@omnibachi.org", "request": {"current_email": "bachi.peachy@omnibachi.org", "first_name": "Bachi", "last_name": "Peachy", "web_wallet": true}, "expect": "contact_registered", "as": "bachi"},
     {"settle": true, "expect": [{"operation": "web_mail_client.send_notice", "outcome": "notice_sent"}, {"operation": "web_contacts.complete_registration", "outcome": "registration_completed"}]},
-    {"assign": "contacts administrator", "domain": "web_contacts", "principal": "gomer.adams@omnibachi.org", "by": "gomer.adams@omnibachi.org", "refused": "Only the owner of web_contacts assigns or revokes its roles"},
+    {"assign": "contacts administrator", "domain": "web_contacts", "principal": "gomer.adams@omnibachi.org", "by": "gomer.adams@omnibachi.org", "refused": "Only the stakeholder of web_contacts assigns or revokes its roles"},
     {"assign": "contacts administrator", "domain": "web_contacts", "principal": "owner@omnibachi.org", "by": "owner@omnibachi.org"},
     {"revoke": "contacts administrator", "domain": "web_contacts", "principal": "owner@omnibachi.org", "by": "owner@omnibachi.org"},
     {"run": "contacts.accept_kyc", "domain": "web_contacts", "signed_in": "owner@omnibachi.org", "role": "contacts administrator", "request": {"contact": "bachi.peachy@omnibachi.org", "kyc_grounds": "passport checked"}, "expect": "refused"},

@@ -92,11 +92,15 @@ for r in "${RELEASES[@]}"; do
   fi
 done
 
-# the owner, Bhash Ganti, gives each cast person the roles the cast lists, once per domain: a drive
-# that resumes keeps every holding the owner changed since. A role belongs to the domain that declares it
+# the operator names the owner, Bhash Ganti, who takes the place of each domain's stakeholder too, and gives each
+# cast person the roles the cast lists, once per domain: a drive that resumes keeps every holding changed since.
+# A role belongs to the domain that declares it
 OWNER=owner@omnibachi.org
 for r in "${RELEASES[@]}"; do
   ns=$(basename "$(dirname "$(dirname "$(dirname "$r")")")")
+  # an appointment somebody made since stays: the program then refuses this one, and gives 1
+  "$X/roles" appoint "$r" --data "$DATA" --evidence "$EVIDENCE" platform::PPAU_OWNER "$OWNER" > /dev/null || [ $? -eq 1 ] || exit 1
+  "$X/roles" appoint "$r" --data "$DATA" --evidence "$EVIDENCE" --by "$OWNER" "$ns::DPAU_$(printf %s "$ns" | tr a-z A-Z)" "$OWNER" > /dev/null || [ $? -eq 1 ] || exit 1
   [ -f "$DATA/$ns/roles.given" ] && continue
   python3 -I -c 'import json,sys; [print(p["email_address"] + "\t" + w) for p in json.load(open(sys.argv[1]))["people"] for w in p["roles"]]' \
     "$W/pgc-ri2-conformance/cast/CAST.json" | while IFS=$'\t' read -r who role; do
