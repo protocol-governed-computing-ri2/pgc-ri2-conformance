@@ -71,7 +71,7 @@
 workflow: Forget a customer
 why: When web_contacts forgets a person, no shop record names them any more.
 
-# It starts when web_contacts asks for "forget", giving the contact reference, and we answer within 1 hour.
+# It starts when web_contacts asks for "forget", giving the contact reference, and we answer within 1 hour, while the asker goes on.
 On its own · web_contacts asks:
   category: Trigger
   starts when:
@@ -79,6 +79,7 @@ On its own · web_contacts asks:
     request: forget
     fields: [contact reference]
     answer within: 1 hour
+    the asker: goes on
   because: web_contacts forgot the person, and we trust that decision
   from: [Q3.9, Q4.52]
 
@@ -125,7 +126,7 @@ They see · unknown reference:
 # ---- Shared rules that also apply ----
 # No reference in an announcement: An announcement must never carry a customer's contact reference.
 # Nobody sees a contact reference: Nobody may see a customer's contact reference.
-# With every workflow: No record is deleted.
+# With every workflow: No record is deleted · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

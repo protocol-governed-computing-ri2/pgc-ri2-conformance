@@ -77,7 +77,7 @@ Who may learn · web_mail_client:
   because: the notice needs the person's address when web_mail_client sends it
   from: [Q3.6, Q4.30, Q6.14, Q6.27, Q6.34]
 
-# It starts when web_mail_client asks for "address", giving the reference, and we answer within 30 seconds.
+# It starts when web_mail_client asks for "address", giving the reference, and we answer within 30 seconds, while the asker waits.
 On its own · web_mail_client asks:
   category: Trigger
   starts when:
@@ -85,6 +85,7 @@ On its own · web_mail_client asks:
     request: address
     fields: [reference]
     answer within: 30 seconds
+    the asker: waits
   because: web_mail_client sends the notice we asked for, to the address we hold
   from: [Q3.6, Q3.7, Q4.30, Q4.43, Q8.35]
 
@@ -118,7 +119,7 @@ They see · current email:
 
 # ---- Shared rules that also apply ----
 # Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
-# With every workflow: Registration email never changes · Nothing personal in an announcement · KYC grounds and wallet address stay hidden.
+# With every workflow: Registration email never changes · Nothing personal in an announcement · Nobody starts a workflow without a grant · KYC grounds and wallet address stay hidden.
 ```
 
 ### Test cases

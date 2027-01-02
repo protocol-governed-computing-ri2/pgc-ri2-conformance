@@ -93,7 +93,7 @@ Then, all or nothing:
   from: [Q4.31, Q7.8, Q8.28]
 
 # ---- Shared rules that also apply ----
-# With every workflow: Registration email never changes · Nothing personal in an announcement · KYC grounds and wallet address stay hidden.
+# With every workflow: Registration email never changes · Nothing personal in an announcement · Nobody starts a workflow without a grant · KYC grounds and wallet address stay hidden.
 ```
 
 ### Test cases

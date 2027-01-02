@@ -20,7 +20,7 @@ upgrades a filled store. Every other domain has one.
 | `web_shop/` | Inventory and orders for wallet holders | Its owner, through a worker |
 | `web_fun/` | A number game, on its own outside the federation | Its owner, through a worker |
 | `testdrive.sh`, `testdrive.txt` | The federation in a browser, and its walk-through | People |
-| `web/` | The four-member web federation: its dossier, scenarios, cases, planted defects, and `deployment/`, the files that place it on one node or two | The federation steward, through a worker |
+| `web/` | The four-member web federation: its dossier, scenarios, cases, planted defects, and `deployment/`, the files that place it on one node or two | The system architect, through a worker |
 
 Each domain folder has the five folders that every RI-2 domain has:
 
@@ -91,10 +91,11 @@ python3 -I $G build $CR --ri2 $W --into <new folder> --trial
 
 `say` writes the sentence above each rule. `build` checks the rules, plays every case on them, and writes the
 domain's artifacts and cases. It names each rule that no case meets. The owner then approves the rules, and a build
-without `--trial` needs that approval:
+without `--trial` needs that approval. `$KEY` is the private key that the owner
+appointed for the domain (`WRITING_A_DOMAIN.md` in `pgc-ri2-transformation`):
 
 ```sh
-python3 -I $G approve $CR --ri2 $W --by "the web_contacts owner"
+python3 -I $G approve $CR --ri2 $W --key $KEY
 ```
 
 ## See what a domain still owes

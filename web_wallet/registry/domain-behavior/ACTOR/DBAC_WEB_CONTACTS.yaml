@@ -6,7 +6,7 @@ envelope:
     authority: web_wallet::DPAU_WEB_WALLET
     governed_by: [web_wallet::DPNP_WEB_WALLET]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_wallet_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   actor: web_contacts
   declared_as: web_contacts
@@ -14,4 +14,4 @@ declaration:
   provenance:
     rules: web_wallet::RULES_WEB_WALLET
     from:
-      - {rule: RDEF/web_contacts, digest: 01784572ba841240540bc571e9c7295d01c22d32afe607d17bf05611bf8d8f29}
+      - {rule: RDEF/web_contacts, digest: 7ca39076e37ff29c5e458ac7a93050f0814bb78a7909a85d31339ba1da4527ca}

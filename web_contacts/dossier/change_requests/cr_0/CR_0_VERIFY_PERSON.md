@@ -80,7 +80,7 @@
 workflow: Verify person
 why: Before another domain serves someone, it asks whether that person is registered, and learns nothing more.
 
-# It starts when web_fun asks for "registration", giving the current email, and we answer within 30 seconds.
+# It starts when web_fun asks for "registration", giving the current email, and we answer within 30 seconds, while the asker waits.
 On its own · web_fun asks:
   category: Trigger
   starts when:
@@ -88,6 +88,7 @@ On its own · web_fun asks:
     request: registration
     fields: [current email]
     answer within: 30 seconds
+    the asker: waits
   because: web_fun serves only a registered person, and web_contacts alone knows who is registered
   from: [Q3.3, Q4.23, Q4.50, Q8.45]
 
@@ -114,7 +115,7 @@ They see · registered:
 # ---- Shared rules that also apply ----
 # Email address: An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside.
 # Same address: An email address is the same as another when only letter case or the spaces at either end differ.
-# With every workflow: Registration email never changes · Nothing personal in an announcement · KYC grounds and wallet address stay hidden.
+# With every workflow: Registration email never changes · Nothing personal in an announcement · Nobody starts a workflow without a grant · KYC grounds and wallet address stay hidden.
 ```
 
 ### Test cases

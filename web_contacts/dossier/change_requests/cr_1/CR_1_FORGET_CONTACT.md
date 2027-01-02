@@ -92,6 +92,7 @@ They see:
 # Registration email never changes: We must never change a contact's registration email.
 # Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
 # KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+# With every workflow: Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

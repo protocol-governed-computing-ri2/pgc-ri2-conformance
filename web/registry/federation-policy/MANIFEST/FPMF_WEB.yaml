@@ -5,23 +5,23 @@ envelope:
   governance:
     authority: platform::PPAU_FEDERATIONS
     governed_by: [web::FPNP_WEB]
-    proposed_by: federation_steward
-    accepted_by: [federation_steward]
+    proposed_by: system_architect
+    accepted_by: [stakeholder]
 declaration:
   federation: web::FPNP_WEB
   members:
     - domain: web_contacts
       release: web_contacts.1@signed_federated.0
-      seal: 82a6810130a3a48ae7237fc3fc89a070123a68910959d8dc66d44b5bb402937b
+      seal: 7cc1071c55e5f0a9ead54eca1c4581bc0647a78e52dcac2cb65d1764b07b7626
     - domain: web_mail_client
       release: web_mail_client.0@signed_federated.0
-      seal: c13c586598e79223e0078985d359c875503c70fe5927d14599548359c1eb4fe9
+      seal: c0e2bde3c6a64f135b27b0118f4ba9c2a00b0747a02d98a57692b1cb139e7cde
     - domain: web_wallet
       release: web_wallet.0@signed_federated.0
-      seal: 5c2c7458b42afc3bdc5082367ee52167680bead367a8ff3b1a8cc47facea4027
+      seal: 9579f67a713df2025262f18f8609c6bc2aed580ab69769207ed8c6dea563bf8d
     - domain: web_shop
       release: web_shop.0@signed_federated.0
-      seal: f651ebca4f38dcbe2cf2c0a1b3e0c274fbcb659e799c2246500f50331bdd6197
+      seal: a2d25f75b87068aef85c2038fae42bb260e2f75ab33076dfb007b3c485087eab
   requests:
     - {caller: web_contacts, contract: web_mail_client::DBSC_NOTICE}
     - {caller: web_mail_client, contract: web_contacts::DBSC_ADDRESS}

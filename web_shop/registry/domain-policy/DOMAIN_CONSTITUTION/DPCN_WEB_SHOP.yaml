@@ -6,33 +6,18 @@ envelope:
     authority: web_shop::DPAU_WEB_SHOP
     governed_by: [web_shop::DPNP_WEB_SHOP]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_shop_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   restates:
     rules: web_shop::RULES_WEB_SHOP
-    digest: b68ceb4353125de4f91094b145f161368de2299b0b3e3a2df102f60087d396a9
+    digest: a92c479ea2abee081b713b00667f6f5ca72b943aab3c5fd8e9b9825432160620
   applies_to: [domain_behavior]
   enforcement:
-    - requirement: add_item_rgua_title
+    - requirement: rdef_price
       checked: execution
-      refuses_when: add_item_rgua_title
-      evidence: observational
-      title: The title must be given.
-    - requirement: add_item_rdef_price
-      checked: execution
-      refuses_when: add_item_rdef_price
+      refuses_when: rdef_price
       evidence: observational
       title: A price has only digits and no 0 at the start.
-    - requirement: add_unit_rgua_barcode
-      checked: execution
-      refuses_when: add_unit_rgua_barcode
-      evidence: observational
-      title: The barcode must be given.
-    - requirement: forget_customer_rtrg_web_contacts_asks
-      checked: execution
-      evidence: observational
-      title: "It starts when web_contacts asks for \"forget\", giving the contact reference, and we answer within 1 hour."
-      reason: "web_contacts forgot the person, and we trust that decision"
     - requirement: pick_order_rgnt_warehouse
       checked: execution
       evidence: observational
@@ -59,37 +44,16 @@ declaration:
       title: A shopper may learn that another customer holds the same contact reference.
       reason: the shopper learns that they can order at once
   conditions:
-    - condition: add_item_rgua_title
-      over: request
-      operation: add_item
-      check: "title != ''"
-      says: "'An item needs a title.'"
-    - condition: add_item_rdef_price
-      over: request
-      operation: add_item
-      check: "price.matches('^[1-9][0-9]*$')"
+    - condition: rdef_price
+      over: value
+      check: "value.matches('^[1-9][0-9]*$')"
       says: "'A price is a whole number of pence, such as 2400.'"
-    - condition: add_unit_rgua_barcode
-      over: request
-      operation: add_unit
-      check: "barcode != ''"
-      says: "'A unit needs a barcode.'"
   capabilities:
     required: [add_item, add_unit, place_order, pay_order, pick_order, ship_order, cancel_order, expire_order, forget_customer, view_unit, list_orders, list_my_orders, join_shop]
     permitted: []
   facts_needed:
-    - {operation: add_item, facts: [controls_the_address]}
-    - {operation: add_unit, facts: [controls_the_address]}
-    - {operation: place_order, facts: [controls_the_address]}
-    - {operation: pay_order, facts: [controls_the_address]}
-    - {operation: pick_order, facts: [controls_the_address]}
-    - {operation: ship_order, facts: [controls_the_address]}
-    - {operation: cancel_order, facts: [controls_the_address]}
-    - {operation: expire_order, facts: [controls_the_address]}
-    - {operation: view_unit, facts: [controls_the_address]}
-    - {operation: list_orders, facts: [controls_the_address]}
-    - {operation: list_my_orders, facts: [controls_the_address]}
-    - {operation: join_shop, facts: [controls_the_address]}
+    - facts: [controls_the_address]
+      operations: [add_item, add_unit, place_order, pay_order, pick_order, ship_order, cancel_order, expire_order, view_unit, list_orders, list_my_orders, join_shop]
   separations:
     - {requirement: pick_order_rgnt_warehouse, operations: [pick_order], own_record: allowed}
     - {requirement: ship_order_rgnt_warehouse, operations: [ship_order], own_record: allowed}
@@ -107,26 +71,29 @@ declaration:
       - {rule: RDEF/price, digest: cbbf1b49422378db25423a4bdb73f52801416f8e8e9a81b4af0268c413606ec8}
       - {rule: RDEF/same_title, digest: 362c68dde010c40c01fc46e566171c86e73e096050175d7023ba219b2ec62235}
       - {rule: RDEF/same_barcode, digest: 34801ebe17cc26203b32e18aefd1f478bd3b73e43731085f61b55cfd561a68a0}
-      - {rule: RDEF/item, digest: e2455569f31ceba49d0f5d33e51087f0edd50a8e3929362508dde1fcfde3677d}
-      - {rule: RDEF/unit, digest: 824bc64b68bf42f1c34ceab9dbd4c4283bff22b6f0d01ff49fbae56b1c3cbbe8}
-      - {rule: RDEF/customer, digest: 504790f7b8caa27f73a2c04990ed26c4ec33be2dcd3c0b80047bd5828de27f04}
-      - {rule: RDEF/order, digest: 19a205497266ec1c605dcfbdd85635c7717173b24eb5ba53ccf382e5f274aebc}
-      - {rule: RDEF/unit_card, digest: 2b159a1c7470c628033fd73d1f4817a3174c8005823a44e00f08cad88ee265bf}
-      - {rule: RDEF/order_card, digest: 39e6ae2fde375d56042efcf294fe46e0efc6cdeff722fc35e3e68bab39800bda}
-      - {rule: RDEF/shopkeeper, digest: 67056d44d3bc1434f08a46ae3daf4693e861d5fe27f39c55dce70c259788d0fb}
-      - {rule: RDEF/warehouse, digest: cfa8ec7b21ef4f2e782a2215ebcc407af3c7b619f00576d28df82bc5a4b53fb1}
-      - {rule: RDEF/shopper, digest: f0b839f745093aa8e46b39381c8e3f4819fe79fe2c0e198fbb7ddfe7f06b8692}
-      - {rule: RDEF/web_contacts, digest: 88c97eb4febc2f384fde49d05d55ec60750e6057dd68b38ce76bd227e80697e0}
+      - {rule: RDEF/shop_subdomain, digest: 00c289e85cbdf9d30217bac0f534f24e4778782234ec686abf22318b681169c4}
+      - {rule: RDEF/item, digest: b51cb8ad9c469d5e293a072a96c110b77770604607d514b8a6c8b072688349f4}
+      - {rule: RDEF/unit, digest: 68fdd4c4254deaaf1aafb065582a11290107730c1301a097c068e81a5878e4ba}
+      - {rule: RDEF/customer, digest: e25c1b90cee647fa89aec4a09e7b217c419749aa21dadd43cb444b2a3767d31e}
+      - {rule: RDEF/order, digest: 4f0f3e848a25dab48626025e3d5cf8e12c0b60e50649d7e779f1d04d7b9418e6}
       - {rule: RCON/one_title_for_each_item, digest: 47c83eedd40e5365a9cae291d9943eaa564064ead3669153cf6e13d3ee9f0f9a}
       - {rule: RCON/one_barcode_for_each_unit, digest: f1ec46dbe8104abc448d91d18b544f9656d82e57ed6cb9ce647acf1d1115ac30}
       - rule: RCON/one_customer_for_each_person
         digest: 11ce75c71972aea408f52cf1b49fce5908728d06e41980dc0a7acd75a5febb4f
       - rule: RCON/one_live_order_for_each_unit
         digest: 271ae66dbc05933280898f430ec131942d2b64766f5d4b0de87b79ac2d0e0ecc
+      - {rule: RCON/no_record_is_deleted, digest: 655efcb489997f944df27691eeb26cb75391954d46dd0a0c6e319d94d0c3e6a8}
+      - {rule: RDEF/unit_card, digest: 2b159a1c7470c628033fd73d1f4817a3174c8005823a44e00f08cad88ee265bf}
+      - {rule: RDEF/order_card, digest: 39e6ae2fde375d56042efcf294fe46e0efc6cdeff722fc35e3e68bab39800bda}
+      - {rule: RDEF/shopkeeper, digest: 6430c1dc6fb5dcb2ce60d0d94938d938bedca148e8915e9a2915c0c7592522bb}
+      - {rule: RDEF/warehouse, digest: e4e16b82f218ffd37a2ee174c7e5b7aac954614d5596e81c45a6b5f58d692344}
+      - {rule: RDEF/shopper, digest: e478c740798bcf50d31baecae9f1027f58f3038b338b81a5b852d1edbc5a2bc2}
+      - {rule: RDEF/web_contacts, digest: 7c6e4a8313ad7a72a981f376925d7bf4949aa566fb7b3ad4de3a9fd7686d7603}
       - {rule: RCON/most_orders_in_a_list, digest: 5a1c3664eab6016155b71dbddee8f1b0665812eae12965c6411d428d818e9326}
       - rule: RCON/no_reference_in_an_announcement
         digest: 2ffb4f6634ce1d12b0a7a2c91f6f21f29dcd445548d2753e1e252098ff43ba7f
-      - {rule: RCON/no_record_is_deleted, digest: 655efcb489997f944df27691eeb26cb75391954d46dd0a0c6e319d94d0c3e6a8}
+      - rule: RBAN/nobody_starts_a_workflow_without_a_grant
+        digest: f8b2723eacc82f988a051a0f2c774ad010c200d8343b1638cf65e19e32f1fd9a
       - rule: RBAN/nobody_sees_a_contact_reference
         digest: d79a51837de499b29111c4c32a4f8a4797e92f9783f249fc96da34f91dc1e82c
       - rule: RBAN/nobody_is_both_shopkeeper_and_warehouse

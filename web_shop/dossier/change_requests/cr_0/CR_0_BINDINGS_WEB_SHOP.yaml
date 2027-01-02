@@ -1,10 +1,7 @@
-# What carries out web_shop's rules on RI-2. The machine proposed it, and the builder answers for it. It holds no business policy.
+# What carries out web_shop's rules on RI-2. The machine proposed it, and the builder answers for it.
+# It gives names and doors. Every decision of the owner stands in the rules.
 domain: web_shop
-built by: forward_deployed_business_architect
-owners:
-  the web_shop owner: {role: web_shop_domain_owner, address: owner@omnibachi.org, because: "The shop takes customers' orders, so its owner decides every change to its rules."}
-platform: {profile: "platform::PPNP_SIGNED_FEDERATED", domains: "platform::PPAU_DOMAINS", not allowed: "Not authorized."}
-federations: {web: "web::FPNP_WEB"}
+platform: signed_federated
 
 # the workflows, and the name that a caller uses
 workflows:
@@ -22,16 +19,12 @@ workflows:
   List my orders: shop.my_orders
   Join the shop: shop.join_shop
 
-# which part of the domain keeps a record
-parts:
-  shop: {keeps: [item, unit, customer, order], holds: "the catalog, the units on the shelf with their orders, and the customers"}
+# how the store gives each record its identifier
 records: {identified by: assigned}
 
-# how the platform checks what we know somebody by
-proofs:
-  the email address they prove: {method: verified_credential, credential: mailed_link, proves: [controls_the_address], lasts: until the person signs out or the server stops}
-  the reference that web_contacts gives: {method: sign_in_through_member, signs_in_through: "web_contacts::DBSC_SHOPPER", proves: [controls_the_address], lasts: one request. The platform asks web_contacts each time}
-  its key: {method: verified_credential, credential: member_key, proves: [holds_the_key], lasts: one message}
+# the service that signs a person in, by the member that gives it
+signs in through: {web_contacts: shopper}
 
+# the word under which web_contacts sends a field
 services:
-  forget: {delivery: queued, takes: {contact reference: reference}, because: "web_shop acts once on each forget request, and its reply never tells whether the person was a customer"}
+  forget: {takes: {contact reference: reference}}

@@ -1,10 +1,11 @@
-//! `web_fun::DBCT_SEQUENCE`: generated from the rules of web_fun. Nobody edits it.
+//! `web_fun::DBCT_SEQUENCE`: generated from the rules of web_fun. Nobody edits this file. `work.rs` holds the work, which somebody wrote.
 //!
-//! A Collatz step turns an even number into half of it and an odd number into 3 times it plus 1.
-//! A sequence begins with the start, and each Collatz step adds the next number.
-//! It ends at the first of these: it reaches 1, a number comes twice, the step budget runs out, a number is too large.
+//! The sequence is worked out from the start and the step budget.
+//! It gives the start, the sequence and the largest value.
+//! It ends in one of these ways: it reaches 1, a number comes twice, the step budget runs out, a number is too large.
+//! The machine cannot read how, and the cases judge it: it begins with the start. An even number is followed by half of it, and an odd number by 3 times it plus 1. Each number after the start takes one step. Before a number joins, it looks for its endings in this order. A number above 9007199254740991 is too large, and never joins. A sequence that stays empty has no start and no largest value.
 
-use std::collections::BTreeSet;
+mod work;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn alloc(len: u32) -> u32 {
@@ -25,32 +26,30 @@ fn give(reply: String) -> u64 {
     (at << 32) | n
 }
 
-/// The number after `n`.
-fn after(n: u128) -> u128 {
-    if n.is_multiple_of(2) { n / 2 } else { n.saturating_mul(3).saturating_add(1) }
+/// How the work ended.
+#[derive(Clone, Copy)]
+pub enum Ending {
+    /// it reaches 1
+    ItReaches1,
+    /// a number comes twice
+    ANumberComesTwice,
+    /// the step budget runs out
+    TheStepBudgetRunsOut,
+    /// a number is too large
+    ANumberIsTooLarge,
 }
 
-/// How the sequence ends, and its numbers.
-fn grow(first: u128, budget: u128) -> (&'static str, Vec<u128>) {
-    let (mut numbers, mut seen, mut twice, mut next) = (Vec::new(), BTreeSet::new(), false, first);
-    loop {
-        // in the order of the rule
-        if numbers.last() == Some(&1) {
-            return ("it_reaches_1", numbers);
-        }
-        if twice {
-            return ("a_number_comes_twice", numbers);
-        }
-        if numbers.len() as u128 == budget.saturating_add(1) {
-            return ("the_step_budget_runs_out", numbers);
-        }
-        if next > 9007199254740991 {
-            return ("a_number_is_too_large", numbers);
-        }
-        twice = !seen.insert(next);
-        numbers.push(next);
-        next = after(next);
-    }
+/// What the work gives.
+pub struct Gives {
+    pub start: Option<u128>,
+    pub sequence: Vec<u128>,
+    pub largest_value: Option<u128>,
+}
+
+/// A number as the platform takes it. It carries none above 9007199254740991.
+fn number(n: u128) -> String {
+    assert!(n <= 9007199254740991, "the platform carries no number above 9007199254740991");
+    n.to_string()
 }
 
 /// What the caller gave, without the spaces around it. An entry that they left out takes its default.
@@ -67,23 +66,21 @@ pub extern "C" fn run(ptr: u32, len: u32) -> u64 {
     let start = entry(request, "start", "");
     let step_budget = entry(request, "step_budget", "1000");
     let whole = |text: &str| text.parse::<u128>().unwrap_or(u128::MAX);
-    let (end, numbers) = grow(whole(&start), whole(&step_budget));
-    let list = numbers.iter().map(u128::to_string).collect::<Vec<_>>().join(",");
-    // the outputs of each ending, in the order of their names. An empty sequence has no first and no largest number
-    let shown: &[&str] = match end {
-        "it_reaches_1" => &["largest_value", "sequence", "start", "step_budget"],
-        "a_number_comes_twice" => &["largest_value", "sequence", "start", "step_budget"],
-        "the_step_budget_runs_out" => &["largest_value", "note", "sequence", "start", "step_budget"],
-        "a_number_is_too_large" => &["largest_value", "sequence", "start", "step_budget"],
-        _ => &[],
+    let (ending, gives) = work::work(whole(&start), whole(&step_budget));
+    // the outputs of each ending, in the order of their names
+    let (end, shown): (&str, &[&str]) = match ending {
+        Ending::ItReaches1 => ("it_reaches_1", &["largest_value", "sequence", "start", "step_budget"]),
+        Ending::ANumberComesTwice => ("a_number_comes_twice", &["largest_value", "sequence", "start", "step_budget"]),
+        Ending::TheStepBudgetRunsOut => ("the_step_budget_runs_out", &["largest_value", "note", "sequence", "start", "step_budget"]),
+        Ending::ANumberIsTooLarge => ("a_number_is_too_large", &["largest_value", "sequence", "start", "step_budget"]),
     };
     let value = |name: &str| match name {
-        "sequence" => Some(format!("[{list}]")),
-        "start" => numbers.first().map(u128::to_string),
-        "largest_value" => numbers.iter().max().map(u128::to_string),
+        "start" => gives.start.map(number),
         "step_budget" => Some(format!(r#""{step_budget}""#)),
-        "note" => match end {
-            "the_step_budget_runs_out" => Some(format!(r#""The step budget of {step_budget} was reached.""#)),
+        "sequence" => Some(format!("[{}]", gives.sequence.iter().map(|n| number(*n)).collect::<Vec<_>>().join(","))),
+        "largest_value" => gives.largest_value.map(number),
+        "note" => match ending {
+            Ending::TheStepBudgetRunsOut => Some(format!(r#""The step budget of {step_budget} was reached.""#)),
             _ => None,
         },
         _ => None,

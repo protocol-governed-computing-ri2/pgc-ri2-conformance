@@ -85,6 +85,7 @@ They see:
 # ---- Shared rules that also apply ----
 # Forget request card: The forget request card shows: contact, member, stage.
 # Longest list of forget requests: A list must never show more than 100 forget requests.
+# With every workflow: Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

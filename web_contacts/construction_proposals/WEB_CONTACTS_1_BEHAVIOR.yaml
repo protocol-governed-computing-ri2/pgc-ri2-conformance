@@ -1,43 +1,43 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_CONTACTS_1_BEHAVIOR
 name: web_contacts.1@signed_federated.0
-baseline: 7f787b98a864e6f1ddf4a20155905f982033de4081ab764dbea9ae7aa2fc1dd8
+baseline: 3d89344ba2e64b47af7d38589f4b68990eb969e0e148ca111a7613e5919d3ca7
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_contacts::DBAC_CONTACTS_ADMINISTRATOR, file: ../registry/domain-behavior/ACTOR/DBAC_CONTACTS_ADMINISTRATOR.yaml, sha256: 506cf4dc9726a5fefd45b812ae3d578a5148c37b9dee8845341a830165099189}
-  - {identity: web_contacts::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 44aef26d46b54ea90da0e4c6efe23ee3806e401a36535754bed52e4d10ee15f4}
-  - {identity: web_contacts::DBAC_WEB_FUN, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_FUN.yaml, sha256: 5f3b22676be17c174a6ee71e8e869ae7214f544f1e0636aa8668db1de7ab8677}
-  - {identity: web_contacts::DBAC_WEB_MAIL_CLIENT, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_MAIL_CLIENT.yaml, sha256: ca80f5219ff3cd544a3003039e93872e98327151e091b016f10dab6aa0a62035}
-  - {identity: web_contacts::DBAC_WEB_SHOP, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_SHOP.yaml, sha256: 1edd7fccf5e8d3de358d2388774497e79170b15771c55f6825af60d836242a52}
-  - {identity: web_contacts::DBAC_WEB_WALLET, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_WALLET.yaml, sha256: 8b8f7bb73843bcd3b88c3c86d0aba63ad17874a4c99c9df98e73295a566d2c45}
-  - {identity: web_contacts::DBSC_ADDRESS, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_ADDRESS.yaml, sha256: b12c20e35e5b96470667b00350183308ed9cf0b60f8a4a7ebfc7d71d21a0b296}
-  - {identity: web_contacts::DBSC_PSEUDONYM, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_PSEUDONYM.yaml, sha256: 8cdf00336aa4e7a42dc64a82f928364a397dc16d92cf0dd043415b8030558aae}
-  - {identity: web_contacts::DBSC_REGISTRATION, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_REGISTRATION.yaml, sha256: 56759b9cc248a08fdc3a8b4a5b52284da5fe757a7f8825a6e656916bbf22992a}
-  - {identity: web_contacts::DBSC_SHOPPER, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_SHOPPER.yaml, sha256: d51801d07ebca945e62feb66f18cc6e4c60e3a9acf97078bed0d42e100df2c33}
-  - {identity: web_contacts::DBWF_ACCEPT_KYC, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ACCEPT_KYC.yaml, sha256: 8f320a1cea60a19e9feb34025d5279e2866469576fabdd3b7d0830548bc7b6f7}
-  - {identity: web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ASK_WEB_SHOP_TO_FORGET.yaml, sha256: 7d8a95b9aea8ec26707f263ae23d11f36123940951daaada2d19d13550d1f882}
-  - {identity: web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ASK_WEB_WALLET_TO_FORGET.yaml, sha256: dc2a50e329f48ed3908638c8971f5d564a9d74c4bd8ac4ae2ad51c04915a9355}
-  - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: 76bb9a4ab87f27d9ebba19a06773d997a1942fecd33896da4fd35e162f800f81}
-  - {identity: web_contacts::DBWF_COMPLETE_REGISTRATION, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPLETE_REGISTRATION.yaml, sha256: 992f6fb65ca7d0c0e079ce0c9333ef4c96d52504a2973a1eacb1a3bb89adc778}
-  - {identity: web_contacts::DBWF_COMPLETE_WALLET_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPLETE_WALLET_NOTICE.yaml, sha256: c880de20a1220cac9467a5b9d5c386c07d8f93de4064447308f70a2acb94c601}
-  - {identity: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CONFIRM_CONTACT_EMAIL.yaml, sha256: c0cc443899cdfd0ee3ddc54fc4d08b9c3fc991de877050870e0e0a914a56a311}
-  - {identity: web_contacts::DBWF_CONFIRM_NON_DELIVERY, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CONFIRM_NON_DELIVERY.yaml, sha256: d02263ce64b85d4e14278e276ed32e02d64f5f4817b4b097897bc464ff394e82}
-  - {identity: web_contacts::DBWF_FAIL_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_FAIL_NOTICE.yaml, sha256: 1856e3d47bb3a3af913f5853cce8bf5bc03a985b4d8bd07f33e4470f990b9d0b}
-  - {identity: web_contacts::DBWF_FORGET_CONTACT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_FORGET_CONTACT.yaml, sha256: 4f4680a0adc667bbe393d704cbb59565931cb956a3c6a615533f47ac4a2d2187}
-  - {identity: web_contacts::DBWF_GIVE_ADDRESS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_GIVE_ADDRESS.yaml, sha256: 87f471fabf052bd78e561958510b066869645087b900e80e33bd02fabb968a04}
-  - {identity: web_contacts::DBWF_GIVE_PSEUDONYM, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_GIVE_PSEUDONYM.yaml, sha256: ba06558df30f1d8822291388335f6201355626dc633f8d3f8c1574357efc4a6b}
-  - {identity: web_contacts::DBWF_LIST_CONTACTS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_CONTACTS.yaml, sha256: dc094b3158bc8b5bae92f498caca22bd7dcdcc4f501ab89da79aa6742a0fa28d}
-  - {identity: web_contacts::DBWF_LIST_FORGET_REQUESTS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_FORGET_REQUESTS.yaml, sha256: f46571a0304716f16a193c73bf6dc40b4e130f8e871b63d9541ce47960fd4922}
-  - {identity: web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_FORGET_REQUEST_OVERDUE.yaml, sha256: ed604081ccc881a9f976780e2059f152a7e64b40b313c57944966ce157e8beef}
-  - {identity: web_contacts::DBWF_MARK_NOTICE_UNCERTAIN, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_NOTICE_UNCERTAIN.yaml, sha256: 3bce57c2a4f0105c04c1d96e0f6fd3a78139596bce0a3c0baee456ae8cdd21c0}
-  - {identity: web_contacts::DBWF_REGISTER_CONTACT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REGISTER_CONTACT.yaml, sha256: 7394e2f2deff1faf6f547c9b5531c4dcadcaffb51528185d5a71b048199a0adc}
-  - {identity: web_contacts::DBWF_REJECT_KYC, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REJECT_KYC.yaml, sha256: bd39c27a4f46f999b7f33d1b64cd11d7430114458e447d8774d3ea5c78cc9eaf}
-  - {identity: web_contacts::DBWF_REQUEST_WALLET_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REQUEST_WALLET_NOTICE.yaml, sha256: 4d10d925cfe543d20a7630049dee001d2a23ca104ef73b72ee3fed498e2c94e5}
-  - {identity: web_contacts::DBWF_RETRY_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_RETRY_NOTICE.yaml, sha256: b0489ad00343fc8c6138a30ead1bb391d1d697f020c3d842d01e301e4ec6aa01}
-  - {identity: web_contacts::DBWF_SETTLE_FORGET_REQUEST, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SETTLE_FORGET_REQUEST.yaml, sha256: e4c545d26bcef4350c38ecf5ae1d201eabd3d1c9ff048ba9dc8de4fded21f031}
-  - {identity: web_contacts::DBWF_VERIFY_PERSON, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_VERIFY_PERSON.yaml, sha256: 8da3ed182a64e35845d192b9bb26312fa69c4749154186b11ad9b34b5950ebe0}
-  - {identity: web_contacts::DBWF_VIEW_CONTACT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_VIEW_CONTACT.yaml, sha256: 552bfe160d1baaf5b635b2f7225fa9a0464fb24edb34cf34fa64979b62b0dd6d}
-  - {identity: web_contacts::DBWF_VOUCH_FOR_SHOPPER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_VOUCH_FOR_SHOPPER.yaml, sha256: f746455d036c09c4f6a147f582737a5678f624e5e2edbc695cd9c20ed5bab6aa}
+  - {identity: web_contacts::DBAC_CONTACTS_ADMINISTRATOR, file: ../registry/domain-behavior/ACTOR/DBAC_CONTACTS_ADMINISTRATOR.yaml, sha256: 0c93d4118b70e229937b70abb7be04fa44b72f71005e31859c6c1ed7e8e420f4}
+  - {identity: web_contacts::DBAC_PERSON, file: ../registry/domain-behavior/ACTOR/DBAC_PERSON.yaml, sha256: 2c9fa9439c342b0a3b21d2acd9b2bfb207dd310d0d6ffac7012e24b79a9dd3e6}
+  - {identity: web_contacts::DBAC_WEB_FUN, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_FUN.yaml, sha256: 8ea7fd293b832d9be8df423256b6658812905c640a65279af3d5a528211d16a8}
+  - {identity: web_contacts::DBAC_WEB_MAIL_CLIENT, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_MAIL_CLIENT.yaml, sha256: 185ca8d7430f94773df6b8c5d5442ee5106af78410ec55d12243e91b50e10dc1}
+  - {identity: web_contacts::DBAC_WEB_SHOP, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_SHOP.yaml, sha256: a5d6dbbb0211cc6924d4134b5494f9ac32fad618be365848a02c3dc47b08338e}
+  - {identity: web_contacts::DBAC_WEB_WALLET, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_WALLET.yaml, sha256: 63f562dbc3b2428a1d1ee9483eaef263b4272bca69531e71ebb70888a98321f7}
+  - {identity: web_contacts::DBSC_ADDRESS, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_ADDRESS.yaml, sha256: c88698d757a8811e97c325653cd147f34282ab3ed6409377a8a48fb8bd284897}
+  - {identity: web_contacts::DBSC_PSEUDONYM, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_PSEUDONYM.yaml, sha256: 0765afa4137a346f97686a831b35a2c3e0088c5ada1c3f531dde522d98da4582}
+  - {identity: web_contacts::DBSC_REGISTRATION, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_REGISTRATION.yaml, sha256: 8c8b1471ec70693d3d7b459e212f905584ce3ee80f986a3edacf763e62305cf1}
+  - {identity: web_contacts::DBSC_SHOPPER, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_SHOPPER.yaml, sha256: b8c4e3c535ed01a96b01fc3aaba8e0df1a3996cae9f897a374042b41b53c69cd}
+  - {identity: web_contacts::DBWF_ACCEPT_KYC, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ACCEPT_KYC.yaml, sha256: 68737fb8ecbf849a00e6dd49bdd6a39eaa7669b78cd290b536158a4ac848e483}
+  - {identity: web_contacts::DBWF_ASK_WEB_SHOP_TO_FORGET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ASK_WEB_SHOP_TO_FORGET.yaml, sha256: 1b3e1e45b6d72c3e3676b8c04d11a697f9d3f321c3c7ac639dc0eb7da5b23616}
+  - {identity: web_contacts::DBWF_ASK_WEB_WALLET_TO_FORGET, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_ASK_WEB_WALLET_TO_FORGET.yaml, sha256: 27bcb5dd39e4e68e7321cb25e5107971f30745bda005a7c50a0289e8e85cd9b5}
+  - {identity: web_contacts::DBWF_CHANGE_CONTACT_EMAIL, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CHANGE_CONTACT_EMAIL.yaml, sha256: 2307bc741986ee67d6b223977af91e74a61248e75ae06c07372d9940d5e3afe9}
+  - {identity: web_contacts::DBWF_COMPLETE_REGISTRATION, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPLETE_REGISTRATION.yaml, sha256: 68ca0bceefcf7a03a5d4b84dab79634bd1f09df92a92506d2e533addd8f231e9}
+  - {identity: web_contacts::DBWF_COMPLETE_WALLET_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_COMPLETE_WALLET_NOTICE.yaml, sha256: 04f10bbbd3f1ee836b39e9f2fa4c66cf22326042a628625fe742f0e674601d51}
+  - {identity: web_contacts::DBWF_CONFIRM_CONTACT_EMAIL, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CONFIRM_CONTACT_EMAIL.yaml, sha256: 7a3afec466eea79263f9054fd604f9e5c31a006f8b8ee47b59ec66fd9a3fa032}
+  - {identity: web_contacts::DBWF_CONFIRM_NON_DELIVERY, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_CONFIRM_NON_DELIVERY.yaml, sha256: 2427d258d87044b717ece9fa152716a1612da14b4b93c0bd9ce74a466f78670d}
+  - {identity: web_contacts::DBWF_FAIL_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_FAIL_NOTICE.yaml, sha256: 83877048d7d5deef88b3e2adbd5edc04cbfd44e9e1ba7d554a485e3d8fd1b6de}
+  - {identity: web_contacts::DBWF_FORGET_CONTACT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_FORGET_CONTACT.yaml, sha256: ce53f9612d550f12917d50191cd5dfe9452ba0ada7ab448206763d701f8fa638}
+  - {identity: web_contacts::DBWF_GIVE_ADDRESS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_GIVE_ADDRESS.yaml, sha256: ef24ca3e907f2dac362df5ccb5490db9a8ed2773e75a4c72019492fae0164b52}
+  - {identity: web_contacts::DBWF_GIVE_PSEUDONYM, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_GIVE_PSEUDONYM.yaml, sha256: aec4540addb4ff0f0e6cdad55f45c840423f684e6306e30dc7c244fb3d7cb2fd}
+  - {identity: web_contacts::DBWF_LIST_CONTACTS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_CONTACTS.yaml, sha256: 61b3ecc4cb6eb5f1709669a69aa6fb6de2413902c955615102c080c47dad8be7}
+  - {identity: web_contacts::DBWF_LIST_FORGET_REQUESTS, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_FORGET_REQUESTS.yaml, sha256: d851efc0063d3337c01d690f82a9e8568a1804b438bb879856cb2cff27dcf1b9}
+  - {identity: web_contacts::DBWF_MARK_FORGET_REQUEST_OVERDUE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_FORGET_REQUEST_OVERDUE.yaml, sha256: 46bd8919b7784e71a15d608d5aed58dc436438790839e8d90e145e2800a98c15}
+  - {identity: web_contacts::DBWF_MARK_NOTICE_UNCERTAIN, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_NOTICE_UNCERTAIN.yaml, sha256: 74b310d862e5dff70f0a57c9d7f5c11dc2b362d5e6f8055343ec57f3c8625dc1}
+  - {identity: web_contacts::DBWF_REGISTER_CONTACT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REGISTER_CONTACT.yaml, sha256: 32bad6ada56f044a821fb07e16dade25372be788c281d52205fef5c904f8b0b6}
+  - {identity: web_contacts::DBWF_REJECT_KYC, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REJECT_KYC.yaml, sha256: 8ad6d5df4fb0ac2e5233334f39cb3f70c1e5b6b623ec41b886878bfad9a694aa}
+  - {identity: web_contacts::DBWF_REQUEST_WALLET_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_REQUEST_WALLET_NOTICE.yaml, sha256: b9021b3fe513d577637266a0c014ca8636e0ad82d598514039c2fe53dd25fdce}
+  - {identity: web_contacts::DBWF_RETRY_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_RETRY_NOTICE.yaml, sha256: 05dc035687e52f2672b5198976020747e78398f0078c5118c73e3092b1f6fa82}
+  - {identity: web_contacts::DBWF_SETTLE_FORGET_REQUEST, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SETTLE_FORGET_REQUEST.yaml, sha256: 0f8a344a66b66514403515b91a3b3bb58988255d8b13e768ae4912603b564e10}
+  - {identity: web_contacts::DBWF_VERIFY_PERSON, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_VERIFY_PERSON.yaml, sha256: d9383c29cc504646a59451a91a7363080fe01defc3741410b91692cbb5f0173f}
+  - {identity: web_contacts::DBWF_VIEW_CONTACT, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_VIEW_CONTACT.yaml, sha256: 8cf0606e563e8356e3c05d78e2165424910a2c7b733ee0b557846550d8b598fc}
+  - {identity: web_contacts::DBWF_VOUCH_FOR_SHOPPER, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_VOUCH_FOR_SHOPPER.yaml, sha256: 1ad9e816f24677ebaaa7166d7afbbeb4f1c99967c9876f308479b04f95d9711c}

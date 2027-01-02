@@ -5,8 +5,8 @@ envelope:
   governance:
     authority: platform::PPAU_FEDERATIONS
     governed_by: [web::FPNP_WEB]
-    proposed_by: federation_steward
-    accepted_by: [federation_steward]
+    proposed_by: system_architect
+    accepted_by: [stakeholder]
 declaration:
   federation: web::FPNP_WEB
   duties:

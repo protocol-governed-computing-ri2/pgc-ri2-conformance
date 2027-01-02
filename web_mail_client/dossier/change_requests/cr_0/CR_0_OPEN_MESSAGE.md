@@ -176,7 +176,7 @@ They see · no answer:
 # ---- Shared rules that also apply ----
 # Message id: A message id has only digits and no 0 at the start.
 # Whole message: The whole message shows: message id, from, to, subject, date, text, has text, read, flagged, attachment.
-# With every workflow: The mail server.
+# With every workflow: The mail server · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

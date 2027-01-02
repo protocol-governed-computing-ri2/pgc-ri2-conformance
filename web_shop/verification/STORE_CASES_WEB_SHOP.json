@@ -6,7 +6,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -39,7 +39,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -65,7 +65,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -91,7 +91,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -117,7 +117,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -160,7 +160,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -223,7 +223,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -273,7 +273,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -299,7 +299,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -359,7 +359,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -419,7 +419,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -462,7 +462,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -504,7 +504,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -581,7 +581,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -677,7 +677,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -728,7 +728,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -815,7 +815,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -873,7 +873,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -900,7 +900,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -937,7 +937,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1036,7 +1036,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1141,7 +1141,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1234,7 +1234,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1319,7 +1319,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1412,7 +1412,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1500,7 +1500,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1627,7 +1627,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1713,7 +1713,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1798,7 +1798,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1849,7 +1849,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -1897,7 +1897,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -1948,7 +1948,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -1997,7 +1997,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2040,7 +2040,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -2088,7 +2088,7 @@
    "steps": [
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -2113,7 +2113,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2206,7 +2206,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2257,7 +2257,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -2314,7 +2314,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2365,7 +2365,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -2413,7 +2413,7 @@
    "steps": [
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -2438,7 +2438,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2489,7 +2489,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -2545,7 +2545,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2630,7 +2630,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2723,7 +2723,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2819,7 +2819,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2862,7 +2862,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -2910,7 +2910,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -2995,7 +2995,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3075,7 +3075,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3161,7 +3161,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3248,7 +3248,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3336,7 +3336,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3430,7 +3430,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3455,7 +3455,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3571,7 +3571,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3676,7 +3676,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3777,7 +3777,7 @@
     },
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3807,7 +3807,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3865,7 +3865,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3924,7 +3924,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -3967,7 +3967,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -4034,7 +4034,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4085,7 +4085,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -4133,7 +4133,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4225,7 +4225,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4268,7 +4268,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -4316,7 +4316,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4359,7 +4359,7 @@
     },
     {
      "assign": "warehouse",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "liam.adams@omnibachi.org"
     },
     {
@@ -4407,7 +4407,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4499,7 +4499,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4582,7 +4582,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4665,7 +4665,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4759,7 +4759,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4844,7 +4844,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -4935,7 +4935,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {
@@ -5070,7 +5070,7 @@
    "steps": [
     {
      "assign": "shopkeeper",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "isha.adams@omnibachi.org"
     },
     {

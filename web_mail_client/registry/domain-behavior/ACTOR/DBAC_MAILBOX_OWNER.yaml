@@ -6,7 +6,7 @@ envelope:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   actor: mailbox_owner
   declared_as: mailbox owner
@@ -14,4 +14,4 @@ declaration:
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: RDEF/mailbox_owner, digest: 1d1ebf560092dc708ed61d05caaef58c3ada160cfc343587383b4215a5e88bff}
+      - {rule: RDEF/mailbox_owner, digest: 5425ead585d6c6b29bf0300c69e597a5da1e0278652ecc7cd62fef980d5f7d0a}

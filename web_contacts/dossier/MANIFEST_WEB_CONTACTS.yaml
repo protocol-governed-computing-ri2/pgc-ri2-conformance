@@ -1,12 +1,14 @@
 system: web_contacts
+key: a10adb677dce16458043fd4f78ac7206c8153d49f918fbce2a6e9475442494a7
+appointment: 8def789c01b9e46410c2813aeaf02bb3840307d3791ce89ed263203a9ce01fdea2082c9f0624e592ab648da6273d578b5695b67eb67d4253cd18c73ca23aa604
 changes:
   - cr: 0
     request: change_requests/cr_0/CR_0_PARENT_WEB_CONTACTS.md
     approval:
-      by: the web_contacts owner
-      rules: 2ac095413e150148a5038f1413c3fa6a0e34aae43df5e5949c70f38a9251cec8
+      rules: af442522a89c6af1c08ab4a95b83fa809efcbb8cd1fa02895b71616cc145de95
+      signature: e34b3fc0db3ec08a6dd6538274a23ea84d49d17ca2d46da27830b9c2f705cb7899a61cf164e5fd07a6de4f70dc7346a7f885e01d5a3e769f0305ce7a8aa5090c
   - cr: 1
     request: change_requests/cr_1/CR_1_PARENT_WEB_CONTACTS.md
     approval:
-      by: the web_contacts owner
-      rules: 497350790b61677a3e3e82f2343171d111307251cfee01649bb34f5d8aa52288
+      rules: 67a7647319c2843841ab03daf5cc4dfaa1e9f1e158c93272872183081bd60750
+      signature: 98a4131d74a8a3b002a2d02d79bf12b4af0b72cc08b325b118f6bfe6e1c7278aeeef9eba36fcee112dc810931ba5a4fab59474a095979a8d55213103e7f31208

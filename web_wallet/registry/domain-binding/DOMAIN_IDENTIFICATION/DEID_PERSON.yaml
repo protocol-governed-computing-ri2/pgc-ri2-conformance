@@ -6,7 +6,7 @@ envelope:
     authority: web_wallet::DPAU_WEB_WALLET
     governed_by: [web_wallet::DPNP_WEB_WALLET]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_wallet_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   identifies: web_wallet::DBAC_PERSON
   method: sign_in_through_member
@@ -20,6 +20,6 @@ declaration:
   provenance:
     rules: web_wallet::RULES_WEB_WALLET
     from:
-      - {rule: RDEF/person, digest: 07098fc113d1f114e082b0cf5b884a08cd4a141a04328b6ae1694c982059af8c}
+      - {rule: RDEF/person, digest: e16b8701c562f12faa245f8e7bea7bf1adbdda5c5d4f7d2c99e28641cdcaccab}
       - rule: RTRT/web_contacts_names_the_right_person
         digest: b6bcf191b2b5bb0ea4d242b0f73b1c1b4d44cea3eca18269b8097e9143fad3b3

@@ -6,15 +6,15 @@ envelope:
     authority: platform::PPAU_DOMAINS
     governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [owner]
 declaration:
   who: web_mail_client
   constituted_by: platform::PPAU_DOMAINS
+  accepts_by: stakeholder
   jurisdiction:
     subjects: [domain_profile, domain_constitution, actor, atomic_workflow, transform, side_effect, domain_realization_binding, domain_identification, domain_evidence_obligation, service_contract, subdomain, record_type, relation_type]
     decisions: [accept_domain_policy_change, accept_domain_behavior_change, accept_federation]
-  owner: owner@omnibachi.org
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: front, digest: 67449dc972aba24bce9083766dcf26f64d80134d1c27e7749c45679500e1b7d1}
+      - {rule: front, digest: aebf0b225d6b03f61b4a8d4cb1cfb85165556132cad39b0fd4223913da4c5dc1}

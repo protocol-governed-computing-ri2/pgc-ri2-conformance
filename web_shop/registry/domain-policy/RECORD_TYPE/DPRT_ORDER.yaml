@@ -6,7 +6,7 @@ envelope:
     authority: web_shop::DPAU_WEB_SHOP
     governed_by: [web_shop::DPNP_WEB_SHOP]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_shop_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   object: order
   subdomain: web_shop::DPSD_SHOP
@@ -30,10 +30,10 @@ declaration:
     moves:
       - {to: ordered}
       - {from: ordered, to: paid}
+      - {from: ordered, to: cancelled}
       - {from: paid, to: picked}
       - {from: picked, to: shipped}
-      - {from: ordered, to: cancelled}
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
-      - {rule: RDEF/order, digest: 19a205497266ec1c605dcfbdd85635c7717173b24eb5ba53ccf382e5f274aebc}
+      - {rule: RDEF/order, digest: 4f0f3e848a25dab48626025e3d5cf8e12c0b60e50649d7e779f1d04d7b9418e6}

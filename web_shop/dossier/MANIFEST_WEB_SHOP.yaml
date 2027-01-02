@@ -1,7 +1,9 @@
 system: web_shop
+key: a10adb677dce16458043fd4f78ac7206c8153d49f918fbce2a6e9475442494a7
+appointment: 87f1b5052bfa6566a1a50fc5cd9c3bb7ae2b1e54885d45832e54a0b4a13194f88e7b1d20ed4db9707d25eb3a3aa756d0ac317537f4236883b38744b4cf39180e
 changes:
   - cr: 0
     request: change_requests/cr_0/CR_0_PARENT_WEB_SHOP.md
     approval:
-      by: the web_shop owner
-      rules: bda85a5fb4fd2c0605a6359df3eb81c57b892689b70c03b954bfacf275890ab3
+      rules: 3838ea89ea3ac0113780fb9dce25d8065476e7fb9e2a017ec7faef17fb743915
+      signature: 7372fbcd63594d0420647fd6ef5410c5a76cf3181d7afcd595054023f47dfc4dfaad4335b77fb4afb9a716fb908aed2fcbd6d966caa0fa2b54c3f28e29d34c09

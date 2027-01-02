@@ -7,15 +7,16 @@ no federation.
 
 The domain is one change request, `CR_0`:
 
-- [the parent](dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md) says what a step is, how a sequence grows and
-  ends, who plays, and what the result log holds;
+- [the parent](dossier/change_requests/cr_0/CR_0_PARENT_WEB_FUN.md) says what the sequence takes, gives and ends
+  with, who plays, and what the result log holds;
 - [Compute sequence](dossier/change_requests/cr_0/CR_0_COMPUTE_SEQUENCE.md) holds the workflow's rules and its
   28 cases;
-- [the bindings](dossier/change_requests/cr_0/CR_0_BINDINGS_WEB_FUN.yaml) say what carries the rules out on RI-2.
+- [the bindings](dossier/change_requests/cr_0/CR_0_BINDINGS_WEB_FUN.yaml) say what carries the rules out on RI-2;
+- [the algorithm](dossier/change_requests/cr_0/CR_0_WORK_SEQUENCE.rs) works out the sequence. Somebody wrote it, and the cases judge it.
 
-The [dossier manifest](dossier/MANIFEST_WEB_FUN.yaml) records the owner's approval of the rules.
+The [dossier manifest](dossier/MANIFEST_WEB_FUN.yaml) records the owner's approval of the rules and the algorithm.
 
-**The generator writes both components from the rules:** `implementation/sequence` works out the sequence, and
+**The generator writes both components:** `implementation/sequence` puts a shell around the algorithm, and
 `implementation/compute_sequence` hands the result to the log. Nobody edits them.
 
 ## Play locally
@@ -28,7 +29,7 @@ bash pgc-ri2-conformance/web_fun/serve.sh
 
 It prints the address of the page, who may sign in, and where the sign-in link waits. Choose
 **Compute sequence**. Start at 7 with an empty budget: the sequence reaches 1 in 16 steps,
-and its largest value is 52. Start at 27 with a budget of 50: the run stops at the budget, at 566.
+and its largest value is 52. The page draws the sequence as a graph, above its numbers. Start at 27 with a budget of 50: the run stops at the budget, at 566.
 Ctrl-C stops the server. Set `PORT` to use another port.
 
 A result adds one entry to `data/web_fun/result_log`: the start, the step budget, the
@@ -59,12 +60,13 @@ file that refuses the entry.
 
 ## Change the game
 
-Change a rule, then let the machine write its sentence again, build, and approve the rules:
+Change a rule, then let the machine write its sentence again, build, and approve the rules. `$KEY` is the
+private key that the owner appointed for the game (`WRITING_A_DOMAIN.md` in `pgc-ri2-transformation`):
 
 ```sh
 python3 -I $T/generate.py say $CR
 python3 -I $T/generate.py build $CR --ri2 $W --into $O/changed --trial
-python3 -I $T/generate.py approve $CR --ri2 $W --by "the web_fun owner"
+python3 -I $T/generate.py approve $CR --ri2 $W --key $KEY
 ```
 
 A new requirement goes into a later CR, `CR_1`, which holds only what it changes.

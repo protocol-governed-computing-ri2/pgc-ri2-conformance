@@ -6,7 +6,7 @@ envelope:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: web_mail_client::DPSD_WEB_MAIL_CLIENT
   intent:
@@ -75,8 +75,8 @@ declaration:
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: RTRG/notice, digest: bc749386b493434a225ba05bdcb34293da11837e242f208275d8b5c1d3decd19}
-      - {rule: RTRG/wallet_notice, digest: fbf8803b04c76096f7aae10775ae32790ec84e6f138a94cb28a05d3b7abac545}
+      - {rule: RTRG/notice, digest: 78655ea7faa23109d1a41547adeb8bceeaa243c437566c891f81ffb837e50d6c}
+      - {rule: RTRG/wallet_notice, digest: ec1dad2e0a30447b0322142fec1ecb389ff16f322a4f150d7aa8ad948f07706a}
       - {rule: RGUA/address, digest: 822ce9631a2cba3be155abe8bf89f961777405b66b02fb010ef41bba820d9c0d}
       - {rule: RACT, digest: a9d1665b712a9b8c3b16d29589b672c3e7c15db135ec0255f0618e7f4607dca8}
       - {rule: RRSP, digest: fa0306a3fe494e03b87b1840c09c4e63d6c3be971a1b1dc56236ae64c649df6c}

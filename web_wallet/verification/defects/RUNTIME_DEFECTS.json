@@ -75,7 +75,7 @@
      },
      "known_as": "a1f4e09c",
      "expect": "refused",
-     "refused_by": "web_wallet::DPCN_WEB_WALLET#open_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+     "refused_by": "web_wallet::DPCN_WEB_WALLET#rban_nobody_opens_or_closes_their_own_wallet",
      "unchanged": true
     }
    ],

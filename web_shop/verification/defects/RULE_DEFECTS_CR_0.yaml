@@ -2,6 +2,32 @@
 # A mistake in the rules stops the build, and `says` holds part of the reason. A fault in an artifact fails a case on the engine, or leaves
 # something in the store that the rules do not.
 rules:
+  a limit on a list that stands in the information model:
+    in: CR_0_PARENT_WEB_SHOP.md
+    from: "# ---- What is always true of it ----\n\n"
+    to: "Most items in a list:\n  category: Constraint\n  list limit:\n    number: \"5\"\n    record: item\n  from: [Q6.1]\n\n# ---- What is always true of it ----\n\n"
+    says: "it belongs under ### Shared rules"
+  a payment that ships the order:
+    in: CR_0_PAY_ORDER.md
+    from: "    stage: paid\n"
+    to: "    stage: shipped\n"
+    every: "yes"
+    says: "an order may not move from \"ordered\" to \"shipped\""
+  a move that no workflow makes:
+    in: CR_0_PARENT_WEB_SHOP.md
+    from: "      paid: [picked]\n"
+    to: "      paid: [picked, cancelled]\n"
+    says: "it may move from \"paid\" to \"cancelled\", and no workflow does that"
+  a new order that is paid at once:
+    in: CR_0_PLACE_ORDER.md
+    from: "    record: order\n    stage: ordered\n"
+    to: "    record: order\n    stage: paid\n"
+    says: "an order may not start at \"paid\""
+  a stage that no move reaches:
+    in: CR_0_PARENT_WEB_SHOP.md
+    from: "      picked: [shipped]\n"
+    to: ""
+    says: "no move brings an order to \"shipped\""
   a shipped order that frees its unit:
     in: CR_0_PARENT_WEB_SHOP.md
     from: "while at: [ordered, paid, picked, shipped]"
@@ -56,7 +82,7 @@ rules:
     in: CR_0_CANCEL_ORDER.md
     from: "    stages: [ordered]\n"
     to: "    stages: [ordered, paid]\n"
-    says: "cancel_order/case.paid"
+    says: "an order may not move from \"paid\" to \"cancelled\""
   a new customer whose reference is announced:
     in: CR_0_JOIN_SHOP.md
     from: "    event: shop joined\n    fields: [customer]\n"
@@ -104,8 +130,8 @@ artifacts:
     to: "says: This order is not yours."
   an item without a price:
     in: DPCN_WEB_SHOP
-    from: "price.matches('^[1-9][0-9]*$')"
-    to: "price.matches('^[0-9]*$')"
+    from: "value.matches('^[1-9][0-9]*$')"
+    to: "value.matches('^[0-9]*$')"
   a view that leaves out the barcode:
     in: DBWF_VIEW_UNIT
     from: "visible: [item, barcode]"

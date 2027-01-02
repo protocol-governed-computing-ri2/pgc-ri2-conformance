@@ -6,7 +6,7 @@ envelope:
     authority: web_contacts::DPAU_WEB_CONTACTS
     governed_by: [web_contacts::DPNP_WEB_CONTACTS]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_contacts_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: web_contacts::DPSD_CONTACTS
   intent:
@@ -52,6 +52,6 @@ declaration:
   provenance:
     rules: web_contacts::RULES_WEB_CONTACTS
     from:
-      - {rule: RTRG/web_shop_asks, digest: c80ff73563d8203bb2e03c96758bb2c9c7bd8251eecad8994fb985dd30af6601}
+      - {rule: RTRG/web_shop_asks, digest: d73231f4a8fbdfe346d1004f2d482e428e12278a7e25a2755eb4f058a459ac9d}
       - {rule: RACT, digest: ca2c7cd9315231bdb252180f3ac0bc75b835ce0c3db52156da6b807d8b292a4e}
       - {rule: RRSP/reference, digest: 3e4d2f026beac13def8497037a834bc0ca7440d9aefe509412a7d3687db6ff72}

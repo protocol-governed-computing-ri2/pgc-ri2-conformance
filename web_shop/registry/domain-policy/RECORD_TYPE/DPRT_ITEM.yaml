@@ -6,7 +6,7 @@ envelope:
     authority: web_shop::DPAU_WEB_SHOP
     governed_by: [web_shop::DPNP_WEB_SHOP]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_shop_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   object: item
   subdomain: web_shop::DPSD_SHOP
@@ -29,4 +29,4 @@ declaration:
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
-      - {rule: RDEF/item, digest: e2455569f31ceba49d0f5d33e51087f0edd50a8e3929362508dde1fcfde3677d}
+      - {rule: RDEF/item, digest: b51cb8ad9c469d5e293a072a96c110b77770604607d514b8a6c8b072688349f4}

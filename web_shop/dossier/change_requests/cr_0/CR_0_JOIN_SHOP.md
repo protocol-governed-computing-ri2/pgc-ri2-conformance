@@ -104,7 +104,7 @@ They see:
 # One customer for each person: Two customers must never hold the same contact reference.
 # No reference in an announcement: An announcement must never carry a customer's contact reference.
 # Nobody sees a contact reference: Nobody may see a customer's contact reference.
-# With every workflow: No record is deleted.
+# With every workflow: No record is deleted · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

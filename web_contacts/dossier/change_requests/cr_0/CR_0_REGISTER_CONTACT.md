@@ -215,10 +215,10 @@ They see · wallet follows:
 # Name: A name has at most 100 characters and none of < > @.
 # Email address: An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside.
 # Same address: An email address is the same as another when only letter case or the spaces at either end differ.
-# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
 # One contact for each address: Two contacts must never hold the same current email or registration email.
+# Reference: A reference stands for one contact. Each other domain gets its own, and only we can tell which contact it names.
 # Address is proved first: A person must prove a contact's current email or registration email before we keep it.
-# With every workflow: Registration email never changes · Nothing personal in an announcement · KYC grounds and wallet address stay hidden.
+# With every workflow: Registration email never changes · Nothing personal in an announcement · Nobody starts a workflow without a grant · KYC grounds and wallet address stay hidden.
 ```
 
 ### Test cases

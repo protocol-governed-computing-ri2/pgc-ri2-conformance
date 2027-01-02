@@ -92,7 +92,7 @@ They see:
 # Most orders in a list: A list must never show more than 100 orders.
 # No reference in an announcement: An announcement must never carry a customer's contact reference.
 # Nobody sees a contact reference: Nobody may see a customer's contact reference.
-# With every workflow: No record is deleted.
+# With every workflow: No record is deleted · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

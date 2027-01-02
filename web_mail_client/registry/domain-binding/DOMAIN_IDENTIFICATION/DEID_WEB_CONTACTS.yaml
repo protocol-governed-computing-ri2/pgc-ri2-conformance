@@ -6,7 +6,7 @@ envelope:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   identifies: web_mail_client::DBAC_WEB_CONTACTS
   method: verified_credential
@@ -20,6 +20,6 @@ declaration:
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: RDEF/web_contacts, digest: 0f96b72fafd8d9b69ef3df2cb71130cca7eacd6b7bac1a4a1d32b4479075993c}
+      - {rule: RDEF/web_contacts, digest: 1e9db356f141062198cfa754b66ca14a33198188983e32e0e069748566a8c020}
       - rule: RTRT/only_the_member_holds_its_key
         digest: c8ec61ce180254d91b4cbd4716073156f4bbb59f04a6b10c2ce2671aa13ccd1d

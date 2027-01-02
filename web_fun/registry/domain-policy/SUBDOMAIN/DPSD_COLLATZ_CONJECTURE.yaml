@@ -6,11 +6,11 @@ envelope:
     authority: web_fun::DPAU_WEB_FUN
     governed_by: [web_fun::DPNP_WEB_FUN]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_fun_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: collatz_conjecture
   purpose: "the game that follows the Collatz rule within the player's step budget"
   provenance:
     rules: web_fun::RULES_WEB_FUN
     from:
-      - {rule: front, digest: 93624910670d6656454d17df416a7d0e40680d562496ea57c8eccb7302cd2cc7}
+      - {rule: RDEF/collatz_subdomain, digest: 6a5030055517c318625c7839f3ac77d5fc333f6aa96d62c2b6595fb66051a1af}

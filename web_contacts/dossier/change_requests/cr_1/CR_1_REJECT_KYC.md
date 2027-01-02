@@ -122,6 +122,7 @@ They see:
 # Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
 # KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
 # Nobody decides their own KYC: Nobody may accept KYC for a contact or reject KYC for a contact for themselves.
+# With every workflow: Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

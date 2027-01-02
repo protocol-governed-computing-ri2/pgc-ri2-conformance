@@ -122,7 +122,7 @@ They see:
 # Email address: An email address has one @, text before the @, a dot after the @ with text on both sides and no blank inside.
 # Same address: An email address is the same as another when only letter case or the spaces at either end differ.
 # Contact card: The contact card shows: first name, middle name, last name, current email, waiting email, registration email, web wallet, stage.
-# With every workflow: Registration email never changes · Nothing personal in an announcement · KYC grounds and wallet address stay hidden.
+# With every workflow: Registration email never changes · Nothing personal in an announcement · Nobody starts a workflow without a grant · KYC grounds and wallet address stay hidden.
 ```
 
 ### Test cases

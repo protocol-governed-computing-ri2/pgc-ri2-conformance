@@ -126,7 +126,7 @@ Then, all or nothing:
   from: [Q4.32, Q8.29]
 
 # ---- Shared rules that also apply ----
-# With every workflow: Registration email never changes · Nothing personal in an announcement · KYC grounds and wallet address stay hidden.
+# With every workflow: Registration email never changes · Nothing personal in an announcement · Nobody starts a workflow without a grant · KYC grounds and wallet address stay hidden.
 ```
 
 ### Test cases

@@ -71,7 +71,7 @@
 workflow: Forget user
 why: web_contacts forgot a person, so nothing here may name them.
 
-# It starts when web_contacts asks for "forget", giving the reference, and we answer within 1 hour.
+# It starts when web_contacts asks for "forget", giving the reference, and we answer within 1 hour, while the asker goes on.
 On its own · web_contacts asks:
   category: Trigger
   starts when:
@@ -79,6 +79,7 @@ On its own · web_contacts asks:
     request: forget
     fields: [reference]
     answer within: 1 hour
+    the asker: goes on
   because: web_contacts forgot the person, and we trust that decision
   from: [Q3.1, Q4.5]
 
@@ -121,7 +122,7 @@ They see · unknown reference:
   from: [Q4.6, Q10.28]
 
 # ---- Shared rules that also apply ----
-# With every workflow: No reference in an announcement · No record is deleted · Nobody sees a contact reference.
+# With every workflow: No record is deleted · No reference in an announcement · Nobody starts a workflow without a grant · Nobody sees a contact reference.
 ```
 
 ### Test cases

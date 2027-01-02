@@ -6,18 +6,18 @@ envelope:
     authority: web_fun::DPAU_WEB_FUN
     governed_by: [web_fun::DPNP_WEB_FUN]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_fun_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   capability: web_fun::DBCT_SEQUENCE
   component:
-    digest: d3a93a0af31b6a6695b2262eca447f0851ce7905a3104d17baaf4be88a70473d
+    digest: 86fad427ccb13a496693cd6de1732c2197a6894747386d7fd52e6ea06c5a26ba
   basis:
-    check: 2d4ce1800db057fdd1f7ffb2421f7225bc51b997c169dc0892fbd9f9cfa0da4a
+    check: 84f6de2120ba5974ef5ce53c92066ba20743e68a4d9942a2fbc4ad8f5baccc50
   place: local
-  base: 678303
+  base: 563826
   per_record: 0
-  per_byte: 156684
+  per_byte: 125733
   provenance:
     rules: web_fun::RULES_WEB_FUN
     from:
-      - {rule: RDEF/sequence, digest: 5c5955e3fa4bb2802b39c6653e8ceac6b1ce00408bdd9231671e12391bc04474}
+      - {rule: RDEF/sequence, digest: c272ab0813febd53d56b275f2ee63a3f9b71d557cce045eb96e508d991ed2d09}

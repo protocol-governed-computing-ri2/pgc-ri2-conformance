@@ -40,7 +40,7 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_fun
@@ -48,10 +48,16 @@ why: >-
   web_fun is a collection of games. Its first game is the Collatz conjecture: a player picks a start and watches its
   sequence fall to 1.
 owner: the web_fun owner
+owner decides because: >-
+  web_fun keeps the results that its players ask for, so its owner decides every change to its rules.
 federation: none
 trail read by: the platform operator
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
+
+```yaml
+# ---- What values are valid ----
 
 # A positive integer has only digits and no 0 at the start between any spaces.
 # Moat: every workflow.
@@ -66,52 +72,59 @@ Positive integer:
     0, -3, 7.5, 007, +7, 1e3 and 7,000: none
   from: [Q4.2, Q4.3]
 
-# A Collatz step turns an even number into half of it and an odd number into 3 times it plus 1.
-# Moat: every workflow.
-Collatz step:
-  category: Definition
-  turns:
-    word: Collatz step
-    numbers: [an even number into half of it, an odd number into 3 times it plus 1]
-  examples:
-    "12": "6"
-    "7": 22, in one step
-  from: [Q4.1]
+# ---- What we keep, and how it may change ----
 
-# A number is too large when it is more than 9007199254740991.
+# The collatz_conjecture subdomain keeps no record.
+# It holds the game that follows the Collatz rule within the player's step budget.
 # Moat: every workflow.
-Too large:
+Collatz subdomain:
   category: Definition
-  true when:
-    thing: a number
-    word: too large
-    condition: it is more than 9007199254740991
-  from: [Q4.4]
+  subdomain:
+    subdomain: collatz_conjecture
+    holds: the game that follows the Collatz rule within the player's step budget
+  from: [Q2.1]
 
-# A sequence begins with the start, and each Collatz step adds the next number.
-# It ends at the first of these: it reaches 1, a number comes twice, the step budget runs out, a number is too large.
+# ---- What is always true of it ----
+
+# We must never delete an entry of the result log.
+# Moat: every workflow.
+The log only grows:
+  category: Constraint
+  never deleted:
+    what: an entry of the result log
+  because: a person cleans up the log by hand
+  from: [Q5.1, Q6.1]
+```
+
+### Shared rules
+
+```yaml
+# ---- What other words mean, and who is who ----
+
+# The sequence is worked out from the start and the step budget.
+# It gives the start, the sequence and the largest value.
+# It ends in one of these ways: it reaches 1, a number comes twice, the step budget runs out, a number is too large.
+# The machine cannot read how, and the cases judge it: it begins with the start. An even number is followed by half of it, and an odd number by 3 times it plus 1. Each number after the start takes one step. Before a number joins, it looks for its endings in this order. A number above 9007199254740991 is too large, and never joins. A sequence that stays empty has no start and no largest value.
 # Moat: every workflow.
 Sequence:
   category: Definition
-  grows:
+  computed:
     word: sequence
-    from: start
-    by: Collatz step
+    from: [start, step budget]
+    gives:
+      start: {is: a whole number, always there: except when a number is too large}
+      sequence: {is: a list of whole numbers, always there: "yes"}
+      largest value: {is: a whole number, always there: except when a number is too large}
     ends when: [it reaches 1, a number comes twice, the step budget runs out, a number is too large]
+    how: >-
+      it begins with the start. An even number is followed by half of it, and an odd number by 3 times it plus 1. Each
+      number after the start takes one step. Before a number joins, it looks for its endings in this order. A number
+      above 9007199254740991 is too large, and never joins. A sequence that stays empty has no start and no largest
+      value
   because: the game never runs forever, and no number that is too large joins the sequence
   examples:
     "12": 12, 6, 3, 10, 5, 16, 8, 4, 2, 1
-  from: [Q4.2, Q4.4]
-
-# The largest value is the largest number in the sequence.
-# Moat: every workflow.
-Largest value:
-  category: Definition
-  is:
-    word: largest value
-    the: largest
-    of: sequence
-  from: [Q6.2]
+  from: [Q4.1, Q4.2, Q4.4, Q6.2]
 
 # The result shows: start, step budget, sequence, largest value.
 # Moat: every workflow.
@@ -135,6 +148,7 @@ The result log:
 
 # The collatz user is a role.
 # We know the collatz user by the email address they prove.
+# That lasts until the person signs out or the server stops.
 # Moat: every workflow.
 Collatz user:
   category: Definition
@@ -142,18 +156,10 @@ Collatz user:
     who: the collatz user
     as: a role
     by: the email address they prove
+    lasts: until the person signs out or the server stops
   from: [Q3.1, Q3.2]
 
 # ---- What is always true ----
-
-# We must never delete an entry of the result log.
-# Moat: every workflow.
-The log only grows:
-  category: Constraint
-  never deleted:
-    what: an entry of the result log
-  because: a person cleans up the log by hand
-  from: [Q5.1, Q6.1]
 
 # An announcement must never carry a result's start, step budget, sequence or largest value.
 # Moat: every workflow.
@@ -164,6 +170,19 @@ Nothing of a result in an announcement:
     field: [start, step budget, sequence, largest value]
   because: the activity trail keeps every announcement, and never the entries or the sequence
   from: [Q6.4, Q7.1]
+
+# ---- What nobody may do or see ----
+
+# Nobody may ask for a workflow unless a grant lets them.
+# Moat: every workflow.
+Nobody starts a workflow without a grant:
+  category: Ban
+  nobody may ask:
+    what: a workflow
+    unless: a grant lets them
+  otherwise: "Not authorized."
+  because: every request needs its own permission, and a stranger learns nothing more
+  from: [Q4.3]
 
 # ---- What we trust ----
 

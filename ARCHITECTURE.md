@@ -36,8 +36,8 @@ on running domains and their data.
   each release at the revision readiness reports. It checks that every record migrated, that the
   note's record type retires, and that a note left in a copy of the store holds the retirement back.
 - **The owner approves each change request.** The dossier's manifest records the approval: the
-  owner, and the digest of the request's rules. The build refuses a missing
-  approval, an approval by anyone else, and a request that changed after its approval.
+  digest of the request's rules, and a signature by the key that the owner appointed. The owner signs that appointment too. The build
+  refuses a missing approval, a key that the owner did not appoint, an approval under another key, and a request that changed after its approval.
 - **Each guarantee of a state operation has a case.** `STATE_CASES_<DOMAIN>.json` holds them,
   SW-01 onward, and `run-state-cases` runs them. A case that names `proved_by` is proved by the
   named test or planted defect instead. web_contacts holds most of them. web_wallet's look inside its lists:

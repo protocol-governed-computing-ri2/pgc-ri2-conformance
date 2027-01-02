@@ -9,8 +9,8 @@
 #
 # After the platforms seal, the platform's own checks run and the five members build at once, each in
 # a stream of its own. Then the federation, the planted mistakes, the web interface,
-# the release test and the other store format run at once. Last come the regenerated files and the
-# measures. Each stream prints its lines whole, in a fixed order. One run holds the workspace at a
+# the release test and the other store format run at once. Last come the regenerated files, the
+# inspector over every release, and the measures. Each stream prints its lines whole, in a fixed order. One run holds the workspace at a
 # time: a second run refuses to start.
 #
 # The suite covers every member of the web federation, and web_fun on its own. Each change is a
@@ -306,6 +306,10 @@ check "acceptance refuses each forged snapshot" "^[0-9]+ cases, 0 failed" \
 check "every condition has a planted defect that it refuses" "^([0-9]+) of \\1 conditions have a planted defect" \
   python3 -I "$T/tests/refusal_coverage.py" "$R/platform-policy/PLATFORM_CONSTITUTION" "$R/platform-policy/KIND_DEFINITION/PPKD_KIND_DEFINITION.md" \
   --defects $Q/PARITY_CASES.json $Q/BASELINE_CASES.json $Q/LEDGER_DEFECTS.json "$C"/*/verification/defects/*.json "$C"/*/verification/defects/*.yaml
+check "one plain sentence and one refused example explain each condition of the platform as it stands" "^[0-9]+ conditions explained, 0 findings$" \
+  python3 -I "$T/lanes/check_explained.py" "$R" "$W/pgc-ri2-platforms/CONDITIONS.md"
+check "the platform map shows every artifact of the genesis under one concern, as the catalog places it" "^PLATFORM_MAP.md is what the platform holds$" \
+  python3 -I "$T/lanes/draw_platform_map.py" "$W/pgc-ri2-transformation/catalogs/PLATFORM_CONCERNS.md" "$K/CAPABILITY_MAP.md" $G "$W/pgc-ri2-platforms/PLATFORM_MAP.md" --check
 check "every proof a constitution cites is a test that exists" "^[0-9]+ proofs cited, 0 name no test" \
   python3 -I "$T/lanes/check_proofs.py" "$W" "$R/platform-policy/PLATFORM_CONSTITUTION"
 # the standard stands beside RI-2 where its people work on both. PGC_STANDARD names its folder elsewhere
@@ -323,6 +327,13 @@ check "the platform ledger's checker finds each planted ledger defect" "^[0-9]+ 
 check "every artifact the platform's answers can give fits its kind definition" "^0 findings" \
   python3 -I "$T/lanes/check_lane_map.py" "$K/PLATFORM_LEDGER_TEMPLATE.md" "$K/PLATFORM_LANE_MAP.md" $S/SEED_POLICY_SIGNED_FEDERATED.yaml $S/SEED_BEHAVIOR_SIGNED_FEDERATED.yaml \
   $S/SEED_BINDING_SIGNED_FEDERATED.yaml "$R"/platform-policy/*/*.md $(find registry -name '*.md' | sort)
+}
+
+# the operator names the owner of a fresh store, and the owner takes the place of a domain's stakeholder too
+seat() {
+  local snap=$1 auth=$2::DPAU_$(printf %s "$2" | tr a-z A-Z) who=owner@omnibachi.org; shift 2
+  "$X/roles" appoint "$snap" --data "$1" --evidence "$2" platform::PPAU_OWNER "$who" > /dev/null &&
+    "$X/roles" appoint "$snap" --data "$1" --evidence "$2" --by "$who" "$auth" "$who" > /dev/null
 }
 
 stream_contacts() {
@@ -345,8 +356,11 @@ copy_build() {
   m=$c/dossier/MANIFEST_WEB_CONTACTS.yaml f=$c/dossier/change_requests/cr_0/CR_0_FORGET_CONTACT.md
   case $1 in
     stale) sed -i.bak 's/^# They see "The contact is deleted\."/# They see "The contact is gone."/' "$f" ;;
-    missing) sed -i.bak '/approval:/,/rules:/d' "$m" ;;
-    signer) sed -i.bak 's/by: the web_contacts owner/by: the contacts administrator/' "$m" ;;
+    missing) sed -i.bak '/approval:/,/signature:/d' "$m" ;;
+    signer) python3 -I "$RULES/generate.py" key "$c/other.key" --ri2 "$W" > /dev/null
+      sed -i.bak "s/^key: .*/key: $("$W/pgc-ri2-construction/target/release/construct" --public-key "$c/other.key")/" "$m" ;;
+    forged) python3 -I "$RULES/generate.py" key "$c/other.key" --ri2 "$W" > /dev/null
+      sed -i.bak "s/^      signature: .*/      signature: $("$W/pgc-ri2-construction/target/release/construct" --sign-statement "$c/other.key" "approve web_contacts CR_0 $(sed -n 's/^      rules: //p' "$m" | head -1)")/" "$m" ;;
     changed) sed -i.bak 's/The contact is deleted\./The contact is gone./' "$f" ;;
     open) python3 -I - "$f" <<'PY'
 import sys
@@ -362,15 +376,34 @@ PY
   rm -f "$f.bak"
   python3 -I "$RULES/generate.py" build "$c/dossier/change_requests/cr_0" --ri2 "$W" --into "$c/into" 2>&1; true
 }
+# somebody with a key of their own approves in a copy: refused until the owner of that workspace appoints the key. Their own appointment counts nowhere
+new_key() {
+  local c=$TMP/copies/new_key cr; mkdir -p "$c"; cp -R "$D/dossier" "$c/"
+  local R0=$c/dossier/change_requests/cr_0 w=$c/workspace who public construct=$W/pgc-ri2-construction/target/release/construct
+  for who in person owner; do python3 -I "$RULES/generate.py" key "$c/$who.key" --ri2 "$W" > /dev/null || return 1; done
+  public=$("$construct" --public-key "$c/person.key")
+  python3 -I "$RULES/generate.py" approve "$R0" --ri2 "$W" --key "$c/person.key" 2>&1 | grep -q "the owner appointed another key" || return 1
+  python3 -I "$RULES/generate.py" appoint "$R0" "$public" --ri2 "$W" --key "$c/person.key" 2>&1 | grep -q "only the owner appoints" || return 1
+  # a workspace whose owner holds a key made here
+  mkdir -p "$w/pgc-ri2-platforms"; ln -s "$W"/pgc-ri2-{construction,conformance} "$w/"; ln -s "$W"/pgc-ri2-platforms/{platforms,registry} "$w/pgc-ri2-platforms/"
+  "$construct" --public-key "$c/owner.key" > "$w/pgc-ri2-platforms/OWNER.pub"
+  python3 -I "$RULES/generate.py" appoint "$R0" "$public" --ri2 "$w" --key "$c/owner.key" > /dev/null || return 1
+  python3 -I "$RULES/generate.py" build "$R0" --ri2 "$w" --into "$c/into" 2>&1 | grep -q "has not approved its rules" || return 1
+  for cr in cr_0 cr_1; do python3 -I "$RULES/generate.py" approve "$c/dossier/change_requests/$cr" --ri2 "$w" --key "$c/person.key" > /dev/null || return 1; done
+  python3 -I "$RULES/generate.py" build "$c/dossier/change_requests/cr_1" --ri2 "$w" --into "$c/into" > /dev/null || return 1
+  python3 -I "$RULES/generate.py" build "$c/dossier/change_requests/cr_1" --ri2 "$W" --into "$c/into" 2>&1 | grep -q "the owner did not appoint the key" && echo "refused, then built, and refused under another owner"
+}
 check "the build refuses a sentence that its rule no longer says" "its sentences are out of date" copy_build stale
 check "the build refuses rules with an open question" "1 open question. The first, in CR_0_FORGET_CONTACT.md, They see: Do they also get a letter\?" copy_build open
 check "the build refuses a change the owner has not approved: its rules carry no approval" "the web_contacts owner has not approved its rules" copy_build missing
-check "the build refuses an approval by someone other than the owner" "the contacts administrator approved it, and only the web_contacts owner may" copy_build signer
+check "the build refuses a manifest that names a key the owner did not appoint" "the owner did not appoint the key that its manifest names: the signature does not hold" copy_build signer
+check "the build refuses an approval that the appointed key did not sign" "its approval is not from the key that the owner appointed: the signature does not hold" copy_build forged
+check "only the owner appoints who approves, only that key approves, and a new key starts every approval again" "^refused, then built, and refused under another owner$" new_key
 check "the build refuses rules that changed after the owner approved them" "its rules changed after the web_contacts owner approved them" copy_build changed
 check "the state cases pass on release 0 (SW)" "cases run, 0 failed" "$X/run-state-cases" "$SNAP" "$D/verification/STATE_CASES_WEB_CONTACTS.json" --evidence "$INTO/evidence" --fuel $FUEL
 check "the scenario runs every operation of release 0" "every operation exercised" "$X/run-scenario" "$SNAP" "$D/verification/SCENARIO_WEB_CONTACTS.json" --data "$INTO/data" --evidence "$INTO/evidence" --fuel $FUEL
 check "every record and every event that the scenario left carries the envelope that the platform declares" "^[1-9][0-9]* records, [1-9][0-9]* events, 0 problems" \
-  python3 -I "$T/evidence/check_envelopes.py" "$INTO/data/web_contacts" web_contacts "$(seal_named web_contacts.0@signed_federated.0:binding)" "$PL"/registry/platform-behavior/EVIDENCE_STORE/*.yaml
+  python3 -I "$T/evidence/check_envelopes.py" "$INTO/data/web_contacts" web_contacts "$(seal_named web_contacts.0@signed_federated.0:binding)" "$PL"/registry/platform-behavior/OPERATING_MODEL/*.yaml
 check "each execution record of the scenario names the one before it, back to the first" "execution records chained, none missing" \
   python3 -I "$T/evidence/check_chain.py" "$INTO/data" web_contacts.contacts "$INTO/evidence"
 }
@@ -408,12 +441,15 @@ cp "$WAL"/sealed/web_wallet/construction_proposals/*.yaml "$WD/construction_prop
 WW=$INTO/snapshots/signed_federated.0/web_wallet/releases/0/binding
 RD=$TMP/wallet_roles
 mkdir -p "$RD/platform/secrets" && cp "$INTO/data/platform/secrets/web_wallet.secret" "$RD/platform/secrets/" && "$X/activate" "$WW" --data "$RD" > /dev/null 2>&1
-check "the inspector answers what web_wallet's release declares, and refuses every other question" "^[0-9]+ cases, 0 failed" \
-  python3 -I "$T/tests/inspector_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$WW"
+check "the inspector answers what web_wallet's release declares, refuses every other question, shows each explanation of a platform condition beside that condition, and shows the whole platform by its concerns" "^[0-9]+ cases, 0 failed" \
+  python3 -I "$T/tests/inspector_cases.py" "$W/pgc-ri2-snapshot/target/release/inspect" "$WW" "$W/pgc-ri2-platforms/CONDITIONS.md" "$W/pgc-ri2-transformation/catalogs/PLATFORM_CONCERNS.md"
 OWNER=owner@omnibachi.org
 GOMER=gomer.adams@omnibachi.org
 held_run() { "$X/run" "$WW" wallet.list --signed-in "$GOMER" --role "wallet operator" --data "$RD" --evidence "$INTO/evidence" --fuel $FUEL; }
-check "only web_wallet's owner assigns a role" "Only the owner of web_wallet assigns or revokes its roles" \
+seat "$WW" web_wallet "$RD" "$INTO/evidence"
+check "only the owner appoints web_wallet's stakeholder" "Only the owner of platform::PPAU_OWNER appoints or ends the stakeholder of web_wallet::DPAU_WEB_WALLET" \
+  bash -c "'$X/roles' appoint '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$GOMER' web_wallet::DPAU_WEB_WALLET '$GOMER'; [ \$? -eq 1 ]"
+check "only web_wallet's owner assigns a role" "Only the stakeholder of web_wallet assigns or revokes its roles" \
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$GOMER' '$GOMER' 'wallet operator'; [ \$? -eq 1 ]"
 check "the owner assigns only a role web_wallet declares" "web_wallet declares no role shopkeeper" \
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' shopkeeper; [ \$? -eq 1 ]"
@@ -424,6 +460,8 @@ check "the owner assigns the role, and the person then lists the wallets as the 
   bash -c "'$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --signed-in '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
 check "the owner revokes the role, and the next request is refused" "#GS/command/role: You do not hold the role wallet operator" \
   bash -c "'$X/roles' revoke '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator' > /dev/null && '$X/run' '$WW' wallet.list --signed-in '$GOMER' --role 'wallet operator' --data '$RD' --evidence '$INTO/evidence' --fuel $FUEL"
+check "an ended appointment assigns nothing" "Only the stakeholder of web_wallet assigns or revokes its roles" \
+  bash -c "'$X/roles' end '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' web_wallet::DPAU_WEB_WALLET > /dev/null && '$X/roles' assign '$WW' --data '$RD' --evidence '$INTO/evidence' --by '$OWNER' '$GOMER' 'wallet operator'; [ \$? -eq 1 ]"
 check "web_wallet's store keeps each holding under a keyed reference, and no sign-in name" "^keyed$" \
   bash -c "grep -rq gomer '$RD' && echo plain || echo keyed"
 check "the runtime refuses a wallet operator who opens a wallet for themselves (G8), and lets them open one for somebody else" "cases, 0 failed" \
@@ -452,6 +490,7 @@ WS=$INTO/snapshots/signed_federated.0/web_shop/releases/0/binding
 SRD=$TMP/shop_roles
 mkdir -p "$SRD/platform/secrets" && cp "$INTO/data/platform/secrets/web_shop.secret" "$SRD/platform/secrets/" && "$X/activate" "$WS" --data "$SRD" > /dev/null 2>&1
 shop_role() { "$X/roles" "$1" "$WS" --data "$SRD" --evidence "$INTO/evidence" --by owner@omnibachi.org "$2" "$3"; }
+seat "$WS" web_shop "$SRD" "$INTO/evidence"
 check "the owner gives Isha the shopkeeper role" "shopkeeper is assigned" shop_role assign isha.adams@omnibachi.org shopkeeper
 check "the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper" "keeps apart from warehouse" \
   bash -c "'$X/roles' assign '$WS' --data '$SRD' --evidence '$INTO/evidence' --by owner@omnibachi.org isha.adams@omnibachi.org warehouse; [ \$? -eq 1 ]"
@@ -558,6 +597,17 @@ federation_probe() {
 }
 check "web_mail_client asks web_contacts for the address under the manifest, and the notice's reply completes the registration (SF-11)" \
   "^serve takes both members" federation_probe
+# each member's part in the story: a run names who began it and its correlation, across members too
+federation_envelopes() {
+  local m seals
+  for m in web_contacts web_mail_client web_wallet web_shop; do
+    seals=$(seal_named "$m.0@signed_federated.0:binding")
+    [ $m = web_contacts ] && seals=$seals,$(seal_named "$m.1@signed_federated.0:binding")
+    python3 -I "$T/evidence/check_envelopes.py" "$INTO/data/federations/web/$m" $m "$seals" "$PL"/registry/platform-behavior/OPERATING_MODEL/*.yaml || return 1
+  done
+  echo "4 members keep whole envelopes"
+}
+check "after the federation's story, each event names who began its run and what correlates it, across the members too" "^4 members keep whole envelopes$" federation_envelopes
 check "after the federation's story, web_wallet owes nobody a wallet: every person it enrolled got one of each kind" "^[1-9][0-9]* met, 0 owed, 0 over$" \
   python3 -I "$RULES/duties.py" "$WCR" --ri2 "$W" --data "$INTO/data/federations/web/web_wallet"
 # the runtime chooses in which order members take deliveries, how often it relays, and when it notices a
@@ -619,6 +669,7 @@ front_door() {
   for _ in $(seq 1 50); do [ -s "$d/data/web_mail_client/mailbox.secrets" ] && break; sleep 0.1; done
   for r in "$WC1" "$MC1" "$WW1" "$WS1"; do "$X/activate" "$r" --data "$d/data" > /dev/null 2>&1; done
   give() { "$X/roles" assign "$1" --data "$d/data" --evidence "$INTO/evidence" --by owner@omnibachi.org "$2" "$3" > /dev/null; }
+  seat "$WC1" web_contacts "$d/data" "$INTO/evidence" && seat "$WW1" web_wallet "$d/data" "$INTO/evidence" && seat "$WS1" web_shop "$d/data" "$INTO/evidence"
   give "$WC1" owner@omnibachi.org "contacts administrator"
   give "$WW1" gomer.adams@omnibachi.org "wallet operator"
   give "$WS1" isha.adams@omnibachi.org shopkeeper
@@ -686,7 +737,7 @@ front_door() {
   people "$A" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=warehouse --data-urlencode do=assign \
     | grep -q "keeps apart from warehouse" && n=$((n + 1)) && echo "the page refuses Isha the warehouse role, which web_shop keeps apart from the shopkeeper"
   people "$K" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=warehouse --data-urlencode do=assign \
-    | grep -q "You own no domain web_shop" && n=$((n + 1)) && echo "a person who owns no domain changes no holding"
+    | grep -q "You are not the stakeholder of web_shop" && n=$((n + 1)) && echo "a person who owns no domain changes no holding"
   people "$A" --data-urlencode domain=web_shop --data-urlencode principal=isha.adams@omnibachi.org --data-urlencode role=shopkeeper --data-urlencode do=revoke \
     | grep -q "shopkeeper is revoked" && ask "$K" shop.add_item --data-urlencode in.title=Kettle --data-urlencode in.price=1800 | grep -q "Not authorized" \
     && n=$((n + 1)) && echo "once the owner revokes Isha's shopkeeper role on the page, her next request is refused"
@@ -708,6 +759,7 @@ web_probe() {
   # the server changes no store, so it refuses one that activation has not brought in line (decision 7)
   "$X/serve" "$R" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port 2>&1 | grep -q "is not ready" && n=$((n + 1)) && echo "the server refuses a store no activation readied"
   "$X/activate" "$R" --data "$d/data" > "$d/activate.log" 2>&1
+  seat "$R" web_contacts "$d/data" "$d/evidence"
   "$X/roles" assign "$R" --data "$d/data" --evidence "$d/evidence" --by owner@omnibachi.org owner@omnibachi.org "contacts administrator" > /dev/null
   signin_door "$d/door"
   "$X/serve" "$R" --data "$d/data" --evidence "$d/evidence" --fuel $FUEL --port $port --signin-mail "$d/door/signin.secrets" > "$d/serve.log" 2>&1 &
@@ -909,6 +961,12 @@ regenerated() {
   echo "to commit: $(printf '%s\n' "$s" | wc -l | tr -d ' ') files the run regenerated from uncommitted changes"
 }
 check "every regenerated file equals its committed bytes, or the run started on uncommitted changes and lists them" "^(unchanged|to commit: .*)$" regenerated
+
+section "the inspector over every release"
+# the test opens the pages of all systems over the store that this run sealed, with a token and an evidence folder of its own
+mkdir -p "$TMP/store_views"
+check "the inspector's pages of all systems open over every release, and each shows what the releases hold" "^test result: ok\. 1 passed" \
+  env RI2_STORE="$INTO/snapshots" RI2_TEMP="$TMP/store_views" bash -c "cd $W/pgc-ri2-snapshot && cargo test --release -q -p pgc-ri2-snapshot-inspector store_views -- --ignored"
 
 section "the measures"
 check "each rule of the model has its rows and laws, and holds, or names what it waits for" "^122 rules of the model: " \

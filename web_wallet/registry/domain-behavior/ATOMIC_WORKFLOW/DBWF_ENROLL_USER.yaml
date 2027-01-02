@@ -6,7 +6,7 @@ envelope:
     authority: web_wallet::DPAU_WEB_WALLET
     governed_by: [web_wallet::DPNP_WEB_WALLET]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_wallet_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: web_wallet::DPSD_IDENTITY
   intent:
@@ -44,6 +44,10 @@ declaration:
         - {outcome: created, next: {end: user_enrolled}}
         - {outcome: duplicate, next: {end: refused_this_person_is_already_enrolled}}
         - {outcome: refused, next: {end: refused}}
+  GD:
+    - step: check_enroll_user
+      tests:
+        - {guard: reference, check: "reference != ''", says: The request holds no reference.}
   TE:
     - {outcome: user_enrolled, result_class: accepted}
     - {outcome: refused_this_person_is_already_enrolled, result_class: refused, says: This person is already enrolled.}
@@ -58,7 +62,7 @@ declaration:
     rules: web_wallet::RULES_WEB_WALLET
     from:
       - {rule: RGNT/learn_web_contacts, digest: d5892378ca436c8afea38d3efae7e35e777035c59fb40b4468951335437b321c}
-      - {rule: RTRG/web_contacts_asks, digest: 6a6ca65ee19bf7471ab28e5292a85f2763fb440be7f0e900ac9756d7c74de8e3}
+      - {rule: RTRG/web_contacts_asks, digest: b24c4100b4290af7066fcef15bd98bdbe08bde7dd657c7fc93c0de1f0603e5da}
       - {rule: RGUA/reference, digest: def5ebaf81a0d2ca545a437860b636bb34e80cbbf2f6899e3a0c7b32f4b46ef9}
       - {rule: RACT, digest: bfef8accbf06a59016a56eb97dd46374e7c7a74909fce50db306c24c3b448a12}
       - {rule: RRSP, digest: 0d3911c725602001805456cbf0517854cc2bb51f13c015cc660e8bc4552494b8}

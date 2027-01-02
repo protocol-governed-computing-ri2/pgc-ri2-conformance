@@ -239,7 +239,7 @@
    },
    "path": "request_enroll",
    "given": [],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#enroll_user_rgua_reference",
+   "stops_at": "web_wallet::DBWF_ENROLL_USER#GD/check_enroll_user/reference",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -377,7 +377,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#rban_nobody_opens_or_closes_their_own_wallet",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -423,7 +423,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#rban_nobody_opens_or_closes_their_own_wallet",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -467,7 +467,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_wallet_rdef_kind",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#rdef_kind",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -1167,7 +1167,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_eth_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#rban_nobody_opens_or_closes_their_own_wallet",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -1211,7 +1211,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_eth_wallet_rgua_kind",
+   "stops_at": "web_wallet::DBWF_OPEN_ETH_WALLET#GD/check_open_eth_wallet/kind",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -1435,7 +1435,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_btc_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#rban_nobody_opens_or_closes_their_own_wallet",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -1479,7 +1479,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_btc_wallet_rgua_kind",
+   "stops_at": "web_wallet::DBWF_OPEN_BTC_WALLET#GD/check_open_btc_wallet/kind",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -1703,7 +1703,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_usd_wallet_rban_nobody_opens_or_closes_their_own_wallet",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#rban_nobody_opens_or_closes_their_own_wallet",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -1747,7 +1747,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#open_usd_wallet_rgua_kind",
+   "stops_at": "web_wallet::DBWF_OPEN_USD_WALLET#GD/check_open_usd_wallet/kind",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",
@@ -2616,7 +2616,7 @@
      "as": "enroll_user_case_enrolls"
     }
    ],
-   "stops_at": "web_wallet::DPCN_WEB_WALLET#close_wallets_rban_nobody_opens_or_closes_their_own_wallet",
+   "stops_at": "web_wallet::DPCN_WEB_WALLET#rban_nobody_opens_or_closes_their_own_wallet",
    "expect": {
     "outcome": "refused",
     "result_class": "refused",

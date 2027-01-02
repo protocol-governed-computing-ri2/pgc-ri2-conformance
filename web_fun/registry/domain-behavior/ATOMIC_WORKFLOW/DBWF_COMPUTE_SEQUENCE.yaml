@@ -6,14 +6,14 @@ envelope:
     authority: web_fun::DPAU_WEB_FUN
     governed_by: [web_fun::DPNP_WEB_FUN]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_fun_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: web_fun::DPSD_COLLATZ_CONJECTURE
   intent:
     operation: compute_sequence
     inputs:
-      start: {holds: text, required: true}
-      step_budget: {holds: text, required: false, when_empty: "1000"}
+      start: {holds: text, required: true, word: rdef_positive_integer}
+      step_budget: {holds: text, required: false, when_empty: "1000", word: rdef_positive_integer}
   operation_identity: collatz.sequence
   refuses_with: Not authorized.
   returns:
@@ -58,6 +58,10 @@ declaration:
         - {input: step_budget, from: work_out_sequence, field: step_budget}
       on:
         - {outcome: [saved, not_saved, nobody_can_tell], next: {end: sequence_computed}}
+  GD:
+    - step: check_compute_sequence
+      tests:
+        - {guard: rdef_positive_integer, constitution: web_fun::DPCN_WEB_FUN, entries: [start, step_budget]}
   TE:
     - {outcome: sequence_computed, result_class: accepted}
     - {outcome: stopped_by_a_loop, result_class: accepted, says: Loop detected.}
@@ -71,7 +75,7 @@ declaration:
   provenance:
     rules: web_fun::RULES_WEB_FUN
     from:
-      - {rule: RGNT/collatz_user, digest: 9644db2cc5502acc240e920dbc85b15fb89f55271796cd5da82a46de316e9090}
+      - {rule: RGNT/collatz_user, digest: 769b190565133e0795db694c15b859460b1ff1641b21a83683e566ef4a48f5eb}
       - {rule: RACT, digest: e7d4f8f1d0ca4c3c8159acc019227a2aaf7fbba25d5f0343a9ac293151ffa778}
       - {rule: RRSP, digest: ef97c91f42f9053eaf5702748a99e8dc1024d2495d599ddea3c1a15b73fd73b5}
       - rule: RRSP/stopped_by_the_step_budget

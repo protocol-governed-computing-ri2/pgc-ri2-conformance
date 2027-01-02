@@ -93,7 +93,7 @@ They see:
 # ---- Shared rules that also apply ----
 # Wallet card: The wallet card shows: wallet address, kind, user.
 # Most wallets in a list: A list must never show more than 100 wallets.
-# With every workflow: No reference in an announcement · No record is deleted · Nobody sees a contact reference.
+# With every workflow: No record is deleted · No reference in an announcement · Nobody starts a workflow without a grant · Nobody sees a contact reference.
 ```
 
 ### Test cases

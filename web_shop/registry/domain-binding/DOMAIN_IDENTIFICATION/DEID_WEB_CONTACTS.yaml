@@ -6,7 +6,7 @@ envelope:
     authority: web_shop::DPAU_WEB_SHOP
     governed_by: [web_shop::DPNP_WEB_SHOP]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_shop_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   identifies: web_shop::DBAC_WEB_CONTACTS
   method: verified_credential
@@ -20,6 +20,6 @@ declaration:
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
-      - {rule: RDEF/web_contacts, digest: 88c97eb4febc2f384fde49d05d55ec60750e6057dd68b38ce76bd227e80697e0}
+      - {rule: RDEF/web_contacts, digest: 7c6e4a8313ad7a72a981f376925d7bf4949aa566fb7b3ad4de3a9fd7686d7603}
       - rule: RTRT/only_the_member_holds_its_key
         digest: 146b78335ee94ba77f2c8ccf8f772c1b68a95d390d5206e8643defc326c28b1a

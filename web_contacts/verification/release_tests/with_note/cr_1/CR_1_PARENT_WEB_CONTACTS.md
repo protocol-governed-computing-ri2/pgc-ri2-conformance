@@ -32,15 +32,31 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_contacts
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
+
+```yaml
+# ---- What we keep, and how it may change ----
+
+# The contacts subdomain keeps each contact and note.
+# It holds who the registered people are, and how to reach them.
+# Moat: every workflow.
+Contacts subdomain:
+  category: Definition
+  subdomain:
+    subdomain: contacts
+    keeps: [contact, note]
+    holds: who the registered people are, and how to reach them
+  from: [Q6.3]
 
 # We keep each contact under a contact id, which we give and which never changes.
 # It is at "awaiting notice", "registered", "notice failed", "notice uncertain" or "deleted", and "deleted" is final.
+# It starts at "awaiting notice", and may move from "awaiting notice" to "registered", "notice failed" or "notice uncertain"; from "notice failed" to "awaiting notice"; from "notice uncertain" to "notice failed"; from any other stage to "deleted".
 # Moat: 13 of the 14 workflows.
 Contact:
   category: Definition
@@ -48,7 +64,12 @@ Contact:
     record: contact
     under: contact id
     stages: [awaiting notice, registered, notice failed, notice uncertain, deleted]
-    final: [deleted]
+    starts at: awaiting notice
+    moves:
+      awaiting notice: [registered, notice failed, notice uncertain]
+      notice failed: [awaiting notice]
+      notice uncertain: [notice failed]
+      any other stage: [deleted]
     fields:
       first name: {is: a name, always there: "yes", personal: names}
       middle name: {is: a name, always there: "no", personal: names}
@@ -64,6 +85,7 @@ Contact:
 
 # We keep each note under a note id, which we give and which never changes.
 # It is at "kept", and "kept" is final.
+# It starts at "kept".
 # Moat: Add note.
 Note:
   category: Definition
@@ -71,10 +93,15 @@ Note:
     record: note
     under: note id
     stages: [kept]
-    final: [kept]
+    starts at: kept
     fields:
       text: {is: text, always there: "yes"}
   from: [Q6.3]
+```
+
+### Shared rules
+
+```yaml
 ```
 
 ### Where test cases start

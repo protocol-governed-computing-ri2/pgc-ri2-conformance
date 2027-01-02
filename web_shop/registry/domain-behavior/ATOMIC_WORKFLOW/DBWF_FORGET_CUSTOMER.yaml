@@ -6,7 +6,7 @@ envelope:
     authority: web_shop::DPAU_WEB_SHOP
     governed_by: [web_shop::DPNP_WEB_SHOP]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_shop_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: web_shop::DPSD_SHOP
   intent:
@@ -48,7 +48,7 @@ declaration:
   provenance:
     rules: web_shop::RULES_WEB_SHOP
     from:
-      - {rule: RTRG/web_contacts_asks, digest: 2e7f736f59e2df04ba9a41f87cf48ec16808920602d5bd55cfb2857cdf464a40}
+      - {rule: RTRG/web_contacts_asks, digest: 098fb8f4194ed95e473c59e54079b50622a3a30e40ea06f52ba5f96e748a00c7}
       - {rule: RACT, digest: cf78a79a8f4424d3cb34875bf04483ccbfea2d623ef14b4779ffbcd20c345627}
       - {rule: RRSP, digest: e58eee98641069bb2b2fd3a769f2d2f70a7fb87c26192cba9ad2a304a0aff419}
       - {rule: RRSP/unknown_reference, digest: bd9f3d4bebe07921545598ed9016d824ee9c7863c0e009b7d9074751b95b6df8}

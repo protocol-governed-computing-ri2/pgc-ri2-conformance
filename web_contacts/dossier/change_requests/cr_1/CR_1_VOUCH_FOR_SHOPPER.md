@@ -100,7 +100,7 @@
 workflow: Vouch for shopper
 why: web_shop learns only its own reference for a wallet holder.
 
-# It starts when web_shop asks for "shopper", giving the current email, and we answer within 30 seconds.
+# It starts when web_shop asks for "shopper", giving the current email, and we answer within 30 seconds, while the asker waits.
 On its own · web_shop asks:
   category: Trigger
   starts when:
@@ -108,6 +108,7 @@ On its own · web_shop asks:
     request: shopper
     fields: [current email]
     answer within: 30 seconds
+    the asker: waits
   because: a person signs in once, and web_shop sees them only under its own reference
   from: [Q3.3, Q3.4, Q4.19, Q4.23, Q4.32, Q8.23]
 
@@ -136,6 +137,7 @@ They see · reference:
 # Registration email never changes: We must never change a contact's registration email.
 # Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
 # KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+# With every workflow: Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

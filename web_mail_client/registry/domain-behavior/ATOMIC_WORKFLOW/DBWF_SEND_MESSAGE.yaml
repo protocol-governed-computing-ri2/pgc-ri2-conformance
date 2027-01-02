@@ -6,7 +6,7 @@ envelope:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: web_mail_client::DPSD_WEB_MAIL_CLIENT
   intent:
@@ -14,7 +14,7 @@ declaration:
     inputs:
       subject: {holds: text, required: false, when_empty: ""}
       text: {holds: text, required: false, when_empty: ""}
-      to: {holds: text, required: true}
+      to: {holds: text, required: true, word: rdef_list_of_addresses}
   operation_identity: web_mail_client.send_message
   refuses_with: Not authorized.
   TI:
@@ -45,6 +45,10 @@ declaration:
         - {outcome: message_sent, next: {end: message_sent}}
         - {outcome: not_sent, next: {end: not_sent}}
         - {outcome: outcome_unknown, next: {end: outcome_unknown}}
+  GD:
+    - step: check_send_message
+      tests:
+        - {guard: rdef_list_of_addresses, constitution: web_mail_client::DPCN_WEB_MAIL_CLIENT, entries: [to]}
   TE:
     - {outcome: message_sent, result_class: accepted, says: Message sent.}
     - {outcome: not_sent, result_class: refused, says: The message was not sent.}

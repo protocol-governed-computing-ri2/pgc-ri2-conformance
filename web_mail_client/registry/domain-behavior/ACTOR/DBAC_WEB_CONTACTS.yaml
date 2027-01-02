@@ -6,7 +6,7 @@ envelope:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   actor: web_contacts
   declared_as: web_contacts
@@ -14,4 +14,4 @@ declaration:
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: RDEF/web_contacts, digest: 0f96b72fafd8d9b69ef3df2cb71130cca7eacd6b7bac1a4a1d32b4479075993c}
+      - {rule: RDEF/web_contacts, digest: 1e9db356f141062198cfa754b66ca14a33198188983e32e0e069748566a8c020}

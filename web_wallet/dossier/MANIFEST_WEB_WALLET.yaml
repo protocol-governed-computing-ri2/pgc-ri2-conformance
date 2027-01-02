@@ -1,7 +1,9 @@
 system: web_wallet
+key: a10adb677dce16458043fd4f78ac7206c8153d49f918fbce2a6e9475442494a7
+appointment: 9fb4d8d5b53c1df9e333769d1af8d81a68207064da0220337cd88d308f363c19a0cbc960a2462d7f55932ea38ec4ed5cc694af343c64c7784b370314dc2f3209
 changes:
   - cr: 0
     request: change_requests/cr_0/CR_0_PARENT_WEB_WALLET.md
     approval:
-      by: the web_wallet owner
-      rules: 785f2064face3a94bab47d43086d495ec8edbc9872e84600293048a1e2feeacf
+      rules: 200eeda92471c691b2c4c03af0fd9a9c246a0d475b5304705282f4c4c074faa6
+      signature: 9de9039e48be837968c3ac7f6b6d9befc3569aac28e3a1828d8138e5b1f1bc6a56705c0ca8752d71014dfa67887f5babd5107ff40a5473cea6b8955f7cf05801

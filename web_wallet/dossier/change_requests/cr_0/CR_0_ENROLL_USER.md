@@ -80,7 +80,7 @@ Who may learn · web_contacts:
   because: it gave the reference and asked for the enrollment, so it must hear how the request ended
   from: [Q4.2]
 
-# It starts when web_contacts asks for "enroll", giving the reference, and we answer within 1 hour.
+# It starts when web_contacts asks for "enroll", giving the reference, and we answer within 1 hour, while the asker goes on.
 On its own · web_contacts asks:
   category: Trigger
   starts when:
@@ -88,6 +88,7 @@ On its own · web_contacts asks:
     request: enroll
     fields: [reference]
     answer within: 1 hour
+    the asker: goes on
   because: KYC accepted the person at web_contacts, and we trust that decision
   from: [Q3.1, Q4.1]
 
@@ -130,7 +131,7 @@ They see:
 # ---- Shared rules that also apply ----
 # One user for each person: Two users must never hold the same reference.
 # First wallet of each kind: When "user enrolled" is announced, we must open a wallet for each kind within a day.
-# With every workflow: No reference in an announcement · No record is deleted · Nobody sees a contact reference.
+# With every workflow: No record is deleted · No reference in an announcement · Nobody starts a workflow without a grant · Nobody sees a contact reference.
 ```
 
 ### Test cases

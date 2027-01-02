@@ -6,7 +6,7 @@ envelope:
     authority: web_wallet::DPAU_WEB_WALLET
     governed_by: [web_wallet::DPNP_WEB_WALLET]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_wallet_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   actor: person
   declared_as: person
@@ -14,4 +14,4 @@ declaration:
   provenance:
     rules: web_wallet::RULES_WEB_WALLET
     from:
-      - {rule: RDEF/person, digest: 07098fc113d1f114e082b0cf5b884a08cd4a141a04328b6ae1694c982059af8c}
+      - {rule: RDEF/person, digest: e16b8701c562f12faa245f8e7bea7bf1adbdda5c5d4f7d2c99e28641cdcaccab}

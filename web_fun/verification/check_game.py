@@ -80,6 +80,9 @@ class Game(unittest.TestCase):
         self.evidence.mkdir()
         give_secret(self.data)
         subprocess.run([bin_dir / "activate", binding, "--data", self.data], check=True)
+        for by, authority in (([], "platform::PPAU_OWNER"), (["--by", OWNER], "web_fun::DPAU_WEB_FUN")):
+            subprocess.run([bin_dir / "roles", "appoint", binding, "--data", self.data, "--evidence", self.evidence,
+                            *by, authority, OWNER], check=True, stdout=subprocess.PIPE)
         subprocess.run([bin_dir / "roles", "assign", binding, "--data", self.data, "--evidence", self.evidence,
                         "--by", OWNER, PLAYER, ROLE], check=True, stdout=subprocess.PIPE)
         self.game = self.data / "web_fun"

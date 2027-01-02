@@ -24,6 +24,8 @@ case "$readiness" in
     printf 'Unexpected readiness report\n%s\n' "$readiness" >&2
     exit 1 ;;
 esac
+"$X/roles" appoint "$B" --data "$W/data" --evidence "$W/evidence" platform::PPAU_OWNER "$OWNER" > /dev/null || [ $? -eq 1 ]
+"$X/roles" appoint "$B" --data "$W/data" --evidence "$W/evidence" --by "$OWNER" web_fun::DPAU_WEB_FUN "$OWNER" > /dev/null || [ $? -eq 1 ]
 if [ ! -f "$W/data/web_fun/roles.given" ]; then
   for who in $(python3 -I -c 'import json,sys; [print(p["email_address"]) for p in json.load(open(sys.argv[1]))["people"] if "collatz user" in p["roles"]]' "$W/pgc-ri2-conformance/cast/CAST.json"); do
     "$X/roles" assign "$B" --data "$W/data" --evidence "$W/evidence" --by "$OWNER" "$who" "collatz user" > /dev/null

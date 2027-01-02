@@ -6,7 +6,7 @@ envelope:
     authority: web_wallet::DPAU_WEB_WALLET
     governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_wallet_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   domain: web_wallet
   change: new
@@ -22,4 +22,4 @@ declaration:
   provenance:
     rules: web_wallet::RULES_WEB_WALLET
     from:
-      - {rule: front, digest: 8e7c3ddd175cc00784a46c0e49fb8dd00f888233587167abe83ce662a8e10071}
+      - {rule: front, digest: 3d8e6a8ad0e3bb627a0aa8f99e34d02cbea5c137c82acc2519acc5979f4b01f6}

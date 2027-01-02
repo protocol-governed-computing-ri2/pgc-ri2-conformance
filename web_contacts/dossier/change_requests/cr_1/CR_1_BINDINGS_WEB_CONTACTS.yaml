@@ -15,10 +15,7 @@ workflows:
   List forget requests: contacts.list_forget_requests
   Vouch for shopper: contacts.vouch_for_shopper
 
-parts:
-  contacts: {keeps: [contact, forget request], holds: "who the registered people are, and how to reach them"}
-
 # the platform signs a person in through another member, and always sends the address under the word name
 services:
-  pseudonym: {delivery: interactive, takes: {current email: name}, because: web_wallet serves a signed-in person only under its own reference for them}
-  shopper: {delivery: interactive, takes: {current email: name}, because: "a person needs a wallet to shop, and web_shop never learns who they are"}
+  pseudonym: {takes: {current email: name}}
+  shopper: {takes: {current email: name}}

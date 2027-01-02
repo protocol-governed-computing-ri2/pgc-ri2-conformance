@@ -6,7 +6,7 @@ envelope:
     authority: web_wallet::DPAU_WEB_WALLET
     governed_by: [web_wallet::DPNP_WEB_WALLET]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_wallet_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: web_wallet::DPSD_WALLET
   intent:
@@ -62,6 +62,10 @@ declaration:
       on:
         - {outcome: created, next: {end: eth_wallet_opened}}
         - {outcome: [duplicate, refused], next: {end: refused}}
+  GD:
+    - step: check_open_eth_wallet
+      tests:
+        - {guard: kind, check: "kind == 'ETH'", says: This operation opens only ETH wallets.}
   TE:
     - {outcome: eth_wallet_opened, result_class: accepted, says: The ETH wallet is open.}
     - {outcome: refused_user_not_active, result_class: refused, says: No user has this User_ID.}

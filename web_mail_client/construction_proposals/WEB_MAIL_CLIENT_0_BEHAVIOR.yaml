@@ -1,23 +1,23 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_MAIL_CLIENT_0_BEHAVIOR
 name: web_mail_client.0@signed_federated.0
-baseline: 0b0fac4bc43176867065904b3b24c54a88e926fc507ed4adca7aaa9db35fc834
+baseline: 0138b141943008977e32d2858e0ec8345ffae6fa54ebc51d81979ae9b17662f9
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_mail_client::DBAC_MAILBOX_OWNER, file: ../registry/domain-behavior/ACTOR/DBAC_MAILBOX_OWNER.yaml, sha256: ee175f76780082ae54b7afbd5b67634189b5698a71c06b6a7b73a0f7846051d9}
-  - {identity: web_mail_client::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: fee30401f5c0985d0efe6ac4a8f45cbc6a00753d074c82ae877509b5e5e91442}
-  - {identity: web_mail_client::DBCS_LIST_INBOX, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_LIST_INBOX.yaml, sha256: 37d6974214a1eed43536f45b26be5c424d1370867d541ef154ce118d5b94c935}
-  - {identity: web_mail_client::DBCS_MARK_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_MARK_MESSAGE.yaml, sha256: 630688d34edc180f922e0c49635b95736527e5e388d92d0733ea6b0016b2d56d}
-  - {identity: web_mail_client::DBCS_OPEN_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_OPEN_MESSAGE.yaml, sha256: 875476dfe2ed6a7b9c9a93e6a7173b08d102d0901c9487fe7226d7a216f50651}
-  - {identity: web_mail_client::DBCS_SEND_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_SEND_MESSAGE.yaml, sha256: 41295672a15760dc8f6e21ed30100a439c2bceaf9a26bcf862a46e879bf3fa4a}
-  - {identity: web_mail_client::DBCS_SEND_NOTICE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_SEND_NOTICE.yaml, sha256: 1bc49fa784b9884ec4a4770f72626f87e6a9345b84b8e0679ee472e56ef3e865}
-  - {identity: web_mail_client::DBSC_NOTICE, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_NOTICE.yaml, sha256: a60b7dea2e7c682f3ebe5e239fcc6c79c5ace67dd0b02ca94209a95c058a06be}
-  - {identity: web_mail_client::DBSC_WALLET_NOTICE, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_WALLET_NOTICE.yaml, sha256: b25c36ff1bf80f1f7f103b746cb3ebcb89a6641344b3e7c0136ff1049d4c262f}
-  - {identity: web_mail_client::DBWF_LIST_INBOX, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_INBOX.yaml, sha256: 5d1f9ff7ec09acad6ee575aea8b969dcf0c01a7726346b4ac45c415a8c9c92be}
-  - {identity: web_mail_client::DBWF_MARK_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_MESSAGE.yaml, sha256: 42334a33f07a1c687214632caaec199c9c7e98c05f679a91ab5eb8f42548f21c}
-  - {identity: web_mail_client::DBWF_OPEN_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_OPEN_MESSAGE.yaml, sha256: 586cee6d50b88c6bd28a15bced50930f5df28a1992c08352853cf94626d3f855}
-  - {identity: web_mail_client::DBWF_SEND_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SEND_MESSAGE.yaml, sha256: 1cf5ac80b73a8b9cb630aabe3df937fecaeb11a227092a6877bb82d76c60cee8}
-  - {identity: web_mail_client::DBWF_SEND_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SEND_NOTICE.yaml, sha256: 158b2d80d83c3788089e7b619e06ba866fdaa4064848dec31ad9b21172b53aa4}
+  - {identity: web_mail_client::DBAC_MAILBOX_OWNER, file: ../registry/domain-behavior/ACTOR/DBAC_MAILBOX_OWNER.yaml, sha256: fdecc1cdb01ad30e8bc7c51aeabc597bdd8ba4cc055de0fd4f485d1b245662d9}
+  - {identity: web_mail_client::DBAC_WEB_CONTACTS, file: ../registry/domain-behavior/ACTOR/DBAC_WEB_CONTACTS.yaml, sha256: 92e1e07bafd27aa801ec1d841d3e08e20aa3c7dbc53de5a9415503bf274f88d7}
+  - {identity: web_mail_client::DBCS_LIST_INBOX, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_LIST_INBOX.yaml, sha256: c5dbbaf520fae549810b699eeba185d42c4bdd29d856dab15368ab4aa18fffbf}
+  - {identity: web_mail_client::DBCS_MARK_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_MARK_MESSAGE.yaml, sha256: b0d3485187f34ae8d6abf73f70b672f14c3386c70b2029e909615bd127d64698}
+  - {identity: web_mail_client::DBCS_OPEN_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_OPEN_MESSAGE.yaml, sha256: 7825162050925c02aaecc0f957ad358e5d2b5c4c173b795cdec5131e8e220771}
+  - {identity: web_mail_client::DBCS_SEND_MESSAGE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_SEND_MESSAGE.yaml, sha256: 90b3362132a5211e00ba8240e83ded55d357610b86b47a271e5743f86d2441c6}
+  - {identity: web_mail_client::DBCS_SEND_NOTICE, file: ../registry/domain-behavior/SIDE_EFFECT/DBCS_SEND_NOTICE.yaml, sha256: 000ffdf37dd75917bca3d7e7cc6e14263ed8ec6c6cff9b938ae17c3ec741911a}
+  - {identity: web_mail_client::DBSC_NOTICE, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_NOTICE.yaml, sha256: 3c489b6caaa12dfb4df2a45a212c07362bd52098eddcc0e51df8f8d8122fe77d}
+  - {identity: web_mail_client::DBSC_WALLET_NOTICE, file: ../registry/domain-behavior/SERVICE_CONTRACT/DBSC_WALLET_NOTICE.yaml, sha256: 768888061acc174c3b5b613717a81ac6937cf6e89a88274f3b7890a03bbbe3c6}
+  - {identity: web_mail_client::DBWF_LIST_INBOX, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_LIST_INBOX.yaml, sha256: 761d169ea30d043a75bdeb4deb1ae1a2c974d8028ed96a14e4ea14dcd4e5b335}
+  - {identity: web_mail_client::DBWF_MARK_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_MARK_MESSAGE.yaml, sha256: 290db4bf60e5dd34067861213d14e68826e255b2eb375b6faf9b272bb2740e8e}
+  - {identity: web_mail_client::DBWF_OPEN_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_OPEN_MESSAGE.yaml, sha256: 1c6b18f558d0187a5666eb1eb6831a4db68831fdb60e523ad14aebe1e42a1247}
+  - {identity: web_mail_client::DBWF_SEND_MESSAGE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SEND_MESSAGE.yaml, sha256: dc0221fb8de534b7b8234974e14105f828832142ab2eee6dcf6592d7e19d3676}
+  - {identity: web_mail_client::DBWF_SEND_NOTICE, file: ../registry/domain-behavior/ATOMIC_WORKFLOW/DBWF_SEND_NOTICE.yaml, sha256: 5f51acc956186371d0ea92517937c00380f150eb6dba56a2ead7aa3de9354f69}

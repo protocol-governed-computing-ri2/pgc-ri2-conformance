@@ -119,7 +119,7 @@ They see:
 # ---- Shared rules that also apply ----
 # Unit card: The unit card shows: item, barcode.
 # Nobody is both shopkeeper and warehouse: Nobody may hold the roles shopkeeper and warehouse together.
-# With every workflow: No record is deleted.
+# With every workflow: No record is deleted · Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

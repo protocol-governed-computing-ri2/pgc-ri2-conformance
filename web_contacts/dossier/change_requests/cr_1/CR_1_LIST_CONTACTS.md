@@ -61,11 +61,12 @@ They see:
   from: [Q4.4, Q4.8, Q4.17]
 
 # ---- Shared rules that also apply ----
-# Contact card: The contact card shows: first name, middle name, last name, current email, waiting email, registration email, web wallet, stage.
 # Registration email never changes: We must never change a contact's registration email.
+# Contact card: The contact card shows: first name, middle name, last name, current email, waiting email, registration email, web wallet, stage.
 # Longest list: A list must never show more than 100 contacts.
 # Nothing personal in an announcement: An announcement must never carry a contact's names, contact details, identity check or wallet link.
 # KYC grounds and wallet address stay hidden: Nobody may see a contact's KYC grounds or wallet address.
+# With every workflow: Nobody starts a workflow without a grant.
 ```
 
 ### Test cases

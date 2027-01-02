@@ -95,7 +95,7 @@
    "steps": [
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -292,7 +292,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -402,7 +402,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -458,7 +458,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -514,7 +514,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -559,7 +559,7 @@
    "steps": [
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -602,7 +602,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -756,7 +756,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -910,7 +910,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1007,7 +1007,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1089,7 +1089,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1140,7 +1140,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1200,7 +1200,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1309,7 +1309,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1364,7 +1364,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1409,7 +1409,7 @@
    "steps": [
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1443,7 +1443,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1503,7 +1503,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1612,7 +1612,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1667,7 +1667,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1712,7 +1712,7 @@
    "steps": [
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1746,7 +1746,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1806,7 +1806,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1915,7 +1915,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -1970,7 +1970,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -2015,7 +2015,7 @@
    "steps": [
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -2141,7 +2141,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -2303,7 +2303,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -2399,7 +2399,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -2495,7 +2495,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -2680,7 +2680,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -2934,7 +2934,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -2987,7 +2987,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -3042,7 +3042,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {
@@ -3096,7 +3096,7 @@
     },
     {
      "assign": "wallet operator",
-     "by": "owner@omnibachi.org",
+     "by": "stakeholder@example.org",
      "principal": "gomer.adams@omnibachi.org"
     },
     {

@@ -34,7 +34,7 @@ rules:
     says: no workflow does this for EUR
   leave to learn, and nothing that web_contacts may start:
     in: CR_0_ENROLL_USER.md
-    from: "# It starts when web_contacts asks for \"enroll\", giving the reference, and we answer within 1 hour.\nOn its own · web_contacts asks:\n  category: Trigger\n  starts when:\n    member: web_contacts\n    request: enroll\n    fields: [reference]\n    answer within: 1 hour\n  because: KYC accepted the person at web_contacts, and we trust that decision\n  from: [Q3.1, Q4.1]\n\n"
+    from: "# It starts when web_contacts asks for \"enroll\", giving the reference, and we answer within 1 hour, while the asker goes on.\nOn its own · web_contacts asks:\n  category: Trigger\n  starts when:\n    member: web_contacts\n    request: enroll\n    fields: [reference]\n    answer within: 1 hour\n    the asker: goes on\n  because: KYC accepted the person at web_contacts, and we trust that decision\n  from: [Q3.1, Q4.1]\n\n"
     to: ""
     says: "Who may learn · web_contacts: no rule declares the party \"web_contacts\""
   an enrollment without its guard on the reference:
@@ -87,21 +87,66 @@ rules:
     from: "  erased:\n    record: user\n    fields: [reference]\n"
     to: ""
     says: no workflow erases it
-  an ETH workflow that opens another kind:
-    in: CR_0_OPEN_ETH_WALLET.md
-    from: "if left out: ETH"
-    to: "if left out: USD"
+  a workflow that opens another kind, with the two that work as it does:
+    in: CR_0_OPEN_USD_WALLET.md
+    from: "if left out: USD"
+    to: "if left out: BTC"
     says: no workflow does this for ETH
   a rule that names an identity a machine builds:
-    in: CR_0_OPEN_ETH_WALLET.md
-    from: "    value: ETH\n"
+    in: CR_0_OPEN_USD_WALLET.md
+    from: "    value: USD\n"
     to: "    value: \"web_wallet::DBWF_OPEN_WALLET\"\n"
     says: "it names web_wallet::DBWF_OPEN_WALLET, an identity that a machine builds"
-  an ETH workflow that refuses ETH:
-    in: CR_0_OPEN_ETH_WALLET.md
-    from: "    value: ETH\n"
+  a USD workflow that refuses USD:
+    in: CR_0_OPEN_USD_WALLET.md
+    from: "    value: USD\n"
     to: "    value: BTC\n"
     says: "enroll_user/case.enrolls: the case says"
+  a workflow that works as one nobody wrote:
+    in: CR_0_OPEN_ETH_WALLET.md
+    from: "  workflow: Open USD wallet"
+    to: "  workflow: Open EUR wallet"
+    says: "no workflow with rules of its own is called \"Open EUR wallet\""
+  a workflow that works as one that works as another:
+    in: CR_0_OPEN_ETH_WALLET.md
+    from: "  workflow: Open USD wallet"
+    to: "  workflow: Open BTC wallet"
+    says: "no workflow with rules of its own is called \"Open BTC wallet\""
+  a workflow that takes the value of another one:
+    in: CR_0_OPEN_ETH_WALLET.md
+    from: "  with: ETH"
+    to: "  with: BTC"
+    says: "with BTC in place of USD, \"Open USD wallet\" does not become \"Open ETH wallet\""
+  a workflow for a kind that its word does not list:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "values: [ETH, BTC, USD]"
+    to: "values: [BTC, USD]"
+    says: "ETH and USD are not two values of one word"
+  a workflow whose answers no longer stand where the other one has them:
+    in: CR_0_OPEN_ETH_WALLET.md
+    from: "> | `Q8.23` Public name | `wallet.open_eth` |\n"
+    to: ""
+    says: "it gives 2 answers to Q8, and CR_0_OPEN_USD_WALLET.md gives 3"
+  a record that two subdomains keep:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "    keeps: [wallet]"
+    to: "    keeps: [wallet, user]"
+    says: "2 subdomains keep each user, and one must"
+  a stranger whom no rule answers:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "Nobody starts a workflow without a grant:\n  category: Ban\n  nobody may ask:\n    what: a workflow\n    unless: a grant lets them\n"
+    to: "Nobody starts a workflow without a grant:\n  category: Ban\n  nobody may see:\n    record: user\n    field: reference\n"
+    says: "0 rules say what a caller reads when no grant lets them start a workflow"
+  a party that the platform cannot know:
+    in: CR_0_PARENT_WEB_WALLET.md
+    from: "    by: its key"
+    to: "    by: its name"
+    says: "the platform cannot know somebody by its name"
+  an asker who does something that no platform does:
+    in: CR_0_FORGET_USER.md
+    from: "    the asker: goes on"
+    to: "    the asker: sleeps"
+    says: "while we answer, the asker waits or goes on, and not: sleeps"
   a wallet for a user whom nobody checks:
     in: CR_0_OPEN_WALLET.md
     from: "    stages: [active]\n"
@@ -123,6 +168,10 @@ rules:
     to: "    number: a hundred\n"
     says: "this is no number"
 artifacts:
+  a workflow that drops the guard it holds for itself:
+    in: DBWF_OPEN_ETH_WALLET
+    from: "check: \"kind == 'ETH'\""
+    to: "check: \"kind != ''\""
   a person's list without their user:
     in: DBWF_LIST_MY_WALLETS
     from: "      account: {record_type: web_wallet::DPRT_USER, field: reference, if_none: refuse}\n"
@@ -145,10 +194,10 @@ artifacts:
     to: "at_most: 3"
   a wallet operator who opens their own USD wallet:
     in: DPCN_WEB_WALLET
-    from: "operations: [open_usd_wallet]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator."
-    to: "operations: [open_usd_wallet]\n      own_record: allowed"
+    from: "operations: [open_wallet, open_eth_wallet, open_btc_wallet, open_usd_wallet, close_wallets]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator."
+    to: "operations: [open_wallet, open_eth_wallet, open_btc_wallet, close_wallets]\n      own_record: refused\n      says: You may not open or close a wallet of your own. Ask another wallet operator.\n    - {requirement: rban_nobody_opens_or_closes_their_own_wallet, operations: [open_usd_wallet], own_record: allowed}"
   a blank reference that enrolls somebody:
-    in: DPCN_WEB_WALLET
+    in: DBWF_ENROLL_USER
     from: "check: \"reference != ''\""
     to: "check: \"reference != 'nothing'\""
   an active user whose wallets close:

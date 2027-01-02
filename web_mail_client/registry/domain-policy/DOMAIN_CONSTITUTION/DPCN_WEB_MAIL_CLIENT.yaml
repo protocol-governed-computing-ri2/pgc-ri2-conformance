@@ -6,100 +6,70 @@ envelope:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   restates:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
-    digest: 7baa4eab123f73ead7fb28706b312770b5121b78b3133163756745be80fa495c
+    digest: 2c71f47a7e32cc81d7c51468fb0ac4d74b6c8ceef27077de3f021215ed7162c6
   applies_to: [domain_behavior]
   enforcement:
-    - requirement: list_inbox_rdef_page
+    - requirement: rdef_mark
       checked: execution
-      refuses_when: list_inbox_rdef_page
-      evidence: observational
-      title: A page has only digits and no 0 at the start between any spaces.
-    - requirement: open_message_rdef_message_id
-      checked: execution
-      refuses_when: open_message_rdef_message_id
-      evidence: observational
-      title: A message id has only digits and no 0 at the start.
-    - requirement: mark_message_rdef_mark
-      checked: execution
-      refuses_when: mark_message_rdef_mark
+      refuses_when: rdef_mark
       evidence: observational
       title: "A mark is one of: read, unread, flagged, unflagged."
-    - requirement: mark_message_rdef_message_id
+    - requirement: rdef_page
       checked: execution
-      refuses_when: mark_message_rdef_message_id
+      refuses_when: rdef_page
+      evidence: observational
+      title: A page has only digits and no 0 at the start between any spaces.
+    - requirement: rdef_message_id
+      checked: execution
+      refuses_when: rdef_message_id
       evidence: observational
       title: A message id has only digits and no 0 at the start.
-    - requirement: send_message_rdef_list_of_addresses
+    - requirement: rdef_list_of_addresses
       checked: execution
-      refuses_when: send_message_rdef_list_of_addresses
+      refuses_when: rdef_list_of_addresses
       evidence: observational
       title: A list of addresses has an email address at the start.
-    - requirement: send_notice_rtrg_notice
-      checked: execution
-      evidence: observational
-      title: "It starts when web_contacts asks for \"notice\", giving the reference, and we answer within 10 minutes."
-      reason: the mailbox owner lets web_contacts ask for a notice to each person it registers
-    - requirement: send_notice_rtrg_wallet_notice
-      checked: execution
-      evidence: observational
-      title: "It starts when web_contacts asks for \"wallet notice\", giving the reference, and we answer within 10 minutes."
-      reason: the mailbox owner lets web_contacts ask for a wallet notice to each person whose wallets open
   conditions:
-    - condition: list_inbox_rdef_page
-      over: request
-      operation: list_inbox
-      check: "page.matches('^ *[1-9][0-9]* *$')"
-      says: "'No such page.'"
-    - condition: open_message_rdef_message_id
-      over: request
-      operation: open_message
-      check: "message.matches('^[1-9][0-9]*$')"
-      says: "'No such message.'"
-    - condition: mark_message_rdef_mark
-      over: request
-      operation: mark_message
-      check: "(mark == 'read' || mark == 'unread' || mark == 'flagged' || mark == 'unflagged')"
+    - condition: rdef_mark
+      over: value
+      check: "value == 'read' || value == 'unread' || value == 'flagged' || value == 'unflagged'"
       says: "'Choose read, unread, flagged or unflagged.'"
-    - condition: mark_message_rdef_message_id
-      over: request
-      operation: mark_message
-      check: "message.matches('^[1-9][0-9]*$')"
-      says: "'No such message.'"
-    - condition: send_message_rdef_list_of_addresses
-      over: request
-      operation: send_message
-      check: "to.matches('^ *[^@ ,]+@[^@ ,]+')"
+    - {condition: rdef_page, over: value, check: "value.matches('^ *[1-9][0-9]* *$')", says: "'No such page.'"}
+    - {condition: rdef_message_id, over: value, check: "value.matches('^[1-9][0-9]*$')", says: "'No such message.'"}
+    - condition: rdef_list_of_addresses
+      over: value
+      check: "value.matches('^ *[^@ ,]+@[^@ ,]+')"
       says: "'Enter at least one email address.'"
   capabilities:
     required: [list_inbox, open_message, mark_message, send_message, send_notice]
     permitted: []
   facts_needed:
-    - {operation: list_inbox, facts: [controls_the_address]}
-    - {operation: open_message, facts: [controls_the_address]}
-    - {operation: mark_message, facts: [controls_the_address]}
-    - {operation: send_message, facts: [controls_the_address]}
+    - {facts: [controls_the_address], operations: [list_inbox, open_message, mark_message, send_message]}
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: RDEF/the_mail_server, digest: 730a75d253348dcf3ebf3467135b9046609d1878f4963dc797605379877b1503}
       - {rule: RDEF/page, digest: 19ae95f9badb4a6cf06bda27e854e5678fa66c01c9e6095ecb48f65fdc2b0afa}
       - {rule: RDEF/message_id, digest: b258f40a9085b630ee9d5c55e634288b569d3b613ac82c1af147714bced95345}
       - {rule: RDEF/mark, digest: 78138650efce19efc2e40bc3d07a206e6f61a174abd7593db978915c9283ad18}
       - {rule: RDEF/list_of_addresses, digest: 8aee3d0b2184be0d0efa11666cd19d2b7b0f6e2aa1214fe5147003be743e799b}
+      - {rule: RDEF/mailbox_subdomain, digest: 3faa26f2777e6a0e84eef487daa0bab36a9f1993282f78bbdb7bf375c11b0651}
+      - {rule: RDEF/the_mail_server, digest: 730a75d253348dcf3ebf3467135b9046609d1878f4963dc797605379877b1503}
       - {rule: RDEF/message, digest: 5f99e5368f1e37be2d593b6679cad87ec70c66a7fd7f4066b726fe1c6c753adb}
       - {rule: RDEF/message_line, digest: 5148bbeedd89241e0e7306d740d60a8f7ccb4498f19cc5df76fac1b41b569a04}
       - {rule: RDEF/whole_message, digest: d12f55dcaaeb8f8fb59cb7dd4f7669b5756d5bee615054af772f9f3b4bb79f9a}
       - {rule: RDEF/notice, digest: bb94b5617006c5acecbe2770c4def43ef6f9a2cd849c34a72e5facba02327323}
       - {rule: RDEF/wallet_notice, digest: 3b10057712914955406af76cca9b95d338e74699a46a5c44a0bd19600ffc834e}
-      - {rule: RDEF/mailbox_owner, digest: 1d1ebf560092dc708ed61d05caaef58c3ada160cfc343587383b4215a5e88bff}
-      - {rule: RDEF/web_contacts, digest: 0f96b72fafd8d9b69ef3df2cb71130cca7eacd6b7bac1a4a1d32b4479075993c}
+      - {rule: RDEF/mailbox_owner, digest: 5425ead585d6c6b29bf0300c69e597a5da1e0278652ecc7cd62fef980d5f7d0a}
+      - {rule: RDEF/web_contacts, digest: 1e9db356f141062198cfa754b66ca14a33198188983e32e0e069748566a8c020}
       - {rule: RCON/messages_to_a_page, digest: 9d09e490e55380ad3da16a7fecc98e13dba06b825c747a7e0a7daa274bb4b84e}
       - rule: RCON/nothing_of_a_message_in_an_announcement
         digest: a20ac38efb54ff3da0a0263f224e8c44d1a35ca3abe27064a6750ee654d3664a
+      - rule: RBAN/nobody_starts_a_workflow_without_a_grant
+        digest: fffc843b8b8fcf098e5a503adf97a369f67a37dd82e4f1283c391e964fd965f5
       - rule: RTRT/only_the_person_reads_their_mail
         digest: cb95741992e97614b70167bcf6d89f40b6fe2ba62e0426ec5e183aeddc9b0385
       - rule: RTRT/only_the_member_holds_its_key

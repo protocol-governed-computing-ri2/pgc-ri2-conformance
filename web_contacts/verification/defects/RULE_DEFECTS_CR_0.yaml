@@ -75,7 +75,7 @@ rules:
     in: CR_0_CONFIRM_NON_DELIVERY.md
     from: "stages: [notice uncertain]"
     to: "stages: [notice failed]"
-    says: refused by We check · notice uncertain
+    says: "it may move from \"notice uncertain\" to \"notice failed\", and no workflow does that"
   two answers at the end:
     in: CR_0_FORGET_CONTACT.md
     from: "They see:\n"
@@ -106,11 +106,11 @@ rules:
     from: "web wallet: {is: yes or no,"
     to: "web wallet: {is: a colour,"
     says: "no rule declares the kind of value \"colour\""
-  a stage that no workflow reaches:
+  a stage that no move reaches:
     in: CR_0_PARENT_WEB_CONTACTS.md
-    from: "notice uncertain, deleted]\n    final"
-    to: "notice uncertain, archived, deleted]\n    final"
-    says: "no workflow brings one to \"archived\""
+    from: "notice uncertain, deleted]\n    starts at"
+    to: "notice uncertain, archived, deleted]\n    starts at"
+    says: "no move brings a contact to \"archived\""
   an entry that no rule uses:
     in: CR_0_REGISTER_CONTACT.md
     from: "  web wallet: {is: yes or no,"
@@ -192,5 +192,5 @@ artifacts:
     to: "says: No."
   a name of three letters at most:
     in: DPCN_WEB_CONTACTS
-    from: "size(first_name) <= 100"
-    to: "size(first_name) <= 3"
+    from: "size(value) <= 100"
+    to: "size(value) <= 3"

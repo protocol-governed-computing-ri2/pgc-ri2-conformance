@@ -6,11 +6,11 @@ envelope:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   subdomain: web_mail_client
   purpose: "one person's own mailbox, which stays at Gmail: read it, mark it and send from it"
   provenance:
     rules: web_mail_client::RULES_WEB_MAIL_CLIENT
     from:
-      - {rule: front, digest: 67449dc972aba24bce9083766dcf26f64d80134d1c27e7749c45679500e1b7d1}
+      - {rule: RDEF/mailbox_subdomain, digest: 3faa26f2777e6a0e84eef487daa0bab36a9f1993282f78bbdb7bf375c11b0651}

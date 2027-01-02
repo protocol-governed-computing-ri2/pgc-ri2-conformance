@@ -61,6 +61,38 @@
 > | C2.3 | What may web_contacts now ask of the other members? | Q2.3 |
 > | C2.4 | Which member may now ask web_contacts, and for what? | Q2.4 |
 >
+> ### Q6 · What does the service keep, and what must stay private?
+>
+> 1. `Q6.2` web_wallet knows the person only by web_contacts' reference for it, which differs from
+>    web_mail_client's. Only web_contacts can tell which contact a reference names.
+>
+> | Term | Meaning | Not to be confused with |
+> | --- | --- | --- |
+> | `Q6.4` KYC grounds | A short note of what the KYC review checked. The evidence itself stays outside the service | The KYC evidence |
+>
+> 1. `Q6.9` The contact's stage gains two values, wallet notice pending and wallet holder. A wallet
+>    notice request holds only web_contacts' reference for the person.
+> 2. `Q6.10` The request a member gets to forget a person holds only that member's own reference for
+>    them.
+>
+> | Term | Meaning | Not to be confused with |
+> | --- | --- | --- |
+> | `Q6.11` Stage | Where a contact stands: awaiting notice, registered, notice failed, notice uncertain, KYC accepted, KYC rejected, wallet notice pending, wallet holder or forgotten | Where a forget request stands |
+> | `Q6.12` Wallet holder | A contact whose wallets web_wallet opened, and whom the wallet notice reached | A User_ID |
+>
+> `Q6.14` A forget request holds the contact id of the forgotten person, the member's name and its
+> stage, and no personal detail.
+>
+> | Term | Meaning | Not to be confused with |
+> | --- | --- | --- |
+> | `Q6.17` Forget request | web_contacts' record of asking one member to forget one person | A person's own request to be forgotten |
+>
+> | Clarify | Question | Answered in |
+> | --- | --- | --- |
+> | C6.1 | What does the contact keep from KYC, and does forget reach web_wallet? | Q4.18, Q6.1, Q6.2, Q6.4, Q6.11 |
+> | C6.2 | What does the contact keep from a rejection, and what does a pseudonym reveal? | Q6.5, Q6.6, Q6.8, Q6.11 |
+> | C6.3 | Which stages are new, and what do the new requests hold? | Q6.9 to Q6.12 |
+>
 > ### Q3 · Who takes part?
 >
 > `Q3.5` The contacts administrator lists the forget requests that wait, and answers for each
@@ -107,38 +139,6 @@
 > | C4.5 | What happens after web_wallet opens a person's wallets? | Q4.12 to Q4.15 |
 > | C4.6 | Who starts and completes the wallet notice? | Q4.16 |
 > | C4.7 | What do the new stages change elsewhere, and what does forget now ask? | Q4.17, Q4.18 |
->
-> ### Q6 · What does the service keep, and what must stay private?
->
-> 1. `Q6.2` web_wallet knows the person only by web_contacts' reference for it, which differs from
->    web_mail_client's. Only web_contacts can tell which contact a reference names.
->
-> | Term | Meaning | Not to be confused with |
-> | --- | --- | --- |
-> | `Q6.4` KYC grounds | A short note of what the KYC review checked. The evidence itself stays outside the service | The KYC evidence |
->
-> 1. `Q6.9` The contact's stage gains two values, wallet notice pending and wallet holder. A wallet
->    notice request holds only web_contacts' reference for the person.
-> 2. `Q6.10` The request a member gets to forget a person holds only that member's own reference for
->    them.
->
-> | Term | Meaning | Not to be confused with |
-> | --- | --- | --- |
-> | `Q6.11` Stage | Where a contact stands: awaiting notice, registered, notice failed, notice uncertain, KYC accepted, KYC rejected, wallet notice pending, wallet holder or forgotten | Where a forget request stands |
-> | `Q6.12` Wallet holder | A contact whose wallets web_wallet opened, and whom the wallet notice reached | A User_ID |
->
-> `Q6.14` A forget request holds the contact id of the forgotten person, the member's name and its
-> stage, and no personal detail.
->
-> | Term | Meaning | Not to be confused with |
-> | --- | --- | --- |
-> | `Q6.17` Forget request | web_contacts' record of asking one member to forget one person | A person's own request to be forgotten |
->
-> | Clarify | Question | Answered in |
-> | --- | --- | --- |
-> | C6.1 | What does the contact keep from KYC, and does forget reach web_wallet? | Q4.18, Q6.1, Q6.2, Q6.4, Q6.11 |
-> | C6.2 | What does the contact keep from a rejection, and what does a pseudonym reveal? | Q6.5, Q6.6, Q6.8, Q6.11 |
-> | C6.3 | Which stages are new, and what do the new requests hold? | Q6.9 to Q6.12 |
 >
 > ### Q7 · Who should hear about it, and what comes next?
 >
@@ -212,12 +212,27 @@
 
 ## Authoritative
 
-### Shared rules
+### Domain
 
 ```yaml
 domain: web_contacts
+```
 
-# ---- What words mean, what we keep, and who is who ----
+### Information model
+
+```yaml
+# ---- What we keep, and how it may change ----
+
+# The contacts subdomain keeps each contact and forget request.
+# It holds who the registered people are, and how to reach them.
+# Moat: every workflow.
+Contacts subdomain:
+  category: Definition
+  subdomain:
+    subdomain: contacts
+    keeps: [contact, forget request]
+    holds: who the registered people are, and how to reach them
+  from: [Q6.14]
 
 # To accept KYC for a contact is to bring it to "KYC accepted".
 # Moat: 2 of the 24 workflows.
@@ -241,6 +256,7 @@ Reject KYC:
 
 # We keep each contact under a contact id, which we give and which never changes.
 # It is at "awaiting notice", "registered", "notice failed", "notice uncertain", "KYC accepted", "KYC rejected", "wallet notice pending", "wallet holder" or "forgotten", and "forgotten" is final.
+# It starts at "awaiting notice", and may move from "awaiting notice" to "registered", "notice failed" or "notice uncertain"; from "notice failed" to "awaiting notice"; from "notice uncertain" to "notice failed"; from "registered" to "KYC accepted" or "KYC rejected"; from "KYC accepted" to "wallet notice pending"; from "wallet notice pending" to "wallet holder"; from any other stage to "forgotten".
 # Moat: 21 of the 24 workflows.
 Contact:
   category: Definition
@@ -248,7 +264,15 @@ Contact:
     record: contact
     under: contact id
     stages: [awaiting notice, registered, notice failed, notice uncertain, KYC accepted, KYC rejected, wallet notice pending, wallet holder, forgotten]
-    final: [forgotten]
+    starts at: awaiting notice
+    moves:
+      awaiting notice: [registered, notice failed, notice uncertain]
+      notice failed: [awaiting notice]
+      notice uncertain: [notice failed]
+      registered: [KYC accepted, KYC rejected]
+      KYC accepted: [wallet notice pending]
+      wallet notice pending: [wallet holder]
+      any other stage: [forgotten]
     fields:
       first name: {is: a name, always there: until it is erased, personal: names}
       middle name: {is: a name, always there: "no", personal: names}
@@ -271,6 +295,7 @@ Contact:
 
 # We keep each forget request under a forget request id, which we give and which never changes.
 # It is at "asked", "overdue" or "settled", and "settled" is final.
+# It starts at "asked", and may move from "asked" to "overdue" or "settled"; from "overdue" to "settled".
 # Moat: 5 of the 24 workflows.
 Forget request:
   category: Definition
@@ -278,11 +303,20 @@ Forget request:
     record: forget request
     under: forget request id
     stages: [asked, overdue, settled]
-    final: [settled]
+    starts at: asked
+    moves:
+      asked: [overdue, settled]
+      overdue: [settled]
     fields:
       contact: {is: a contact, always there: "yes"}
       member: {is: text, always there: "yes"}
   from: [Q4.26, Q6.14, Q6.17]
+```
+
+### Shared rules
+
+```yaml
+# ---- What other words mean, and who is who ----
 
 # The forget request card shows: contact, member, stage.
 # Moat: List forget requests.
@@ -295,6 +329,7 @@ Forget request card:
 
 # web_wallet is another domain.
 # We know web_wallet by its key.
+# That lasts one message.
 # Moat: 4 of the 24 workflows.
 web_wallet:
   category: Definition
@@ -302,10 +337,12 @@ web_wallet:
     who: web_wallet
     as: another domain
     by: its key
+    lasts: one message
   from: [Q3.1, Q3.2]
 
 # web_shop is another domain.
 # We know web_shop by its key.
+# That lasts one message.
 # Moat: 2 of the 24 workflows.
 web_shop:
   category: Definition
@@ -313,6 +350,7 @@ web_shop:
     who: web_shop
     as: another domain
     by: its key
+    lasts: one message
   from: [Q3.3, Q3.4]
 
 # ---- What is always true ----

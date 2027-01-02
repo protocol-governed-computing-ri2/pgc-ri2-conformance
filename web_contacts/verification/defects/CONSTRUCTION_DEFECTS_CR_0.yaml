@@ -64,24 +64,44 @@ artifacts:
     rule: closed_contract
   "S6: two steps take one identity":
     in: DBWF_REGISTER_CONTACT
-    from: "- step: check_register_contact"
-    to: "- step: create_contact"
+    from: "- step: check_register_contact\n      check:"
+    to: "- step: create_contact\n      check:"
     rule: declaration_value_misfits_contract
   "S6: a step takes the word an input uses for the request":
     in: DBWF_REGISTER_CONTACT
-    from: "- step: check_register_contact"
-    to: "- step: request"
+    from: "- step: check_register_contact\n      check:"
+    to: "- step: request\n      check:"
     rule: resolved_step
   "S6: a route names no step of its workflow":
     in: DBWF_REGISTER_CONTACT
     from: "next: create_contact}"
     to: "next: notify_member}"
     rule: routed_outcome
-  "CA-13: a domain artifact names an acceptor other than the domain's owner":
+  "S6: a step leads back to itself":
+    in: DBWF_REGISTER_CONTACT
+    from: "{outcome: duplicate, next: {end: refused_current_email_not_free}}"
+    to: "{outcome: duplicate, next: create_contact}"
+    rule: routed_outcome
+  "CA-14: the owner accepts a domain artifact in place of the domain's stakeholder":
     in: DPRT_CONTACT
-    from: "accepted_by: [web_contacts_domain_owner]"
-    to: "accepted_by: [web_contacts_owner]"
-    rule: principal_without_standing
+    from: "accepted_by: [stakeholder]"
+    to: "accepted_by: [owner]"
+    rule: acceptor_without_standing
+  "CA-14: a domain's stakeholder accepts the domain's own authority":
+    in: DPAU_WEB_CONTACTS
+    from: "accepted_by: [owner]"
+    to: "accepted_by: [stakeholder]"
+    rule: acceptor_without_standing
+  "CA-11: a domain artifact passes over its domain's authority":
+    in: DPRT_CONTACT
+    from: "authority: web_contacts::DPAU_WEB_CONTACTS"
+    to: "authority: platform::PPAU_DOMAINS"
+    rule: authority_lacks_jurisdiction_over_subject
+  "SM-13: a domain artifact names a proposer that its proposal does not":
+    in: DPRT_CONTACT
+    from: "proposed_by: forward_deployed_business_architect"
+    to: "proposed_by: platform_architect"
+    rule: proposer_without_standing
   "U2: a command grant admits an actor its domain does not declare":
     in: DBWF_LIST_CONTACTS
     from: "actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]"
@@ -98,10 +118,9 @@ artifacts:
     from: "    - path: command\n"
     to: "    - path: role\n"
     rule: path_has_grant
-  "G2: the domain owner holds a platform role":
-    in: "DP*"
-    every: "yes"
-    from: "accepted_by: [web_contacts_domain_owner]"
+  "G2: the role that accepts for a domain also proposes for the platform":
+    in: DPNP_WEB_CONTACTS
+    from: "accepted_by: [stakeholder]"
     to: "accepted_by: [platform_architect]"
     rule: authority_on_its_road
   "M6: a subdomain lists one term twice":
@@ -132,8 +151,8 @@ artifacts:
     rule: relation_count_wrong
   "O2: a guard stands beside no step":
     in: DBWF_REGISTER_CONTACT
-    from: "  GD:\n    - step: create_contact\n"
-    to: "  GD:\n    - step: read_ledger\n"
+    from: "- step: create_contact\n      any_of:"
+    to: "- step: read_ledger\n      any_of:"
     rule: relation_count_wrong
   "T3: a grant of a request names no member":
     in: DBWF_GIVE_ADDRESS
@@ -264,8 +283,8 @@ artifacts:
     rule: one_subdomain
   "K4: an optional input states no value when empty":
     in: DBWF_REGISTER_CONTACT
-    from: "last_name: {holds: text, required: false, when_empty: \"\"}"
-    to: "last_name: {holds: text, required: false}"
+    from: "last_name: {holds: text, required: false, when_empty: \"\", word: rdef_name}"
+    to: "last_name: {holds: text, required: false, word: rdef_name}"
     rule: inputs_serve_decision
   "U2: a command grant admits a member":
     in: DBWF_LIST_CONTACTS
@@ -279,8 +298,8 @@ artifacts:
     rule: identification_within_boundary
   "G5: a grant needs other facts than the constitution sets":
     in: DPCN_WEB_CONTACTS
-    from: "    - {operation: view_contact, facts: [controls_the_address]}\n"
-    to: ""
+    from: "operations: [register_contact, "
+    to: "operations: ["
     rule: known_well_enough
   "G5: a command needs a fact that no identification of its actor proves":
     in: DEID_PERSON
@@ -337,20 +356,50 @@ artifacts:
     from: "      classes: [names, contact_details]\n      to: contacts_administrator"
     to: "      classes: [names, contact_details]\n      outcome: refused\n      to: contacts_administrator"
     rule: disclosed_by_rule
+  "K9: a workflow drops the only test of its check step":
+    in: DBWF_CHANGE_CONTACT_EMAIL
+    from: "      tests:\n        - {guard: rdef_email_address, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [waiting_email]}\n"
+    to: "      any_of:\n        - {caller_is: contacts administrator}\n"
+    rule: check_has_rules
+  "K9: a workflow runs a test that no constitution states":
+    in: DBWF_REGISTER_CONTACT
+    from: "        - {guard: rdef_email_address, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [current_email]}\n"
+    to: "        - {guard: rdef_no_such_word, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [current_email]}\n"
+    rule: check_has_rules
+  "K9: a guard of the workflow's own gives no check":
+    in: DBWF_REGISTER_CONTACT
+    from: "          check: \"first_name != '' && current_email != ''\"\n"
+    to: ""
+    rule: check_has_rules
+  "K15: a workflow takes an email address and leaves out its test":
+    in: DBWF_REGISTER_CONTACT
+    from: "        - {guard: rdef_email_address, constitution: web_contacts::DPCN_WEB_CONTACTS, entries: [current_email]}\n"
+    to: ""
+    rule: check_has_rules
+  "K15: a workflow runs the test of a word on another entry":
+    in: DBWF_REGISTER_CONTACT
+    from: "entries: [current_email]}\n"
+    to: "entries: [last_name]}\n"
+    rule: check_has_rules
+  "K14: a guard of the workflow's own reads an entry it does not take":
+    in: DBWF_REGISTER_CONTACT
+    from: "          check: \"first_name != '' && current_email != ''\"\n"
+    to: "          check: \"first_name != '' && nickname != ''\"\n"
+    rule: condition_has_no_home
   "K14: a sealed rule calls a function the engine lacks, on a branch no case reaches":
     in: DPCN_WEB_CONTACTS
-    from: " && !blank_inside(waiting_email)\"\n"
-    to: " && !blank_inside(waiting_email) && (true || contains('a', 'a'))\"\n"
+    from: " && !blank_inside(value)\"\n"
+    to: " && !blank_inside(value) && (true || contains('a', 'a'))\"\n"
     rule: condition_has_no_home
   "K14: a sealed rule matches a pattern outside the subset, on a branch no case reaches":
     in: DPCN_WEB_CONTACTS
-    from: " && !blank_inside(waiting_email)\"\n"
-    to: " && !blank_inside(waiting_email) && (true || 'a'.matches('(a|b)'))\"\n"
+    from: " && !blank_inside(value)\"\n"
+    to: " && !blank_inside(value) && (true || 'a'.matches('(a|b)'))\"\n"
     rule: condition_has_no_home
   "K14: a sealed rule reads an entry its workflow does not take, on a branch no case reaches":
     in: DPCN_WEB_CONTACTS
-    from: " && !blank_inside(waiting_email)\"\n"
-    to: " && !blank_inside(waiting_email) && (true || nickname == 'a')\"\n"
+    from: " && !blank_inside(value)\"\n"
+    to: " && !blank_inside(value) && (true || nickname == 'a')\"\n"
     rule: condition_has_no_home
   "K3: an outcome has no result class":
     in: DBWF_VIEW_CONTACT
