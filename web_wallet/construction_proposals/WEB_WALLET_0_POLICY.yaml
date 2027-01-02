@@ -1,16 +1,16 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_0_POLICY
 name: web_wallet.0@signed_federated.0
-baseline: 41bce1c9e1d47cdd2102801d531c087b3ea59a977ca005c0e20d4501d40304d5
+baseline: f462a14707555453527ee3194633faaaa18cb33cf996cde32505b28126a0c8e3
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: a598266bff22a3415364ea0e6df7486fcab710b558d6cd3799cefd58f2a178f8}
-  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 03f76ffdcc5f4b7d0d3f0b036bd12a2976888ec92623b87f537d86ddfc5db2e7}
-  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: ceaee1917b0484afb23069c1e5d9cb6b6a2864b8bf72bc045f6c015719f20033}
-  - {identity: web_wallet::DPRT_USER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_USER.yaml, sha256: 873c96646be6f9282e553867d44e16b729a365552fb055a73dfea28a9a882367}
-  - {identity: web_wallet::DPRT_WALLET, file: ../registry/domain-policy/RECORD_TYPE/DPRT_WALLET.yaml, sha256: 636c6d93b2a240b12b6fe8faaeee064d10a3685b7308e9a94128e2329240bc22}
-  - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: a3c1a6e770498b1ff5009e4fd8889bc5340399416b9e78122a522b249272b70b}
-  - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: 8876787f72c387c7f3d2b72c4b9af02a00ebce608636c35f27d0bc7f5a426b03}
+  - {identity: web_wallet::DPAU_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_WALLET.yaml, sha256: 79315866865f6016904d4f131eb32baab26b6773529532e1f06ccd89d17b19de}
+  - {identity: web_wallet::DPCN_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_WALLET.yaml, sha256: 0a11cf726ce2c8848f214e1ede1eb3fa318e7c5723790238e10d03a541e16f59}
+  - {identity: web_wallet::DPNP_WEB_WALLET, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_WALLET.yaml, sha256: 2a1c5b5ba66b2ad9d9100f437c04df6c9712719c48679a31cfedfa7d9275a0fe}
+  - {identity: web_wallet::DPRT_USER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_USER.yaml, sha256: bbe56975092d2f54a02767ea6f850521b20be6d30441f16e549f3586611811ea}
+  - {identity: web_wallet::DPRT_WALLET, file: ../registry/domain-policy/RECORD_TYPE/DPRT_WALLET.yaml, sha256: 96bb614ebab6b6ea13244de717f636b25e6bc2a680bbf677129a5c1c01929361}
+  - {identity: web_wallet::DPSD_IDENTITY, file: ../registry/domain-policy/SUBDOMAIN/DPSD_IDENTITY.yaml, sha256: 4af66a852465c522ced82660ce62bb122843ad60c6d33f830afb4bedca61fe63}
+  - {identity: web_wallet::DPSD_WALLET, file: ../registry/domain-policy/SUBDOMAIN/DPSD_WALLET.yaml, sha256: 52802a73f451116f27018882256ad95d58eb1054473e9c5cb5ef4a50a8f2f161}

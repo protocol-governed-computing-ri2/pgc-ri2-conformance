@@ -1,12 +1,12 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_WALLET_0_BINDING
 name: web_wallet.0@signed_federated.0
-baseline: fb8cfdd2863e6353ccf634e3dcdb07d8cf2ac55fd29bc00f46cce8532279f905
+baseline: aeb241a3c062d14642539fef7f0e452c890e88db8eb327e80661bac3f4965a7d
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_wallet::DEID_PERSON, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_PERSON.yaml, sha256: 845e4c554b4fc68b4c22c3333ae09769e433323a956498d1b0056ab796610e38}
-  - {identity: web_wallet::DEID_WALLET_OPERATOR, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WALLET_OPERATOR.yaml, sha256: 43855905553f6b97167acc7997ac39828b68c96e9b01fb3d27d194b7c4d97c32}
-  - {identity: web_wallet::DEID_WEB_CONTACTS, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_CONTACTS.yaml, sha256: 091c242336c0ca348191a6c8928c0cff874a9eafe774301de4e8faaec231f24d}
+  - {identity: web_wallet::DEID_PERSON, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_PERSON.yaml, sha256: eca632fc42973725d2cbe7b5ded25d7a7759fac19220638305bb92a740bdd679}
+  - {identity: web_wallet::DEID_WALLET_OPERATOR, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WALLET_OPERATOR.yaml, sha256: e2ecd8e82336924db5643de57006859fedaa46bd15411bcc2c29398c5374448d}
+  - {identity: web_wallet::DEID_WEB_CONTACTS, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_CONTACTS.yaml, sha256: 1667696e9a733beed1f57b37c7f474e8d98fb1760bdf696eb47ee6459e63981e}

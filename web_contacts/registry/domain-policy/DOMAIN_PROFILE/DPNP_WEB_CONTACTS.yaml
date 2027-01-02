@@ -6,7 +6,7 @@ envelope:
     authority: web_contacts::DPAU_WEB_CONTACTS
     governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_contacts_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   domain: web_contacts
   change: new

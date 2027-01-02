@@ -6,7 +6,7 @@ envelope:
     authority: web_shop::DPAU_WEB_SHOP
     governed_by: [web_shop::DPNP_WEB_SHOP]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_shop_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   identifies: web_shop::DBAC_WAREHOUSE
   method: verified_credential

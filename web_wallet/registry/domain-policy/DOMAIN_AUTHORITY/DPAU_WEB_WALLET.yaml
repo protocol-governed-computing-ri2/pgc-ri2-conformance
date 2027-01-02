@@ -6,10 +6,11 @@ envelope:
     authority: platform::PPAU_DOMAINS
     governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_wallet_domain_owner]
+    accepted_by: [owner]
 declaration:
   who: web_wallet
   constituted_by: platform::PPAU_DOMAINS
+  accepts_by: stakeholder
   jurisdiction:
     subjects: [domain_profile, domain_constitution, actor, atomic_workflow, transform, side_effect, domain_realization_binding, domain_identification, domain_evidence_obligation, service_contract, subdomain, record_type, relation_type]
     decisions: [accept_domain_policy_change, accept_domain_behavior_change, accept_federation]

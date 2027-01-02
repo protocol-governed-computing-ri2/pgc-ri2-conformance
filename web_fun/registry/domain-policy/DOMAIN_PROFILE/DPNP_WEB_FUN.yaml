@@ -6,7 +6,7 @@ envelope:
     authority: web_fun::DPAU_WEB_FUN
     governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_fun_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   domain: web_fun
   change: new

@@ -6,13 +6,13 @@ envelope:
     authority: web_mail_client::DPAU_WEB_MAIL_CLIENT
     governed_by: [web_mail_client::DPNP_WEB_MAIL_CLIENT]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_mail_client_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   capability: web_mail_client::DBCS_SEND_NOTICE
   component:
     digest: 02ad9cea208f58f9f5dc055b2fbce71fc3bbaf191d91a0224f7ac4a59cbce020
   basis:
-    check: 72ecae6d11c35b4087e3b367127c6e7716b3e652ec1d87b497069c5cafcc93a0
+    check: f5b1ac312a152dcc3557150023ac96b30e5c375f75f77bcf91f8ddf451e4ca31
   place: mailbox
   base: 56435
   per_record: 0

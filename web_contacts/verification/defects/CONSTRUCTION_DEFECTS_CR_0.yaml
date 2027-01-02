@@ -82,11 +82,26 @@ artifacts:
     from: "{outcome: duplicate, next: {end: refused_current_email_not_free}}"
     to: "{outcome: duplicate, next: create_contact}"
     rule: routed_outcome
-  "CA-13: a domain artifact names an acceptor other than the domain's owner":
+  "CA-14: the owner accepts a domain artifact in place of the domain's stakeholder":
     in: DPRT_CONTACT
-    from: "accepted_by: [web_contacts_domain_owner]"
-    to: "accepted_by: [web_contacts_owner]"
-    rule: principal_without_standing
+    from: "accepted_by: [stakeholder]"
+    to: "accepted_by: [owner]"
+    rule: acceptor_without_standing
+  "CA-14: a domain's stakeholder accepts the domain's own authority":
+    in: DPAU_WEB_CONTACTS
+    from: "accepted_by: [owner]"
+    to: "accepted_by: [stakeholder]"
+    rule: acceptor_without_standing
+  "CA-11: a domain artifact passes over its domain's authority":
+    in: DPRT_CONTACT
+    from: "authority: web_contacts::DPAU_WEB_CONTACTS"
+    to: "authority: platform::PPAU_DOMAINS"
+    rule: authority_lacks_jurisdiction_over_subject
+  "SM-13: a domain artifact names a proposer that its proposal does not":
+    in: DPRT_CONTACT
+    from: "proposed_by: forward_deployed_business_architect"
+    to: "proposed_by: platform_architect"
+    rule: proposer_without_standing
   "U2: a command grant admits an actor its domain does not declare":
     in: DBWF_LIST_CONTACTS
     from: "actors: [web_contacts::DBAC_CONTACTS_ADMINISTRATOR]"
@@ -103,10 +118,9 @@ artifacts:
     from: "    - path: command\n"
     to: "    - path: role\n"
     rule: path_has_grant
-  "G2: the domain owner holds a platform role":
-    in: "DP*"
-    every: "yes"
-    from: "accepted_by: [web_contacts_domain_owner]"
+  "G2: the role that accepts for a domain also proposes for the platform":
+    in: DPNP_WEB_CONTACTS
+    from: "accepted_by: [stakeholder]"
     to: "accepted_by: [platform_architect]"
     rule: authority_on_its_road
   "M6: a subdomain lists one term twice":

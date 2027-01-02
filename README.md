@@ -20,7 +20,7 @@ upgrades a filled store. Every other domain has one.
 | `web_shop/` | Inventory and orders for wallet holders | Its owner, through a worker |
 | `web_fun/` | A number game, on its own outside the federation | Its owner, through a worker |
 | `testdrive.sh`, `testdrive.txt` | The federation in a browser, and its walk-through | People |
-| `web/` | The four-member web federation: its dossier, scenarios, cases, planted defects, and `deployment/`, the files that place it on one node or two | The federation steward, through a worker |
+| `web/` | The four-member web federation: its dossier, scenarios, cases, planted defects, and `deployment/`, the files that place it on one node or two | The system architect, through a worker |
 
 Each domain folder has the five folders that every RI-2 domain has:
 

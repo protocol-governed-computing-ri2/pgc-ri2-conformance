@@ -10,7 +10,7 @@ fields: `name`; `purpose`; `steward`, the role that proposes each manifest versi
 ```yaml
 name: web
 purpose: RI-2's web domains, composed under their own authorities, so service requests between members run on real releases and their stores.
-steward: federation_steward
+steward: system_architect
 platform: platform::PPNP_SIGNED_FEDERATED
 ```
 

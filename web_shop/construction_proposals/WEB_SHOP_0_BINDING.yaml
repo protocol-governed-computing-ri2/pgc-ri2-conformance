@@ -1,13 +1,13 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_0_BINDING
 name: web_shop.0@signed_federated.0
-baseline: 66d188391bab6f04ecf20645b5bd3e93c59733ba1ae90fdc8cbd2ecaa9bc3da1
+baseline: 08a916443501b049243aca0eefaf062858d583ee9a192bca37e78899a7c4b820
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_shop::DEID_SHOPKEEPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPKEEPER.yaml, sha256: 0cbd98ac20110a5874f56f64cab4bdec352f0c65692f74aa54d19ef555d855ea}
-  - {identity: web_shop::DEID_SHOPPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPPER.yaml, sha256: 369bd95955b0050c4a3821b4c72b3a64ebaf33b0f02340d620f955e60a3ea409}
-  - {identity: web_shop::DEID_WAREHOUSE, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WAREHOUSE.yaml, sha256: 49c38902cb98ba7a467bb752225d8f02c36a303d87638d258ef6e2c04e17ceff}
-  - {identity: web_shop::DEID_WEB_CONTACTS, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_CONTACTS.yaml, sha256: b27146df1561595e25eac2ad21167d1b2b26eac8013f8ce33926c013f6ead918}
+  - {identity: web_shop::DEID_SHOPKEEPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPKEEPER.yaml, sha256: 68633f55426f66e5fd2d4b1cfb49ab7d4b82d84e52bcf2442425e43d5081f8aa}
+  - {identity: web_shop::DEID_SHOPPER, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_SHOPPER.yaml, sha256: 2ab85fb4f38da5af40d97569e0d48c3140feb2d90f8d70ff6032c4c3cab6b0bd}
+  - {identity: web_shop::DEID_WAREHOUSE, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WAREHOUSE.yaml, sha256: c18a73033289e3506bbdb62e7d8e49b3cbb72cf16d415ee5f34bde9b69392045}
+  - {identity: web_shop::DEID_WEB_CONTACTS, file: ../registry/domain-binding/DOMAIN_IDENTIFICATION/DEID_WEB_CONTACTS.yaml, sha256: 5daba12b971d7ab787a210751b54e4d10d33349b977b21fcaba959602d371685}

@@ -173,4 +173,12 @@ Each entry records one confirmed answer, or one item of a list answer, of the fe
   confirmed_by: the owner
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: F-1
+  cr: 0
+  answer_digest: 2acc9a596f2eb8ef64c545ab068f6dc7a814d3f34e94162540ac14e06fe7b199
+  designer_said: '"all recommendations accepted", where one names the role that proposes for a federation the system architect, and "I see federation as system architects responsibility working with platfrom and domain architects"; the federation, its purpose and its platform stay as they were'
+  origin: designer_confirmed_translation
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

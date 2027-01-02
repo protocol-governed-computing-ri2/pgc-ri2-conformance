@@ -1,7 +1,7 @@
 {
  "proposal": "WEB",
  "profile": "platform::PPNP_SIGNED_FEDERATED",
- "proposed_by": "federation_steward",
+ "proposed_by": "system_architect",
  "name": "web.0@signed_federated.0",
  "lists": "federation-policy",
  "cases": [
@@ -37,6 +37,19 @@
    "law": "F2",
    "rule": "declaration_value_misfits_contract",
    "expect": "declaration.members: domain 'web_contacts' appears more than once"
+  },
+  {
+   "name": "CA-14: the system architect accepts the manifest that they propose",
+   "steps": [
+    {
+     "do": "replace",
+     "file": "registry/federation-policy/MANIFEST/FPMF_WEB.yaml",
+     "old": "accepted_by: [stakeholder]",
+     "new": "accepted_by: [system_architect]"
+    }
+   ],
+   "rule": "acceptor_without_standing",
+   "expect": "web::FPMF_WEB answers to platform::PPAU_FEDERATIONS, which needs acceptance by stakeholder, and it names system_architect"
   },
   {
    "name": "a federation with no manifest",

@@ -1,17 +1,17 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_SHOP_0_POLICY
 name: web_shop.0@signed_federated.0
-baseline: 41bce1c9e1d47cdd2102801d531c087b3ea59a977ca005c0e20d4501d40304d5
+baseline: f462a14707555453527ee3194633faaaa18cb33cf996cde32505b28126a0c8e3
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED
   policy:
 candidates:
-  - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: 34075afcf7b2fba386712ac418973813ea2869962a8f70dd53d707517615b08c}
-  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: 6314c147721c6fbf024b86a7e00a0435cc5fee1aed618ab94989a90edea5c186}
-  - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: 6b38da73e08e9b747452e6e8275022de9f19d63cd96b48fb533901aad1fdb022}
-  - {identity: web_shop::DPRT_CUSTOMER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CUSTOMER.yaml, sha256: 0e8085d44184c148d86c7d6cd4be88de17604083604817a4e16f7fd4c6b022c5}
-  - {identity: web_shop::DPRT_ITEM, file: ../registry/domain-policy/RECORD_TYPE/DPRT_ITEM.yaml, sha256: e8ffc5a23bb9af48087dd3312e9448fef93a20e445ccfd0e11e9efcc56117265}
-  - {identity: web_shop::DPRT_ORDER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_ORDER.yaml, sha256: 1d804df66a286ca6c5f2193f4e69f84347a754287947b640623116b22294c5e8}
-  - {identity: web_shop::DPRT_UNIT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_UNIT.yaml, sha256: 97110a92c55ac598504756ea466967e202278663210546e377501c6e4f81e4a6}
-  - {identity: web_shop::DPSD_SHOP, file: ../registry/domain-policy/SUBDOMAIN/DPSD_SHOP.yaml, sha256: 6a4a4863e55f9d7799ae9fe10acae5e259dabb4e67a2fb33356f01fe72212d50}
+  - {identity: web_shop::DPAU_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_AUTHORITY/DPAU_WEB_SHOP.yaml, sha256: 8419bb6aa51788971bd610c49a79bc4112655d62f6023f9a081c03114e328690}
+  - {identity: web_shop::DPCN_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_CONSTITUTION/DPCN_WEB_SHOP.yaml, sha256: 2a8ba84051117a2061c0955a0484cc12ebfa524748e37c60e54cbe16f70e6bf0}
+  - {identity: web_shop::DPNP_WEB_SHOP, file: ../registry/domain-policy/DOMAIN_PROFILE/DPNP_WEB_SHOP.yaml, sha256: d6bd0a293680a6449b1f120e93b7f7d9ecf77b4ee51e5ff1735a67c3a1e6dcba}
+  - {identity: web_shop::DPRT_CUSTOMER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_CUSTOMER.yaml, sha256: a3af646c9ff5b40e97baa32f409ab75a43f834d317c52318ff0182c4c8dc0783}
+  - {identity: web_shop::DPRT_ITEM, file: ../registry/domain-policy/RECORD_TYPE/DPRT_ITEM.yaml, sha256: 6609522a0308bbc595e5a00d837d708124782e5643a5395691728cc5a528045e}
+  - {identity: web_shop::DPRT_ORDER, file: ../registry/domain-policy/RECORD_TYPE/DPRT_ORDER.yaml, sha256: cd7948a6f6a29e40b00cf3694c9243e97fac510151b266f8fcd7a92e88ba697c}
+  - {identity: web_shop::DPRT_UNIT, file: ../registry/domain-policy/RECORD_TYPE/DPRT_UNIT.yaml, sha256: dd90048feb4860cae65d2e6f1b7e06d112205425fd4349deb7603dd2ef26ee48}
+  - {identity: web_shop::DPSD_SHOP, file: ../registry/domain-policy/SUBDOMAIN/DPSD_SHOP.yaml, sha256: 2abe88f2fe756533232776672ad76114af630af83702b65722892db859bacd9d}

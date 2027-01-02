@@ -6,13 +6,13 @@ envelope:
     authority: web_fun::DPAU_WEB_FUN
     governed_by: [web_fun::DPNP_WEB_FUN]
     proposed_by: forward_deployed_business_architect
-    accepted_by: [web_fun_domain_owner]
+    accepted_by: [stakeholder]
 declaration:
   capability: web_fun::DBCT_SEQUENCE
   component:
     digest: 86fad427ccb13a496693cd6de1732c2197a6894747386d7fd52e6ea06c5a26ba
   basis:
-    check: 137cd4b6a377f176bfb91740148d21f6e15cd0b42f1a7d7a03b31a66a4012727
+    check: 1e8cde1d357f52f95a9e09f37cf0019abd91e582ba72840dde450401d0688fcd
   place: local
   base: 563826
   per_record: 0

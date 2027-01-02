@@ -1,7 +1,7 @@
 # CR_1_FULL_FEDERATION_LEDGER_WEB
 
 identity: `web::FEDERATION_LEDGER_WEB` · template `platform::FEDERATION_LEDGER_TEMPLATE` · cr 1
-merges: `42f944fa51ce4561e1c1b3eba6a3dfcf391b0cb7b4b6f1d72ec30122008459f8` · `f75d906362b5f4d9ec04be72b64747d6ce79d835b2b06031eb7de1fdf898637c`
+merges: `b3fb6af284abeec0afca0bb1eb0614b071163baff617985ee7bad71acb6eb7f0` · `471ae5b2a7d559b7d17ae4731523c0dcf7d28233c338a0685449fec9683760c7`
 
 ## F. Federation
 
@@ -11,7 +11,7 @@ fields: `name`; `purpose`; `steward`, the role that proposes each manifest versi
 ```yaml
 name: web
 purpose: RI-2's web domains, composed under their own authorities, so service requests between members run on real releases and their stores.
-steward: federation_steward
+steward: system_architect
 platform: platform::PPNP_SIGNED_FEDERATED
 ```
 
