@@ -9,8 +9,8 @@
 #
 # After the platforms seal, the platform's own checks run and the five members build at once, each in
 # a stream of its own. Then the federation, the planted mistakes, the web interface,
-# the release test and the other store format run at once. Last come the regenerated files and the
-# measures. Each stream prints its lines whole, in a fixed order. One run holds the workspace at a
+# the release test and the other store format run at once. Last come the regenerated files, the
+# inspector over every release, and the measures. Each stream prints its lines whole, in a fixed order. One run holds the workspace at a
 # time: a second run refuses to start.
 #
 # The suite covers every member of the web federation, and web_fun on its own. Each change is a
@@ -924,6 +924,12 @@ regenerated() {
   echo "to commit: $(printf '%s\n' "$s" | wc -l | tr -d ' ') files the run regenerated from uncommitted changes"
 }
 check "every regenerated file equals its committed bytes, or the run started on uncommitted changes and lists them" "^(unchanged|to commit: .*)$" regenerated
+
+section "the inspector over every release"
+# the test opens the pages of all systems over the store that this run sealed, with a token and an evidence folder of its own
+mkdir -p "$TMP/store_views"
+check "the inspector's pages of all systems open over every release, and each shows what the releases hold" "^test result: ok\. 1 passed" \
+  env RI2_STORE="$INTO/snapshots" RI2_TEMP="$TMP/store_views" bash -c "cd $W/pgc-ri2-snapshot && cargo test --release -q -p pgc-ri2-snapshot-inspector store_views -- --ignored"
 
 section "the measures"
 check "each rule of the model has its rows and laws, and holds, or names what it waits for" "^122 rules of the model: " \
