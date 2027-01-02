@@ -1,7 +1,7 @@
 # Drafted by tools/proposal/registry_to_proposal.py. The proposer reviews it before construction reads it.
 proposal: WEB_FUN_0_BEHAVIOR
 name: web_fun.0@signed_federated.0
-baseline: e998e1b3690118ab10bb8c6cb1eef938c1d22854519392aec43155a598e542d3
+baseline: e5b5e01a1b6cd927040779ec2e715f6896b1db6ed4d7cbbb383d6145e60de5f8
 proposed_by: forward_deployed_business_architect
 closure:
   claimed_profile: platform::PPNP_SIGNED_FEDERATED

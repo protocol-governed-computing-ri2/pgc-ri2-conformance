@@ -91,10 +91,10 @@ python3 -I $G build $CR --ri2 $W --into <new folder> --trial
 
 `say` writes the sentence above each rule. `build` checks the rules, plays every case on them, and writes the
 domain's artifacts and cases. It names each rule that no case meets. The owner then approves the rules, and a build
-without `--trial` needs that approval:
+without `--trial` needs that approval. `$KEY` is the owner's private key, which `generate.py key` makes once:
 
 ```sh
-python3 -I $G approve $CR --ri2 $W --by "the web_contacts owner"
+python3 -I $G approve $CR --ri2 $W --key $KEY
 ```
 
 ## See what a domain still owes

@@ -60,12 +60,13 @@ file that refuses the entry.
 
 ## Change the game
 
-Change a rule, then let the machine write its sentence again, build, and approve the rules:
+Change a rule, then let the machine write its sentence again, build, and approve the rules. `$KEY` is the owner's
+private key, which `generate.py key` makes once:
 
 ```sh
 python3 -I $T/generate.py say $CR
 python3 -I $T/generate.py build $CR --ri2 $W --into $O/changed --trial
-python3 -I $T/generate.py approve $CR --ri2 $W --by "the web_fun owner"
+python3 -I $T/generate.py approve $CR --ri2 $W --key $KEY
 ```
 
 A new requirement goes into a later CR, `CR_1`, which holds only what it changes.

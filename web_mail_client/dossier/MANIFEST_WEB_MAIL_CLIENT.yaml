@@ -1,7 +1,8 @@
 system: web_mail_client
+key: a10adb677dce16458043fd4f78ac7206c8153d49f918fbce2a6e9475442494a7
 changes:
   - cr: 0
     request: change_requests/cr_0/CR_0_PARENT_WEB_MAIL_CLIENT.md
     approval:
-      by: the web_mail_client owner
       rules: 6e8895a0bdc4b0aee517723c865e3637af51dafc08e8ce06f7a36b2e1138d59e
+      signature: 9fb9bcd3e3d8bf6e904c5200ab6529481dcf35e88fc329674a35dc5feca30dafb5db3b576b3312be03ce60d2ac309f1797072b174f2c5ec71b1602765504af09
